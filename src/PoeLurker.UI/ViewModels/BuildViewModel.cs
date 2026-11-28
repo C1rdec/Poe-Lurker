@@ -928,20 +928,7 @@ public class BuildViewModel : PoeOverlayBase
                 Task.Run(() => _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills));
             }
 
-            var wasShowingDetails = !IsBuildSelectorVisible;
-            if (_currentBuild == null)
-            {
-                BuildDetails = CreateBuildDetails(null);
-            }
-            else if (wasShowingDetails)
-            {
-                BuildDetails = CreateBuildDetails(_currentBuild);
-            }
-            else
-            {
-                ShowBuildSelector();
-            }
-
+            BuildDetails = CreateBuildDetails(_currentBuild);
             WatchBuild(e?.BuildPath);
             NotifyOfPropertyChange(() => HasNoBuildSelected);
             _ = ApplyFilterIfChanged();
