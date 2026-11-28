@@ -203,11 +203,13 @@ public class PathOfBuildingService : HttpServiceBase
         var treeElement = document.Root.Element("Tree");
         if (treeElement != null)
         {
+            var index = 1;
             foreach (var element in treeElement.Elements("Spec"))
             {
                 var urlElement = element.Element("URL");
                 var information = new SkillTreeInformation
                 {
+                    Index = index++,
                     Url = urlElement?.Value.Trim().Replace("passive-skill-tree", "fullscreen-passive-skill-tree"),
                     Version = element?.Attribute("treeVersion")?.Value.Replace('_', '.'),
                     Title = element?.Attribute("title")?.Value,
@@ -215,6 +217,10 @@ public class PathOfBuildingService : HttpServiceBase
 
                 build.SkillTrees.Add(information);
             }
+
+            var activeIndex = GetActiveSpecIndex(treeElement, build.SkillTrees.Count);
+            build.SelectedSkillTree = build.SkillTrees.FirstOrDefault(t => t.Index == activeIndex);
+            build.DefaultSkillTree = build.SelectedSkillTree;
         }
 
         var itemsElement = document.Root.Element("Items");
@@ -256,7 +262,7 @@ public class PathOfBuildingService : HttpServiceBase
             return;
         }
 
-        var json = ConvertToOfficialBuild(build.Value, PlannerBuildName, includeInventorySlots, includePassives, includeSkills);
+        var json = ConvertToOfficialBuild(build.Value, PlannerBuildName, includeInventorySlots, includePassives, includeSkills, build.SelectedSkillTree?.Index);
         if (json == null)
         {
             return;
@@ -292,6 +298,19 @@ public class PathOfBuildingService : HttpServiceBase
         input.CopyTo(decompressor);
 
         return Convert.ToBase64String(output.ToArray());
+    }
+
+    private static int GetActiveSpecIndex(XElement treeElement, int specCount)
+    {
+        if (specCount == 0)
+        {
+            return 0;
+        }
+
+        var activeSpec = treeElement.Attribute("activeSpec")?.Value;
+        return activeSpec != null && int.TryParse(activeSpec, out var specIndex) && specIndex > 0 && specIndex <= specCount
+            ? specIndex
+            : 1;
     }
 
     private static double GetDoubleValue(XAttribute attribute)
@@ -385,7 +404,8 @@ public class PathOfBuildingService : HttpServiceBase
         string buildName = "Imported Build",
         bool includeInventorySlots = true,
         bool includePassives = true,
-        bool includeSkills = true)
+        bool includeSkills = true,
+        int? specIndex = null)
     {
         var xml = GetXml(pobXmlOrCode);
         if (string.IsNullOrEmpty(xml))
@@ -427,11 +447,11 @@ public class PathOfBuildingService : HttpServiceBase
             var treeElement = document.Root.Element("Tree");
             if (treeElement != null)
             {
-                var activeSpec = treeElement.Attribute("activeSpec")?.Value;
                 var specs = treeElement.Elements("Spec").ToList();
-                var spec = activeSpec != null && int.TryParse(activeSpec, out var specIndex) && specIndex > 0 && specIndex <= specs.Count
-                    ? specs[specIndex - 1]
-                    : specs.FirstOrDefault();
+                var index = specIndex is int selected && selected > 0 && selected <= specs.Count
+                    ? selected
+                    : GetActiveSpecIndex(treeElement, specs.Count);
+                var spec = index > 0 ? specs[index - 1] : null;
 
                 if (spec != null)
                 {

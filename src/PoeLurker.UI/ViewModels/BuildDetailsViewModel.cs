@@ -75,6 +75,33 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool HasUnknownAscendancy => !KnownAscendancies.Contains(Ascendancy);
 
+    public System.Collections.Generic.List<SkillTreeInformation> SkillTrees => Build?.SkillTrees;
+
+    public bool HasMultipleSkillTrees => SkillTrees?.Count > 1;
+
+    public bool IsDefaultSkillTreeSelected => Build?.SelectedSkillTree == Build?.DefaultSkillTree;
+
+    public SkillTreeInformation SelectedSkillTree
+    {
+        get
+        {
+            return Build?.SelectedSkillTree;
+        }
+
+        set
+        {
+            if (Build == null || value == null || Build.SelectedSkillTree == value)
+            {
+                return;
+            }
+
+            Build.SelectedSkillTree = value;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(IsDefaultSkillTreeSelected));
+            _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
+        }
+    }
+
     public bool IncludeInventorySlots
     {
         get

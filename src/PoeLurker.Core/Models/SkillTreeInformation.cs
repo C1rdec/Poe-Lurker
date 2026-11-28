@@ -12,6 +12,11 @@ namespace PoeLurker.Core.Models;
 public class SkillTreeInformation
 {
     /// <summary>
+    /// Gets or Sets the one-based spec index in the Path of Building tree.
+    /// </summary>
+    public int Index { get; set; }
+
+    /// <summary>
     /// Gets or Sets the url.
     /// </summary>
     public string Url { get; set; }

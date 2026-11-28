@@ -11,6 +11,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using PoeLurker.UI.ViewModels;
 
@@ -26,9 +27,34 @@ public partial class BuildSelectorView : UserControl
     {
         InitializeComponent();
         Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is BuildSelectorViewModel viewModel)
+        {
+            viewModel.BuildsReloaded -= ViewModel_BuildsReloaded;
+        }
+    }
+
+    private void ViewModel_BuildsReloaded(object sender, EventArgs e)
+    {
+        CenterSelected();
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is BuildSelectorViewModel viewModel)
+        {
+            viewModel.BuildsReloaded -= ViewModel_BuildsReloaded;
+            viewModel.BuildsReloaded += ViewModel_BuildsReloaded;
+        }
+
+        CenterSelected();
+    }
+
+    private void CenterSelected()
     {
         Dispatcher.BeginInvoke(
             DispatcherPriority.ContextIdle,
@@ -40,40 +66,77 @@ public partial class BuildSelectorView : UserControl
                 }
 
                 var selected = viewModel.Builds.FirstOrDefault(b => b.Selected);
-                if (selected == null)
+                var index = selected == null ? -1 : viewModel.Builds.IndexOf(selected);
+                var scrollViewer = GetScrollViewer();
+                var panel = FindChild<VirtualizingStackPanel>(Builds);
+                if (index < 0 || scrollViewer == null || panel == null)
                 {
                     return;
                 }
 
-                if (Builds.ItemContainerGenerator.ContainerFromItem(selected) is not FrameworkElement container)
-                {
-                    return;
-                }
+                panel.BringIndexIntoViewPublic(index);
+                Dispatcher.BeginInvoke(
+                    DispatcherPriority.Loaded,
+                    new Action(() =>
+                    {
+                        if (Builds.ItemContainerGenerator.ContainerFromIndex(index) is not FrameworkElement container || !container.IsDescendantOf(scrollViewer))
+                        {
+                            return;
+                        }
 
-                var scrollViewer = Builds.Parent as ScrollViewer;
-                if (scrollViewer == null)
-                {
-                    container.BringIntoView();
-                    return;
-                }
-
-                var top = container.TransformToAncestor(Builds).Transform(new Point(0, 0)).Y;
-                var offset = top - ((scrollViewer.ViewportHeight - container.ActualHeight) / 2);
-                scrollViewer.ScrollToVerticalOffset(Math.Max(0, offset));
+                        var top = container.TransformToAncestor(scrollViewer).Transform(new Point(0, 0)).Y;
+                        var offset = scrollViewer.VerticalOffset + top - ((scrollViewer.ViewportHeight - container.ActualHeight) / 2);
+                        scrollViewer.ScrollToVerticalOffset(Math.Max(0, offset));
+                    }));
             }));
+    }
+
+    private ScrollViewer GetScrollViewer()
+    {
+        return Builds.Template?.FindName("PART_ScrollViewer", Builds) as ScrollViewer;
+    }
+
+    private static T FindChild<T>(DependencyObject parent)
+        where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is T match)
+            {
+                return match;
+            }
+
+            var result = FindChild<T>(child);
+            if (result != null)
+            {
+                return result;
+            }
+        }
+
+        return null;
     }
 
     private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
     {
-        var scrollViewer = (ScrollViewer)sender;
+        if (e.OriginalSource is not ScrollViewer scrollViewer)
+        {
+            return;
+        }
+
         if (scrollViewer.ScrollableHeight - scrollViewer.VerticalOffset <= 50 && DataContext is BuildSelectorViewModel viewModel)
         {
             viewModel.LoadMore();
         }
     }
 
-    private void ScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)    {
-        var scrollViewer = (ScrollViewer)sender;
+    private void ScrollViewer_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (GetScrollViewer() is not ScrollViewer scrollViewer)
+        {
+            return;
+        }
+
         scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.Delta);
         e.Handled = true;
     }

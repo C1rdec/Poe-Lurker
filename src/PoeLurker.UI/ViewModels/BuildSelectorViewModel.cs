@@ -7,8 +7,11 @@
 namespace PoeLurker.UI.ViewModels;
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 
@@ -16,12 +19,15 @@ using PoeLurker.Core.Services;
 /// Represents the build selector.
 /// </summary>
 /// <seealso cref="Caliburn.Micro.ActivationProcessedEventArgs" />
-public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArgs
+public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArgs, System.ComponentModel.INotifyPropertyChanged
 {
     #region Fields
 
     private readonly BuildService _buildService;
     private bool _hasMore = true;
+    private bool _isLoading;
+    private int _loadVersion;
+    private string _selectedPath;
 
     #endregion
 
@@ -35,7 +41,8 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     {
         _buildService = buildService;
         Builds = new ObservableCollection<BuildConfigurationViewModel>();
-        Load(activeBuildPath);
+        _selectedPath = activeBuildPath;
+        _ = LoadAsync(reset: true);
     }
 
     #endregion
@@ -47,6 +54,14 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public event EventHandler<Build> BuildSelected;
 
+    /// <summary>
+    /// Occurs when the build list has been (re)loaded from the first page.
+    /// </summary>
+    public event EventHandler BuildsReloaded;
+
+    /// <inheritdoc />
+    public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+
     #endregion
 
     #region Properties
@@ -55,6 +70,16 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// Gets or sets the builds.
     /// </summary>
     public ObservableCollection<BuildConfigurationViewModel> Builds { get; set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the skeleton placeholders should be displayed.
+    /// </summary>
+    public bool ShowSkeleton => _isLoading && Builds.Count == 0;
+
+    /// <summary>
+    /// Gets the skeleton placeholder rows.
+    /// </summary>
+    public int[] SkeletonItems { get; } = Enumerable.Range(0, 6).ToArray();
 
     #endregion
 
@@ -65,10 +90,8 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public void Refresh()
     {
-        var selectedPath = Builds.FirstOrDefault(b => b.Selected)?.Build.FilePath;
-        Builds.Clear();
-        _hasMore = true;
-        Load(selectedPath);
+        _selectedPath = Builds.FirstOrDefault(b => b.Selected)?.Build.FilePath ?? _selectedPath;
+        _ = LoadAsync(reset: true);
     }
 
     /// <summary>
@@ -76,29 +99,61 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public void LoadMore()
     {
-        if (!_hasMore)
+        if (!_hasMore || _isLoading)
         {
             return;
         }
 
-        Load(Builds.FirstOrDefault(b => b.Selected)?.Build.FilePath);
+        _ = LoadAsync(reset: false);
     }
 
-    private void Load(string activeBuildPath)
+    private void SetLoading(bool value)
     {
-        var builds = _buildService.Get(Builds.Count, BuildService.DefaultRecentCount);
+        _isLoading = value;
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(ShowSkeleton)));
+    }
+
+    private async Task LoadAsync(bool reset)
+    {
+        var version = reset ? ++_loadVersion : _loadVersion;
+        SetLoading(true);
+        var skip = reset ? 0 : Builds.Count;
+
+        List<Build> builds;
+        try
+        {
+            builds = await _buildService.GetAsync(skip, BuildService.DefaultRecentCount);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            builds = [];
+        }
+
+        if (version != _loadVersion)
+        {
+            return;
+        }
+
+        if (reset)
+        {
+            Builds.Clear();
+        }
+
         _hasMore = builds.Count == BuildService.DefaultRecentCount;
 
         foreach (var build in builds)
         {
-            var viewModel = new BuildConfigurationViewModel(build);
-
-            if (!string.IsNullOrEmpty(activeBuildPath))
+            Builds.Add(new BuildConfigurationViewModel(build)
             {
-                viewModel.Selected = build.FilePath == activeBuildPath;
-            }
+                Selected = !string.IsNullOrEmpty(_selectedPath) && build.FilePath == _selectedPath,
+            });
+        }
 
-            Builds.Add(viewModel);
+        SetLoading(false);
+
+        if (reset)
+        {
+            BuildsReloaded?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -108,6 +163,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// <param name="buildPath">The build path.</param>
     public void SetSelected(string buildPath)
     {
+        _selectedPath = buildPath;
         foreach (var build in Builds)
         {
             build.Selected = !string.IsNullOrEmpty(buildPath) && build.Build.FilePath == buildPath;
@@ -126,6 +182,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
         }
 
         viewModel.Selected = true;
+        _selectedPath = viewModel.Build.FilePath;
         BuildSelected?.Invoke(this, viewModel.Build);
     }
 

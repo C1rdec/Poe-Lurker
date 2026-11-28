@@ -33,6 +33,11 @@ public sealed class Player
     public string BuildPath { get; set; }
 
     /// <summary>
+    /// Gets or sets the selected skill tree index for the build (null uses the build's active tree).
+    /// </summary>
+    public int? SkillTreeIndex { get; set; }
+
+    /// <summary>
     /// Gets or sets the selected base filter strictness.
     /// </summary>
     public string SelectedBaseFilter { get; set; }

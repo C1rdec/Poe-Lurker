@@ -111,6 +111,11 @@ public class BuildViewModel : PoeOverlayBase
         ActivePlayer = new PlayerViewModel(playerService);
 
         BuildSelector = new BuildSelectorViewModel(buildService, _activePlayer?.BuildPath);
+        BuildSelector.BuildsReloaded += (_, _) =>
+        {
+            NotifyOfPropertyChange(nameof(HasNoBuilds));
+            NotifyOfPropertyChange(nameof(HasNoBuildSelected));
+        };
         WatchBuild(_activePlayer?.BuildPath);
 
         var launchPath = _activePlayer?.BuildPath;
@@ -227,8 +232,6 @@ public class BuildViewModel : PoeOverlayBase
                 {
                     _lastBuildRefresh = DateTime.UtcNow;
                     BuildSelector?.Refresh();
-                    NotifyOfPropertyChange(nameof(HasNoBuilds));
-                    NotifyOfPropertyChange(nameof(HasNoBuildSelected));
                 }
             }
         }
@@ -407,8 +410,16 @@ public class BuildViewModel : PoeOverlayBase
 
         if (_activePlayer != null)
         {
+            if (IsSamePath(_activePlayer.BuildPath, build.FilePath))
+            {
+                ApplyPlayerSkillTree(build);
+            }
+            else
+            {
+                _activePlayer.SkillTreeIndex = null;
+            }
+
             _activePlayer.BuildPath = build.FilePath;
-            _playerService.Save();
         }
         else
         {
@@ -416,10 +427,42 @@ public class BuildViewModel : PoeOverlayBase
         }
 
         // Add the build to POE 2 Build Planner
-        _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills);
+        var savePlayer = _activePlayer != null;
+        var includeInventorySlots = _includeInventorySlots;
+        var includePassives = _includePassives;
+        var includeSkills = _includeSkills;
+        QueueBackgroundWork(() =>
+        {
+            if (savePlayer)
+            {
+                _playerService.Save();
+            }
+
+            _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
+        });
 
         WatchBuild(build.FilePath);
         BuildDetails = CreateBuildDetails(build);
+    }
+
+    private void QueueBackgroundWork(System.Action work)
+    {
+        lock (_backgroundWorkLock)
+        {
+            _backgroundWork = _backgroundWork.ContinueWith(
+                _ =>
+                {
+                    try
+                    {
+                        work();
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine(ex);
+                    }
+                },
+                TaskScheduler.Default);
+        }
     }
 
     private void WatchBuild(string buildPath)
@@ -487,6 +530,7 @@ public class BuildViewModel : PoeOverlayBase
             }
 
             build.FilePath = path;
+            ApplyPlayerSkillTree(build);
             _currentBuild = build;
 
             if (BuildDetails != null && IsSamePath(BuildDetails.Build?.FilePath, build.FilePath))
@@ -672,6 +716,9 @@ public class BuildViewModel : PoeOverlayBase
         }
     }
 
+    private readonly object _backgroundWorkLock = new();
+    private Task _backgroundWork = Task.CompletedTask;
+
     private BuildDetailsViewModel CreateBuildDetails(Build build)
     {
         return new BuildDetailsViewModel(
@@ -695,7 +742,42 @@ public class BuildViewModel : PoeOverlayBase
             return;
         }
 
-        _pathOfBuildingService.AddToPlanner(_currentBuild, _includeInventorySlots, _includePassives, _includeSkills);
+        var build = _currentBuild;
+        var savePlayer = false;
+        if (_activePlayer != null && IsSamePath(_activePlayer.BuildPath, build.FilePath))
+        {
+            var index = build.SelectedSkillTree == build.DefaultSkillTree ? (int?)null : build.SelectedSkillTree?.Index;
+            if (_activePlayer.SkillTreeIndex != index)
+            {
+                _activePlayer.SkillTreeIndex = index;
+                savePlayer = true;
+            }
+        }
+
+        QueueBackgroundWork(() =>
+        {
+            if (savePlayer)
+            {
+                _playerService.Save();
+            }
+
+            _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
+        });
+    }
+
+    private void ApplyPlayerSkillTree(Build build)
+    {
+        var index = _activePlayer?.SkillTreeIndex;
+        if (build == null || index == null || !IsSamePath(_activePlayer.BuildPath, build.FilePath))
+        {
+            return;
+        }
+
+        var tree = build.SkillTrees.FirstOrDefault(t => t.Index == index);
+        if (tree != null)
+        {
+            build.SelectedSkillTree = tree;
+        }
     }
 
     private static bool IsSamePath(string leftPath, string rightPath)
@@ -841,6 +923,7 @@ public class BuildViewModel : PoeOverlayBase
             if (_currentBuild != null)
             {
                 _currentBuild.FilePath = e.BuildPath;
+                ApplyPlayerSkillTree(_currentBuild);
                 var build = _currentBuild;
                 Task.Run(() => _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills));
             }

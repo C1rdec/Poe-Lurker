@@ -54,6 +54,16 @@ public class Build
     public List<SkillTreeInformation> SkillTrees { get; set; }
 
     /// <summary>
+    /// Gets or sets the selected skill tree.
+    /// </summary>
+    public SkillTreeInformation SelectedSkillTree { get; set; }
+
+    /// <summary>
+    /// Gets or sets the default skill tree (active tree detected from Path of Building).
+    /// </summary>
+    public SkillTreeInformation DefaultSkillTree { get; set; }
+
+    /// <summary>
     /// Gets or sets the value.
     /// </summary>
     public string Value { get; set; }
