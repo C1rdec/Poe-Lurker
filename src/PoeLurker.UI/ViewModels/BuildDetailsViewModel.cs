@@ -169,6 +169,43 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string FilterVersion => string.IsNullOrEmpty(_itemFilterService.FilterVersion) ? string.Empty : $"v{_itemFilterService.FilterVersion}";
 
+    private static readonly TimeSpan FilterUpdateCooldown = TimeSpan.FromSeconds(5);
+    private bool _isCheckingFilterUpdate;
+    private DateTime _lastFilterUpdateCheck = DateTime.MinValue;
+
+    public bool IsCheckingFilterUpdate
+    {
+        get => _isCheckingFilterUpdate;
+        private set
+        {
+            _isCheckingFilterUpdate = value;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(CanCheckFilterUpdate));
+        }
+    }
+
+    public bool CanCheckFilterUpdate => !IsCheckingFilterUpdate;
+
+    public async Task CheckFilterUpdate()
+    {
+        if (IsCheckingFilterUpdate || DateTime.UtcNow - _lastFilterUpdateCheck < FilterUpdateCooldown)
+        {
+            return;
+        }
+
+        IsCheckingFilterUpdate = true;
+        try
+        {
+            await _itemFilterService.UpdateFilterIfNewerAsync();
+            NotifyOfPropertyChange(nameof(FilterVersion));
+        }
+        finally
+        {
+            _lastFilterUpdateCheck = DateTime.UtcNow;
+            IsCheckingFilterUpdate = false;
+        }
+    }
+
     private async Task RefreshFilterVersion()
     {
         await _itemFilterService.RefreshFilterVersionAsync();

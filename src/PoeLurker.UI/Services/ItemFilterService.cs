@@ -310,6 +310,37 @@ public class ItemFilterService
         }
     }
 
+    public async Task<bool> UpdateFilterIfNewerAsync()
+    {
+        var url = SelectedBaseFilterUrl;
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return false;
+        }
+
+        try
+        {
+            lock (_cacheLock)
+            {
+                _downloadedFilterCache.Remove(url);
+            }
+
+            var previousVersion = FilterVersion;
+            await GetBaseFilterContentAsync(url);
+            if (string.IsNullOrEmpty(previousVersion) || previousVersion == FilterVersion)
+            {
+                return false;
+            }
+
+            await SaveFilter(SelectedBaseFilter, AdditionalFilter, true, SelectedFilterStyle);
+            return true;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException)
+        {
+            return false;
+        }
+    }
+
     private async Task<string> GetCachedOrDownloadedContentAsync(string baseFilterUrl)
     {
         lock (_cacheLock)

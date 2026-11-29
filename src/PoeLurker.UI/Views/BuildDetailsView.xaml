@@ -146,6 +146,33 @@
                                        FontSize="14"
                                        Foreground="#808080"
                                        Text="{Binding FilterVersion}" />
+                            <Grid Width="22"
+                                  Height="22"
+                                  Margin="8,0,0,0"
+                                  VerticalAlignment="Bottom">
+                                <Button x:Name="CheckFilterUpdate"
+                                        Padding="0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Content="&#x21BB;"
+                                        FontSize="16"
+                                        Foreground="#808080"
+                                        FocusVisualStyle="{x:Null}"
+                                        Focusable="False"
+                                        ToolTip="Check for filter update"
+                                        Visibility="{Binding CanCheckFilterUpdate, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="{x:Type Button}">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                                <Controls:ProgressRing Width="18"
+                                                       Height="18"
+                                                       IsActive="{Binding IsCheckingFilterUpdate}" />
+                            </Grid>
                         </StackPanel>
 
                         <Grid Grid.Row="1">
