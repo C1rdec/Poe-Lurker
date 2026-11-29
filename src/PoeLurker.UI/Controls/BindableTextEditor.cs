@@ -77,6 +77,47 @@ public class BindableTextEditor : TextEditor
         }
     }
 
+    public void ClearContent()
+    {
+        if (Document.TextLength == 0)
+        {
+            return;
+        }
+
+        Document.UndoStack.StartUndoGroup();
+        try
+        {
+            Document.Remove(0, Document.TextLength);
+        }
+        finally
+        {
+            Document.UndoStack.EndUndoGroup();
+        }
+
+        TextArea.Focus();
+        Keyboard.Focus(TextArea);
+    }
+
+    public void AppendShowBlock()
+    {
+        var text = Document.Text;
+        var hasContent = text.Trim().Length > 0;
+        var suffix = hasContent ? "\n\n" : string.Empty;
+        var indent = new string(' ', Options.IndentationSize);
+        const string baseType = "Divine Orb";
+        var block = "Show\n"
+            + indent + "BaseType == \"" + baseType + "\"\n"
+            + indent + "SetFontSize 45\n"
+            + indent + "SetBorderColor 255 105 247 255"
+            + suffix;
+        var leadingLength = text.Length - text.TrimStart().Length;
+        Document.Replace(0, leadingLength, block);
+        TextArea.Focus();
+        Keyboard.Focus(TextArea);
+        Select(block.IndexOf(baseType, StringComparison.Ordinal), baseType.Length);
+        ScrollToHome();
+    }
+
     private static bool IsBlockRoot(string text)
     {
         var trimmed = text.Trim();

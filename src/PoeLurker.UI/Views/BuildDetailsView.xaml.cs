@@ -21,5 +21,15 @@ namespace PoeLurker.UI.Views
             InitializeComponent();
         }
 
+        private void OnAddShowBlockClick(object sender, System.Windows.RoutedEventArgs e)
+        {
+            AdditionalFilterEditor.AppendShowBlock();
+        }
+
+        private void OnClearAdditionalFilterClick(object sender, System.Windows.RoutedEventArgs e)
+        {
+            AdditionalFilterEditor.ClearContent();
+        }
+
     }
 }

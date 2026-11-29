@@ -23,7 +23,7 @@ Raw files from https://github.com/repoe-fork/poe2 (branch `master`):
 1. Download both JSON files with `Invoke-WebRequest` from `https://raw.githubusercontent.com/repoe-fork/poe2/master/data/` into the temp folder.
 2. Build `ItemClasses.txt`: all non-empty `name` values, sorted and unique, one per line.
 3. Build `BaseTypes.txt`: all non-empty `name` values where `release_state` is `released`, sorted and unique, one per line.
-4. Remove placeholder entries from `BaseTypes.txt`: any line starting with `[` (for example `[DNT] ...` and `[DNT-UNUSED] ...`).
+4. Remove placeholder entries from `BaseTypes.txt`: any line starting with `[` (for example `[DNT] ...` and `[DNT-UNUSED] ...`) and any line starting with `Playtest ` (for example `Playtest Attack`, `Playtest Slam`, `Playtest Spell`).
 5. Write both files as UTF-8 without BOM, overwriting the existing ones. Do not change `PoeLurker.UI.csproj`; the files are already embedded.
 6. Report the new line counts and a short diff summary (entries added and removed compared to the previous files, using `git diff --stat`).
 7. Build `src/PoeLurker.UI/PoeLurker.UI.csproj` and confirm it succeeds.
