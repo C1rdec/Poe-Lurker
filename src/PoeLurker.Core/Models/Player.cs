@@ -42,6 +42,8 @@ public sealed class Player
     /// </summary>
     public string SelectedBaseFilter { get; set; }
 
+    public string SelectedFilterStyle { get; set; }
+
     /// <summary>
     /// Gets or sets the additional filter.
     /// </summary>

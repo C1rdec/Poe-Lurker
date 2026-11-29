@@ -9,6 +9,7 @@ namespace PoeLurker.UI.Services;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,12 +22,26 @@ using PoeLurker.Core.Services;
 /// </summary>
 public class ItemFilterService
 {
+    public const string DefaultStyle = "Default";
+    private static readonly System.Text.RegularExpressions.Regex VersionRegex = new(@"^#\s*VERSION:\s*(\S+)", System.Text.RegularExpressions.RegexOptions.Multiline);
     private const string OutputFilterFileName = "Poe-Lurker.filter";
+    private const string RepositoryRawUrl = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/";
+    private static readonly string[] StyleFileTags = ["0-SOFT", "1-REGULAR", "2-SEMI-STRICT", "3-STRICT", "4-VERY-STRICT", "5-UBER-STRICT", "6-UBER-PLUS-STRICT"];
+    private static readonly Dictionary<string, string> StyleFolders = new()
+    {
+        ["Aura"] = "aura",
+        ["Cobalt"] = "cobalt",
+        ["Dark Mode"] = "darkmode",
+        ["Mythic"] = "mythic",
+        ["Vaal"] = "vaal",
+        ["Zen"] = "zen",
+    };
     private static readonly TimeSpan BaseFilterCacheDuration = TimeSpan.FromMinutes(5);
     private static readonly HttpClient HttpClient = new();
 
     private readonly PlayerService _playerService;
     private string _pendingBaseFilter;
+    private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
     private readonly object _cacheLock = new();
     private readonly Dictionary<string, (DateTimeOffset Timestamp, string Content)> _downloadedFilterCache = new();
@@ -55,6 +70,46 @@ public class ItemFilterService
     public ItemFilterService(PlayerService playerService)
     {
         _playerService = playerService;
+    }
+
+    public string SelectedFilterStyle
+    {
+        get
+        {
+            var player = _playerService.ActivePlayer;
+            var style = player == null ? _pendingFilterStyle : player.SelectedFilterStyle;
+            return string.IsNullOrWhiteSpace(style) ? DefaultStyle : style;
+        }
+
+        set
+        {
+            var player = _playerService.ActivePlayer;
+            if (player == null)
+            {
+                _pendingFilterStyle = value;
+                return;
+            }
+
+            player.SelectedFilterStyle = value;
+            _playerService.Save();
+        }
+    }
+
+    public string[] GetAvailableStyles(string baseFilter)
+    {
+        var index = Array.IndexOf(BaseFilters, baseFilter);
+        if (index < 0)
+        {
+            return [DefaultStyle];
+        }
+
+        var styles = new List<string> { DefaultStyle };
+        foreach (var style in StyleFolders.Keys)
+        {
+            styles.Add(style);
+        }
+
+        return [.. styles];
     }
 
     public bool ItemFilterEnabled { get; private set; } = true;
@@ -113,7 +168,7 @@ public class ItemFilterService
         }
     }
 
-    public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter);
+    public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter, SelectedFilterStyle);
 
     public void UpdateItemFilterEnabled(bool isEnabled)
     {
@@ -134,6 +189,12 @@ public class ItemFilterService
             changed = true;
         }
 
+        if (!string.IsNullOrWhiteSpace(_pendingFilterStyle) && string.IsNullOrWhiteSpace(player.SelectedFilterStyle))
+        {
+            player.SelectedFilterStyle = _pendingFilterStyle;
+            changed = true;
+        }
+
         if (!string.IsNullOrWhiteSpace(_pendingAdditionalFilter) && string.IsNullOrWhiteSpace(player.AdditionalFilter))
         {
             player.AdditionalFilter = _pendingAdditionalFilter;
@@ -141,6 +202,7 @@ public class ItemFilterService
         }
 
         _pendingBaseFilter = null;
+        _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
 
         if (changed)
@@ -149,7 +211,7 @@ public class ItemFilterService
         }
     }
 
-    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true)
+    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null)
     {
         var player = _playerService.ActivePlayer;
         if (player == null)
@@ -164,7 +226,7 @@ public class ItemFilterService
             _playerService.Save();
         }
 
-        var baseFilterUrl = GetBaseFilterUrl(baseFilter);
+        var baseFilterUrl = GetBaseFilterUrl(baseFilter, style ?? SelectedFilterStyle);
         if (string.IsNullOrWhiteSpace(baseFilterUrl))
         {
             return;
@@ -203,14 +265,52 @@ public class ItemFilterService
         }
     }
 
-    public string GetBaseFilterUrl(string baseFilter)
+    public string GetBaseFilterUrl(string baseFilter, string style = null)
     {
+        var index = Array.IndexOf(BaseFilters, baseFilter);
+        if (index >= 0 && style != null && StyleFolders.TryGetValue(style, out var folder))
+        {
+            var path = $"(STYLE) {folder.ToUpperInvariant()}/NeverSink's filter 2 - {StyleFileTags[index]} ({folder}) .filter";
+            return RepositoryRawUrl + string.Join('/', path.Split('/').Select(Uri.EscapeDataString));
+        }
+
         return _baseFilterUrls.TryGetValue(baseFilter, out var url)
             ? url
             : string.Empty;
     }
 
     private async Task<string> GetBaseFilterContentAsync(string baseFilterUrl)
+    {
+        var content = await GetCachedOrDownloadedContentAsync(baseFilterUrl);
+        var match = VersionRegex.Match(content ?? string.Empty);
+        if (match.Success)
+        {
+            FilterVersion = match.Groups[1].Value;
+        }
+
+        return content;
+    }
+
+    public string FilterVersion { get; private set; }
+
+    public async Task RefreshFilterVersionAsync()
+    {
+        var url = SelectedBaseFilterUrl;
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return;
+        }
+
+        try
+        {
+            await GetBaseFilterContentAsync(url);
+        }
+        catch (HttpRequestException)
+        {
+        }
+    }
+
+    private async Task<string> GetCachedOrDownloadedContentAsync(string baseFilterUrl)
     {
         lock (_cacheLock)
         {

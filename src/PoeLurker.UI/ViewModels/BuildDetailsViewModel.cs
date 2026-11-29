@@ -37,6 +37,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private bool _additionalFilterEditorOpen;
     private string _additionalFilterDraft;
     private string _lastAppliedBaseFilter;
+    private string _lastAppliedFilterStyle;
     private string _lastAppliedAdditionalFilter;
 
     public BuildDetailsViewModel(
@@ -56,7 +57,9 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _includePassives = includePassives;
         _includeSkills = includeSkills;
         _lastAppliedBaseFilter = _itemFilterService.SelectedBaseFilter;
+        _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = _itemFilterService.AdditionalFilter;
+        _ = RefreshFilterVersion();
     }
 
     public Build Build { get; }
@@ -164,6 +167,43 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string[] BaseFilters => _itemFilterService.BaseFilters;
 
+    public string FilterVersion => string.IsNullOrEmpty(_itemFilterService.FilterVersion) ? string.Empty : $"v{_itemFilterService.FilterVersion}";
+
+    private async Task RefreshFilterVersion()
+    {
+        await _itemFilterService.RefreshFilterVersionAsync();
+        NotifyOfPropertyChange(nameof(FilterVersion));
+    }
+
+    public string[] FilterStyles => _itemFilterService.GetAvailableStyles(SelectedBaseFilter);
+
+    public bool HasMultipleFilterStyles => FilterStyles.Length > 1;
+
+    public bool IsDefaultFilterStyleSelected => SelectedFilterStyle == ItemFilterService.DefaultStyle;
+
+    public string SelectedFilterStyle
+    {
+        get
+        {
+            var style = _itemFilterService.SelectedFilterStyle;
+            return Array.IndexOf(FilterStyles, style) >= 0 ? style : ItemFilterService.DefaultStyle;
+        }
+
+        set
+        {
+            if (value == null || _itemFilterService.SelectedFilterStyle == value)
+            {
+                return;
+            }
+
+            _itemFilterService.SelectedFilterStyle = value;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(IsDefaultFilterStyleSelected));
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
+            _ = ApplyFilter();
+        }
+    }
+
     public bool ItemFilterEnabled
     {
         get
@@ -199,6 +239,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.SelectedBaseFilter = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(FilterStyles));
+            NotifyOfPropertyChange(nameof(HasMultipleFilterStyles));
+            NotifyOfPropertyChange(nameof(SelectedFilterStyle));
+            NotifyOfPropertyChange(nameof(IsDefaultFilterStyleSelected));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
             _ = ApplyFilter();
         }
@@ -271,12 +315,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     }
 
     public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
+        || !string.Equals(SelectedFilterStyle, _lastAppliedFilterStyle, StringComparison.Ordinal)
         || !string.Equals(AdditionalFilter ?? string.Empty, _lastAppliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal);
 
     public async Task SaveFilter()
     {
-        await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter);
+        await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, style: SelectedFilterStyle);
         _lastAppliedBaseFilter = SelectedBaseFilter;
+        _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = AdditionalFilter;
         NotifyOfPropertyChange(nameof(CanSaveFilter));
     }

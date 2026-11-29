@@ -136,16 +136,138 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0"
-                                   Margin="0,8,0,4"
-                                   FontSize="20"
-                                   Text="NerverSink Base Filter" />
+                        <StackPanel Grid.Row="0"
+                                    Margin="0,8,0,4"
+                                    Orientation="Horizontal">
+                            <TextBlock FontSize="20"
+                                       Text="NerverSink Base Filter" />
+                            <TextBlock Margin="8,0,0,0"
+                                       VerticalAlignment="Bottom"
+                                       FontSize="14"
+                                       Foreground="#808080"
+                                       Text="{Binding FilterVersion}" />
+                        </StackPanel>
 
-                        <ComboBox Grid.Row="1"
-                                  FontSize="18"
-                                  Cursor="Hand"
-                                  ItemsSource="{Binding BaseFilters}"
-                                  SelectedItem="{Binding SelectedBaseFilter, Mode=TwoWay}" />
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox Grid.Column="0"
+                                      Cursor="Hand"
+                                      FontSize="18"
+                                      ItemsSource="{Binding BaseFilters}"
+                                      SelectedItem="{Binding SelectedBaseFilter, Mode=TwoWay}">
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="{x:Type ComboBoxItem}">
+                                        <Setter Property="MinHeight" Value="36" />
+                                        <Setter Property="Padding" Value="10,6" />
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                                <ComboBox.Template>
+                                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                                        <Grid>
+                                            <ToggleButton Padding="10,4"
+                                                          HorizontalContentAlignment="Stretch"
+                                                          Background="Transparent"
+                                                          BorderBrush="#af8404"
+                                                          BorderThickness="1"
+                                                          Cursor="Hand"
+                                                          Focusable="False"
+                                                          Foreground="#f0d0a8"
+                                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                                <Grid>
+                                                    <TextBlock HorizontalAlignment="Left"
+                                                               VerticalAlignment="Center"
+                                                               FontSize="18"
+                                                               Text="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=ComboBox}}" />
+                                                    <TextBlock HorizontalAlignment="Right"
+                                                               VerticalAlignment="Center"
+                                                               FontSize="12"
+                                                               Text="&#x25BC;" />
+                                                </Grid>
+                                            </ToggleButton>
+                                            <Popup AllowsTransparency="True"
+                                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                                   Placement="Bottom"
+                                                   StaysOpen="False">
+                                                <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                                        Background="#1a1a1a"
+                                                        BorderBrush="#af8404"
+                                                        BorderThickness="1,0,1,1"
+                                                        CornerRadius="0,0,4,4">
+                                                    <ScrollViewer Margin="6" MaxHeight="300">
+                                                        <ItemsPresenter />
+                                                    </ScrollViewer>
+                                                </Border>
+                                            </Popup>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ComboBox.Template>
+                            </ComboBox>
+
+                            <ComboBox Grid.Column="1"
+                                      Margin="8,0,0,0"
+                                      VerticalAlignment="Stretch"
+                                      Cursor="Hand"
+                                      FontSize="18"
+                                      ItemsSource="{Binding FilterStyles}"
+                                      SelectedItem="{Binding SelectedFilterStyle, Mode=TwoWay}"
+                                      ToolTip="Filter style"
+                                      Visibility="{Binding HasMultipleFilterStyles, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="{x:Type ComboBoxItem}">
+                                        <Setter Property="MinHeight" Value="36" />
+                                        <Setter Property="Padding" Value="10,6" />
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                                <ComboBox.Template>
+                                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                                        <Grid>
+                                            <ToggleButton Padding="8,4"
+                                                          Background="Transparent"
+                                                          BorderBrush="#af8404"
+                                                          BorderThickness="1"
+                                                          Content="▼"
+                                                          Cursor="Hand"
+                                                          Focusable="False"
+                                                          FontSize="12"
+                                                          Foreground="#f0d0a8"
+                                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                                <ToggleButton.Style>
+                                                    <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding DataContext.IsDefaultFilterStyleSelected, RelativeSource={RelativeSource AncestorType=ComboBox}}" Value="True">
+                                                                <Setter Property="Opacity" Value="0.5" />
+                                                            </DataTrigger>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="Opacity" Value="1" />
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ToggleButton.Style>
+                                            </ToggleButton>
+                                            <Popup AllowsTransparency="True"
+                                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                                   Placement="Bottom"
+                                                   StaysOpen="False">
+                                                <Border MinWidth="200"
+                                                        Background="#1a1a1a"
+                                                        BorderBrush="#af8404"
+                                                        BorderThickness="2"
+                                                        CornerRadius="4">
+                                                    <ScrollViewer Margin="6" MaxHeight="300">
+                                                        <ItemsPresenter />
+                                                    </ScrollViewer>
+                                                </Border>
+                                            </Popup>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ComboBox.Template>
+                            </ComboBox>
+                        </Grid>
 
                         <Button x:Name="OpenAdditionalFilterEditor"
                                 Grid.Row="2"
