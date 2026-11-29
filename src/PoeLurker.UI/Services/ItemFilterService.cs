@@ -212,6 +212,14 @@ public class ItemFilterService
         ItemFilterEnabled = isEnabled;
     }
 
+    public void ClearPending()
+    {
+        _pendingBaseFilter = null;
+        _pendingFilterStyle = null;
+        _pendingAdditionalFilter = null;
+        _pendingFilterApplied = false;
+    }
+
     public void ApplyPendingTo(Core.Models.Player player)
     {
         if (player == null)

@@ -73,6 +73,11 @@ public class PlayerService : IDisposable
     public bool IsCleared => _isCleared;
 
     /// <summary>
+    /// Gets a value indicating whether the current player change was a manual selection of an existing player.
+    /// </summary>
+    public bool IsManualSelection { get; private set; }
+
+    /// <summary>
     /// Gets the players.
     /// </summary>
     public IEnumerable<Player> Players => _playerBank.Entity.Players;
@@ -105,7 +110,15 @@ public class PlayerService : IDisposable
         Save();
 
         _isCleared = false;
-        PlayerChanged?.Invoke(this, player);
+        IsManualSelection = true;
+        try
+        {
+            PlayerChanged?.Invoke(this, player);
+        }
+        finally
+        {
+            IsManualSelection = false;
+        }
     }
 
     /// <summary>

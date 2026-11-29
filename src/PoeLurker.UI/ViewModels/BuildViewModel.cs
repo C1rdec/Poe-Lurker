@@ -905,7 +905,11 @@ public class BuildViewModel : PoeOverlayBase
     {
         _activePlayer = e;
 
-        if (e != null)
+        if (e == null)
+        {
+            _itemFilterService.ClearPending();
+        }
+        else
         {
             if (string.IsNullOrEmpty(e.BuildPath) && !string.IsNullOrEmpty(_pendingBuildPath))
             {
@@ -914,7 +918,14 @@ public class BuildViewModel : PoeOverlayBase
             }
 
             _pendingBuildPath = null;
-            _itemFilterService.ApplyPendingTo(e);
+            if (_playerService.IsManualSelection)
+            {
+                _itemFilterService.ClearPending();
+            }
+            else
+            {
+                _itemFilterService.ApplyPendingTo(e);
+            }
         }
 
         Execute.OnUIThread(() =>
