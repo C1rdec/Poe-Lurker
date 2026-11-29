@@ -32,6 +32,11 @@ public class SkillTreeInformation
     public string Title { get; set; }
 
     /// <summary>
+    /// Gets or Sets the estimated required character level.
+    /// </summary>
+    public int RequiredLevel { get; set; }
+
+    /// <summary>
     /// Gets the display name.
     /// </summary>
     /// <returns>The display name.</returns>

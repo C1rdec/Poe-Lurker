@@ -381,10 +381,11 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         AdditionalFilterEditorOpen = true;
     }
 
-    public void AddAdditionalFilter()
+    public async Task AddAdditionalFilter()
     {
         AdditionalFilter = AdditionalFilterDraft;
         AdditionalFilterEditorOpen = false;
+        await SaveFilter();
     }
 
     public async Task SaveAdditionalFilterOnShortcut(System.Windows.Input.KeyEventArgs e)
@@ -392,8 +393,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         if (e.Key == System.Windows.Input.Key.S && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Control)
         {
             e.Handled = true;
-            AddAdditionalFilter();
-            await SaveFilter();
+            await AddAdditionalFilter();
         }
     }
 

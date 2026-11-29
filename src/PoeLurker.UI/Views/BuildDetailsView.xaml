@@ -131,9 +131,6 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0"
@@ -325,29 +322,6 @@
                                 </TextBlock>
                             </Grid>
                         </Button>
-
-                        <Button x:Name="SaveFilter"
-                                Grid.Row="4"
-                                Margin="0,12,0,0"
-                                VerticalAlignment="Bottom"
-                                Content="Apply">
-                            <Button.Style>
-                                <Style TargetType="Button"
-                                       BasedOn="{StaticResource {x:Type Button}}">
-                                    <Setter Property="Cursor" Value="Arrow" />
-                                    <Setter Property="Opacity" Value="0.55" />
-                                    <Setter Property="Background" Value="#af8404" />
-                                    <Setter Property="BorderBrush" Value="#af8404" />
-                                    <Setter Property="Foreground" Value="White" />
-                                    <Style.Triggers>
-                                        <Trigger Property="IsEnabled" Value="True">
-                                            <Setter Property="Cursor" Value="Hand" />
-                                            <Setter Property="Opacity" Value="1" />
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
                     </Grid>
 
                     <Grid Visibility="{Binding AdditionalFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -448,13 +422,27 @@
                   HorizontalAlignment="Right"
                   VerticalAlignment="Center"
                   Cursor="Hand"
-                  DisplayMemberPath="DisplayName"
                   FontSize="18"
                   IsEnabled="{Binding IncludePassives}"
                   ItemsSource="{Binding SkillTrees}"
                   SelectedItem="{Binding SelectedSkillTree, Mode=TwoWay}"
                   ToolTip="Passive tree"
                   Visibility="{Binding HasMultipleSkillTrees, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid MinWidth="240">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="1"
+                                   Margin="16,0,0,0"
+                                   Foreground="#af8404"
+                                   Text="{Binding RequiredLevel, StringFormat=Lvl {0}}" />
+                    </Grid>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
             <ComboBox.ItemContainerStyle>
                 <Style TargetType="{x:Type ComboBoxItem}">
                     <Setter Property="MinHeight" Value="36" />

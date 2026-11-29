@@ -213,13 +213,16 @@ public class PathOfBuildingService : HttpServiceBase
                     Url = urlElement?.Value.Trim().Replace("passive-skill-tree", "fullscreen-passive-skill-tree"),
                     Version = element?.Attribute("treeVersion")?.Value.Replace('_', '.'),
                     Title = element?.Attribute("title")?.Value,
+                    RequiredLevel = EstimateRequiredLevel(element),
                 };
 
                 build.SkillTrees.Add(information);
             }
 
-            var activeIndex = GetActiveSpecIndex(treeElement, build.SkillTrees.Count);
-            build.SelectedSkillTree = build.SkillTrees.FirstOrDefault(t => t.Index == activeIndex);
+            var sorted = build.SkillTrees.OrderByDescending(t => t.RequiredLevel).ThenByDescending(t => t.Index).ToList();
+            build.SkillTrees.Clear();
+            build.SkillTrees.AddRange(sorted);
+            build.SelectedSkillTree = build.SkillTrees.FirstOrDefault();
             build.DefaultSkillTree = build.SelectedSkillTree;
         }
 
@@ -298,6 +301,32 @@ public class PathOfBuildingService : HttpServiceBase
         input.CopyTo(decompressor);
 
         return Convert.ToBase64String(output.ToArray());
+    }
+
+    private static int EstimateRequiredLevel(XElement spec)
+    {
+        var nodes = spec?.Attribute("nodes")?.Value;
+        if (string.IsNullOrWhiteSpace(nodes))
+        {
+            return 1;
+        }
+
+        var allocated = nodes.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Length;
+        int questPoints;
+        if (PoeApplicationContext.Poe2)
+        {
+            const int totalQuestPoints = 24;
+            const int campaignEndPoints = 88;
+            questPoints = allocated >= campaignEndPoints
+                ? totalQuestPoints
+                : (int)Math.Round((double)allocated * totalQuestPoints / campaignEndPoints, MidpointRounding.AwayFromZero);
+        }
+        else
+        {
+            questPoints = 22;
+        }
+
+        return Math.Clamp(allocated - questPoints + 1, 1, 100);
     }
 
     private static int GetActiveSpecIndex(XElement treeElement, int specCount)
