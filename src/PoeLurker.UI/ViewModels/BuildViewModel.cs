@@ -681,7 +681,7 @@ public class BuildViewModel : PoeOverlayBase
         NotifyOfPropertyChange(() => IsBuildSelectorVisible);
     }
 
-    private async Task ApplyFilterIfChanged()
+    private async Task ApplyFilterIfChanged(bool force = false)
     {
         var baseFilter = _itemFilterService.SelectedBaseFilter;
         var additionalFilter = _itemFilterService.AdditionalFilter;
@@ -691,7 +691,7 @@ public class BuildViewModel : PoeOverlayBase
         _appliedBaseFilter = baseFilter;
         _appliedAdditionalFilter = additionalFilter;
 
-        if (!changed || !_itemFilterService.ItemFilterEnabled)
+        if (!(changed || force) || !_itemFilterService.ItemFilterEnabled)
         {
             return;
         }
@@ -699,6 +699,7 @@ public class BuildViewModel : PoeOverlayBase
         try
         {
             await _itemFilterService.SaveFilter(baseFilter, additionalFilter);
+            Execute.OnUIThread(() => BuildDetails?.RefreshApplyButton());
         }
         catch (Exception ex) when (ex is HttpRequestException or System.IO.IOException)
         {
@@ -931,7 +932,7 @@ public class BuildViewModel : PoeOverlayBase
             BuildDetails = CreateBuildDetails(_currentBuild);
             WatchBuild(e?.BuildPath);
             NotifyOfPropertyChange(() => HasNoBuildSelected);
-            _ = ApplyFilterIfChanged();
+            _ = ApplyFilterIfChanged(e == null);
             DockingHelper.SetForeground();
         });
     }

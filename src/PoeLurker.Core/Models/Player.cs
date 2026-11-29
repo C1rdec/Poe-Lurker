@@ -45,6 +45,11 @@ public sealed class Player
     public string SelectedFilterStyle { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the Poe Lurker item filter has been applied for this player.
+    /// </summary>
+    public bool HasAppliedItemFilter { get; set; }
+
+    /// <summary>
     /// Gets or sets the additional filter.
     /// </summary>
     public string AdditionalFilter { get; set; }

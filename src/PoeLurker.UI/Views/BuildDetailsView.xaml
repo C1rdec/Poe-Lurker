@@ -131,7 +131,25 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
+
+                        <Button x:Name="ApplyToClient"
+                                Grid.Row="3"
+                                Margin="0,12,0,0"
+                                VerticalAlignment="Bottom"
+                                Content="Apply"
+                                Visibility="{Binding ShowApplyButton, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Button.Style>
+                                <Style TargetType="Button"
+                                       BasedOn="{StaticResource {x:Type Button}}">
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Setter Property="Background" Value="#af8404" />
+                                    <Setter Property="BorderBrush" Value="#af8404" />
+                                    <Setter Property="Foreground" Value="White" />
+                                </Style>
+                            </Button.Style>
+                        </Button>
 
                         <StackPanel Grid.Row="0"
                                     Margin="0,8,0,4"

@@ -1,6 +1,6 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="ItemFilterService.cs" company="Wohs Inc.">
-//     Copyright © Wohs Inc.
+//     Copyright Â© Wohs Inc.
 // </copyright>
 //-----------------------------------------------------------------------
 
@@ -43,6 +43,7 @@ public class ItemFilterService
     private string _pendingBaseFilter;
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
+    private bool _pendingFilterApplied;
     private readonly object _cacheLock = new();
     private readonly Dictionary<string, (DateTimeOffset Timestamp, string Content)> _downloadedFilterCache = new();
     private readonly Dictionary<string, string> _baseFilterUrls = new()
@@ -168,6 +169,42 @@ public class ItemFilterService
         }
     }
 
+    public bool HasAppliedItemFilter
+    {
+        get
+        {
+            var player = _playerService.ActivePlayer;
+            if (player != null)
+            {
+                return player.HasAppliedItemFilter;
+            }
+
+            return _playerService.IsCleared || _pendingFilterApplied;
+        }
+    }
+
+    public void MarkFilterApplied()
+    {
+        var player = _playerService.ActivePlayer;
+        if (player == null)
+        {
+            if (!_playerService.IsCleared)
+            {
+                _pendingFilterApplied = true;
+            }
+
+            return;
+        }
+
+        if (player.HasAppliedItemFilter)
+        {
+            return;
+        }
+
+        player.HasAppliedItemFilter = true;
+        _playerService.Save();
+    }
+
     public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter, SelectedFilterStyle);
 
     public void UpdateItemFilterEnabled(bool isEnabled)
@@ -205,13 +242,20 @@ public class ItemFilterService
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
 
+        if (_pendingFilterApplied)
+        {
+            player.HasAppliedItemFilter = true;
+            _pendingFilterApplied = false;
+            changed = true;
+        }
+
         if (changed)
         {
             _playerService.Save();
         }
     }
 
-    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null)
+    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null, bool markApplied = true)
     {
         var player = _playerService.ActivePlayer;
         if (player == null)
@@ -262,6 +306,11 @@ public class ItemFilterService
         catch
         {
             // Ignore when POE keyboard helper is not available.
+        }
+
+        if (markApplied)
+        {
+            MarkFilterApplied();
         }
     }
 

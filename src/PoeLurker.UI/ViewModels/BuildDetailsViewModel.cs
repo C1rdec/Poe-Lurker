@@ -361,7 +361,21 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _lastAppliedBaseFilter = SelectedBaseFilter;
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = AdditionalFilter;
+        _itemFilterService.MarkFilterApplied();
         NotifyOfPropertyChange(nameof(CanSaveFilter));
+        NotifyOfPropertyChange(nameof(ShowApplyButton));
+    }
+
+    public bool ShowApplyButton => !_itemFilterService.HasAppliedItemFilter;
+
+    public void RefreshApplyButton()
+    {
+        NotifyOfPropertyChange(nameof(ShowApplyButton));
+    }
+
+    public async Task ApplyToClient()
+    {
+        await ApplyFilter();
     }
 
     private async Task ApplyFilter()

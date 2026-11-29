@@ -68,6 +68,11 @@ public class PlayerService : IDisposable
     public Player ActivePlayer => _isCleared ? null : FirstPlayer;
 
     /// <summary>
+    /// Gets a value indicating whether the active player was cleared (New Character option).
+    /// </summary>
+    public bool IsCleared => _isCleared;
+
+    /// <summary>
     /// Gets the players.
     /// </summary>
     public IEnumerable<Player> Players => _playerBank.Entity.Players;
