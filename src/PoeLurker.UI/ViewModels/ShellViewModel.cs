@@ -472,7 +472,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _container.RegisterInstance(typeof(ProcessService), null, _processLurker);
             _container.RegisterInstance(typeof(MouseLurker), null, _mouseLurker);
             _container.RegisterInstance(typeof(ClientLurker), null, _currentLurker);
-            _container.RegisterInstance(typeof(PlayerService), null, _currentCharacterService);
             _container.RegisterInstance(typeof(ClipboardLurker), null, _clipboardLurker);
             _container.RegisterInstance(typeof(DockingHelper), null, _currentDockingHelper);
             _container.RegisterInstance(typeof(PoeKeyboardHelper), null, keyboarHelper);
@@ -579,6 +578,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
 
         _currentCharacterService?.Dispose();
+        _currentCharacterService = null;
 
         if (_processLurker != null)
         {
@@ -615,6 +615,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _currentLurker.AdminRequested += CurrentLurker_AdminRequested;
         _currentLurker.LeagueChanged += CurrentLurker_LeagueChanged;
 
+        _currentCharacterService = new PlayerService(_currentLurker);
+        _container.RegisterInstance(typeof(PlayerService), null, _currentCharacterService);
+        _ = UpdateItemFilterAsync();
+
         if (existingProcess != null)
         {
             Execute.OnUIThread(() => Start(processId));
@@ -648,10 +652,25 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
     }
 
+    private async Task UpdateItemFilterAsync()
+    {
+        try
+        {
+            var itemFilterService = _container.GetInstance<ItemFilterService>();
+            if (itemFilterService.ItemFilterEnabled)
+            {
+                await itemFilterService.UpdateFilterIfNewerAsync(applyInGame: false);
+            }
+        }
+        catch (Exception)
+        {
+        }
+    }
+
     private async void Start(int process)
     {
         var affixServiceTask = AffixService.InitializeAsync();
-        _currentCharacterService = new PlayerService(_currentLurker);
+        _currentCharacterService ??= new PlayerService(_currentLurker);
 
         if (_closing)
         {

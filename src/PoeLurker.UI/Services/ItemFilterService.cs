@@ -310,7 +310,7 @@ public class ItemFilterService
         }
     }
 
-    public async Task<bool> UpdateFilterIfNewerAsync()
+    public async Task<bool> UpdateFilterIfNewerAsync(bool applyInGame = true)
     {
         var url = SelectedBaseFilterUrl;
         if (string.IsNullOrWhiteSpace(url))
@@ -327,12 +327,12 @@ public class ItemFilterService
 
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
-            if (string.IsNullOrEmpty(previousVersion) || previousVersion == FilterVersion)
+            if (previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
             {
                 return false;
             }
 
-            await SaveFilter(SelectedBaseFilter, AdditionalFilter, true, SelectedFilterStyle);
+            await SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, SelectedFilterStyle);
             return true;
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException)
