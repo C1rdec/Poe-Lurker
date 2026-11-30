@@ -10,7 +10,6 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-#pragma warning disable
 public static class Native
 {
     public static bool IsKeyPressed(VirtualKeyStates nVirtKey)

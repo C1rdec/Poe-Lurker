@@ -285,7 +285,7 @@ public class OfferViewModel : Screen, IDisposable
     /// <summary>
     /// Whoes the is.
     /// </summary>
-    public async void RightClick()
+    public async Task RightClick()
     {
         if (Keyboard.IsKeyDown(Key.LeftCtrl))
         {
@@ -338,7 +338,7 @@ public class OfferViewModel : Screen, IDisposable
     /// <summary>
     /// Waits this instance.
     /// </summary>
-    public async void Wait()
+    public async Task Wait()
     {
         _skipMainAction = true;
         Waiting = true;
@@ -348,7 +348,7 @@ public class OfferViewModel : Screen, IDisposable
     /// <summary>
     /// Answers this instance.
     /// </summary>
-    public async void MainAction()
+    public async Task MainAction()
     {
         if (Keyboard.IsKeyDown(Key.LeftAlt) || Keyboard.IsKeyDown(Key.RightAlt))
         {
@@ -423,7 +423,7 @@ public class OfferViewModel : Screen, IDisposable
     /// <summary>
     /// Called when [mouse down].
     /// </summary>
-    public async void OnMouseDown()
+    public async Task OnMouseDown()
     {
         if (_tokenSource != null || Status == OfferStatus.Pending)
         {

@@ -23,12 +23,12 @@ public class BulbMessage
     /// <summary>
     /// Gets or sets the action.
     /// </summary>
-    public Action Action { get; set; }
+    public Func<Task> Action { get; set; }
 
     /// <summary>
     /// Gets or sets the action.
     /// </summary>
-    public Action SubAction { get; set; }
+    public Func<Task> SubAction { get; set; }
 
     /// <summary>
     /// Gets or sets the view.

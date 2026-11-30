@@ -118,7 +118,7 @@ public class CharacterManagerViewModel : Caliburn.Micro.PropertyChangedBase
     /// Removes the specified configuration.
     /// </summary>
     /// <param name="player">The player.</param>
-    public async void Remove(Player player)
+    public async Task Remove(Player player)
     {
         var result = await _showMessage("Are you sure?", $"You are about to delete {player.Name}", MessageDialogStyle.AffirmativeAndNegative);
 

@@ -1,22 +1,35 @@
 image: Visual Studio 2026
 version: 1.1.{build}
 configuration: Release
-before_build:
-- ps: nuget restore
-build:
-  verbosity: minimal
-before_package:
-- pwsh: >-
-    dotnet publish -c Release --self-contained -r win-x64 -o .\publish
+cache:
+- '%USERPROFILE%\.nuget\packages'
+test: off
+build_script:
+- pwsh: |
+    $PSNativeCommandUseErrorActionPreference = $true
+
+    $ErrorActionPreference = 'Stop'
+
+    dotnet restore Lurker.sln -r win-x64
+
+    dotnet build Lurker.sln -c Release --no-restore
+
+    dotnet test Lurker.sln -c Release --no-build --no-restore
+
+    dotnet package list --project Lurker.sln --vulnerable --include-transitive --no-restore
+
+    dotnet package list --project Lurker.sln --deprecated --no-restore
+
+    dotnet publish src/PoeLurker.UI/PoeLurker.UI.csproj -c Release --self-contained -r win-x64 -o .\publish
 
 
-    dotnet tool update -g vpk
+    dotnet tool restore
 
 
     $version = (get-item ".\publish\PoeLurker.exe").VersionInfo | % {("{0}.{1}.{2}" -f $_.ProductMajorPart,$_.ProductMinorPart,$_.ProductBuildPart)}
 
     
-    vpk pack -u PoeLurker -v $($version) -p .\publish --icon .\TrayIcon.ico -e PoeLurker.exe --packTitle "Poe Lurker"
+    dotnet tool run vpk --allow-roll-forward -- pack -u PoeLurker -v $($version) -p .\publish --icon .\TrayIcon.ico -e PoeLurker.exe --packTitle "Poe Lurker"
 after_build:
 - pwsh: Rename-Item -Path ".\Releases\PoeLurker-win-Setup.exe" -NewName "PoeLurkerSetup.exe"
 artifacts:

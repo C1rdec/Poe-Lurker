@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------
 // <copyright file="AppBootstrapper.cs" company="Wohs Inc.">
-//     Copyright © Wohs Inc.
+//     Copyright Â© Wohs Inc.
 // </copyright>
 //-----------------------------------------------------------------------
 
@@ -8,16 +8,17 @@ namespace PoeLurker.UI;
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
+using System.Net.Http;
+using System.Threading;
 using Caliburn.Micro;
-using PoeLurker.Core.Extensions;
+using Microsoft.Extensions.Logging;
+using NLog.Extensions.Logging;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Services;
 using PoeLurker.UI.Helpers;
 using PoeLurker.UI.Services;
 using PoeLurker.UI.ViewModels;
-using Velopack;
 
 /// <summary>
 /// Represents AppBootstrapper.
@@ -29,6 +30,7 @@ public class AppBootstrapper : BootstrapperBase
 
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private SimpleContainer _container;
+    private Mutex _instance;
 
     #endregion
 
@@ -53,6 +55,21 @@ public class AppBootstrapper : BootstrapperBase
     protected override void Configure()
     {
         _container = new SimpleContainer();
+        var httpClient = new HttpClient(new SocketsHttpHandler
+        {
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+        })
+        {
+            Timeout = TimeSpan.FromSeconds(30),
+        };
+        _container.Instance(httpClient);
+        var loggerFactory = LoggerFactory.Create(builder => builder.AddNLog());
+        _container.Instance<ILoggerFactory>(loggerFactory);
+        System.Windows.Application.Current.Exit += (_, _) =>
+        {
+            loggerFactory.Dispose();
+            httpClient.Dispose();
+        };
         _container.Singleton<IWindowManager, WindowManager>();
         _container.Singleton<IEventAggregator, EventAggregator>();
         _container.Singleton<KeyboardHelper, KeyboardHelper>();
@@ -70,7 +87,7 @@ public class AppBootstrapper : BootstrapperBase
         _container.PerRequest<PushHoverService, PushHoverService>();
         _container.Singleton<GithubService, GithubService>();
         _container.Singleton<PathOfBuildingService, PathOfBuildingService>();
-        _container.Singleton<ItemFilterService, ItemFilterService>();
+        _container.Singleton<ItemFilterFiles, ItemFilterFiles>();
 
         _container.Singleton<SettingsViewModel, SettingsViewModel>();
         _container.Singleton<TutorialViewModel, TutorialViewModel>();
@@ -134,16 +151,17 @@ public class AppBootstrapper : BootstrapperBase
     /// <param name="e">The args.</param>
     protected override async void OnStartup(object sender, System.Windows.StartupEventArgs e)
     {
-        VelopackApp.Build().Run();
-
-        var instance = RunningInstance();
-        if (RunningInstance() != null)
+        _instance = new Mutex(false, @"Local\PoeLurker", out var firstInstance);
+        if (!firstInstance)
         {
-            instance.Kill();
+            _instance.Dispose();
+            System.Windows.Application.Current.Shutdown();
+            return;
         }
 
+        System.Windows.Application.Current.Exit += (_, _) => _instance.Dispose();
+
         var settings = _container.GetInstance<SettingsService>();
-        var windowManager = _container.GetInstance<IWindowManager>();
         if (settings.ShowWelcome)
         {
             settings.ShowWelcome = false;
@@ -166,37 +184,6 @@ public class AppBootstrapper : BootstrapperBase
     }
 
     /// <summary>
-    /// Runnings the instance.
-    /// </summary>
-    /// <returns>The other running instance.</returns>
-    public static Process RunningInstance()
-    {
-        var currentProcess = Process.GetCurrentProcess();
-        var processes = Process.GetProcessesByName(currentProcess.ProcessName);
-
-        try
-        {
-            var currentFilePath = currentProcess.GetMainModuleFileName();
-            foreach (var process in processes)
-            {
-                if (process.Id != currentProcess.Id)
-                {
-                    if (process.GetMainModuleFileName() == currentFilePath)
-                    {
-                        return process;
-                    }
-                }
-            }
-        }
-        catch (System.ComponentModel.Win32Exception)
-        {
-            AdminRequestHelper.RequestAdmin();
-        }
-
-        return null;
-    }
-
-    /// <summary>
     /// Handles the UnhandledException event of the CurrentDomain control.
     /// </summary>
     /// <param name="sender">The source of the event.</param>
@@ -204,7 +191,7 @@ public class AppBootstrapper : BootstrapperBase
     private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
     {
         var exception = e.ExceptionObject as Exception;
-        Logger.Error(exception, exception.Message);
+        Logger.Error(exception, exception?.Message ?? "Unhandled application error.");
     }
 
     #endregion

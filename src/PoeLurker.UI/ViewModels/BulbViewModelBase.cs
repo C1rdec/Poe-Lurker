@@ -32,7 +32,7 @@ public abstract class BulbViewModelBase : PoeOverlayBase
     protected static readonly int DefaultBulbHeight = 220;
 
     private INotifyPropertyChanged _actionView;
-    private System.Action _stickyAction;
+    private Func<Task> _stickyAction;
     private INotifyPropertyChanged _stickyActionView;
     private CancellationTokenSource _tokenSource;
 
@@ -97,17 +97,17 @@ public abstract class BulbViewModelBase : PoeOverlayBase
     /// <summary>
     /// Gets the default action.
     /// </summary>
-    protected virtual System.Action DefaultAction => null;
+    protected virtual Func<Task> DefaultAction => null;
 
     /// <summary>
     /// Gets or sets the action.
     /// </summary>
-    protected System.Action Action { get; set; }
+    protected Func<Task> Action { get; set; }
 
     /// <summary>
     /// Gets or sets the sub action.
     /// </summary>
-    protected System.Action SubAction { get; set; }
+    protected Func<Task> SubAction { get; set; }
 
     #endregion
 
@@ -116,16 +116,7 @@ public abstract class BulbViewModelBase : PoeOverlayBase
     /// <summary>
     /// Called when [click].
     /// </summary>
-    public void OnClick()
-    {
-        if (Action == null)
-        {
-            DefaultAction?.Invoke();
-            return;
-        }
-
-        Action.Invoke();
-    }
+    public Task OnClick() => (Action ?? DefaultAction)?.Invoke() ?? Task.CompletedTask;
 
     /// <summary>
     /// Hides this instance.
@@ -196,16 +187,40 @@ public abstract class BulbViewModelBase : PoeOverlayBase
         {
             _tokenSource = new CancellationTokenSource();
             var token = _tokenSource.Token;
-            Task.Run(async () => await Task.Delay(message.DisplayTime)).ContinueWith((t) =>
+            _ = HideAfterDelayAsync(message.DisplayTime, token);
+        }
+    }
+
+    private async Task HideAfterDelayAsync(TimeSpan delay, CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(delay, token);
+            await Execute.OnUIThreadAsync(() =>
             {
-                if (token.IsCancellationRequested)
+                if (!token.IsCancellationRequested)
                 {
-                    return;
+                    Hide();
                 }
 
-                Hide();
+                return Task.CompletedTask;
             });
         }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Warn(ex, "Could not hide the overlay message.");
+        }
+    }
+
+    protected override Task OnDeactivateAsync(bool close, CancellationToken token)
+    {
+        _tokenSource?.Cancel();
+        _tokenSource?.Dispose();
+        _tokenSource = null;
+        return base.OnDeactivateAsync(close, token);
     }
 
     #endregion

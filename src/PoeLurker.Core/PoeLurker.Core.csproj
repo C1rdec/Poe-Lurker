@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="PoeLurker.Core.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Assets\ItemAlert.mp3" />
     <None Remove="Assets\JoinHideout.mp3" />
     <None Remove="Assets\TradeAlert.mp3" />

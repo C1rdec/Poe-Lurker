@@ -29,7 +29,7 @@ public class BuildViewModel : PoeOverlayBase
 {
     #region Fields
 
-    private readonly Task _currentTask;
+    private readonly HttpClient _httpClient;
     private bool _isOpen;
     private bool _isPinned;
     private DateTime _lastBuildRefresh = DateTime.UtcNow;
@@ -48,15 +48,13 @@ public class BuildViewModel : PoeOverlayBase
     private bool _includePassives = true;
     private bool _includeSkills = true;
     private readonly SettingsViewModel _settings;
-    private readonly GithubService _githubService;
     private readonly PathOfBuildingService _pathOfBuildingService;
     private readonly ItemFilterService _itemFilterService;
     private readonly MouseLurker _mouseLurker;
     private bool _isSkillTreeOpen;
     private bool _isSelectorOpen;
     private string _pendingBuildPath;
-    private System.IO.FileSystemWatcher _buildWatcher;
-    private System.Threading.Timer _buildWatcherTimer;
+    private readonly BuildFileWatcher _buildWatcher;
 
     #endregion
 
@@ -72,7 +70,6 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="buildService">The build service.</param>
     /// <param name="playerService">The player service.</param>
     /// <param name="settingsViewModel">The settings view model.</param>
-    /// <param name="githubService">The github service.</param>
     /// <param name="mouseLurker">The mouse lurker.</param>
     /// <param name="pathOfBuildingService">The path of building service.</param>
     public BuildViewModel(
@@ -82,10 +79,11 @@ public class BuildViewModel : PoeOverlayBase
         BuildService buildService, 
         PlayerService playerService, 
         SettingsViewModel settingsViewModel, 
-        GithubService githubService, 
         MouseLurker mouseLurker, 
         PathOfBuildingService pathOfBuildingService,
-        ItemFilterService itemFilterService)
+        ItemFilterService itemFilterService,
+        IEventAggregator eventAggregator,
+        HttpClient httpClient)
         : base(dockingHelper, processLurker, settingsService)
     {
         _pathOfBuildingService = pathOfBuildingService;
@@ -93,10 +91,11 @@ public class BuildViewModel : PoeOverlayBase
         _settings = settingsViewModel;
         _playerService = playerService;
         _buildService = buildService;
-        _githubService = githubService;
         _activePlayer = playerService.FirstPlayer;
         _skillTimelineEnabled = SettingsService.TimelineEnabled;
-        _eventAggregator = IoC.Get<IEventAggregator>();
+        _eventAggregator = eventAggregator;
+        _httpClient = httpClient;
+        _buildWatcher = new BuildFileWatcher(RefreshWatchedBuild);
 
         Skills = [];
         UniqueItems = [];
@@ -116,7 +115,7 @@ public class BuildViewModel : PoeOverlayBase
             NotifyOfPropertyChange(nameof(HasNoBuilds));
             NotifyOfPropertyChange(nameof(HasNoBuildSelected));
         };
-        WatchBuild(_activePlayer?.BuildPath);
+        _buildWatcher.Watch(_activePlayer?.BuildPath);
 
         var launchPath = _activePlayer?.BuildPath;
         if (!string.IsNullOrEmpty(launchPath))
@@ -131,7 +130,7 @@ public class BuildViewModel : PoeOverlayBase
         }
         if (!string.IsNullOrEmpty(launchPath) && System.IO.File.Exists(launchPath))
         {
-            Task.Run(() => RefreshWatchedBuild(launchPath));
+            QueueBackgroundWork(() => RefreshWatchedBuild(launchPath));
         }
 
         BuildDetails ??= CreateBuildDetails(null);
@@ -404,7 +403,7 @@ public class BuildViewModel : PoeOverlayBase
         if (build == null)
         {
             ShowBuildSelector();
-            WatchBuild(null);
+            _buildWatcher.Watch(null);
             return;
         }
 
@@ -441,7 +440,7 @@ public class BuildViewModel : PoeOverlayBase
             _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
         });
 
-        WatchBuild(build.FilePath);
+        _buildWatcher.Watch(build.FilePath);
         BuildDetails = CreateBuildDetails(build);
     }
 
@@ -463,55 +462,6 @@ public class BuildViewModel : PoeOverlayBase
                 },
                 TaskScheduler.Default);
         }
-    }
-
-    private void WatchBuild(string buildPath)
-    {
-        StopWatchingBuild();
-
-        if (string.IsNullOrEmpty(buildPath) || !System.IO.File.Exists(buildPath))
-        {
-            return;
-        }
-
-        try
-        {
-            var watcher = new System.IO.FileSystemWatcher(System.IO.Path.GetDirectoryName(buildPath), System.IO.Path.GetFileName(buildPath))
-            {
-                NotifyFilter = System.IO.NotifyFilters.LastWrite | System.IO.NotifyFilters.Size | System.IO.NotifyFilters.FileName,
-            };
-
-            watcher.Changed += BuildWatcher_Changed;
-            watcher.Created += BuildWatcher_Changed;
-            watcher.Renamed += BuildWatcher_Changed;
-            watcher.EnableRaisingEvents = true;
-            _buildWatcher = watcher;
-        }
-        catch (Exception ex) when (ex is ArgumentException or System.IO.IOException)
-        {
-        }
-    }
-
-    private void StopWatchingBuild()
-    {
-        if (_buildWatcher != null)
-        {
-            _buildWatcher.Changed -= BuildWatcher_Changed;
-            _buildWatcher.Created -= BuildWatcher_Changed;
-            _buildWatcher.Renamed -= BuildWatcher_Changed;
-            _buildWatcher.Dispose();
-            _buildWatcher = null;
-        }
-
-        _buildWatcherTimer?.Dispose();
-        _buildWatcherTimer = null;
-    }
-
-    private void BuildWatcher_Changed(object sender, System.IO.FileSystemEventArgs e)
-    {
-        // Debounce: Path of Building can raise several events per save.
-        _buildWatcherTimer?.Dispose();
-        _buildWatcherTimer = new System.Threading.Timer(_ => RefreshWatchedBuild(e.FullPath), null, 500, System.Threading.Timeout.Infinite);
     }
 
     private void RefreshWatchedBuild(string path)
@@ -548,26 +498,18 @@ public class BuildViewModel : PoeOverlayBase
     /// <summary>
     /// Imports this instance.
     /// </summary>
-    public async void Import()
+    public async Task Import()
     {
         try
         {
-            if (_currentTask != null)
-            {
-                await _currentTask;
-            }
-
             var text = ClipboardHelper.GetClipboardText();
             if (Uri.TryCreate(text, UriKind.Absolute, out var url))
             {
                 var rawUri = new Uri($"https://pastebin.com/raw{url.AbsolutePath}");
-                using var client = new HttpClient();
-                var request = new HttpRequestMessage(HttpMethod.Get, rawUri);
-                var response = await client.SendAsync(request);
-                text = await response.Content.ReadAsStringAsync();
+                text = await _httpClient.GetStringAsync(rawUri);
             }
 
-            if (await Initialize(text, true))
+            if (await Initialize(text))
             {
                 var selectedSKill = Skills.FirstOrDefault(s => s.Selected);
                 if (selectedSKill != null)
@@ -577,8 +519,9 @@ public class BuildViewModel : PoeOverlayBase
                 }
             }
         }
-        catch
+        catch (Exception ex)
         {
+            NLog.LogManager.GetCurrentClassLogger().Warn(ex, "Could not import the build.");
         }
     }
 
@@ -602,11 +545,10 @@ public class BuildViewModel : PoeOverlayBase
     /// Initializes the specified build value.
     /// </summary>
     /// <param name="buildValue">The build value.</param>
-    /// <param name="findMainSkill">if set to <c>true</c> [find main skill].</param>
     /// <returns>
     /// Representing the asynchronous operation.
     /// </returns>
-    public async Task<bool> Initialize(string buildValue, bool findMainSkill)
+    public async Task<bool> Initialize(string buildValue)
     {
         if (string.IsNullOrEmpty(buildValue))
         {
@@ -808,7 +750,7 @@ public class BuildViewModel : PoeOverlayBase
         _mouseLurker.MouseLeftButtonUp += MouseLurker_MouseLeftButtonUp;
         BuildSelector.BuildSelected += BuildSelector_BuildSelected;
         _playerService.PlayerChanged += PlayerService_PlayerChanged;
-        WatchBuild(_activePlayer?.BuildPath);
+        _buildWatcher.Watch(_activePlayer?.BuildPath);
         if (View != null)
         {
             View.Deactivated += View_Deactivated;
@@ -841,9 +783,17 @@ public class BuildViewModel : PoeOverlayBase
         _mouseLurker.MouseLeftButtonUp -= MouseLurker_MouseLeftButtonUp;
         _playerService.PlayerChanged -= PlayerService_PlayerChanged;
         BuildSelector.BuildSelected -= BuildSelector_BuildSelected;
-        StopWatchingBuild();
+        _buildWatcher.Dispose();
 
-        View.Deactivated -= View_Deactivated;
+        if (View != null)
+        {
+            View.Deactivated -= View_Deactivated;
+        }
+
+        if (close)
+        {
+            ActivePlayer.Dispose();
+        }
 
         return base.OnDeactivateAsync(close, token);
     }
@@ -871,6 +821,7 @@ public class BuildViewModel : PoeOverlayBase
     protected override void OnViewLoaded(object view)
     {
         base.OnViewLoaded(view);
+        View.Deactivated -= View_Deactivated;
         View.Deactivated += View_Deactivated;
     }
 
@@ -937,11 +888,11 @@ public class BuildViewModel : PoeOverlayBase
                 _currentBuild.FilePath = e.BuildPath;
                 ApplyPlayerSkillTree(_currentBuild);
                 var build = _currentBuild;
-                Task.Run(() => _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills));
+                QueueBackgroundWork(() => _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills));
             }
 
             BuildDetails = CreateBuildDetails(_currentBuild);
-            WatchBuild(e?.BuildPath);
+            _buildWatcher.Watch(e?.BuildPath);
             NotifyOfPropertyChange(() => HasNoBuildSelected);
             _ = ApplyFilterIfChanged(e == null);
             DockingHelper.SetForeground();

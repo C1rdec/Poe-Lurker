@@ -103,7 +103,7 @@ public class Gem : WikiItem
     private void SetLocation()
     {
         var webPage = new HtmlWeb();
-        HtmlDocument document = default;
+        HtmlDocument document;
         try
         {
             document = webPage.Load(WikiHelper.CreateItemUri(Name));

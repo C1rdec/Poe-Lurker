@@ -36,8 +36,8 @@ public class UniqueItemViewModel : WikiItemBaseViewModel
     /// </summary>
     /// <param name="item">The item.</param>
     /// <param name="onClick">The onclick call back.</param>
-    public UniqueItemViewModel(UniqueItem item, Action<UniqueItem> onClick)
-        : this(item, false)
+    public UniqueItemViewModel(UniqueItem item, Action<UniqueItem> onClick, Func<string> getLeague)
+        : this(item, false, null, getLeague)
     {
         _onClick = onClick;
     }
@@ -47,12 +47,12 @@ public class UniqueItemViewModel : WikiItemBaseViewModel
     /// </summary>
     /// <param name="item">The item.</param>
     /// <param name="selectable">if set to <c>true</c> [selectable].</param>
-    public UniqueItemViewModel(UniqueItem item, bool selectable)
-        : base(item)
+    public UniqueItemViewModel(UniqueItem item, bool selectable, IEventAggregator eventAggregator, Func<string> getLeague)
+        : base(item, getLeague)
     {
         _selectable = selectable;
         _item = item;
-        _eventAggregator = IoC.Get<IEventAggregator>();
+        _eventAggregator = eventAggregator;
     }
 
     #endregion

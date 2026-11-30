@@ -7,12 +7,11 @@
 namespace PoeLurker.UI.Helpers;
 
 using System.Threading.Tasks;
-using PoeLurker.Core;
+using Microsoft.Extensions.Logging;
 using PoeLurker.Core.Services;
 using Velopack;
 using Velopack.Sources;
 
-//using Squirrel;
 
 /// <summary>
 /// Represents the update manager.
@@ -25,8 +24,8 @@ public class PoeLurkerUpdateManager
 
     private readonly UpdateManager _updateManager = new(new GithubSource(PoeLukerGithubUrl, string.Empty, false));
     private readonly SettingsService _settingsService;
-    private readonly ClipboardLurker _clipboardLurker;
-    private readonly ClientLurker _clientLurker;
+    private readonly ILogger<PoeLurkerUpdateManager> _logger;
+    private readonly SemaphoreSlim _updateGate = new(1);
 
     #endregion
 
@@ -36,13 +35,10 @@ public class PoeLurkerUpdateManager
     /// Initializes a new instance of the <see cref="UpdateManager" /> class.
     /// </summary>
     /// <param name="settingsService">The settings service.</param>
-    /// <param name="clipboardLurker">The clipboard lurker.</param>
-    /// <param name="clientLurker">The client lurker.</param>
-    public PoeLurkerUpdateManager(SettingsService settingsService, ClipboardLurker clipboardLurker, ClientLurker clientLurker)
+    public PoeLurkerUpdateManager(SettingsService settingsService, ILoggerFactory loggerFactory)
     {
-        _clipboardLurker = clipboardLurker;
-        _clientLurker = clientLurker;
         _settingsService = settingsService;
+        _logger = loggerFactory.CreateLogger<PoeLurkerUpdateManager>();
     }
 
     #endregion
@@ -54,29 +50,36 @@ public class PoeLurkerUpdateManager
     /// </summary>
     /// <param name="progress">Optional download progress callback (0-100).</param>
     /// <returns>The task awaiter.</returns>
-    public async Task Update(System.Action<int> progress = null)
+    public async Task Update(Action<int> progress = null, Action beforeRestart = null)
     {
-        _settingsService.FirstLaunch = true;
-        _settingsService.Save();
-
-        if (_clipboardLurker != null)
-        {
-            _clipboardLurker.Dispose();
-        }
-
-        if (_clientLurker != null)
-        {
-            _clientLurker.Dispose();
-        }
-
-        var newVersion = await _updateManager.CheckForUpdatesAsync();
-        if (newVersion == null)
+        if (!await _updateGate.WaitAsync(0))
         {
             return;
         }
 
-        await _updateManager.DownloadUpdatesAsync(newVersion, progress);
-        _updateManager.ApplyUpdatesAndRestart(newVersion);
+        try
+        {
+            var newVersion = await _updateManager.CheckForUpdatesAsync();
+            if (newVersion == null)
+            {
+                return;
+            }
+
+            await _updateManager.DownloadUpdatesAsync(newVersion, progress);
+            _settingsService.FirstLaunch = true;
+            _settingsService.Save(false);
+            beforeRestart?.Invoke();
+            _updateManager.ApplyUpdatesAndRestart(newVersion);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not apply the application update.");
+            throw;
+        }
+        finally
+        {
+            _updateGate.Release();
+        }
     }
 
     /// <summary>
@@ -96,8 +99,9 @@ public class PoeLurkerUpdateManager
 
             return newVersion != null;
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.LogWarning(ex, "Could not check for updates.");
             return false;
         }
 #pragma warning restore CS0162

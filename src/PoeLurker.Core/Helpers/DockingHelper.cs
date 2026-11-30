@@ -34,8 +34,7 @@ public class DockingHelper : IDisposable
     private static readonly int DefaultExpBarHeight = 24;
     private static readonly int DefaultHeight = 1080;
 
-    private readonly uint _windowProcessId;
-    private readonly uint _windowOwnerId;
+    // Keep the native callback rooted for the lifetime of the hook.
     private readonly WinEventDelegate _winEventDelegate;
 
     private readonly Process _myProcess;
@@ -45,7 +44,6 @@ public class DockingHelper : IDisposable
     private readonly IntPtr _windowHandle;
     private IntPtr _currentWindowStyle;
     private readonly Process _process;
-    private readonly ClientLurker _clientLurker;
 
     #endregion
 
@@ -56,10 +54,9 @@ public class DockingHelper : IDisposable
     /// </summary>
     /// <param name="processId">The process identifier.</param>
     /// <param name="settingsService">The settings service.</param>
-    public DockingHelper(int processId, SettingsService settingsService, ClientLurker clientLurker)
+    public DockingHelper(int processId, SettingsService settingsService)
     {
         _process = Process.GetProcessById(processId);
-        _clientLurker = clientLurker;
 
         if (_process != null)
         {
@@ -68,16 +65,11 @@ public class DockingHelper : IDisposable
             _settingsService = settingsService;
             _windowHandle = _process.GetWindowHandle();
 
-            _windowOwnerId = GetWindowThreadProcessId(_windowHandle, out _windowProcessId);
+            var windowOwnerId = GetWindowThreadProcessId(_windowHandle, out var windowProcessId);
             _winEventDelegate = WhenWindowMoveStartsOrEnds;
-            _hook = SetWinEventHook(0, MoveEnd, _windowHandle, _winEventDelegate, _windowProcessId, _windowOwnerId, 0);
+            _hook = SetWinEventHook(0, MoveEnd, _windowHandle, _winEventDelegate, windowProcessId, windowOwnerId, 0);
             WindowInformation = GetWindowInformation();
-            WatchForegound();
-
-            /*if (settingsService.VulkanRenderer)
-            {
-                this.RemoveWindowBorder();
-            }*/
+            _ = WatchForegroundAsync(_tokenSource.Token);
         }
     }
 
@@ -162,20 +154,6 @@ public class DockingHelper : IDisposable
         }
     }
 
-    private void ClientLurker_Poe2(object sender, bool e)
-    {
-        InvokeWindowMove();
-    }
-
-    /// <summary>
-    /// Removes the window border.
-    /// </summary>
-    private void RemoveWindowBorder()
-    {
-        // Native.SetWindowLongPtr(new HandleRef(this, this._windowHandle), -16, (IntPtr)0x10000000);
-        Native.SetWindowLong(_windowHandle, -16, 0x10000000);
-    }
-
     /// <summary>
     /// Whens the window move starts or ends.
     /// </summary>
@@ -210,9 +188,8 @@ public class DockingHelper : IDisposable
     /// <summary>
     /// Watches the foregound.
     /// </summary>
-    private async void WatchForegound()
+    private async Task WatchForegroundAsync(CancellationToken token)
     {
-        var token = _tokenSource.Token;
         while (true)
         {
             try
@@ -262,10 +239,24 @@ public class DockingHelper : IDisposable
                     }
                 }
 
-                await Task.Delay(500);
             }
-            catch
+            catch (Exception ex)
             {
+                if (token.IsCancellationRequested)
+                {
+                    return;
+                }
+
+                NLog.LogManager.GetCurrentClassLogger().Warn(ex, "Could not refresh game window state.");
+            }
+
+            try
+            {
+                await Task.Delay(500, token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                return;
             }
         }
     }

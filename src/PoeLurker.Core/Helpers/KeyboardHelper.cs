@@ -56,25 +56,28 @@ public class KeyboardHelper
     /// Waits for next key asynchronous.
     /// </summary>
     /// <returns>The next key press.</returns>
-    public Task<Winook.KeyboardMessageEventArgs> WaitForNextKeyAsync()
+    public async Task<Winook.KeyboardMessageEventArgs> WaitForNextKeyAsync(CancellationToken token = default)
     {
-        var taskCompletionSource = new TaskCompletionSource<Winook.KeyboardMessageEventArgs>();
-
-        var hook = new Winook.KeyboardHook(Environment.ProcessId);
-        void handler(object s, Winook.KeyboardMessageEventArgs e)
+        var completion = new TaskCompletionSource<Winook.KeyboardMessageEventArgs>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var hook = new Winook.KeyboardHook(Environment.ProcessId);
+        void Handler(object sender, Winook.KeyboardMessageEventArgs e)
         {
             if (e.Direction == Winook.KeyDirection.Up)
             {
-                taskCompletionSource.SetResult(e);
-                hook.MessageReceived -= handler;
-                hook.Dispose();
+                completion.TrySetResult(e);
             }
         }
 
-        hook.MessageReceived += handler;
-        hook.InstallAsync().Wait();
-
-        return taskCompletionSource.Task;
+        hook.MessageReceived += Handler;
+        try
+        {
+            await hook.InstallAsync();
+            return await completion.Task.WaitAsync(token);
+        }
+        finally
+        {
+            hook.MessageReceived -= Handler;
+        }
     }
 
     /// <summary>

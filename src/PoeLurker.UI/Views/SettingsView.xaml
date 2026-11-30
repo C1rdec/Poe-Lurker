@@ -7,6 +7,7 @@
                       xmlns:colorpicker="clr-namespace:ColorPicker;assembly=ColorPicker"
                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                       xmlns:local="clr-namespace:PoeLurker.UI"
+                      xmlns:views="clr-namespace:PoeLurker.UI.Views"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       Width="800"
                       Height="450"
@@ -120,106 +121,7 @@
                 </Grid>
             </TabItem>-->
             <TabItem Width="175" Header="Message">
-                <StackPanel>
-                    <Label Content="Message" Style="{DynamicResource LabelHeaderStyle}" />
-                    <StackPanel Margin="0,0,30,0"
-                                HorizontalAlignment="Right"
-                                Orientation="Horizontal">
-                        <Button cal:Message.Attach="[Event Click] = [Action InsertItemNameToken]"
-                                Content="Item Name"
-                                Focusable="False"
-                                Style="{DynamicResource Tag}" />
-                        <Button Margin="4,0,0,0"
-                                cal:Message.Attach="[Event Click] = [Action InsertBuyerNameToken]"
-                                Content="Buyer Name"
-                                Focusable="False"
-                                Style="{DynamicResource Tag}" />
-                        <Button Margin="4,0,0,0"
-                                cal:Message.Attach="[Event Click] = [Action InsertPriceToken]"
-                                Content="Price"
-                                Focusable="False"
-                                Style="{DynamicResource Tag}" />
-                        <Button Margin="4,0,0,0"
-                                cal:Message.Attach="[Event Click] = [Action InsertLocationToken]"
-                                Content="Location"
-                                Focusable="False"
-                                Style="{DynamicResource Tag}" />
-                    </StackPanel>
-                    <StackPanel Margin="30,0,30,0">
-                        <StackPanel.Resources>
-                            <Style TargetType="{x:Type Controls:MetroHeader}">
-                                <Setter Property="Margin" Value="0,15,0,0" />
-                            </Style>
-                        </StackPanel.Resources>
-                        <Controls:MetroHeader Header="Busy">
-                            <Controls:MetroHeader.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock Margin="2,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="18"
-                                                   Text="{Binding}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </Controls:MetroHeader.HeaderTemplate>
-                            <TextBox x:Name="BusyMessage"
-                                     BorderThickness="0,0,0,1"
-                                     Text="{Binding BusyMessage, UpdateSourceTrigger=PropertyChanged}" />
-                        </Controls:MetroHeader>
-                        <Controls:MetroHeader Header="Still Interested">
-                            <Controls:MetroHeader.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock Margin="2,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="18"
-                                                   Text="{Binding}" />
-                                        <TextBlock Margin="4,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="12"
-                                                   Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                                   Text="(Ctrl + Shift)" />
-
-                                    </StackPanel>
-                                </DataTemplate>
-                            </Controls:MetroHeader.HeaderTemplate>
-                            <TextBox BorderThickness="0,0,0,1" Text="{Binding StillInterestedMessage, UpdateSourceTrigger=PropertyChanged}" />
-                        </Controls:MetroHeader>
-                        <Controls:MetroHeader Header="Sold">
-                            <Controls:MetroHeader.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock Margin="2,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="18"
-                                                   Text="{Binding}" />
-                                        <TextBlock Margin="4,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="12"
-                                                   Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                                   Text="(Ctrl)" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </Controls:MetroHeader.HeaderTemplate>
-                            <TextBox BorderThickness="0,0,0,1" Text="{Binding SoldMessage, UpdateSourceTrigger=PropertyChanged}" />
-                        </Controls:MetroHeader>
-                        <Controls:MetroHeader Header="Thank you">
-                            <Controls:MetroHeader.HeaderTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock Margin="2,0,0,0"
-                                                   VerticalAlignment="Center"
-                                                   FontSize="18"
-                                                   Text="{Binding}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </Controls:MetroHeader.HeaderTemplate>
-                            <TextBox Controls:TextBoxHelper.Watermark="No whisper"
-                                     BorderThickness="0,0,0,1"
-                                     Text="{Binding ThankYouMessage, UpdateSourceTrigger=PropertyChanged}" />
-                        </Controls:MetroHeader>
-                    </StackPanel>
-                </StackPanel>
+                <views:SettingsMessageView />
             </TabItem>
             <TabItem Header="Notification">
                 <Grid Margin="30,0,30,0">

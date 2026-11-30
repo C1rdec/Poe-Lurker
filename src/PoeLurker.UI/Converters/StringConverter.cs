@@ -60,9 +60,9 @@ public class StringConverter : MarkupExtension, IValueConverter
     /// </returns>
     public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        var myType = (string)parameter;
-        var type = (string)value;
-        return myType == type ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+        return value is string actual && parameter is string expected && actual == expected
+            ? System.Windows.Visibility.Visible
+            : System.Windows.Visibility.Collapsed;
     }
 
     /// <summary>
@@ -75,10 +75,9 @@ public class StringConverter : MarkupExtension, IValueConverter
     /// <returns>
     /// A converted value. If the method returns null, the valid null value is used.
     /// </returns>
-    /// <exception cref="System.NotImplementedException">Not implemented.</exception>
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        throw new NotImplementedException();
+        return Binding.DoNothing;
     }
 
     #endregion

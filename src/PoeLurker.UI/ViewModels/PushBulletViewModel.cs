@@ -159,7 +159,7 @@ public class PushBulletViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Login to Pushbullet.
     /// </summary>
-    public async void Login()
+    public async Task Login()
     {
         await _service.Login();
         if (_service.Connected)
@@ -181,7 +181,7 @@ public class PushBulletViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Send a Test.
     /// </summary>
-    public async void Test()
+    public async Task Test()
     {
         await _service.SendTestAsync();
     }
@@ -204,7 +204,7 @@ public class PushBulletViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Sets the available devices.
     /// </summary>
-    public async void GetDevices()
+    public async Task GetDevices()
     {
         Devices.Clear();
         if (!_service.Connected)

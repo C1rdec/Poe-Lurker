@@ -16,7 +16,9 @@ public class SettingsService
 {
     #region Fields
 
-    private readonly SettingsFile _settings;
+    private readonly Settings _settings;
+    private readonly Action _persist;
+    private readonly object _saveLock = new();
 
     #endregion
 
@@ -27,12 +29,26 @@ public class SettingsService
     /// </summary>
     public SettingsService()
     {
-        _settings = new SettingsFile();
-        _settings.Initialize();
+        var file = new SettingsFile();
+        file.Initialize();
+        _settings = file.Entity;
+        _persist = () => file.Save();
+        EnsureUserId();
+    }
 
-        if (string.IsNullOrEmpty(_settings.Entity.UserId))
+    internal SettingsService(Settings settings, Action persist)
+    {
+        _settings = settings;
+        _persist = persist;
+        EnsureUserId();
+    }
+
+    private void EnsureUserId()
+    {
+
+        if (string.IsNullOrEmpty(_settings.UserId))
         {
-            _settings.Entity.UserId = Guid.NewGuid().ToString();
+            _settings.UserId = Guid.NewGuid().ToString();
             Save();
         }
     }
@@ -53,7 +69,7 @@ public class SettingsService
     /// <summary>
     /// Gets the user identifier.
     /// </summary>
-    public string UserId => _settings.Entity.UserId;
+    public string UserId => _settings.UserId;
 
     /// <summary>
     /// Gets or sets the busy message.
@@ -62,12 +78,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.BusyMessage;
+            return _settings.BusyMessage;
         }
 
         set
         {
-            _settings.Entity.BusyMessage = value;
+            _settings.BusyMessage = value;
         }
     }
 
@@ -78,12 +94,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.SoldMessage;
+            return _settings.SoldMessage;
         }
 
         set
         {
-            _settings.Entity.SoldMessage = value;
+            _settings.SoldMessage = value;
         }
     }
 
@@ -94,12 +110,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ThankYouMessage;
+            return _settings.ThankYouMessage;
         }
 
         set
         {
-            _settings.Entity.ThankYouMessage = value;
+            _settings.ThankYouMessage = value;
         }
     }
 
@@ -110,12 +126,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.FirstLaunch;
+            return _settings.FirstLaunch;
         }
 
         set
         {
-            _settings.Entity.FirstLaunch = value;
+            _settings.FirstLaunch = value;
         }
     }
 
@@ -126,12 +142,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ShowWelcome;
+            return _settings.ShowWelcome;
         }
 
         set
         {
-            _settings.Entity.ShowWelcome = value;
+            _settings.ShowWelcome = value;
         }
     }
 
@@ -142,12 +158,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.StillInterestedMessage;
+            return _settings.StillInterestedMessage;
         }
 
         set
         {
-            _settings.Entity.StillInterestedMessage = value;
+            _settings.StillInterestedMessage = value;
         }
     }
 
@@ -158,12 +174,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.IncomingTradeEnabled;
+            return _settings.IncomingTradeEnabled;
         }
 
         set
         {
-            _settings.Entity.IncomingTradeEnabled = value;
+            _settings.IncomingTradeEnabled = value;
         }
     }
 
@@ -174,12 +190,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.OutgoingTradeEnabled;
+            return _settings.OutgoingTradeEnabled;
         }
 
         set
         {
-            _settings.Entity.OutgoingTradeEnabled = value;
+            _settings.OutgoingTradeEnabled = value;
         }
     }
 
@@ -190,12 +206,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.SearchEnabled;
+            return _settings.SearchEnabled;
         }
 
         set
         {
-            _settings.Entity.SearchEnabled = value;
+            _settings.SearchEnabled = value;
         }
     }
 
@@ -206,12 +222,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.MapEnabled;
+            return _settings.MapEnabled;
         }
 
         set
         {
-            _settings.Entity.MapEnabled = value;
+            _settings.MapEnabled = value;
         }
     }
 
@@ -222,12 +238,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.DebugEnabled;
+            return _settings.DebugEnabled;
         }
 
         set
         {
-            _settings.Entity.DebugEnabled = value;
+            _settings.DebugEnabled = value;
         }
     }
 
@@ -238,12 +254,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.AlertEnabled;
+            return _settings.AlertEnabled;
         }
 
         set
         {
-            _settings.Entity.AlertEnabled = value;
+            _settings.AlertEnabled = value;
         }
     }
 
@@ -251,12 +267,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.PoeTrade;
+            return _settings.PoeTrade;
         }
 
         set
         {
-            _settings.Entity.PoeTrade = value;
+            _settings.PoeTrade = value;
         }
     }
 
@@ -264,12 +280,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.CentredUI;
+            return _settings.CentredUI;
         }
 
         set
         {
-            _settings.Entity.CentredUI = value;
+            _settings.CentredUI = value;
         }
     }
 
@@ -280,12 +296,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ItemAlertEnabled;
+            return _settings.ItemAlertEnabled;
         }
 
         set
         {
-            _settings.Entity.ItemAlertEnabled = value;
+            _settings.ItemAlertEnabled = value;
         }
     }
 
@@ -296,12 +312,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.JoinHideoutEnabled;
+            return _settings.JoinHideoutEnabled;
         }
 
         set
         {
-            _settings.Entity.JoinHideoutEnabled = value;
+            _settings.JoinHideoutEnabled = value;
         }
     }
 
@@ -312,12 +328,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ToolTipEnabled;
+            return _settings.ToolTipEnabled;
         }
 
         set
         {
-            _settings.Entity.ToolTipEnabled = value;
+            _settings.ToolTipEnabled = value;
         }
     }
 
@@ -328,12 +344,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ClipboardEnabled;
+            return _settings.ClipboardEnabled;
         }
 
         set
         {
-            _settings.Entity.ClipboardEnabled = value;
+            _settings.ClipboardEnabled = value;
         }
     }
 
@@ -344,12 +360,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.AutoKickEnabled;
+            return _settings.AutoKickEnabled;
         }
 
         set
         {
-            _settings.Entity.AutoKickEnabled = value;
+            _settings.AutoKickEnabled = value;
         }
     }
 
@@ -360,12 +376,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.AutoWhisperEnabled;
+            return _settings.AutoWhisperEnabled;
         }
 
         set
         {
-            _settings.Entity.AutoWhisperEnabled = value;
+            _settings.AutoWhisperEnabled = value;
         }
     }
 
@@ -376,12 +392,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.DashboardEnabled;
+            return _settings.DashboardEnabled;
         }
 
         set
         {
-            _settings.Entity.DashboardEnabled = value;
+            _settings.DashboardEnabled = value;
         }
     }
 
@@ -392,12 +408,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.AlertVolume;
+            return _settings.AlertVolume;
         }
 
         set
         {
-            _settings.Entity.AlertVolume = value;
+            _settings.AlertVolume = value;
         }
     }
 
@@ -408,12 +424,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ItemAlertVolume;
+            return _settings.ItemAlertVolume;
         }
 
         set
         {
-            _settings.Entity.ItemAlertVolume = value;
+            _settings.ItemAlertVolume = value;
         }
     }
 
@@ -424,12 +440,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.JoinHideoutVolume;
+            return _settings.JoinHideoutVolume;
         }
 
         set
         {
-            _settings.Entity.JoinHideoutVolume = value;
+            _settings.JoinHideoutVolume = value;
         }
     }
 
@@ -440,12 +456,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ToolTipDelay;
+            return _settings.ToolTipDelay;
         }
 
         set
         {
-            _settings.Entity.ToolTipDelay = value;
+            _settings.ToolTipDelay = value;
         }
     }
 
@@ -456,12 +472,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.HideInBackground;
+            return _settings.HideInBackground;
         }
 
         set
         {
-            _settings.Entity.HideInBackground = value;
+            _settings.HideInBackground = value;
         }
     }
 
@@ -472,12 +488,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.DeleteItemEnabled;
+            return _settings.DeleteItemEnabled;
         }
 
         set
         {
-            _settings.Entity.DeleteItemEnabled = value;
+            _settings.DeleteItemEnabled = value;
         }
     }
 
@@ -488,12 +504,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.LifeForeground;
+            return _settings.LifeForeground;
         }
 
         set
         {
-            _settings.Entity.LifeForeground = value;
+            _settings.LifeForeground = value;
         }
     }
 
@@ -504,12 +520,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.TradebarScaling;
+            return _settings.TradebarScaling;
         }
 
         set
         {
-            _settings.Entity.TradebarScaling = value;
+            _settings.TradebarScaling = value;
         }
     }
 
@@ -517,12 +533,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ConnectedToPatreon;
+            return _settings.ConnectedToPatreon;
         }
 
         set
         {
-            _settings.Entity.ConnectedToPatreon = value;
+            _settings.ConnectedToPatreon = value;
         }
     }
 
@@ -533,12 +549,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.VulkanRenderer;
+            return _settings.VulkanRenderer;
         }
 
         set
         {
-            _settings.Entity.VulkanRenderer = value;
+            _settings.VulkanRenderer = value;
         }
     }
 
@@ -549,12 +565,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.BuildHelper;
+            return _settings.BuildHelper;
         }
 
         set
         {
-            _settings.Entity.BuildHelper = value;
+            _settings.BuildHelper = value;
         }
     }
 
@@ -565,12 +581,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.SoldDetection;
+            return _settings.SoldDetection;
         }
 
         set
         {
-            _settings.Entity.SoldDetection = value;
+            _settings.SoldDetection = value;
         }
     }
 
@@ -581,12 +597,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.ShowReleaseNote;
+            return _settings.ShowReleaseNote;
         }
 
         set
         {
-            _settings.Entity.ShowReleaseNote = value;
+            _settings.ShowReleaseNote = value;
         }
     }
 
@@ -597,12 +613,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.TimelineEnabled;
+            return _settings.TimelineEnabled;
         }
 
         set
         {
-            _settings.Entity.TimelineEnabled = value;
+            _settings.TimelineEnabled = value;
         }
     }
 
@@ -613,12 +629,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.BuildAutoClose;
+            return _settings.BuildAutoClose;
         }
 
         set
         {
-            _settings.Entity.BuildAutoClose = value;
+            _settings.BuildAutoClose = value;
         }
     }
 
@@ -629,12 +645,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.GroupBySkill;
+            return _settings.GroupBySkill;
         }
 
         set
         {
-            _settings.Entity.GroupBySkill = value;
+            _settings.GroupBySkill = value;
         }
     }
 
@@ -645,12 +661,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.SyncBuild;
+            return _settings.SyncBuild;
         }
 
         set
         {
-            _settings.Entity.SyncBuild = value;
+            _settings.SyncBuild = value;
         }
     }
 
@@ -661,12 +677,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.HideoutEnabled;
+            return _settings.HideoutEnabled;
         }
 
         set
         {
-            _settings.Entity.HideoutEnabled = value;
+            _settings.HideoutEnabled = value;
         }
     }
 
@@ -677,12 +693,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.KingsmarchEnabled;
+            return _settings.KingsmarchEnabled;
         }
 
         set
         {
-            _settings.Entity.KingsmarchEnabled = value;
+            _settings.KingsmarchEnabled = value;
         }
     }
 
@@ -693,12 +709,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.RecentLeagueName;
+            return _settings.RecentLeagueName;
         }
 
         set
         {
-            _settings.Entity.RecentLeagueName = value;
+            _settings.RecentLeagueName = value;
         }
     }
 
@@ -709,12 +725,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.IgnoreAlreadySold;
+            return _settings.IgnoreAlreadySold;
         }
 
         set
         {
-            _settings.Entity.IgnoreAlreadySold = value;
+            _settings.IgnoreAlreadySold = value;
         }
     }
 
@@ -725,12 +741,12 @@ public class SettingsService
     {
         get
         {
-            return _settings.Entity.OutgoingDelayToClose;
+            return _settings.OutgoingDelayToClose;
         }
 
         set
         {
-            _settings.Entity.OutgoingDelayToClose = value;
+            _settings.OutgoingDelayToClose = value;
         }
     }
 
@@ -744,7 +760,11 @@ public class SettingsService
     /// <param name="raiseEvent">if set to <c>true</c> [raise event].</param>
     public void Save(bool raiseEvent = true)
     {
-        _settings.Save();
+        lock (_saveLock)
+        {
+            _persist();
+        }
+
         if (raiseEvent)
         {
             OnSave?.Invoke(this, EventArgs.Empty);

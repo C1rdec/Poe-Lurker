@@ -60,10 +60,7 @@ public class LifeBulbViewModel : BulbViewModelBase, IHandle<LifeBulbMessage>
     /// <summary>
     /// Handles the SubAction.
     /// </summary>
-    public void OnSubAction()
-    {
-        SubAction?.Invoke();
-    }
+    public Task OnSubAction() => SubAction?.Invoke() ?? Task.CompletedTask;
 
     /// <summary>
     /// Handles the message.

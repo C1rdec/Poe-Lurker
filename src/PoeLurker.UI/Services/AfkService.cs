@@ -9,7 +9,6 @@ namespace PoeLurker.UI.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Patreon.Events;
 
@@ -24,7 +23,6 @@ public class AfkService : IDisposable
     private readonly ClientLurker _clientLurker;
     private bool _afkEnabled;
     private readonly List<TradeEvent> _trades;
-    private readonly IEventAggregator _eventAggregator;
 
     #endregion
 
@@ -34,12 +32,10 @@ public class AfkService : IDisposable
     /// Initializes a new instance of the <see cref="AfkService" /> class.
     /// </summary>
     /// <param name="clientLurker">The client lurker.</param>
-    /// <param name="eventAggregator">The event aggregator.</param>
-    public AfkService(ClientLurker clientLurker, IEventAggregator eventAggregator)
+    public AfkService(ClientLurker clientLurker)
     {
         _trades = new List<TradeEvent>();
         _clientLurker = clientLurker;
-        _eventAggregator = eventAggregator;
 
         _clientLurker.AfkChanged += AfkChanged;
         _clientLurker.IncomingOffer += IncomingOffer;

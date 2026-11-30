@@ -111,7 +111,7 @@ public class PushoverViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Send a Test.
     /// </summary>
-    public async void Test()
+    public async Task Test()
     {
         await _service.SendTestAsync();
     }

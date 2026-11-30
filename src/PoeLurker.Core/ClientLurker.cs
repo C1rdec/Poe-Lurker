@@ -31,6 +31,8 @@ public class ClientLurker : IDisposable
 
     private string _lastLine;
     private readonly CancellationTokenSource _tokenSource;
+    private Task _watchTask;
+    private int _disposed;
     private readonly Process _pathOfExileProcess;
     private string _currentLeague;
 
@@ -153,10 +155,24 @@ public class ClientLurker : IDisposable
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (disposing)
+        if (!disposing || Interlocked.Exchange(ref _disposed, 1) != 0)
         {
-            _tokenSource.Cancel();
+            return;
         }
+
+        _tokenSource.Cancel();
+        _pathOfExileProcess.Dispose();
+        _ = DisposeWatcherAsync();
+    }
+
+    private async Task DisposeWatcherAsync()
+    {
+        if (_watchTask != null)
+        {
+            await _watchTask.ConfigureAwait(false);
+        }
+
+        _tokenSource.Dispose();
     }
 
     /// <summary>
@@ -260,65 +276,36 @@ public class ClientLurker : IDisposable
 
         FilePath = Path.Combine(Path.GetDirectoryName(path), ClientLogFolderName, clientFileName);
         _lastLine = GetLastLine();
-        LurkLastLine();
+        _watchTask = LurkLastLineAsync(_tokenSource.Token);
     }
 
-    /// <summary>
-    /// Lurks this instance.
-    /// </summary>
-    private async void LurkLastWriteTime()
+    private async Task LurkLastLineAsync(CancellationToken token)
     {
-        Logger.Trace("Lurk with last write time");
-        var fileInformation = new FileInfo(FilePath);
-        var lastWriteTime = fileInformation.LastWriteTimeUtc;
-
-        var token = _tokenSource.Token;
-        while (true)
+        try
         {
-            do
+            while (true)
             {
-                await Task.Delay(500);
-                fileInformation.Refresh();
-
-                if (token.IsCancellationRequested)
+                await Task.Delay(500, token).ConfigureAwait(false);
+                var lines = GetNewLines();
+                if (!lines.Any())
                 {
-                    return;
+                    continue;
+                }
+
+                _lastLine = lines.First();
+                foreach (var line in lines)
+                {
+                    token.ThrowIfCancellationRequested();
+                    OnFileChanged(line);
                 }
             }
-            while (fileInformation.LastWriteTimeUtc == lastWriteTime);
-
-            lastWriteTime = fileInformation.LastAccessTimeUtc;
-            OnFileChanged(GetLastLine());
         }
-    }
-
-    /// <summary>
-    /// Lurks the last line.
-    /// </summary>
-    private async void LurkLastLine()
-    {
-        Logger.Trace("Lurk with last line");
-
-        var token = _tokenSource.Token;
-        while (true)
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            IEnumerable<string> newLines;
-            do
-            {
-                await Task.Delay(500);
-                newLines = GetNewLines();
-                if (token.IsCancellationRequested)
-                {
-                    return;
-                }
-            }
-            while (!newLines.Any());
-
-            _lastLine = newLines.First();
-            foreach (var line in newLines)
-            {
-                OnFileChanged(line);
-            }
+        }
+        catch (Exception ex)
+        {
+            Logger.Error(ex, "Stopped watching the game log.");
         }
     }
 
@@ -422,24 +409,6 @@ public class ClientLurker : IDisposable
             var exception = new Exception(lineError, ex);
             Logger.Error(exception, exception.Message);
         }
-    }
-
-    /// <summary>
-    /// Tests the file last write time.
-    /// </summary>
-    /// <returns>True if enable.</returns>
-    private bool FileLastWriteTimeEnable()
-    {
-        var filePath = Path.GetTempFileName();
-        var fileInformation = new FileInfo(filePath);
-        var initialeWriteTime = fileInformation.LastWriteTimeUtc;
-
-        Thread.Sleep(500);
-        File.WriteAllText(filePath, "TestWriteTime");
-        fileInformation.Refresh();
-        File.Delete(filePath);
-
-        return initialeWriteTime != fileInformation.LastWriteTimeUtc;
     }
 
     private void HandleLeague(TradeEvent tradeEvent)

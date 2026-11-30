@@ -61,7 +61,7 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     /// <summary>
     /// Gets the default action.
     /// </summary>
-    protected override System.Action DefaultAction
+    protected override Func<Task> DefaultAction
     {
         get
         {
@@ -70,7 +70,7 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
                 return null;
             }
 
-            return () => { };
+            return () => Task.CompletedTask;
         }
     }
 

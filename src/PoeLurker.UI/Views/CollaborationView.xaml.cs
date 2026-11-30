@@ -27,19 +27,25 @@ public partial class CollaborationView : UserControl
 
     private async void CollaborationView_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
-        if ((bool)e.NewValue)
+        if (!(bool)e.NewValue || Image.Source != null)
         {
-            using (var service = new CollaborationService())
-            {
-                var content = await service.GetImageAsync();
+            return;
+        }
 
-                var bitMap = new BitmapImage();
-                bitMap.BeginInit();
-                bitMap.StreamSource = new MemoryStream(content);
-                bitMap.EndInit();
-
-                Image.Source = bitMap;
-            }
+        try
+        {
+            var content = await new CollaborationService().GetImageAsync();
+            using var stream = new MemoryStream(content);
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.StreamSource = stream;
+            bitmap.EndInit();
+            Image.Source = bitmap;
+        }
+        catch (Exception ex)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Warn(ex, "Could not load the collaboration image.");
         }
     }
 }

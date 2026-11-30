@@ -62,9 +62,11 @@ public class PoeClassConverter : MarkupExtension, IValueConverter
     /// </returns>
     public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        var myClass = (Class)Enum.Parse(typeof(Class), parameter.ToString());
-        var classes = (IList)value;
-        return classes.Contains(myClass) ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+        return value is IList classes
+            && Enum.TryParse<Class>(parameter?.ToString(), out var expected)
+            && classes.Contains(expected)
+            ? System.Windows.Visibility.Visible
+            : System.Windows.Visibility.Collapsed;
     }
 
     /// <summary>
@@ -77,10 +79,9 @@ public class PoeClassConverter : MarkupExtension, IValueConverter
     /// <returns>
     /// A converted value. If the method returns null, the valid null value is used.
     /// </returns>
-    /// <exception cref="System.NotImplementedException">Not implemented.</exception>
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        throw new NotImplementedException();
+        return Binding.DoNothing;
     }
 
     #endregion

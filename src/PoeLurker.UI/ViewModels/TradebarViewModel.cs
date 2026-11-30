@@ -113,7 +113,7 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <summary>
     /// Searches the item.
     /// </summary>
-    public async void SearchItem()
+    public async Task SearchItem()
     {
         var activeOffer = ActiveOffer;
         if (activeOffer != null)
@@ -125,7 +125,7 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <summary>
     /// Locate the item.
     /// </summary>
-    public async void LocateItem()
+    public async Task LocateItem()
     {
         var activeOffer = ActiveOffer;
         if (activeOffer != null)
@@ -216,10 +216,7 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     private void KeyboardLurker_BusyPressed(object sender, Winook.KeyboardMessageEventArgs e)
     {
         ExecuteOnRecentOffer(
-            (o) =>
-            {
-                o.Wait();
-            },
+            async (o) => await o.Wait(),
             (o) => o.Waiting);
     }
 
@@ -602,18 +599,27 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <param name="close">Inidicates whether this instance will be closed.</param>
     protected override Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        _keyboardLurker.MainActionPressed -= KeyboardLurker_MainActionPressed;
+        _keyboardLurker.InvitePressed -= KeyboardLurker_InvitePressed;
+        _keyboardLurker.WhisperPressed -= KeyboardLurker_WhisperPressed;
+        _keyboardLurker.BusyPressed -= KeyboardLurker_BusyPressed;
+        _keyboardLurker.DismissPressed -= KeyboardLurker_DismissPressed;
+
+        _clientLurker.IncomingOffer -= Lurker_IncomingOffer;
+        _clientLurker.TradeAccepted -= Lurker_TradeAccepted;
+        _clientLurker.PlayerJoined -= Lurker_PlayerJoined;
+        _clientLurker.PlayerLeft -= Lurker_PlayerLeft;
         if (close)
         {
-            _keyboardLurker.InvitePressed -= KeyboardLurker_InvitePressed;
-            _keyboardLurker.WhisperPressed -= KeyboardLurker_WhisperPressed;
-            _keyboardLurker.BusyPressed -= KeyboardLurker_BusyPressed;
-            _keyboardLurker.DismissPressed -= KeyboardLurker_DismissPressed;
+            Execute.OnUIThread(() =>
+            {
+                foreach (var offer in TradeOffers)
+                {
+                    offer.Dispose();
+                }
 
-            _clientLurker.IncomingOffer -= Lurker_IncomingOffer;
-            _clientLurker.TradeAccepted -= Lurker_TradeAccepted;
-            _clientLurker.PlayerJoined -= Lurker_PlayerJoined;
-            _clientLurker.PlayerLeft -= Lurker_PlayerLeft;
-            Execute.OnUIThread(() => TradeOffers.Clear());
+                TradeOffers.Clear();
+            });
         }
 
         return base.OnDeactivateAsync(close, token);

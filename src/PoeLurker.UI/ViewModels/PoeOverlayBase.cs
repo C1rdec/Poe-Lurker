@@ -335,7 +335,6 @@ public abstract class PoeOverlayBase : Screen, IViewAware
         {
             ProcessLurker.ProcessClosed -= Lurker_PoeClosed;
             SettingsService.OnSave -= SettingsService_OnSave;
-            DockingHelper.OnWindowMove -= DockingHelper_OnWindowMove;
 
             if (DockingHelper != null)
             {

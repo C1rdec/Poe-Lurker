@@ -58,7 +58,6 @@ Simplify your trading experience with an intuitive and non-intrusive in-game ove
 
 # Installation
 
-- Install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 - Download and run [`PoeLurkerSetup.exe`](https://github.com/C1rdec/Poe-Lurker/releases/latest/download/PoeLurkerSetup.exe).
 
 > **Upgrading from Poe Lurker 1.x?**
@@ -66,6 +65,21 @@ Simplify your trading experience with an intuitive and non-intrusive in-game ove
 > Poe Lurker 2.0 has been migrated from .NET Framework 4.8 to .NET 10 and uses a new installer framework. If you encounter any issues while updating, uninstall your previous version of Poe Lurker and install the latest release.
 
 # Documentation
+
+## Development
+
+On Windows, install the .NET SDK specified in `global.json` and run:
+
+```powershell
+dotnet restore Lurker.sln
+dotnet build Lurker.sln --no-restore
+dotnet test Lurker.sln --no-build
+```
+
+The tests use local fixtures and a fake HTTP handler. Manual checks for overlay
+changes should include opening and closing both game clients, switching
+characters, and checking hotkeys, trade overlays, build sync, and filter apply.
+Release checks should also cover a clean install and updating an installed copy.
 
 [Cheat Sheet](assets/CheatSheet.md) | [User Guide](https://docs.google.com/presentation/d/1XhaSSNAFGxzouc5amzAW8c_6ifToNjnsQq5UmNgLXoo/present) | [Discord Community](https://discord.gg/hQERv7K)
 

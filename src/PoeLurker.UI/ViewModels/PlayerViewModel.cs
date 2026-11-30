@@ -15,7 +15,7 @@ using PoeLurker.Core.Services;
 /// <summary>
 /// Represent a player.
 /// </summary>
-public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase
+public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
 {
     #region Fields
 
@@ -125,6 +125,13 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Opens the player selection.
     /// </summary>
+    public void Dispose()
+    {
+        _service.PlayerChanged -= Service_PlayerChanged;
+        _service.PlayerListChanged -= Service_PlayerListChanged;
+        PropertyChanged -= PlayerViewModel_PropertyChanged;
+    }
+
     public void ShowSelection()
     {
         SelectionVisible = true;
