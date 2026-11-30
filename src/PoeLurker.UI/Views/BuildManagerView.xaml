@@ -264,6 +264,11 @@
                                                 <Image Height="50"
                                                        HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
+                                                       Source="/Assets/MartialArtist_avatar.png"
+                                                       Visibility="{Binding Ascendancy, Converter={Converters:StringConverter}, ConverterParameter='Martial Artist'}" />
+                                                <Image Height="50"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
                                                        Source="/Assets/Warden_avatar.png"
                                                        Visibility="{Binding Ascendancy, Converter={Converters:StringConverter}, ConverterParameter='Warden'}" />
                                                 <ContentControl Height="40"

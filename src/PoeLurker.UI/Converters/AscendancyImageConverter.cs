@@ -40,6 +40,16 @@ public class AscendancyImageConverter : MarkupExtension, IValueConverter
         return Cache.GetOrAdd(ascendancy, Load);
     }
 
+    /// <summary>
+    /// Gets a value indicating whether an avatar exists for the ascendancy.
+    /// </summary>
+    /// <param name="ascendancy">The ascendancy name.</param>
+    /// <returns>True when an avatar can be loaded.</returns>
+    public static bool HasAvatar(string ascendancy)
+    {
+        return !string.IsNullOrWhiteSpace(ascendancy) && Cache.GetOrAdd(ascendancy, Load) != null;
+    }
+
     /// <inheritdoc />
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {

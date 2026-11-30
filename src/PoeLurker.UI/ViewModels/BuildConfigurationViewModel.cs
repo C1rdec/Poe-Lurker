@@ -23,16 +23,6 @@ public class BuildConfigurationViewModel : PropertyChangedBase
 {
     #region Fields
 
-    private static readonly string[] KnownAscendancies =
-    [
-        "Assassin", "Ascendant", "Berserker", "Champion", "Chieftain", "Deadeye", "Elementalist",
-        "Gladiator", "Guardian", "Hierophant", "Inquisitor", "Juggernaut", "Necromancer", "Occultist",
-        "Pathfinder", "Raider", "Saboteur", "Slayer", "Trickster",
-                "Titan", "Warbringer", "Smith of Kitava", "Warden", "Amazon", "Ritualist", "Stormweaver", "Chronomancer",
-                "Disciple of Varashta", "Infernalist", "Blood Mage", "Lich", "Abyssal Lich", "Invoker", "Acolyte of Chayula",
-                "Witchhunter", "Gemling Legionnaire", "Tactician", "Oracle", "Shaman",
-    ];
-
     private Build _build;
     private readonly BuildSettings _settings;
     private string _ascendency;
@@ -81,7 +71,7 @@ public class BuildConfigurationViewModel : PropertyChangedBase
         }
     }
 
-    public bool HasUnknownAscendancy => !KnownAscendancies.Contains(Ascendancy ?? string.Empty);
+    public bool HasUnknownAscendancy => !PoeLurker.UI.Converters.AscendancyImageConverter.HasAvatar(Ascendancy);
 
     public bool Selected
     {

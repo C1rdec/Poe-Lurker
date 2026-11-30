@@ -18,16 +18,6 @@ using PoeLurker.UI.Services;
 /// </summary>
 public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 {
-    private static readonly string[] KnownAscendancies =
-    [
-        "Assassin", "Ascendant", "Berserker", "Champion", "Chieftain", "Deadeye", "Elementalist",
-        "Gladiator", "Guardian", "Hierophant", "Inquisitor", "Juggernaut", "Necromancer", "Occultist",
-        "Pathfinder", "Raider", "Saboteur", "Slayer", "Trickster",
-                "Titan", "Warbringer", "Smith of Kitava", "Warden", "Amazon", "Ritualist", "Stormweaver", "Chronomancer",
-                "Disciple of Varashta", "Infernalist", "Blood Mage", "Lich", "Abyssal Lich", "Invoker", "Acolyte of Chayula",
-                "Witchhunter", "Gemling Legionnaire", "Tactician", "Oracle", "Shaman",
-    ];
-
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
     private readonly ItemFilterService _itemFilterService;
@@ -76,7 +66,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string Ascendancy => Build?.Ascendancy ?? "Unknown";
 
-    public bool HasUnknownAscendancy => !KnownAscendancies.Contains(Ascendancy);
+    public bool HasUnknownAscendancy => !PoeLurker.UI.Converters.AscendancyImageConverter.HasAvatar(Ascendancy);
 
     public System.Collections.Generic.List<SkillTreeInformation> SkillTrees => Build?.SkillTrees;
 
