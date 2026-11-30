@@ -22,7 +22,7 @@ public class SplashscreenViewModel : PropertyChangedBase
 
     private static readonly string LottieFileName = "LurckerIcon.json";
     private readonly SettingsViewModel _settings;
-    private readonly IEventAggregator _eventAggrator;
+    private readonly IWindowManager _windowManager;
 
     #endregion
 
@@ -32,11 +32,11 @@ public class SplashscreenViewModel : PropertyChangedBase
     /// Initializes a new instance of the <see cref="SplashscreenViewModel" /> class.
     /// </summary>
     /// <param name="settings">The settings.</param>
-    /// <param name="eventAggregator">The event aggregator.</param>
-    public SplashscreenViewModel(SettingsViewModel settings, IEventAggregator eventAggregator, PoeLurkerPatreonService patreonService)
+    /// <param name="windowManager">The event aggregator.</param>
+    public SplashscreenViewModel(SettingsViewModel settings, IWindowManager windowManager, PoeLurkerPatreonService patreonService)
     {
         _settings = settings;
-        _eventAggrator = eventAggregator;
+        _windowManager = windowManager;
         if (!AssetService.Exists(LottieFileName))
         {
             AssetService.Create(LottieFileName, GetResourceContent(LottieFileName));
@@ -83,11 +83,11 @@ public class SplashscreenViewModel : PropertyChangedBase
     /// <summary>
     /// Opens the lurker pro.
     /// </summary>
-    public async void OpenLurkerPro()
+    public async Task OpenLurkerPro()
     {
         // Set to luker pro tab
         _settings.OpenLurkerPro();
-        await IoC.Get<IWindowManager>().ShowWindowAsync(_settings);
+        await _windowManager.ShowWindowAsync(_settings);
     }
 
     /// <summary>

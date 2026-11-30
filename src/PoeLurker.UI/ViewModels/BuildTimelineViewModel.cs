@@ -43,7 +43,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="settingsService">The settings service.</param>
     /// <param name="playerService">The character service.</param>
-    public BuildTimelineViewModel(DockingHelper dockingHelper, ProcessService processLurker, SettingsService settingsService, PlayerService playerService)
+    public BuildTimelineViewModel(DockingHelper dockingHelper, ProcessService processLurker, SettingsService settingsService, PlayerService playerService, IEventAggregator eventAggregator)
         : base(dockingHelper, processLurker, settingsService)
     {
         _playerService = playerService;
@@ -69,9 +69,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
             }
         }
 
-        _playerService.PlayerChanged += PlayerChanged;
-
-        _eventAggregator = IoC.Get<IEventAggregator>();
+        _eventAggregator = eventAggregator;
         _skills = [];
         _items = [];
         ActivePlayer = new PlayerViewModel(playerService);
@@ -136,7 +134,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
     protected override void OnViewLoaded(object view)
     {
         base.OnViewLoaded(view);
-        View.Deactivated += View_Deactivated;
+        AttachViewHandlers();
     }
 
     /// <summary>
@@ -216,10 +214,8 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
     protected override Task OnActivatedAsync(CancellationToken token)
     {
         _eventAggregator.SubscribeOnPublishedThread(this);
-        if (View != null)
-        {
-            View.Deactivated += View_Deactivated;
-        }
+        _playerService.PlayerChanged += PlayerChanged;
+        AttachViewHandlers();
 
         return base.OnActivatedAsync(token);
     }
@@ -231,7 +227,16 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
     protected override Task OnDeactivateAsync(bool close, CancellationToken token)
     {
         _eventAggregator.Unsubscribe(this);
-        View.Deactivated -= View_Deactivated;
+        _playerService.PlayerChanged -= PlayerChanged;
+        if (View != null)
+        {
+            View.Deactivated -= View_Deactivated;
+        }
+
+        if (close)
+        {
+            ActivePlayer.Dispose();
+        }
 
         return base.OnDeactivateAsync(close, token);
     }
@@ -265,6 +270,15 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+    private void AttachViewHandlers()
+    {
+        if (View != null)
+        {
+            View.Deactivated -= View_Deactivated;
+            View.Deactivated += View_Deactivated;
+        }
+    }
+
     private void View_Deactivated(object sender, EventArgs e)
     {
         ActivePlayer?.SelectionVisible = false;
@@ -332,7 +346,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
 
                 if (item is UniqueItem uniqueItem)
                 {
-                    view = new UniqueItemViewModel(uniqueItem, false);
+                    view = new UniqueItemViewModel(uniqueItem, false, _eventAggregator, () => SettingsService.RecentLeagueName);
                 }
 
                 if (view == null)
@@ -372,7 +386,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
 
             foreach (var item in _items.Where(i => i.Level == group.Key))
             {
-                wikiItems.Add(new UniqueItemViewModel(item, false));
+                wikiItems.Add(new UniqueItemViewModel(item, false, _eventAggregator, () => SettingsService.RecentLeagueName));
             }
 
             timelineItem.DetailedView = new GroupItemViewModel(wikiItems);
@@ -389,7 +403,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
 
             var timelineItem = new TimelineItemViewModel(uniqueItem.Level)
             {
-                DetailedView = new UniqueItemViewModel(uniqueItem, false),
+                DetailedView = new UniqueItemViewModel(uniqueItem, false, _eventAggregator, () => SettingsService.RecentLeagueName),
             };
             Timeline.AddItem(timelineItem);
         }

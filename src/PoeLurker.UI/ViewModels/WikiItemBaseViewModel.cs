@@ -9,10 +9,8 @@ namespace PoeLurker.UI.ViewModels;
 using System;
 using System.Web;
 using System.Windows.Input;
-using Caliburn.Micro;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Models;
-using PoeLurker.Core.Services;
 
 /// <summary>
 /// Represents a wiki item.
@@ -23,6 +21,7 @@ public abstract class WikiItemBaseViewModel : Caliburn.Micro.PropertyChangedBase
     #region Fields
 
     private readonly WikiItem _item;
+    private readonly Func<string> _getLeague;
 
     #endregion
 
@@ -32,9 +31,10 @@ public abstract class WikiItemBaseViewModel : Caliburn.Micro.PropertyChangedBase
     /// Initializes a new instance of the <see cref="WikiItemBaseViewModel"/> class.
     /// </summary>
     /// <param name="item">The item.</param>
-    public WikiItemBaseViewModel(WikiItem item)
+    protected WikiItemBaseViewModel(WikiItem item, Func<string> getLeague = null)
     {
         _item = item;
+        _getLeague = getLeague;
     }
 
     #endregion
@@ -77,7 +77,7 @@ public abstract class WikiItemBaseViewModel : Caliburn.Micro.PropertyChangedBase
     {
         if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
         {
-            var league = IoC.Get<SettingsService>().RecentLeagueName;
+            var league = _getLeague?.Invoke();
             if (_item is Gem || string.IsNullOrEmpty(league))
             {
                 ProcessExtensions.OpenUrl(WikiUrl.ToString());

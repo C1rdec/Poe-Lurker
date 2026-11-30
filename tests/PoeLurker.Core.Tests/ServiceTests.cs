@@ -1,0 +1,82 @@
+using System.Net;
+using System.Text.Json;
+using PoeLurker.Core.Models;
+using PoeLurker.Core.Services;
+using Xunit;
+
+namespace PoeLurker.Core.Tests;
+
+public class ServiceTests
+{
+    [Fact]
+    public async Task WikiRetriesFailedDataRequestsAndSearchesCompletedIndex()
+    {
+        var gemRequests = 0;
+        using var client = new HttpClient(new StubHandler(request =>
+        {
+            if (request.RequestUri!.AbsolutePath.EndsWith("GemInfo.json", StringComparison.Ordinal))
+            {
+                return ++gemRequests == 1
+                    ? new(HttpStatusCode.ServiceUnavailable)
+                    : new(HttpStatusCode.OK) { Content = new StringContent("[{\"name\":\"Fireball\"}]") };
+            }
+
+            return new(HttpStatusCode.OK) { Content = new StringContent("[{\"name\":\"Iron Ring\"}]") };
+        }));
+        var service = new GithubService(client);
+
+        Assert.Empty(service.Search("fire"));
+        await Assert.ThrowsAsync<HttpRequestException>(() => service.LoadSearchIndexAsync(TestContext.Current.CancellationToken));
+        await service.LoadSearchIndexAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(2, gemRequests);
+        Assert.Equal("Fireball", Assert.Single(service.Search("FIRE")).Name);
+        Assert.Equal("Iron Ring", Assert.Single(service.Search("ring")).Name);
+    }
+
+    [Fact]
+    public async Task FilterFileReplacesPreviousOutputAndPreservesDownloadedText()
+    {
+        var directory = Directory.CreateTempSubdirectory("PoeLurkerTests-");
+        try
+        {
+            using var client = new HttpClient(new StubHandler(_ => new(HttpStatusCode.OK)
+            {
+                Content = new StringContent("# VERSION: v1\r\nHide\r\n"),
+            }));
+            var files = new ItemFilterFiles(client, TimeProvider.System, directory.FullName);
+            var original = await files.GetBaseAsync("https://example.test/base.filter", TestContext.Current.CancellationToken);
+            await files.WriteAsync("Show", original, TestContext.Current.CancellationToken);
+            await files.WriteAsync(null, original, TestContext.Current.CancellationToken);
+            var path = Assert.Single(directory.GetFiles());
+            Assert.Equal("Poe-Lurker.filter", path.Name);
+            Assert.Equal(original, await File.ReadAllTextAsync(path.FullName, TestContext.Current.CancellationToken));
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public void LegacySettingsKeepDefaultsAndNotifyAfterPersistence()
+    {
+        var settings = JsonSerializer.Deserialize<Settings>("""{"UserId":"saved-id","AlertVolume":0.25}""")!;
+        var calls = new List<string>();
+        var service = new SettingsService(settings, () => calls.Add("persist"));
+        service.OnSave += (_, _) => calls.Add("notify");
+
+        Assert.Equal("saved-id", service.UserId);
+        Assert.Equal(0.25, service.AlertVolume);
+        Assert.True(service.IncomingTradeEnabled);
+        service.Save();
+        service.Save(raiseEvent: false);
+        Assert.Equal(new[] { "persist", "notify", "persist" }, calls);
+    }
+
+    private sealed class StubHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(respond(request));
+    }
+}

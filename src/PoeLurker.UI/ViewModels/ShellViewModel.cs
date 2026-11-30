@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------
 // <copyright file="ShellViewModel.cs" company="Wohs Inc.">
-//     Copyright © Wohs Inc.
+//     Copyright Â© Wohs Inc.
 // </copyright>
 //-----------------------------------------------------------------------
 
@@ -16,10 +16,10 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using Caliburn.Micro;
+using Microsoft.Extensions.Logging;
 using PoeLurker.Core;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
-using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Events;
 using PoeLurker.Patreon.Models;
@@ -39,18 +39,17 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
     private readonly PoeLurkerPatreonService PatreonService = new();
     private Window _parent;
+    private readonly PoeLurkerUpdateManager _updateManager;
+    private readonly ILogger<ShellViewModel> _logger;
     private readonly WinookService _winookService;
     private readonly SoundService _soundService;
     private readonly SimpleContainer _container;
     private ProcessService _processLurker;
-    private ClientLurker _currentLurker;
-    private PlayerService _currentCharacterService;
-    private MouseLurker _mouseLurker;
-    private KeyboardLurker _keyboardLurker;
-    private DockingHelper _currentDockingHelper;
-    private ClipboardLurker _clipboardLurker;
+    private GameSession _session;
+    private readonly ItemFilterFiles _filterFiles;
+    private readonly BuildService _buildService;
+    private bool _overlaysStarted;
     private TradebarViewModel _incomingTradeBarOverlay;
-    private StashTabGridViewModel _stashTabGrid;
     private BuildTimelineViewModel _skillTimelineOverlay;
     private OutgoingbarViewModel _outgoingTradeBarOverlay;
     private PopupViewModel _popup;
@@ -94,12 +93,19 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         SoundService soundService,
         WinookService winookService,
         SettingsViewModel settingsViewModel,
-        GithubService githubService,
         PathOfBuildingService pathOfBuildingService,
         IEventAggregator eventAggregator,
-        IWindowManager windowManager)
+        IWindowManager windowManager,
+        PoeLurkerUpdateManager updateManager,
+        ItemFilterFiles filterFiles,
+        BuildService buildService,
+        ILoggerFactory loggerFactory)
     {
         _windowManager = windowManager;
+        _updateManager = updateManager;
+        _filterFiles = filterFiles;
+        _buildService = buildService;
+        _logger = loggerFactory.CreateLogger<ShellViewModel>();
         _winookService = winookService;
         _soundService = soundService;
         _eventAggregator = eventAggregator;
@@ -108,8 +114,8 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _container = container;
         _settingsViewModel = settingsViewModel;
 
-        _openingTask = WaitForPoe(false);
-        _ = pathOfBuildingService.InitializeAsync();
+        _openingTask = WaitForPoe();
+        _ = ObserveAsync(pathOfBuildingService.InitializeAsync(), "initialize the build planner");
         StartWithWindows = File.Exists(ShortcutFilePath);
         ShowInTaskBar = true;
         _settingsService.OnSave += SettingsService_OnSave;
@@ -132,7 +138,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             }
         }
 
-        // this.ActivateItem(IoC.Get<TutorialViewModel>());
         _eventAggregator.SubscribeOnUIThread(this);
     }
 
@@ -143,7 +148,17 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <summary>
     /// Gets the command.
     /// </summary>
-    public DoubleClickCommand ShowSettingsCommand => new(ShowSettings);
+    public DoubleClickCommand ShowSettingsCommand => new(async () =>
+    {
+        try
+        {
+            await ShowSettings();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not open settings.");
+        }
+    });
 
     /// <summary>
     /// Gets or sets a value indicating whether [show in task bar].
@@ -227,11 +242,17 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
     protected override async void OnViewLoaded(object view)
     {
-        await Task.Delay(200);
-        await _winookService.InstallAsync();
-
-        ShowInTaskBar = false;
-        HideFromAltTab(view as ShellView);
+        try
+        {
+            await Task.Delay(200);
+            await _winookService.InstallAsync();
+            ShowInTaskBar = false;
+            HideFromAltTab(view as ShellView);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not initialize the shell window or settings hotkey hook.");
+        }
     }
 
     private void HideFromAltTab(Window view)
@@ -291,27 +312,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
         _eventAggregator.PublishOnUIThreadAsync(message);
     }
-    public void DisposeHooks()
-    {
-        if (_mouseLurker != null)
-        {
-            _mouseLurker.ItemDetails -= ShowItemDetails;
-            _mouseLurker.ItemIdentified -= ItemIdentified;
-            _mouseLurker.Dispose();
-            _mouseLurker = null;
-        }
-
-        if (_keyboardLurker != null)
-        {
-            _keyboardLurker.BuildToggled -= KeyboardLurker_BuildToggled;
-            _keyboardLurker.Dispose();
-        }
-    }
-
     /// <summary>
     /// Updates this instance.
     /// </summary>
-    public async void Update()
+    public async Task Update()
     {
         var updateWindow = new UpdateWindowViewModel();
         await _windowManager.ShowWindowAsync(updateWindow);
@@ -330,12 +334,12 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
         try
         {
-            _closing = true;
-            CleanUp();
-
-            ShowInTaskBar = false;
-            var updateManager = IoC.Get<PoeLurkerUpdateManager>();
-            await Task.Run(async () => await updateManager.Update(updateWindow.ReportProgress));
+            await _updateManager.Update(updateWindow.ReportProgress, () =>
+            {
+                _closing = true;
+                CleanUp();
+                ShowInTaskBar = false;
+            });
         }
         finally
         {
@@ -347,9 +351,9 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <summary>
     /// Shows the settings.
     /// </summary>
-    public async void ShowSettings()
+    public async Task ShowSettings()
     {
-        _container.GetInstance<BuildService>().Get();
+        _buildService.Get();
 
         if (_settingsViewModel.IsActive)
         {
@@ -450,32 +454,14 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <summary>
     /// Registers the instances.
     /// </summary>
-    private void ShowOverlays(int processId)
+    private void ShowOverlays()
     {
         Execute.OnUIThread(() =>
         {
-            _currentDockingHelper = new DockingHelper(processId, _settingsService, _currentLurker);
-
-            // Keyboard
-            var keyboarHelper = new PoeKeyboardHelper(processId);
-            _keyboardLurker = new KeyboardLurker(processId, _settingsService, _keyCodeService, keyboarHelper);
-            _keyboardLurker.BuildToggled += KeyboardLurker_BuildToggled;
-
-            // Mouse
-            _mouseLurker = new MouseLurker(processId, _settingsService);
-            _mouseLurker.ItemDetails += ShowItemDetails;
-            _mouseLurker.ItemIdentified += ItemIdentified;
-
-            // Clipboard
-            _clipboardLurker = new ClipboardLurker(keyboarHelper, _settingsService);
-
-            _container.RegisterInstance(typeof(ProcessService), null, _processLurker);
-            _container.RegisterInstance(typeof(MouseLurker), null, _mouseLurker);
-            _container.RegisterInstance(typeof(ClientLurker), null, _currentLurker);
-            _container.RegisterInstance(typeof(ClipboardLurker), null, _clipboardLurker);
-            _container.RegisterInstance(typeof(DockingHelper), null, _currentDockingHelper);
-            _container.RegisterInstance(typeof(PoeKeyboardHelper), null, keyboarHelper);
-            _container.RegisterInstance(typeof(KeyboardLurker), null, _keyboardLurker);
+            _session.Attach(_processLurker, _settingsService, _keyCodeService);
+            _session.Keyboard.BuildToggled += KeyboardLurker_BuildToggled;
+            _session.Mouse.ItemDetails += ShowItemDetails;
+            _session.Mouse.ItemIdentified += ItemIdentified;
 
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
             _incomingTradeBarOverlay = _container.GetInstance<TradebarViewModel>();
@@ -509,7 +495,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
             ShowViewModel(_lifeBulbOverlay);
             ShowViewModel(_manaBulbOverlay);
-            ShowViewModel(_stashTabGrid);
         });
     }
 
@@ -536,7 +521,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-    private async void PoeClosed(object sender, EventArgs e)
+    private void PoeClosed(object sender, EventArgs e)
+        => _ = ObserveAsync(Execute.OnUIThreadAsync(HandleProcessClosedAsync), "close the game session");
+
+    private async Task HandleProcessClosedAsync()
     {
         if (_closing)
         {
@@ -548,37 +536,62 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             await _openingTask;
         }
 
+        if (_closing)
+        {
+            return;
+        }
+
         CleanUp();
-        _openingTask = WaitForPoe(true);
+        _openingTask = WaitForPoe();
     }
 
     /// <summary>
     /// Cleans up.
     /// </summary>
-    private void CleanUp()
+    protected override async Task OnDeactivateAsync(bool close, CancellationToken token)
     {
-        _container.UnregisterHandler<ClientLurker>();
-        _container.UnregisterHandler<PlayerService>();
-        _container.UnregisterHandler<ProcessService>();
-        _container.UnregisterHandler<DockingHelper>();
-        _container.UnregisterHandler<PoeKeyboardHelper>();
-        _container.UnregisterHandler<ClipboardLurker>();
-        _container.UnregisterHandler<MouseLurker>();
-        _container.UnregisterHandler<KeyboardLurker>();
-
-        _clipboardLurker?.Dispose();
-        _clipboardLurker = null;
-
-        if (_currentLurker != null)
+        if (close)
         {
-            _currentLurker.AdminRequested -= CurrentLurker_AdminRequested;
-            _currentLurker.LeagueChanged -= CurrentLurker_LeagueChanged;
-            _currentLurker.Dispose();
-            _currentLurker = null;
+            _closing = true;
+            _settingsService.OnSave -= SettingsService_OnSave;
+            _eventAggregator.Unsubscribe(this);
         }
 
-        _currentCharacterService?.Dispose();
-        _currentCharacterService = null;
+        try
+        {
+            await base.OnDeactivateAsync(close, token);
+        }
+        finally
+        {
+            if (close)
+            {
+                CleanUp();
+            }
+        }
+    }
+
+    private void CleanUp()
+    {
+        if (_session != null)
+        {
+            _session.Client.AdminRequested -= CurrentLurker_AdminRequested;
+            _session.Client.LeagueChanged -= CurrentLurker_LeagueChanged;
+            if (_session.Mouse != null)
+            {
+                _session.Mouse.ItemDetails -= ShowItemDetails;
+                _session.Mouse.ItemIdentified -= ItemIdentified;
+            }
+
+            if (_session.Keyboard != null)
+            {
+                _session.Keyboard.BuildToggled -= KeyboardLurker_BuildToggled;
+            }
+
+            _session.Dispose();
+            _session = null;
+        }
+
+        _overlaysStarted = false;
 
         if (_processLurker != null)
         {
@@ -587,15 +600,8 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _processLurker = null;
         }
 
-        _currentDockingHelper?.Dispose();
-        _currentDockingHelper = null;
-
         _afkService?.Dispose();
         _afkService = null;
-
-        DisposeHooks();
-
-        _stashTabGrid?.Dispose();
 
         _incomingTradeBarOverlay?.Dispose();
     }    
@@ -603,7 +609,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <summary>
     /// Waits for poe.
     /// </summary>
-    private async Task WaitForPoe(bool fromClosing)
+    private async Task WaitForPoe()
     {
         // Process Lurker
         _processLurker = new PathOfExileProcessLurker();
@@ -611,17 +617,20 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _processLurker.ProcessClosed += PoeClosed;
         var processId = await _processLurker.WaitForProcess(waitForExit: true, waitForWindowHandle: true, timeout: 0);
 
-        _currentLurker = new ClientLurker(processId);
-        _currentLurker.AdminRequested += CurrentLurker_AdminRequested;
-        _currentLurker.LeagueChanged += CurrentLurker_LeagueChanged;
+        if (_closing)
+        {
+            return;
+        }
 
-        _currentCharacterService = new PlayerService(_currentLurker);
-        _container.RegisterInstance(typeof(PlayerService), null, _currentCharacterService);
-        _ = UpdateItemFilterAsync();
+        _session = new GameSession(_container, processId, _filterFiles);
+        var client = _session.Client;
+        client.AdminRequested += CurrentLurker_AdminRequested;
+        client.LeagueChanged += CurrentLurker_LeagueChanged;
+        _ = UpdateItemFilterAsync(_session.ItemFilter);
 
         if (existingProcess != null)
         {
-            Execute.OnUIThread(() => Start(processId));
+            BeginGameSession(client);
         }
         else
         {
@@ -629,55 +638,69 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             EventHandler<GeneratingLevelEvent> poe2Handler = default;
             handler = (object s, LocationChangedEvent e) =>
             {
-                Execute.OnUIThread(() => Start(processId));
-                _currentLurker.LocationChanged -= handler;
+                BeginGameSession(client);
+                client.LocationChanged -= handler;
                 if (poe2Handler != null)
                 {
-                    _currentLurker.GeneratingLevel -= poe2Handler;
+                    client.GeneratingLevel -= poe2Handler;
                 }
             };
 
             // Poe 2
             poe2Handler = (object s, GeneratingLevelEvent e) =>
             {
-                Execute.OnUIThread(() => Start(processId));
-                _currentLurker.GeneratingLevel -= poe2Handler;
+                BeginGameSession(client);
+                client.GeneratingLevel -= poe2Handler;
                 if (handler != null)
                 {
-                    _currentLurker.LocationChanged -= handler;
+                    client.LocationChanged -= handler;
                 }
             };
-            _currentLurker.LocationChanged += handler;
-            _currentLurker.GeneratingLevel += poe2Handler;
+            client.LocationChanged += handler;
+            client.GeneratingLevel += poe2Handler;
         }
     }
 
-    private async Task UpdateItemFilterAsync()
+    private async Task UpdateItemFilterAsync(ItemFilterService itemFilterService)
     {
         try
         {
-            var itemFilterService = _container.GetInstance<ItemFilterService>();
             if (itemFilterService.ItemFilterEnabled)
             {
                 await itemFilterService.UpdateFilterIfNewerAsync(applyInGame: false);
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            _logger.LogWarning(ex, "Could not update the item filter.");
         }
     }
 
-    private async void Start(int process)
-    {
-        var affixServiceTask = AffixService.InitializeAsync();
-        _currentCharacterService ??= new PlayerService(_currentLurker);
+    private void BeginGameSession(ClientLurker client)
+        => _ = ObserveAsync(Execute.OnUIThreadAsync(() => StartAsync(client)), "start the game session");
 
-        if (_closing)
+    private async Task ObserveAsync(Task task, string operation)
+    {
+        try
+        {
+            await task;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not {Operation}.", operation);
+        }
+    }
+
+    private async Task StartAsync(ClientLurker client)
+    {
+        if (_closing || _overlaysStarted || _session?.Client != client)
         {
             return;
         }
 
-        ShowOverlays(process);
+        _overlaysStarted = true;
+        var affixServiceTask = AffixService.InitializeAsync();
+        ShowOverlays();
 
         await ShowStartupMessage();
         await CheckPledgeStatus();
@@ -720,9 +743,8 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         var updateWindow = new UpdateWindowViewModel();
         await _windowManager.ShowWindowAsync(updateWindow);
 
-        var updateManager = IoC.Get<PoeLurkerUpdateManager>();
         var minimumDisplay = Task.Delay(TimeSpan.FromSeconds(2));
-        NeedUpdate = await updateManager.CheckForUpdate();
+        NeedUpdate = await _updateManager.CheckForUpdate();
         await minimumDisplay;
         if (NeedUpdate)
         {
@@ -748,7 +770,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         else
         {
 
-            await _eventAggregator.PublishOnUIThreadAsync(new ManaBulbMessage() { View = new SplashscreenViewModel(this._settingsViewModel, this._eventAggregator, PatreonService), DisplayTime = TimeSpan.FromSeconds(10) });
+            await _eventAggregator.PublishOnUIThreadAsync(new ManaBulbMessage() { View = new SplashscreenViewModel(_settingsViewModel, _windowManager, PatreonService), DisplayTime = TimeSpan.FromSeconds(10) });
         }
     }
 
@@ -756,7 +778,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     {
         if (_settingsService.MapEnabled && item is Map map)
         {
-            ShowMap(map);
+            _ = ObserveAsync(Execute.OnUIThreadAsync(() => ShowMap(map)), "show the map overlay");
         }
         else if (_settingsService.ItemAlertEnabled && item.IsGood())
         {
@@ -768,7 +790,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// Shows the map.
     /// </summary>
     /// <param name="item">The item.</param>
-    private async void ShowMap(Map item)
+    private async Task ShowMap(Map item)
     {
         if (!_popup.IsActive)
         {

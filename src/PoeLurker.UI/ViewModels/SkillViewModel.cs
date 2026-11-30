@@ -44,11 +44,11 @@ public class SkillViewModel : Caliburn.Micro.PropertyChangedBase
     /// </summary>
     /// <param name="skill">The skill.</param>
     /// <param name="selectable">if set to <c>true</c> [selectable].</param>
-    public SkillViewModel(Skill skill, bool selectable)
+    public SkillViewModel(Skill skill, bool selectable, IEventAggregator eventAggregator = null)
     {
         _skill = skill;
         _selectable = selectable;
-        _eventAggregator = IoC.Get<IEventAggregator>();
+        _eventAggregator = eventAggregator;
     }
 
     #endregion

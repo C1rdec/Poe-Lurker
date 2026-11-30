@@ -7,7 +7,6 @@
 namespace PoeLurker.UI.ViewModels;
 
 using System;
-using System.Linq;
 using Caliburn.Micro;
 using PoeLurker.Patreon.Models.Ninja;
 
@@ -33,15 +32,6 @@ public class DivineRatioViewModel : PropertyChangedBase
     {
         _line = line;
         _ratio = line.ChaosEquivalent;
-        //this.Chart = new LineChartViewModel(false, 0);
-
-        var buyPoints = line.BuyLine.Data.Where(d => d.HasValue);
-        if (buyPoints.Any())
-        {
-            var minimum = Math.Abs(buyPoints.Min().Value);
-            //this.Chart.Add("Buy", buyPoints.Select(p => Convert.ToDouble(p + minimum + 1)));
-        }
-
         TotalChange = $"{line.BuyLine.TotalChange}%";
     }
 

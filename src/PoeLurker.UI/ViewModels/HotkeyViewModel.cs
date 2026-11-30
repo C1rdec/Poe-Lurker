@@ -108,7 +108,7 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Sets the key code.
     /// </summary>
-    public async void SetKeyCode()
+    public async Task SetKeyCode()
     {
         var value = await _getKey(NameValue);
         var code = value.Key;

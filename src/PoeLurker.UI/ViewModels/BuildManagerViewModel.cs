@@ -6,16 +6,7 @@
 
 namespace PoeLurker.UI.ViewModels;
 
-using System;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Net.Http;
-using System.Threading.Tasks;
-using Caliburn.Micro;
-using MahApps.Metro.Controls.Dialogs;
-using PoeLurker.Core.Helpers;
-using PoeLurker.Core.Services;
-using PoeLurker.UI.Models;
 
 /// <summary>
 /// Class BuildManagerViewModel.
@@ -27,13 +18,9 @@ public class BuildManagerViewModel : Caliburn.Micro.PropertyChangedBase
     #region Fields
 
     private ObservableCollection<BuildConfigurationViewModel> _configurations;
-    private readonly Func<string, string, MessageDialogStyle?, Task<MessageDialogResult>> _showMessage;
-    private readonly BuildManagerContext _context;
     private bool _skipOpen;
     private bool _isFlyoutOpen;
     private BuildConfigurationViewModel _selectedConfiguration;
-    private readonly BuildService _buildService;
-    private readonly GithubService _githubService;
 
     #endregion
 
@@ -42,14 +29,9 @@ public class BuildManagerViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Initializes a new instance of the <see cref="BuildManagerViewModel" /> class.
     /// </summary>
-    /// <param name="showMessage">The show message.</param>
-    /// <param name="service">The service.</param>
-    public BuildManagerViewModel(Func<string, string, MessageDialogStyle?, Task<MessageDialogResult>> showMessage, GithubService service)
+    public BuildManagerViewModel()
     {
-        _buildService = IoC.Get<BuildService>();
-        _showMessage = showMessage;
         _configurations = new ObservableCollection<BuildConfigurationViewModel>();
-        _githubService = service;
     }
 
     #endregion

@@ -11,10 +11,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Threading.Tasks;
-using Caliburn.Micro;
-using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Services;
 
 /// <summary>
@@ -23,8 +20,6 @@ using PoeLurker.Core.Services;
 public class ItemFilterService
 {
     public const string DefaultStyle = "Default";
-    private static readonly System.Text.RegularExpressions.Regex VersionRegex = new(@"^#\s*VERSION:\s*(\S+)", System.Text.RegularExpressions.RegexOptions.Multiline);
-    private const string OutputFilterFileName = "Poe-Lurker.filter";
     private const string RepositoryRawUrl = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/";
     private static readonly string[] StyleFileTags = ["0-SOFT", "1-REGULAR", "2-SEMI-STRICT", "3-STRICT", "4-VERY-STRICT", "5-UBER-STRICT", "6-UBER-PLUS-STRICT"];
     private static readonly Dictionary<string, string> StyleFolders = new()
@@ -36,16 +31,15 @@ public class ItemFilterService
         ["Vaal"] = "vaal",
         ["Zen"] = "zen",
     };
-    private static readonly TimeSpan BaseFilterCacheDuration = TimeSpan.FromMinutes(5);
-    private static readonly HttpClient HttpClient = new();
+    private readonly ItemFilterFiles _files;
+    private readonly CancellationToken _lifetime;
 
     private readonly PlayerService _playerService;
     private string _pendingBaseFilter;
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
     private bool _pendingFilterApplied;
-    private readonly object _cacheLock = new();
-    private readonly Dictionary<string, (DateTimeOffset Timestamp, string Content)> _downloadedFilterCache = new();
+    public Func<string, Task> ApplyInGameAsync { get; set; }
     private readonly Dictionary<string, string> _baseFilterUrls = new()
     {
         ["0 - Soft"] = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/NeverSink%27s%20filter%202%20-%200-SOFT.filter",
@@ -68,9 +62,11 @@ public class ItemFilterService
         "6 - Uber Plus Strict",
     ];
 
-    public ItemFilterService(PlayerService playerService)
+    public ItemFilterService(PlayerService playerService, ItemFilterFiles files, CancellationToken lifetime)
     {
         _playerService = playerService;
+        _files = files;
+        _lifetime = lifetime;
     }
 
     public string SelectedFilterStyle
@@ -290,31 +286,20 @@ public class ItemFilterService
             return;
         }
 
-        var finalFilter = BuildFinalFilter(additionalFilter, downloadedBaseFilter);
-        var outputDirectory = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "My Games",
-            "Path of Exile 2");
-
-        Directory.CreateDirectory(outputDirectory);
-        var outputPath = Path.Combine(outputDirectory, OutputFilterFileName);
-        await File.WriteAllTextAsync(outputPath, finalFilter, Encoding.UTF8);
+        await _files.WriteAsync(additionalFilter, downloadedBaseFilter, _lifetime);
 
         if (!applyInGame)
         {
             return;
         }
 
-        try
+        var apply = ApplyInGameAsync;
+        if (apply == null || _lifetime.IsCancellationRequested)
         {
-            var keyboardHelper = IoC.Get<PoeKeyboardHelper>();
-            var filterName = Path.GetFileNameWithoutExtension(OutputFilterFileName);
-            await keyboardHelper.ItemFilter(filterName);
+            return;
         }
-        catch
-        {
-            // Ignore when POE keyboard helper is not available.
-        }
+
+        await apply(ItemFilterFiles.FilterName);
 
         if (markApplied)
         {
@@ -338,11 +323,11 @@ public class ItemFilterService
 
     private async Task<string> GetBaseFilterContentAsync(string baseFilterUrl)
     {
-        var content = await GetCachedOrDownloadedContentAsync(baseFilterUrl);
-        var match = VersionRegex.Match(content ?? string.Empty);
-        if (match.Success)
+        var content = await _files.GetBaseAsync(baseFilterUrl, _lifetime);
+        var version = FilterText.GetVersion(content);
+        if (version != null)
         {
-            FilterVersion = match.Groups[1].Value;
+            FilterVersion = version;
         }
 
         return content;
@@ -377,10 +362,7 @@ public class ItemFilterService
 
         try
         {
-            lock (_cacheLock)
-            {
-                _downloadedFilterCache.Remove(url);
-            }
+            _files.Invalidate(url);
 
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
@@ -398,34 +380,4 @@ public class ItemFilterService
         }
     }
 
-    private async Task<string> GetCachedOrDownloadedContentAsync(string baseFilterUrl)
-    {
-        lock (_cacheLock)
-        {
-            if (_downloadedFilterCache.TryGetValue(baseFilterUrl, out var cacheEntry)
-                && DateTimeOffset.UtcNow - cacheEntry.Timestamp <= BaseFilterCacheDuration)
-            {
-                return cacheEntry.Content;
-            }
-        }
-
-        var downloadedContent = await HttpClient.GetStringAsync(baseFilterUrl);
-
-        lock (_cacheLock)
-        {
-            _downloadedFilterCache[baseFilterUrl] = (DateTimeOffset.UtcNow, downloadedContent);
-        }
-
-        return downloadedContent;
-    }
-
-    private static string BuildFinalFilter(string additionalFilter, string downloadedBaseFilter)
-    {
-        if (string.IsNullOrWhiteSpace(additionalFilter))
-        {
-            return downloadedBaseFilter;
-        }
-
-        return $"{additionalFilter.TrimEnd()}\n\n{downloadedBaseFilter}";
-    }
 }

@@ -60,9 +60,11 @@ public class ModifierConverter : MarkupExtension, IValueConverter
     /// </returns>
     public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        var myCurrencyType = (Winook.Modifiers)Enum.Parse(typeof(Winook.Modifiers), parameter.ToString());
-        var currentCurrencyType = (Winook.Modifiers)Enum.Parse(typeof(Winook.Modifiers), value.ToString());
-        return myCurrencyType == currentCurrencyType ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+        return Enum.TryParse<Winook.Modifiers>(parameter?.ToString(), out var expected)
+            && Enum.TryParse<Winook.Modifiers>(value?.ToString(), out var actual)
+            && expected == actual
+            ? System.Windows.Visibility.Visible
+            : System.Windows.Visibility.Collapsed;
     }
 
     /// <summary>
@@ -75,10 +77,9 @@ public class ModifierConverter : MarkupExtension, IValueConverter
     /// <returns>
     /// A converted value. If the method returns null, the valid null value is used.
     /// </returns>
-    /// <exception cref="System.NotImplementedException">Not implemented.</exception>
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        throw new NotImplementedException();
+        return Binding.DoNothing;
     }
 
     #endregion

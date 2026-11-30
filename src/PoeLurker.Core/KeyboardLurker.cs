@@ -7,7 +7,6 @@
 namespace PoeLurker.Core;
 
 using System;
-using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Desktop.Robot;
@@ -40,7 +39,7 @@ public class KeyboardLurker
     private bool _disposed;
     private KeyCode _toggleBuildCode;
     private readonly int _processId;
-    private readonly bool _hooked;
+    private bool _handlersInstalled;
     private bool _disabled;
 
     #endregion
@@ -70,8 +69,7 @@ public class KeyboardLurker
 
         _settingsService.OnSave += SettingsService_OnSave;
         _keyboardHook = new KeyboardHook(_processId);
-        _ = _keyboardHook.InstallAsync();
-        _hooked = true;
+        _ = ObserveAsync(_keyboardHook.InstallAsync());
     }
 
     #endregion
@@ -113,11 +111,6 @@ public class KeyboardLurker
     /// </summary>
     public event KeyboardEventHandler OpenWikiPressed;
 
-    /// <summary>
-    /// Occurs when [wiki action pressed].
-    /// </summary>
-    public event KeyboardEventHandler PoeTradePressed;
-
     #endregion
 
     #region Properties
@@ -130,27 +123,6 @@ public class KeyboardLurker
     #endregion
 
     #region Methods
-
-    /// <summary>
-    /// Waits for next key asynchronous.
-    /// </summary>
-    /// <returns>The next key press.</returns>
-    public Task<ushort> WaitForNextKeyAsync()
-    {
-        var taskCompletionSource = new TaskCompletionSource<ushort>();
-        using var hook = new KeyboardHook(Environment.ProcessId);
-
-        void handler(object s, KeyboardMessageEventArgs e)
-        {
-            taskCompletionSource.SetResult(e.KeyValue);
-            hook.MessageReceived -= handler;
-        }
-
-        hook.MessageReceived += handler;
-        _ = hook.InstallAsync();
-
-        return taskCompletionSource.Task;
-    }
 
     /// <summary>
     /// Toggles the build.
@@ -177,7 +149,8 @@ public class KeyboardLurker
         {
             if (disposing)
             {
-                _keyboardHook.RemoveAllHandlers();
+                _settingsService.OnSave -= SettingsService_OnSave;
+                UninstallHandlers();
                 _keyboardHook.Uninstall();
                 _keyboardHook.Dispose();
             }
@@ -190,7 +163,7 @@ public class KeyboardLurker
     /// Mains the action toggled.
     /// </summary>
     /// <param name="e">The <see cref="KeyboardMessageEventArgs"/> instance containing the event data.</param>
-    private async void MainActionToggled(KeyboardMessageEventArgs e)
+    private async Task MainActionToggled(KeyboardMessageEventArgs e)
     {
         if (_disabled)
         {
@@ -263,6 +236,12 @@ public class KeyboardLurker
     /// </summary>
     public void InstallHandlers()
     {
+        if (_disposed || _handlersInstalled)
+        {
+            return;
+        }
+
+        _handlersInstalled = true;
         if (_settingsService.BuildHelper)
         {
             _toggleBuildCode = _hotkeyService.ToggleBuild;
@@ -273,7 +252,7 @@ public class KeyboardLurker
         _keyboardHook.AddHandler(KeyCode.Delete, DeleteItem);
 
         // Hotkeys
-        _hotkeyService.Main.Install(_keyboardHook, MainActionToggled, true);
+        _hotkeyService.Main.Install(_keyboardHook, e => _ = ObserveAsync(MainActionToggled(e)), true);
         _hotkeyService.Whisper.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, WhisperPressed));
         _hotkeyService.Busy.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, BusyPressed));
         _hotkeyService.Dismiss.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, DismissPressed));
@@ -281,8 +260,20 @@ public class KeyboardLurker
         _hotkeyService.JoinKingsmarch.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, JoinKingsmarch));
         _hotkeyService.JoinHideout.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, JoinHideout));
         _hotkeyService.RemainingMonster.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, RemainingMonsters));
-        _hotkeyService.SearchItem.Install(_keyboardHook, SearchItem);
-        _hotkeyService.PoeTrade.Install(_keyboardHook, OpenPoeTrade);
+        _hotkeyService.SearchItem.Install(_keyboardHook, ignored => _ = ObserveAsync(SearchItem()));
+        _hotkeyService.PoeTrade.Install(_keyboardHook, ignored => _ = ObserveAsync(OpenPoeTrade()));
+    }
+
+    private static async Task ObserveAsync(Task task)
+    {
+        try
+        {
+            await task.ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn(ex, "A keyboard hook operation failed.");
+        }
     }
 
     private void HandleKeyboardMessage(KeyboardMessageEventArgs message, KeyboardEventHandler handler)
@@ -311,14 +302,19 @@ public class KeyboardLurker
     /// </summary>
     private void UninstallHandlers()
     {
-        if (!_hooked)
+        if (!_handlersInstalled)
         {
             return;
         }
 
+        _handlersInstalled = false;
+        _keyboardHook.MessageReceived -= KeyboardHook_MessageReceived;
         _keyboardHook.RemoveAllHandlers();
 
         _hotkeyService.Main.Uninstall();
+        _hotkeyService.Whisper.Uninstall();
+        _hotkeyService.SearchItem.Uninstall();
+        _hotkeyService.PoeTrade.Uninstall();
         _hotkeyService.Busy.Uninstall();
         _hotkeyService.Dismiss.Uninstall();
         _hotkeyService.OpenWiki.Uninstall();
@@ -330,8 +326,7 @@ public class KeyboardLurker
     /// <summary>
     /// Searches the item.
     /// </summary>
-    /// <param name="e">The <see cref="KeyboardMessageEventArgs"/> instance containing the event data.</param>
-    private async void SearchItem(KeyboardMessageEventArgs e)
+    private async Task SearchItem()
     {
         var baseType = await GetItemSearchValueInClipboard();
         if (string.IsNullOrEmpty(baseType))
@@ -342,7 +337,7 @@ public class KeyboardLurker
         await _keyboardHelper.Search(baseType);
     }
 
-    private async void OpenPoeTrade(KeyboardMessageEventArgs e)
+    private async Task OpenPoeTrade()
     {
         var itemText = await GetClipboardTextAsync();
         if (string.IsNullOrEmpty(itemText))

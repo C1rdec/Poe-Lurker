@@ -95,7 +95,7 @@ public class HideoutViewModel : PoeOverlayBase
     /// <summary>
     /// Joins the Guild hideout.
     /// </summary>
-    public async void JoinKingsmarch()
+    public async Task JoinKingsmarch()
     {
         await _keyboardHelper.JoinKingsmarch();
     }
@@ -103,7 +103,7 @@ public class HideoutViewModel : PoeOverlayBase
     /// <summary>
     /// Joins the hideout.
     /// </summary>
-    public async void JoinHideout()
+    public async Task JoinHideout()
     {
         await _keyboardHelper.JoinHideout();
     }

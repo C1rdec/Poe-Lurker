@@ -21,7 +21,6 @@ using Caliburn.Micro;
 using MahApps.Metro.Controls;
 using MahApps.Metro.Controls.Dialogs;
 using Microsoft.Win32;
-using NAudio.Wave;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Services;
@@ -56,10 +55,10 @@ public class SettingsViewModel : Screen
     private int _joinHideoutVolume;
     private readonly PoeLurkerPatreonService _currentPatreonService;
     private readonly SoundService _soundService;
-    private CancellationTokenSource _currentTokenSource;
+    private readonly SoundPreview _soundPreview = new();
+    private readonly PoeLurkerUpdateManager _updateManager;
     private bool _hasCustomTradeSound;
     private bool _hasCustomItemSound;
-    private WaveOutEvent _currentSound;
     private bool _isCharacterOpen;
     private bool _isPushBulletOpen;
     private CharacterManagerViewModel _characterManager;
@@ -81,21 +80,21 @@ public class SettingsViewModel : Screen
     /// <param name="settingsService">The settings service.</param>
     /// <param name="hotkeyService">The key code service.</param>
     /// <param name="soundService">The sound service.</param>
-    /// <param name="githubService">The github service.</param>
-    /// <param name="pushBulletService">The PushBullet service.</param>
+    /// <param name="pushBulletService">
     /// <param name="pushHoverService">The pushHover service.</param>
     public SettingsViewModel(
         KeyboardHelper keyboardHelper,
         SettingsService settingsService,
         SoundService soundService,
         HotkeyService hotkeyService,
-        GithubService githubService,
         PushBulletService pushBulletService,
         PushHoverService pushHoverService,
         WinookService winookService,
-        PoeLurkerPatreonService patreonService)
+        PoeLurkerPatreonService patreonService,
+        PoeLurkerUpdateManager updateManager)
     {
         _currentPatreonService = patreonService;
+        _updateManager = updateManager;
         _winookService = winookService;
         _keyboardHelper = keyboardHelper;
         _settingService = settingsService;
@@ -105,7 +104,7 @@ public class SettingsViewModel : Screen
         _excludePropertyNames = GetExcludedPropertyNames();
         PropertyChanged += SettingsViewModel_PropertyChanged;
 
-        BuildManager = new BuildManagerViewModel(ShowMessage, githubService);
+        new BuildManagerViewModel();
 
         PushProviders = [];
         var pushBulletViewModel = new PushProviderViewModel("Pushbullet", pushBulletService);
@@ -1034,16 +1033,16 @@ public class SettingsViewModel : Screen
 
     #region Methods
 
-    public void SetPowered()
+    public async Task SetPowered()
     {
         ThankYouMessage = PoweredThankYou;
-        SaveSettings();
+        await SaveSettings();
     }
 
     /// <summary>
     /// Reset all hotkeys.
     /// </summary>
-    public async void ResetHotkeys()
+    public async Task ResetHotkeys()
     {
         var result = await ShowMessage("Wait!", "You are about to reset all hotkeys.", MessageDialogStyle.AffirmativeAndNegative);
         if (result == MessageDialogResult.Negative)
@@ -1168,8 +1167,7 @@ public class SettingsViewModel : Screen
         {
             try
             {
-                _currentSound?.Stop();
-                _currentSound = null;
+                _soundPreview.Stop();
 
                 AssetService.Delete(SoundService.TradeAlertFileName);
             }
@@ -1213,8 +1211,7 @@ public class SettingsViewModel : Screen
         {
             try
             {
-                _currentSound?.Stop();
-                _currentSound = null;
+                _soundPreview.Stop();
 
                 AssetService.Delete(SoundService.ItemAlertFileName);
             }
@@ -1289,11 +1286,9 @@ public class SettingsViewModel : Screen
     /// <summary>
     /// Updates this instance.
     /// </summary>
-    public async void Update()
+    public async Task Update()
     {
-        var updateManager = IoC.Get<PoeLurkerUpdateManager>();
-
-        await ShowProgress("Hold on", "Updating...", updateManager.Update());
+        await ShowProgress("Hold on", "Updating...", _updateManager.Update());
     }
 
     /// <summary>
@@ -1325,25 +1320,25 @@ public class SettingsViewModel : Screen
 
         if (Pledging)
         {
-            NotifyPledged();
+            await NotifyPledged();
         }
     }
 
-    private void NotifyPledged()
+    private async Task NotifyPledged()
     {
         BlessingText = "A blessing I can’t deny";
         SearchEnabled = true;
         MapEnabled = true;
         DashboardEnabled = true;
         _settingService.ConnectedToPatreon = true;
-        SaveSettings();
+        await SaveSettings();
         NotifyOfPropertyChange(() => NotConnected);
     }
 
     /// <summary>
     /// Saves the settings.
     /// </summary>
-    public async void SaveSettings()
+    public async Task SaveSettings()
     {
         await ShowProgress("Hold on", "Saving setings...", () =>
         {
@@ -1356,7 +1351,7 @@ public class SettingsViewModel : Screen
     /// <summary>
     /// Pledges this instance.
     /// </summary>
-    public async void Pledge()
+    public async Task Pledge()
     {
         if (Keyboard.IsKeyDown(Key.LeftCtrl))
         {
@@ -1393,6 +1388,7 @@ public class SettingsViewModel : Screen
     /// <param name="close">Inidicates whether this instance will be closed.</param>
     protected override async Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        _soundPreview.Stop();
         if (close)
         {
             _settingService.Save();
@@ -1415,12 +1411,15 @@ public class SettingsViewModel : Screen
         AlertVolume = (int)(_settingService.AlertVolume * 100);
         ItemAlertVolume = (int)(_settingService.ItemAlertVolume * 100);
         JoinHideoutVolume = (int)(_settingService.JoinHideoutVolume * 100);
-        CheckForUpdate();
+        NeedsUpdate = await _updateManager.CheckForUpdate();
 
         if (_settingService.ConnectedToPatreon)
         {
-            _ = _currentPatreonService.CheckPledgeStatus().ContinueWith(t =>
+            try
             {
+                await _currentPatreonService.CheckPledgeStatus();
+                token.ThrowIfCancellationRequested();
+
                 Pledging = _currentPatreonService.Pledging;
                 if (Pledging)
                 {
@@ -1434,14 +1433,14 @@ public class SettingsViewModel : Screen
                     _settingService.ConnectedToPatreon = false;
                     _settingService.Save();
                 }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                Logger.Warn(ex, "Could not check pledge status.");
+            }
+        }
 
-                _activated = true;
-            });
-        }
-        else
-        {
-            _activated = true;
-        }
+        _activated = true;
 
         await base.OnActivatedAsync(token);
     }
@@ -1525,15 +1524,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Checks for update.
-    /// </summary>
-    private async void CheckForUpdate()
-    {
-        var updateManager = IoC.Get<PoeLurkerUpdateManager>();
-        NeedsUpdate = await updateManager.CheckForUpdate();
-    }
-
-    /// <summary>
     /// Handles the PropertyChanged event of the SettingsViewModel control.
     /// </summary>
     /// <param name="sender">The source of the event.</param>
@@ -1560,76 +1550,28 @@ public class SettingsViewModel : Screen
                 return;
             }
 
-            if (_currentTokenSource != null)
-            {
-                _currentTokenSource.Cancel();
-                _currentTokenSource.Dispose();
-                _currentTokenSource = null;
-            }
-
-            _currentTokenSource = new CancellationTokenSource();
-            PlaySoundTest(() =>
-            {
-                _currentSound = _soundService.PlayTradeAlert(_settingService.AlertVolume);
-            }, _currentTokenSource.Token);
+            _ = _soundPreview.PlayAsync(() => _soundService.PlayTradeAlert(_settingService.AlertVolume));
         }
         else if (e.PropertyName == nameof(ItemAlertVolume))
         {
             _settingService.ItemAlertVolume = (float)ItemAlertVolume / 100;
-
-            if (!_activated)
+            if (_activated)
             {
-                return;
+                _ = _soundPreview.PlayAsync(() => _soundService.PlayItemAlert(_settingService.ItemAlertVolume));
             }
-
-            if (_currentTokenSource != null)
-            {
-                _currentTokenSource.Cancel();
-                _currentTokenSource.Dispose();
-                _currentTokenSource = null;
-            }
-
-            _currentTokenSource = new CancellationTokenSource();
-            PlaySoundTest(() =>
-            {
-                _currentSound = _soundService.PlayItemAlert(_settingService.ItemAlertVolume);
-            }, _currentTokenSource.Token);
         }
         else if (e.PropertyName == nameof(JoinHideoutVolume))
         {
             _settingService.JoinHideoutVolume = (float)JoinHideoutVolume / 100;
-
-            if (!_activated)
+            if (_activated)
             {
-                return;
+                _ = _soundPreview.PlayAsync(() =>
+                {
+                    _soundService.PlayJoinHideout(_settingService.JoinHideoutVolume);
+                    return null;
+                });
             }
-
-            if (_currentTokenSource != null)
-            {
-                _currentTokenSource.Cancel();
-                _currentTokenSource.Dispose();
-                _currentTokenSource = null;
-            }
-
-            _currentTokenSource = new CancellationTokenSource();
-            PlaySoundTest(() => _soundService.PlayJoinHideout(_settingService.JoinHideoutVolume), _currentTokenSource.Token);
         }
-    }
-
-    /// <summary>
-    /// Plays the sound test.
-    /// </summary>
-    /// <param name="token">The token.</param>
-    /// <param name="callback">The callback.</param>
-    private async void PlaySoundTest(System.Action callback, CancellationToken token)
-    {
-        await Task.Delay(300);
-        if (token.IsCancellationRequested)
-        {
-            return;
-        }
-
-        callback();
     }
 
     /// <summary>
@@ -1664,9 +1606,14 @@ public class SettingsViewModel : Screen
         var controller = await coordinator.ShowProgressAsync(this, title, message);
         controller.SetIndeterminate();
 
-        await task;
-
-        await controller.CloseAsync();
+        try
+        {
+            await task;
+        }
+        finally
+        {
+            await controller.CloseAsync();
+        }
     }
 
     /// <summary>

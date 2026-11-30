@@ -7,7 +7,6 @@
 namespace PoeLurker.UI.ViewModels;
 
 using System;
-using System.Linq;
 using Caliburn.Micro;
 using PoeLurker.Core.Models;
 using PoeLurker.Patreon.Models.Ninja;
@@ -37,15 +36,6 @@ public class ItemChartViewModel : PropertyChangedBase
         _item = item;
 
         Price = PriceInDivine ? line.DivineValue : line.ChaosValue;
-        //this.Chart = new LineChartViewModel(false, 0);
-
-        var buyPoints = _line.PriceLine.Data.Where(d => d.HasValue);
-        if (buyPoints.Any())
-        {
-            var minimum = Math.Abs(buyPoints.Min().Value);
-            //this.Chart.Add("Buy", buyPoints.Select(p => Convert.ToDouble(p + minimum + 1)));
-        }
-
         TotalChange = $"{_line.PriceLine.TotalChange}%";
     }
 

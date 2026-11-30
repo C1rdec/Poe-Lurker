@@ -28,7 +28,6 @@ public class PathOfBuildingService : HttpServiceBase
     private const string SkillTreeDataUrl = "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/main/data.json";
 
     private readonly object _initializeLock = new();
-    private readonly GithubService _githubService;
     private Task _initializeTask;
     private List<Gem> _knownGems = [];
     private List<UniqueItem> _knownUniques = [];
@@ -41,10 +40,8 @@ public class PathOfBuildingService : HttpServiceBase
     /// <summary>
     /// Initializes a new instance of the <see cref="PathOfBuildingService"/> class.
     /// </summary>
-    /// <param name="githubService">The github service.</param>
-    public PathOfBuildingService(GithubService githubService)
+    public PathOfBuildingService()
     {
-        _githubService = githubService;
     }
 
     #endregion
@@ -84,15 +81,14 @@ public class PathOfBuildingService : HttpServiceBase
             return false;
         }
 
-        var document = XDocument.Parse(xml);
-
-        var buildElement = document.Root.Element("Build");
-        if (buildElement == null)
+        try
+        {
+            return XDocument.Parse(xml).Root?.Element("Build") != null;
+        }
+        catch (System.Xml.XmlException)
         {
             return false;
         }
-
-        return true;
     }
 
     /// <summary>
@@ -111,8 +107,6 @@ public class PathOfBuildingService : HttpServiceBase
 
     private async Task LoadAsync()
     {
-        //_knownGems = await _githubService.Gems();
-        //_knownUniques = await _githubService.Uniques();
         _nodeIdMap = await LoadNodeIdMapAsync();
         IsInitialize = true;
     }
@@ -126,11 +120,6 @@ public class PathOfBuildingService : HttpServiceBase
     /// </returns>
     public Build Decode(string buildValue)
     {
-        //if (_knownGems == null)
-        //{
-        //    throw new InvalidOperationException("Must be initialized");
-        //}
-
         var build = new Build()
         {
             Value = buildValue,
@@ -296,11 +285,12 @@ public class PathOfBuildingService : HttpServiceBase
     public string Encode(string build)
     {
         using var output = new MemoryStream();
-        using var input = new MemoryStream(Encoding.ASCII.GetBytes(build));
-        using var decompressor = new GZipStream(output, CompressionMode.Compress);
-        input.CopyTo(decompressor);
+        using (var compressor = new ZLibStream(output, CompressionMode.Compress, leaveOpen: true))
+        {
+            compressor.Write(Encoding.UTF8.GetBytes(build));
+        }
 
-        return Convert.ToBase64String(output.ToArray());
+        return Convert.ToBase64String(output.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_');
     }
 
     private static int EstimateRequiredLevel(XElement spec)
@@ -428,7 +418,7 @@ public class PathOfBuildingService : HttpServiceBase
     /// <param name="pobXmlOrCode">The PoB XML content or encoded build code.</param>
     /// <param name="buildName">The name for the build.</param>
     /// <returns>The JSON string in the official .build format.</returns>
-    private string ConvertToOfficialBuild(
+    internal string ConvertToOfficialBuild(
         string pobXmlOrCode,
         string buildName = "Imported Build",
         bool includeInventorySlots = true,
@@ -455,7 +445,7 @@ public class PathOfBuildingService : HttpServiceBase
             var ascendancy = buildElement.Attribute("ascendClassName")?.Value;
             if (!string.IsNullOrEmpty(ascendancy) && ascendancy != "None")
             {
-                officialBuild.Ascendancy = MapAscendancy(buildElement.Attribute("className")?.Value, ascendancy);
+                officialBuild.Ascendancy = MapAscendancy(ascendancy);
             }
 
             // Description from notes
@@ -827,7 +817,7 @@ public class PathOfBuildingService : HttpServiceBase
         return items;
     }
 
-    private static string MapAscendancy(string className, string ascendancy)
+    private static string MapAscendancy(string ascendancy)
     {
         // The official format uses internal IDs like "Ranger3" for Pathfinder
         // PoB stores ascendancyInternalId in the Spec element, fall back to className + ascendancy

@@ -152,7 +152,7 @@ public class OutgoingOfferViewModel : PropertyChangedBase
     /// <summary>
     /// Whoes the is.
     /// </summary>
-    public async void WhoIs()
+    public async Task WhoIs()
     {
         await _keyboardHelper.WhoIs(_event.PlayerName);
     }
@@ -160,7 +160,7 @@ public class OutgoingOfferViewModel : PropertyChangedBase
     /// <summary>
     /// Mains the action.
     /// </summary>
-    public async void MainAction()
+    public async Task MainAction()
     {
         if (Keyboard.IsKeyDown(Key.LeftAlt) || Keyboard.IsKeyDown(Key.RightAlt))
         {
@@ -181,7 +181,7 @@ public class OutgoingOfferViewModel : PropertyChangedBase
     /// <summary>
     /// Res the send the offer.
     /// </summary>
-    public async void ReSend()
+    public async Task ReSend()
     {
         _skipMainAction = true;
         await _keyboardHelper.Whisper(_event.PlayerName, _event.WhisperMessage);

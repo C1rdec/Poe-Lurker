@@ -8,9 +8,7 @@ namespace PoeLurker.Core.Extensions;
 
 using System;
 using System.Diagnostics;
-using System.Linq;
 using System.Text;
-using System.Threading;
 
 /// <summary>
 /// Represents all the extension methods.
@@ -41,27 +39,7 @@ public static class ProcessExtensions
     public static IntPtr GetWindowHandle(this Process process)
     {
         process.Refresh();
-        Process newProcess;
-
-        try
-        {
-            do
-            {
-                newProcess = Process.GetProcessesByName(process.ProcessName).FirstOrDefault();
-                Thread.Sleep(200);
-                if (process == null)
-                {
-                    throw new InvalidOperationException();
-                }
-            }
-            while (newProcess.MainWindowHandle == IntPtr.Zero);
-        }
-        catch
-        {
-            return process.GetWindowHandle();
-        }
-
-        return newProcess.MainWindowHandle;
+        return process.HasExited ? IntPtr.Zero : process.MainWindowHandle;
     }
 
     public static void OpenUrl(string url)

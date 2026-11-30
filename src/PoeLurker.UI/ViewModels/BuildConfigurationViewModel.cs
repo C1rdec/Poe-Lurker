@@ -8,11 +8,9 @@ namespace PoeLurker.UI.ViewModels;
 
 using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using Caliburn.Micro;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Models;
-using PoeLurker.Core.Services;
 
 /// <summary>
 /// Class BuildConfigurationViewModel.
@@ -24,7 +22,7 @@ public class BuildConfigurationViewModel : PropertyChangedBase
     #region Fields
 
     private Build _build;
-    private readonly BuildSettings _settings;
+    private readonly BuildSettings _settings = new();
     private string _ascendency;
     private bool _isSkillTreeOpen;
 

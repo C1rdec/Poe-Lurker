@@ -61,9 +61,11 @@ public class CurrencyTypeConverter : MarkupExtension, IValueConverter
     /// </returns>
     public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        var myCurrencyType = (CurrencyType)Enum.Parse(typeof(CurrencyType), parameter.ToString());
-        var currentCurrencyType = (CurrencyType)Enum.Parse(typeof(CurrencyType), value.ToString());
-        return myCurrencyType == currentCurrencyType ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+        return Enum.TryParse<CurrencyType>(parameter?.ToString(), out var expected)
+            && Enum.TryParse<CurrencyType>(value?.ToString(), out var actual)
+            && expected == actual
+            ? System.Windows.Visibility.Visible
+            : System.Windows.Visibility.Collapsed;
     }
 
     /// <summary>
@@ -76,10 +78,9 @@ public class CurrencyTypeConverter : MarkupExtension, IValueConverter
     /// <returns>
     /// A converted value. If the method returns null, the valid null value is used.
     /// </returns>
-    /// <exception cref="System.NotImplementedException">Not implemented.</exception>
     public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
     {
-        throw new NotImplementedException();
+        return Binding.DoNothing;
     }
 
     #endregion

@@ -126,5 +126,17 @@ public class Skill
         return true;
     }
 
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        foreach (var gem in Gems)
+        {
+            hash.Add(gem.Id);
+            hash.Add(gem.Name);
+        }
+
+        return hash.ToHashCode();
+    }
+
     #endregion
 }

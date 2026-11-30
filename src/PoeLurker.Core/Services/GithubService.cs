@@ -20,75 +20,61 @@ using PoeLurker.Core.Models;
 /// <seealso cref="PoeLurker.Core.Services.HttpServiceBase" />
 public class GithubService : HttpServiceBase
 {
-    private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
-    private static readonly JsonSerializerOptions Options = new JsonSerializerOptions
+    private const string DataUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/main/assets/Data/";
+    private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNameCaseInsensitive = true,
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) }
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
     };
+
+    private readonly object _cacheLock = new();
     private Task<List<Gem>> _gemsTask;
     private Task<List<UniqueItem>> _itemsTask;
+    private IReadOnlyList<WikiItem> _searchIndex = [];
 
-    /// <summary>
-    /// Gets all items.
-    /// </summary>
-    public IEnumerable<WikiItem> AllItems => _gemsTask.Result.Concat<WikiItem>(_itemsTask.Result);
+    public GithubService(HttpClient client) : base(client)
+    {
+    }
 
-    /// <summary>
-    /// Gemses this instance.
-    /// </summary>
-    /// <returns>List of Gems.</returns>
     public Task<List<Gem>> Gems()
     {
-        if (_gemsTask != null)
+        lock (_cacheLock)
         {
-            return _gemsTask;
-        }
-        else
-        {
-            _gemsTask = GetText($"https://raw.githubusercontent.com/C1rdec/Poe-Lurker/main/assets/Data/GemInfo.json?{Guid.NewGuid()}").ContinueWith(t =>
+            if (_gemsTask == null || _gemsTask.IsFaulted || _gemsTask.IsCanceled)
             {
-                return JsonSerializer.Deserialize<List<Gem>>(t.Result, Options);
-            });
+                _gemsTask = LoadAsync<Gem>("GemInfo.json");
+            }
 
             return _gemsTask;
         }
     }
 
-    /// <summary>
-    /// Uniqueses this instance.
-    /// </summary>
-    /// <returns>List of uniques.</returns>
     public Task<List<UniqueItem>> Uniques()
     {
-        if (_itemsTask != null)
+        lock (_cacheLock)
         {
-            return _itemsTask;
-        }
-        else
-        {
-            _itemsTask = GetText($"https://raw.githubusercontent.com/C1rdec/Poe-Lurker/main/assets/Data/UniqueInfo.json?{Guid.NewGuid()}").ContinueWith(t =>
+            if (_itemsTask == null || _itemsTask.IsFaulted || _itemsTask.IsCanceled)
             {
-                return JsonSerializer.Deserialize<List<UniqueItem>>(t.Result, Options);
-            });
+                _itemsTask = LoadAsync<UniqueItem>("UniqueInfo.json");
+            }
 
             return _itemsTask;
         }
     }
 
-    /// <summary>
-    /// Searches the specified value.
-    /// </summary>
-    /// <param name="value">The value.</param>
-    /// <returns>The list of items.</returns>
-    public IEnumerable<WikiItem> Search(string value)
+    public async Task LoadSearchIndexAsync(CancellationToken token)
     {
-        if (string.IsNullOrEmpty(value) || _itemsTask == null || _gemsTask == null)
-        {
-            return Enumerable.Empty<WikiItem>();
-        }
-
-        value = value.ToLower();
-        return AllItems.Where(i => i.Name.ToLower().Contains(value)).Take(10);
+        var gems = Gems();
+        var uniques = Uniques();
+        await Task.WhenAll(gems, uniques).WaitAsync(token);
+        _searchIndex = (await gems).Concat<WikiItem>(await uniques).ToArray();
     }
+
+    public IEnumerable<WikiItem> Search(string value)
+        => string.IsNullOrEmpty(value)
+            ? []
+            : _searchIndex.Where(item => item.Name?.Contains(value, StringComparison.OrdinalIgnoreCase) == true).Take(10);
+
+    private async Task<List<T>> LoadAsync<T>(string file)
+        => JsonSerializer.Deserialize<List<T>>(await GetText(DataUrl + file).ConfigureAwait(false), Options) ?? [];
 }

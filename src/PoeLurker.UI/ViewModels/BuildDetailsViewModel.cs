@@ -7,7 +7,6 @@
 namespace PoeLurker.UI.ViewModels;
 
 using System;
-using System.Linq;
 using System.Threading.Tasks;
 using PoeLurker.Core.Models;
 using PoeLurker.UI.Controls;

@@ -211,7 +211,20 @@ public class WikiViewModel : PoeOverlayBase
     /// </summary>
     protected async override Task OnActivatedAsync(CancellationToken token)
     {
-        _uniques = await _githubService.Uniques();
+        try
+        {
+            await _githubService.LoadSearchIndexAsync(token);
+            _uniques = await _githubService.Uniques();
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+        catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or System.Text.Json.JsonException or TaskCanceledException)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Warn(ex, "Could not load wiki data.");
+            _uniques ??= [];
+        }
         SetInForeground();
         _mouseLurker.MouseLeftButtonUp += MouseLurker_MouseLeftButtonUp;
 
@@ -291,7 +304,7 @@ public class WikiViewModel : PoeOverlayBase
                     Items.Add(new GemViewModel(gem));
                     break;
                 case UniqueItem uniqueItem:
-                    Items.Add(new UniqueItemViewModel(uniqueItem, OnItemClick));
+                    Items.Add(new UniqueItemViewModel(uniqueItem, OnItemClick, () => SettingsService.RecentLeagueName));
                     break;
                 default:
                     break;

@@ -20,7 +20,6 @@ public class TimelineViewModel : Screen, IViewAware
     #region Fields
 
     private TimelineView _view;
-    private double _actualWidth;
     private readonly TimelineInformation _information;
 
     #endregion
@@ -156,7 +155,6 @@ public class TimelineViewModel : Screen, IViewAware
     private void SetActualWidth()
     {
         _information.ActualWidth = _view.ActualWidth;
-        _actualWidth = _view.ActualWidth;
         NotifyOfPropertyChange("Progress");
 
         foreach (var item in Items)

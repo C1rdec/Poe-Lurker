@@ -135,10 +135,15 @@ public class OutgoingbarViewModel : PoeOverlayBase
     /// <param name="close">Inidicates whether this instance will be closed.</param>
     protected override Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        _clientLurker.OutgoingOffer -= Lurker_OutgoingOffer;
+        _clientLurker.TradeAccepted -= Lurker_TradeAccepted;
+
+        _timer.Stop();
         if (close)
         {
-            _clientLurker.OutgoingOffer -= Lurker_OutgoingOffer;
-            _clientLurker.TradeAccepted -= Lurker_TradeAccepted;
+            Offers.CollectionChanged -= Offers_CollectionChanged;
+            _timer.Elapsed -= Timer_Elapsed;
+            _timer.Dispose();
         }
 
         return base.OnDeactivateAsync(close, token);
