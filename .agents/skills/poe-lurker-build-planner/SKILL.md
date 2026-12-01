@@ -1,6 +1,6 @@
 ---
 name: poe-lurker-build-planner
-description: Work on Poe Lurker build import, Path of Building decoding, passive trees, gems, build selection, file watching, or Path of Exile 2 official Build Planner synchronization.
+description: Use when working on Poe Lurker build import, Path of Building decoding, passive trees, gems, build selection, file watching, or Path of Exile 2 official Build Planner synchronization.
 ---
 
 # Poe Lurker Build Planner

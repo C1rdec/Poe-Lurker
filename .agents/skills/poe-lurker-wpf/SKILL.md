@@ -1,18 +1,18 @@
 ---
 name: poe-lurker-wpf
-description: Change Poe Lurker overlays, XAML layout, focus, pinning, visibility, game-window docking, scaling, or WPF rendering and UI performance. Use the Caliburn skill as well for binding and View/ViewModel conventions.
+description: Use when changing Poe Lurker overlays, XAML layout, focus, pinning, visibility, game-window docking, scaling, or WPF rendering and UI performance. Pair with the caliburn-micro-wpf skill for binding and View/ViewModel conventions.
 ---
 
 # Poe Lurker WPF and Overlays
 
-For general Caliburn.Micro binding, action, and naming rules, also follow [the Caliburn.Micro skill](../../../.github/skills/caliburn-micro-wpf/SKILL.md). This skill covers Poe Lurker-specific overlay behavior.
+For general Caliburn.Micro binding, action, and naming rules, also follow [the Caliburn.Micro skill](../caliburn-micro-wpf/SKILL.md). This skill covers Poe Lurker-specific overlay behavior.
 
 Start with:
 
 - `src/PoeLurker.UI/ViewModels/PoeOverlayBase.cs`: lifecycle, foreground visibility, manual hide/show, scaling, docking notifications, and cleanup.
 - The concrete overlay's `SetWindowPosition(PoeWindowInformation)` implementation.
 - `src/PoeLurker.Core/Helpers/DockingHelper.cs` and `Models/PoeWindowInformation.cs`: game-window geometry and foreground state.
-- The paired file under `UI/Views` only after identifying the owning ViewModel property or action.
+- The paired file under `src/PoeLurker.UI/Views` only after identifying the owning ViewModel property or action.
 - `BuildViewModel` and `BuildView.xaml.cs` for pinning, focus, tool-window behavior, and build overlay sizing.
 
 Preserve the difference between user-requested hiding, loss of game foreground, closing, and deactivation. Apply the established X/Y scaling helpers to game-relative coordinates, and keep positioning based on the current `PoeWindowInformation` rather than fixed desktop coordinates.

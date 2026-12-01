@@ -1,6 +1,6 @@
 ---
 name: poe-lurker-character-state
-description: Change character detection, selection, persistence, New Character behavior, or transfer of pending build and item-filter settings between Poe Lurker characters.
+description: Use when changing character detection, selection, persistence, New Character behavior, or transfer of pending build and item-filter settings between Poe Lurker characters.
 ---
 
 # Poe Lurker Character State

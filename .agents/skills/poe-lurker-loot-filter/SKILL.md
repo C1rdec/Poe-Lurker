@@ -1,13 +1,15 @@
 ---
 name: poe-lurker-loot-filter
-description: Change NeverSink base filters, custom item-filter rules, styles, the AvalonEdit filter editor, per-character filter state, filter updates, or applying a filter in Path of Exile.
+description: Use when changing NeverSink base filters, custom item-filter rules, styles, the AvalonEdit filter editor, per-character filter state, filter updates, or applying a filter in Path of Exile.
 ---
 
 # Poe Lurker Loot Filters
 
 Use these entry points:
 
-- `src/PoeLurker.UI/Services/ItemFilterService.cs`: filter selection and persistence, `SaveFilter`, composition in `BuildFinalFilter`, pending state, and `UpdateFilterIfNewerAsync`.
+- `src/PoeLurker.UI/Services/ItemFilterService.cs`: filter selection and persistence, pending state, `UpdateFilterIfNewerAsync`, and `SaveFilter`, which resolves the base URL (`GetBaseFilterUrl`), downloads the base via `GetBaseFilterContentAsync`, then writes the composed filter.
+- `src/PoeLurker.Core/Services/ItemFilterFiles.cs`: base filter download and cache (`GetBaseAsync`) and atomic write of `Poe-Lurker.filter` (`WriteAsync`).
+- `src/PoeLurker.Core/Services/FilterText.cs`: `Compose` places additional rules before the base filter; `GetVersion` reads the base filter version.
 - `src/PoeLurker.UI/ViewModels/BuildDetailsViewModel.cs`: editor-facing values, `CanSaveFilter`, `RefreshApplyButton`, `SaveFilter`, and `ApplyToClient`.
 - `src/PoeLurker.UI/ViewModels/BuildViewModel.cs`: character/build transitions and `ApplyFilterIfChanged`.
 - `src/PoeLurker.UI/Controls/BindableTextEditor.cs` and `ItemFilterCompletionProvider.cs`: AvalonEdit binding and completion.

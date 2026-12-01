@@ -1,6 +1,6 @@
 ---
 name: poe-lurker-game-integration
-description: Work on Path of Exile process detection, Client.txt parsing, character or league events, global input hooks, clipboard parsing, chat commands, trade offers, or in-game actions.
+description: Use when working on Path of Exile process detection, Client.txt parsing, character or league events, global input hooks, clipboard parsing, chat commands, trade offers, or in-game actions.
 ---
 
 # Poe Lurker Game Integration

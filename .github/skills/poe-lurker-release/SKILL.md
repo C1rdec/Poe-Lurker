@@ -1,6 +1,6 @@
 ---
 name: poe-lurker-release
-description: Change Poe Lurker versioning, AppVeyor builds, Velopack packaging or updates, installer artifacts, signing, publishing, or update UI and restart behavior.
+description: Use when changing Poe Lurker versioning, AppVeyor builds, Velopack packaging or updates, installer artifacts, signing, publishing, or update UI and restart behavior.
 ---
 
 # Poe Lurker Release and Updates

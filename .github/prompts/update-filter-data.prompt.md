@@ -1,4 +1,5 @@
 ---
+agent: agent
 description: Refresh the item filter completion data (Class names and BaseType names) from repoe-fork/poe2.
 ---
 
