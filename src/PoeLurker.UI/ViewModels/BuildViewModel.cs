@@ -52,6 +52,7 @@ public class BuildViewModel : PoeOverlayBase
     private readonly ItemFilterService _itemFilterService;
     private readonly MouseLurker _mouseLurker;
     private bool _isSkillTreeOpen;
+    private bool _isPlannerSettingsOpen;
     private bool _isSelectorOpen;
     private string _pendingBuildPath;
     private readonly BuildFileWatcher _buildWatcher;
@@ -227,6 +228,11 @@ public class BuildViewModel : PoeOverlayBase
                 _isOpen = value;
                 NotifyOfPropertyChange();
 
+                if (!_isOpen)
+                {
+                    IsPlannerSettingsOpen = false;
+                }
+
                 if (_isOpen && DateTime.UtcNow - _lastBuildRefresh >= TimeSpan.FromSeconds(20))
                 {
                     _lastBuildRefresh = DateTime.UtcNow;
@@ -247,6 +253,22 @@ public class BuildViewModel : PoeOverlayBase
             if (_isPinned != value)
             {
                 _isPinned = value;
+                NotifyOfPropertyChange();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the Build Planner sync settings popup is open.
+    /// </summary>
+    public bool IsPlannerSettingsOpen
+    {
+        get => _isPlannerSettingsOpen;
+        set
+        {
+            if (_isPlannerSettingsOpen != value)
+            {
+                _isPlannerSettingsOpen = value;
                 NotifyOfPropertyChange();
             }
         }
@@ -606,6 +628,7 @@ public class BuildViewModel : PoeOverlayBase
     public void ShowBuildSelector()
     {
         _isSelectorOpen = true;
+        IsPlannerSettingsOpen = false;
         NotifyOfPropertyChange(() => ActiveBuildContent);
         NotifyOfPropertyChange(() => IsBuildSelectorVisible);
     }
@@ -845,6 +868,7 @@ public class BuildViewModel : PoeOverlayBase
     private void View_Deactivated(object sender, System.EventArgs e)
     {
         ActivePlayer?.SelectionVisible = false;
+        IsPlannerSettingsOpen = false;
     }
 
     /// <summary>

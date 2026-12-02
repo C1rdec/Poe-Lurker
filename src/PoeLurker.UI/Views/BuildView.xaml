@@ -49,6 +49,81 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
                             Orientation="Horizontal">
+                <Grid VerticalAlignment="Top">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsBuildSelectorVisible}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <ToggleButton x:Name="PlannerSettingsButton"
+                                  Width="22"
+                                  Padding="4,0"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  Content="&#xE713;"
+                                  Cursor="Hand"
+                                  Focusable="False"
+                                  FocusVisualStyle="{x:Null}"
+                                  FontFamily="Segoe MDL2 Assets"
+                                  FontSize="12"
+                                  Foreground="#f0d0a8"
+                                  IsChecked="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
+                                  ToolTip="Build Planner sync">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                        <ToggleButton.Style>
+                            <Style TargetType="ToggleButton">
+                                <Setter Property="Opacity" Value="0.35" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding BuildDetails.HasPlannerSyncExclusions}" Value="True">
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                    <!-- Let the click fall through so StaysOpen="False" closes the popup without reopening it. -->
+                                    <DataTrigger Binding="{Binding IsPlannerSettingsOpen}" Value="True">
+                                        <Setter Property="IsHitTestVisible" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToggleButton.Style>
+                    </ToggleButton>
+                    <Popup AllowsTransparency="True"
+                           HorizontalOffset="-188"
+                           IsOpen="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
+                           Placement="Bottom"
+                           PlacementTarget="{Binding ElementName=PlannerSettingsButton}"
+                           StaysOpen="False">
+                        <Border Width="210"
+                                Background="#1a1a1a"
+                                BorderBrush="#af8404"
+                                BorderThickness="2"
+                                CornerRadius="4">
+                            <StackPanel Margin="6">
+                                <TextBlock Margin="0,0,0,6"
+                                           FontFamily="pack://application:,,,/Assets/#Fontin"
+                                           FontSize="16"
+                                           Foreground="#f0d0a8"
+                                           Text="Build Planner sync" />
+                                <Controls:ToggleSwitch Margin="0,0,0,4"
+                                                       Header="Passives"
+                                                       IsOn="{Binding BuildDetails.IncludePassives, Mode=TwoWay}" />
+                                <Controls:ToggleSwitch Margin="0,0,0,4"
+                                                       Header="Items"
+                                                       IsOn="{Binding BuildDetails.IncludeInventorySlots, Mode=TwoWay}" />
+                                <Controls:ToggleSwitch Header="Skills"
+                                                       IsOn="{Binding BuildDetails.IncludeSkills, Mode=TwoWay}" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
                 <Button x:Name="TogglePin"
                         Margin="4,0,0,0"
                         Padding="4,0"

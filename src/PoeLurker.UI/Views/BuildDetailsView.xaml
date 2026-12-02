@@ -15,7 +15,6 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Border Grid.Row="1"
@@ -512,32 +511,5 @@
                 </ControlTemplate>
             </ComboBox.Template>
         </ComboBox>
-
-        <Grid Grid.Row="3" Margin="20,0,0,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition></ColumnDefinition>
-                <ColumnDefinition></ColumnDefinition>
-                <ColumnDefinition></ColumnDefinition>
-            </Grid.ColumnDefinitions>
-
-            <Controls:ToggleSwitch Grid.Row="1"
-                                   Margin="0,0,0,8"
-                                   Header="Passives"
-                                   IsOn="{Binding IncludePassives, Mode=TwoWay}" />
-
-            <Controls:ToggleSwitch Grid.Row="1"
-                                   Margin="0,0,0,8"
-                                   Grid.Column="1"
-                                   Header="Items"
-                                   IsOn="{Binding IncludeInventorySlots, Mode=TwoWay}" />
-            <Controls:ToggleSwitch Grid.Row="1"
-                                   Header="Skills"
-                                   Grid.Column="2"
-                                   IsOn="{Binding IncludeSkills, Mode=TwoWay}" />
-        </Grid>
     </Grid>
 </UserControl>

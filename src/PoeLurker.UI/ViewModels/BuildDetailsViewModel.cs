@@ -110,6 +110,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _includeInventorySlots = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasPlannerSyncExclusions));
             _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
         }
     }
@@ -130,6 +131,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _includePassives = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasPlannerSyncExclusions));
             _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
         }
     }
@@ -150,9 +152,12 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _includeSkills = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasPlannerSyncExclusions));
             _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
         }
     }
+
+    public bool HasPlannerSyncExclusions => !(IncludePassives && IncludeInventorySlots && IncludeSkills);
 
     public string[] BaseFilters => _itemFilterService.BaseFilters;
 
