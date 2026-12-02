@@ -2,6 +2,7 @@
 title: Build overlay settings button for planner sync toggles
 date_created: 2026-12-01
 last_updated: 2026-12-01
+status: Approved
 ---
 
 # Build overlay settings button for planner sync toggles
