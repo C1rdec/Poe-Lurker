@@ -13,12 +13,7 @@ The **Passives**, **Items**, and **Skills** toggles move from the bottom row of 
 - Source specification: [spec-build-view-settings-button.md](../spec/spec-build-view-settings-button.md) (status `Approved`, decisions D-001 to D-005).
 - Projects touched: only `src/PoeLurker.UI`. `PoeLurker.Core` and `tests/PoeLurker.Core.Tests` stay unchanged (CON-003).
 - No new ViewModels, container registrations, or code-behind (REQ-012, CON-001).
-
-## Pre-implementation finding
-
-`MouseLurker` installs its hook with `new MouseHook(processId, MouseMessageTypes.All)` (`src/PoeLurker.Core/MouseLurker.cs` L42). The hook is scoped to the Path of Exile process. Left clicks on Poe Lurker's own windows, including the popup, probably never raise `MouseLeftButtonUp`.
-
-If that is correct, REQ-009 / AC-007 already hold. The D-005 note that clicks on other overlay controls close the overlay today would then be wrong. TASK-008 checks this before any hit-test code is written, and TASK-009 is only done if that check requires it.
+- Click behavior is unchanged (spec D-005): `MouseLurker_MouseLeftButtonUp` is not modified.
 
 ## Phase 1: ViewModel state
 
@@ -62,21 +57,14 @@ TASK-007 details:
   - Items: `IsOn` bound to `BuildDetails.IncludeInventorySlots`.
   - Skills: `IsOn` bound to `BuildDetails.IncludeSkills`.
 
-## Phase 3: Click handling and verification
+## Phase 3: Verification
 
-Exit check: AC-001 to AC-010 pass manually, and `dotnet test` passes.
+Exit check: AC-001 to AC-010 (except the removed AC-007) pass manually, and `dotnet test` passes.
 
 | Task | Change | Path / symbol | Depends on | Satisfies | Verification |
 | --- | --- | --- | --- | --- | --- |
-| TASK-008 | **Check first.** With the overlay unpinned and Path of Exile running, click the gear, a popup switch, and other overlay controls such as the item-filter toggle and the build header. Record whether `MouseLurker_MouseLeftButtonUp` runs, using a breakpoint or a temporary `Debug.WriteLine` that is removed afterwards. | `BuildViewModel.MouseLurker_MouseLeftButtonUp` | TASK-007 | REQ-009 | Record the result in this plan. If the overlay stays open for all those clicks and still closes on game clicks, mark TASK-009 as not needed. |
-| TASK-009 | *(Only if TASK-008 shows the overlay closing on its own clicks.)* Keep the existing `IsPinned` early return first. Then cast `e` to `MouseMessageEventArgs` and return early when the click is inside the overlay or the open popup (details below). Do not change the `MouseLurker` event signature in Core (CON-003). | `BuildViewModel.MouseLurker_MouseLeftButtonUp` | TASK-008 | REQ-009 | AC-007. |
-| TASK-010 | Build and run the tests. The SDK is pinned to 10.0.301 in `global.json`. | `Lurker.sln` | TASK-001 to TASK-007 (and TASK-009 if done) | all | `dotnet build Lurker.sln -c Release`, then `dotnet test Lurker.sln -c Release --no-build`. |
-| TASK-011 | Run the proposed manual WPF checks below. | Running app | TASK-010 | all | Record pass or fail for each AC. |
-
-TASK-009 inside-overlay check, run on the UI thread with `Execute.OnUIThread`. Treat the click as inside when either of these holds:
-
-- `View.PointFromScreen(new Point(args.X, args.Y))` lies within `View.ActualWidth` and `View.ActualHeight`. `PointFromScreen` handles DPI.
-- `IsPlannerSettingsOpen` is set and `Mouse.DirectlyOver` is inside the popup's visual tree.
+| TASK-008 | Build and run the tests. The SDK is pinned to 10.0.301 in `global.json`. | `Lurker.sln` | TASK-001 to TASK-007 | all | `dotnet build Lurker.sln -c Release`, then `dotnet test Lurker.sln -c Release --no-build`. |
+| TASK-009 | Run the proposed manual WPF checks below. | Running app | TASK-008 | all | Record pass or fail for each AC. |
 
 ## Verification matrix (proposed manual checks)
 
@@ -90,7 +78,6 @@ Run these on Windows with Path of Exile running, at 100% and 150% display scalin
 | AC-004 | Turning Passives off disables the tree selector. With a build selected, each switch re-exports to the official Build Planner. Confirm in-game for Passives, Items, and Skills. |
 | AC-005 | The popup closes when you click the gear again, click elsewhere in the overlay, Alt-Tab or click into the game, or close the overlay with its hotkey. Reopening the overlay shows it closed. |
 | AC-006 | Toggling switches keeps the popup open. Saving the build file (file-watcher refresh) also keeps it open, with correct values. |
-| AC-007 | Unpinned: clicking the gear, the popup, or the overlay keeps it open, and a game click closes it. Pinned: it stays open in all cases. |
 | AC-008 | After you use the popup, Path of Exile accepts keyboard input once it is focused again. No new taskbar or Alt-Tab entry appears. |
 | AC-009 | Turn Items off, then switch builds and characters: it stays off. After an app restart, all switches are on. |
 | AC-010 | The gear is dimmed when all switches are on, and shows at full opacity when any switch is off. |
@@ -107,15 +94,14 @@ Run these on Windows with Path of Exile running, at 100% and 150% display scalin
 | REQ-006 | TASK-001, TASK-005, TASK-007 |
 | REQ-007 | TASK-002, TASK-006 |
 | REQ-008 | TASK-003 |
-| REQ-009 | TASK-008, TASK-009 (only if needed) |
-| REQ-010 | TASK-006, TASK-011 |
+| REQ-009 | Removed in the spec (D-005). No task. |
+| REQ-010 | TASK-006, TASK-009 |
 | REQ-011 | No change. The existing `BuildViewModel` fields are kept, and AC-009 checks them. |
 | REQ-012 | TASK-001 |
 | REQ-013 | TASK-001, TASK-006 |
-| CON-001 to CON-003 | TASK-006, TASK-007, TASK-009 |
+| CON-001 to CON-003 | TASK-006, TASK-007 |
 
 ## Open decisions and risks
 
-- **TASK-008 result.** It decides whether TASK-009 is needed. The check settles this; no user decision is required.
 - **Popup placement.** If `Placement="Bottom"` with a `HorizontalOffset` cannot right-align the popup reliably across DPI settings, use `Left` or `Custom` placement. Either still meets REQ-004 as long as the popup stays anchored to the button and inside the overlay.
 - **Header crowding.** The centered `ActivePlayer` name shares the header row. At 150% scaling, check that a long character name does not overlap the gear and pin. If it does, add a right margin to the player `ContentControl`; this is a layout-only change.

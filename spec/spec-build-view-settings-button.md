@@ -62,7 +62,7 @@ This specification moves the three toggles behind a single settings button insid
   - the overlay closes (`IsOpen` set to `false` also sets `IsPlannerSettingsOpen = false`);
   - the build selector is shown (`ShowBuildSelector`), because the button is hidden in that state.
   Toggling a switch does **not** close the popup. Replacing `BuildDetails` with the same details visible (file-watcher refresh or character change) keeps the popup open, and the bindings follow the new instance.
-- **REQ-009**: Clicks inside the build overlay window or the open settings popup never close the unpinned overlay. `BuildViewModel.MouseLurker_MouseLeftButtonUp` ignores a release whose screen coordinates (`MouseMessageEventArgs.X`/`Y`) are inside the overlay window bounds or, while it is open, the popup bounds. Clicks outside both still close the unpinned overlay as today. Pinned behavior is unchanged.
+- **REQ-009**: *Removed.* Click behavior is unchanged (D-005): `MouseLurker_MouseLeftButtonUp` and the pinned or unpinned closing behavior are not modified.
 - **REQ-010**: The settings button and popup do not take keyboard focus from the game, do not add taskbar or Alt-Tab entries, and do not trigger layout work on window events (see the `poe-lurker-wpf` skill).
 - **REQ-011**: The toggle values keep today's lifetime: in memory on `BuildViewModel`, shared across `BuildDetailsViewModel` instances, and reset to `true` at app start.
 - **REQ-012**: The `BuildDetailsViewModel` constructor signature and the `UpdatePlannerBuild` callback contract stay unchanged. No new ViewModels or container registrations are required.
@@ -88,7 +88,7 @@ public bool IncludeInventorySlots { get; set; }
 public bool IncludeSkills { get; set; }
 ```
 
-`BuildViewModel.View_Deactivated`, `ShowBuildSelector`, and `IsOpen = false` set `IsPlannerSettingsOpen = false`. `MouseLurker_MouseLeftButtonUp` receives `MouseMessageEventArgs` and returns early for clicks inside the overlay or popup bounds.
+`BuildViewModel.View_Deactivated`, `ShowBuildSelector`, and `IsOpen = false` set `IsPlannerSettingsOpen = false`.
 
 ### Edge cases
 
@@ -105,7 +105,7 @@ public bool IncludeSkills { get; set; }
 - **AC-004** (REQ-006): Given the popup is open, when **Passives** is turned off, then the skill-tree selector is disabled, and the official Build Planner build is re-exported without passives. The same applies to **Items** (inventory slots) and **Skills**.
 - **AC-005** (REQ-008): Given the popup is open, when the user clicks the gear again, clicks elsewhere in the overlay, switches to the game, or closes the overlay, then the popup is closed. Reopening the overlay shows it closed.
 - **AC-006** (REQ-008): Given the popup is open, when a switch is toggled, then the popup stays open.
-- **AC-007** (REQ-009): Given the overlay is unpinned, when the user clicks the gear, toggles a switch in the popup, or clicks elsewhere inside the overlay, then the overlay stays open. When the user clicks outside both the overlay and the popup, then the unpinned overlay closes. Given the overlay is pinned, then it stays open in all cases.
+- **AC-007**: *Removed with REQ-009.*
 - **AC-008** (REQ-010): When the gear and switches are clicked, Path of Exile keeps keyboard input after focus returns, and no new taskbar or Alt-Tab entry appears.
 - **AC-009** (REQ-011): Given **Items** was turned off, when another build or character is selected, then **Items** is still off. When the app restarts, all three switches are on.
 
@@ -114,8 +114,8 @@ public bool IncludeSkills { get; set; }
 - Build: `dotnet build Lurker.sln -c Release`. Tests: `dotnet test Lurker.sln -c Release --no-build`. `tests/PoeLurker.Core.Tests` covers Core only, and there is no UI test project.
 - A Core test is not required. The `AddToPlanner` flag mapping and persistence are unchanged, and the new logic lives in `PoeLurker.UI`, which has no test project.
 - Manual checks on Windows with Path of Exile running:
-  - AC-001 to AC-010 at 100% and 150% display scaling;
-  - pinned and unpinned states, including clicks inside the overlay, inside the popup, and outside both;
+  - AC-001 to AC-010 (except removed AC-007) at 100% and 150% display scaling;
+  - pinned and unpinned states;
   - with and without multiple skill trees;
   - after switching characters;
   - Build Planner export results checked in the official Build Planner.
@@ -128,7 +128,7 @@ These were open questions, now resolved by the user on 2026-12-01.
 - **D-002 (was OQ-002): Glyph and label.** A gear icon (`E713`) with the tooltip "Build Planner sync" (REQ-003).
 - **D-003 (was OQ-003): Persistence.** Keep today's in-memory lifetime. The toggles reset to on at app start (REQ-011).
 - **D-004 (was OQ-004): State indicator.** The gear is dimmed when everything syncs and shown at full opacity when any toggle is off (REQ-013).
-- **D-005 (was OQ-005): Clicks while unpinned.** Clicks inside the overlay or the popup no longer close the unpinned overlay. Clicks outside still do (REQ-009). This also changes clicks on other overlay controls, which close the unpinned overlay today.
+- **D-005 (was OQ-005): Clicks while unpinned.** Keep the current click behavior; no change. REQ-009 and AC-007 are removed.
 
 ## Open questions
 
@@ -139,7 +139,6 @@ None.
 - [BuildDetailsView.xaml](../src/PoeLurker.UI/Views/BuildDetailsView.xaml): toggle row (L515-L542), skill-tree `ComboBox` and popup template (L436-L513)
 - [BuildDetailsViewModel.cs](../src/PoeLurker.UI/ViewModels/BuildDetailsViewModel.cs): `Include*` properties (L97-L155)
 - [BuildViewModel.cs](../src/PoeLurker.UI/ViewModels/BuildViewModel.cs): fields (L47-L49), `CreateBuildDetails` / `UpdatePlannerBuild` (L665-L710), `MouseLurker_MouseLeftButtonUp`, `View_Deactivated`, `SetWindowPosition`
-- [BuildView.xaml](../src/PoeLurker.UI/Views/BuildView.xaml): header `StackPanel` with the pin button, where the gear is added
-- [MouseLurker.cs](../src/PoeLurker.Core/MouseLurker.cs): global `MouseLeftButtonUp` with `MouseMessageEventArgs` coordinates
+- [BuildView.xaml](../src/PoeLurker.UI/Views/BuildView.xaml): header `StackPanel` with the pin button, where the gear is added
 - [PlayerView.xaml](../src/PoeLurker.UI/Views/PlayerView.xaml): `ToggleButton` + `Popup` pattern
 - [PathOfBuildingService.cs](../src/PoeLurker.Core/Services/PathOfBuildingService.cs): `AddToPlanner` (L250)
