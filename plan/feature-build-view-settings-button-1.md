@@ -1,7 +1,7 @@
 ---
 goal: Move the Build Planner sync toggles behind a settings button in the build overlay header
 date_created: 2026-12-01
-status: Planned
+status: Approved
 ---
 
 # Implementation plan: Build overlay settings button
