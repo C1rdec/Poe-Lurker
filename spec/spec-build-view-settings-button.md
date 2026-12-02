@@ -1,6 +1,7 @@
 ---
 title: Build overlay settings button for planner sync toggles
 date_created: 2026-12-01
+last_updated: 2026-12-01
 ---
 
 # Build overlay settings button for planner sync toggles
@@ -23,7 +24,7 @@ This specification moves the three toggles behind a single settings button insid
 - Changing what `AddToPlanner` / `ConvertToOfficialBuild` exports.
 - Adding further settings to the popup (the popup should be able to host them later, but none are added here).
 - Changing the item-filter section, skill-tree selector, pin button, or build selector.
-- Persisting the toggles across restarts, unless decided otherwise (see [OQ-003](#open-questions)).
+- Persisting the toggles across restarts (decided: keep in-memory lifetime, see [Decisions](#decisions)).
 
 ## Current behavior
 
@@ -46,22 +47,23 @@ This specification moves the three toggles behind a single settings button insid
 ## Requirements
 
 - **REQ-001**: The bottom toggle row (`Grid.Row="3"` in `BuildDetailsView.xaml`) is removed, and the freed height is given to the item-filter section (`Grid.Row="2"`, `Height="*"`).
-- **REQ-002**: A settings button is shown in the build overlay while build details are visible. Its proposed placement is the bottom-right of `BuildDetailsView`, on the row formerly used by the toggles (see [OQ-001](#open-questions)).
-- **REQ-003**: The settings button follows the pin button's visual pattern. It is transparent and borderless, uses `Cursor="Hand"`, `Focusable="False"`, and `FocusVisualStyle="{x:Null}"`, shows a gear glyph (proposed: Segoe MDL2 Assets `&#xE713;`), and has the tooltip "Build Planner sync".
-- **REQ-004**: Clicking the settings button toggles a `Popup` anchored to the button. The popup uses the existing in-overlay popup style: `AllowsTransparency="True"`, `StaysOpen="False"`, a `#1a1a1a` background, a `#af8404` 2px border, and `CornerRadius="4"`. The proposed `Placement` is `Top`, so the popup opens upward from the bottom row and stays inside the overlay.
+- **REQ-002**: A settings button is added to the `BuildView` header, in the existing right-aligned `StackPanel`, immediately to the left of the pin button (`TogglePin`). It is visible only while build details are shown (hidden when `IsBuildSelectorVisible` is `true`).
+- **REQ-003**: The settings button follows the pin button's visual pattern. It is transparent and borderless, uses `Cursor="Hand"`, `Focusable="False"`, and `FocusVisualStyle="{x:Null}"`, shows a gear glyph (Segoe MDL2 Assets `&#xE713;`), and has the tooltip "Build Planner sync".
+- **REQ-004**: Clicking the settings button toggles a `Popup` anchored to the button. The popup uses the existing in-overlay popup style: `AllowsTransparency="True"`, `StaysOpen="False"`, a `#1a1a1a` background, a `#af8404` 2px border, and `CornerRadius="4"`. `Placement` is `Bottom`, aligned to the button's right edge, so the popup opens downward from the header and stays inside the overlay.
+- **REQ-013**: The gear indicates disabled sync. Like the pin, it shows at `Opacity="0.35"` when all three toggles are on and at `Opacity="1"` when at least one is off. The value comes from a read-only `BuildDetailsViewModel.HasPlannerSyncExclusions` property, which every `Include*` setter notifies.
 - **REQ-005**: The popup contains the three toggles in the order **Passives**, **Items**, **Skills**, stacked vertically, with the same headers and the same `TwoWay` bindings to `IncludePassives`, `IncludeInventorySlots`, and `IncludeSkills`. It also contains a short heading, "Build Planner sync".
 - **REQ-006**: Toggling a switch in the popup has the same effect as today. The `BuildDetailsViewModel` setter fires `_updatePlannerBuild` exactly once per change, and the skill-tree `ComboBox` remains disabled while **Passives** is off.
-- **REQ-007**: The popup's open state is a ViewModel property on `BuildDetailsViewModel` (proposed name: `IsPlannerSettingsOpen`). It is bound `TwoWay` to the `Popup`/`ToggleButton`, following the `PlayerViewModel.SelectionVisible` pattern. No new code-behind is added.
+- **REQ-007**: The popup's open state is a ViewModel property on `BuildViewModel` (`IsPlannerSettingsOpen`), because the button lives in `BuildView`. It is bound `TwoWay` to the `Popup`/`ToggleButton`, following the `PlayerViewModel.SelectionVisible` pattern. The toggles inside the popup bind through the composed details (`BuildDetails.IncludePassives`, `BuildDetails.IncludeInventorySlots`, `BuildDetails.IncludeSkills`). No new code-behind is added.
 - **REQ-008**: The popup closes when:
   - the user clicks the settings button again;
   - the user clicks elsewhere in the overlay (`StaysOpen="False"`);
-  - the overlay window is deactivated (extend `BuildViewModel.View_Deactivated` to also close the popup, matching `SelectionVisible`);
-  - the overlay closes (`IsOpen = false`);
-  - the build details content is replaced (`CreateBuildDetails`, the build selector, or a character change), because a new `BuildDetailsViewModel` starts closed.
-  Toggling a switch does **not** close the popup.
-- **REQ-009**: Interacting with the popup does not close the build overlay any more than interacting with the current inline toggles does. This is the existing behavior of the unpinned `MouseLurker_MouseLeftButtonUp` path. It must be verified with both pinned and unpinned states.
+  - the overlay window is deactivated (extend `BuildViewModel.View_Deactivated` to also set `IsPlannerSettingsOpen = false`, matching `SelectionVisible`);
+  - the overlay closes (`IsOpen` set to `false` also sets `IsPlannerSettingsOpen = false`);
+  - the build selector is shown (`ShowBuildSelector`), because the button is hidden in that state.
+  Toggling a switch does **not** close the popup. Replacing `BuildDetails` with the same details visible (file-watcher refresh or character change) keeps the popup open, and the bindings follow the new instance.
+- **REQ-009**: Clicks inside the build overlay window or the open settings popup never close the unpinned overlay. `BuildViewModel.MouseLurker_MouseLeftButtonUp` ignores a release whose screen coordinates (`MouseMessageEventArgs.X`/`Y`) are inside the overlay window bounds or, while it is open, the popup bounds. Clicks outside both still close the unpinned overlay as today. Pinned behavior is unchanged.
 - **REQ-010**: The settings button and popup do not take keyboard focus from the game, do not add taskbar or Alt-Tab entries, and do not trigger layout work on window events (see the `poe-lurker-wpf` skill).
-- **REQ-011**: The toggle values keep today's lifetime: in memory on `BuildViewModel`, shared across `BuildDetailsViewModel` instances, and reset to `true` at app start (pending [OQ-003](#open-questions)).
+- **REQ-011**: The toggle values keep today's lifetime: in memory on `BuildViewModel`, shared across `BuildDetailsViewModel` instances, and reset to `true` at app start.
 - **REQ-012**: The `BuildDetailsViewModel` constructor signature and the `UpdatePlannerBuild` callback contract stay unchanged. No new ViewModels or container registrations are required.
 
 ## Constraints
@@ -73,16 +75,19 @@ This specification moves the three toggles behind a single settings button insid
 ## Interfaces and data contracts
 
 ```csharp
-// BuildDetailsViewModel (new member; name proposed)
+// BuildViewModel (new member)
 public bool IsPlannerSettingsOpen { get; set; } // raises NotifyOfPropertyChange
 
-// unchanged
+// BuildDetailsViewModel (new read-only member)
+public bool HasPlannerSyncExclusions => !(IncludePassives && IncludeInventorySlots && IncludeSkills);
+
+// BuildDetailsViewModel (unchanged, setters additionally notify HasPlannerSyncExclusions)
 public bool IncludePassives { get; set; }
 public bool IncludeInventorySlots { get; set; }
 public bool IncludeSkills { get; set; }
 ```
 
-`BuildViewModel.View_Deactivated` additionally sets `BuildDetails?.IsPlannerSettingsOpen = false`.
+`BuildViewModel.View_Deactivated`, `ShowBuildSelector`, and `IsOpen = false` set `IsPlannerSettingsOpen = false`. `MouseLurker_MouseLeftButtonUp` receives `MouseMessageEventArgs` and returns early for clicks inside the overlay or popup bounds.
 
 ### Edge cases
 
@@ -93,42 +98,47 @@ public bool IncludeSkills { get; set; }
 ## Acceptance criteria
 
 - **AC-001** (REQ-001): Given a build is selected, when the overlay opens, then no Passives, Items, or Skills switches are visible at the bottom, and the item-filter section extends into the freed space.
-- **AC-002** (REQ-002, REQ-003): Given build details are shown, then a gear button with the tooltip "Build Planner sync" is visible at the agreed placement. Given the build selector is shown, then the button is not visible.
-- **AC-003** (REQ-004, REQ-005): When the gear is clicked, then a popup opens next to the button. It shows the heading and the Passives, Items, and Skills switches with their current values, and it is fully inside the overlay bounds.
+- **AC-002** (REQ-002, REQ-003): Given build details are shown, then a gear button with the tooltip "Build Planner sync" is visible in the header, immediately left of the pin button. Given the build selector is shown, then the button is not visible.
+- **AC-010** (REQ-013): Given all three switches are on, then the gear is dimmed. When any switch is turned off, then the gear is shown at full opacity, and it dims again when all are back on.
+- **AC-003** (REQ-004, REQ-005): When the gear is clicked, then a popup opens below the button. It shows the heading and the Passives, Items, and Skills switches with their current values, and it is fully inside the overlay bounds.
 - **AC-004** (REQ-006): Given the popup is open, when **Passives** is turned off, then the skill-tree selector is disabled, and the official Build Planner build is re-exported without passives. The same applies to **Items** (inventory slots) and **Skills**.
 - **AC-005** (REQ-008): Given the popup is open, when the user clicks the gear again, clicks elsewhere in the overlay, switches to the game, or closes the overlay, then the popup is closed. Reopening the overlay shows it closed.
 - **AC-006** (REQ-008): Given the popup is open, when a switch is toggled, then the popup stays open.
-- **AC-007** (REQ-009): Given the overlay is unpinned or pinned, when the user toggles a switch in the popup, then the overlay stays in the same open state that it keeps today after clicking an inline toggle.
+- **AC-007** (REQ-009): Given the overlay is unpinned, when the user clicks the gear, toggles a switch in the popup, or clicks elsewhere inside the overlay, then the overlay stays open. When the user clicks outside both the overlay and the popup, then the unpinned overlay closes. Given the overlay is pinned, then it stays open in all cases.
 - **AC-008** (REQ-010): When the gear and switches are clicked, Path of Exile keeps keyboard input after focus returns, and no new taskbar or Alt-Tab entry appears.
-- **AC-009** (REQ-011): Given **Items** was turned off, when another build or character is selected, then **Items** is still off. When the app restarts, all three switches are on (unless OQ-003 changes this).
+- **AC-009** (REQ-011): Given **Items** was turned off, when another build or character is selected, then **Items** is still off. When the app restarts, all three switches are on.
 
 ## Validation
 
 - Build: `dotnet build Lurker.sln -c Release`. Tests: `dotnet test Lurker.sln -c Release --no-build`. `tests/PoeLurker.Core.Tests` covers Core only, and there is no UI test project.
-- A Core test is optional. The `AddToPlanner` flag mapping is unchanged, so new Core tests are needed only if [OQ-003](#open-questions) adds persistence to `SettingsService` or `Player`.
+- A Core test is not required. The `AddToPlanner` flag mapping and persistence are unchanged, and the new logic lives in `PoeLurker.UI`, which has no test project.
 - Manual checks on Windows with Path of Exile running:
-  - AC-001 to AC-009 at 100% and 150% display scaling;
-  - pinned and unpinned states;
+  - AC-001 to AC-010 at 100% and 150% display scaling;
+  - pinned and unpinned states, including clicks inside the overlay, inside the popup, and outside both;
   - with and without multiple skill trees;
   - after switching characters;
   - Build Planner export results checked in the official Build Planner.
 
+## Decisions
+
+These were open questions, now resolved by the user on 2026-12-01.
+
+- **D-001 (was OQ-001): Placement.** The button goes in the `BuildView` header, next to the pin button (REQ-002). It is hidden while the build selector is shown.
+- **D-002 (was OQ-002): Glyph and label.** A gear icon (`E713`) with the tooltip "Build Planner sync" (REQ-003).
+- **D-003 (was OQ-003): Persistence.** Keep today's in-memory lifetime. The toggles reset to on at app start (REQ-011).
+- **D-004 (was OQ-004): State indicator.** The gear is dimmed when everything syncs and shown at full opacity when any toggle is off (REQ-013).
+- **D-005 (was OQ-005): Clicks while unpinned.** Clicks inside the overlay or the popup no longer close the unpinned overlay. Clicks outside still do (REQ-009). This also changes clicks on other overlay controls, which close the unpinned overlay today.
+
 ## Open questions
 
-- **OQ-001: Button placement.** Options:
-  - (a) Bottom-right of `BuildDetailsView`, where the toggles were. This is the default here: it is close to the original location and is only shown with build details.
-  - (b) The `BuildView` header next to the pin button. This keeps all overlay controls together, but it requires a new `BuildViewModel` → `BuildDetails` binding path and hiding the button in the selector state.
-  - (c) Next to the skill-tree `ComboBox` on the build header row.
-- **OQ-002: Glyph and label.** Choose a gear (`E713`), an equalizer or sliders icon, or a text label. Also decide whether the tooltip should say "Build Planner sync" or "Settings".
-- **OQ-003: Persistence.** Should the toggles keep today's in-memory lifetime (default), or be persisted globally in `SettingsService`, or per character on `Player` (see the `poe-lurker-character-state` skill)? Persistence would be a behavior change beyond moving the controls.
-- **OQ-004: State indicator.** Should the gear show that one or more toggles are off, for example with full opacity versus `0.35`, like the pin? Without an indicator, a disabled sync is hidden behind the button.
-- **OQ-005: Click inside the popup and the unpinned overlay.** `MouseLurker_MouseLeftButtonUp` closes the unpinned overlay on any global left-click. Popups are separate HWNDs. If AC-007 shows the overlay closing when switches in the popup are clicked, choose whether to ignore clicks inside the overlay or popup bounds, or to accept the behavior.
+None.
 
 ## Related code
 
 - [BuildDetailsView.xaml](../src/PoeLurker.UI/Views/BuildDetailsView.xaml): toggle row (L515-L542), skill-tree `ComboBox` and popup template (L436-L513)
 - [BuildDetailsViewModel.cs](../src/PoeLurker.UI/ViewModels/BuildDetailsViewModel.cs): `Include*` properties (L97-L155)
 - [BuildViewModel.cs](../src/PoeLurker.UI/ViewModels/BuildViewModel.cs): fields (L47-L49), `CreateBuildDetails` / `UpdatePlannerBuild` (L665-L710), `MouseLurker_MouseLeftButtonUp`, `View_Deactivated`, `SetWindowPosition`
-- [BuildView.xaml](../src/PoeLurker.UI/Views/BuildView.xaml): header pin button pattern
+- [BuildView.xaml](../src/PoeLurker.UI/Views/BuildView.xaml): header `StackPanel` with the pin button, where the gear is added
+- [MouseLurker.cs](../src/PoeLurker.Core/MouseLurker.cs): global `MouseLeftButtonUp` with `MouseMessageEventArgs` coordinates
 - [PlayerView.xaml](../src/PoeLurker.UI/Views/PlayerView.xaml): `ToggleButton` + `Popup` pattern
 - [PathOfBuildingService.cs](../src/PoeLurker.Core/Services/PathOfBuildingService.cs): `AddToPlanner` (L250)
