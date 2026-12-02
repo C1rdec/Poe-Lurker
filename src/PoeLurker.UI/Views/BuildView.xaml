@@ -1,4 +1,4 @@
-﻿<Window x:Class="PoeLurker.UI.Views.BuildView"
+<Window x:Class="PoeLurker.UI.Views.BuildView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
@@ -49,7 +49,7 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top"
                             Orientation="Horizontal">
-                <Grid VerticalAlignment="Top">
+                <Grid VerticalAlignment="Stretch">
                     <Grid.Style>
                         <Style TargetType="Grid">
                             <Style.Triggers>
@@ -96,12 +96,12 @@
                         </ToggleButton.Style>
                     </ToggleButton>
                     <Popup AllowsTransparency="True"
-                           HorizontalOffset="-188"
+                           HorizontalOffset="-134"
                            IsOpen="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
                            Placement="Bottom"
                            PlacementTarget="{Binding ElementName=PlannerSettingsButton}"
                            StaysOpen="False">
-                        <Border Width="210"
+                        <Border
                                 Background="#1a1a1a"
                                 BorderBrush="#af8404"
                                 BorderThickness="2"
@@ -112,14 +112,27 @@
                                            FontSize="16"
                                            Foreground="#f0d0a8"
                                            Text="Build Planner sync" />
-                                <Controls:ToggleSwitch Margin="0,0,0,4"
-                                                       Header="Passives"
-                                                       IsOn="{Binding BuildDetails.IncludePassives, Mode=TwoWay}" />
-                                <Controls:ToggleSwitch Margin="0,0,0,4"
-                                                       Header="Items"
-                                                       IsOn="{Binding BuildDetails.IncludeInventorySlots, Mode=TwoWay}" />
-                                <Controls:ToggleSwitch Header="Skills"
-                                                       IsOn="{Binding BuildDetails.IncludeSkills, Mode=TwoWay}" />
+                                <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <TextBlock VerticalAlignment="Center" Foreground="White" Text="Passives" />
+                                    <Controls:ToggleSwitch Grid.Column="1" Margin="16,0,0,0"
+                                                           OffContent=""
+                                                           OnContent=""
+                                                           IsOn="{Binding BuildDetails.IncludePassives, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <TextBlock VerticalAlignment="Center" Foreground="White" Text="Items" />
+                                    <Controls:ToggleSwitch Grid.Column="1" Margin="16,0,0,0"
+                                                           OffContent=""
+                                                           OnContent=""
+                                                           IsOn="{Binding BuildDetails.IncludeInventorySlots, Mode=TwoWay}" />
+                                </Grid>
+                                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <TextBlock VerticalAlignment="Center" Foreground="White" Text="Skills" />
+                                    <Controls:ToggleSwitch Grid.Column="1" Margin="16,0,0,0"
+                                                           OffContent=""
+                                                           OnContent=""
+                                                           IsOn="{Binding BuildDetails.IncludeSkills, Mode=TwoWay}" />
+                                </Grid>
                             </StackPanel>
                         </Border>
                     </Popup>
