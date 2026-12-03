@@ -780,7 +780,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             _ = ObserveAsync(Execute.OnUIThreadAsync(() => ShowMap(map)), "show the map overlay");
         }
-        else if (_settingsService.ItemAlertEnabled && item.IsGood())
+        else if (_settingsService.ItemAlertEnabled && item.IsGood(_settingsService.ItemScoreOptions))
         {
             _soundService.PlayItemAlert(_settingsService.ItemAlertVolume);
         }
@@ -829,7 +829,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
         else
         {
-            _popup.Open(new ItemOverlayViewModel(item));
+            _popup.Open(new ItemOverlayViewModel(item, _settingsService.ItemScoreOptions));
         }
     }
 

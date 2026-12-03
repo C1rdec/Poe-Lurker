@@ -8,6 +8,7 @@ namespace PoeLurker.Core.Services;
 
 using System;
 using PoeLurker.Core.Models;
+using PoeLurker.Patreon.Models;
 
 /// <summary>
 /// The settings service.
@@ -41,6 +42,11 @@ public class SettingsService
         _settings = settings;
         _persist = persist;
         EnsureUserId();
+    }
+
+    private static double ClampThreshold(double value, double defaultValue)
+    {
+        return double.IsNaN(value) ? defaultValue : Math.Clamp(value, 0.0, 1.0);
     }
 
     private void EnsureUserId()
@@ -432,6 +438,47 @@ public class SettingsService
             _settings.ItemAlertVolume = value;
         }
     }
+
+    /// <summary>
+    /// Gets or sets the item alert resistance threshold, clamped to 0.0-1.0.
+    /// </summary>
+    public double ItemAlertResistanceThreshold
+    {
+        get
+        {
+            return ClampThreshold(_settings.ItemAlertResistanceThreshold, ItemScoreOptions.DefaultResistanceThreshold);
+        }
+
+        set
+        {
+            _settings.ItemAlertResistanceThreshold = ClampThreshold(value, ItemScoreOptions.DefaultResistanceThreshold);
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the item alert life threshold, clamped to 0.0-1.0.
+    /// </summary>
+    public double ItemAlertLifeThreshold
+    {
+        get
+        {
+            return ClampThreshold(_settings.ItemAlertLifeThreshold, ItemScoreOptions.DefaultLifeThreshold);
+        }
+
+        set
+        {
+            _settings.ItemAlertLifeThreshold = ClampThreshold(value, ItemScoreOptions.DefaultLifeThreshold);
+        }
+    }
+
+    /// <summary>
+    /// Gets the item score options built from the item alert thresholds.
+    /// </summary>
+    public ItemScoreOptions ItemScoreOptions => new()
+    {
+        ResistanceThreshold = ItemAlertResistanceThreshold,
+        LifeThreshold = ItemAlertLifeThreshold,
+    };
 
     /// <summary>
     /// Gets or sets the join hideout volume.

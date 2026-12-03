@@ -308,6 +308,89 @@
                     </Grid>
                 </Grid>
             </TabItem>
+            <TabItem Header="Item Alerts">
+                <Grid Margin="30,0,30,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Label Content="Item Alerts" Style="{DynamicResource LabelHeaderStyle}" />
+                    <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                        <TextBlock Margin="0,0,0,10"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   Foreground="Orange"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding IsItemAlertDisabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Notification tab to hear alerts.
+                        </TextBlock>
+                        <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   Foreground="LightGray"
+                                   TextWrapping="Wrap">
+                            An item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistance and life percentages together reach the sum of both thresholds. Lower values alert more often.
+                        </TextBlock>
+                        <Grid Margin="0,20,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="50" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Label VerticalAlignment="Center" Content="Resistance threshold" />
+                            <Slider x:Name="ItemAlertResistanceThreshold"
+                                    Grid.Column="1"
+                                    Margin="4,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                    Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                    AutoToolTipPlacement="TopLeft"
+                                    IsSnapToTickEnabled="True"
+                                    LargeChange="10"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Orientation="Horizontal"
+                                    SmallChange="5"
+                                    TickFrequency="5" />
+                            <TextBlock Grid.Column="2"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding ItemAlertResistanceThreshold, StringFormat={}{0}%}" />
+                            <Label Grid.Row="1"
+                                   Margin="0,15,0,0"
+                                   VerticalAlignment="Center"
+                                   Content="Life threshold" />
+                            <Slider x:Name="ItemAlertLifeThreshold"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="4,15,0,0"
+                                    VerticalAlignment="Center"
+                                    Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                    Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                    AutoToolTipPlacement="TopLeft"
+                                    IsSnapToTickEnabled="True"
+                                    LargeChange="10"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Orientation="Horizontal"
+                                    SmallChange="5"
+                                    TickFrequency="5" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="2"
+                                       Margin="0,15,0,0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding ItemAlertLifeThreshold, StringFormat={}{0}%}" />
+                        </Grid>
+                        <Button x:Name="ResetItemAlertThresholds"
+                                Margin="0,25,0,0"
+                                Padding="10,5"
+                                HorizontalAlignment="Right"
+                                Content="Reset to defaults" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
             <TabItem Header="Hotkey">
                 <Grid Margin="30,0,30,0">
                     <Grid.RowDefinitions>

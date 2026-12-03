@@ -24,6 +24,7 @@ using Microsoft.Win32;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Services;
+using PoeLurker.Patreon.Models;
 using PoeLurker.Patreon.Services;
 using PoeLurker.UI.Helpers;
 using PoeLurker.UI.Services;
@@ -652,8 +653,72 @@ public class SettingsViewModel : Screen
         {
             _settingService.ItemAlertEnabled = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
         }
     }
+
+    /// <summary>
+    /// Gets a value indicating whether the item alert is disabled.
+    /// </summary>
+    public bool IsItemAlertDisabled => !ItemAlertEnabled;
+
+    /// <summary>
+    /// Gets or sets the item alert resistance threshold in percent.
+    /// </summary>
+    public int ItemAlertResistanceThreshold
+    {
+        get
+        {
+            return ToPercent(_settingService.ItemAlertResistanceThreshold);
+        }
+
+        set
+        {
+            var percent = SnapThresholdPercent(value);
+            if (percent == ItemAlertResistanceThreshold)
+            {
+                return;
+            }
+
+            _settingService.ItemAlertResistanceThreshold = percent / 100.0;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(CanResetItemAlertThresholds));
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the item alert life threshold in percent.
+    /// </summary>
+    public int ItemAlertLifeThreshold
+    {
+        get
+        {
+            return ToPercent(_settingService.ItemAlertLifeThreshold);
+        }
+
+        set
+        {
+            var percent = SnapThresholdPercent(value);
+            if (percent == ItemAlertLifeThreshold)
+            {
+                return;
+            }
+
+            _settingService.ItemAlertLifeThreshold = percent / 100.0;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(CanResetItemAlertThresholds));
+        }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the item alert thresholds can be reset.
+    /// </summary>
+    public bool CanResetItemAlertThresholds
+        => ItemAlertResistanceThreshold != DefaultResistanceThresholdPercent || ItemAlertLifeThreshold != DefaultLifeThresholdPercent;
+
+    private static int DefaultResistanceThresholdPercent => ToPercent(ItemScoreOptions.DefaultResistanceThreshold);
+
+    private static int DefaultLifeThresholdPercent => ToPercent(ItemScoreOptions.DefaultLifeThreshold);
 
     /// <summary>
     /// Gets or sets a value indicating whether [join hideout enabled].
@@ -1063,7 +1128,7 @@ public class SettingsViewModel : Screen
     /// </summary>
     public void OpenLurkerPro()
     {
-        SelectTabIndex = 5;
+        SelectTabIndex = 6;
     }
 
     /// <summary>
@@ -1349,6 +1414,15 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
+    /// Resets the item alert thresholds to their defaults.
+    /// </summary>
+    public void ResetItemAlertThresholds()
+    {
+        ItemAlertResistanceThreshold = DefaultResistanceThresholdPercent;
+        ItemAlertLifeThreshold = DefaultLifeThresholdPercent;
+    }
+
+    /// <summary>
     /// Pledges this instance.
     /// </summary>
     public async Task Pledge()
@@ -1411,6 +1485,10 @@ public class SettingsViewModel : Screen
         AlertVolume = (int)(_settingService.AlertVolume * 100);
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
+        NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
+        NotifyOfPropertyChange(nameof(ItemAlertResistanceThreshold));
+        NotifyOfPropertyChange(nameof(ItemAlertLifeThreshold));
+        NotifyOfPropertyChange(nameof(CanResetItemAlertThresholds));
         JoinHideoutVolume = (int)(_settingService.JoinHideoutVolume * 100);
         NeedsUpdate = await _updateManager.CheckForUpdate();
 
@@ -1454,6 +1532,17 @@ public class SettingsViewModel : Screen
     private static string ConvertKeyCode(KeyCode keyCode)
     {
         return keyCode.ToString();
+    }
+
+    private static int ToPercent(double value)
+    {
+        return (int)Math.Round(value * 100);
+    }
+
+    private static int SnapThresholdPercent(int value)
+    {
+        var clamped = Math.Clamp(value, 0, 100);
+        return (int)Math.Round(clamped / 5.0, MidpointRounding.AwayFromZero) * 5;
     }
 
     /// <summary>
