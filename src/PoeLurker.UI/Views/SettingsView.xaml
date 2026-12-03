@@ -268,10 +268,10 @@
                                                IsOn="{Binding ItemAlertEnabled}" />
                         <StackPanel Grid.Column="1"
                                     Orientation="Horizontal"
-                                    Visibility="{Binding AlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Label Margin="0,-40,0,0"
                                    VerticalAlignment="Center"
-                                   Visibility="{Binding AlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                   Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 Volume
                             </Label>
                             <ToggleButton x:Name="SelectItemSound"

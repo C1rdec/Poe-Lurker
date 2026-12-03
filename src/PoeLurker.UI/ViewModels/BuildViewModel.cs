@@ -50,6 +50,7 @@ public class BuildViewModel : PoeOverlayBase
     private readonly SettingsViewModel _settings;
     private readonly PathOfBuildingService _pathOfBuildingService;
     private readonly ItemFilterService _itemFilterService;
+    private readonly SoundService _soundService;
     private readonly MouseLurker _mouseLurker;
     private bool _isSkillTreeOpen;
     private bool _isPlannerSettingsOpen;
@@ -83,12 +84,14 @@ public class BuildViewModel : PoeOverlayBase
         MouseLurker mouseLurker, 
         PathOfBuildingService pathOfBuildingService,
         ItemFilterService itemFilterService,
+        SoundService soundService,
         IEventAggregator eventAggregator,
         HttpClient httpClient)
         : base(dockingHelper, processLurker, settingsService)
     {
         _pathOfBuildingService = pathOfBuildingService;
         _itemFilterService = itemFilterService;
+        _soundService = soundService;
         _settings = settingsViewModel;
         _playerService = playerService;
         _buildService = buildService;
@@ -176,6 +179,11 @@ public class BuildViewModel : PoeOverlayBase
 
         private set
         {
+            if (_buildDetails != value)
+            {
+                _buildDetails?.StopSoundPreview();
+            }
+
             _buildDetails = value;
             _isSelectorOpen = false;
             NotifyOfPropertyChange();
@@ -231,6 +239,11 @@ public class BuildViewModel : PoeOverlayBase
                 if (!_isOpen)
                 {
                     IsPlannerSettingsOpen = false;
+                    BuildDetails?.StopSoundPreview();
+                }
+                else
+                {
+                    BuildDetails?.RefreshItemAlert();
                 }
 
                 if (_isOpen && DateTime.UtcNow - _lastBuildRefresh >= TimeSpan.FromSeconds(20))
@@ -692,6 +705,8 @@ public class BuildViewModel : PoeOverlayBase
             ShowBuildSelector,
             UpdatePlannerBuild,
             _itemFilterService,
+            SettingsService,
+            _soundService,
             _includeInventorySlots,
             _includePassives,
             _includeSkills);

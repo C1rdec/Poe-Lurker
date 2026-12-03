@@ -14,6 +14,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -88,6 +89,54 @@
         </Border>
 
         <Border Grid.Row="2"
+                Margin="0,10,0,0"
+                CornerRadius="4"
+                BorderThickness="1">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="BorderBrush" Value="#af8404" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ItemAlertEnabled}" Value="False">
+                            <Setter Property="BorderBrush" Value="#5a5a5a" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Grid Margin="12,0,12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="26"
+                           Text="Item Alert" />
+                <Slider Grid.Column="1"
+                        Margin="12,0,8,0"
+                        VerticalAlignment="Center"
+                        Controls:SliderHelper.ChangeValueBy="SmallChange"
+                        Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                        AutoToolTipPlacement="TopLeft"
+                        Focusable="False"
+                        LargeChange="10"
+                        Maximum="100"
+                        Minimum="0"
+                        Orientation="Horizontal"
+                        SmallChange="1"
+                        ToolTip="Volume"
+                        Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        Value="{Binding ItemAlertVolume, Mode=TwoWay}" />
+                <Controls:ToggleSwitch Grid.Column="2"
+                                       Header=""
+                                       Margin="0,-15,0,0"
+                                       VerticalAlignment="Top"
+                                       HorizontalAlignment="Right"
+                                       Focusable="False"
+                                       IsOn="{Binding ItemAlertEnabled, Mode=TwoWay}" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3"
                 Margin="0,10,0,10"
                 CornerRadius="4"
                 BorderThickness="1">

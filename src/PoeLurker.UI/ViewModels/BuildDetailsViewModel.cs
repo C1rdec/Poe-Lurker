@@ -7,8 +7,10 @@
 namespace PoeLurker.UI.ViewModels;
 
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using PoeLurker.Core.Models;
+using PoeLurker.Core.Services;
 using PoeLurker.UI.Controls;
 using PoeLurker.UI.Services;
 
@@ -20,6 +22,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
     private readonly ItemFilterService _itemFilterService;
+    private readonly SettingsService _settingsService;
+    private readonly SoundService _soundService;
+    private readonly SoundPreview _soundPreview = new();
+    private CancellationTokenSource _pendingVolumeSave;
     private bool _includeInventorySlots;
     private bool _includePassives;
     private bool _includeSkills;
@@ -34,6 +40,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         Action showBuildSelector,
         Action<bool, bool, bool> updatePlannerBuild,
         ItemFilterService itemFilterService,
+        SettingsService settingsService,
+        SoundService soundService,
         bool includeInventorySlots,
         bool includePassives,
         bool includeSkills)
@@ -42,6 +50,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _showBuildSelector = showBuildSelector;
         _updatePlannerBuild = updatePlannerBuild;
         _itemFilterService = itemFilterService;
+        _settingsService = settingsService;
+        _soundService = soundService;
         _includeInventorySlots = includeInventorySlots;
         _includePassives = includePassives;
         _includeSkills = includeSkills;
@@ -251,6 +261,81 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.UpdateItemFilterEnabled(value);
             NotifyOfPropertyChange();
+        }
+    }
+
+    public bool ItemAlertEnabled
+    {
+        get
+        {
+            return _settingsService.ItemAlertEnabled;
+        }
+
+        set
+        {
+            if (_settingsService.ItemAlertEnabled == value)
+            {
+                return;
+            }
+
+            _settingsService.ItemAlertEnabled = value;
+            NotifyOfPropertyChange();
+            _settingsService.Save(false);
+        }
+    }
+
+    public int ItemAlertVolume
+    {
+        get
+        {
+            return (int)Math.Round(_settingsService.ItemAlertVolume * 100);
+        }
+
+        set
+        {
+            value = Math.Clamp(value, 0, 100);
+            if (ItemAlertVolume == value)
+            {
+                return;
+            }
+
+            _settingsService.ItemAlertVolume = value / 100f;
+            NotifyOfPropertyChange();
+            _ = _soundPreview.PlayAsync(() => _soundService.PlayItemAlert(_settingsService.ItemAlertVolume));
+            _ = SaveVolumeAsync();
+        }
+    }
+
+    public void RefreshItemAlert()
+    {
+        NotifyOfPropertyChange(nameof(ItemAlertEnabled));
+        NotifyOfPropertyChange(nameof(ItemAlertVolume));
+    }
+
+    public void StopSoundPreview()
+    {
+        _soundPreview.Stop();
+    }
+
+    private async Task SaveVolumeAsync()
+    {
+        _pendingVolumeSave?.Cancel();
+        using var pending = new CancellationTokenSource();
+        _pendingVolumeSave = pending;
+        try
+        {
+            await Task.Delay(500, pending.Token);
+            _settingsService.Save(false);
+        }
+        catch (OperationCanceledException) when (pending.IsCancellationRequested)
+        {
+        }
+        finally
+        {
+            if (_pendingVolumeSave == pending)
+            {
+                _pendingVolumeSave = null;
+            }
         }
     }
 

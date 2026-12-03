@@ -1409,7 +1409,8 @@ public class SettingsViewModel : Screen
         HasCustomTradeSound = _soundService.HasCustomTradeAlert();
         HasCustomItemSound = _soundService.HasCustomItemAlert();
         AlertVolume = (int)(_settingService.AlertVolume * 100);
-        ItemAlertVolume = (int)(_settingService.ItemAlertVolume * 100);
+        ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
+        NotifyOfPropertyChange(nameof(ItemAlertEnabled));
         JoinHideoutVolume = (int)(_settingService.JoinHideoutVolume * 100);
         NeedsUpdate = await _updateManager.CheckForUpdate();
 
