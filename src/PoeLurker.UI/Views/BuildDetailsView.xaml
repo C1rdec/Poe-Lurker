@@ -107,6 +107,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock VerticalAlignment="Center"
                            FontSize="26"
@@ -134,6 +135,31 @@
                         SmallChange="1"
                         ToolTip="Volume"
                         Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <!-- OpenSettings bubbles up to BuildViewModel, which hosts this view. -->
+                <Button Grid.Column="3"
+                        Width="22"
+                        Margin="8,0,0,0"
+                        Padding="4,0"
+                        VerticalAlignment="Center"
+                        cal:Message.Attach="OpenSettings"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Content="&#xE713;"
+                        Cursor="Hand"
+                        Focusable="False"
+                        FocusVisualStyle="{x:Null}"
+                        FontFamily="Segoe MDL2 Assets"
+                        FontSize="12"
+                        Foreground="#f0d0a8"
+                        ToolTip="Settings">
+                    <Button.Template>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
             </Grid>
         </Border>
 

@@ -638,6 +638,15 @@ public class BuildViewModel : PoeOverlayBase
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
+    /// <summary>
+    /// Opens the settings window on the Notification tab, where the item alert is configured.
+    /// </summary>
+    public void OpenSettings()
+    {
+        _settings.SelectTabIndex = 1;
+        _eventAggregator.PublishOnUIThreadAsync(_settings);
+    }
+
     public void ShowBuildSelector()
     {
         _isSelectorOpen = true;
