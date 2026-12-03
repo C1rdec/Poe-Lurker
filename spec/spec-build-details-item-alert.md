@@ -1,7 +1,8 @@
 ---
 title: Move the Item Alert toggle and volume slider into build details
 date_created: 2026-12-03
-status: Draft
+last_updated: 2026-12-03
+status: Approved
 ---
 
 # Move the Item Alert toggle and volume slider into build details
@@ -10,14 +11,14 @@ status: Draft
 
 The **Item Alert** setting plays a sound when the player identifies a "good" item. Today it is enabled with a `ToggleSwitch` and its volume is set with a `Slider` on the **Notification** tab of the Settings window. Item Alert is closely related to looting, which the build overlay already handles in its **Item Filter** section.
 
-This specification moves the Item Alert toggle and volume slider into the build overlay's details view (`BuildDetailsView` / `BuildDetailsViewModel`). Players can then change the alert without opening the Settings window. The alert trigger and the stored values do not change.
+This specification adds the Item Alert toggle and volume slider to the build overlay's details view (`BuildDetailsView` / `BuildDetailsViewModel`). Players can then change the alert without opening the Settings window. The controls also stay in Settings (D-002). The alert trigger and the stored values do not change.
 
 ### In scope
 
 - An Item Alert toggle and volume slider in `BuildDetailsView`, bound to new `BuildDetailsViewModel` members.
 - Reading and writing the existing `SettingsService.ItemAlertEnabled` and `SettingsService.ItemAlertVolume` values, and persisting them from the overlay.
 - A sound preview when the volume changes in the overlay.
-- Removing the moved controls from `SettingsView` and cleaning up the `SettingsViewModel` members they used (subject to [OQ-002](#open-questions)).
+- Keeping the Settings and overlay controls in sync, and fixing the visibility binding of the Settings "Volume" label and custom-sound button.
 
 ### Out of scope
 
@@ -25,7 +26,8 @@ This specification moves the Item Alert toggle and volume slider into the build 
 - `SoundService`, the default sound, and the `Settings` model and its defaults (`ItemAlertEnabled = true`, `ItemAlertVolume = 0.5f`).
 - The Offer ToolTip, Join Hideout, and Offer Alert notification settings.
 - The overlay's click and close behavior. `BuildViewModel.MouseLurker_MouseLeftButtonUp` stays unmodified (hard constraint, CON-001).
-- Making the setting per character or per build (see [OQ-005](#open-questions)).
+- Making the setting per character or per build (D-005).
+- Moving the custom-sound button out of Settings (D-006).
 
 ## Current behavior
 
@@ -48,7 +50,7 @@ This specification moves the Item Alert toggle and volume slider into the build 
 
 ## Requirements
 
-- **REQ-001**: `BuildDetailsView` shows an **Item Alert** control group with a `Controls:ToggleSwitch` and a volume `Slider`. By default, the group is a compact row between the build header (row 1) and the **Item Filter** section (see [OQ-001](#open-questions)). The Item Filter section keeps `Height="*"` and gives up only the height that the new row needs.
+- **REQ-001**: `BuildDetailsView` shows an **Item Alert** control group with a `Controls:ToggleSwitch` and a volume `Slider`. The group is a compact row between the build header (row 1) and the **Item Filter** section (D-001). "Item Alert" sits on the left, the slider fills the middle, and the toggle sits on the right, styled like the Item Filter header. The Item Filter section keeps `Height="*"` and gives up only the height that the new row needs.
 - **REQ-002**: The toggle binds `TwoWay` to `BuildDetailsViewModel.ItemAlertEnabled`. Its header or label reads "Item Alert".
 - **REQ-003**: The slider binds `TwoWay` to `BuildDetailsViewModel.ItemAlertVolume` (`int`, 0-100) and keeps today's slider behavior:
   - `SmallChange="1"` and `LargeChange="10"`;
@@ -62,22 +64,18 @@ This specification moves the Item Alert toggle and volume slider into the build 
 
   The setters ignore unchanged values and raise `NotifyOfPropertyChange`.
 - **REQ-005**: A change made in the overlay applies to the next identified item, without saving or reopening any window. This follows from REQ-004, because `ShellViewModel.ItemIdentified` reads the service live.
-- **REQ-006**: Changes made in the overlay are written to disk with `SettingsService.Save(false)`, so they survive an app restart without opening Settings (see [OQ-003](#open-questions)):
+- **REQ-006**: Changes made in the overlay are written to disk with `SettingsService.Save(false)`, so they survive an app restart without opening Settings (D-003):
   - A toggle change saves immediately.
   - A volume change saves after a short debounce (default: 500 ms after the last change), so dragging the slider does not write to disk on every tick.
 
   `Save(false)` matches how `BuildViewModel` saves `GroupBySkill` and `TimelineEnabled`, and it avoids raising `OnSave` for every overlay change.
-- **REQ-007**: Changing the volume in the overlay previews the alert sound at the new volume, using the existing `SoundPreview` (300 ms debounce) and `SoundService.PlayItemAlert`. A preview that is playing stops when the overlay closes or when the build details instance is replaced (see [OQ-004](#open-questions)).
+- **REQ-007**: Changing the volume in the overlay previews the alert sound at the new volume, using the existing `SoundPreview` (300 ms debounce) and `SoundService.PlayItemAlert`. A preview that is playing stops when the overlay closes or when the build details instance is replaced (D-004).
 - **REQ-008**: The Item Alert group is visible whenever build details are shown, including when no build is selected (`Build == null`). It does not depend on `ItemFilterEnabled`, the selected build, or the active character.
-- **REQ-009**: The Item Alert toggle and slider are removed from the Settings **Notification** tab (the default for [OQ-002](#open-questions)). Following the Caliburn.Micro View-driven cleanup rule, the `SettingsViewModel` code used only by the removed controls is removed:
-  - the `ItemAlertEnabled` and `ItemAlertVolume` properties and the `_itemAlertVolume` field;
-  - the volume load in `OnActivatedAsync`;
-  - the `ItemAlertVolume` branch in `SettingsViewModel_PropertyChanged`.
-
-  The custom-sound button follows [OQ-006](#open-questions).
-- **REQ-010**: This requirement applies only if the Settings window keeps the controls (a non-default answer to OQ-002). Each view then shows the current service value when it is displayed:
-  - `SettingsViewModel` already reloads the volume in `OnActivatedAsync`.
-  - `BuildDetailsViewModel` is re-created on build selection and file refresh. It must also raise change notifications for both properties when the overlay opens.
+- **REQ-009**: The Item Alert toggle and slider stay on the Settings **Notification** tab (D-002), with their bindings and behavior unchanged. The custom-sound button also stays in Settings (D-006). The container of the "Volume" label and custom-sound button (`SettingsView.xaml` L271-L276) binds its visibility to `ItemAlertEnabled` instead of `AlertEnabled`, so the button follows the Item Alert toggle.
+- **REQ-010**: Both places show the current service value whenever they are displayed:
+  - `SettingsViewModel.OnActivatedAsync` already reloads `ItemAlertVolume`. It must also raise `NotifyOfPropertyChange(nameof(ItemAlertEnabled))`, because that property passes through to the service and is otherwise not refreshed after an overlay change.
+  - `BuildDetailsViewModel` is re-created on build selection and file refresh. `BuildViewModel` must also tell the current instance to raise change notifications for `ItemAlertEnabled` and `ItemAlertVolume` when the overlay opens (`IsOpen` becomes `true`), so changes made in Settings appear.
+  - A change in one place while the other is visible does not need to update live. The last write to `SettingsService` wins.
 - **REQ-011**: `BuildDetailsViewModel` receives `SettingsService` and `SoundService` through its constructor. Both are already registered as singletons in `AppBootstrapper`. `BuildViewModel` gains a `SoundService` constructor dependency and passes both services in `CreateBuildDetails`. No new ViewModels or container registrations are added.
 - **REQ-012**: The new controls behave like other overlay controls (see the `poe-lurker-wpf` skill):
   - They do not take keyboard focus from the game.
@@ -124,7 +122,7 @@ public int ItemAlertVolume { get; set; }   // ↔ SettingsService.ItemAlertVolum
 - **Toggle off:** The slider is hidden. The stored volume is kept and shown again when the toggle is turned back on.
 - **Build details replaced** (build selection, file-watcher refresh, or character change): The new instance reads the current service values. A pending debounced save from the old instance still completes, and any playing preview stops.
 - **Custom item sound present:** The preview plays the custom file, because `SoundService.PlayItemAlert` already prefers it.
-- **Settings window open at the same time** (only if OQ-002 keeps the controls in Settings): The last write to `SettingsService` wins. Closing Settings calls `Save()`, which saves the current service values, including changes made in the overlay.
+- **Settings window open at the same time:** The last write to `SettingsService` wins. Closing Settings calls `Save()`, which saves the current service values, including changes made in the overlay. A change in the overlay does not mark Settings as `Modified`.
 
 ## Acceptance criteria
 
@@ -133,7 +131,7 @@ public int ItemAlertVolume { get; set; }   // ↔ SettingsService.ItemAlertVolum
 - **AC-003** (REQ-004, REQ-005): Given Item Alert is turned off in the overlay, when a good item is identified, then no alert plays. Given Item Alert is turned on and the volume is changed in the overlay, when a good item is identified, then the alert plays at the new volume.
 - **AC-004** (REQ-007): When the slider is moved in the overlay, then the alert sound previews once at the new volume after the slider stops moving. When the overlay closes, then any playing preview stops.
 - **AC-005** (REQ-006): Given the toggle and volume were changed in the overlay and the Settings window was never opened, when the app restarts, then the overlay shows the changed values.
-- **AC-006** (REQ-009): When the Settings window is opened on the Notification tab, then no Item Alert toggle or volume slider is shown, and the other notification settings behave as before.
+- **AC-006** (REQ-009, REQ-010): Given Item Alert was turned off and the volume set to 20 in the overlay, when the Settings window is opened on the Notification tab, then its Item Alert toggle is off and the slider, "Volume" label, and custom-sound button are hidden. When Item Alert is turned on and the volume is set to 70 in Settings, then the next time the overlay opens it shows Item Alert on with volume 70. Turning **Offer Alert** off no longer hides the Item Alert custom-sound button.
 - **AC-007** (CON-001): Given the overlay is unpinned, when the user clicks the toggle or releases the slider thumb, then the overlay reacts exactly as it does today to clicks inside it. Given the overlay is pinned, then it stays open. `MouseLurker_MouseLeftButtonUp` has no changes in the diff.
 - **AC-008** (REQ-012): After the toggle and slider are used, Path of Exile receives keyboard input again once it has focus, and no new taskbar or Alt-Tab entry appears.
 - **AC-009** (CON-003): At 100%, 125%, and 150% display scaling, the Item Alert group is not clipped, and the Item Filter editor is still usable.
@@ -149,27 +147,20 @@ public int ItemAlertVolume { get; set; }   // ↔ SettingsService.ItemAlertVolum
   - after an app restart without opening Settings (AC-005);
   - by identifying a good item, such as a known `IsGood()` item, to confirm the alert (AC-003).
 
+## Decisions
+
+These were open questions. The user resolved them on 2026-12-03.
+
+- **D-001 (was OQ-001): Placement.** The Item Alert group is a compact row between the build header and the Item Filter section (REQ-001).
+- **D-002 (was OQ-002): Move or duplicate.** The controls appear in both places. They are added to the build overlay and stay in the Settings Notification tab (REQ-009, REQ-010).
+- **D-003 (was OQ-003): Saving.** `SettingsService.Save(false)` runs on each toggle change and 500 ms after the last volume change (REQ-006).
+- **D-004 (was OQ-004): Sound preview.** Moving the slider in the overlay previews the sound, using the existing `SoundPreview` (REQ-007).
+- **D-005 (was OQ-005): Scope.** The setting stays global in `Settings`, not per character or per build.
+- **D-006 (was OQ-006): Custom-sound button.** The button stays in Settings only. Its visibility binding is fixed to follow `ItemAlertEnabled` (REQ-009).
+
 ## Open questions
 
-Each question has a recommended default, and the requirements above assume these defaults.
-
-1. **OQ-001: Placement in `BuildDetailsView`.** Where should the Item Alert group go?
-   *Recommended default:* A compact single row between the build header (row 1) and the Item Filter section (row 2). "Item Alert" sits on the left, the slider fills the middle, and the toggle sits on the right, styled like the Item Filter header.
-   *Alternatives:*
-   - Inside the Item Filter section header, next to its toggle.
-   - In the gear popup in the `BuildView` header, next to the Build Planner sync toggles. That popup is part of `BuildView`, not `BuildDetailsView`.
-2. **OQ-002: Move or duplicate?** Should the controls be removed from the Settings Notification tab?
-   *Recommended default:* Move them, so the overlay is the only place to change Item Alert (REQ-009). If the controls stay in both places, REQ-010 applies.
-3. **OQ-003: When to save.** When should changes made in the overlay be written to disk?
-   *Recommended default:* Call `SettingsService.Save(false)` on each toggle change and 500 ms after the last volume change (REQ-006).
-   *Alternative:* Save only when the overlay closes. This writes less often, but changes are lost if the app exits while the overlay is open.
-4. **OQ-004: Sound preview in the overlay.** Should moving the slider play a preview, as it does in Settings today?
-   *Recommended default:* Yes, with the existing 300 ms `SoundPreview` debounce (REQ-007). The preview then plays in the game, where the player hears the real alert.
-5. **OQ-005: Scope of the setting.** Should Item Alert stay global, or become per character or per build, like the item-filter state?
-   *Recommended default:* Keep it global in `Settings`, so no model change or migration is needed.
-6. **OQ-006: Custom item sound button (`SelectItemSound`).** The request names only the toggle and the slider. Should the custom-sound button move too?
-   *Recommended default:* Keep it in Settings, on the Notification tab, under a short "Item Alert sound" label. The button opens an `OpenFileDialog`, which takes focus from the game and conflicts with how a click closes the unpinned overlay (CON-001).
-   If the button stays, also fix the visibility binding of its container, which uses `AlertEnabled` instead of `ItemAlertEnabled` (`SettingsView.xaml` L271-L276). If the toggle is no longer in Settings, show the button unconditionally.
+None.
 
 ## Related code and documents
 
