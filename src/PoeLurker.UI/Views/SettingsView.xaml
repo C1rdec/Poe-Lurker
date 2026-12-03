@@ -325,8 +325,12 @@
                                    Visibility="{Binding IsItemAlertDisabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                             Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Notification tab to hear alerts.
                         </TextBlock>
-                        <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
+                        <TextBlock Margin="0,5,0,0"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   FontSize="16"
                                    Foreground="LightGray"
+                                   LineHeight="24"
+                                   LineStackingStrategy="BlockLineHeight"
                                    TextWrapping="Wrap">
                             Plays a sound when you identify a good item. An item is good when its resistances and life both reach the thresholds below, or when its resistances do and it still has room to add life. Lower thresholds mean more alerts.
                         </TextBlock>
