@@ -142,7 +142,7 @@ public class MouseLurker : IDisposable
     {
         MouseLeftButtonUp?.Invoke(this, e);
 
-        if (e.Control || !e.Shift || (!_settingsService.MapEnabled && !_settingsService.SearchEnabled))
+        if (e.Control || !e.Shift || (!_settingsService.MapEnabled && !_settingsService.SearchEnabled && !_settingsService.ItemAlertEnabled))
         {
             return;
         }
