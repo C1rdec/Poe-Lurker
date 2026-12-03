@@ -1,0 +1,280 @@
+---
+title: Item Alerts settings tab for resistance and life thresholds
+date_created: 2026-12-03
+status: Draft
+---
+
+# Item Alerts settings tab for resistance and life thresholds
+
+## Overview
+
+The **Item Alert** plays a sound when the player identifies an item that `PoeItem.IsGood()` scores as good. The same score drives the "good" highlight of the item overlay. Today the score compares two ratios, the **resistance weight** and the **life weight**, against one private hard-coded threshold of `0.60`. Players cannot change when an item triggers the alert.
+
+This specification adds an **Item Alerts** tab to the Settings window with two sliders: **Resistance threshold** and **Life threshold**. Their defaults reproduce today's behavior exactly. The work spans two repositories:
+
+- **Part A**: `C1rdec/Poe-Lurker-Patreon` exposes the thresholds through a new public `IsGood` overload and ships a new package version.
+- **Part B**: Poe-Lurker stores the thresholds, shows them in Settings, and passes them to `IsGood` for the alert and the item overlay.
+
+Part B depends on Part A being published to NuGet (see the `poe-lurker-patreon` skill).
+
+### In scope
+
+- A public scoring-options API in `PoeLurker.Patreon.Models` and a package version bump.
+- Two new global settings with defaults, clamping and persistence.
+- A new **Item Alerts** tab in `SettingsView`, placed after **Notification**, with two percent sliders and a **Reset to defaults** button.
+- Using the thresholds in `ShellViewModel.ItemIdentified` and in `ItemOverlayViewModel.IsGood`.
+
+### Out of scope
+
+- The Item Alert toggle, volume and custom sound. They stay on the Notification tab and in the build overlay ([spec-build-details-item-alert.md](spec-build-details-item-alert.md)).
+- The chaos resistance factor (`ChaosResistanceWeight = 0.5`), the max resistance and max life tables, `MaxLifeModifierLevel`, and the `IsJackpot` rules. They stay hard-coded (D-005).
+- The boots movement-speed rule.
+- Weapons (`WeaponViewModel`), maps, uniques and currency.
+- Per-character or per-build thresholds.
+- Showing the thresholds in the build overlay.
+
+## Current behavior
+
+### Package (`PoeLurker.Patreon` 8.4.2, `src/PoeLurker.Patreon/Models/PoeItem.cs`)
+
+```csharp
+private static readonly double WeightThresold = 0.60;        // private, hard-coded
+private static readonly double ChaosResistanceWeight = 0.5;  // private, hard-coded
+
+public virtual bool IsGood()
+{
+    if (IsJackpot()) return true;
+
+    var maxResistances = GetValueForLevel(MaxResistanceByLevel, ItemLevel);
+    var totalResistance = TotalElementalResistance + (TotalChaosResistance * ChaosResistanceWeight);
+    if (IsDetailled && Information.SuffixOpen)
+        totalResistance += GetValueForLevel(MaxSingleResistanceByLevel, ItemLevel);
+
+    var maxLife = GetValueForLevel(MaxLifeByLevel.Where(m => m.Key <= MaxLifeModifierLevel), ItemLevel);
+    var resistanceWeight = totalResistance / maxResistances;
+
+    // Rule R1: resistances alone, with room for a life prefix.
+    if (IsDetailled && resistanceWeight >= WeightThresold && Information.PrefixOpen && !AffixService.HasLifePrefix(this))
+        return true;
+
+    var lifeWeight = TotalLifeCount / maxLife;
+
+    // Rule R2: combined resistances and life.
+    return (resistanceWeight + lifeWeight) >= (WeightThresold * 2);
+}
+```
+
+- `Boots.IsGood()` overrides it as `base.IsGood() && AffixService.MovementSpeedAffix(this) != null`.
+- `Amulet` and `Boots` override `IsJackpot()`. Several item types override `MaxLifeModifierLevel`.
+- The package has no public member to read or change `WeightThresold`.
+
+### Poe-Lurker
+
+- `ShellViewModel.ItemIdentified` (L777) plays the alert when `_settingsService.ItemAlertEnabled && item.IsGood()`, unless the item is a `Map` and `MapEnabled` is on.
+- `ShellViewModel.ShowItem` opens `new ItemOverlayViewModel(item)` for items that are not weapons, maps, uniques or currency. `ItemOverlayViewModel.IsGood => _item.IsGood()` (L69) drives the `DataTrigger` in `ItemOverlayView.xaml` (L18).
+- `Settings` (Core) holds global settings, with defaults set in its constructor. `SettingsFile : AppDataFileBase<Settings>` persists it as `Settings.json`. A property missing from an older file keeps its constructor default.
+- `SettingsService` wraps each `Settings` property. `SettingsViewModel` passes changes through to the service, sets `Modified`, and saves on Save or window close (`SettingsService.Save()`).
+- `SettingsView` tabs: Message, Notification, Hotkey, Feature, Advanced, Lurker Pro.
+
+## Requirements
+
+### Part A: PoeLurker.Patreon package
+
+- **REQ-001**: Add a public options type in `PoeLurker.Patreon.Models`:
+
+  ```csharp
+  public sealed class ItemScoreOptions
+  {
+      public const double DefaultResistanceThreshold = 0.60;
+      public const double DefaultLifeThreshold = 0.60;
+
+      public static ItemScoreOptions Default { get; } = new();
+
+      public double ResistanceThreshold { get; init; } = DefaultResistanceThreshold;
+      public double LifeThreshold { get; init; } = DefaultLifeThreshold;
+  }
+  ```
+
+- **REQ-002**: Add `public virtual bool IsGood(ItemScoreOptions options)` to `PoeItem`. It runs the current algorithm with these changes:
+  - Rule R1 compares `resistanceWeight >= options.ResistanceThreshold`.
+  - Rule R2 compares `(resistanceWeight + lifeWeight) >= (options.ResistanceThreshold + options.LifeThreshold)`.
+  - `IsJackpot()`, the chaos factor, the open-suffix bonus and the level tables do not change.
+  - A `null` argument uses `ItemScoreOptions.Default`.
+- **REQ-003**: The parameterless `IsGood()` stays public and returns `IsGood(ItemScoreOptions.Default)`, so its results are identical to 8.4.2 for every item. `Boots` overrides `IsGood(ItemScoreOptions)` instead of `IsGood()` and keeps the movement-speed condition. The private `WeightThresold` field is removed.
+- **REQ-004**: The package does not clamp or validate the options. Values outside 0-1 only make the rules easier or harder to meet. Clamping is Poe-Lurker's responsibility (REQ-007).
+- **REQ-005**: Bump `<Version>` in `src/PoeLurker.Patreon/PoeLurker.Patreon.csproj` from `8.4.2` to `8.5.0` (new public API, no breaking change) in the same change. The maintainer publishes the package to NuGet manually.
+
+### Part B: Poe-Lurker
+
+- **REQ-006**: `Settings` gains two `double` properties, `ItemAlertResistanceThreshold` and `ItemAlertLifeThreshold`, both set to `0.60` in the constructor. They are global, not per character.
+- **REQ-007**: `SettingsService` exposes both properties.
+  - Setters clamp to `0.0`-`1.0`.
+  - Getters also clamp, so a hand-edited or corrupt `Settings.json` value never reaches the scorer out of range.
+  - `NaN` maps to the default `0.60`.
+- **REQ-008**: `SettingsService` exposes `ItemScoreOptions ItemScoreOptions`, which builds a new `ItemScoreOptions` from the two clamped values. Callers use it instead of building options themselves.
+- **REQ-009**: `ShellViewModel.ItemIdentified` calls `item.IsGood(_settingsService.ItemScoreOptions)`. The map branch, the `ItemAlertEnabled` check and the volume do not change. Because the service is read live, a changed threshold applies to the next identified item without saving.
+- **REQ-010**: `ItemOverlayViewModel` receives an `ItemScoreOptions` in its constructor, which `ShellViewModel.ShowItem` passes from `_settingsService.ItemScoreOptions`. `IsGood` returns `_item.IsGood(options)` (D-003). The overlay highlight and the alert always agree for the same item and settings.
+- **REQ-011**: `SettingsView` gains a `TabItem Header="Item Alerts"` directly after the **Notification** tab. It uses the same layout as the other tabs: `Grid Margin="30,0,30,0"` and a `LabelHeaderStyle` header reading "Item Alerts". The tab contains:
+  - A **Resistance threshold** slider and a **Life threshold** slider. Each has a label and shows its current value as a percent, for example "60%".
+  - A short description: an item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistance and life percentages together reach the sum of both thresholds. Lower values alert more often.
+  - A **Reset to defaults** button.
+- **REQ-012**: Each slider matches the existing Notification sliders and snaps to steps of 5:
+  - `Minimum="0"` and `Maximum="100"`;
+  - `SmallChange="5"`, `LargeChange="10"`, `IsSnapToTickEnabled="True"` and `TickFrequency="5"`;
+  - `Controls:SliderHelper.ChangeValueBy="SmallChange"` and `Controls:SliderHelper.EnableMouseWheel="MouseHover"`;
+  - `AutoToolTipPlacement="TopLeft"`.
+- **REQ-013**: `SettingsViewModel` gains `int ItemAlertResistanceThreshold` and `int ItemAlertLifeThreshold` (0-100):
+  - The getter returns `(int)Math.Round(service value * 100)`.
+  - The setter clamps to 0-100, rounds to the nearest multiple of 5, and ignores unchanged values. It then writes `value / 100.0` to `SettingsService`, raises `NotifyOfPropertyChange`, and sets `Modified = true`, like other settings.
+  - Each `Slider` binds by Caliburn.Micro convention, with an `x:Name` matching the property (see the `caliburn-micro-wpf` skill).
+- **REQ-014**: `SettingsViewModel.ResetItemAlertThresholds()` sets both properties to 60, from `ItemScoreOptions.DefaultResistanceThreshold * 100` and `ItemScoreOptions.DefaultLifeThreshold * 100`. The button binds by convention (`x:Name="ResetItemAlertThresholds"`). A `CanResetItemAlertThresholds` guard disables it when both values already equal the defaults, and the setters notify the guard.
+- **REQ-015**: Changes persist through the existing Settings save flow (`SaveSettings`, and `OnDeactivateAsync` calling `SettingsService.Save()`), and survive an app restart. An existing `Settings.json` without the new properties loads with both thresholds at `0.60`.
+- **REQ-016**: `SettingsViewModel.OnActivatedAsync` raises change notifications for both threshold properties and the reset guard, so reopening Settings shows the stored values.
+- **REQ-017**: Update both `PackageReference Include="PoeLurker.Patreon"` versions (`src/PoeLurker.Core/PoeLurker.Core.csproj` and `src/PoeLurker.UI/PoeLurker.UI.csproj`) to `8.5.0` in the same change, but only after 8.5.0 is available on NuGet.
+
+## Constraints
+
+- **CON-001**: With both thresholds at 60%, every item scores exactly as in 8.4.2, for both the alert and the overlay highlight.
+- **CON-002**: Do not copy, decompile or re-implement the `IsGood` scoring in Poe-Lurker. Do not add WPF or Caliburn.Micro concerns to the package.
+- **CON-003**: Do not reuse version `8.4.2` for new package code. Keep both Poe-Lurker `PackageReference` versions identical.
+- **CON-004**: Follow Caliburn.Micro conventions. Use explicit bindings only where conventions do not apply. Do not add code-behind to `SettingsView`.
+- **CON-005**: The new tab fits the fixed 800×450 Settings window at 100%, 125% and 150% display scaling, without clipping or a scrollbar.
+- **CON-006**: Do not change the Notification tab, the Item Alert toggle and volume, `SoundService`, or the build overlay's Item Alert controls.
+
+## Interfaces and data contracts
+
+### Package API (8.5.0)
+
+```csharp
+namespace PoeLurker.Patreon.Models;
+
+public sealed class ItemScoreOptions { /* REQ-001 */ }
+
+public abstract class PoeItem
+{
+    public bool IsGood();                                  // same signature, now a wrapper (REQ-003)
+    public virtual bool IsGood(ItemScoreOptions options); // new (REQ-002)
+}
+
+public class Boots : PoeItem
+{
+    public override bool IsGood(ItemScoreOptions options)
+        => base.IsGood(options) && AffixService.MovementSpeedAffix(this) != null;
+}
+```
+
+Making `IsGood()` non-virtual only breaks subclasses outside the package, and Poe-Lurker has none. The maintainer may keep `IsGood()` `virtual`, because Poe-Lurker calls only the overload.
+
+### Settings
+
+| UI value (`SettingsViewModel`, `int`) | Stored value (`Settings`, `double`) | Default | Range | Step |
+| --- | --- | --- | --- | --- |
+| `ItemAlertResistanceThreshold` | `ItemAlertResistanceThreshold` | 60 / `0.60` | 0-100 / `0.0`-`1.0` | 5 / `0.05` |
+| `ItemAlertLifeThreshold` | `ItemAlertLifeThreshold` | 60 / `0.60` | 0-100 / `0.0`-`1.0` | 5 / `0.05` |
+
+`Settings.json` example:
+
+```json
+{
+  "ItemAlertEnabled": true,
+  "ItemAlertVolume": 0.5,
+  "ItemAlertResistanceThreshold": 0.6,
+  "ItemAlertLifeThreshold": 0.6
+}
+```
+
+### Rule examples
+
+`r` is the resistance weight, `l` the life weight, `RT` the resistance threshold and `LT` the life threshold. "R1 eligible" means the item is detailed, has an open prefix and has no life prefix.
+
+| r | l | RT | LT | R1 eligible | Good? | Why |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.65 | 0.00 | 0.60 | 0.60 | yes | yes | R1: 0.65 ≥ 0.60 (today's behavior) |
+| 0.65 | 0.00 | 0.70 | 0.60 | yes | no | R1 fails; R2: 0.65 < 1.30 |
+| 0.50 | 0.75 | 0.60 | 0.60 | no | yes | R2: 1.25 ≥ 1.20 (today's behavior) |
+| 0.50 | 0.75 | 0.60 | 0.70 | no | no | R2: 1.25 < 1.30 |
+| 0.30 | 0.40 | 0.30 | 0.30 | no | yes | R2: 0.70 ≥ 0.60 |
+
+### Edge cases
+
+- **Both thresholds at 0%**: R2 is always met, so every scored item is good. The alert plays for every identified item that reaches the scorer. This is allowed, and the tab description warns that lower values alert more often.
+- **Both thresholds at 100%**: Only items at or above the level caps for resistances and life, and jackpot items, are good.
+- **Out-of-range or `NaN` value in the file**: `SettingsService` clamps it or uses the default (REQ-007). The slider shows the corrected value.
+- **Value off the 5% step in the file** (for example `0.62`): The scorer uses `0.62`, and the slider shows 62 until the user moves it. Moving it snaps to a multiple of 5.
+- **Boots**: The thresholds apply, and the movement-speed requirement still applies.
+- **Jackpot items**: Still good, whatever the thresholds.
+- **Items that are not detailed**: R1 does not apply, as today. R2 applies with the configured thresholds.
+- **Settings closed without clicking Save**: As with other settings, the values were written to the service live, and `OnDeactivateAsync` saves them.
+
+## Acceptance criteria
+
+### Part A
+
+- **AC-001** (REQ-001, REQ-002, REQ-003, CON-001): Given sample items scored through `PoeLurker.Patreon.Console`, when each is scored with `IsGood()` and with `IsGood(ItemScoreOptions.Default)`, then both results equal the 8.4.2 `IsGood()` result.
+- **AC-002** (REQ-002): Given an R1-eligible item with `r = 0.65` and `l = 0`, then `IsGood(new() { ResistanceThreshold = 0.70 })` is `false` and `IsGood(new() { ResistanceThreshold = 0.60 })` is `true`.
+- **AC-003** (REQ-002): Given an item that is not R1-eligible, with `r = 0.50` and `l = 0.75`, and a resistance threshold of 0.60, then it is good with `LifeThreshold = 0.60` and not good with `LifeThreshold = 0.70`.
+- **AC-004** (REQ-003): Given boots that pass R2, then `IsGood(options)` is `false` without a movement-speed affix and `true` with one.
+- **AC-005** (REQ-005): `PoeLurker.Patreon.csproj` declares version `8.5.0`, and building produces `PoeLurker.Patreon.8.5.0.nupkg`.
+
+### Part B
+
+- **AC-006** (REQ-006, REQ-015): Given a `Settings.json` without the new properties, when the app starts, then the Item Alerts tab shows Resistance threshold 60% and Life threshold 60%.
+- **AC-007** (REQ-007, REQ-008): Given a `SettingsService` with a stored threshold of `1.5`, `-0.2` or `NaN`, then the getter returns `1.0`, `0.0` or `0.60`, respectively. Setting `1.5` stores `1.0`. `ItemScoreOptions` reflects the clamped values.
+- **AC-008** (REQ-011, REQ-012, CON-005): Given the Settings window is open, then an **Item Alerts** tab appears directly after **Notification**. It has two sliders (0-100, step 5, each showing a percent value), a description and a **Reset to defaults** button. Nothing is clipped at 100%, 125% or 150% scaling.
+- **AC-009** (REQ-009, REQ-013): Given Item Alert is on and an item that alerts at 60/60 (for example a rare with `r + l` just above 1.20), when Life threshold is raised to 70% in Settings, then identifying the same item plays no alert, without saving or restarting. When the threshold is set back to 60%, then the alert plays again.
+- **AC-010** (REQ-010): Given the same item and settings as AC-009, then the item overlay shows its good highlight exactly when the alert would play.
+- **AC-011** (REQ-014): Given thresholds of 40% and 80%, when **Reset to defaults** is clicked, then both sliders show 60%, the button becomes disabled, and `Modified` is set.
+- **AC-012** (REQ-015, REQ-016): Given the thresholds were changed to 45% and 70%, when Settings is closed and the app restarts, then the tab shows 45% and 70%, and `Settings.json` stores `0.45` and `0.7`.
+- **AC-013** (CON-001): Given both thresholds at 60%, then the alert and the overlay highlight behave exactly as before for a set of known good and not-good items.
+- **AC-014** (REQ-017, CON-003): Both Poe-Lurker csproj files reference `PoeLurker.Patreon` `8.5.0`.
+
+## Validation
+
+- **Part A** (package repo): build `src/PoeLurker.Patreon`, then score sample clipboard items through `src/PoeLurker.Patreon.Console` with default and custom options for AC-001 to AC-004. The package repo has no test project, and adding one is optional.
+- **Part B** (this checkout), after 8.5.0 is on NuGet:
+
+  ```powershell
+  dotnet restore Lurker.sln -r win-x64
+  dotnet build Lurker.sln -c Release --no-restore
+  dotnet test Lurker.sln -c Release --no-build --no-restore
+  ```
+
+- Add `SettingsService` tests to `tests/PoeLurker.Core.Tests/ServiceTests.cs`, using the internal `SettingsService(Settings, Action)` constructor, for AC-007.
+- There is no UI test project. Check AC-006 and AC-008 to AC-013 manually on Windows with Path of Exile running: identify known items with Item Alert on, and open the item overlay on them.
+
+## Decisions
+
+The user confirmed these on 2026-12-03.
+
+- **D-001: Meaning of the settings.** Two thresholds. The resistance threshold replaces `WeightThresold` in R1, and R2 compares against the sum of both thresholds. Defaults of 60% reproduce today's behavior.
+- **D-002: Unit and range.** Percent sliders, 0-100, in steps of 5.
+- **D-003: Overlay.** The thresholds also drive the item overlay's good highlight (`ItemOverlayViewModel.IsGood`).
+- **D-004: Placement.** A new **Item Alerts** tab after **Notification**. The Item Alert toggle, volume and custom sound stay on the Notification tab.
+- **D-005: Chaos factor.** `ChaosResistanceWeight` (0.5) is not exposed.
+- **D-006: Reset.** The tab has a **Reset to defaults** button.
+
+## Open questions
+
+- **OQ-001: API shape.** Will the package maintainer accept an `IsGood(ItemScoreOptions)` overload, or prefer another shape, such as a static settable default on `PoeItem`? The overload is proposed because it is thread-safe and testable.
+- **OQ-002: Version number.** Is `8.5.0` the right next version, or does the maintainer prefer `8.4.3`?
+- **OQ-003: Labels.** The request says "Resistance Weight" and "Life Weight". In the code, those names are the computed ratios, and the configurable values are thresholds. Should the UI read "Resistance threshold" and "Life threshold" (proposed), or "Resistance Weight" and "Life Weight"?
+- **OQ-004: Item Alert off.** When Item Alert is off, the thresholds affect only the overlay highlight. Should the Item Alerts tab show a hint in that case?
+
+## Related code and documents
+
+- Package repo `C1rdec/Poe-Lurker-Patreon`:
+  - `src/PoeLurker.Patreon/Models/PoeItem.cs`: `WeightThresold` (L11), `ChaosResistanceWeight` (L12), `IsGood` (L237-L263)
+  - `src/PoeLurker.Patreon/Models/Boots.cs`: `IsGood` override (L47)
+  - `src/PoeLurker.Patreon/PoeLurker.Patreon.csproj`: `<Version>` (L8)
+  - `src/PoeLurker.Patreon.Console/Program.cs`: scoring harness
+- [ShellViewModel.cs](../src/PoeLurker.UI/ViewModels/ShellViewModel.cs): `ItemIdentified` (L777), `ShowItem` (L812-L833)
+- [ItemOverlayViewModel.cs](../src/PoeLurker.UI/ViewModels/ItemOverlayViewModel.cs): constructor (L35), `IsGood` (L69)
+- [ItemOverlayView.xaml](../src/PoeLurker.UI/Views/ItemOverlayView.xaml): good-highlight trigger (L18)
+- [SettingsView.xaml](../src/PoeLurker.UI/Views/SettingsView.xaml): Notification tab (L126-L310), Hotkey tab (L311)
+- [SettingsViewModel.cs](../src/PoeLurker.UI/ViewModels/SettingsViewModel.cs): `ItemAlertEnabled` (L644), `ItemAlertVolume` (L797), `OnActivatedAsync` (L1407), `SettingsViewModel_PropertyChanged` (L1531)
+- [SettingsService.cs](../src/PoeLurker.Core/Services/SettingsService.cs): internal test constructor (L39), `ItemAlertEnabled` (L295), `ItemAlertVolume` (L423)
+- [Settings.cs](../src/PoeLurker.Core/Models/Settings.cs): constructor defaults (L22-L49)
+- [SettingsFile.cs](../src/PoeLurker.Core/Models/SettingsFile.cs): `Settings.json` persistence
+- [ServiceTests.cs](../tests/PoeLurker.Core.Tests/ServiceTests.cs): `SettingsService` test pattern
+- [PoeLurker.Core.csproj](../src/PoeLurker.Core/PoeLurker.Core.csproj) and [PoeLurker.UI.csproj](../src/PoeLurker.UI/PoeLurker.UI.csproj): `PoeLurker.Patreon` 8.4.2
+- [spec-build-details-item-alert.md](spec-build-details-item-alert.md): Item Alert toggle and volume
