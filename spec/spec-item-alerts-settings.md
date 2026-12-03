@@ -28,7 +28,7 @@ Part B depends on Part A being published to NuGet (see the `poe-lurker-patreon` 
 ### Out of scope
 
 - The Item Alert toggle, volume and custom sound. They stay on the Notification tab and in the build overlay ([spec-build-details-item-alert.md](spec-build-details-item-alert.md)).
-- The chaos resistance factor (`ChaosResistanceWeight = 0.5`), the max resistance and max life tables, `MaxLifeModifierLevel`, and the `IsJackpot` rules. They stay hard-coded (D-005).
+- The chaos resistance factor (`ChaosResistanceWeight`, `2.0` from 8.5.1; D-012), the max resistance and max life tables, `MaxLifeModifierLevel`, and the `IsJackpot` rules. They stay hard-coded (D-005).
 - The boots movement-speed rule.
 - Weapons (`WeaponViewModel`), maps, uniques and currency.
 - Per-character or per-build thresholds.
@@ -99,9 +99,10 @@ public virtual bool IsGood()
 - **REQ-002**: Add `public virtual bool IsGood(ItemScoreOptions options)` to `PoeItem`. It runs the current algorithm with these changes:
   - Rule R1 compares `resistanceWeight >= options.ResistanceThreshold`.
   - Rule R2 checks each threshold separately, and both must pass: `resistanceWeight >= options.ResistanceThreshold && lifeWeight >= options.LifeThreshold` (D-011). It no longer sums the two weights.
-  - `IsJackpot()`, the chaos factor, the open-suffix bonus and the level tables do not change.
+  - `ChaosResistanceWeight` changes from `0.5` to `2.0`, so chaos resistance counts double in the resistance total (D-012).
+  - `IsJackpot()`, the open-suffix bonus and the level tables do not change.
   - A `null` argument uses `ItemScoreOptions.Default`.
-- **REQ-003**: The parameterless `IsGood()` stays public and returns `IsGood(ItemScoreOptions.Default)`, so both always agree. Results differ from 8.4.2 only for items that passed R2 through the sum while one weight was below 0.60 (D-011). `Boots` overrides `IsGood(ItemScoreOptions)` instead of `IsGood()` and keeps the movement-speed condition. The private `WeightThresold` field is removed.
+- **REQ-003**: The parameterless `IsGood()` stays public and returns `IsGood(ItemScoreOptions.Default)`, so both always agree. Results differ from 8.4.2 only for items that passed R2 through the sum while one weight was below 0.60 (D-011), and for items with chaos resistance, whose resistance weight is higher (D-012). `Boots` overrides `IsGood(ItemScoreOptions)` instead of `IsGood()` and keeps the movement-speed condition. The private `WeightThresold` field is removed.
 - **REQ-004**: The package does not clamp or validate the options. Values outside 0-1 only make the rules easier or harder to meet. Clamping is Poe-Lurker's responsibility (REQ-007).
 - **REQ-005**: Bump `<Version>` in `src/PoeLurker.Patreon/PoeLurker.Patreon.csproj` from `8.4.2` to `8.5.1` (new public API, no breaking change) in the same change. The maintainer publishes the package to NuGet manually.
 
@@ -140,7 +141,7 @@ public virtual bool IsGood()
 
 ## Constraints
 
-- **CON-001**: With both thresholds at 60%, the alert and the overlay highlight give the same result for every item. Results match 8.4.2 except for items that passed R2 through the sum while one weight was below 0.60, which are no longer good (D-011).
+- **CON-001**: With both thresholds at 60%, the alert and the overlay highlight give the same result for every item. Results match 8.4.2 except for items that passed R2 through the sum while one weight was below 0.60, which are no longer good (D-011), and items with chaos resistance, which now reach the resistance threshold more easily (D-012).
 - **CON-002**: Do not copy, decompile or re-implement the `IsGood` scoring in Poe-Lurker. Do not add WPF or Caliburn.Micro concerns to the package.
 - **CON-003**: Do not reuse version `8.4.2` for new package code. Keep both Poe-Lurker `PackageReference` versions identical.
 - **CON-004**: Follow Caliburn.Micro conventions. Use explicit bindings only where conventions do not apply. Do not add code-behind to `SettingsView`.
@@ -191,7 +192,7 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
 
 ### Rule examples
 
-`r` is the resistance weight, `l` the life weight, `RT` the resistance threshold and `LT` the life threshold. "R1 eligible" means the item is detailed, has an open prefix and has no life prefix.
+`r` is the resistance weight (chaos resistance counts double in it; D-012), `l` the life weight, `RT` the resistance threshold and `LT` the life threshold. "R1 eligible" means the item is detailed, has an open prefix and has no life prefix.
 
 | r | l | RT | LT | R1 eligible | Good? | Why |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -217,7 +218,7 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
 
 ### Part A
 
-- **AC-001** (REQ-001, REQ-002, REQ-003, CON-001): Given sample items scored through `PoeLurker.Patreon.Console`, when each is scored with `IsGood()` and with `IsGood(ItemScoreOptions.Default)`, then both results are equal. They also equal the 8.4.2 result, except for items with one weight below 0.60 that passed 8.4.2 R2 through the sum, which are now not good (D-011).
+- **AC-001** (REQ-001, REQ-002, REQ-003, CON-001): Given sample items scored through `PoeLurker.Patreon.Console`, when each is scored with `IsGood()` and with `IsGood(ItemScoreOptions.Default)`, then both results are equal. They also equal the 8.4.2 result, except for items with one weight below 0.60 that passed 8.4.2 R2 through the sum, which are now not good (D-011), and items with chaos resistance, which can now be good where 8.4.2 said not good (D-012).
 - **AC-002** (REQ-002): Given an R1-eligible item with `r = 0.65` and `l = 0`, then `IsGood(new() { ResistanceThreshold = 0.70 })` is `false` and `IsGood(new() { ResistanceThreshold = 0.60 })` is `true`.
 - **AC-003** (REQ-002): Given an item that is not R1-eligible, with `r = 0.65` and `l = 0.75`, then it is good with thresholds 0.60/0.60, not good with `LifeThreshold = 0.80`, and not good with `ResistanceThreshold = 0.70`. Given `r = 0.50` and `l = 0.75` (good in 8.4.2), then it is not good with thresholds 0.60/0.60 (D-011).
 - **AC-004** (REQ-003): Given boots that pass R2, then `IsGood(options)` is `false` without a movement-speed affix and `true` with one.
@@ -232,7 +233,7 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
 - **AC-010** (REQ-010): Given the same item and settings as AC-009, then the item overlay shows its good highlight exactly when the alert would play.
 - **AC-011** (REQ-014): Given thresholds of 40% and 80%, when **Reset to defaults** is clicked, then both sliders show 60%, the button becomes disabled, and `Modified` is set.
 - **AC-012** (REQ-015, REQ-016): Given the thresholds were changed to 45% and 70%, when Settings is closed and the app restarts, then the tab shows 45% and 70%, and `Settings.json` stores `0.45` and `0.7`.
-- **AC-013** (CON-001): Given both thresholds at 60%, then, for a set of known items, the alert and the overlay highlight agree: items that pass R1, are jackpots, or have both weights at or above 0.60 are good, and items that passed 8.4.2 R2 only through the sum are not good (D-011).
+- **AC-013** (CON-001): Given both thresholds at 60%, then, for a set of known items, the alert and the overlay highlight agree: items that pass R1, are jackpots, or have both weights at or above 0.60 are good, and items that passed 8.4.2 R2 only through the sum are not good (D-011). An item whose resistance weight reaches 0.60 only when chaos counts double is good (D-012).
 - **AC-014** (REQ-017, CON-003): Both Poe-Lurker csproj files reference `PoeLurker.Patreon` `8.5.1`.
 - **AC-015** (REQ-018): Given Item Alert is off, when the Item Alerts tab is opened, then the hint is visible and the sliders are still usable. When Item Alert is turned on (on the Notification tab or in the build overlay) and the tab is shown again, then the hint is hidden.
 
@@ -258,7 +259,7 @@ The user confirmed these on 2026-12-03.
 - **D-002: Unit and range.** Percent sliders, 0-100, in steps of 5.
 - **D-003: Overlay.** The thresholds also drive the item overlay's good highlight (`ItemOverlayViewModel.IsGood`).
 - **D-004: Placement.** A new **Item Alerts** tab after **Notification**. The Item Alert toggle, volume and custom sound stay on the Notification tab.
-- **D-005: Chaos factor.** `ChaosResistanceWeight` (0.5) is not exposed.
+- **D-005: Chaos factor.** `ChaosResistanceWeight` is not exposed. Its value changed from 0.5 to 2.0 (D-012).
 - **D-006: Reset.** The tab has a **Reset to defaults** button.
 
 The user resolved these open questions on 2026-12-03.
@@ -271,6 +272,10 @@ The user resolved these open questions on 2026-12-03.
 The user changed rule R2 on 2026-12-03.
 
 - **D-011: Separate thresholds.** R2 checks resistance and life separately, and both must pass: `resistanceWeight >= ResistanceThreshold` and `lifeWeight >= LifeThreshold`. This replaces the summed comparison of D-001 (`resistanceWeight + lifeWeight >= ResistanceThreshold + LifeThreshold`), so each slider means what its label says and a strong weight no longer makes up for a weak one. R1 (resistances alone, with an open prefix and no life prefix) and the jackpot rules do not change. At the 60% defaults, items that passed 8.4.2 R2 only through the sum are no longer good. The change ships in `PoeLurker.Patreon` 8.5.1 (REQ-002, REQ-005).
+
+The user changed the chaos weight on 2026-12-03.
+
+- **D-012: Chaos counts double.** `ChaosResistanceWeight` changes from `0.5` to `2.0`: the resistance total is `TotalElementalResistance + (TotalChaosResistance * 2.0)`, plus the open-suffix bonus. Chaos resistance now raises the resistance weight four times as much as in 8.4.2, for both R1 and R2. It stays hard-coded in the package and is not a setting (D-005). The max resistance tables, thresholds and other rules do not change. The change ships in `PoeLurker.Patreon` 8.5.1.
 
 ## Open questions
 
