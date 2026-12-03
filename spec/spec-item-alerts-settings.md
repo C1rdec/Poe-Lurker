@@ -1,7 +1,8 @@
 ---
 title: Item Alerts settings tab for resistance and life thresholds
 date_created: 2026-12-03
-status: Draft
+last_updated: 2026-12-03
+status: Approved
 ---
 
 # Item Alerts settings tab for resistance and life thresholds
@@ -21,7 +22,7 @@ Part B depends on Part A being published to NuGet (see the `poe-lurker-patreon` 
 
 - A public scoring-options API in `PoeLurker.Patreon.Models` and a package version bump.
 - Two new global settings with defaults, clamping and persistence.
-- A new **Item Alerts** tab in `SettingsView`, placed after **Notification**, with two percent sliders and a **Reset to defaults** button.
+- A new **Item Alerts** tab in `SettingsView`, placed after **Notification**, with two percent sliders, a **Reset to defaults** button, and a hint shown while Item Alert is off.
 - Using the thresholds in `ShellViewModel.ItemIdentified` and in `ItemOverlayViewModel.IsGood`.
 
 ### Out of scope
@@ -118,6 +119,7 @@ public virtual bool IsGood()
   - A **Resistance threshold** slider and a **Life threshold** slider. Each has a label and shows its current value as a percent, for example "60%".
   - A short description: an item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistance and life percentages together reach the sum of both thresholds. Lower values alert more often.
   - A **Reset to defaults** button.
+  - A hint shown only while Item Alert is off (REQ-018).
 - **REQ-012**: Each slider matches the existing Notification sliders and snaps to steps of 5:
   - `Minimum="0"` and `Maximum="100"`;
   - `SmallChange="5"`, `LargeChange="10"`, `IsSnapToTickEnabled="True"` and `TickFrequency="5"`;
@@ -131,6 +133,10 @@ public virtual bool IsGood()
 - **REQ-015**: Changes persist through the existing Settings save flow (`SaveSettings`, and `OnDeactivateAsync` calling `SettingsService.Save()`), and survive an app restart. An existing `Settings.json` without the new properties loads with both thresholds at `0.60`.
 - **REQ-016**: `SettingsViewModel.OnActivatedAsync` raises change notifications for both threshold properties and the reset guard, so reopening Settings shows the stored values.
 - **REQ-017**: Update both `PackageReference Include="PoeLurker.Patreon"` versions (`src/PoeLurker.Core/PoeLurker.Core.csproj` and `src/PoeLurker.UI/PoeLurker.UI.csproj`) to `8.5.0` in the same change, but only after 8.5.0 is available on NuGet.
+- **REQ-018**: While `ItemAlertEnabled` is `false`, the Item Alerts tab shows a hint above the sliders: "Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Notification tab to hear alerts." (D-010).
+  - The hint binds `Visibility` to a new `SettingsViewModel.IsItemAlertDisabled` property (`!ItemAlertEnabled`) through the existing `BooleanToVisibilityConverter`. No new converter is added.
+  - The `ItemAlertEnabled` setter and `OnActivatedAsync` raise `NotifyOfPropertyChange(nameof(IsItemAlertDisabled))`, so the hint follows the toggle live and after changes made in the build overlay. This is the only change to `ItemAlertEnabled` (see CON-006).
+  - The sliders stay enabled while Item Alert is off, because they still drive the overlay highlight.
 
 ## Constraints
 
@@ -139,7 +145,7 @@ public virtual bool IsGood()
 - **CON-003**: Do not reuse version `8.4.2` for new package code. Keep both Poe-Lurker `PackageReference` versions identical.
 - **CON-004**: Follow Caliburn.Micro conventions. Use explicit bindings only where conventions do not apply. Do not add code-behind to `SettingsView`.
 - **CON-005**: The new tab fits the fixed 800×450 Settings window at 100%, 125% and 150% display scaling, without clipping or a scrollbar.
-- **CON-006**: Do not change the Notification tab, the Item Alert toggle and volume, `SoundService`, or the build overlay's Item Alert controls.
+- **CON-006**: Do not change the Notification tab, the Item Alert toggle and volume, `SoundService`, or the build overlay's Item Alert controls. The only exception is the extra change notification in `SettingsViewModel.ItemAlertEnabled` (REQ-018).
 
 ## Interfaces and data contracts
 
@@ -227,6 +233,7 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
 - **AC-012** (REQ-015, REQ-016): Given the thresholds were changed to 45% and 70%, when Settings is closed and the app restarts, then the tab shows 45% and 70%, and `Settings.json` stores `0.45` and `0.7`.
 - **AC-013** (CON-001): Given both thresholds at 60%, then the alert and the overlay highlight behave exactly as before for a set of known good and not-good items.
 - **AC-014** (REQ-017, CON-003): Both Poe-Lurker csproj files reference `PoeLurker.Patreon` `8.5.0`.
+- **AC-015** (REQ-018): Given Item Alert is off, when the Item Alerts tab is opened, then the hint is visible and the sliders are still usable. When Item Alert is turned on (on the Notification tab or in the build overlay) and the tab is shown again, then the hint is hidden.
 
 ## Validation
 
@@ -240,7 +247,7 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
   ```
 
 - Add `SettingsService` tests to `tests/PoeLurker.Core.Tests/ServiceTests.cs`, using the internal `SettingsService(Settings, Action)` constructor, for AC-007.
-- There is no UI test project. Check AC-006 and AC-008 to AC-013 manually on Windows with Path of Exile running: identify known items with Item Alert on, and open the item overlay on them.
+- There is no UI test project. Check AC-006, AC-008 to AC-013 and AC-015 manually on Windows with Path of Exile running: identify known items with Item Alert on, and open the item overlay on them.
 
 ## Decisions
 
@@ -253,12 +260,16 @@ The user confirmed these on 2026-12-03.
 - **D-005: Chaos factor.** `ChaosResistanceWeight` (0.5) is not exposed.
 - **D-006: Reset.** The tab has a **Reset to defaults** button.
 
+The user resolved these open questions on 2026-12-03.
+
+- **D-007 (was OQ-001): API shape.** The package exposes the thresholds through the `IsGood(ItemScoreOptions)` overload (REQ-001 to REQ-003), not a static settable default.
+- **D-008 (was OQ-002): Version.** The package version is `8.5.0` (REQ-005, REQ-017).
+- **D-009 (was OQ-003): Labels.** The sliders read "Resistance threshold" and "Life threshold" (REQ-011).
+- **D-010 (was OQ-004): Item Alert off.** The Item Alerts tab shows a hint while Item Alert is off (REQ-018).
+
 ## Open questions
 
-- **OQ-001: API shape.** Will the package maintainer accept an `IsGood(ItemScoreOptions)` overload, or prefer another shape, such as a static settable default on `PoeItem`? The overload is proposed because it is thread-safe and testable.
-- **OQ-002: Version number.** Is `8.5.0` the right next version, or does the maintainer prefer `8.4.3`?
-- **OQ-003: Labels.** The request says "Resistance Weight" and "Life Weight". In the code, those names are the computed ratios, and the configurable values are thresholds. Should the UI read "Resistance threshold" and "Life threshold" (proposed), or "Resistance Weight" and "Life Weight"?
-- **OQ-004: Item Alert off.** When Item Alert is off, the thresholds affect only the overlay highlight. Should the Item Alerts tab show a hint in that case?
+None.
 
 ## Related code and documents
 
