@@ -7,6 +7,7 @@
                       xmlns:colorpicker="clr-namespace:ColorPicker;assembly=ColorPicker"
                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                       xmlns:local="clr-namespace:PoeLurker.UI"
+                      xmlns:models="clr-namespace:PoeLurker.UI.Models"
                       xmlns:views="clr-namespace:PoeLurker.UI.Views"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       Width="800"
@@ -48,7 +49,8 @@
     </Controls:MetroWindow.RightWindowCommands>
     <Grid>
         <Controls:MetroAnimatedTabControl Controls:TabControlHelper.Underlined="TabPanel"
-                                          SelectedIndex="{Binding SelectTabIndex}"
+                                          SelectedValue="{Binding SelectedTab}"
+                                          SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
             <!--<TabItem Width="175" Header="Builds">
                 <Grid>
@@ -120,10 +122,10 @@
                     </Controls:Flyout>
                 </Grid>
             </TabItem>-->
-            <TabItem Width="175" Header="Message">
+            <TabItem Width="175" Header="Message" Tag="{x:Static models:SettingsTab.Message}">
                 <views:SettingsMessageView />
             </TabItem>
-            <TabItem Header="Notification">
+            <TabItem Header="Notification" Tag="{x:Static models:SettingsTab.Notification}">
                 <Grid Margin="30,0,30,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -308,7 +310,7 @@
                     </Grid>
                 </Grid>
             </TabItem>
-            <TabItem Header="Item Alerts">
+            <TabItem Header="Item Alerts" Tag="{x:Static models:SettingsTab.ItemAlerts}">
                 <Grid Margin="30,0,30,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -391,7 +393,7 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="Hotkey">
+            <TabItem Header="Hotkey" Tag="{x:Static models:SettingsTab.Hotkey}">
                 <Grid Margin="30,0,30,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -453,7 +455,7 @@
                     </Button>
                 </Grid>
             </TabItem>
-            <TabItem Header="Feature">
+            <TabItem Header="Feature" Tag="{x:Static models:SettingsTab.Feature}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -555,7 +557,7 @@
                     </Grid>
                 </Grid>
             </TabItem>
-            <TabItem Header="Advanced">
+            <TabItem Header="Advanced" Tag="{x:Static models:SettingsTab.Advanced}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -647,7 +649,7 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="Lurker Pro">
+            <TabItem Header="Lurker Pro" Tag="{x:Static models:SettingsTab.LurkerPro}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />

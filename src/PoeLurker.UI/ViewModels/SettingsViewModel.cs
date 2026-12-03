@@ -27,6 +27,7 @@ using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Models;
 using PoeLurker.Patreon.Services;
 using PoeLurker.UI.Helpers;
+using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
 using TextCopy;
 using Winook;
@@ -50,7 +51,7 @@ public class SettingsViewModel : Screen
     private bool _needsUpdate;
     private bool _pledging;
     private bool _activated;
-    private int _selectedTabIndex;
+    private SettingsTab _selectedTab;
     private int _alertVolume;
     private int _itemAlertVolume;
     private int _joinHideoutVolume;
@@ -309,18 +310,18 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Gets or sets the index of the select teb.
+    /// Gets or sets the selected tab.
     /// </summary>
-    public int SelectTabIndex
+    public SettingsTab SelectedTab
     {
         get
         {
-            return _selectedTabIndex;
+            return _selectedTab;
         }
 
         set
         {
-            _selectedTabIndex = value;
+            _selectedTab = value;
             NotifyOfPropertyChange();
         }
     }
@@ -1128,7 +1129,7 @@ public class SettingsViewModel : Screen
     /// </summary>
     public void OpenLurkerPro()
     {
-        SelectTabIndex = 6;
+        SelectedTab = SettingsTab.LurkerPro;
     }
 
     /// <summary>
@@ -1468,7 +1469,7 @@ public class SettingsViewModel : Screen
             _settingService.Save();
             OnClose?.Invoke(this, EventArgs.Empty);
             _activated = false;
-            SelectTabIndex = 0;
+            SelectedTab = SettingsTab.Message;
             Modified = false;
         }
 
@@ -1559,7 +1560,7 @@ public class SettingsViewModel : Screen
             nameof(IsPushBulletOpen),
             nameof(Modified),
             nameof(CharacterManager),
-            nameof(SelectTabIndex),
+            nameof(SelectedTab),
             nameof(IsActive),
             nameof(NeedsUpdate),
             nameof(UpToDate),
