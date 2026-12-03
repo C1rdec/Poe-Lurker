@@ -181,7 +181,7 @@ public class BuildViewModel : PoeOverlayBase
         {
             if (_buildDetails != value)
             {
-                _buildDetails?.StopSoundPreview();
+                StopSoundPreview(_buildDetails);
             }
 
             _buildDetails = value;
@@ -239,7 +239,7 @@ public class BuildViewModel : PoeOverlayBase
                 if (!_isOpen)
                 {
                     IsPlannerSettingsOpen = false;
-                    BuildDetails?.StopSoundPreview();
+                    StopSoundPreview(BuildDetails);
                 }
                 else
                 {
@@ -698,6 +698,15 @@ public class BuildViewModel : PoeOverlayBase
     private readonly object _backgroundWorkLock = new();
     private Task _backgroundWork = Task.CompletedTask;
 
+    // IsOpen can be set from the mouse hook's background thread; SoundPreview is not thread-safe.
+    private static void StopSoundPreview(BuildDetailsViewModel buildDetails)
+    {
+        if (buildDetails != null)
+        {
+            Execute.OnUIThread(buildDetails.StopSoundPreview);
+        }
+    }
+
     private BuildDetailsViewModel CreateBuildDetails(Build build)
     {
         return new BuildDetailsViewModel(
@@ -822,6 +831,7 @@ public class BuildViewModel : PoeOverlayBase
         _playerService.PlayerChanged -= PlayerService_PlayerChanged;
         BuildSelector.BuildSelected -= BuildSelector_BuildSelected;
         _buildWatcher.Dispose();
+        StopSoundPreview(BuildDetails);
 
         if (View != null)
         {

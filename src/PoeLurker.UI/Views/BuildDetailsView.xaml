@@ -111,7 +111,8 @@
                 <TextBlock VerticalAlignment="Center"
                            FontSize="26"
                            Text="Item Alert" />
-                <Slider Grid.Column="1"
+                <Slider x:Name="ItemAlertVolume"
+                        Grid.Column="1"
                         Margin="12,0,8,0"
                         VerticalAlignment="Center"
                         Controls:SliderHelper.ChangeValueBy="SmallChange"
@@ -124,8 +125,7 @@
                         Orientation="Horizontal"
                         SmallChange="1"
                         ToolTip="Volume"
-                        Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
-                        Value="{Binding ItemAlertVolume, Mode=TwoWay}" />
+                        Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 <Controls:ToggleSwitch Grid.Column="2"
                                        Header=""
                                        Margin="0,-15,0,0"
