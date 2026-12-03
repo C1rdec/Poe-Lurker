@@ -14,8 +14,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Border Grid.Row="1"
@@ -88,8 +88,8 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="2"
-                Margin="0,10,0,0"
+        <Border Grid.Row="3"
+                Margin="0,0,0,0"
                 CornerRadius="4"
                 BorderThickness="1">
             <Border.Style>
@@ -102,18 +102,26 @@
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <Grid Margin="12,0,12,0">
+            <Grid Margin="12,4,12,4">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <TextBlock VerticalAlignment="Center"
                            FontSize="26"
                            Text="Item Alert" />
+                <Controls:ToggleSwitch Grid.Column="1"
+                                       MinWidth="0"
+                                       Margin="12,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Focusable="False"
+                                       OffContent=""
+                                       OnContent=""
+                                       IsOn="{Binding ItemAlertEnabled, Mode=TwoWay}" />
                 <Slider x:Name="ItemAlertVolume"
-                        Grid.Column="1"
-                        Margin="12,0,8,0"
+                        Grid.Column="2"
+                        Margin="4,0,0,0"
                         VerticalAlignment="Center"
                         Controls:SliderHelper.ChangeValueBy="SmallChange"
                         Controls:SliderHelper.EnableMouseWheel="MouseHover"
@@ -126,17 +134,10 @@
                         SmallChange="1"
                         ToolTip="Volume"
                         Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                <Controls:ToggleSwitch Grid.Column="2"
-                                       Header=""
-                                       Margin="0,-15,0,0"
-                                       VerticalAlignment="Top"
-                                       HorizontalAlignment="Right"
-                                       Focusable="False"
-                                       IsOn="{Binding ItemAlertEnabled, Mode=TwoWay}" />
             </Grid>
         </Border>
 
-        <Border Grid.Row="3"
+        <Border Grid.Row="2"
                 Margin="0,10,0,10"
                 CornerRadius="4"
                 BorderThickness="1">
