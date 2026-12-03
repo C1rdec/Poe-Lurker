@@ -103,7 +103,7 @@ public virtual bool IsGood()
   - A `null` argument uses `ItemScoreOptions.Default`.
 - **REQ-003**: The parameterless `IsGood()` stays public and returns `IsGood(ItemScoreOptions.Default)`, so both always agree. Results differ from 8.4.2 only for items that passed R2 through the sum while one weight was below 0.60 (D-011). `Boots` overrides `IsGood(ItemScoreOptions)` instead of `IsGood()` and keeps the movement-speed condition. The private `WeightThresold` field is removed.
 - **REQ-004**: The package does not clamp or validate the options. Values outside 0-1 only make the rules easier or harder to meet. Clamping is Poe-Lurker's responsibility (REQ-007).
-- **REQ-005**: Bump `<Version>` in `src/PoeLurker.Patreon/PoeLurker.Patreon.csproj` from `8.4.2` to `8.5.0` (new public API, no breaking change) in the same change. The maintainer publishes the package to NuGet manually.
+- **REQ-005**: Bump `<Version>` in `src/PoeLurker.Patreon/PoeLurker.Patreon.csproj` from `8.4.2` to `8.5.1` (new public API, no breaking change) in the same change. The maintainer publishes the package to NuGet manually.
 
 ### Part B: Poe-Lurker
 
@@ -132,7 +132,7 @@ public virtual bool IsGood()
 - **REQ-014**: `SettingsViewModel.ResetItemAlertThresholds()` sets both properties to 60, from `ItemScoreOptions.DefaultResistanceThreshold * 100` and `ItemScoreOptions.DefaultLifeThreshold * 100`. The button binds by convention (`x:Name="ResetItemAlertThresholds"`). A `CanResetItemAlertThresholds` guard disables it when both values already equal the defaults, and the setters notify the guard.
 - **REQ-015**: Changes persist through the existing Settings save flow (`SaveSettings`, and `OnDeactivateAsync` calling `SettingsService.Save()`), and survive an app restart. An existing `Settings.json` without the new properties loads with both thresholds at `0.60`.
 - **REQ-016**: `SettingsViewModel.OnActivatedAsync` raises change notifications for both threshold properties and the reset guard, so reopening Settings shows the stored values.
-- **REQ-017**: Update both `PackageReference Include="PoeLurker.Patreon"` versions (`src/PoeLurker.Core/PoeLurker.Core.csproj` and `src/PoeLurker.UI/PoeLurker.UI.csproj`) to `8.5.0` in the same change, but only after 8.5.0 is available on NuGet.
+- **REQ-017**: Update both `PackageReference Include="PoeLurker.Patreon"` versions (`src/PoeLurker.Core/PoeLurker.Core.csproj` and `src/PoeLurker.UI/PoeLurker.UI.csproj`) to `8.5.1` in the same change, but only after 8.5.1 is available on NuGet.
 - **REQ-018**: While `ItemAlertEnabled` is `false`, the Item Alerts tab shows a hint above the sliders: "Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Notification tab to hear alerts." (D-010).
   - The hint binds `Visibility` to a new `SettingsViewModel.IsItemAlertDisabled` property (`!ItemAlertEnabled`) through the existing `BooleanToVisibilityConverter`. No new converter is added.
   - The `ItemAlertEnabled` setter and `OnActivatedAsync` raise `NotifyOfPropertyChange(nameof(IsItemAlertDisabled))`, so the hint follows the toggle live and after changes made in the build overlay. This is the only change to `ItemAlertEnabled` (see CON-006).
@@ -149,7 +149,7 @@ public virtual bool IsGood()
 
 ## Interfaces and data contracts
 
-### Package API (8.5.0)
+### Package API (8.5.1)
 
 ```csharp
 namespace PoeLurker.Patreon.Models;
@@ -221,7 +221,7 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
 - **AC-002** (REQ-002): Given an R1-eligible item with `r = 0.65` and `l = 0`, then `IsGood(new() { ResistanceThreshold = 0.70 })` is `false` and `IsGood(new() { ResistanceThreshold = 0.60 })` is `true`.
 - **AC-003** (REQ-002): Given an item that is not R1-eligible, with `r = 0.65` and `l = 0.75`, then it is good with thresholds 0.60/0.60, not good with `LifeThreshold = 0.80`, and not good with `ResistanceThreshold = 0.70`. Given `r = 0.50` and `l = 0.75` (good in 8.4.2), then it is not good with thresholds 0.60/0.60 (D-011).
 - **AC-004** (REQ-003): Given boots that pass R2, then `IsGood(options)` is `false` without a movement-speed affix and `true` with one.
-- **AC-005** (REQ-005): `PoeLurker.Patreon.csproj` declares version `8.5.0`, and building produces `PoeLurker.Patreon.8.5.0.nupkg`.
+- **AC-005** (REQ-005): `PoeLurker.Patreon.csproj` declares version `8.5.1`, and building produces `PoeLurker.Patreon.8.5.1.nupkg`.
 
 ### Part B
 
@@ -233,13 +233,13 @@ Making `IsGood()` non-virtual only breaks subclasses outside the package, and Po
 - **AC-011** (REQ-014): Given thresholds of 40% and 80%, when **Reset to defaults** is clicked, then both sliders show 60%, the button becomes disabled, and `Modified` is set.
 - **AC-012** (REQ-015, REQ-016): Given the thresholds were changed to 45% and 70%, when Settings is closed and the app restarts, then the tab shows 45% and 70%, and `Settings.json` stores `0.45` and `0.7`.
 - **AC-013** (CON-001): Given both thresholds at 60%, then, for a set of known items, the alert and the overlay highlight agree: items that pass R1, are jackpots, or have both weights at or above 0.60 are good, and items that passed 8.4.2 R2 only through the sum are not good (D-011).
-- **AC-014** (REQ-017, CON-003): Both Poe-Lurker csproj files reference `PoeLurker.Patreon` `8.5.0`.
+- **AC-014** (REQ-017, CON-003): Both Poe-Lurker csproj files reference `PoeLurker.Patreon` `8.5.1`.
 - **AC-015** (REQ-018): Given Item Alert is off, when the Item Alerts tab is opened, then the hint is visible and the sliders are still usable. When Item Alert is turned on (on the Notification tab or in the build overlay) and the tab is shown again, then the hint is hidden.
 
 ## Validation
 
 - **Part A** (package repo): build `src/PoeLurker.Patreon`, then score sample clipboard items through `src/PoeLurker.Patreon.Console` with default and custom options for AC-001 to AC-004. The package repo has no test project, and adding one is optional.
-- **Part B** (this checkout), after 8.5.0 is on NuGet:
+- **Part B** (this checkout), after 8.5.1 is on NuGet:
 
   ```powershell
   dotnet restore Lurker.sln -r win-x64
@@ -264,13 +264,13 @@ The user confirmed these on 2026-12-03.
 The user resolved these open questions on 2026-12-03.
 
 - **D-007 (was OQ-001): API shape.** The package exposes the thresholds through the `IsGood(ItemScoreOptions)` overload (REQ-001 to REQ-003), not a static settable default.
-- **D-008 (was OQ-002): Version.** The package version is `8.5.0` (REQ-005, REQ-017).
+- **D-008 (was OQ-002): Version.** The package version is `8.5.1` (REQ-005, REQ-017). It includes the D-011 rule and supersedes 8.5.0.
 - **D-009 (was OQ-003): Labels.** The sliders read "Resistance threshold" and "Life threshold" (REQ-011).
 - **D-010 (was OQ-004): Item Alert off.** The Item Alerts tab shows a hint while Item Alert is off (REQ-018).
 
 The user changed rule R2 on 2026-12-03.
 
-- **D-011: Separate thresholds.** R2 checks resistance and life separately, and both must pass: `resistanceWeight >= ResistanceThreshold` and `lifeWeight >= LifeThreshold`. This replaces the summed comparison of D-001 (`resistanceWeight + lifeWeight >= ResistanceThreshold + LifeThreshold`), so each slider means what its label says and a strong weight no longer makes up for a weak one. R1 (resistances alone, with an open prefix and no life prefix) and the jackpot rules do not change. At the 60% defaults, items that passed 8.4.2 R2 only through the sum are no longer good. The change ships in `PoeLurker.Patreon` 8.5.0 (REQ-002, REQ-005).
+- **D-011: Separate thresholds.** R2 checks resistance and life separately, and both must pass: `resistanceWeight >= ResistanceThreshold` and `lifeWeight >= LifeThreshold`. This replaces the summed comparison of D-001 (`resistanceWeight + lifeWeight >= ResistanceThreshold + LifeThreshold`), so each slider means what its label says and a strong weight no longer makes up for a weak one. R1 (resistances alone, with an open prefix and no life prefix) and the jackpot rules do not change. At the 60% defaults, items that passed 8.4.2 R2 only through the sum are no longer good. The change ships in `PoeLurker.Patreon` 8.5.1 (REQ-002, REQ-005).
 
 ## Open questions
 
