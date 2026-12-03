@@ -326,7 +326,7 @@
                         <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
                                    Foreground="LightGray"
                                    TextWrapping="Wrap">
-                            An item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistance and life percentages together reach the sum of both thresholds. Lower values alert more often.
+                            An item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistances reach the resistance threshold and its life reaches the life threshold. Lower values alert more often.
                         </TextBlock>
                         <Grid Margin="0,20,0,0">
                             <Grid.ColumnDefinitions>
