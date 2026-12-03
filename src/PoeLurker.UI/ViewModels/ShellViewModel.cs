@@ -839,6 +839,12 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <param name="screen">The screen.</param>
     public Task HandleAsync(Screen screen, CancellationToken token)
     {
+        // Settings is a window; activating it as a conductor item leaves it active without a view.
+        if (screen == _settingsViewModel)
+        {
+            return Execute.OnUIThreadAsync(ShowSettings);
+        }
+
         if (screen.IsActive)
         {
             return Task.CompletedTask;
