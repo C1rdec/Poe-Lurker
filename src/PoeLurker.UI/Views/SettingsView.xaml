@@ -328,7 +328,7 @@
                         <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
                                    Foreground="LightGray"
                                    TextWrapping="Wrap">
-                            An item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistances reach the resistance threshold and its life reaches the life threshold. Lower values alert more often.
+                            Plays a sound when you identify a good item. An item is good when its resistances and life both reach the thresholds below, or when its resistances do and it still has room to add life. Lower thresholds mean more alerts.
                         </TextBlock>
                         <Grid Margin="0,20,0,0">
                             <Grid.ColumnDefinitions>
@@ -340,7 +340,9 @@
                                 <RowDefinition Height="auto" />
                                 <RowDefinition Height="auto" />
                             </Grid.RowDefinitions>
-                            <Label VerticalAlignment="Center" Content="Resistance threshold" />
+                            <Label VerticalAlignment="Center"
+                                   Content="Resistance threshold"
+                                   ToolTip="Percent of the best resistances an item of its level can roll." />
                             <Slider x:Name="ItemAlertResistanceThreshold"
                                     Grid.Column="1"
                                     Margin="4,0,0,0"
@@ -362,7 +364,8 @@
                             <Label Grid.Row="1"
                                    Margin="0,15,0,0"
                                    VerticalAlignment="Center"
-                                   Content="Life threshold" />
+                                   Content="Life threshold"
+                                   ToolTip="Percent of the best life an item of its level can roll." />
                             <Slider x:Name="ItemAlertLifeThreshold"
                                     Grid.Row="1"
                                     Grid.Column="1"

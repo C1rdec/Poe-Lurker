@@ -117,8 +117,8 @@ public virtual bool IsGood()
 - **REQ-009**: `ShellViewModel.ItemIdentified` calls `item.IsGood(_settingsService.ItemScoreOptions)`. The map branch, the `ItemAlertEnabled` check and the volume do not change. Because the service is read live, a changed threshold applies to the next identified item without saving.
 - **REQ-010**: `ItemOverlayViewModel` receives an `ItemScoreOptions` in its constructor, which `ShellViewModel.ShowItem` passes from `_settingsService.ItemScoreOptions`. `IsGood` returns `_item.IsGood(options)` (D-003). The overlay highlight and the alert always agree for the same item and settings.
 - **REQ-011**: `SettingsView` gains a `TabItem Header="Item Alerts"` directly after the **Notification** tab. It uses the same layout as the other tabs: `Grid Margin="30,0,30,0"` and a `LabelHeaderStyle` header reading "Item Alerts". The tab contains:
-  - A **Resistance threshold** slider and a **Life threshold** slider. Each has a label and shows its current value as a percent, for example "60%".
-  - A short description: an item triggers the alert when its resistances alone reach the resistance threshold (with an open prefix for life), or when its resistances reach the resistance threshold and its life reaches the life threshold. Lower values alert more often.
+  - A **Resistance threshold** slider and a **Life threshold** slider. Each has a label and shows its current value as a percent, for example "60%". The labels have tooltips: "Percent of the best resistances an item of its level can roll." and "Percent of the best life an item of its level can roll."
+  - A short plain-language description: "Plays a sound when you identify a good item. An item is good when its resistances and life both reach the thresholds below, or when its resistances do and it still has room to add life. Lower thresholds mean more alerts."
   - A **Reset to defaults** button.
   - A hint shown only while Item Alert is off (REQ-018).
 - **REQ-012**: Each slider matches the existing Notification sliders and snaps to steps of 5:
