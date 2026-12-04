@@ -21,6 +21,7 @@ public class ItemOverlayViewModel : Caliburn.Micro.PropertyChangedBase
     private static readonly int MaxAffixCount = 3;
     private readonly PoeItem _item;
     private readonly AffixViewModel _importantAffix;
+    private readonly ItemScoreOptions _scoreOptions;
 
     #endregion
 
@@ -30,9 +31,11 @@ public class ItemOverlayViewModel : Caliburn.Micro.PropertyChangedBase
     /// Initializes a new instance of the <see cref="ItemOverlayViewModel" /> class.
     /// </summary>
     /// <param name="item">The item.</param>
-    public ItemOverlayViewModel(PoeItem item)
+    /// <param name="scoreOptions">The item score options.</param>
+    public ItemOverlayViewModel(PoeItem item, ItemScoreOptions scoreOptions)
     {
         _item = item;
+        _scoreOptions = scoreOptions;
         SocketInformation = GetSocketInformation(item);
         Suffixes = new List<char>();
         Prefixes = new List<char>();
@@ -66,7 +69,7 @@ public class ItemOverlayViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Gets a value indicating whether the item is good.
     /// </summary>
-    public bool IsGood => _item.IsGood();
+    public bool IsGood => _item.IsGood(_scoreOptions);
 
     /// <summary>
     /// Gets the suffix count.

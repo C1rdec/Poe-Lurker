@@ -7,6 +7,7 @@
                       xmlns:colorpicker="clr-namespace:ColorPicker;assembly=ColorPicker"
                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                       xmlns:local="clr-namespace:PoeLurker.UI"
+                      xmlns:models="clr-namespace:PoeLurker.UI.Models"
                       xmlns:views="clr-namespace:PoeLurker.UI.Views"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       Width="800"
@@ -48,7 +49,8 @@
     </Controls:MetroWindow.RightWindowCommands>
     <Grid>
         <Controls:MetroAnimatedTabControl Controls:TabControlHelper.Underlined="TabPanel"
-                                          SelectedIndex="{Binding SelectTabIndex}"
+                                          SelectedValue="{Binding SelectedTab}"
+                                          SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
             <!--<TabItem Width="175" Header="Builds">
                 <Grid>
@@ -120,10 +122,10 @@
                     </Controls:Flyout>
                 </Grid>
             </TabItem>-->
-            <TabItem Width="175" Header="Message">
+            <TabItem Width="175" Header="Message" Tag="{x:Static models:SettingsTab.Message}">
                 <views:SettingsMessageView />
             </TabItem>
-            <TabItem Header="Notification">
+            <TabItem Header="Notification" Tag="{x:Static models:SettingsTab.Notification}">
                 <Grid Margin="30,0,30,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -308,7 +310,97 @@
                     </Grid>
                 </Grid>
             </TabItem>
-            <TabItem Header="Hotkey">
+            <TabItem Header="Item Alerts" Tag="{x:Static models:SettingsTab.ItemAlerts}">
+                <Grid Margin="30,0,30,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Label Content="Item Alerts" Style="{DynamicResource LabelHeaderStyle}" />
+                    <StackPanel Grid.Row="1" Margin="0,10,0,0">
+                        <TextBlock Margin="0,0,0,10"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   Foreground="Orange"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding IsItemAlertDisabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Notification tab to hear alerts.
+                        </TextBlock>
+                        <TextBlock Margin="0,5,0,0"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   FontSize="16"
+                                   Foreground="LightGray"
+                                   LineHeight="24"
+                                   LineStackingStrategy="BlockLineHeight"
+                                   TextWrapping="Wrap">
+                            Plays a sound when you identify a good item. An item is good when its resistances and life both reach the thresholds below, or when its resistances do and it still has room to add life. Lower thresholds mean more alerts.
+                        </TextBlock>
+                        <Grid Margin="0,20,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="50" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <Label VerticalAlignment="Center"
+                                   Content="Resistance threshold"
+                                   ToolTip="Percent of the best resistances an item of its level can roll." />
+                            <Slider x:Name="ItemAlertResistanceThreshold"
+                                    Grid.Column="1"
+                                    Margin="4,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                    Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                    AutoToolTipPlacement="TopLeft"
+                                    IsSnapToTickEnabled="True"
+                                    LargeChange="10"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Orientation="Horizontal"
+                                    SmallChange="5"
+                                    TickFrequency="5" />
+                            <TextBlock Grid.Column="2"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding ItemAlertResistanceThreshold, StringFormat={}{0}%}" />
+                            <Label Grid.Row="1"
+                                   Margin="0,15,0,0"
+                                   VerticalAlignment="Center"
+                                   Content="Life threshold"
+                                   ToolTip="Percent of the best life an item of its level can roll." />
+                            <Slider x:Name="ItemAlertLifeThreshold"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Margin="4,15,0,0"
+                                    VerticalAlignment="Center"
+                                    Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                    Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                    AutoToolTipPlacement="TopLeft"
+                                    IsSnapToTickEnabled="True"
+                                    LargeChange="10"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Orientation="Horizontal"
+                                    SmallChange="5"
+                                    TickFrequency="5" />
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="2"
+                                       Margin="0,15,0,0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding ItemAlertLifeThreshold, StringFormat={}{0}%}" />
+                        </Grid>
+                        <Button x:Name="ResetItemAlertThresholds"
+                                Margin="0,25,0,0"
+                                Padding="10,5"
+                                HorizontalAlignment="Right"
+                                Content="Reset to defaults" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Hotkey" Tag="{x:Static models:SettingsTab.Hotkey}">
                 <Grid Margin="30,0,30,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -370,7 +462,7 @@
                     </Button>
                 </Grid>
             </TabItem>
-            <TabItem Header="Feature">
+            <TabItem Header="Feature" Tag="{x:Static models:SettingsTab.Feature}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -472,7 +564,7 @@
                     </Grid>
                 </Grid>
             </TabItem>
-            <TabItem Header="Advanced">
+            <TabItem Header="Advanced" Tag="{x:Static models:SettingsTab.Advanced}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
@@ -564,7 +656,7 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="Lurker Pro">
+            <TabItem Header="Lurker Pro" Tag="{x:Static models:SettingsTab.LurkerPro}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />

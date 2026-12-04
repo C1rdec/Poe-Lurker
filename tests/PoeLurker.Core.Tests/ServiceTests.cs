@@ -74,6 +74,50 @@ public class ServiceTests
         Assert.Equal(new[] { "persist", "notify", "persist" }, calls);
     }
 
+    [Fact]
+    public void LegacySettingsUseDefaultItemAlertThresholds()
+    {
+        var settings = JsonSerializer.Deserialize<Settings>("""{"UserId":"saved-id"}""")!;
+        var service = new SettingsService(settings, () => { });
+
+        Assert.Equal(0.60, service.ItemAlertResistanceThreshold);
+        Assert.Equal(0.60, service.ItemAlertLifeThreshold);
+    }
+
+    [Theory]
+    [InlineData(1.5, 1.0)]
+    [InlineData(-0.2, 0.0)]
+    [InlineData(double.NaN, 0.60)]
+    [InlineData(0.62, 0.62)]
+    public void ItemAlertThresholdsAreClampedWhenRead(double stored, double expected)
+    {
+        var settings = new Settings
+        {
+            UserId = "id",
+            ItemAlertResistanceThreshold = stored,
+            ItemAlertLifeThreshold = stored,
+        };
+        var service = new SettingsService(settings, () => { });
+
+        Assert.Equal(expected, service.ItemAlertResistanceThreshold);
+        Assert.Equal(expected, service.ItemAlertLifeThreshold);
+        Assert.Equal(expected, service.ItemScoreOptions.ResistanceThreshold);
+        Assert.Equal(expected, service.ItemScoreOptions.LifeThreshold);
+    }
+
+    [Fact]
+    public void ItemAlertThresholdsAreClampedWhenWritten()
+    {
+        var settings = new Settings { UserId = "id" };
+        var service = new SettingsService(settings, () => { });
+
+        service.ItemAlertResistanceThreshold = 1.5;
+        service.ItemAlertLifeThreshold = double.NaN;
+
+        Assert.Equal(1.0, settings.ItemAlertResistanceThreshold);
+        Assert.Equal(0.60, settings.ItemAlertLifeThreshold);
+    }
+
     private sealed class StubHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

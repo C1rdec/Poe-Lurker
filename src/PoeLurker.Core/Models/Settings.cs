@@ -7,6 +7,7 @@
 namespace PoeLurker.Core.Models;
 
 using PoeLurker.Core.Helpers;
+using PoeLurker.Patreon.Models;
 
 /// <summary>
 /// Represents the settings.
@@ -43,6 +44,8 @@ public sealed class Settings
         JoinHideoutVolume = 1;
         AlertVolume = 1;
         ItemAlertVolume = 0.5f;
+        ItemAlertResistanceThreshold = ItemScoreOptions.DefaultResistanceThreshold;
+        ItemAlertLifeThreshold = ItemScoreOptions.DefaultLifeThreshold;
         TradebarScaling = 1;
         LifeForeground = "#FFFFFFFF";
         ToolTipDelay = 1000;
@@ -138,6 +141,16 @@ public sealed class Settings
     /// Gets or sets the alert volume.
     /// </summary>
     public float ItemAlertVolume { get; set; }
+
+    /// <summary>
+    /// Gets or sets the item alert resistance threshold (0.0 to 1.0).
+    /// </summary>
+    public double ItemAlertResistanceThreshold { get; set; }
+
+    /// <summary>
+    /// Gets or sets the item alert life threshold (0.0 to 1.0).
+    /// </summary>
+    public double ItemAlertLifeThreshold { get; set; }
 
     /// <summary>
     /// Gets or sets the join hideout volume.

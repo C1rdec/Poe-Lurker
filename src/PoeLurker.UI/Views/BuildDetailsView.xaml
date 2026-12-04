@@ -151,6 +151,7 @@
                         FontFamily="Segoe MDL2 Assets"
                         FontSize="12"
                         Foreground="#f0d0a8"
+                        Opacity="0.35"
                         ToolTip="Settings">
                     <Button.Template>
                         <ControlTemplate TargetType="{x:Type Button}">

@@ -633,17 +633,16 @@ public class BuildViewModel : PoeOverlayBase
     /// </summary>
     public void NewBuild()
     {
-        // Set to build tab
-        _settings.SelectTabIndex = 0;
+        _settings.SelectedTab = SettingsTab.Message;
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
     /// <summary>
-    /// Opens the settings window on the Notification tab, where the item alert is configured.
+    /// Opens the settings window on the Item Alerts tab.
     /// </summary>
     public void OpenSettings()
     {
-        _settings.SelectTabIndex = 1;
+        _settings.SelectedTab = SettingsTab.ItemAlerts;
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
