@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------
+//-----------------------------------------------------------------------
 // <copyright file="BuildViewModel.cs" company="Wohs Inc.">
 //     Copyright © Wohs Inc.
 // </copyright>
@@ -42,6 +42,7 @@ public class BuildViewModel : PoeOverlayBase
     private readonly BuildService _buildService;
     private Build _currentBuild;
     private string _appliedBaseFilter;
+    private string _appliedFilterStyle;
     private string _appliedAdditionalFilter;
     private BuildDetailsViewModel _buildDetails;
     private bool _includeInventorySlots = true;
@@ -140,6 +141,7 @@ public class BuildViewModel : PoeOverlayBase
         BuildDetails ??= CreateBuildDetails(null);
 
         _appliedBaseFilter = _itemFilterService.SelectedBaseFilter;
+        _appliedFilterStyle = _itemFilterService.SelectedFilterStyle;
         _appliedAdditionalFilter = _itemFilterService.AdditionalFilter;
 
         if (_itemFilterService.ItemFilterEnabled)
@@ -670,11 +672,14 @@ public class BuildViewModel : PoeOverlayBase
     private async Task ApplyFilterIfChanged(bool force = false)
     {
         var baseFilter = _itemFilterService.SelectedBaseFilter;
+        var filterStyle = _itemFilterService.SelectedFilterStyle;
         var additionalFilter = _itemFilterService.AdditionalFilter;
         var changed = !string.Equals(baseFilter, _appliedBaseFilter, StringComparison.Ordinal)
+            || !string.Equals(filterStyle, _appliedFilterStyle, StringComparison.Ordinal)
             || !string.Equals(additionalFilter ?? string.Empty, _appliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal);
 
         _appliedBaseFilter = baseFilter;
+        _appliedFilterStyle = filterStyle;
         _appliedAdditionalFilter = additionalFilter;
 
         if (!(changed || force) || !_itemFilterService.ItemFilterEnabled)
@@ -684,7 +689,7 @@ public class BuildViewModel : PoeOverlayBase
 
         try
         {
-            await _itemFilterService.SaveFilter(baseFilter, additionalFilter);
+            await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: filterStyle);
             Execute.OnUIThread(() => BuildDetails?.RefreshApplyButton());
         }
         catch (Exception ex) when (ex is HttpRequestException or System.IO.IOException)
