@@ -142,6 +142,7 @@ public class MouseLurker : IDisposable
     {
         MouseLeftButtonUp?.Invoke(this, e);
 
+        // Item Alert scores the Shift+Click copy of the item text, so the copy also runs when only Item Alert is on.
         if (e.Control || !e.Shift || (!_settingsService.MapEnabled && !_settingsService.SearchEnabled && !_settingsService.ItemAlertEnabled))
         {
             return;
