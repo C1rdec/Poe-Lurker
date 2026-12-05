@@ -51,7 +51,6 @@ Keep your selected build, loot filter, and item alerts close at hand while you p
 
 <p align="center">
   <img src="assets/build-overlay.png" alt="Poe Lurker Build overlay showing the selected character build and build-specific tools" width="340" />
-  <img src="assets/build-item-filter.png" alt="Build-specific loot filter controls in the Poe Lurker overlay" width="340" />
 </p>
 
 # Installation
