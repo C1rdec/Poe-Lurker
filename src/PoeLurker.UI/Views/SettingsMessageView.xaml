@@ -3,104 +3,74 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:cal="http://www.caliburnproject.org">
-    <StackPanel cal:Action.TargetWithoutContext="{Binding}">
-        <Label Content="Message" Style="{DynamicResource LabelHeaderStyle}" />
-        <StackPanel Margin="0,0,30,0"
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style BasedOn="{StaticResource BuildOverlay.TextBox}" TargetType="TextBox">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="MinHeight" Value="28" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="FieldLabel"
+                   BasedOn="{StaticResource BuildOverlay.RowLabel}"
+                   TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,8,0,4" />
+            </Style>
+            <Style x:Key="FieldHint"
+                   BasedOn="{StaticResource BuildOverlay.Hint}"
+                   TargetType="TextBlock">
+                <Setter Property="Margin" Value="6,8,0,4" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Bronze}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel Margin="24,10,24,12" cal:Action.TargetWithoutContext="{Binding}">
+        <ContentControl Content="Message" Style="{StaticResource BuildOverlay.PageHeader}" />
+        <StackPanel Margin="0,12,0,0"
                     HorizontalAlignment="Right"
                     Orientation="Horizontal">
             <Button cal:Message.Attach="[Event Click] = [Action InsertItemNameToken]"
                     Content="Item Name"
                     Focusable="False"
-                    Style="{DynamicResource Tag}" />
-            <Button Margin="4,0,0,0"
+                    Style="{StaticResource BuildOverlay.Chip}" />
+            <Button Margin="6,0,0,0"
                     cal:Message.Attach="[Event Click] = [Action InsertBuyerNameToken]"
                     Content="Buyer Name"
                     Focusable="False"
-                    Style="{DynamicResource Tag}" />
-            <Button Margin="4,0,0,0"
+                    Style="{StaticResource BuildOverlay.Chip}" />
+            <Button Margin="6,0,0,0"
                     cal:Message.Attach="[Event Click] = [Action InsertPriceToken]"
                     Content="Price"
                     Focusable="False"
-                    Style="{DynamicResource Tag}" />
-            <Button Margin="4,0,0,0"
+                    Style="{StaticResource BuildOverlay.Chip}" />
+            <Button Margin="6,0,0,0"
                     cal:Message.Attach="[Event Click] = [Action InsertLocationToken]"
                     Content="Location"
                     Focusable="False"
-                    Style="{DynamicResource Tag}" />
+                    Style="{StaticResource BuildOverlay.Chip}" />
         </StackPanel>
-        <StackPanel Margin="30,0,30,0">
-            <StackPanel.Resources>
-                <Style TargetType="{x:Type Controls:MetroHeader}">
-                    <Setter Property="Margin" Value="0,15,0,0" />
-                </Style>
-            </StackPanel.Resources>
-            <Controls:MetroHeader Header="Busy">
-                <Controls:MetroHeader.HeaderTemplate>
-                    <DataTemplate>
-                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                            <TextBlock Margin="2,0,0,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="18"
-                                       Text="{Binding}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </Controls:MetroHeader.HeaderTemplate>
-                <TextBox x:Name="BusyMessage"
-                         BorderThickness="0,0,0,1"
-                         Text="{Binding BusyMessage, UpdateSourceTrigger=PropertyChanged}" />
-            </Controls:MetroHeader>
-            <Controls:MetroHeader Header="Still Interested">
-                <Controls:MetroHeader.HeaderTemplate>
-                    <DataTemplate>
-                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                            <TextBlock Margin="2,0,0,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="18"
-                                       Text="{Binding}" />
-                            <TextBlock Margin="4,0,0,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="12"
-                                       Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                       Text="(Ctrl + Shift)" />
-
-                        </StackPanel>
-                    </DataTemplate>
-                </Controls:MetroHeader.HeaderTemplate>
-                <TextBox BorderThickness="0,0,0,1" Text="{Binding StillInterestedMessage, UpdateSourceTrigger=PropertyChanged}" />
-            </Controls:MetroHeader>
-            <Controls:MetroHeader Header="Sold">
-                <Controls:MetroHeader.HeaderTemplate>
-                    <DataTemplate>
-                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                            <TextBlock Margin="2,0,0,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="18"
-                                       Text="{Binding}" />
-                            <TextBlock Margin="4,0,0,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="12"
-                                       Foreground="{DynamicResource MahApps.Brushes.Accent}"
-                                       Text="(Ctrl)" />
-                        </StackPanel>
-                    </DataTemplate>
-                </Controls:MetroHeader.HeaderTemplate>
-                <TextBox BorderThickness="0,0,0,1" Text="{Binding SoldMessage, UpdateSourceTrigger=PropertyChanged}" />
-            </Controls:MetroHeader>
-            <Controls:MetroHeader Header="Thank you">
-                <Controls:MetroHeader.HeaderTemplate>
-                    <DataTemplate>
-                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                            <TextBlock Margin="2,0,0,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="18"
-                                       Text="{Binding}" />
-                        </StackPanel>
-                    </DataTemplate>
-                </Controls:MetroHeader.HeaderTemplate>
-                <TextBox Controls:TextBoxHelper.Watermark="No whisper"
-                         BorderThickness="0,0,0,1"
-                         Text="{Binding ThankYouMessage, UpdateSourceTrigger=PropertyChanged}" />
-            </Controls:MetroHeader>
-        </StackPanel>
+        <Border Margin="0,8,0,0"
+                Padding="16,2,16,12"
+                Style="{StaticResource BuildOverlay.Card}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Busy" />
+                <TextBox x:Name="BusyMessage" Text="{Binding BusyMessage, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Still Interested" />
+                    <TextBlock Style="{StaticResource FieldHint}" Text="(Ctrl + Shift)" />
+                </StackPanel>
+                <TextBox Text="{Binding StillInterestedMessage, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Sold" />
+                    <TextBlock Style="{StaticResource FieldHint}" Text="(Ctrl)" />
+                </StackPanel>
+                <TextBox Text="{Binding SoldMessage, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Thank you" />
+                <TextBox Controls:TextBoxHelper.Watermark="No whisper" Text="{Binding ThankYouMessage, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </Border>
     </StackPanel>
 </UserControl>
