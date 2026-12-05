@@ -10,7 +10,7 @@ If you like and use Poe Lurker, please consider supporting the project with a sm
 
 ![GitHub All Releases](https://img.shields.io/github/downloads/C1rdec/Poe-Lurker/total?color=Blue&label=Official%20Lurker&style=for-the-badge) [![Discord](https://img.shields.io/discord/663088791539679244?style=for-the-badge)](https://discord.gg/hQERv7K) [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?style=for-the-badge)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=WEYTVSDNTB8GY&currency_code=CAD&source=url)
 
-## Build Overlay
+## 🛠️ Build Overlay
 
 Switch builds, tune your loot filter, and control Item Alerts from one in-game panel.
 
@@ -18,15 +18,15 @@ Switch builds, tune your loot filter, and control Item Alerts from one in-game p
   <img src="assets/build-overlay.png" alt="Poe Lurker Build Overlay showing the selected character build, item filter, and Item Alert controls" width="340" />
 </p>
 
-### Builds and the Path of Exile 2 Build Planner
+### 🗺️ Builds and the Path of Exile 2 Build Planner
 
 Poe Lurker discovers your local Path of Building builds and lets you assign one to each character. In Path of Exile 2, it can sync your build to the official in-game planner as your Path of Building file changes, so you can follow the planned passive tree, gear, and gems in game.
 
-### Build-specific loot filters in Path of Exile 2
+### 💎 Build-specific loot filters (PoE 2)
 
-Start with a base filter such as NeverSink's and add conditions from the overlay. For a two-handed mace build, you could highlight relevant maces and crafting bases while preserving the original filter.
+Highlight gear for your build by adding rules from the overlay to a base filter like NeverSink's.
 
-### Item Alerts
+### 🔔 Item Alerts
 
 Item Alerts can play a sound when you identify an item that meets your life and resistance criteria. Toggle the alert and adjust its volume in the overlay, or open the gear icon beside **Item Alert** to tune the two thresholds.
 
