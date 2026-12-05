@@ -432,14 +432,12 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <param name="e">The PLayerJoined Event.</param>
     private void Lurker_PlayerJoined(object sender, PlayerJoinedEvent e)
     {
-        var playNotification = false;
         foreach (var offer in TradeOffers.Where(o => o.PlayerName == e.PlayerName))
         {
-            playNotification = true;
             offer.BuyerInSameInstance = true;
         }
 
-        if (playNotification && SettingsService.JoinHideoutEnabled)
+        if (SettingsService.JoinHideoutEnabled)
         {
             _soundService.PlayJoinHideout(SettingsService.JoinHideoutVolume);
         }
