@@ -65,6 +65,7 @@ public static class Program
 
         var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         application.Resources = LoadAppResources();
+        SampleViewModels.RegisterViewLocation();
 
         var viewType = RenderableViews().FirstOrDefault(t => string.Equals(t.Name, options.View, StringComparison.OrdinalIgnoreCase))
             ?? throw new ArgumentException($"View '{options.View}' not found. Use --list to see available views.");
