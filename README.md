@@ -30,6 +30,10 @@ Highlight gear for your build by adding rules from the overlay to a base filter 
 
 Item Alerts can play a sound when you identify an item that meets your life and resistance criteria. Toggle the alert and adjust its volume in the overlay, or open the gear icon beside **Item Alert** to tune the two thresholds.
 
+<p align="center">
+  <img src="assets/item-alert-thresholds.png" alt="Item Alerts settings showing the resistance and life threshold sliders, both set to 60%" width="580" />
+</p>
+
 - **Resistance threshold (60% by default)** sets how strong the item's resistances need to be.
 - **Life threshold (60% by default)** sets how strong the item's life roll needs to be.
 
