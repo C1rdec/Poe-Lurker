@@ -336,7 +336,7 @@
                         </TextBlock>
                         <Grid Margin="0,20,0,0">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="230" />
                                 <ColumnDefinition />
                                 <ColumnDefinition Width="50" />
                             </Grid.ColumnDefinitions>
@@ -345,6 +345,10 @@
                                 <RowDefinition Height="auto" />
                             </Grid.RowDefinitions>
                             <Label VerticalAlignment="Center"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
                                    Content="Resistance threshold"
                                    ToolTip="Percent of the best resistances an item of its level can roll." />
                             <Slider x:Name="ItemAlertResistanceThreshold"
@@ -368,6 +372,10 @@
                             <Label Grid.Row="1"
                                    Margin="0,15,0,0"
                                    VerticalAlignment="Center"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
                                    Content="Life threshold"
                                    ToolTip="Percent of the best life an item of its level can roll." />
                             <Slider x:Name="ItemAlertLifeThreshold"
