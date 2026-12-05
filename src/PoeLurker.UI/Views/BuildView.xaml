@@ -270,6 +270,36 @@
             <ContentControl Grid.Row="1"
                             Margin="0,4,0,0"
                             cal:View.Model="{Binding ActiveBuildContent}" />
+            <!--  Fade the build details while the Build Planner sync popup is open.  -->
+            <Border Grid.Row="1"
+                    Grid.RowSpan="2"
+                    Margin="5,4,5,5"
+                    Background="Black"
+                    CornerRadius="4"
+                    IsHitTestVisible="False">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Opacity" Value="0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsPlannerSettingsOpen}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Setter Property="Opacity" Value="0.45" />
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                             From="0"
+                                                             To="0.45"
+                                                             Duration="0:0:0.15" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+            </Border>
             <StackPanel Grid.Row="1"
                         Margin="30,0"
                         HorizontalAlignment="Center"
