@@ -121,6 +121,7 @@
                         </Grid.Style>
                         <ToggleButton x:Name="PlannerSettingsButton"
                                       IsChecked="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
+                                      PreviewMouseLeftButtonDown="PlannerSettingsButton_PreviewMouseLeftButtonDown"
                                       ToolTip="Build Planner sync">
                             <Path Width="17"
                                   Height="17"
@@ -145,6 +146,7 @@
                             </ToggleButton.Style>
                         </ToggleButton>
                         <Popup AllowsTransparency="True"
+                               Closed="PlannerSettingsPopup_Closed"
                                HorizontalOffset="-140"
                                IsOpen="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
                                Placement="Bottom"
