@@ -35,12 +35,18 @@
                                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                                     <Border Background="Transparent">
                                         <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
-                                                   Foreground="#f0d0a8"
-                                                   Opacity="0.8"
-                                                   Text="{Binding DisplayName}">
+                                                   Foreground="#D9B77A"
+                                                   Text="{Binding DisplayName}"
+                                                   TextTrimming="CharacterEllipsis">
+                                            <TextBlock.Effect>
+                                                <DropShadowEffect BlurRadius="6"
+                                                                  Opacity="0.8"
+                                                                  ShadowDepth="1"
+                                                                  Color="Black" />
+                                            </TextBlock.Effect>
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
-                                                    <Setter Property="FontSize" Value="22" />
+                                                    <Setter Property="FontSize" Value="25" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding HasNoPlayer}" Value="True">
                                                             <Setter Property="FontSize" Value="16" />
@@ -58,15 +64,15 @@
                                Placement="Top"
                                StaysOpen="False">
                             <Border MinWidth="280"
-                                    Background="#1a1a1a"
-                                    BorderBrush="#af8404"
-                                    BorderThickness="2"
+                                    Background="#1A1918"
+                                    BorderBrush="#B08548"
+                                    BorderThickness="1"
                                     CornerRadius="4">
                                 <StackPanel Margin="6">
                                     <ScrollViewer>
                                         <ItemsPresenter />
                                     </ScrollViewer>
-                                    <Separator Margin="0,6" Background="#af8404" />
+                                    <Separator Margin="0,6" Background="#6B5234" />
                                     <Button Margin="4,0"
                                             Padding="10,6"
                                             HorizontalContentAlignment="Left"
@@ -76,7 +82,7 @@
                                             Content="New character"
                                             Cursor="Hand"
                                             FontSize="18"
-                                            Foreground="#f0d0a8" />
+                                            Foreground="#D9B77A" />
                                 </StackPanel>
                             </Border>
                         </Popup>
