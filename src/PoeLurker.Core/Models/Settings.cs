@@ -40,6 +40,7 @@ public sealed class Settings
         SoldDetection = true;
         MapEnabled = true;
         ItemAlertEnabled = true;
+        JoinHideoutEnabled = false;
         OutgoingDelayToClose = 100;
         JoinHideoutVolume = 0.5f;
         AlertVolume = 1;

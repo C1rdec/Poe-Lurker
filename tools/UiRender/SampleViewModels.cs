@@ -249,6 +249,8 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
 
     public bool IsPinned { get; set; }
 
+    public bool PlayerHideoutAlertEnabled { get; set; }
+
     public bool IsPlannerSettingsOpen { get; set; }
 
     public bool IsSkillTreeOpen { get; set; }
@@ -258,6 +260,10 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
     public SkillTreeInformation SelectedSkillTreeInformation { get; set; }
 
     public void TogglePin()
+    {
+    }
+
+    public void TogglePlayerHideoutAlert()
     {
     }
 

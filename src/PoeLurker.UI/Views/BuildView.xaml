@@ -107,6 +107,46 @@
                                 Margin="52,0"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center" />
+                <Button x:Name="TogglePlayerHideoutAlert"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                    <Grid Width="17" Height="17">
+                        <Path Data="{StaticResource BuildOverlay.Icons.Bell}"
+                              Style="{StaticResource BuildOverlay.Icon}" />
+                        <Path Data="M4,4 L20,20"
+                              Stroke="{StaticResource BuildOverlay.Brushes.Gold}"
+                              StrokeEndLineCap="Round"
+                              StrokeStartLineCap="Round"
+                              StrokeThickness="2"
+                              Stretch="Uniform">
+                            <Path.Style>
+                                <Style TargetType="Path">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding PlayerHideoutAlertEnabled}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                    </Grid>
+                    <Button.Style>
+                        <Style BasedOn="{StaticResource BuildOverlay.IconButton}" TargetType="Button">
+                            <Setter Property="Opacity" Value="0.55" />
+                            <Setter Property="ToolTip" Value="Enable Player Hideout Alert&#10;Play a sound when another player joins your hideout." />
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Opacity" Value="0.8" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding PlayerHideoutAlertEnabled}" Value="True">
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="ToolTip" Value="Disable Player Hideout Alert&#10;Stop playing a sound when another player joins your hideout." />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <StackPanel HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Orientation="Horizontal">

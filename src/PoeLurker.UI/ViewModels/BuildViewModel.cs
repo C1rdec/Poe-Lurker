@@ -8,6 +8,7 @@ namespace PoeLurker.UI.ViewModels;
 
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -274,6 +275,11 @@ public class BuildViewModel : PoeOverlayBase
     }
 
     /// <summary>
+    /// Gets a value indicating whether an alert plays when a player joins the hideout.
+    /// </summary>
+    public bool PlayerHideoutAlertEnabled => _settings.JoinHideoutEnabled;
+
+    /// <summary>
     /// Gets or sets a value indicating whether the Build Planner sync settings popup is open.
     /// </summary>
     public bool IsPlannerSettingsOpen
@@ -295,6 +301,15 @@ public class BuildViewModel : PoeOverlayBase
     public void TogglePin()
     {
         IsPinned = !IsPinned;
+    }
+
+    /// <summary>
+    /// Toggles the player hideout alert and persists the notification setting.
+    /// </summary>
+    public void TogglePlayerHideoutAlert()
+    {
+        _settings.JoinHideoutEnabled = !PlayerHideoutAlertEnabled;
+        SettingsService.Save(false);
     }
 
     /// <summary>
@@ -820,6 +835,7 @@ public class BuildViewModel : PoeOverlayBase
         BuildSelector.BuildSelected += BuildSelector_BuildSelected;
         _playerService.PlayerChanged += PlayerService_PlayerChanged;
         SettingsService.OnSave += SettingsService_OnSave;
+        _settings.PropertyChanged += Settings_PropertyChanged;
         BuildDetails?.RefreshSupportCard();
         _buildWatcher.Watch(_activePlayer?.BuildPath);
         if (View != null)
@@ -851,6 +867,18 @@ public class BuildViewModel : PoeOverlayBase
     private void SettingsService_OnSave(object sender, EventArgs e)
     {
         BuildDetails?.RefreshSupportCard();
+        NotifyOfPropertyChange(nameof(PlayerHideoutAlertEnabled));
+    }
+
+    /// <summary>
+    /// Keeps the build overlay alert state synchronized with Notification Settings.
+    /// </summary>
+    private void Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SettingsViewModel.JoinHideoutEnabled))
+        {
+            NotifyOfPropertyChange(nameof(PlayerHideoutAlertEnabled));
+        }
     }
 
     /// <summary>
@@ -863,6 +891,7 @@ public class BuildViewModel : PoeOverlayBase
         _playerService.PlayerChanged -= PlayerService_PlayerChanged;
         BuildSelector.BuildSelected -= BuildSelector_BuildSelected;
         SettingsService.OnSave -= SettingsService_OnSave;
+        _settings.PropertyChanged -= Settings_PropertyChanged;
         _buildWatcher.Dispose();
         StopSoundPreview(BuildDetails);
 
