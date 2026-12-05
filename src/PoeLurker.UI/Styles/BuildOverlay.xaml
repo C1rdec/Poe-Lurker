@@ -60,6 +60,7 @@
     <Geometry x:Key="BuildOverlay.Icons.Filter">M14,12V19.88C14.04,20.18 13.94,20.5 13.71,20.71C13.32,21.1 12.69,21.1 12.3,20.71L10.29,18.7C10.06,18.47 9.96,18.16 10,17.87V12H9.97L4.21,4.62C3.87,4.19 3.95,3.56 4.38,3.22C4.57,3.08 4.78,3 5,3H19C19.22,3 19.43,3.08 19.62,3.22C20.05,3.56 20.13,4.19 19.79,4.62L14.03,12H14Z</Geometry>
     <Geometry x:Key="BuildOverlay.Icons.Tree">M10,21V18H3L8,13H5L10,8H7L12,3L17,8H14L19,13H16L21,18H14V21H10Z</Geometry>
     <Geometry x:Key="BuildOverlay.Icons.Caret">M0,0 L10,0 L5,6 Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.Patreon">M14.82 2.41C18.78 2.41 22 5.65 22 9.62C22 13.58 18.78 16.8 14.82 16.8C10.85 16.8 7.61 13.58 7.61 9.62C7.61 5.65 10.85 2.41 14.82 2.41M2 21.6H5.5V2.41H2V21.6Z</Geometry>
 
     <Style x:Key="BuildOverlay.Icon" TargetType="Path">
         <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
@@ -326,6 +327,74 @@
         <Setter Property="FontSize" Value="14" />
         <Setter Property="MinHeight" Value="26" />
         <Setter Property="Padding" Value="9,2" />
+    </Style>
+
+    <!--  Subtle Patreon card: Content is the title, Tag the italic subtitle. Brightens on hover.  -->
+    <Style x:Key="BuildOverlay.SupportCard" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{StaticResource BuildOverlay.Brushes.Card}"
+                            BorderBrush="{StaticResource BuildOverlay.Brushes.CardBorder}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Opacity="0.75">
+                        <Viewbox StretchDirection="DownOnly">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Path x:Name="Logo"
+                                      Width="20"
+                                      Height="20"
+                                      HorizontalAlignment="Center"
+                                      Data="{StaticResource BuildOverlay.Icons.Patreon}"
+                                      Fill="{StaticResource BuildOverlay.Brushes.Muted}"
+                                      Stretch="Uniform" />
+                                <TextBlock x:Name="Title"
+                                           Margin="0,4,0,0"
+                                           HorizontalAlignment="Center"
+                                           FontSize="19"
+                                           Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                                           Text="{TemplateBinding Content}" />
+                                <Grid Width="180"
+                                      Margin="0,4,0,0"
+                                      IsHitTestVisible="False">
+                                    <Rectangle Height="1"
+                                               VerticalAlignment="Center"
+                                               Fill="{StaticResource BuildOverlay.Brushes.Divider}"
+                                               SnapsToDevicePixels="True" />
+                                    <Path Width="7"
+                                          Height="7"
+                                          HorizontalAlignment="Center"
+                                          Data="M4,0 L8,4 L4,8 L0,4 Z"
+                                          Fill="{StaticResource BuildOverlay.Brushes.Bronze}"
+                                          Stretch="Fill" />
+                                </Grid>
+                                <TextBlock Margin="0,2,0,0"
+                                           HorizontalAlignment="Center"
+                                           FontSize="13"
+                                           FontStyle="Italic"
+                                           Foreground="{StaticResource BuildOverlay.Brushes.Bronze}"
+                                           Text="{TemplateBinding Tag}" />
+                            </StackPanel>
+                        </Viewbox>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Opacity" Value="1" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorder}" />
+                            <Setter TargetName="Logo" Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                            <Setter TargetName="Title" Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!--  Square bevel toggle for a vector icon; bronze edge when checked.  -->

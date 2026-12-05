@@ -367,6 +367,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool ShowApplyButton => false;
 
+    public bool ShowSupportCard { get; set; } = true;
+
     public void CheckFilterUpdate()
     {
     }

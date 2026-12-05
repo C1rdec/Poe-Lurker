@@ -648,6 +648,15 @@ public class BuildViewModel : PoeOverlayBase
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
+    /// <summary>
+    /// Opens the settings window on the Lurker Pro tab.
+    /// </summary>
+    public void OpenLurkerPro()
+    {
+        _settings.SelectedTab = SettingsTab.LurkerPro;
+        _eventAggregator.PublishOnUIThreadAsync(_settings);
+    }
+
     public void ShowBuildSelector()
     {
         _isSelectorOpen = true;
@@ -810,6 +819,8 @@ public class BuildViewModel : PoeOverlayBase
         _mouseLurker.MouseLeftButtonUp += MouseLurker_MouseLeftButtonUp;
         BuildSelector.BuildSelected += BuildSelector_BuildSelected;
         _playerService.PlayerChanged += PlayerService_PlayerChanged;
+        SettingsService.OnSave += SettingsService_OnSave;
+        BuildDetails?.RefreshSupportCard();
         _buildWatcher.Watch(_activePlayer?.BuildPath);
         if (View != null)
         {
@@ -835,6 +846,14 @@ public class BuildViewModel : PoeOverlayBase
     }
 
     /// <summary>
+    /// Refreshes the Patreon card when the pledge state is saved.
+    /// </summary>
+    private void SettingsService_OnSave(object sender, EventArgs e)
+    {
+        BuildDetails?.RefreshSupportCard();
+    }
+
+    /// <summary>
     /// Called when deactivating.
     /// </summary>
     /// <param name="close">Inidicates whether this instance will be closed.</param>
@@ -843,6 +862,7 @@ public class BuildViewModel : PoeOverlayBase
         _mouseLurker.MouseLeftButtonUp -= MouseLurker_MouseLeftButtonUp;
         _playerService.PlayerChanged -= PlayerService_PlayerChanged;
         BuildSelector.BuildSelected -= BuildSelector_BuildSelected;
+        SettingsService.OnSave -= SettingsService_OnSave;
         _buildWatcher.Dispose();
         StopSoundPreview(BuildDetails);
 

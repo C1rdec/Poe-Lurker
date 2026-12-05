@@ -452,6 +452,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         NotifyOfPropertyChange(nameof(ShowApplyButton));
     }
 
+    public bool ShowSupportCard => !_settingsService.ConnectedToPatreon;
+
+    public void RefreshSupportCard()
+    {
+        NotifyOfPropertyChange(nameof(ShowSupportCard));
+    }
+
     public async Task ApplyToClient()
     {
         await ApplyFilter();
