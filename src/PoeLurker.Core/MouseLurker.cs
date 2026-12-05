@@ -108,12 +108,12 @@ public class MouseLurker : IDisposable
                 {
                     _mouseHook.LeftButtonUp -= MouseHook_LeftButtonUp;
                     _mouseHook.RemoveAllHandlers();
-                    _mouseHook.Uninstall();
-                    _mouseHook.Dispose();
                 }
                 catch
                 {
                 }
+
+                WinookHelper.ReleaseHook(_mouseHook);
             }
 
             _disposed = true;

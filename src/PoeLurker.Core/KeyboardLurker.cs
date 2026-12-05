@@ -151,8 +151,7 @@ public class KeyboardLurker
             {
                 _settingsService.OnSave -= SettingsService_OnSave;
                 UninstallHandlers();
-                _keyboardHook.Uninstall();
-                _keyboardHook.Dispose();
+                WinookHelper.ReleaseHook(_keyboardHook);
             }
 
             _disposed = true;
