@@ -9,6 +9,7 @@ namespace PoeLurker.UI.Views;
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 /// <summary>
@@ -19,7 +20,6 @@ public partial class BuildView : Window
     #region Fields
 
     private Window _parent;
-    private long _plannerSettingsClosedAt;
 
     #endregion
 
@@ -95,25 +95,15 @@ public partial class BuildView : Window
     }
 
     /// <summary>
-    /// Records when the Build Planner sync popup closes.
+    /// Dismisses the planner settings when the user presses outside the popup and its toggle.
     /// </summary>
     /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    private void PlannerSettingsPopup_Closed(object sender, EventArgs e)
+    /// <param name="e">The mouse event data.</param>
+    private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
-        _plannerSettingsClosedAt = Environment.TickCount64;
-    }
-
-    /// <summary>
-    /// Swallows the press on the settings button that just light-dismissed the popup, so the click closes it instead of reopening it.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="MouseButtonEventArgs"/> instance containing the event data.</param>
-    private void PlannerSettingsButton_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-    {
-        if (Environment.TickCount64 - _plannerSettingsClosedAt < 250)
+        if (PlannerSettingsPopup.IsOpen && !PlannerSettingsButton.IsMouseOver && !PlannerSettingsPopup.Child.IsMouseOver)
         {
-            e.Handled = true;
+            PlannerSettingsPopup.SetCurrentValue(Popup.IsOpenProperty, false);
         }
     }
 

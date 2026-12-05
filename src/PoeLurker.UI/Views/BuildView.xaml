@@ -13,6 +13,7 @@
         AllowsTransparency="True"
         Background="Transparent"
         KeyDown="Window_KeyDown"
+        PreviewMouseDown="Window_PreviewMouseDown"
         ShowInTaskbar="False"
         Topmost="True"
         WindowStyle="None"
@@ -121,7 +122,6 @@
                         </Grid.Style>
                         <ToggleButton x:Name="PlannerSettingsButton"
                                       IsChecked="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
-                                      PreviewMouseLeftButtonDown="PlannerSettingsButton_PreviewMouseLeftButtonDown"
                                       ToolTip="Build Planner sync">
                             <Path Width="17"
                                   Height="17"
@@ -137,21 +137,16 @@
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Opacity" Value="1" />
                                         </Trigger>
-                                        <!-- Let the click fall through so StaysOpen="False" closes the popup without reopening it. -->
-                                        <DataTrigger Binding="{Binding IsPlannerSettingsOpen}" Value="True">
-                                            <Setter Property="IsHitTestVisible" Value="False" />
-                                        </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </ToggleButton.Style>
                         </ToggleButton>
-                        <Popup AllowsTransparency="True"
-                               Closed="PlannerSettingsPopup_Closed"
+                        <Popup x:Name="PlannerSettingsPopup"
+                               AllowsTransparency="True"
                                HorizontalOffset="-140"
                                IsOpen="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
                                Placement="Bottom"
-                               PlacementTarget="{Binding ElementName=PlannerSettingsButton}"
-                               StaysOpen="False">
+                               PlacementTarget="{Binding ElementName=PlannerSettingsButton}">
                             <Grid Width="184" Margin="6,2,6,10">
                                 <Grid.Effect>
                                     <DropShadowEffect BlurRadius="10"
