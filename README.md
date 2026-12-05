@@ -1,12 +1,11 @@
-# Poe Lurker <img src="LurkerIcon.png" width="100" height="100" />
+<h1>
+  Poe Lurker <img src="LurkerIcon.png" alt="" width="100" height="100" />
+  &emsp;<a href="https://github.com/C1rdec/Poe-Lurker/releases/latest/download/PoeLurkerSetup.exe"><img src="assets/download-button.png" alt="Download Poe Lurker" width="245" align="top" /></a>&nbsp;&nbsp;<a href="https://www.patreon.com/poelurker"><img src="assets/become_a_patron_button@2x.png" alt="Become a Patron" width="242" align="top" /></a>
+</h1>
 
 Poe Lurker is a Path of Exile companion app. Its Build Overlay puts your character's build, loot filter, and Item Alerts within reach while you play.
 
 If you like and use Poe Lurker, please consider supporting the project with a small monthly [Patreon](https://www.patreon.com/poelurker) donation. Even $2 can help tremendously. Furthermore, you will become a [***Lurker Pro***](https://docs.google.com/presentation/d/1XhaSSNAFGxzouc5amzAW8c_6ifToNjnsQq5UmNgLXoo/present?slide=id.g71a37414b7_1_0) and unlock exclusive features in the application.
-
-<p>
-  <a href="https://github.com/C1rdec/Poe-Lurker/releases/latest/download/PoeLurkerSetup.exe"><img src="assets/download-button.png" alt="Download Poe Lurker" width="245" align="top" /></a>&nbsp;&nbsp;<a href="https://www.patreon.com/poelurker"><img src="assets/become_a_patron_button@2x.png" alt="Become a Patron" width="242" align="top" /></a>
-</p>
 
 ![GitHub All Releases](https://img.shields.io/github/downloads/C1rdec/Poe-Lurker/total?color=Blue&label=Official%20Lurker&style=for-the-badge) [![Discord](https://img.shields.io/discord/663088791539679244?style=for-the-badge)](https://discord.gg/hQERv7K) [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg?style=for-the-badge)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=WEYTVSDNTB8GY&currency_code=CAD&source=url)
 
