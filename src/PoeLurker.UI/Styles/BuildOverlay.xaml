@@ -1,0 +1,259 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  Palette  -->
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.Text" Color="#E8DCC4" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.Gold" Color="#D9B77A" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.Bronze" Color="#A8763E" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.Muted" Color="#857A6A" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.CardBorder" Color="#3B3127" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.CardBorderDisabled" Color="#2A2A2A" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.ControlBorder" Color="#6B5234" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.ControlBorderHover" Color="#B08548" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.Inset" Color="#121211" />
+    <SolidColorBrush x:Key="BuildOverlay.Brushes.Popup" Color="#1A1918" />
+
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Panel" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1E1C19" />
+        <GradientStop Offset="1" Color="#141413" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Card" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#1B1A18" />
+        <GradientStop Offset="1" Color="#161615" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Bevel" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#2C2722" />
+        <GradientStop Offset="1" Color="#1C1A17" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.BevelHover" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#3A3229" />
+        <GradientStop Offset="1" Color="#24201B" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Frame" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#8A6538" />
+        <GradientStop Offset="0.5" Color="#4A3824" />
+        <GradientStop Offset="1" Color="#8A6538" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Ornament" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#E6C68A" />
+        <GradientStop Offset="1" Color="#8A5E2C" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Divider" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#00A8763E" />
+        <GradientStop Offset="0.5" Color="#A8763E" />
+        <GradientStop Offset="1" Color="#00A8763E" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Fill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#B9844A" />
+        <GradientStop Offset="1" Color="#7E5428" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Knob" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#F4E2BE" />
+        <GradientStop Offset="1" Color="#C9A877" />
+    </LinearGradientBrush>
+
+    <!--  Material Design Icons (Apache 2.0) and simple ornament shapes.  -->
+    <Geometry x:Key="BuildOverlay.Icons.Cog">M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.050 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.Pin">M16,12V4H17V2H7V4H8V12L6,14V16H11.2V22H12.8V16H18V14L16,12Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.Refresh">M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.Filter">M14,12V19.88C14.04,20.18 13.94,20.5 13.71,20.71C13.32,21.1 12.69,21.1 12.3,20.71L10.29,18.7C10.06,18.47 9.96,18.16 10,17.87V12H9.97L4.21,4.62C3.87,4.19 3.95,3.56 4.38,3.22C4.57,3.08 4.78,3 5,3H19C19.22,3 19.43,3.08 19.62,3.22C20.05,3.56 20.13,4.19 19.79,4.62L14.03,12H14Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.Tree">M10,21V18H3L8,13H5L10,8H7L12,3L17,8H14L19,13H16L21,18H14V21H10Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.Caret">M0,0 L10,0 L5,6 Z</Geometry>
+
+    <Style x:Key="BuildOverlay.Icon" TargetType="Path">
+        <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="SnapsToDevicePixels" Value="False" />
+    </Style>
+
+    <Style x:Key="BuildOverlay.Caret" TargetType="Path">
+        <Setter Property="Width" Value="11" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="Data" Value="{StaticResource BuildOverlay.Icons.Caret}" />
+        <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+        <Setter Property="Stretch" Value="Fill" />
+    </Style>
+
+    <Style x:Key="BuildOverlay.Divider" TargetType="Rectangle">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.CardBorder}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <!--  Borderless button for vector icons.  -->
+    <Style x:Key="BuildOverlay.IconButton" TargetType="ButtonBase">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Bevelled bronze-edged button.  -->
+    <Style x:Key="BuildOverlay.BevelButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Text}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{StaticResource BuildOverlay.Brushes.Bevel}"
+                            BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{StaticResource BuildOverlay.Brushes.BevelHover}" />
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Dark inset toggle used as a ComboBox face.  -->
+    <Style x:Key="BuildOverlay.ComboToggle" TargetType="ToggleButton">
+        <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Root"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{StaticResource BuildOverlay.Brushes.Inset}"
+                            BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BuildOverlay.ComboItem" TargetType="ComboBoxItem">
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="10,6" />
+    </Style>
+
+    <!--  Bronze toggle switch: overrides the MahApps ToggleSwitch brushes in this scope.  -->
+    <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOn" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#B9844A" /><GradientStop Offset="1" Color="#7E5428" /></LinearGradientBrush>
+    <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOnPointerOver" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#B9844A" /><GradientStop Offset="1" Color="#7E5428" /></LinearGradientBrush>
+    <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOnPressed" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#B9844A" /><GradientStop Offset="1" Color="#7E5428" /></LinearGradientBrush>
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.StrokeOn" Color="#5C3E1E" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.StrokeOnPointerOver" Color="#D9B77A" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.StrokeOnPressed" Color="#D9B77A" />
+    <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.KnobFillOn" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#F4E2BE" /><GradientStop Offset="1" Color="#C9A877" /></LinearGradientBrush>
+    <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.KnobFillOnPointerOver" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#F4E2BE" /><GradientStop Offset="1" Color="#C9A877" /></LinearGradientBrush>
+    <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.KnobFillOnPressed" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#F4E2BE" /><GradientStop Offset="1" Color="#C9A877" /></LinearGradientBrush>
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOff" Color="#1A1917" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOffPointerOver" Color="#24211D" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOffPressed" Color="#24211D" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.StrokeOff" Color="#6B5234" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.StrokeOffPointerOver" Color="#B08548" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.StrokeOffPressed" Color="#B08548" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.KnobFillOff" Color="#857A6A" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.KnobFillOffPointerOver" Color="#A89A84" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.KnobFillOffPressed" Color="#A89A84" />
+    <SolidColorBrush x:Key="MahApps.Brushes.ToggleSwitch.ContentForeground" Color="#E8DCC4" />
+
+    <!--  Bronze slider.  -->
+    <Style x:Key="BuildOverlay.SliderTrackButton" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Grid Background="Transparent">
+                        <Border Height="4"
+                                VerticalAlignment="Center"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="2" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BuildOverlay.Slider" TargetType="Slider">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid MinHeight="22" Background="Transparent">
+                        <Border Height="4"
+                                VerticalAlignment="Center"
+                                Background="#2E2A25"
+                                CornerRadius="2" />
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Background="{StaticResource BuildOverlay.Brushes.Fill}"
+                                              Command="Slider.DecreaseLarge"
+                                              Style="{StaticResource BuildOverlay.SliderTrackButton}" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource BuildOverlay.SliderTrackButton}" />
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Width="8" Height="20">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="{StaticResource BuildOverlay.Brushes.Fill}"
+                                                    BorderBrush="#E0BD84"
+                                                    BorderThickness="1"
+                                                    CornerRadius="2" />
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Card containers.  -->
+    <Style x:Key="BuildOverlay.Card" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.Card}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.CardBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+</ResourceDictionary>

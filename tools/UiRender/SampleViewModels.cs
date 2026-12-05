@@ -230,9 +230,9 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public int ItemAlertVolume { get; set; } = 60;
 
-    public string AdditionalFilter => string.Empty;
+    public string AdditionalFilter => "Show\r\n    BaseType == \"Divine Orb\" \"Mirror of Kalandra\"\r\n    SetFontSize 45";
 
-    public bool HasAdditionalFilter => false;
+    public bool HasAdditionalFilter => true;
 
     public bool AdditionalFilterEditorOpen { get; set; }
 
