@@ -1,6 +1,6 @@
 <h1>
-  Poe Lurker <img src="LurkerIcon.png" alt="" width="100" height="100" align="middle" />
-  &emsp;<a href="https://github.com/C1rdec/Poe-Lurker/releases/latest/download/PoeLurkerSetup.exe"><img src="assets/download-button.png" alt="Download Poe Lurker" width="180" align="middle" /></a>&nbsp;&nbsp;<a href="https://www.patreon.com/poelurker"><img src="assets/become_a_patron_button@2x.png" alt="Become a Patron" width="177" align="middle" /></a>
+  Poe Lurker <img src="LurkerIcon.png" alt="" width="100" height="100" align="absmiddle" />
+  &emsp;<a href="https://github.com/C1rdec/Poe-Lurker/releases/latest/download/PoeLurkerSetup.exe"><img src="assets/download-button.png" alt="Download Poe Lurker" width="180" align="absmiddle" /></a>&nbsp;&nbsp;<a href="https://www.patreon.com/poelurker"><img src="assets/become_a_patron_button@2x.png" alt="Become a Patron" width="177" align="absmiddle" /></a>
 </h1>
 
 Poe Lurker is a Path of Exile companion app. Its Build Overlay puts your character's build, loot filter, and Item Alerts within reach while you play.
