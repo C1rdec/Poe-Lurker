@@ -186,12 +186,12 @@
                         </Popup>
                     </Grid>
                     <Button x:Name="TogglePin" Margin="4,0,0,0">
-                        <Path Width="17"
-                              Height="17"
+                        <Path Height="17"
                               Data="{StaticResource BuildOverlay.Icons.Pin}"
+                              RenderTransformOrigin="0.5,0.5"
                               Style="{StaticResource BuildOverlay.Icon}">
                             <Path.RenderTransform>
-                                <RotateTransform Angle="45" CenterX="8.5" CenterY="8.5" />
+                                <RotateTransform Angle="45" />
                             </Path.RenderTransform>
                         </Path>
                         <Button.Style>
