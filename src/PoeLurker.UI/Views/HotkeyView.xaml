@@ -12,34 +12,29 @@
              Focusable="False"
              mc:Ignorable="d">
     <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-            <Style x:Key="ModifierText" TargetType="TextBlock">
-                <Setter Property="HorizontalAlignment" Value="Center" />
-                <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
-                <Setter Property="FontSize" Value="14" />
-                <Setter Property="FontWeight" Value="Bold" />
-                <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
-            </Style>
-        </ResourceDictionary>
+        <Style x:Key="ModifierText" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource BuildOverlay.Brushes.Gold}" />
+        </Style>
     </UserControl.Resources>
     <Border Height="80"
             Focusable="False"
-            Style="{StaticResource BuildOverlay.Card}">
+            Style="{DynamicResource BuildOverlay.Card}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
             <TextBlock x:Name="NameValue"
-                       Margin="24,4,24,0"
+                       Margin="6,4,22,0"
                        HorizontalAlignment="Center"
                        FontFamily="pack://application:,,,/Assets/#Fontin"
                        FontSize="17"
-                       Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                       Foreground="{DynamicResource BuildOverlay.Brushes.Gold}"
                        TextTrimming="CharacterEllipsis" />
 
             <StackPanel Grid.Row="1"
@@ -48,8 +43,8 @@
                         Orientation="Horizontal">
                 <Border Width="54"
                         Height="32"
-                        Background="{StaticResource BuildOverlay.Brushes.Bevel}"
-                        BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                        Background="{DynamicResource BuildOverlay.Brushes.Bevel}"
+                        BorderBrush="{DynamicResource BuildOverlay.Brushes.ControlBorder}"
                         BorderThickness="1"
                         CornerRadius="4"
                         Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -69,14 +64,14 @@
                            VerticalAlignment="Center"
                            FontFamily="pack://application:,,,/Assets/#Fontin"
                            FontSize="20"
-                           Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                           Foreground="{DynamicResource BuildOverlay.Brushes.Muted}"
                            Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
                     ➞
                 </TextBlock>
                 <Border MinWidth="54"
                         Height="32"
                         Padding="8,0"
-                        Background="{StaticResource BuildOverlay.Brushes.Fill}"
+                        Background="{DynamicResource BuildOverlay.Brushes.Fill}"
                         BorderBrush="#E0BD84"
                         BorderThickness="1"
                         CornerRadius="4"
@@ -98,14 +93,14 @@
                     Padding="0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Style="{StaticResource BuildOverlay.BevelButton}"
+                    Style="{DynamicResource BuildOverlay.BevelButton}"
                     Visibility="{Binding NotDefined, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Button.Content>
                     <TextBlock Margin="0,-3,0,0"
                                FontFamily="pack://application:,,,/Assets/#Fontin"
                                FontSize="22"
                                FontWeight="Bold"
-                               Foreground="{StaticResource BuildOverlay.Brushes.Gold}">
+                               Foreground="{DynamicResource BuildOverlay.Brushes.Gold}">
                         +
                     </TextBlock>
                 </Button.Content>
@@ -127,7 +122,7 @@
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="Root"
                                             Background="#1F1C19"
-                                            BorderBrush="{StaticResource BuildOverlay.Brushes.CardBorder}"
+                                            BorderBrush="{DynamicResource BuildOverlay.Brushes.CardBorder}"
                                             BorderThickness="1,0,0,1"
                                             CornerRadius="0,4,0,12">
                                         <Path x:Name="Cross"
@@ -136,7 +131,7 @@
                                               Margin="3,0,0,3"
                                               Data="M0,0 L8,8 M8,0 L0,8"
                                               Stretch="None"
-                                              Stroke="{StaticResource BuildOverlay.Brushes.Muted}"
+                                              Stroke="{DynamicResource BuildOverlay.Brushes.Muted}"
                                               StrokeThickness="1.5" />
                                     </Border>
                                     <ControlTemplate.Triggers>

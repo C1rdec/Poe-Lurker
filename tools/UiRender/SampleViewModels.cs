@@ -154,7 +154,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public HotkeySampleViewModel SearchItemHotkey { get; set; } = new("Item Highlight", Modifiers.Control, KeyCode.D);
 
-    public HotkeySampleViewModel MonsterRemainingHotkey { get; set; } = new("Remaining Monster", Modifiers.None, KeyCode.None);
+    public HotkeySampleViewModel MonsterRemainingHotkey { get; set; } = new("Remaining Monster", Modifiers.Control, KeyCode.R);
 
     public HotkeySampleViewModel HideoutHotkey { get; set; } = new("Hideout", Modifiers.None, KeyCode.F5);
 
