@@ -45,16 +45,14 @@ For example, if you're playing a two-handed mace build, you can highlight releva
 
 **Your build. Your loot. Your rules.**
 
-## 💰 Trade Management
+## 🛠️ Build Overlay
 
-Simplify your trading experience with an intuitive and non-intrusive in-game overlay.
+Keep your selected build, loot filter, and item alerts close at hand while you play. The in-game overlay lets you switch between discovered Path of Building builds and manage build-specific tools without leaving Path of Exile 2.
 
-- Incoming and outgoing trade management.
-- Quick access to common trade interactions.
-- Streamlined communication with buyers and sellers.
-- Less time managing trades and more time playing.
-
-![](assets/Incoming.gif)
+<p align="center">
+  <img src="assets/build-overlay.png" alt="Poe Lurker Build overlay showing the selected character build and build-specific tools" width="340" />
+  <img src="assets/build-item-filter.png" alt="Build-specific loot filter controls in the Poe Lurker overlay" width="340" />
+</p>
 
 # Installation
 
