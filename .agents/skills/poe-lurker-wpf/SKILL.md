@@ -18,3 +18,5 @@ Start with:
 Preserve the difference between user-requested hiding, loss of game foreground, closing, and deactivation. Apply the established X/Y scaling helpers to game-relative coordinates, and keep positioning based on the current `PoeWindowInformation` rather than fixed desktop coordinates.
 
 Avoid introducing focus stealing, taskbar/Alt-Tab entries, or repeated layout work on high-frequency window events. Unsubscribe overlay events in `OnDeactivateAsync` when subscribing in activation. Keep code-behind limited to behavior that genuinely requires a `Window` or native WPF event.
+
+To check a View's appearance after a XAML or style change, render it offscreen with [the UiRender skill](../poe-lurker-ui-render/SKILL.md).

@@ -1,5 +1,6 @@
 ﻿namespace PoeLurker.Tools.UiRender;
 
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -90,15 +91,15 @@ public static class Program
 
         window.Show();
         Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        var baseName = viewType.Name;
         if (!string.IsNullOrEmpty(tab))
         {
-            SelectTab(window, tab);
+            baseName = $"{viewType.Name}-{SelectTab(window, tab)}";
             Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
         }
 
         window.UpdateLayout();
         Directory.CreateDirectory(options.OutputDirectory);
-        var baseName = string.IsNullOrEmpty(tab) ? viewType.Name : $"{viewType.Name}-{tab}";
         BitmapSource largest = null;
         var largestScale = 0d;
         foreach (var scale in options.Scales)
@@ -124,7 +125,7 @@ public static class Program
 
     private static string ScaleSuffix(double scale)
     {
-        return scale == 1 ? string.Empty : $"@{scale:0.##}x";
+        return scale == 1 ? string.Empty : $"@{scale.ToString("0.##", CultureInfo.InvariantCulture)}x";
     }
 
     // Pack URIs such as pack://application:,,,/Assets/#Fontin resolve against the entry assembly; point them at PoeLurker.
@@ -165,23 +166,33 @@ public static class Program
         return window;
     }
 
-    private static void SelectTab(Window window, string tab)
+    // Returns a file-name-safe tab id (Tag, or header without spaces).
+    private static string SelectTab(Window window, string tab)
     {
         var normalized = tab.Replace(" ", string.Empty);
-        foreach (var tabControl in FindVisuals<TabControl>(window))
+        var items = FindVisuals<TabControl>(window)
+            .SelectMany(c => c.Items.OfType<TabItem>().Select(i => (Control: c, Item: i, Id: TabId(i))))
+            .ToList();
+        if (items.Count == 0)
         {
-            var item = tabControl.Items.OfType<TabItem>().FirstOrDefault(i =>
-                string.Equals(i.Tag?.ToString(), normalized, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(i.Header?.ToString()?.Replace(" ", string.Empty), normalized, StringComparison.OrdinalIgnoreCase));
-            if (item != null)
-            {
-                tabControl.SelectedItem = item;
-                Console.WriteLine($"Selected tab: {item.Header}");
-                return;
-            }
+            throw new ArgumentException($"--tab '{tab}' was given, but the view has no TabControl.");
         }
 
-        Console.WriteLine($"Tab '{tab}' not found.");
+        var match = items.FirstOrDefault(i => string.Equals(i.Id, normalized, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(i.Item.Header?.ToString()?.Replace(" ", string.Empty), normalized, StringComparison.OrdinalIgnoreCase));
+        if (match.Item == null)
+        {
+            throw new ArgumentException($"Tab '{tab}' not found. Valid tabs: {string.Join(", ", items.Select(i => i.Id).Distinct())}.");
+        }
+
+        match.Control.SelectedItem = match.Item;
+        Console.WriteLine($"Selected tab: {match.Item.Header}");
+        return match.Id;
+    }
+
+    private static string TabId(TabItem item)
+    {
+        return (item.Tag?.ToString() ?? item.Header?.ToString() ?? "Tab").Replace(" ", string.Empty);
     }
 
     private static void Pump(TimeSpan duration)
@@ -204,7 +215,16 @@ public static class Program
         using (var context = visual.RenderOpen())
         {
             context.DrawRectangle(window.Background ?? Brushes.Black, null, bounds);
-            context.DrawRectangle(new VisualBrush(window) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top }, null, bounds);
+            // Absolute viewbox pins (0,0) to the window origin; the default bounding-box mapping shifts content that overflows to negative offsets.
+            var brush = new VisualBrush(window)
+            {
+                Stretch = Stretch.None,
+                AlignmentX = AlignmentX.Left,
+                AlignmentY = AlignmentY.Top,
+                Viewbox = bounds,
+                ViewboxUnits = BrushMappingMode.Absolute,
+            };
+            context.DrawRectangle(brush, null, bounds);
         }
 
         var bitmap = new RenderTargetBitmap(
@@ -221,8 +241,9 @@ public static class Program
     private static BitmapSource Crop(Window window, BitmapSource bitmap, double scale, string text)
     {
         var target = FindVisuals<FrameworkElement>(window).FirstOrDefault(e =>
-            (e is ContentControl control && control.Content as string == text) || (e is TextBlock block && block.Text == text))
-            ?? throw new ArgumentException($"No Label or TextBlock with text '{text}' found.");
+            e.IsVisible && e.ActualWidth > 0 && e.ActualHeight > 0
+            && ((e is ContentControl control && control.Content as string == text) || (e is TextBlock block && block.Text == text)))
+            ?? throw new ArgumentException($"No visible Label or TextBlock with text '{text}' found.");
 
         var panel = VisualTreeHelper.GetParent(target) is FrameworkElement parent && VisualTreeHelper.GetParent(parent) is FrameworkElement grandParent
             ? grandParent
@@ -230,6 +251,11 @@ public static class Program
         var bounds = panel.TransformToAncestor(window).TransformBounds(new Rect(0, 0, panel.ActualWidth, panel.ActualHeight));
         bounds.Inflate(10, 10);
         bounds.Intersect(new Rect(0, 0, window.ActualWidth, window.ActualHeight));
+        if (bounds.IsEmpty || bounds.Width < 1 || bounds.Height < 1)
+        {
+            throw new ArgumentException($"Crop target '{text}' is outside the rendered window.");
+        }
+
         var region = new Int32Rect(
             (int)(bounds.X * scale),
             (int)(bounds.Y * scale),

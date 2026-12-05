@@ -13,3 +13,5 @@ Options: `--view`, `--tab`, `--out`, `--width`, `--height`, `--scale 1,2`, `--cr
 Views bind to stand-ins in `SampleViewModels.cs`; add one there to render another view with data. Views without a sample render with empty bindings.
 
 The project is intentionally not part of `Lurker.sln`, so CI and releases do not build it.
+
+Agents: see the [UiRender skill](../../.github/skills/poe-lurker-ui-render/SKILL.md) for the runtime check workflow.
