@@ -41,7 +41,7 @@ public sealed class Settings
         MapEnabled = true;
         ItemAlertEnabled = true;
         OutgoingDelayToClose = 100;
-        JoinHideoutVolume = 1;
+        JoinHideoutVolume = 0.5f;
         AlertVolume = 1;
         ItemAlertVolume = 0.5f;
         ItemAlertResistanceThreshold = ItemScoreOptions.DefaultResistanceThreshold;
