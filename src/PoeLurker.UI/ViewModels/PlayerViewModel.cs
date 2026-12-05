@@ -56,7 +56,7 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     /// <summary>
     /// Gets the display name.
     /// </summary>
-    public string DisplayName => _activePlayer == null ? "Detecting characters when leveling..." : $"{Name} ({Level})";
+    public string DisplayName => _activePlayer == null ? "Detecting character..." : $"{Name} ({Level})";
 
     /// <summary>
     /// Gets a value indicating whether there is no active player.
