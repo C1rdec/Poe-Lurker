@@ -13,6 +13,7 @@
         AllowsTransparency="True"
         Background="Transparent"
         KeyDown="Window_KeyDown"
+        PreviewMouseDown="Window_PreviewMouseDown"
         ShowInTaskbar="False"
         Topmost="True"
         WindowStyle="None"
@@ -136,53 +137,90 @@
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Opacity" Value="1" />
                                         </Trigger>
-                                        <!-- Let the click fall through so StaysOpen="False" closes the popup without reopening it. -->
-                                        <DataTrigger Binding="{Binding IsPlannerSettingsOpen}" Value="True">
-                                            <Setter Property="IsHitTestVisible" Value="False" />
-                                        </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </ToggleButton.Style>
                         </ToggleButton>
-                        <Popup AllowsTransparency="True"
-                               HorizontalOffset="-134"
+                        <Popup x:Name="PlannerSettingsPopup"
+                               AllowsTransparency="True"
+                               HorizontalOffset="-140"
                                IsOpen="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
                                Placement="Bottom"
-                               PlacementTarget="{Binding ElementName=PlannerSettingsButton}"
-                               StaysOpen="False">
-                            <Border Background="{StaticResource BuildOverlay.Brushes.Popup}"
-                                    BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorderHover}"
-                                    BorderThickness="1"
-                                    CornerRadius="4">
-                                <StackPanel Margin="8">
-                                    <TextBlock Margin="0,0,0,6"
+                               PlacementTarget="{Binding ElementName=PlannerSettingsButton}">
+                            <Grid Width="184" Margin="6,2,6,10">
+                                <Grid.Effect>
+                                    <DropShadowEffect BlurRadius="10"
+                                                      Opacity="0.6"
+                                                      ShadowDepth="2"
+                                                      Color="Black" />
+                                </Grid.Effect>
+                                <Border Background="{StaticResource BuildOverlay.Brushes.Panel}"
+                                        BorderBrush="{StaticResource BuildOverlay.Brushes.Frame}"
+                                        BorderThickness="1.5"
+                                        CornerRadius="6" />
+                                <Border Margin="3"
+                                        BorderBrush="#2A231B"
+                                        BorderThickness="1"
+                                        CornerRadius="4" />
+                                <StackPanel Margin="14,10,12,12">
+                                    <TextBlock HorizontalAlignment="Center"
                                                FontFamily="pack://application:,,,/Assets/#Fontin"
-                                               FontSize="16"
+                                               FontSize="18"
                                                Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
                                                Text="Build Planner sync" />
-                                    <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                        <TextBlock VerticalAlignment="Center" Foreground="{StaticResource BuildOverlay.Brushes.Text}" Text="Passives" />
-                                        <Controls:ToggleSwitch Grid.Column="1" Margin="16,0,0,0"
-                                                               OffContent=""
-                                                               OnContent=""
-                                                               IsOn="{Binding BuildDetails.IncludePassives, Mode=TwoWay}" />
+                                    <Grid Margin="0,5,0,6" IsHitTestVisible="False">
+                                        <Rectangle Height="1"
+                                                   VerticalAlignment="Center"
+                                                   Fill="{StaticResource BuildOverlay.Brushes.Divider}"
+                                                   SnapsToDevicePixels="True" />
+                                        <Path Width="7"
+                                              Height="7"
+                                              HorizontalAlignment="Center"
+                                              Data="M4,0 L8,4 L4,8 L0,4 Z"
+                                              Fill="{StaticResource BuildOverlay.Brushes.Ornament}"
+                                              Stretch="Fill" />
                                     </Grid>
-                                    <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                        <TextBlock VerticalAlignment="Center" Foreground="{StaticResource BuildOverlay.Brushes.Text}" Text="Items" />
-                                        <Controls:ToggleSwitch Grid.Column="1" Margin="16,0,0,0"
+                                    <Grid Margin="0,2,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Passives" />
+                                        <Controls:ToggleSwitch Grid.Column="1"
+                                                               Margin="12,0,-8,0"
+                                                               IsOn="{Binding BuildDetails.IncludePassives, Mode=TwoWay}"
                                                                OffContent=""
                                                                OnContent=""
-                                                               IsOn="{Binding BuildDetails.IncludeInventorySlots, Mode=TwoWay}" />
+                                                               Style="{StaticResource BuildOverlay.Switch}" />
                                     </Grid>
-                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
-                                        <TextBlock VerticalAlignment="Center" Foreground="{StaticResource BuildOverlay.Brushes.Text}" Text="Skills" />
-                                        <Controls:ToggleSwitch Grid.Column="1" Margin="16,0,0,0"
+                                    <Grid Margin="0,2,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Items" />
+                                        <Controls:ToggleSwitch Grid.Column="1"
+                                                               Margin="12,0,-8,0"
+                                                               IsOn="{Binding BuildDetails.IncludeInventorySlots, Mode=TwoWay}"
                                                                OffContent=""
                                                                OnContent=""
-                                                               IsOn="{Binding BuildDetails.IncludeSkills, Mode=TwoWay}" />
+                                                               Style="{StaticResource BuildOverlay.Switch}" />
+                                    </Grid>
+                                    <Grid Margin="0,2,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Skills" />
+                                        <Controls:ToggleSwitch Grid.Column="1"
+                                                               Margin="12,0,-8,0"
+                                                               IsOn="{Binding BuildDetails.IncludeSkills, Mode=TwoWay}"
+                                                               OffContent=""
+                                                               OnContent=""
+                                                               Style="{StaticResource BuildOverlay.Switch}" />
                                     </Grid>
                                 </StackPanel>
-                            </Border>
+                            </Grid>
                         </Popup>
                     </Grid>
                     <Button x:Name="TogglePin" Margin="4,0,0,0">
@@ -229,6 +267,36 @@
             <ContentControl Grid.Row="1"
                             Margin="0,4,0,0"
                             cal:View.Model="{Binding ActiveBuildContent}" />
+            <!--  Fade the build details while the Build Planner sync popup is open.  -->
+            <Border Grid.Row="1"
+                    Grid.RowSpan="2"
+                    Margin="5,4,5,5"
+                    Background="Black"
+                    CornerRadius="4"
+                    IsHitTestVisible="False">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Opacity" Value="0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsPlannerSettingsOpen}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Setter Property="Opacity" Value="0.45" />
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                             From="0"
+                                                             To="0.45"
+                                                             Duration="0:0:0.15" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+            </Border>
             <StackPanel Grid.Row="1"
                         Margin="30,0"
                         HorizontalAlignment="Center"

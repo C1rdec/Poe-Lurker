@@ -9,6 +9,7 @@ namespace PoeLurker.UI.Views;
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 /// <summary>
@@ -91,6 +92,19 @@ public partial class BuildView : Window
         var scrollViewer = (ScrollViewer)sender;
         scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.Delta);
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// Dismisses the planner settings when the user presses outside the popup and its toggle.
+    /// </summary>
+    /// <param name="sender">The source of the event.</param>
+    /// <param name="e">The mouse event data.</param>
+    private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (PlannerSettingsPopup.IsOpen && !PlannerSettingsButton.IsMouseOver && !PlannerSettingsPopup.Child.IsMouseOver)
+        {
+            PlannerSettingsPopup.SetCurrentValue(Popup.IsOpenProperty, false);
+        }
     }
 
     #endregion
