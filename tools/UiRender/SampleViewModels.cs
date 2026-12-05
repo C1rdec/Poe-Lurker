@@ -1,11 +1,13 @@
 ﻿namespace PoeLurker.Tools.UiRender;
 
 using System.Collections.ObjectModel;
+using System.Windows.Media;
 using Caliburn.Micro;
 using PoeLurker.Core.Models;
 using PoeLurker.Patreon.Models;
 using PoeLurker.UI.Controls;
 using PoeLurker.UI.Models;
+using Winook;
 
 /// <summary>
 /// Lightweight stand-in view models so views can render without game, network or settings services.
@@ -97,6 +99,99 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool CanResetItemAlertThresholds => false;
 
+    public bool ToolTipEnabled { get; set; } = true;
+
+    public int ToolTipDelay { get; set; } = 500;
+
+    public bool JoinHideoutEnabled { get; set; } = true;
+
+    public int JoinHideoutVolume { get; set; } = 40;
+
+    public bool AlertEnabled { get; set; } = true;
+
+    public int AlertVolume { get; set; } = 70;
+
+    public bool HasCustomTradeSound { get; set; } = true;
+
+    public bool HasCustomItemSound { get; set; }
+
+    public int ItemAlertVolume { get; set; } = 60;
+
+    public string BusyMessage { get; set; } = "I'm busy right now I'll send you a party invite.";
+
+    public string StillInterestedMessage { get; set; } = "Are you still interested in my {ItemName} listed for {Price}?";
+
+    public string SoldMessage { get; set; } = "I'm sorry, my {ItemName} has already been sold.";
+
+    public string ThankYouMessage { get; set; } = string.Empty;
+
+    public HotkeySampleViewModel MainHotkey { get; set; } = new("Invite & Trade", Modifiers.Control, KeyCode.F1);
+
+    public ObservableCollection<HotkeySampleViewModel> Hotkeys { get; set; } =
+    [
+        new("Whisper", Modifiers.None, KeyCode.F2),
+        new("Busy", Modifiers.Shift, KeyCode.F3),
+        new("Dismiss", Modifiers.None, KeyCode.None),
+    ];
+
+    public bool HasHotkeys => true;
+
+    public bool IncomingTradeEnabled { get; set; } = true;
+
+    public bool OutgoingTradeEnabled { get; set; } = true;
+
+    public double DelayToClose { get; set; } = 120;
+
+    public bool HideoutEnabled { get; set; } = true;
+
+    public bool KingsmarchEnabled { get; set; }
+
+    public bool MapEnabled { get; set; } = true;
+
+    public bool AutoWhisperEnabled { get; set; }
+
+    public HotkeySampleViewModel OpenWikiHotkey { get; set; } = new("Poe Ninja", Modifiers.None, KeyCode.None);
+
+    public HotkeySampleViewModel SearchItemHotkey { get; set; } = new("Item Highlight", Modifiers.Control, KeyCode.D);
+
+    public HotkeySampleViewModel MonsterRemainingHotkey { get; set; } = new("Remaining Monster", Modifiers.Control, KeyCode.R);
+
+    public HotkeySampleViewModel HideoutHotkey { get; set; } = new("Hideout", Modifiers.None, KeyCode.F5);
+
+    public HotkeySampleViewModel KingsmarchHotkey { get; set; } = new("Kingsmarch", Modifiers.None, KeyCode.None);
+
+    public HotkeySampleViewModel PoeTradeHotkey { get; set; } = new("Poe Trade", Modifiers.None, KeyCode.None);
+
+    public Color LifebarColor { get; set; } = Color.FromRgb(0xC1, 0x1B, 0x17);
+
+    public double TradebarScaling { get; set; } = 1.2;
+
+    public bool ClipboardEnabled { get; set; } = true;
+
+    public bool AutoKickEnabled { get; set; }
+
+    public bool ShowReleaseNote { get; set; } = true;
+
+    public bool IgnoreAlreadySold { get; set; }
+
+    public bool SoldDetection { get; set; } = true;
+
+    public bool AlwaysVisible { get; set; }
+
+    public bool DebugEnabled { get; set; }
+
+    public bool CenteredUI { get; set; }
+
+    public bool Pledging { get; set; }
+
+    public bool NotConnected { get; set; } = true;
+
+    public bool ConnectedWithoutPledging { get; set; }
+
+    public bool IsThankYouDifferent { get; set; }
+
+    public string BlessingText { get; set; } = "Blessing";
+
     public void ResetItemAlertThresholds()
     {
     }
@@ -104,6 +199,32 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     private static int ToPercent(double value)
     {
         return (int)Math.Round(value * 100);
+    }
+}
+
+/// <summary>
+/// Stand-in for <c>HotkeyViewModel</c> without the keyboard hook.
+/// </summary>
+public sealed class HotkeySampleViewModel(string name, Modifiers modifier, KeyCode keyCode) : PropertyChangedBase
+{
+    public string NameValue => name;
+
+    public Modifiers Modifier { get; set; } = modifier;
+
+    public KeyCode KeyCode { get; set; } = keyCode;
+
+    public bool HasModifier => Modifier != Modifiers.None;
+
+    public bool HasKeyCode => KeyCode != KeyCode.None;
+
+    public bool NotDefined => !HasKeyCode;
+
+    public void SetKeyCode()
+    {
+    }
+
+    public void Remove()
+    {
     }
 }
 

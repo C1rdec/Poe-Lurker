@@ -7,144 +7,143 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:PoeLurker.UI.Views"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             d:DesignHeight="130"
+             d:DesignHeight="100"
              d:DesignWidth="250"
              Focusable="False"
              mc:Ignorable="d">
-    <Border Height="100"
-            Background="#303030"
-            CornerRadius="8"
-            Focusable="False">
+    <UserControl.Resources>
+        <Style x:Key="ModifierText" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource BuildOverlay.Brushes.Gold}" />
+        </Style>
+    </UserControl.Resources>
+    <Border Height="80"
+            Focusable="False"
+            Style="{DynamicResource BuildOverlay.Card}">
         <Grid>
-            <Label x:Name="NameValue"
-                   HorizontalAlignment="Center"
-                   FontFamily="pack://application:,,,/Assets/#Fontin"
-                   FontSize="20"
-                   Foreground="#af8404" />
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="NameValue"
+                       Margin="6,4,22,0"
+                       HorizontalAlignment="Center"
+                       FontFamily="pack://application:,,,/Assets/#Fontin"
+                       FontSize="17"
+                       Foreground="{DynamicResource BuildOverlay.Brushes.Gold}"
+                       TextTrimming="CharacterEllipsis" />
 
-            <Grid Width="180" HorizontalAlignment="Center">
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                    <RowDefinition Height="2*" />
-                </Grid.RowDefinitions>
-
-                <StackPanel Grid.Row="1"
-                            HorizontalAlignment="Center"
-                            Orientation="Horizontal">
-
-                    <Border Grid.Row="1"
-                            Width="60"
-                            Height="40"
-                            Background="Gray"
-                            BorderBrush="#606060"
-                            BorderThickness="3"
-                            CornerRadius="10"
-                            Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <Grid>
-                            <TextBlock HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       FontFamily="pack://application:,,,/Assets/#Fontin"
-                                       FontWeight="Bold"
-                                       Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Alt}}">
-                                Alt
-                            </TextBlock>
-                            <TextBlock HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       FontFamily="pack://application:,,,/Assets/#Fontin"
-                                       FontWeight="Bold"
-                                       Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Control}}">
-                                Ctrl
-                            </TextBlock>
-                            <TextBlock HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       FontFamily="pack://application:,,,/Assets/#Fontin"
-                                       FontWeight="Bold"
-                                       Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Shift}}">
-                                Shift
-                            </TextBlock>
-                        </Grid>
-                    </Border>
-                    <TextBlock Grid.Row="1"
-                               Grid.Column="1"
-                               Margin="6,0,6,0"
+            <StackPanel Grid.Row="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                <Border Width="54"
+                        Height="32"
+                        Background="{DynamicResource BuildOverlay.Brushes.Bevel}"
+                        BorderBrush="{DynamicResource BuildOverlay.Brushes.ControlBorder}"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid>
+                        <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Alt}}">
+                            Alt
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Control}}">
+                            Ctrl
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Shift}}">
+                            Shift
+                        </TextBlock>
+                    </Grid>
+                </Border>
+                <TextBlock Margin="6,0"
+                           VerticalAlignment="Center"
+                           FontFamily="pack://application:,,,/Assets/#Fontin"
+                           FontSize="20"
+                           Foreground="{DynamicResource BuildOverlay.Brushes.Muted}"
+                           Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    ➞
+                </TextBlock>
+                <Border MinWidth="54"
+                        Height="32"
+                        Padding="8,0"
+                        Background="{DynamicResource BuildOverlay.Brushes.Fill}"
+                        BorderBrush="#E0BD84"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Focusable="False"
+                        Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock x:Name="KeyCode"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"
                                FontFamily="pack://application:,,,/Assets/#Fontin"
-                               FontSize="25"
-                               Foreground="Gray"
-                               Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        ➞
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Foreground="#1A1410" />
+                </Border>
+            </StackPanel>
+            <Button x:Name="SetKeyCode"
+                    Grid.Row="1"
+                    Width="36"
+                    Height="32"
+                    Padding="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Style="{DynamicResource BuildOverlay.BevelButton}"
+                    Visibility="{Binding NotDefined, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Button.Content>
+                    <TextBlock Margin="0,-3,0,0"
+                               FontFamily="pack://application:,,,/Assets/#Fontin"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource BuildOverlay.Brushes.Gold}">
+                        +
                     </TextBlock>
-                    <Border Width="60"
-                            Height="30"
-                            Background="{StaticResource MahApps.Brushes.Accent3}"
-                            CornerRadius="4"
-                            Focusable="False"
-                            Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <TextBlock x:Name="KeyCode"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   FontFamily="pack://application:,,,/Assets/#Fontin"
-                                   FontSize="12"
-                                   FontWeight="Bold" />
-                    </Border>
-                </StackPanel>
-                <Button x:Name="SetKeyCode"
-                        Grid.Row="1"
-                        Width="45"
-                        Height="45"
-                        Cursor="Hand"
-                        Style="{DynamicResource MahApps.Styles.Button.Circle}"
-                        Visibility="{Binding NotDefined, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <Button.Content>
-                        <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
-                                   FontSize="25"
-                                   FontWeight="ExtraBold">
-                            +
-                        </TextBlock>
-                    </Button.Content>
-                </Button>
-            </Grid>
-            <Button Grid.Column="2"
-                    Width="30"
-                    Height="30"
+                </Button.Content>
+            </Button>
+            <Button Grid.RowSpan="2"
+                    Width="24"
+                    Height="24"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
                     cal:Message.Attach="[Event Click] = [Action Remove()]"
-                    Background="Red"
                     Cursor="Hand"
                     Focusable="False"
+                    ToolTip="Remove"
                     Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="Button">
-                                    <Border CornerRadius="0,8,0,20">
-                                        <Border.Style>
-                                            <Style TargetType="{x:Type Border}">
-                                                <Setter Property="Background" Value="LightGray" />
-                                                <Setter Property="Opacity" Value="0.05" />
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="Red" />
-                                                        <Setter Property="Opacity" Value="0.75" />
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Border.Style>
+                                    <Border x:Name="Root"
+                                            Background="#1F1C19"
+                                            BorderBrush="{DynamicResource BuildOverlay.Brushes.CardBorder}"
+                                            BorderThickness="1,0,0,1"
+                                            CornerRadius="0,4,0,12">
+                                        <Path x:Name="Cross"
+                                              Width="8"
+                                              Height="8"
+                                              Margin="3,0,0,3"
+                                              Data="M0,0 L8,8 M8,0 L0,8"
+                                              Stretch="None"
+                                              Stroke="{DynamicResource BuildOverlay.Brushes.Muted}"
+                                              StrokeThickness="1.5" />
                                     </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Root" Property="Background" Value="#8E2A22" />
+                                            <Setter TargetName="Root" Property="BorderBrush" Value="#C0453A" />
+                                            <Setter TargetName="Cross" Property="Stroke" Value="#F4E2BE" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=IsMouseOver}" Value="True">
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=IsMouseOver}" Value="False">
-                                <Setter Property="Visibility" Value="Collapsed" />
-                            </DataTrigger>
-                        </Style.Triggers>
                     </Style>
                 </Button.Style>
             </Button>
