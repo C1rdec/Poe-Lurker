@@ -406,7 +406,8 @@
                                 cal:Message.Attach="OpenLurkerPro"
                                 Content="Support on Patreon"
                                 Style="{StaticResource BuildOverlay.SupportCard}"
-                                Tag="Support the project" />
+                                Tag="Support the project"
+                                Visibility="{Binding ShowSupportCard, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
                         <Button x:Name="ApplyToClient"
                                 Grid.Row="4"
