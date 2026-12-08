@@ -6,7 +6,7 @@
 
 namespace PoeLurker.Core.Models;
 
-using System.ComponentModel;
+using System.Text.Json.Serialization;
 using Winook;
 
 /// <summary>
@@ -14,6 +14,8 @@ using Winook;
 /// </summary>
 public sealed class HotkeySettings
 {
+    private Hotkey _buildView;
+
     public HotkeySettings()
     {
         Main = new();
@@ -34,8 +36,20 @@ public sealed class HotkeySettings
     /// <summary>
     /// Gets or sets the toggle build.
     /// </summary>
-    [DefaultValue(KeyCode.OemQuotes)]
     public KeyCode ToggleBuild { get; set; }
+
+    internal bool HasBuildViewEntry { get; private set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Hotkey BuildView
+    {
+        get => _buildView;
+        set
+        {
+            _buildView = value;
+            HasBuildViewEntry = true;
+        }
+    }
 
     /// <summary>
     /// Gets or sets the main.
@@ -90,4 +104,35 @@ public sealed class HotkeySettings
     public Hotkey RemainingMonster { get; set; }
 
     #endregion
+
+    public Hotkey FindConflict(Hotkey edited, KeyCode key, Modifiers modifier)
+    {
+        Hotkey[] actions = [BuildView, Main, Busy, Whisper, Dismiss, OpenWiki, JoinKingsmarch,
+            JoinHideout, SearchItem, RemainingMonster, PoeTrade];
+        return Array.Find(actions, action => action != null && action != edited &&
+            action.IsDefined() && action.KeyCode == key && action.Modifier == modifier);
+    }
+
+    internal HotkeySettings Copy() => new()
+    {
+        ToggleBuild = ToggleBuild,
+        BuildView = CopyHotkey(BuildView),
+        Main = CopyHotkey(Main),
+        Busy = CopyHotkey(Busy),
+        Whisper = CopyHotkey(Whisper),
+        Dismiss = CopyHotkey(Dismiss),
+        StillInterested = CopyHotkey(StillInterested),
+        OpenWiki = CopyHotkey(OpenWiki),
+        JoinKingsmarch = CopyHotkey(JoinKingsmarch),
+        JoinHideout = CopyHotkey(JoinHideout),
+        SearchItem = CopyHotkey(SearchItem),
+        RemainingMonster = CopyHotkey(RemainingMonster),
+        PoeTrade = CopyHotkey(PoeTrade),
+    };
+
+    private static Hotkey CopyHotkey(Hotkey hotkey) => new()
+    {
+        KeyCode = hotkey?.KeyCode ?? KeyCode.None,
+        Modifier = hotkey?.Modifier ?? Modifiers.None,
+    };
 }

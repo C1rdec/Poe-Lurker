@@ -125,16 +125,18 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public string ThankYouMessage { get; set; } = string.Empty;
 
-    public HotkeySampleViewModel MainHotkey { get; set; } = new("Invite & Trade", Modifiers.Control, KeyCode.F1);
+    public HotkeySampleViewModel BuildViewHotkey { get; set; } = new("Build View", Modifiers.Control, KeyCode.F8);
+
+    public HotkeySampleViewModel MainHotkey { get; set; } = new("Invite & Trade", Modifiers.None, KeyCode.None);
 
     public ObservableCollection<HotkeySampleViewModel> Hotkeys { get; set; } =
     [
-        new("Whisper", Modifiers.None, KeyCode.F2),
-        new("Busy", Modifiers.Shift, KeyCode.F3),
+        new("Whisper", Modifiers.None, KeyCode.None),
+        new("Busy", Modifiers.None, KeyCode.None),
         new("Dismiss", Modifiers.None, KeyCode.None),
     ];
 
-    public bool HasHotkeys => true;
+    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || MainHotkey.HasKeyCode || Hotkeys.Any(h => h.HasKeyCode);
 
     public bool IncomingTradeEnabled { get; set; } = true;
 

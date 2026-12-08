@@ -23,6 +23,7 @@ using MahApps.Metro.Controls.Dialogs;
 using Microsoft.Win32;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Models;
 using PoeLurker.Patreon.Services;
@@ -61,11 +62,11 @@ public class SettingsViewModel : Screen
     private readonly PoeLurkerUpdateManager _updateManager;
     private bool _hasCustomTradeSound;
     private bool _hasCustomItemSound;
-    private bool _isCharacterOpen;
     private bool _isPushBulletOpen;
-    private CharacterManagerViewModel _characterManager;
     private PushProviderViewModel _selectedPushprovider;
-    private bool _keyboardWaiting;
+    private CancellationTokenSource _hotkeyCapture;
+    private HotkeySettings _hotkeyDraft;
+    private bool _hotkeyDraftModified;
     private MetroWindow _view;
     private readonly IEnumerable<string> _excludePropertyNames;
     private readonly WinookService _winookService;
@@ -106,8 +107,6 @@ public class SettingsViewModel : Screen
         _excludePropertyNames = GetExcludedPropertyNames();
         PropertyChanged += SettingsViewModel_PropertyChanged;
 
-        new BuildManagerViewModel();
-
         PushProviders = [];
         var pushBulletViewModel = new PushProviderViewModel("Pushbullet", pushBulletService);
         var pushHoverViewModel = new PushProviderViewModel("Pushover", pushHoverService);
@@ -134,7 +133,7 @@ public class SettingsViewModel : Screen
     /// <summary>
     /// Gets a value indicating whether HasHotkeys.
     /// </summary>
-    public bool HasHotkeys => Hotkeys.Any(h => h.HasKeyCode) || MainHotkey.HasKeyCode;
+    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || MainHotkey.HasKeyCode || Hotkeys.Any(h => h.HasKeyCode);
 
     /// <summary>
     /// Gets the version.
@@ -176,6 +175,8 @@ public class SettingsViewModel : Screen
     /// </summary>
     public HotkeyViewModel MainHotkey { get; set; }
 
+    public HotkeyViewModel BuildViewHotkey { get; private set; }
+
     /// <summary>
     /// Gets or sets the main hot key.
     /// </summary>
@@ -212,28 +213,6 @@ public class SettingsViewModel : Screen
     /// Gets or sets the PushProviders.
     /// </summary>
     public ObservableCollection<PushProviderViewModel> PushProviders { get; set; }
-
-    /// <summary>
-    /// Gets the toggle build key value.
-    /// </summary>
-    public string ToggleBuildKeyValue => ConvertKeyCode(_hotkeyService.ToggleBuild);
-
-    /// <summary>
-    /// Gets or sets a value indicating whether this instance is character open.
-    /// </summary>
-    public bool IsCharacterOpen
-    {
-        get
-        {
-            return _isCharacterOpen;
-        }
-
-        set
-        {
-            _isCharacterOpen = value;
-            NotifyOfPropertyChange();
-        }
-    }
 
     /// <summary>
     /// Gets or sets a value indicating whether this instance is character open.
@@ -282,29 +261,6 @@ public class SettingsViewModel : Screen
         set
         {
             _hasCustomItemSound = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the build manager.
-    /// </summary>
-    /// <value>The build manager.</value>
-    public BuildManagerViewModel BuildManager { get; set; }
-
-    /// <summary>
-    /// Gets the character manager.
-    /// </summary>
-    public CharacterManagerViewModel CharacterManager
-    {
-        get
-        {
-            return _characterManager;
-        }
-
-        private set
-        {
-            _characterManager = value;
             NotifyOfPropertyChange();
         }
     }
@@ -977,23 +933,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [build helper].
-    /// </summary>
-    public bool BuildHelper
-    {
-        get
-        {
-            return _settingService.BuildHelper;
-        }
-
-        set
-        {
-            _settingService.BuildHelper = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
     /// Gets or sets a value indicating whether [sold detection].
     /// </summary>
     public bool SoldDetection
@@ -1102,7 +1041,7 @@ public class SettingsViewModel : Screen
     public async Task SetPowered()
     {
         ThankYouMessage = PoweredThankYou;
-        await SaveSettings();
+        await SaveSettingsAsync(saveHotkeys: false);
     }
 
     /// <summary>
@@ -1110,13 +1049,14 @@ public class SettingsViewModel : Screen
     /// </summary>
     public async Task ResetHotkeys()
     {
-        var result = await ShowMessage("Wait!", "You are about to reset all hotkeys.", MessageDialogStyle.AffirmativeAndNegative);
-        if (result == MessageDialogResult.Negative)
+        var result = await ShowMessage("Reset hotkeys?", "This clears the shortcuts on this tab when you save.", MessageDialogStyle.AffirmativeAndNegative);
+        if (result != MessageDialogResult.Affirmative)
         {
             return;
         }
 
         MainHotkey.Remove();
+        BuildViewHotkey.Remove();
 
         foreach (var hotkey in Hotkeys)
         {
@@ -1172,56 +1112,63 @@ public class SettingsViewModel : Screen
         _view.Activate();
     }
 
-    /// <summary>
-    /// Sets the toggle build key code.
-    /// </summary>
-    /// <returns>The task awaiter.</returns>
-    public async Task SetToggleBuildKeyCode()
+    private async Task<(KeyCode Key, Modifiers Modifier)?> GetNextKeyCode(Hotkey edited, string description)
     {
-        if (_keyboardWaiting)
+        if (_hotkeyCapture != null)
         {
-            return;
+            return null;
         }
 
-        _keyboardWaiting = true;
-        var task = _winookService.GetNextKeyAsync();
-        await ShowProgress("Waiting input for...", "Toggle build helper", task);
-
-        var value = await task;
-        _hotkeyService.ToggleBuild = value.Key;
-        NotifyOfPropertyChange(() => ToggleBuildKeyValue);
-        _keyboardWaiting = false;
-    }
-
-    /// <summary>
-    /// Gets the next key code.
-    /// </summary>
-    /// <param name="description">The description.</param>
-    /// <returns>The key.</returns>
-    private async Task<(KeyCode Key, Modifiers Modifier)> GetNextKeyCode(string description)
-    {
-        if (_keyboardWaiting)
+        using var capture = new CancellationTokenSource();
+        _hotkeyCapture = capture;
+        try
         {
-            return default;
+            var controller = await DialogCoordinator.Instance.ShowProgressAsync(this, description,
+                "Press a key with optional Ctrl, Alt, or Shift. Press Esc to cancel.");
+            controller.SetIndeterminate();
+
+            (KeyCode Key, Modifiers Modifier, bool HasWindowsModifier) key;
+            try
+            {
+                key = await _winookService.GetNextKeyAsync(capture.Token);
+            }
+            finally
+            {
+                if (!capture.IsCancellationRequested)
+                {
+                    await controller.CloseAsync();
+                }
+            }
+
+            if (capture.IsCancellationRequested || key.Key == KeyCode.Escape)
+            {
+                return null;
+            }
+
+            var error = key.HasWindowsModifier
+                ? "Use only Ctrl, Alt, or Shift as a modifier."
+                : Hotkey.GetAssignmentError(key.Key, key.Modifier);
+            if (error == null && _hotkeyDraft.FindConflict(edited, key.Key, key.Modifier) != null)
+            {
+                error = "That shortcut is already assigned to another action.";
+            }
+
+            if (error != null)
+            {
+                await ShowMessage("Shortcut unavailable", error, null);
+                return null;
+            }
+
+            return (key.Key, key.Modifier);
         }
-
-        _keyboardWaiting = true;
-        var task = _winookService.GetNextKeyAsync();
-        await ShowProgress("Waiting input for...", description, task);
-
-        var key = await task;
-        _keyboardWaiting = false;
-
-        return key;
-    }
-
-    /// <summary>
-    /// Opens the characters.
-    /// </summary>
-    public void OpenCharacters()
-    {
-        CharacterManager = new CharacterManagerViewModel(ShowMessage);
-        IsCharacterOpen = true;
+        catch (OperationCanceledException) when (capture.IsCancellationRequested)
+        {
+            return null;
+        }
+        finally
+        {
+            _hotkeyCapture = null;
+        }
     }
 
     /// <summary>
@@ -1354,7 +1301,7 @@ public class SettingsViewModel : Screen
     /// </summary>
     public async Task Update()
     {
-        await ShowProgress("Hold on", "Updating...", _updateManager.Update());
+        await ShowProgress("Hold on", "Updating...", () => _updateManager.Update());
     }
 
     /// <summary>
@@ -1397,21 +1344,40 @@ public class SettingsViewModel : Screen
         MapEnabled = true;
         DashboardEnabled = true;
         _settingService.ConnectedToPatreon = true;
-        await SaveSettings();
+        await SaveSettingsAsync(saveHotkeys: false);
         NotifyOfPropertyChange(() => NotConnected);
     }
 
     /// <summary>
     /// Saves the settings.
     /// </summary>
-    public async Task SaveSettings()
+    public Task SaveSettings() => SaveSettingsAsync(saveHotkeys: true);
+
+    private async Task SaveSettingsAsync(bool saveHotkeys)
     {
-        await ShowProgress("Hold on", "Saving setings...", () =>
+        var draft = _hotkeyDraft;
+        try
         {
-            _settingService.Save();
-            _hotkeyService.Save();
-        });
-        Modified = false;
+            await ShowProgress("Hold on", "Saving settings...", () => Task.Run(() =>
+            {
+                _settingService.Save();
+                if (saveHotkeys)
+                {
+                    _hotkeyService.Save(draft);
+                }
+            }));
+            if (saveHotkeys)
+            {
+                _hotkeyDraftModified = false;
+            }
+
+            Modified = _hotkeyDraftModified;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Warn(ex, "Could not save settings.");
+            await ShowMessage("Settings could not be saved", "Your pending changes are still available. Try saving again.", null);
+        }
     }
 
     /// <summary>
@@ -1466,9 +1432,12 @@ public class SettingsViewModel : Screen
         _soundPreview.Stop();
         if (close)
         {
+            _hotkeyCapture?.Cancel();
+            _activated = false;
+            SetupHotkeys();
+            Refresh();
             _settingService.Save();
             OnClose?.Invoke(this, EventArgs.Empty);
-            _activated = false;
             SelectedTab = SettingsTab.Message;
             Modified = false;
         }
@@ -1525,16 +1494,6 @@ public class SettingsViewModel : Screen
         await base.OnActivatedAsync(token);
     }
 
-    /// <summary>
-    /// Converts the key code.
-    /// </summary>
-    /// <param name="keyCode">The key code.</param>
-    /// <returns>The key value.</returns>
-    private static string ConvertKeyCode(KeyCode keyCode)
-    {
-        return keyCode.ToString();
-    }
-
     private static int ToPercent(double value)
     {
         return (int)Math.Round(value * 100);
@@ -1556,10 +1515,8 @@ public class SettingsViewModel : Screen
         {
             nameof(PushProviderViewModel),
             nameof(SelectedPushProvider),
-            nameof(IsCharacterOpen),
             nameof(IsPushBulletOpen),
             nameof(Modified),
-            nameof(CharacterManager),
             nameof(SelectedTab),
             nameof(IsActive),
             nameof(NeedsUpdate),
@@ -1572,35 +1529,31 @@ public class SettingsViewModel : Screen
     /// </summary>
     private void SetupHotkeys()
     {
-        MainHotkey = new HotkeyViewModel("Invite & Trade", _hotkeyService.Main, GetNextKeyCode);
-        OpenWikiHotkey = new HotkeyViewModel("Poe Ninja", _hotkeyService.OpenWiki, GetNextKeyCode);
-
-        KingsmarchHotkey = new HotkeyViewModel("Kingsmarch", _hotkeyService.JoinKingsmarch, GetNextKeyCode);
-        PoeTradeHotkey = new HotkeyViewModel("Poe Trade", _hotkeyService.PoeTrade, GetNextKeyCode);
-        HideoutHotkey = new HotkeyViewModel("Hideout", _hotkeyService.JoinHideout, GetNextKeyCode);
-
-        MonsterRemainingHotkey = new HotkeyViewModel("Remaining Monster", _hotkeyService.RemainingMonster, GetNextKeyCode);
-        SearchItemHotkey = new HotkeyViewModel("Item Highlight", _hotkeyService.SearchItem, GetNextKeyCode);
+        _hotkeyDraft = _hotkeyService.CreateDraft();
+        _hotkeyDraftModified = false;
+        var draft = _hotkeyDraft;
+        MainHotkey = CreateHotkeyEditor("Invite & Trade", draft.Main);
+        BuildViewHotkey = CreateHotkeyEditor("Build View", draft.BuildView);
+        OpenWikiHotkey = CreateHotkeyEditor("Poe Ninja", draft.OpenWiki);
+        KingsmarchHotkey = CreateHotkeyEditor("Kingsmarch", draft.JoinKingsmarch);
+        PoeTradeHotkey = CreateHotkeyEditor("Poe Trade", draft.PoeTrade);
+        HideoutHotkey = CreateHotkeyEditor("Hideout", draft.JoinHideout);
+        MonsterRemainingHotkey = CreateHotkeyEditor("Remaining Monster", draft.RemainingMonster);
+        SearchItemHotkey = CreateHotkeyEditor("Item Highlight", draft.SearchItem);
 
         Hotkeys =
         [
-            new HotkeyViewModel("Whisper", _hotkeyService.Whisper, GetNextKeyCode),
-            new HotkeyViewModel("Busy", _hotkeyService.Busy, GetNextKeyCode),
-            new HotkeyViewModel("Dismiss", _hotkeyService.Dismiss, GetNextKeyCode),
+            CreateHotkeyEditor("Whisper", draft.Whisper),
+            CreateHotkeyEditor("Busy", draft.Busy),
+            CreateHotkeyEditor("Dismiss", draft.Dismiss),
         ];
+    }
 
-        foreach (var hotkey in Hotkeys)
-        {
-            hotkey.PropertyChanged += Hotkey_PropertyChanged;
-        }
-
-        MainHotkey.PropertyChanged += Hotkey_PropertyChanged;
-        OpenWikiHotkey.PropertyChanged += Hotkey_PropertyChanged;
-        MonsterRemainingHotkey.PropertyChanged += Hotkey_PropertyChanged;
-        SearchItemHotkey.PropertyChanged += Hotkey_PropertyChanged;
-        KingsmarchHotkey.PropertyChanged += Hotkey_PropertyChanged;
-        HideoutHotkey.PropertyChanged += Hotkey_PropertyChanged;
-        PoeTradeHotkey.PropertyChanged += Hotkey_PropertyChanged;
+    private HotkeyViewModel CreateHotkeyEditor(string name, Hotkey hotkey)
+    {
+        var editor = new HotkeyViewModel(name, hotkey, GetNextKeyCode);
+        editor.PropertyChanged += Hotkey_PropertyChanged;
+        return editor;
     }
 
     /// <summary>
@@ -1610,8 +1563,12 @@ public class SettingsViewModel : Screen
     /// <param name="e">The <see cref="System.ComponentModel.PropertyChangedEventArgs"/> instance containing the event data.</param>
     private void Hotkey_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        NotifyOfPropertyChange(() => HasHotkeys);
-        NotifyOfPropertyChange("Dirty");
+        if (e.PropertyName is nameof(HotkeyViewModel.KeyCode) or nameof(HotkeyViewModel.Modifier))
+        {
+            _hotkeyDraftModified = true;
+            NotifyOfPropertyChange(() => HasHotkeys);
+            Modified = true;
+        }
     }
 
     /// <summary>
@@ -1671,27 +1628,7 @@ public class SettingsViewModel : Screen
     /// <param name="title">The title.</param>
     /// <param name="message">The message.</param>
     /// <param name="action">The action.</param>
-    private async Task ShowProgress(string title, string message, System.Action action)
-    {
-        var coordinator = DialogCoordinator.Instance;
-        var controller = await coordinator.ShowProgressAsync(this, title, message);
-        controller.SetIndeterminate();
-
-        await Task.Run(() =>
-        {
-            action?.Invoke();
-        });
-
-        await controller.CloseAsync();
-    }
-
-    /// <summary>
-    /// Shows the progress.
-    /// </summary>
-    /// <param name="title">The title.</param>
-    /// <param name="message">The message.</param>
-    /// <param name="task">The task.</param>
-    private async Task ShowProgress(string title, string message, Task task)
+    private async Task ShowProgress(string title, string message, Func<Task> action)
     {
         var coordinator = DialogCoordinator.Instance;
         var controller = await coordinator.ShowProgressAsync(this, title, message);
@@ -1699,7 +1636,7 @@ public class SettingsViewModel : Screen
 
         try
         {
-            await task;
+            await action();
         }
         finally
         {

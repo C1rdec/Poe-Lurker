@@ -21,7 +21,7 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
 
     private readonly Hotkey _hotkey;
     private readonly string _name;
-    private readonly Func<string, Task<(KeyCode Key, Modifiers Modifier)>> _getKey;
+    private readonly Func<Hotkey, string, Task<(KeyCode Key, Modifiers Modifier)?>> _getKey;
 
     #endregion
 
@@ -33,7 +33,7 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
     /// <param name="name">The name.</param>
     /// <param name="hotkey">The hotkey.</param>
     /// <param name="getKey">The get key.</param>
-    public HotkeyViewModel(string name, Hotkey hotkey, Func<string, Task<(KeyCode Key, Modifiers Modifier)>> getKey)
+    public HotkeyViewModel(string name, Hotkey hotkey, Func<Hotkey, string, Task<(KeyCode Key, Modifiers Modifier)?>> getKey)
     {
         _hotkey = hotkey;
         _name = name;
@@ -52,7 +52,7 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
     /// <summary>
     /// Gets a value indicating whether this instance has modifier.
     /// </summary>
-    public bool HasModifier => Modifier != Modifiers.None;
+    public bool HasModifier => HasKeyCode && Modifier != Modifiers.None;
 
     /// <summary>
     /// Gets a value indicating whether this instance has key code.
@@ -71,6 +71,11 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
 
         private set
         {
+            if (_hotkey.Modifier == value)
+            {
+                return;
+            }
+
             _hotkey.Modifier = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(() => HasModifier);
@@ -89,9 +94,15 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
 
         private set
         {
+            if (_hotkey.KeyCode == value)
+            {
+                return;
+            }
+
             _hotkey.KeyCode = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(() => HasKeyCode);
+            NotifyOfPropertyChange(() => HasModifier);
             NotifyOfPropertyChange(() => NotDefined);
         }
     }
@@ -110,15 +121,11 @@ public class HotkeyViewModel : Caliburn.Micro.PropertyChangedBase
     /// </summary>
     public async Task SetKeyCode()
     {
-        var value = await _getKey(NameValue);
-        var code = value.Key;
-        if (code == KeyCode.Escape)
+        if (await _getKey(_hotkey, NameValue) is { } value)
         {
-            return;
+            KeyCode = value.Key;
+            Modifier = value.Modifier;
         }
-
-        KeyCode = code;
-        Modifier = value.Modifier;
     }
 
     /// <summary>

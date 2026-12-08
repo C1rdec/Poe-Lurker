@@ -116,76 +116,6 @@
                                           SelectedValue="{Binding SelectedTab}"
                                           SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
-            <!--<TabItem Width="175" Header="Builds">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition />
-                        <RowDefinition Height="80" />
-                    </Grid.RowDefinitions>
-
-                    <StackPanel Grid.Row="2"
-                                Margin="30,0,0,0"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Orientation="Horizontal">
-                        <Controls:ToggleSwitch Margin="20,0,0,0"
-                                               Header="Build Overlay"
-                                               IsOn="{Binding BuildHelper}" />
-                        <Grid Margin="10,0,0,0" Visibility="{Binding BuildHelper, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <Grid.RowDefinitions>
-                                <RowDefinition />
-                                <RowDefinition />
-                            </Grid.RowDefinitions>
-                            <Label VerticalAlignment="Bottom"
-                                   FontSize="12"
-                                   FontWeight="Bold">
-                                Toggle Key
-                            </Label>
-                            <Button x:Name="SetToggleBuildKeyCode"
-                                    Grid.Row="1"
-                                    Margin="4,0,0,3"
-                                    VerticalAlignment="Center"
-                                    Cursor="Hand"
-                                    Focusable="False"
-                                    Style="{DynamicResource Tag}">
-                                <TextBlock x:Name="ToggleBuildKeyValue"
-                                           FontSize="12"
-                                           Foreground="White" />
-                            </Button>
-                        </Grid>
-                    </StackPanel>
-
-                    <Label Content="Builds" Style="{DynamicResource LabelHeaderStyle}" />
-                    <Button x:Name="OpenCharacters"
-                            Width="45"
-                            Height="45"
-                            Margin="150,0,0,0"
-                            BorderThickness="0"
-                            Cursor="Hand"
-                            Style="{DynamicResource MahApps.Styles.Button.Circle}"
-                            ToolTip="Characters">
-                        <Button.Content>
-                            <local:IconPack Width="25"
-                                            HorizontalAlignment="Center"
-                                            Data="{x:Static local:IconPackData.Group}"
-                                            Foreground="White" />
-                        </Button.Content>
-                    </Button>
-
-                    <ContentControl x:Name="BuildManager"
-                                    Grid.Row="1"
-                                    Grid.RowSpan="2" />
-                    <Controls:Flyout Grid.RowSpan="3"
-                                     Width="622"
-                                     FlowDirection="LeftToRight"
-                                     Header="Characters"
-                                     IsOpen="{Binding IsCharacterOpen}"
-                                     Position="Right">
-                        <ContentControl x:Name="CharacterManager" />
-                    </Controls:Flyout>
-                </Grid>
-            </TabItem>-->
             <TabItem Header="Message" Tag="{x:Static models:SettingsTab.Message}">
                 <views:SettingsMessageView />
             </TabItem>
@@ -489,7 +419,9 @@
                 <Grid Margin="24,10,24,12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
+                        <RowDefinition Height="auto" />
                         <RowDefinition />
+                        <RowDefinition Height="auto" />
                     </Grid.RowDefinitions>
                     <StackPanel>
                         <ContentControl Content="Hotkey" Style="{StaticResource BuildOverlay.PageHeader}" />
@@ -501,7 +433,7 @@
                     <Grid Grid.Row="1" Margin="0,12,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="auto" />
-                            <RowDefinition />
+                            <RowDefinition Height="auto" />
                         </Grid.RowDefinitions>
                         <ContentControl x:Name="MainHotkey"
                                         Margin="4,0"
@@ -524,8 +456,15 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </Grid>
+                    <ContentControl x:Name="BuildViewHotkey"
+                                    Grid.Row="2"
+                                    Width="176"
+                                    Margin="4,14,4,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Focusable="False" />
                     <Button x:Name="ResetHotkeys"
-                            Grid.Row="1"
+                            Grid.Row="3"
                             Margin="0,0,4,0"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Bottom"

@@ -20,6 +20,7 @@ using Microsoft.Extensions.Logging;
 using PoeLurker.Core;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Events;
 using PoeLurker.Patreon.Models;
@@ -495,6 +496,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
             ShowViewModel(_lifeBulbOverlay);
             ShowViewModel(_manaBulbOverlay);
+            _session.Keyboard.InstallHandlers();
         });
     }
 
@@ -503,9 +505,18 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    private void KeyboardLurker_BuildToggled(object sender, EventArgs e)
+    private void KeyboardLurker_BuildToggled(object sender, Hotkey hotkey)
     {
-        ToggleBuildHelper();
+        _ = ObserveAsync(Execute.OnUIThreadAsync(() =>
+        {
+            if (!_closing && _session?.Keyboard is { } keyboard && keyboard == sender &&
+                keyboard.IsCurrentBuildHotkey(hotkey) && _session.Docking.IsWindowInForeground)
+            {
+                ToggleBuildHelper();
+            }
+
+            return Task.CompletedTask;
+        }), "toggle Build View");
     }
 
     /// <summary>
@@ -513,7 +524,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// </summary>
     private void ToggleBuildHelper()
     {
-        _buildViewModel.IsOpen = !_buildViewModel.IsOpen;
+        if (_buildViewModel is { IsActive: true } buildView)
+        {
+            buildView.IsOpen = !buildView.IsOpen;
+        }
     }
 
     /// <summary>
@@ -572,6 +586,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
     private void CleanUp()
     {
+        _buildViewModel = null;
         if (_session != null)
         {
             _session.Client.AdminRequested -= CurrentLurker_AdminRequested;
