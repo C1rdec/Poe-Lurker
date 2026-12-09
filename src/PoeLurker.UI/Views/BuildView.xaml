@@ -35,7 +35,8 @@
             </Style>
         </ResourceDictionary>
     </Window.Resources>
-    <Controls:Flyout FlowDirection="LeftToRight"
+    <Controls:Flyout AllowFocusElement="False"
+                     FlowDirection="LeftToRight"
                      IsOpen="{Binding IsOpen}"
                      Position="Right"
                      Background="Transparent"

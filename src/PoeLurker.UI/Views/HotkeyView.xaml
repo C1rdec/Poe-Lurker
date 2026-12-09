@@ -68,14 +68,15 @@
                            Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
                     ➞
                 </TextBlock>
-                <Border MinWidth="54"
+                <Button MinWidth="54"
                         Height="32"
+                        MinHeight="32"
                         Padding="8,0"
-                        Background="{DynamicResource BuildOverlay.Brushes.Fill}"
-                        BorderBrush="#E0BD84"
-                        BorderThickness="1"
-                        CornerRadius="4"
-                        Focusable="False"
+                        AutomationProperties.Name="Change shortcut"
+                        cal:Message.Attach="[Event Click] = [Action SetKeyCode]"
+                        Focusable="True"
+                        Style="{DynamicResource BuildOverlay.BevelButton}"
+                        ToolTip="Change shortcut"
                         Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <TextBlock x:Name="KeyCode"
                                HorizontalAlignment="Center"
@@ -83,17 +84,21 @@
                                FontFamily="pack://application:,,,/Assets/#Fontin"
                                FontSize="14"
                                FontWeight="Bold"
-                               Foreground="#1A1410" />
-                </Border>
+                               Foreground="{DynamicResource BuildOverlay.Brushes.Gold}" />
+                </Button>
             </StackPanel>
             <Button x:Name="SetKeyCode"
                     Grid.Row="1"
                     Width="36"
                     Height="32"
+                    MinHeight="32"
                     Padding="0"
+                    AutomationProperties.Name="Assign shortcut"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
+                    Focusable="True"
                     Style="{DynamicResource BuildOverlay.BevelButton}"
+                    ToolTip="Assign shortcut"
                     Visibility="{Binding NotDefined, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Button.Content>
                     <TextBlock Margin="0,-3,0,0"
@@ -105,15 +110,15 @@
                     </TextBlock>
                 </Button.Content>
             </Button>
-            <Button Grid.RowSpan="2"
+            <Button x:Name="Remove"
+                    Grid.RowSpan="2"
                     Width="24"
                     Height="24"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
-                    cal:Message.Attach="[Event Click] = [Action Remove()]"
+                    AutomationProperties.Name="Clear shortcut"
                     Cursor="Hand"
-                    Focusable="False"
-                    ToolTip="Remove"
+                    ToolTip="Clear shortcut"
                     Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Button.Style>
                     <Style TargetType="Button">

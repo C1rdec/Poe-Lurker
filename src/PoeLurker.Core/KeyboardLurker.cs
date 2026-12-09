@@ -35,11 +35,11 @@ public class KeyboardLurker
     private readonly SettingsService _settingsService;
     private readonly HotkeyService _hotkeyService;
     private readonly PoeKeyboardHelper _keyboardHelper;
+    private readonly object _handlerLock = new();
     private Task _currentHoldTask;
     private bool _disposed;
-    private KeyCode _toggleBuildCode;
+    private HotkeySettings _installedHotkeys;
     private readonly int _processId;
-    private bool _handlersInstalled;
     private bool _disabled;
 
     #endregion
@@ -67,8 +67,8 @@ public class KeyboardLurker
             _itemParser.CheckPledgeStatus();
         }
 
-        _settingsService.OnSave += SettingsService_OnSave;
         _keyboardHook = new KeyboardHook(_processId);
+        _hotkeyService.Saved += HotkeysSaved;
         _ = ObserveAsync(_keyboardHook.InstallAsync());
     }
 
@@ -79,7 +79,7 @@ public class KeyboardLurker
     /// <summary>
     /// Occurs when [build toggled].
     /// </summary>
-    public event EventHandler BuildToggled;
+    public event EventHandler<Hotkey> BuildToggled;
 
     /// <summary>
     /// Occurs when [invite pressed].
@@ -124,14 +124,16 @@ public class KeyboardLurker
 
     #region Methods
 
-    /// <summary>
-    /// Toggles the build.
-    /// </summary>
-    /// <param name="sender">The sender.</param>
-    /// <param name="e">The <see cref="KeyboardMessageEventArgs"/> instance containing the event data.</param>
-    public void ToggleBuild(object sender, KeyboardMessageEventArgs e)
+    public bool IsCurrentBuildHotkey(Hotkey hotkey) => ReferenceEquals(Volatile.Read(ref _installedHotkeys)?.BuildView, hotkey);
+
+    private void ToggleBuild(Hotkey hotkey)
     {
-        BuildToggled?.Invoke(this, EventArgs.Empty);
+        if (IsCurrentBuildHotkey(hotkey) &&
+            Native.GetWindowThreadProcessId(Native.GetForegroundWindow(), out var foregroundProcess) != 0 &&
+            foregroundProcess == _processId)
+        {
+            BuildToggled?.Invoke(this, hotkey);
+        }
     }
 
     /// <summary>
@@ -145,16 +147,24 @@ public class KeyboardLurker
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (!_disposed)
+        lock (_handlerLock)
         {
-            if (disposing)
+            if (_disposed)
             {
-                _settingsService.OnSave -= SettingsService_OnSave;
-                UninstallHandlers();
-                WinookHelper.ReleaseHook(_keyboardHook);
+                return;
             }
 
             _disposed = true;
+            if (disposing)
+            {
+                _hotkeyService.Saved -= HotkeysSaved;
+                UninstallHandlers();
+            }
+        }
+
+        if (disposing)
+        {
+            WinookHelper.ReleaseHook(_keyboardHook);
         }
     }
 
@@ -219,15 +229,16 @@ public class KeyboardLurker
         }
     }
 
-    /// <summary>
-    /// Handles the OnSave event of the SettingsService control.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    private void SettingsService_OnSave(object sender, EventArgs e)
+    private void HotkeysSaved(object sender, EventArgs e)
     {
-        UninstallHandlers();
-        InstallHandlers();
+        lock (_handlerLock)
+        {
+            if (_installedHotkeys != null)
+            {
+                UninstallHandlers();
+                InstallHandlers();
+            }
+        }
     }
 
     /// <summary>
@@ -235,32 +246,30 @@ public class KeyboardLurker
     /// </summary>
     public void InstallHandlers()
     {
-        if (_disposed || _handlersInstalled)
+        lock (_handlerLock)
         {
-            return;
+            if (_disposed || _installedHotkeys != null)
+            {
+                return;
+            }
+
+            var hotkeys = _hotkeyService.CreateDraft();
+            _keyboardHook.MessageReceived += KeyboardHook_MessageReceived;
+            _keyboardHook.AddHandler(KeyCode.Delete, DeleteItem);
+
+            hotkeys.Main.Install(_keyboardHook, e => _ = ObserveAsync(MainActionToggled(e)), true);
+            hotkeys.Whisper.Install(_keyboardHook, e => HandleKeyboardMessage(e, WhisperPressed));
+            hotkeys.Busy.Install(_keyboardHook, e => HandleKeyboardMessage(e, BusyPressed));
+            hotkeys.Dismiss.Install(_keyboardHook, e => HandleKeyboardMessage(e, DismissPressed));
+            hotkeys.OpenWiki.Install(_keyboardHook, e => HandleKeyboardMessage(e, OpenWikiPressed));
+            hotkeys.JoinKingsmarch.Install(_keyboardHook, e => HandleKeyboardMessage(e, JoinKingsmarch));
+            hotkeys.JoinHideout.Install(_keyboardHook, e => HandleKeyboardMessage(e, JoinHideout));
+            hotkeys.RemainingMonster.Install(_keyboardHook, e => HandleKeyboardMessage(e, RemainingMonsters));
+            hotkeys.SearchItem.Install(_keyboardHook, ignored => _ = ObserveAsync(SearchItem()));
+            hotkeys.PoeTrade.Install(_keyboardHook, ignored => _ = ObserveAsync(OpenPoeTrade()));
+            hotkeys.BuildView.Install(_keyboardHook, ignored => ToggleBuild(hotkeys.BuildView));
+            Volatile.Write(ref _installedHotkeys, hotkeys);
         }
-
-        _handlersInstalled = true;
-        if (_settingsService.BuildHelper)
-        {
-            _toggleBuildCode = _hotkeyService.ToggleBuild;
-            _keyboardHook.AddHandler(_toggleBuildCode, ToggleBuild);
-        }
-
-        _keyboardHook.MessageReceived += KeyboardHook_MessageReceived;
-        _keyboardHook.AddHandler(KeyCode.Delete, DeleteItem);
-
-        // Hotkeys
-        _hotkeyService.Main.Install(_keyboardHook, e => _ = ObserveAsync(MainActionToggled(e)), true);
-        _hotkeyService.Whisper.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, WhisperPressed));
-        _hotkeyService.Busy.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, BusyPressed));
-        _hotkeyService.Dismiss.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, DismissPressed));
-        _hotkeyService.OpenWiki.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, OpenWikiPressed));
-        _hotkeyService.JoinKingsmarch.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, JoinKingsmarch));
-        _hotkeyService.JoinHideout.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, JoinHideout));
-        _hotkeyService.RemainingMonster.Install(_keyboardHook, (e) => HandleKeyboardMessage(e, RemainingMonsters));
-        _hotkeyService.SearchItem.Install(_keyboardHook, ignored => _ = ObserveAsync(SearchItem()));
-        _hotkeyService.PoeTrade.Install(_keyboardHook, ignored => _ = ObserveAsync(OpenPoeTrade()));
     }
 
     private static async Task ObserveAsync(Task task)
@@ -301,25 +310,26 @@ public class KeyboardLurker
     /// </summary>
     private void UninstallHandlers()
     {
-        if (!_handlersInstalled)
+        var hotkeys = Interlocked.Exchange(ref _installedHotkeys, null);
+        if (hotkeys == null)
         {
             return;
         }
 
-        _handlersInstalled = false;
         _keyboardHook.MessageReceived -= KeyboardHook_MessageReceived;
-        _keyboardHook.RemoveAllHandlers();
+        _keyboardHook.RemoveHandler(KeyCode.Delete, Modifiers.None, KeyDirection.Up, DeleteItem);
 
-        _hotkeyService.Main.Uninstall();
-        _hotkeyService.Whisper.Uninstall();
-        _hotkeyService.SearchItem.Uninstall();
-        _hotkeyService.PoeTrade.Uninstall();
-        _hotkeyService.Busy.Uninstall();
-        _hotkeyService.Dismiss.Uninstall();
-        _hotkeyService.OpenWiki.Uninstall();
-        _hotkeyService.RemainingMonster.Uninstall();
-        _hotkeyService.JoinKingsmarch.Uninstall();
-        _hotkeyService.JoinHideout.Uninstall();
+        hotkeys.BuildView.Uninstall();
+        hotkeys.Main.Uninstall();
+        hotkeys.Whisper.Uninstall();
+        hotkeys.SearchItem.Uninstall();
+        hotkeys.PoeTrade.Uninstall();
+        hotkeys.Busy.Uninstall();
+        hotkeys.Dismiss.Uninstall();
+        hotkeys.OpenWiki.Uninstall();
+        hotkeys.RemainingMonster.Uninstall();
+        hotkeys.JoinKingsmarch.Uninstall();
+        hotkeys.JoinHideout.Uninstall();
     }
 
     /// <summary>

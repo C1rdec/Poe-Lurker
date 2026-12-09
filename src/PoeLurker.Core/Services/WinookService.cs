@@ -1,58 +1,68 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
+using PoeLurker.Core.Models;
 using Winook;
 
 namespace PoeLurker.Core.Services;
 
 public class WinookService
 {
-    #region Fields
-
     private KeyboardHook _hook;
-
-    #endregion
-
-    #region Methods
 
     public Task InstallAsync()
     {
-        var process = Process.GetCurrentProcess();
+        using var process = Process.GetCurrentProcess();
         _hook = new KeyboardHook(process.Id);
-
         return _hook.InstallAsync();
     }
 
-    public Task<(KeyCode Key, Modifiers Modifier)> GetNextKeyAsync()
+    public async Task<(KeyCode Key, Modifiers Modifier, bool HasWindowsModifier)> GetNextKeyAsync(CancellationToken cancellationToken)
     {
-        var taskCompletionSource = new TaskCompletionSource<(KeyCode key, Modifiers modifier)>();
+        var hook = _hook ?? throw new InvalidOperationException("The settings keyboard hook is unavailable.");
+        var completion = new TaskCompletionSource<(KeyCode, Modifiers, bool)>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var pressedKey = KeyCode.None;
+        var pressedModifiers = Modifiers.None;
+        var windowsKeyDown = false;
+        var hasWindowsModifier = false;
 
-        void handler(object s, KeyboardMessageEventArgs e)
+        void Handler(object sender, KeyboardMessageEventArgs e)
         {
-            if (e.Direction == KeyDirection.Up)
+            var key = (KeyCode)e.KeyValue;
+            if (key is KeyCode.LWin or KeyCode.RWin)
             {
-                var keyCode = (KeyCode)e.KeyValue;
-                var modifier = Modifiers.None;
-                if (e.Control)
+                windowsKeyDown = e.Direction == KeyDirection.Down;
+            }
+
+            var modifiers = (e.Control ? Modifiers.Control : Modifiers.None)
+                | (e.Alt ? Modifiers.Alt : Modifiers.None)
+                | (e.Shift ? Modifiers.Shift : Modifiers.None);
+
+            if (e.Direction == KeyDirection.Down)
+            {
+                if (pressedKey == KeyCode.None && !Hotkey.IsModifierKey(key))
                 {
-                    modifier = Modifiers.Control;
-                }
-                else if (e.Alt)
-                {
-                    modifier = Modifiers.Alt;
-                }
-                else if (e.Shift)
-                {
-                    modifier = Modifiers.Shift;
+                    pressedKey = key;
                 }
 
-                _hook.MessageReceived -= handler;
-                taskCompletionSource.SetResult((keyCode, modifier));
+                if (pressedKey != KeyCode.None)
+                {
+                    pressedModifiers |= modifiers;
+                    hasWindowsModifier |= windowsKeyDown;
+                }
+            }
+            else if (key == KeyCode.Escape || pressedKey == KeyCode.None || key == pressedKey)
+            {
+                completion.TrySetResult((key, pressedModifiers | modifiers, hasWindowsModifier || windowsKeyDown));
             }
         }
 
-        _hook.MessageReceived += handler;
-
-        return taskCompletionSource.Task;
+        hook.MessageReceived += Handler;
+        try
+        {
+            return await completion.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            hook.MessageReceived -= Handler;
+        }
     }
-
-    #endregion
 }

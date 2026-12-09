@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------
+//-----------------------------------------------------------------------
 // <copyright file="HotkeyService.cs" company="Wohs Inc.">
 //     Copyright © Wohs Inc.
 // </copyright>
@@ -10,232 +10,69 @@ using PoeLurker.Core.Models;
 using Winook;
 
 /// <summary>
-/// Represents Hotkey service.
+/// Persists application-wide hotkeys and provides independent copies for editing and registration.
 /// </summary>
-/// <seealso cref="PoeLurker.Core.Services.ServiceBase" />
 public class HotkeyService
 {
-    #region Fields
+    private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+    private readonly object _saveLock = new();
+    private readonly HotkeySettingsFile _file;
+    private HotkeySettings _saved;
 
-    private readonly HotkeySettingsFile _settings;
-
-    #endregion
-
-    #region Constructors
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="HotkeyService"/> class.
-    /// </summary>
-    public HotkeyService()
+    public HotkeyService(SettingsService settings)
+        : this(LoadFile(), settings.BuildHelper)
     {
-        _settings = new HotkeySettingsFile();
-        _settings.Initialize();
     }
 
-    #endregion
-
-    #region Properties
-
-    /// <summary>
-    /// Gets or sets the toggle build.
-    /// </summary>
-    public KeyCode ToggleBuild
+    internal HotkeyService(HotkeySettingsFile file, bool buildHelper)
     {
-        get
+        _file = file;
+        var settings = file.Entity;
+        _saved = settings.Copy();
+        if (settings.HasBuildViewEntry)
         {
-            return _settings.Entity.ToggleBuild;
+            return;
         }
 
-        set
+        var legacyKey = settings.ToggleBuild;
+        if (buildHelper && Hotkey.GetAssignmentError(legacyKey, Modifiers.None) == null &&
+            settings.FindConflict(null, legacyKey, Modifiers.None) == null)
         {
-            _settings.Entity.ToggleBuild = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the main.
-    /// </summary>
-    public Hotkey Main
-    {
-        get
-        {
-            return _settings.Entity.Main;
+            _saved.BuildView.KeyCode = legacyKey;
         }
 
-        set
+        try
         {
-            _settings.Entity.Main = value;
+            _file.SaveSettings(_saved);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Warn(ex, "Could not save the Build View hotkey migration.");
         }
     }
 
-    /// <summary>
-    /// Gets or sets the open wiki.
-    /// </summary>
-    public Hotkey OpenWiki
+    public event EventHandler Saved;
+
+    public HotkeySettings CreateDraft() => Volatile.Read(ref _saved).Copy();
+
+    internal Hotkey OpenWiki => Volatile.Read(ref _saved).OpenWiki;
+
+    public void Save(HotkeySettings draft)
     {
-        get
+        var updated = draft.Copy();
+        lock (_saveLock)
         {
-            return _settings.Entity.OpenWiki;
+            _file.SaveSettings(updated);
+            Volatile.Write(ref _saved, updated);
         }
 
-        set
-        {
-            _settings.Entity.OpenWiki = value;
-        }
+        Saved?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>
-    /// Gets or sets the join guild hideout.
-    /// </summary>
-    public Hotkey JoinKingsmarch
+    private static HotkeySettingsFile LoadFile()
     {
-        get
-        {
-            return _settings.Entity.JoinKingsmarch;
-        }
-
-        set
-        {
-            _settings.Entity.JoinKingsmarch = value;
-        }
+        var file = new HotkeySettingsFile();
+        file.Initialize();
+        return file;
     }
-
-    /// <summary>
-    /// Gets or sets the join hideout.
-    /// </summary>
-    public Hotkey JoinHideout
-    {
-        get
-        {
-            return _settings.Entity.JoinHideout;
-        }
-
-        set
-        {
-            _settings.Entity.JoinHideout = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the search item.
-    /// </summary>
-    public Hotkey SearchItem
-    {
-        get
-        {
-            return _settings.Entity.SearchItem;
-        }
-
-        set
-        {
-            _settings.Entity.SearchItem = value;
-        }
-    }
-
-    public Hotkey PoeTrade
-    {
-        get
-        {
-            return _settings.Entity.PoeTrade;
-        }
-
-        set
-        {
-            _settings.Entity.PoeTrade = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the search item.
-    /// </summary>
-    public Hotkey RemainingMonster
-    {
-        get
-        {
-            return _settings.Entity.RemainingMonster;
-        }
-
-        set
-        {
-            _settings.Entity.RemainingMonster = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the busy.
-    /// </summary>
-    public Hotkey Busy
-    {
-        get
-        {
-            return _settings.Entity.Busy;
-        }
-
-        set
-        {
-            _settings.Entity.Busy = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the whisper.
-    /// </summary>
-    public Hotkey Whisper
-    {
-        get
-        {
-            return _settings.Entity.Whisper;
-        }
-
-        set
-        {
-            _settings.Entity.Whisper = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the dismiss.
-    /// </summary>
-    public Hotkey Dismiss
-    {
-        get
-        {
-            return _settings.Entity.Dismiss;
-        }
-
-        set
-        {
-            _settings.Entity.Dismiss = value;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the still interested.
-    /// </summary>
-    public Hotkey StillInterested
-    {
-        get
-        {
-            return _settings.Entity.StillInterested;
-        }
-
-        set
-        {
-            _settings.Entity.StillInterested = value;
-        }
-    }
-
-    #endregion
-
-    #region Methods
-
-    /// <summary>
-    /// Saves the specified raise event.
-    /// </summary>
-    public void Save()
-    {
-        _settings.Save();
-    }
-
-    #endregion
 }

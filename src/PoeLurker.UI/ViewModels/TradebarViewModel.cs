@@ -640,8 +640,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         _keyboardLurker.BusyPressed += KeyboardLurker_BusyPressed;
         _keyboardLurker.DismissPressed += KeyboardLurker_DismissPressed;
 
-        _keyboardLurker.InstallHandlers();
-
         _clientLurker.IncomingOffer += Lurker_IncomingOffer;
         _clientLurker.TradeAccepted += Lurker_TradeAccepted;
         _clientLurker.PlayerJoined += Lurker_PlayerJoined;
