@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
@@ -44,7 +43,6 @@ public class SettingsViewModel : Screen
     private static readonly string PoweredThankYou = "Thanks (This trade was powered by Poe Lurker)";
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly string LottieFileName = "LurckerIconSettings.json";
-    private readonly KeyboardHelper _keyboardHelper;
     private readonly SettingsService _settingService;
     private readonly HotkeyService _hotkeyService;
     private bool _modified;
@@ -52,15 +50,13 @@ public class SettingsViewModel : Screen
     private bool _needsUpdate;
     private bool _pledging;
     private bool _activated;
-    private SettingsTab _selectedTab;
-    private int _alertVolume;
+    private SettingsTab _selectedTab = SettingsTab.Audio;
     private int _itemAlertVolume;
     private int _joinHideoutVolume;
     private readonly PoeLurkerPatreonService _currentPatreonService;
     private readonly SoundService _soundService;
     private readonly SoundPreview _soundPreview = new();
     private readonly PoeLurkerUpdateManager _updateManager;
-    private bool _hasCustomTradeSound;
     private bool _hasCustomItemSound;
     private bool _isPushBulletOpen;
     private PushProviderViewModel _selectedPushprovider;
@@ -79,14 +75,12 @@ public class SettingsViewModel : Screen
     /// Initializes a new instance of the <see cref="SettingsViewModel" /> class.
     /// </summary>
     /// <param name="windowManager">The window manager.</param>
-    /// <param name="keyboardHelper">The keyboard helper.</param>
     /// <param name="settingsService">The settings service.</param>
     /// <param name="hotkeyService">The key code service.</param>
     /// <param name="soundService">The sound service.</param>
     /// <param name="pushBulletService">
     /// <param name="pushHoverService">The pushHover service.</param>
     public SettingsViewModel(
-        KeyboardHelper keyboardHelper,
         SettingsService settingsService,
         SoundService soundService,
         HotkeyService hotkeyService,
@@ -99,7 +93,6 @@ public class SettingsViewModel : Screen
         _currentPatreonService = patreonService;
         _updateManager = updateManager;
         _winookService = winookService;
-        _keyboardHelper = keyboardHelper;
         _settingService = settingsService;
         _hotkeyService = hotkeyService;
         _soundService = soundService;
@@ -133,7 +126,7 @@ public class SettingsViewModel : Screen
     /// <summary>
     /// Gets a value indicating whether HasHotkeys.
     /// </summary>
-    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || MainHotkey.HasKeyCode || Hotkeys.Any(h => h.HasKeyCode);
+    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || HideoutHotkey.HasKeyCode || KingsmarchHotkey.HasKeyCode;
 
     /// <summary>
     /// Gets the version.
@@ -170,44 +163,17 @@ public class SettingsViewModel : Screen
     /// </summary>
     public PropertyChangedBase PushProviderViewModel => SelectedPushProvider.GetViewModel();
 
-    /// <summary>
-    /// Gets or sets the main hot key.
-    /// </summary>
-    public HotkeyViewModel MainHotkey { get; set; }
-
     public HotkeyViewModel BuildViewHotkey { get; private set; }
-
-    /// <summary>
-    /// Gets or sets the main hot key.
-    /// </summary>
-    public HotkeyViewModel OpenWikiHotkey { get; set; }
 
     /// <summary>
     /// Gets or sets the main hot key.
     /// </summary>
     public HotkeyViewModel KingsmarchHotkey { get; set; }
 
-    public HotkeyViewModel PoeTradeHotkey { get; set; }
-
     /// <summary>
     /// Gets or sets the main hot key.
     /// </summary>
     public HotkeyViewModel HideoutHotkey { get; set; }
-
-    /// <summary>
-    /// Gets or sets the main hot key.
-    /// </summary>
-    public HotkeyViewModel MonsterRemainingHotkey { get; set; }
-
-    /// <summary>
-    /// Gets or sets the search hot key.
-    /// </summary>
-    public HotkeyViewModel SearchItemHotkey { get; set; }
-
-    /// <summary>
-    /// Gets or sets the hotkeys.
-    /// </summary>
-    public ObservableCollection<HotkeyViewModel> Hotkeys { get; set; }
 
     /// <summary>
     /// Gets or sets the PushProviders.
@@ -227,23 +193,6 @@ public class SettingsViewModel : Screen
         set
         {
             _isPushBulletOpen = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether this instance has custom trade sound.
-    /// </summary>
-    public bool HasCustomTradeSound
-    {
-        get
-        {
-            return _hasCustomTradeSound;
-        }
-
-        set
-        {
-            _hasCustomTradeSound = value;
             NotifyOfPropertyChange();
         }
     }
@@ -356,23 +305,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Gets or sets the delay to close outgoing trades.
-    /// </summary>
-    public double DelayToClose
-    {
-        get
-        {
-            return _settingService.OutgoingDelayToClose;
-        }
-
-        set
-        {
-            _settingService.OutgoingDelayToClose = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
     /// Gets or sets a value indicating whether [show startup animation].
     /// </summary>
     public bool CenteredUI
@@ -458,57 +390,6 @@ public class SettingsViewModel : Screen
     public bool UpToDate => !NeedsUpdate;
 
     /// <summary>
-    /// Gets or sets the busy message.
-    /// </summary>
-    public string BusyMessage
-    {
-        get
-        {
-            return _settingService.BusyMessage;
-        }
-
-        set
-        {
-            _settingService.BusyMessage = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [incoming trade enabled].
-    /// </summary>
-    public bool IncomingTradeEnabled
-    {
-        get
-        {
-            return _settingService.IncomingTradeEnabled;
-        }
-
-        set
-        {
-            _settingService.IncomingTradeEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [outgoing trade enabled].
-    /// </summary>
-    public bool OutgoingTradeEnabled
-    {
-        get
-        {
-            return _settingService.OutgoingTradeEnabled;
-        }
-
-        set
-        {
-            _settingService.OutgoingTradeEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
     /// Gets or sets a value indicating whether [dashboard enabled].
     /// </summary>
     public bool DashboardEnabled
@@ -521,23 +402,6 @@ public class SettingsViewModel : Screen
         set
         {
             _settingService.DashboardEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the sold message.
-    /// </summary>
-    public string SoldMessage
-    {
-        get
-        {
-            return _settingService.SoldMessage;
-        }
-
-        set
-        {
-            _settingService.SoldMessage = value;
             NotifyOfPropertyChange();
         }
     }
@@ -561,40 +425,6 @@ public class SettingsViewModel : Screen
     }
 
     public bool IsThankYouDifferent => !ThankYouMessage.Equals(PoweredThankYou, StringComparison.InvariantCultureIgnoreCase);
-
-    /// <summary>
-    /// Gets or sets the still interested message.
-    /// </summary>
-    public string StillInterestedMessage
-    {
-        get
-        {
-            return _settingService.StillInterestedMessage;
-        }
-
-        set
-        {
-            _settingService.StillInterestedMessage = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [alert enabled].
-    /// </summary>
-    public bool AlertEnabled
-    {
-        get
-        {
-            return _settingService.AlertEnabled;
-        }
-
-        set
-        {
-            _settingService.AlertEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
 
     /// <summary>
     /// Gets or sets a value indicating whether [alert enabled].
@@ -729,57 +559,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [clipboard enabled].
-    /// </summary>
-    public bool ClipboardEnabled
-    {
-        get
-        {
-            return _settingService.ClipboardEnabled;
-        }
-
-        set
-        {
-            _settingService.ClipboardEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [automatic kick enabled].
-    /// </summary>
-    public bool AutoKickEnabled
-    {
-        get
-        {
-            return _settingService.AutoKickEnabled;
-        }
-
-        set
-        {
-            _settingService.AutoKickEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [automatic whisper enabled].
-    /// </summary>
-    public bool AutoWhisperEnabled
-    {
-        get
-        {
-            return _settingService.AutoWhisperEnabled;
-        }
-
-        set
-        {
-            _settingService.AutoWhisperEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>
     public bool DebugEnabled
@@ -792,23 +571,6 @@ public class SettingsViewModel : Screen
         set
         {
             _settingService.DebugEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the alert volume.
-    /// </summary>
-    public int AlertVolume
-    {
-        get
-        {
-            return _alertVolume;
-        }
-
-        set
-        {
-            _alertVolume = value;
             NotifyOfPropertyChange();
         }
     }
@@ -843,40 +605,6 @@ public class SettingsViewModel : Screen
         set
         {
             _joinHideoutVolume = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [tool tip enabled].
-    /// </summary>
-    public bool ToolTipEnabled
-    {
-        get
-        {
-            return _settingService.ToolTipEnabled;
-        }
-
-        set
-        {
-            _settingService.ToolTipEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the tool tip delay.
-    /// </summary>
-    public int ToolTipDelay
-    {
-        get
-        {
-            return _settingService.ToolTipDelay;
-        }
-
-        set
-        {
-            _settingService.ToolTipDelay = value;
             NotifyOfPropertyChange();
         }
     }
@@ -928,23 +656,6 @@ public class SettingsViewModel : Screen
         set
         {
             _settingService.VulkanRenderer = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [sold detection].
-    /// </summary>
-    public bool SoldDetection
-    {
-        get
-        {
-            return _settingService.SoldDetection;
-        }
-
-        set
-        {
-            _settingService.SoldDetection = value;
             NotifyOfPropertyChange();
         }
     }
@@ -1017,23 +728,6 @@ public class SettingsViewModel : Screen
         }
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether [IgnoreAlreadySold].
-    /// </summary>
-    public bool IgnoreAlreadySold
-    {
-        get
-        {
-            return _settingService.IgnoreAlreadySold;
-        }
-
-        set
-        {
-            _settingService.IgnoreAlreadySold = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
     #endregion
 
     #region Methods
@@ -1045,7 +739,7 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Reset all hotkeys.
+    /// Clears the shortcuts on the Hotkey tab.
     /// </summary>
     public async Task ResetHotkeys()
     {
@@ -1055,13 +749,9 @@ public class SettingsViewModel : Screen
             return;
         }
 
-        MainHotkey.Remove();
         BuildViewHotkey.Remove();
-
-        foreach (var hotkey in Hotkeys)
-        {
-            hotkey.Remove();
-        }
+        HideoutHotkey.Remove();
+        KingsmarchHotkey.Remove();
     }
 
     /// <summary>
@@ -1172,50 +862,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Selects the custom sound.
-    /// </summary>
-    public void SelectTradeSound()
-    {
-        if (!HasCustomTradeSound)
-        {
-            try
-            {
-                _soundPreview.Stop();
-
-                AssetService.Delete(SoundService.TradeAlertFileName);
-            }
-            catch
-            {
-                // Sound was playing.
-                HasCustomTradeSound = true;
-            }
-
-            return;
-        }
-
-        var openFileDialog = new OpenFileDialog
-        {
-            Filter = "MP3 files (*.mp3)|*.mp3",
-        };
-
-        if (openFileDialog.ShowDialog() == true)
-        {
-            var fileName = openFileDialog.FileName;
-            if (!File.Exists(fileName))
-            {
-                return;
-            }
-
-            var content = File.ReadAllBytes(fileName);
-            AssetService.Create(SoundService.TradeAlertFileName, content);
-        }
-        else
-        {
-            HasCustomTradeSound = false;
-        }
-    }
-
-    /// <summary>
     /// Select the good item sound.
     /// </summary>
     public void SelectItemSound()
@@ -1271,30 +917,6 @@ public class SettingsViewModel : Screen
 
         return ClipboardService.SetTextAsync(PatreonId);
     }
-
-    /// <summary>
-    /// Inserts the buyer name token.
-    /// </summary>
-    public Task InsertBuyerNameToken()
-        => _keyboardHelper.WriteAsync(TokenHelper.BuyerName);
-
-    /// <summary>
-    /// Inserts the buyer name token.
-    /// </summary>
-    public Task InsertLocationToken()
-        => _keyboardHelper.WriteAsync(TokenHelper.Location);
-
-    /// <summary>
-    /// Inserts the price token.
-    /// </summary>
-    public Task InsertPriceToken()
-        => _keyboardHelper.WriteAsync(TokenHelper.Price);
-
-    /// <summary>
-    /// Inserts the item name token.
-    /// </summary>
-    public Task InsertItemNameToken()
-        => _keyboardHelper.WriteAsync(TokenHelper.ItemName);
 
     /// <summary>
     /// Updates this instance.
@@ -1438,7 +1060,7 @@ public class SettingsViewModel : Screen
             Refresh();
             _settingService.Save();
             OnClose?.Invoke(this, EventArgs.Empty);
-            SelectedTab = SettingsTab.Message;
+            SelectedTab = SettingsTab.Audio;
             Modified = false;
         }
 
@@ -1450,9 +1072,7 @@ public class SettingsViewModel : Screen
     /// </summary>
     protected override async Task OnActivatedAsync(CancellationToken token)
     {
-        HasCustomTradeSound = _soundService.HasCustomTradeAlert();
         HasCustomItemSound = _soundService.HasCustomItemAlert();
-        AlertVolume = (int)(_settingService.AlertVolume * 100);
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
         NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
@@ -1532,21 +1152,9 @@ public class SettingsViewModel : Screen
         _hotkeyDraft = _hotkeyService.CreateDraft();
         _hotkeyDraftModified = false;
         var draft = _hotkeyDraft;
-        MainHotkey = CreateHotkeyEditor("Invite & Trade", draft.Main);
         BuildViewHotkey = CreateHotkeyEditor("Build View", draft.BuildView);
-        OpenWikiHotkey = CreateHotkeyEditor("Poe Ninja", draft.OpenWiki);
         KingsmarchHotkey = CreateHotkeyEditor("Kingsmarch", draft.JoinKingsmarch);
-        PoeTradeHotkey = CreateHotkeyEditor("Poe Trade", draft.PoeTrade);
         HideoutHotkey = CreateHotkeyEditor("Hideout", draft.JoinHideout);
-        MonsterRemainingHotkey = CreateHotkeyEditor("Remaining Monster", draft.RemainingMonster);
-        SearchItemHotkey = CreateHotkeyEditor("Item Highlight", draft.SearchItem);
-
-        Hotkeys =
-        [
-            CreateHotkeyEditor("Whisper", draft.Whisper),
-            CreateHotkeyEditor("Busy", draft.Busy),
-            CreateHotkeyEditor("Dismiss", draft.Dismiss),
-        ];
     }
 
     private HotkeyViewModel CreateHotkeyEditor(string name, Hotkey hotkey)
@@ -1589,18 +1197,7 @@ public class SettingsViewModel : Screen
             Modified = true;
         }
 
-        if (e.PropertyName == nameof(AlertVolume))
-        {
-            _settingService.AlertVolume = (float)AlertVolume / 100;
-
-            if (!_activated)
-            {
-                return;
-            }
-
-            _ = _soundPreview.PlayAsync(() => _soundService.PlayTradeAlert(_settingService.AlertVolume));
-        }
-        else if (e.PropertyName == nameof(ItemAlertVolume))
+        if (e.PropertyName == nameof(ItemAlertVolume))
         {
             _settingService.ItemAlertVolume = (float)ItemAlertVolume / 100;
             if (_activated)

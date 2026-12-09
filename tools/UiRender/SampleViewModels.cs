@@ -99,50 +99,17 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool CanResetItemAlertThresholds => false;
 
-    public bool ToolTipEnabled { get; set; } = true;
-
-    public int ToolTipDelay { get; set; } = 500;
-
     public bool JoinHideoutEnabled { get; set; } = true;
 
     public int JoinHideoutVolume { get; set; } = 40;
-
-    public bool AlertEnabled { get; set; } = true;
-
-    public int AlertVolume { get; set; } = 70;
-
-    public bool HasCustomTradeSound { get; set; } = true;
 
     public bool HasCustomItemSound { get; set; }
 
     public int ItemAlertVolume { get; set; } = 60;
 
-    public string BusyMessage { get; set; } = "I'm busy right now I'll send you a party invite.";
-
-    public string StillInterestedMessage { get; set; } = "Are you still interested in my {ItemName} listed for {Price}?";
-
-    public string SoldMessage { get; set; } = "I'm sorry, my {ItemName} has already been sold.";
-
-    public string ThankYouMessage { get; set; } = string.Empty;
-
     public HotkeySampleViewModel BuildViewHotkey { get; set; } = new("Build View", Modifiers.Control, KeyCode.F8);
 
-    public HotkeySampleViewModel MainHotkey { get; set; } = new("Invite & Trade", Modifiers.None, KeyCode.None);
-
-    public ObservableCollection<HotkeySampleViewModel> Hotkeys { get; set; } =
-    [
-        new("Whisper", Modifiers.None, KeyCode.None),
-        new("Busy", Modifiers.None, KeyCode.None),
-        new("Dismiss", Modifiers.None, KeyCode.None),
-    ];
-
-    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || MainHotkey.HasKeyCode || Hotkeys.Any(h => h.HasKeyCode);
-
-    public bool IncomingTradeEnabled { get; set; } = true;
-
-    public bool OutgoingTradeEnabled { get; set; } = true;
-
-    public double DelayToClose { get; set; } = 120;
+    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || HideoutHotkey.HasKeyCode || KingsmarchHotkey.HasKeyCode;
 
     public bool HideoutEnabled { get; set; } = true;
 
@@ -150,33 +117,15 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool MapEnabled { get; set; } = true;
 
-    public bool AutoWhisperEnabled { get; set; }
-
-    public HotkeySampleViewModel OpenWikiHotkey { get; set; } = new("Poe Ninja", Modifiers.None, KeyCode.None);
-
-    public HotkeySampleViewModel SearchItemHotkey { get; set; } = new("Item Highlight", Modifiers.Control, KeyCode.D);
-
-    public HotkeySampleViewModel MonsterRemainingHotkey { get; set; } = new("Remaining Monster", Modifiers.Control, KeyCode.R);
-
     public HotkeySampleViewModel HideoutHotkey { get; set; } = new("Hideout", Modifiers.None, KeyCode.F5);
 
     public HotkeySampleViewModel KingsmarchHotkey { get; set; } = new("Kingsmarch", Modifiers.None, KeyCode.None);
-
-    public HotkeySampleViewModel PoeTradeHotkey { get; set; } = new("Poe Trade", Modifiers.None, KeyCode.None);
 
     public Color LifebarColor { get; set; } = Color.FromRgb(0xC1, 0x1B, 0x17);
 
     public double TradebarScaling { get; set; } = 1.2;
 
-    public bool ClipboardEnabled { get; set; } = true;
-
-    public bool AutoKickEnabled { get; set; }
-
     public bool ShowReleaseNote { get; set; } = true;
-
-    public bool IgnoreAlreadySold { get; set; }
-
-    public bool SoldDetection { get; set; } = true;
 
     public bool AlwaysVisible { get; set; }
 
@@ -235,6 +184,8 @@ public sealed class HotkeySampleViewModel(string name, Modifiers modifier, KeyCo
 /// </summary>
 public sealed class BuildSampleViewModel : PropertyChangedBase
 {
+    public double ContentScale { get; set; } = 1;
+
     public bool IsOpen { get; set; } = true;
 
     public PlayerSampleViewModel ActivePlayer { get; } = new();

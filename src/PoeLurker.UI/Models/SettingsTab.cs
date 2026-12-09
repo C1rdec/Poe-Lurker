@@ -6,14 +6,9 @@
 public enum SettingsTab
 {
     /// <summary>
-    /// The Message tab.
+    /// The Audio tab.
     /// </summary>
-    Message,
-
-    /// <summary>
-    /// The Notification tab.
-    /// </summary>
-    Notification,
+    Audio,
 
     /// <summary>
     /// The Item Alerts tab.

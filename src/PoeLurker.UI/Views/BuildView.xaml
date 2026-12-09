@@ -46,6 +46,9 @@
         <Controls:Flyout.HeaderTemplate>
             <DataTemplate />
         </Controls:Flyout.HeaderTemplate>
+        <Controls:Flyout.LayoutTransform>
+            <ScaleTransform ScaleX="{Binding ContentScale}" ScaleY="{Binding ContentScale}" />
+        </Controls:Flyout.LayoutTransform>
         <Grid Width="350"
               Height="500"
               Margin="0,-34,0,0">

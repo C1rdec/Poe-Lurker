@@ -30,7 +30,13 @@ public class BuildViewModel : PoeOverlayBase
 {
     #region Fields
 
+    private const double OverlayWidth = 350;
+    private const double OverlayHeight = 500;
+    private const double RightInset = 33;
+    private const double BottomInsetAt1080p = 220;
+
     private readonly HttpClient _httpClient;
+    private double _contentScale = 1;
     private bool _isOpen;
     private bool _isPinned;
     private DateTime _lastBuildRefresh = DateTime.UtcNow;
@@ -154,6 +160,15 @@ public class BuildViewModel : PoeOverlayBase
     #endregion
 
     #region Properties
+
+    /// <summary>
+    /// Gets the scale applied to the overlay content.
+    /// </summary>
+    public double ContentScale
+    {
+        get => _contentScale;
+        private set => Set(ref _contentScale, value);
+    }
 
     /// <summary>
     /// Gets or sets skill trees.
@@ -650,7 +665,7 @@ public class BuildViewModel : PoeOverlayBase
     /// </summary>
     public void NewBuild()
     {
-        _settings.SelectedTab = SettingsTab.Message;
+        _settings.SelectedTab = SettingsTab.Audio;
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
@@ -919,13 +934,31 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="windowInformation">The window information.</param>
     protected override void SetWindowPosition(PoeWindowInformation windowInformation)
     {
-        var value = 220 * windowInformation.Height / 1080;
+        if (windowInformation == null)
+        {
+            return;
+        }
+
+        var bottomInset = BottomInsetAt1080p * windowInformation.Height / DefaultHeight;
+        var availableWidth = windowInformation.Width - RightInset;
+        var availableHeight = windowInformation.Height - bottomInset;
+
         Execute.OnUIThread(() =>
         {
-            View.Height = ApplyAbsoluteScalingY(500);
-            View.Width = ApplyAbsoluteScalingX(350);
-            View.Left = ApplyScalingX(windowInformation.Position.Right - 383);
-            View.Top = ApplyScalingY(windowInformation.Position.Bottom - value - 500);
+            if (View == null || availableWidth <= 0 || availableHeight <= 0)
+            {
+                return;
+            }
+
+            var scale = Math.Min(SettingsService.TradebarScaling, Math.Min(availableWidth / OverlayWidth, availableHeight / OverlayHeight));
+            var width = OverlayWidth * scale;
+            var height = OverlayHeight * scale;
+
+            ContentScale = ApplyAbsoluteScalingX(scale);
+            View.Width = ApplyAbsoluteScalingX(width);
+            View.Height = ApplyAbsoluteScalingY(height);
+            View.Left = ApplyScalingX(windowInformation.Position.Right - RightInset - width);
+            View.Top = ApplyScalingY(windowInformation.Position.Bottom - bottomInset - height);
         });
     }
 

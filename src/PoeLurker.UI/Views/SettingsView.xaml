@@ -8,7 +8,6 @@
                       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                       xmlns:local="clr-namespace:PoeLurker.UI"
                       xmlns:models="clr-namespace:PoeLurker.UI.Models"
-                      xmlns:views="clr-namespace:PoeLurker.UI.Views"
                       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                       Width="800"
                       Height="450"
@@ -45,26 +44,6 @@
                    BasedOn="{StaticResource BuildOverlay.Divider}"
                    TargetType="Rectangle">
                 <Setter Property="VerticalAlignment" Value="Bottom" />
-            </Style>
-            <!--  Used by SettingsMessageView, which resolves them dynamically from this window  -->
-            <Style x:Key="Settings.FieldTextBox"
-                   BasedOn="{StaticResource BuildOverlay.TextBox}"
-                   TargetType="TextBox">
-                <Setter Property="FontSize" Value="14" />
-                <Setter Property="MinHeight" Value="28" />
-                <Setter Property="VerticalContentAlignment" Value="Center" />
-            </Style>
-            <Style x:Key="Settings.FieldLabel"
-                   BasedOn="{StaticResource BuildOverlay.RowLabel}"
-                   TargetType="TextBlock">
-                <Setter Property="Margin" Value="0,8,0,4" />
-            </Style>
-            <Style x:Key="Settings.FieldHint"
-                   BasedOn="{StaticResource BuildOverlay.Hint}"
-                   TargetType="TextBlock">
-                <Setter Property="Margin" Value="6,8,0,4" />
-                <Setter Property="FontSize" Value="13" />
-                <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Bronze}" />
             </Style>
         </ResourceDictionary>
     </Controls:MetroWindow.Resources>
@@ -116,25 +95,20 @@
                                           SelectedValue="{Binding SelectedTab}"
                                           SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
-            <TabItem Header="Message" Tag="{x:Static models:SettingsTab.Message}">
-                <views:SettingsMessageView />
-            </TabItem>
-            <TabItem Header="Notification" Tag="{x:Static models:SettingsTab.Notification}">
+            <TabItem Header="Audio" Tag="{x:Static models:SettingsTab.Audio}">
                 <Grid Margin="24,10,24,12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto" />
                         <RowDefinition Height="auto" />
                         <RowDefinition />
                     </Grid.RowDefinitions>
-                    <ContentControl Content="Notification" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <ContentControl Content="Audio" Style="{StaticResource BuildOverlay.PageHeader}" />
                     <Border Grid.Row="1"
                             Margin="0,14,0,0"
                             Padding="16,2"
                             Style="{StaticResource BuildOverlay.Card}">
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="46" />
-                                <RowDefinition Height="46" />
                                 <RowDefinition Height="46" />
                                 <RowDefinition Height="46" />
                             </Grid.RowDefinitions>
@@ -144,42 +118,12 @@
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
 
-                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Offer ToolTip" />
-                            <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding ToolTipEnabled}" Style="{StaticResource Settings.Switch}" />
-                            <Grid Grid.Column="2" Visibility="{Binding ToolTipEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition />
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition Width="34" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Delay" />
-                                <Slider Grid.Column="1"
-                                        Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                        Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                        AutoToolTipPlacement="TopLeft"
-                                        LargeChange="10"
-                                        Maximum="1000"
-                                        Minimum="0"
-                                        Orientation="Horizontal"
-                                        SmallChange="1"
-                                        Value="{Binding ToolTipDelay}"
-                                        Style="{StaticResource Settings.Slider}" />
-                                <TextBlock Grid.Column="2"
-                                           Style="{StaticResource BuildOverlay.Value}"
-                                           Text="{Binding ToolTipDelay, StringFormat={}{0} ms}" />
-                            </Grid>
-                            <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-
-                            <TextBlock Grid.Row="1"
-                                       Style="{StaticResource BuildOverlay.RowLabel}"
+                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
                                        Text="Join Hideout" />
-                            <Controls:ToggleSwitch Grid.Row="1"
-                                                   Grid.Column="1"
+                            <Controls:ToggleSwitch Grid.Column="1"
                                                    IsOn="{Binding JoinHideoutEnabled}"
                                                    Style="{StaticResource Settings.Switch}" />
-                            <Grid Grid.Row="1"
-                                  Grid.Column="2"
+                            <Grid Grid.Column="2"
                                   Visibility="{Binding JoinHideoutEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="56" />
@@ -203,65 +147,16 @@
                                            Style="{StaticResource BuildOverlay.Value}"
                                            Text="{Binding JoinHideoutVolume, StringFormat={}{0}%}" />
                             </Grid>
-                            <Rectangle Grid.Row="1"
-                                       Grid.ColumnSpan="3"
-                                       Style="{StaticResource RowDivider}" />
+                            <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
 
-                            <TextBlock Grid.Row="2"
-                                       Style="{StaticResource BuildOverlay.RowLabel}"
-                                       Text="Offer Alert" />
-                            <Controls:ToggleSwitch Grid.Row="2"
-                                                   Grid.Column="1"
-                                                   IsOn="{Binding AlertEnabled}"
-                                                   Style="{StaticResource Settings.Switch}" />
-                            <Grid Grid.Row="2"
-                                  Grid.Column="2"
-                                  Visibility="{Binding AlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition />
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition Width="34" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
-                                <Slider Grid.Column="1"
-                                        Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                        Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                        AutoToolTipPlacement="TopLeft"
-                                        LargeChange="10"
-                                        Maximum="100"
-                                        Minimum="0"
-                                        Orientation="Horizontal"
-                                        SmallChange="1"
-                                        Value="{Binding AlertVolume}"
-                                        Style="{StaticResource Settings.Slider}" />
-                                <TextBlock Grid.Column="2"
-                                           Style="{StaticResource BuildOverlay.Value}"
-                                           Text="{Binding AlertVolume, StringFormat={}{0}%}" />
-                                <ToggleButton x:Name="SelectTradeSound"
-                                              Grid.Column="3"
-                                              HorizontalAlignment="Right"
-                                              IsChecked="{Binding HasCustomTradeSound}"
-                                              Style="{StaticResource BuildOverlay.IconToggle}"
-                                              ToolTip="Custom Sound">
-                                    <local:IconPack Width="18"
-                                                    Height="18"
-                                                    Data="{x:Static local:IconPackData.CustomSound}"
-                                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                </ToggleButton>
-                            </Grid>
-                            <Rectangle Grid.Row="2"
-                                       Grid.ColumnSpan="3"
-                                       Style="{StaticResource RowDivider}" />
-
-                            <TextBlock Grid.Row="3"
+                            <TextBlock Grid.Row="1"
                                        Style="{StaticResource BuildOverlay.RowLabel}"
                                        Text="Item Alert" />
-                            <Controls:ToggleSwitch Grid.Row="3"
+                            <Controls:ToggleSwitch Grid.Row="1"
                                                    Grid.Column="1"
                                                    IsOn="{Binding ItemAlertEnabled}"
                                                    Style="{StaticResource Settings.Switch}" />
-                            <Grid Grid.Row="3"
+                            <Grid Grid.Row="1"
                                   Grid.Column="2"
                                   Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <Grid.ColumnDefinitions>
@@ -327,7 +222,7 @@
                                Foreground="#E0A75A"
                                TextWrapping="Wrap"
                                Visibility="{Binding IsItemAlertDisabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Notification tab to hear alerts.
+                        Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Audio tab to hear alerts.
                     </TextBlock>
                     <TextBlock Grid.Row="2"
                                Margin="0,10,0,0"
@@ -416,58 +311,46 @@
                 </Grid>
             </TabItem>
             <TabItem Header="Hotkey" Tag="{x:Static models:SettingsTab.Hotkey}">
-                <Grid Margin="24,10,24,12">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                        <RowDefinition />
-                        <RowDefinition Height="auto" />
-                    </Grid.RowDefinitions>
-                    <StackPanel>
-                        <ContentControl Content="Hotkey" Style="{StaticResource BuildOverlay.PageHeader}" />
-                        <TextBlock Margin="0,6,0,0"
-                                   HorizontalAlignment="Center"
-                                   Style="{StaticResource BuildOverlay.Hint}"
-                                   Text="For the most recent offer." />
-                    </StackPanel>
-                    <Grid Grid.Row="1" Margin="0,12,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                        </Grid.RowDefinitions>
-                        <ContentControl x:Name="MainHotkey"
-                                        Margin="4,0"
+                <StackPanel Margin="24,10,24,12">
+                    <ContentControl Content="Hotkey" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <ContentControl x:Name="BuildViewHotkey" Focusable="False" />
+                        <ContentControl x:Name="HideoutHotkey"
+                                        Grid.Column="2"
                                         Focusable="False" />
-                        <ItemsControl x:Name="Hotkeys"
-                                      Grid.Row="1"
-                                      HorizontalAlignment="Center"
-                                      Focusable="False">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <ContentControl Width="176"
-                                                    Margin="4,8,4,0"
-                                                    cal:View.Model="{Binding}" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <ContentControl x:Name="KingsmarchHotkey"
+                                        Grid.Column="4"
+                                        Focusable="False" />
                     </Grid>
-                    <ContentControl x:Name="BuildViewHotkey"
-                                    Grid.Row="2"
-                                    Width="176"
-                                    Margin="4,14,4,0"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Top"
-                                    Focusable="False" />
+                    <Border Margin="0,10,0,0"
+                            Padding="16,2"
+                            Style="{StaticResource BuildOverlay.Card}">
+                        <Grid Height="38">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="24" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="80" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Hideout overlay" />
+                            <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding HideoutEnabled}" Style="{StaticResource Settings.Switch}" />
+                            <TextBlock Grid.Column="3"
+                                       Style="{StaticResource BuildOverlay.RowLabel}"
+                                       Text="Kingsmarch button" />
+                            <Controls:ToggleSwitch Grid.Column="4" IsOn="{Binding KingsmarchEnabled}" Style="{StaticResource Settings.Switch}" />
+                        </Grid>
+                    </Border>
                     <Button x:Name="ResetHotkeys"
-                            Grid.Row="3"
-                            Margin="0,0,4,0"
+                            Margin="0,10,0,0"
                             HorizontalAlignment="Right"
-                            VerticalAlignment="Bottom"
                             FontFamily="pack://application:,,,/Assets/#Fontin"
                             FontSize="15"
                             MinHeight="30"
@@ -482,148 +365,24 @@
                             <TextBlock VerticalAlignment="Center" Text="Reset" />
                         </StackPanel>
                     </Button>
-                </Grid>
+                </StackPanel>
             </TabItem>
             <TabItem Header="Feature" Tag="{x:Static models:SettingsTab.Feature}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Grid Margin="24,10,24,12">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                            <RowDefinition Height="auto" />
-                        </Grid.RowDefinitions>
-                        <ContentControl Content="Feature" Style="{StaticResource BuildOverlay.PageHeader}" />
-                        <Border Grid.Row="1"
-                                Margin="0,12,0,0"
-                                Padding="16,2"
-                                Style="{StaticResource BuildOverlay.Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="38" />
-                                    <RowDefinition Height="38" />
-                                    <RowDefinition Height="38" />
-                                    <RowDefinition Height="auto" />
-                                </Grid.RowDefinitions>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition />
-                                    <ColumnDefinition Width="80" />
-                                    <ColumnDefinition Width="24" />
-                                    <ColumnDefinition />
-                                    <ColumnDefinition Width="80" />
-                                </Grid.ColumnDefinitions>
-
-                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Incoming Trade" />
-                                <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding IncomingTradeEnabled}" Style="{StaticResource Settings.Switch}" />
-                                <TextBlock Grid.Column="3"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Outgoing Trade" />
-                                <Controls:ToggleSwitch Grid.Column="4" IsOn="{Binding OutgoingTradeEnabled}" Style="{StaticResource Settings.Switch}" />
-                                <Rectangle Grid.ColumnSpan="5" Style="{StaticResource RowDivider}" />
-
-                                <TextBlock Grid.Row="1"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Hideout" />
-                                <Controls:ToggleSwitch Grid.Row="1"
-                                                       Grid.Column="1"
-                                                       IsOn="{Binding HideoutEnabled}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <TextBlock Grid.Row="1"
-                                           Grid.Column="3"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Kingsmarch" />
-                                <Controls:ToggleSwitch Grid.Row="1"
-                                                       Grid.Column="4"
-                                                       IsOn="{Binding KingsmarchEnabled}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <Rectangle Grid.Row="1"
-                                           Grid.ColumnSpan="5"
-                                           Style="{StaticResource RowDivider}" />
-
-                                <TextBlock Grid.Row="2"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Map Lurker" />
-                                <Controls:ToggleSwitch Grid.Row="2"
-                                                       Grid.Column="1"
-                                                       IsOn="{Binding MapEnabled}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <TextBlock Grid.Row="2"
-                                           Grid.Column="3"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Auto Whisper" />
-                                <Controls:ToggleSwitch Grid.Row="2"
-                                                       Grid.Column="4"
-                                                       IsOn="{Binding AutoWhisperEnabled}"
-                                                       Style="{StaticResource Settings.Switch}" />
-
-                                <Grid Grid.Row="3"
-                                      Grid.ColumnSpan="5"
-                                      Height="38"
-                                      Visibility="{Binding OutgoingTradeEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="auto" />
-                                        <ColumnDefinition />
-                                    </Grid.ColumnDefinitions>
-                                    <Rectangle Grid.ColumnSpan="2"
-                                               VerticalAlignment="Top"
-                                               Style="{StaticResource BuildOverlay.Divider}" />
-                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Delay to Close" />
-                                    <Slider Grid.Column="1"
-                                            Margin="16,0,0,0"
-                                            Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                            Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                            AutoToolTipPlacement="BottomRight"
-                                            LargeChange="0.2"
-                                            Maximum="300"
-                                            Minimum="50"
-                                            Orientation="Horizontal"
-                                            SmallChange="0.1"
-                                            Value="{Binding DelayToClose}"
-                                            Style="{StaticResource Settings.Slider}" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-                        <Grid Grid.Row="2" Margin="0,10,0,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition />
-                                <RowDefinition />
-                            </Grid.RowDefinitions>
+                <StackPanel Margin="24,10,24,12">
+                    <ContentControl Content="Feature" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <Border Margin="0,14,0,0"
+                            Padding="16,2"
+                            Style="{StaticResource BuildOverlay.Card}">
+                        <Grid Height="46">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition />
+                                <ColumnDefinition Width="140" />
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
-                            <ContentControl x:Name="OpenWikiHotkey"
-                                            Margin="0,0,3,3"
-                                            Focusable="False" />
-                            <ContentControl x:Name="SearchItemHotkey"
-                                            Grid.Row="0"
-                                            Grid.Column="1"
-                                            Margin="3,0,3,3"
-                                            Focusable="False" />
-                            <ContentControl x:Name="MonsterRemainingHotkey"
-                                            Grid.Row="1"
-                                            Margin="0,3,3,0"
-                                            Focusable="False" />
-
-                            <ContentControl x:Name="HideoutHotkey"
-                                            Grid.Column="2"
-                                            Margin="3,0,0,3"
-                                            Focusable="False" />
-
-                            <ContentControl x:Name="KingsmarchHotkey"
-                                            Grid.Row="1"
-                                            Grid.Column="2"
-                                            Margin="3,3,0,0"
-                                            Focusable="False" />
-
-                            <ContentControl x:Name="PoeTradeHotkey"
-                                            Grid.Row="1"
-                                            Grid.Column="1"
-                                            Margin="3,3,3,0"
-                                            Focusable="False" />
+                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Map Lurker" />
+                            <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding MapEnabled}" Style="{StaticResource Settings.Switch}" />
                         </Grid>
-                    </Grid>
-                </ScrollViewer>
+                    </Border>
+                </StackPanel>
             </TabItem>
             <TabItem Header="Advanced" Tag="{x:Static models:SettingsTab.Advanced}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -691,8 +450,6 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="38" />
                                     <RowDefinition Height="38" />
-                                    <RowDefinition Height="38" />
-                                    <RowDefinition Height="38" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition />
@@ -702,64 +459,26 @@
                                     <ColumnDefinition Width="80" />
                                 </Grid.ColumnDefinitions>
 
-                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Auto Whisper" />
-                                <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding ClipboardEnabled}" Style="{StaticResource Settings.Switch}" />
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Release Note" />
+                                <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding ShowReleaseNote}" Style="{StaticResource Settings.Switch}" />
                                 <TextBlock Grid.Column="3"
                                            Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Auto Kick" />
-                                <Controls:ToggleSwitch Grid.Column="4" IsOn="{Binding AutoKickEnabled}" Style="{StaticResource Settings.Switch}" />
+                                           Text="Always Visible" />
+                                <Controls:ToggleSwitch Grid.Column="4" IsOn="{Binding AlwaysVisible}" Style="{StaticResource Settings.Switch}" />
                                 <Rectangle Grid.ColumnSpan="5" Style="{StaticResource RowDivider}" />
 
                                 <TextBlock Grid.Row="1"
                                            Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Release Note" />
+                                           Text="Debug Mode" />
                                 <Controls:ToggleSwitch Grid.Row="1"
                                                        Grid.Column="1"
-                                                       IsOn="{Binding ShowReleaseNote}"
+                                                       IsOn="{Binding DebugEnabled}"
                                                        Style="{StaticResource Settings.Switch}" />
                                 <TextBlock Grid.Row="1"
                                            Grid.Column="3"
                                            Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Ignore Already Sold" />
-                                <Controls:ToggleSwitch Grid.Row="1"
-                                                       Grid.Column="4"
-                                                       IsOn="{Binding IgnoreAlreadySold}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <Rectangle Grid.Row="1"
-                                           Grid.ColumnSpan="5"
-                                           Style="{StaticResource RowDivider}" />
-
-                                <TextBlock Grid.Row="2"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Detect Sold" />
-                                <Controls:ToggleSwitch Grid.Row="2"
-                                                       Grid.Column="1"
-                                                       IsOn="{Binding SoldDetection}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <TextBlock Grid.Row="2"
-                                           Grid.Column="3"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Always Visible" />
-                                <Controls:ToggleSwitch Grid.Row="2"
-                                                       Grid.Column="4"
-                                                       IsOn="{Binding AlwaysVisible}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <Rectangle Grid.Row="2"
-                                           Grid.ColumnSpan="5"
-                                           Style="{StaticResource RowDivider}" />
-
-                                <TextBlock Grid.Row="3"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Debug Mode" />
-                                <Controls:ToggleSwitch Grid.Row="3"
-                                                       Grid.Column="1"
-                                                       IsOn="{Binding DebugEnabled}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <TextBlock Grid.Row="3"
-                                           Grid.Column="3"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
                                            Text="Centred UI" />
-                                <Controls:ToggleSwitch Grid.Row="3"
+                                <Controls:ToggleSwitch Grid.Row="1"
                                                        Grid.Column="4"
                                                        IsOn="{Binding CenteredUI}"
                                                        Style="{StaticResource Settings.Switch}" />
