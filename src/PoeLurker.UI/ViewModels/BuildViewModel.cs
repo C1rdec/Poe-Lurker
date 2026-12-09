@@ -65,6 +65,7 @@ public class BuildViewModel : PoeOverlayBase
     private bool _isSelectorOpen;
     private string _pendingBuildPath;
     private readonly BuildFileWatcher _buildWatcher;
+    private readonly BuildFileWatcher _plannerConfigWatcher;
 
     #endregion
 
@@ -108,6 +109,7 @@ public class BuildViewModel : PoeOverlayBase
         _eventAggregator = eventAggregator;
         _httpClient = httpClient;
         _buildWatcher = new BuildFileWatcher(RefreshWatchedBuild);
+        _plannerConfigWatcher = new BuildFileWatcher(_ => QueueBackgroundWork(RefreshPlannerSelection));
 
         Skills = [];
         UniqueItems = [];
@@ -775,7 +777,17 @@ public class BuildViewModel : PoeOverlayBase
             _soundService,
             _includeInventorySlots,
             _includePassives,
-            _includeSkills);
+            _includeSkills)
+        {
+            IsBuildPlannerGuideDismissed = BuildDetails?.IsBuildPlannerGuideDismissed ?? false,
+            PlannerBuildSelected = BuildDetails?.PlannerBuildSelected,
+        };
+    }
+
+    private void RefreshPlannerSelection()
+    {
+        var selected = _pathOfBuildingService.IsPlannerBuildSelected();
+        Execute.OnUIThread(() => BuildDetails.PlannerBuildSelected = selected);
     }
 
     private void UpdatePlannerBuild(bool includeInventorySlots, bool includePassives, bool includeSkills)
@@ -858,6 +870,8 @@ public class BuildViewModel : PoeOverlayBase
         _settings.PropertyChanged += Settings_PropertyChanged;
         BuildDetails?.RefreshSupportCard();
         _buildWatcher.Watch(_activePlayer?.BuildPath);
+        _plannerConfigWatcher.Watch(_pathOfBuildingService.PlannerConfigPath, watchForCreation: true);
+        QueueBackgroundWork(RefreshPlannerSelection);
         if (View != null)
         {
             View.Deactivated += View_Deactivated;
@@ -913,6 +927,7 @@ public class BuildViewModel : PoeOverlayBase
         SettingsService.OnSave -= SettingsService_OnSave;
         _settings.PropertyChanged -= Settings_PropertyChanged;
         _buildWatcher.Dispose();
+        _plannerConfigWatcher.Dispose();
         StopSoundPreview(BuildDetails);
 
         if (View != null)

@@ -222,15 +222,30 @@
                            Style="{StaticResource BuildOverlay.Divider}"
                            Visibility="{Binding ItemFilterEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
-                <Grid Grid.Row="2"
-                      Margin="12,0,12,12"
-                      Visibility="{Binding ItemFilterEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <Grid Visibility="{Binding MainFilterViewVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid Grid.Row="2" Margin="12,0,12,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ItemFilterEnabled}" Value="True" />
+                                            <Condition Binding="{Binding MainFilterViewVisible}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0"
@@ -396,21 +411,128 @@
                                 </Ellipse>
                             </Grid>
                         </Button>
-
-                        <!--  OpenLurkerPro bubbles up to BuildViewModel, which hosts this view.  -->
-                        <Button Grid.Row="3"
-                                Margin="0,12,0,0"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Top"
-                                cal:Message.Attach="OpenLurkerPro"
-                                Content="Support on Patreon"
-                                Style="{StaticResource BuildOverlay.SupportCard}"
-                                Tag="Support the project"
-                                Visibility="{Binding ShowSupportCard, Converter={StaticResource BooleanToVisibilityConverter}}" />
-
                     </Grid>
 
-                    <Grid Visibility="{Binding AdditionalFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid Grid.Row="1"
+                          Margin="0,10,0,0"
+                          Visibility="{Binding MainFilterViewVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <!--  OpenLurkerPro bubbles up to BuildViewModel, which hosts this view.  -->
+                        <Button cal:Message.Attach="OpenLurkerPro"
+                                Content="Support on Patreon"
+                                Tag="Support the project">
+                            <Button.Style>
+                                <Style BasedOn="{StaticResource BuildOverlay.SupportCard}" TargetType="Button">
+                                    <Setter Property="Visibility" Value="{Binding ShowSupportCard, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ShowBuildPlannerGuide}" Value="True">
+                                            <Setter Property="Visibility" Value="Hidden" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Button x:Name="DismissBuildPlannerGuide"
+                                Panel.ZIndex="1"
+                                Padding="6"
+                                AutomationProperties.Name="Hide Build Planner guide for this game session"
+                                Cursor="Hand"
+                                Focusable="False"
+                                FontFamily="pack://application:,,,/Assets/#Fontin"
+                                FontWeight="Normal"
+                                ToolTipService.Placement="Bottom"
+                                Visibility="{Binding ShowBuildPlannerGuide, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Button.ToolTip>
+                                <ToolTip FontFamily="pack://application:,,,/Assets/#Fontin"
+                                         FontSize="13"
+                                         Foreground="{StaticResource BuildOverlay.Brushes.Text}"
+                                         Padding="10,7">
+                                    <ToolTip.Template>
+                                        <ControlTemplate TargetType="ToolTip">
+                                            <Border Padding="{TemplateBinding Padding}"
+                                                    Background="{StaticResource BuildOverlay.Brushes.Popup}"
+                                                    BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4">
+                                                <ContentPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </ToolTip.Template>
+                                    <TextBlock MaxWidth="220" TextWrapping="Wrap">
+                                        1. Open the Passive Skill Tree (<Bold>P</Bold> by default).<LineBreak />
+                                        2. Click <Bold>Build Planner</Bold> in the top-left corner.<LineBreak />
+                                        3. Select <Bold>Poe Lurker</Bold> from the dropdown.
+                                    </TextBlock>
+                                </ToolTip>
+                            </Button.ToolTip>
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="GuideCard"
+                                            Padding="{TemplateBinding Padding}"
+                                            Style="{StaticResource BuildOverlay.Card}">
+                                        <DockPanel>
+                                            <TextBlock x:Name="HideTipLabel"
+                                                       Margin="0,3,0,0"
+                                                       HorizontalAlignment="Center"
+                                                       DockPanel.Dock="Bottom"
+                                                       FontSize="12"
+                                                       Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                                                       Text="&#x00D7;  Hide tip" />
+                                            <ContentPresenter VerticalAlignment="Center" />
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="GuideCard" Property="Background" Value="{StaticResource BuildOverlay.Brushes.Bevel}" />
+                                            <Setter TargetName="GuideCard" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+                                            <Setter TargetName="HideTipLabel" Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="GuideCard" Property="Background" Value="{StaticResource BuildOverlay.Brushes.Inset}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <Grid VerticalAlignment="Center"
+                                  TextElement.Foreground="{StaticResource BuildOverlay.Brushes.Gold}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock HorizontalAlignment="Center"
+                                           FontSize="13"
+                                           Text="1. Open Build Planner" />
+                                <TextBlock Grid.Column="2"
+                                           HorizontalAlignment="Center"
+                                           FontSize="13"
+                                           Text="2. Select Poe Lurker" />
+                                <Image Grid.Row="1"
+                                       MaxHeight="68"
+                                       Margin="0,3,0,0"
+                                       Source="/Assets/BuildPlannerLauncher.png" />
+                                <TextBlock Grid.Row="1"
+                                           Grid.Column="1"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Segoe UI"
+                                           FontSize="17"
+                                           Text="→" />
+                                <Image Grid.Row="1"
+                                       Grid.Column="2"
+                                       MaxWidth="132"
+                                       Margin="0,3,0,0"
+                                       Source="/Assets/BuildPlannerSelection.png" />
+                            </Grid>
+                        </Button>
+                    </Grid>
+
+                    <Grid Grid.RowSpan="2"
+                          Visibility="{Binding AdditionalFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />

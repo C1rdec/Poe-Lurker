@@ -34,6 +34,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private string _lastAppliedBaseFilter;
     private string _lastAppliedFilterStyle;
     private string _lastAppliedAdditionalFilter;
+    private bool? _plannerBuildSelected;
 
     public BuildDetailsViewModel(
         Build build,
@@ -445,6 +446,29 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = AdditionalFilter;
         NotifyOfPropertyChange(nameof(CanSaveFilter));
+    }
+
+    internal bool? PlannerBuildSelected
+    {
+        get => _plannerBuildSelected;
+        set
+        {
+            if (_plannerBuildSelected != value)
+            {
+                _plannerBuildSelected = value;
+                NotifyOfPropertyChange(nameof(ShowBuildPlannerGuide));
+            }
+        }
+    }
+
+    internal bool IsBuildPlannerGuideDismissed { get; set; }
+
+    public bool ShowBuildPlannerGuide => PlannerBuildSelected == false && !IsBuildPlannerGuideDismissed;
+
+    public void DismissBuildPlannerGuide()
+    {
+        IsBuildPlannerGuideDismissed = true;
+        NotifyOfPropertyChange(nameof(ShowBuildPlannerGuide));
     }
 
     public bool ShowSupportCard => !_settingsService.ConnectedToPatreon;

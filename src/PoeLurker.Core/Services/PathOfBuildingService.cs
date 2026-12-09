@@ -15,6 +15,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -26,6 +27,10 @@ public class PathOfBuildingService : HttpServiceBase
     #region Fields
 
     private const string SkillTreeDataUrl = "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/main/data.json";
+
+    private static readonly Regex ActiveBuildsPattern = new(
+        @"^[ \t]*active_builds[ \t]*=[ \t]*(?<builds>[^\r\n]*)",
+        RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     private readonly object _initializeLock = new();
     private Task _initializeTask;
@@ -50,6 +55,8 @@ public class PathOfBuildingService : HttpServiceBase
 
     public string BuildPlannerFolder =>Path.Combine( Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Path of Exile 2");
 
+    public string PlannerConfigPath => Path.Combine(BuildPlannerFolder, "poe2_production_Config.ini");
+
     #endregion
 
     #region Methods
@@ -59,13 +66,66 @@ public class PathOfBuildingService : HttpServiceBase
     /// </summary>
     public const string PlannerBuildName = "Poe Lurker";
 
+    private const string PlannerBuildFileName = PlannerBuildName + ".build";
+
     /// <summary>
     /// Gets the Build Planner .build file path managed by Poe Lurker.
     /// </summary>
     /// <returns>The .build file path.</returns>
     public string GetPlannerFilePath()
     {
-        return Path.Combine(BuildPlannerFolder, "BuildPlanner", $"{PlannerBuildName}.build");
+        return Path.Combine(BuildPlannerFolder, "BuildPlanner", PlannerBuildFileName);
+    }
+
+    public void EnsurePlannerFileExists()
+    {
+        var path = GetPlannerFilePath();
+        if (!Path.IsPathFullyQualified(path) || new FileInfo(path) is { Exists: true, Length: > 0 })
+        {
+            return;
+        }
+
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        using var file = File.Open(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read);
+        if (file.Length != 0)
+        {
+            return;
+        }
+
+        JsonSerializer.Serialize(file, new OfficialBuild
+        {
+            Name = PlannerBuildName,
+            Passives = [],
+            Skills = [],
+            InventorySlots = [],
+        });
+    }
+
+    public bool IsPlannerBuildSelected()
+    {
+        try
+        {
+            using var stream = File.Open(PlannerConfigPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var reader = new StreamReader(stream);
+            // The client stores active_builds as a JSON array on a single INI line.
+            var match = ActiveBuildsPattern.Match(reader.ReadToEnd());
+            if (!match.Success)
+            {
+                return false;
+            }
+
+            using var activeBuilds = JsonDocument.Parse(match.Groups["builds"].Value);
+            return activeBuilds.RootElement.ValueKind == JsonValueKind.Array
+                && activeBuilds.RootElement.EnumerateArray().Any(build =>
+                    build.ValueKind == JsonValueKind.Object
+                    && build.TryGetProperty("path", out var path)
+                    && path.ValueKind == JsonValueKind.String
+                    && string.Equals(Path.GetFileName(path.GetString()), PlannerBuildFileName, StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException or JsonException)
+        {
+            return false;
+        }
     }
 
     /// <summary>

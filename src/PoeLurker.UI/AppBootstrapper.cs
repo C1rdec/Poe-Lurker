@@ -8,6 +8,7 @@ namespace PoeLurker.UI;
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net.Http;
 using System.Threading;
 using Caliburn.Micro;
@@ -160,6 +161,15 @@ public class AppBootstrapper : BootstrapperBase
         }
 
         System.Windows.Application.Current.Exit += (_, _) => _instance.Dispose();
+
+        try
+        {
+            _container.GetInstance<PathOfBuildingService>().EnsurePlannerFileExists();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Warn(ex, "Could not create the Build Planner file at startup.");
+        }
 
         var settings = _container.GetInstance<SettingsService>();
         if (settings.ShowWelcome)

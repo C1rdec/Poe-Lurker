@@ -10,31 +10,42 @@ internal sealed class BuildFileWatcher(Action<string> refresh) : IDisposable
     private Timer _timer;
     private long _generation;
 
-    public void Watch(string path)
+    public void Watch(string path, bool watchForCreation = false)
     {
         lock (_gate)
         {
             Dispose();
-            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            if (string.IsNullOrEmpty(path) || (!watchForCreation && !File.Exists(path)))
+            {
+                return;
+            }
+
+            var directory = Path.GetDirectoryName(path);
+            if (!Directory.Exists(directory))
             {
                 return;
             }
 
             try
             {
-                _watcher = new FileSystemWatcher(Path.GetDirectoryName(path), Path.GetFileName(path))
+                _watcher = new FileSystemWatcher(directory, Path.GetFileName(path))
                 {
                     NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
                 };
                 _watcher.Changed += OnChanged;
                 _watcher.Created += OnChanged;
                 _watcher.Renamed += OnChanged;
+                if (watchForCreation)
+                {
+                    _watcher.Deleted += OnChanged;
+                }
+
                 _watcher.EnableRaisingEvents = true;
             }
             catch (Exception ex) when (ex is ArgumentException or IOException)
             {
                 Dispose();
-                Logger.Warn(ex, "Could not watch the selected build file.");
+                Logger.Warn(ex, "Could not watch {0}.", path);
             }
         }
     }
@@ -70,7 +81,7 @@ internal sealed class BuildFileWatcher(Action<string> refresh) : IDisposable
         }
         catch (Exception ex)
         {
-            Logger.Warn(ex, "Could not refresh the selected build.");
+            Logger.Warn(ex, "Could not refresh {0}.", path);
         }
     }
 
@@ -86,6 +97,7 @@ internal sealed class BuildFileWatcher(Action<string> refresh) : IDisposable
                 _watcher.Changed -= OnChanged;
                 _watcher.Created -= OnChanged;
                 _watcher.Renamed -= OnChanged;
+                _watcher.Deleted -= OnChanged;
                 _watcher.Dispose();
                 _watcher = null;
             }

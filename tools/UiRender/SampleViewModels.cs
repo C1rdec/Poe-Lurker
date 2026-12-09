@@ -324,7 +324,15 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool CanSaveFilter => false;
 
+    public bool ShowBuildPlannerGuide { get; set; } = true;
+
     public bool ShowSupportCard { get; set; } = true;
+
+    public void DismissBuildPlannerGuide()
+    {
+        ShowBuildPlannerGuide = false;
+        NotifyOfPropertyChange(nameof(ShowBuildPlannerGuide));
+    }
 
     public void CheckFilterUpdate()
     {
