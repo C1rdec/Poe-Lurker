@@ -21,9 +21,9 @@ public enum SettingsTab
     Hotkey,
 
     /// <summary>
-    /// The Feature tab.
+    /// The Experimental tab.
     /// </summary>
-    Feature,
+    Experimental,
 
     /// <summary>
     /// The Advanced tab.

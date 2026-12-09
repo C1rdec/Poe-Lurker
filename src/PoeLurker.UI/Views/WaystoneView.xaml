@@ -10,6 +10,9 @@
              d:DesignWidth="240"
              mc:Ignorable="d">
     <Border Background="Black" CornerRadius="5">
+        <Border.LayoutTransform>
+            <ScaleTransform ScaleX="{Binding ContentScale}" ScaleY="{Binding ContentScale}" />
+        </Border.LayoutTransform>
         <Border.Style>
             <Style TargetType="Border">
                 <Setter Property="BorderThickness" Value="1.5" />
@@ -51,72 +54,39 @@
                 </Style.Triggers>
             </Style>
         </Border.Style>
-        <Grid MinWidth="45"
-              MinHeight="45"
-              Margin="10">
+        <Grid Margin="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="auto" />
-                <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Grid Margin="0,0,10,0">
+            <StackPanel Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding HasCurse, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Image Width="36"
+                       Height="36"
+                       Source="/Assets/TemporalChain.png"
+                       Visibility="{Binding TemporalChain, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <Image Width="36"
+                       Height="36"
+                       Source="/Assets/Elemental_Weakness.png"
+                       Visibility="{Binding ElementalWeakness, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <Image Width="36"
+                       Height="36"
+                       Source="/Assets/Vulnerability.png"
+                       Visibility="{Binding Vulnerability, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                <Image Width="36"
+                       Height="36"
+                       Source="/Assets/Enfeeble.png"
+                       Visibility="{Binding Enfeeble, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            </StackPanel>
+            <Grid Grid.Column="1" VerticalAlignment="Center">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="auto" />
-                    <RowDefinition />
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-                <TextBlock x:Name="ItemQuantity"
-                           Grid.Row="0"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontFamily="pack://application:,,,/Assets/#Fontin"
-                           FontSize="20"
-                           Foreground="#f9bc06"
-                           Visibility="{Binding HasQuantity, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                <TextBlock x:Name="ItemRarity"
-                           Grid.Row="1"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontFamily="pack://application:,,,/Assets/#Fontin"
-                           FontSize="20"
-                           Foreground="#af8404" />
-                <TextBlock x:Name="PackSize"
-                           Grid.Row="2"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontFamily="pack://application:,,,/Assets/#Fontin"
-                           FontSize="20"
-                           Foreground="Gray" />
-            </Grid>
-            <Grid Grid.Column="1"
-                  Margin="0,0,10,0"
-                  Visibility="{Binding HasCurse, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <StackPanel VerticalAlignment="Center">
-                    <Image Width="36"
-                           Height="36"
-                           Source="/Assets/TemporalChain.png"
-                           Visibility="{Binding TemporalChain, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <Image Width="36"
-                           Height="36"
-                           Source="/Assets/Elemental_Weakness.png"
-                           Visibility="{Binding ElementalWeakness, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <Image Width="36"
-                           Height="36"
-                           Source="/Assets/Vulnerability.png"
-                           Visibility="{Binding Vulnerability, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <Image Width="36"
-                           Height="36"
-                           Source="/Assets/Enfeeble.png"
-                           Visibility="{Binding Enfeeble, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                </StackPanel>
-            </Grid>
-            <Grid Grid.Column="2">
-                <Grid.RowDefinitions>
-                    <RowDefinition />
                     <RowDefinition Height="auto" />
                 </Grid.RowDefinitions>
                 <Grid>
                     <local:IconPack x:Name="Help"
+                                    Width="45"
                                     Height="45"
                                     Data="{x:Static local:IconPackData.Checkbox}"
                                     Foreground="Green"
@@ -125,7 +95,8 @@
                             <SolidColorBrush Opacity="0.003" Color="White" />
                         </local:IconPack.Background>
                     </local:IconPack>
-                    <local:IconPack Height="45"
+                    <local:IconPack Width="45"
+                                    Height="45"
                                     Data="{x:Static local:IconPackData.Checkbox}"
                                     Foreground="Gray"
                                     Opacity="0.5"
@@ -159,12 +130,10 @@
                 <StackPanel Grid.Row="1"
                             Margin="0,5,0,0"
                             Visibility="{Binding CritOrDamage, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <Border Grid.Row="1"
-                            BorderBrush="Purple"
+                    <Border BorderBrush="Purple"
                             BorderThickness="1"
                             Visibility="{Binding Critical, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <Border Grid.Row="1"
-                            Margin="0,2,0,0"
+                    <Border Margin="0,2,0,0"
                             BorderBrush="Red"
                             BorderThickness="1.5"
                             Visibility="{Binding Damage, Converter={StaticResource BooleanToVisibilityConverter}}" />

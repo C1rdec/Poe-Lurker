@@ -129,7 +129,7 @@
                                     <ColumnDefinition Width="56" />
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="56" />
-                                    <ColumnDefinition Width="34" />
+                                    <ColumnDefinition Width="46" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
                                 <Slider Grid.Column="1"
@@ -163,7 +163,7 @@
                                     <ColumnDefinition Width="56" />
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="56" />
-                                    <ColumnDefinition Width="34" />
+                                    <ColumnDefinition Width="46" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
                                 <Slider Grid.Column="1"
@@ -182,7 +182,8 @@
                                            Text="{Binding ItemAlertVolume, StringFormat={}{0}%}" />
                                 <ToggleButton x:Name="SelectItemSound"
                                               Grid.Column="3"
-                                              HorizontalAlignment="Right"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
                                               IsChecked="{Binding HasCustomItemSound}"
                                               Style="{StaticResource BuildOverlay.IconToggle}"
                                               ToolTip="Custom Sound">
@@ -367,22 +368,31 @@
                     </Button>
                 </StackPanel>
             </TabItem>
-            <TabItem Header="Feature" Tag="{x:Static models:SettingsTab.Feature}">
-                <StackPanel Margin="24,10,24,12">
-                    <ContentControl Content="Feature" Style="{StaticResource BuildOverlay.PageHeader}" />
-                    <Border Margin="0,14,0,0"
-                            Padding="16,2"
-                            Style="{StaticResource BuildOverlay.Card}">
-                        <Grid Height="46">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="140" />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Map Lurker" />
-                            <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding MapEnabled}" Style="{StaticResource Settings.Switch}" />
-                        </Grid>
-                    </Border>
-                </StackPanel>
+            <TabItem Header="Experimental" Tag="{x:Static models:SettingsTab.Experimental}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="24,10,24,8">
+                        <ContentControl Content="Experimental" Style="{StaticResource BuildOverlay.PageHeader}" />
+                        <Border Margin="0,14,0,0"
+                                Padding="16,2"
+                                Style="{StaticResource BuildOverlay.Card}">
+                            <StackPanel>
+                                <Grid Height="46">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Map Lurker" />
+                                    <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding MapEnabled}" Style="{StaticResource Settings.Switch}" />
+                                </Grid>
+                                <StackPanel Margin="0,0,0,12"
+                                            Visibility="{Binding MapEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Rectangle Style="{StaticResource BuildOverlay.Divider}" />
+                                    <ContentControl x:Name="WaystoneTutorial" Margin="0,12,0,0" Focusable="False" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
             <TabItem Header="Advanced" Tag="{x:Static models:SettingsTab.Advanced}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -602,20 +612,6 @@
                 </Grid>
             </TabItem>
         </Controls:MetroAnimatedTabControl>
-        <StackPanel Margin="14,0,0,12"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Bottom"
-                    Orientation="Horizontal"
-                    Visibility="{Binding UpToDate, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <Button x:Name="UserGuide" Style="{StaticResource BuildOverlay.Chip}">
-                Guide
-            </Button>
-            <Button x:Name="CheatSheet"
-                    Margin="6,0,0,0"
-                    Style="{StaticResource BuildOverlay.Chip}">
-                Cheat Sheet
-            </Button>
-        </StackPanel>
 
         <Button x:Name="Update"
                 Margin="14,0,0,12"

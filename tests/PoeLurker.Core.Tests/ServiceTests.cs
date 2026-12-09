@@ -85,6 +85,17 @@ public class ServiceTests
     }
 
     [Theory]
+    [InlineData("""{"UserId":"saved-id"}""", false)]
+    [InlineData("""{"UserId":"saved-id","MapEnabled":true}""", true)]
+    public void MapLurkerDefaultsToOffAndHonorsSavedOptIn(string json, bool expected)
+    {
+        var settings = JsonSerializer.Deserialize<Settings>(json)!;
+        var service = new SettingsService(settings, () => { });
+
+        Assert.Equal(expected, service.MapEnabled);
+    }
+
+    [Theory]
     [InlineData(1.5, 1.0)]
     [InlineData(-0.2, 0.0)]
     [InlineData(double.NaN, 0.60)]

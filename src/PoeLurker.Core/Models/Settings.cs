@@ -38,7 +38,7 @@ public sealed class Settings
         BuildAutoClose = true;
         ShowReleaseNote = true;
         SoldDetection = true;
-        MapEnabled = true;
+        MapEnabled = false;
         ItemAlertEnabled = true;
         ItemFilterEnabled = false;
         JoinHideoutEnabled = false;

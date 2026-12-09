@@ -50,7 +50,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private readonly ItemFilterFiles _filterFiles;
     private readonly BuildService _buildService;
     private bool _overlaysStarted;
-    private TradebarViewModel _incomingTradeBarOverlay;
     private BuildTimelineViewModel _skillTimelineOverlay;
     private OutgoingbarViewModel _outgoingTradeBarOverlay;
     private PopupViewModel _popup;
@@ -414,15 +413,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     {
         await CheckPledgeStatus();
 
-        if (_settingsService.IncomingTradeEnabled)
-        {
-            await ShowViewModel(_incomingTradeBarOverlay);
-        }
-        else
-        {
-            await HideViewModel(_incomingTradeBarOverlay);
-        }
-
         if (_settingsService.OutgoingTradeEnabled)
         {
             await ShowViewModel(_outgoingTradeBarOverlay);
@@ -465,7 +455,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _session.Mouse.ItemIdentified += ItemIdentified;
 
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
-            _incomingTradeBarOverlay = _container.GetInstance<TradebarViewModel>();
             _outgoingTradeBarOverlay = _container.GetInstance<OutgoingbarViewModel>();
             _popup = _container.GetInstance<PopupViewModel>();
             _lifeBulbOverlay = _container.GetInstance<LifeBulbViewModel>();
@@ -478,11 +467,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
             ShowViewModel(_buildViewModel);
             ShowViewModel(_helpOverlay);
-
-            if (_settingsService.IncomingTradeEnabled)
-            {
-                ShowViewModel(_incomingTradeBarOverlay);
-            }
 
             if (_settingsService.OutgoingTradeEnabled)
             {
@@ -617,9 +601,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
         _afkService?.Dispose();
         _afkService = null;
-
-        _incomingTradeBarOverlay?.Dispose();
-    }    
+    }
 
     /// <summary>
     /// Waits for poe.

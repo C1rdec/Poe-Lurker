@@ -96,6 +96,7 @@ public class SettingsViewModel : Screen
         _settingService = settingsService;
         _hotkeyService = hotkeyService;
         _soundService = soundService;
+        WaystoneTutorial = new WaystoneTutorialViewModel(settingsService.TradebarScaling);
         DisplayName = "Settings";
         _excludePropertyNames = GetExcludedPropertyNames();
         PropertyChanged += SettingsViewModel_PropertyChanged;
@@ -300,6 +301,7 @@ public class SettingsViewModel : Screen
         set
         {
             _settingService.TradebarScaling = value;
+            WaystoneTutorial.Preview.ContentScale = value;
             NotifyOfPropertyChange();
         }
     }
@@ -380,14 +382,8 @@ public class SettingsViewModel : Screen
         {
             _needsUpdate = value;
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(UpToDate));
         }
     }
-
-    /// <summary>
-    /// Gets a value indicating whether [up to date].
-    /// </summary>
-    public bool UpToDate => !NeedsUpdate;
 
     /// <summary>
     /// Gets or sets a value indicating whether [dashboard enabled].
@@ -557,6 +553,8 @@ public class SettingsViewModel : Screen
             NotifyOfPropertyChange();
         }
     }
+
+    public WaystoneTutorialViewModel WaystoneTutorial { get; }
 
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
@@ -927,18 +925,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Users the guide.
-    /// </summary>
-    public void UserGuide()
-        => OpenUrl(@"https://docs.google.com/presentation/d/1XhaSSNAFGxzouc5amzAW8c_6ifToNjnsQq5UmNgLXoo/present?slide=id.p");
-
-    /// <summary>
-    /// Cheats the sheet.
-    /// </summary>
-    public void CheatSheet()
-        => OpenUrl(@"https://github.com/C1rdec/Poe-Lurker/blob/main/assets/CheatSheet.md");
-
-    /// <summary>
     /// Logins to patreon.
     /// </summary>
     public async Task LoginToPatreon()
@@ -963,7 +949,6 @@ public class SettingsViewModel : Screen
     {
         BlessingText = "A blessing I can’t deny";
         SearchEnabled = true;
-        MapEnabled = true;
         DashboardEnabled = true;
         _settingService.ConnectedToPatreon = true;
         await SaveSettingsAsync(saveHotkeys: false);
@@ -1140,7 +1125,6 @@ public class SettingsViewModel : Screen
             nameof(SelectedTab),
             nameof(IsActive),
             nameof(NeedsUpdate),
-            nameof(UpToDate),
         };
     }
 

@@ -117,6 +117,7 @@ public class PopupViewModel : PoeOverlayBase
     private void SetContent(PropertyChangedBase content)
     {
         PopupContent = content;
+        UpdateWaystoneScale();
         NotifyOfPropertyChange(() => PopupContent);
         NotifyOfPropertyChange(() => ContentVisible);
     }
@@ -195,10 +196,11 @@ public class PopupViewModel : PoeOverlayBase
     /// <param name="e">The <see cref="System.Windows.SizeChangedEventArgs"/> instance containing the event data.</param>
     private void View_SizeChanged(object sender, System.Windows.SizeChangedEventArgs e)
     {
-        var rightSide = e.NewSize.Width + _x + 50;
-        if (rightSide > _windowInformation.Position.Right)
+        var rightSide = ApplyScalingX(_x + 50) + e.NewSize.Width;
+        var gameRight = ApplyScalingX(_windowInformation.Position.Right);
+        if (rightSide > gameRight)
         {
-            View.Left = ApplyScalingX(_x - (rightSide - _windowInformation.Position.Right) - PopupMargin - 10);
+            View.Left = ApplyScalingX(_x - PopupMargin - 10) - (rightSide - gameRight);
         }
         else
         {
@@ -213,6 +215,15 @@ public class PopupViewModel : PoeOverlayBase
     protected override void SetWindowPosition(PoeWindowInformation windowInformation)
     {
         _windowInformation = windowInformation;
+        UpdateWaystoneScale();
+    }
+
+    private void UpdateWaystoneScale()
+    {
+        if (PopupContent is WaystoneViewModel waystone)
+        {
+            waystone.ContentScale = SettingsService.TradebarScaling;
+        }
     }
 
     #endregion

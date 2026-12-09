@@ -7,6 +7,7 @@ using PoeLurker.Core.Models;
 using PoeLurker.Patreon.Models;
 using PoeLurker.UI.Controls;
 using PoeLurker.UI.Models;
+using PoeLurker.UI.ViewModels;
 using Winook;
 
 /// <summary>
@@ -28,6 +29,7 @@ public static class SampleViewModels
     public static void RegisterViewLocation()
     {
         // No bootstrapper: let ViewLocator fall back to creating views with their parameterless constructor.
+        AssemblySource.Instance.Add(typeof(PoeLurker.UI.App).Assembly);
         IoC.GetAllInstances = _ => [];
         var locate = ViewLocator.LocateTypeForModelType;
         ViewLocator.LocateTypeForModelType = (modelType, displayLocation, context) =>
@@ -81,8 +83,6 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public SettingsTab SelectedTab { get; set; }
 
-    public bool UpToDate { get; set; } = true;
-
     public bool NeedsUpdate { get; set; }
 
     public bool Modified { get; set; }
@@ -116,6 +116,8 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool KingsmarchEnabled { get; set; }
 
     public bool MapEnabled { get; set; } = true;
+
+    public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(1.5);
 
     public HotkeySampleViewModel HideoutHotkey { get; set; } = new("Hideout", Modifiers.None, KeyCode.F5);
 
