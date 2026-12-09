@@ -680,6 +680,12 @@ public class BuildViewModel : PoeOverlayBase
         NotifyOfPropertyChange(() => IsBuildSelectorVisible);
     }
 
+    internal void DismissBuildSelector()
+    {
+        IsOpen = false;
+        DockingHelper.SetForeground();
+    }
+
     public void ShowBuildDetails()
     {
         if (BuildDetails == null)

@@ -35,9 +35,11 @@
             </Style>
         </ResourceDictionary>
     </Window.Resources>
-    <Controls:Flyout AllowFocusElement="False"
+    <Controls:Flyout x:Name="BuildFlyout"
+                     AllowFocusElement="False"
                      FlowDirection="LeftToRight"
                      IsOpen="{Binding IsOpen}"
+                     IsOpenChanged="BuildFlyout_IsOpenChanged"
                      Position="Right"
                      Background="Transparent"
                      TitleVisibility="Collapsed">
@@ -305,7 +307,8 @@
                 </Grid>
             </Grid>
 
-            <ContentControl Grid.Row="1"
+            <ContentControl x:Name="BuildContent"
+                            Grid.Row="1"
                             Margin="0,4,0,0"
                             cal:View.Model="{Binding ActiveBuildContent}" />
             <!--  Fade the build details while the Build Planner sync popup is open.  -->
@@ -364,6 +367,7 @@
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding IsBuildSelectorVisible}" Value="True" />
                                     <Condition Binding="{Binding HasNoBuilds}" Value="True" />
+                                    <Condition Binding="{Binding BuildSelector.IsSearching, FallbackValue=False}" Value="False" />
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="Visibility" Value="Visible" />
                             </MultiDataTrigger>
@@ -390,6 +394,7 @@
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding IsBuildSelectorVisible}" Value="True" />
                                     <Condition Binding="{Binding HasNoBuildSelected}" Value="True" />
+                                    <Condition Binding="{Binding BuildSelector.IsSearching, FallbackValue=False}" Value="False" />
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="Visibility" Value="Visible" />
                             </MultiDataTrigger>

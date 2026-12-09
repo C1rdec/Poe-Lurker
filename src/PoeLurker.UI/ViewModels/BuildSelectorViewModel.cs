@@ -27,6 +27,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     private bool _hasMore = true;
     private bool _isLoading;
     private int _loadVersion;
+    private string _searchText = string.Empty;
     private string _selectedPath;
 
     #endregion
@@ -72,6 +73,36 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     public ObservableCollection<BuildConfigurationViewModel> Builds { get; set; }
 
     /// <summary>
+    /// Gets or sets the build name search text.
+    /// </summary>
+    public string SearchText
+    {
+        get => _searchText;
+        set
+        {
+            if (_searchText == value)
+            {
+                return;
+            }
+
+            _searchText = value;
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(SearchText)));
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsSearching)));
+            _ = LoadAsync(reset: true, clearResults: true);
+        }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether a build name filter is active.
+    /// </summary>
+    public bool IsSearching => !string.IsNullOrWhiteSpace(SearchText);
+
+    /// <summary>
+    /// Gets a value indicating whether the search returned no builds.
+    /// </summary>
+    public bool ShowNoSearchResults => IsSearching && !_isLoading && Builds.Count == 0;
+
+    /// <summary>
     /// Gets a value indicating whether the skeleton placeholders should be displayed.
     /// </summary>
     public bool ShowSkeleton => _isLoading && Builds.Count == 0;
@@ -111,18 +142,24 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     {
         _isLoading = value;
         PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(ShowSkeleton)));
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(ShowNoSearchResults)));
     }
 
-    private async Task LoadAsync(bool reset)
+    private async Task LoadAsync(bool reset, bool clearResults = false)
     {
         var version = reset ? ++_loadVersion : _loadVersion;
+        if (clearResults)
+        {
+            Builds.Clear();
+        }
+
         SetLoading(true);
         var skip = reset ? 0 : Builds.Count;
 
         List<Build> builds;
         try
         {
-            builds = await _buildService.GetAsync(skip, BuildService.DefaultRecentCount);
+            builds = await _buildService.GetAsync(skip, BuildService.DefaultRecentCount, SearchText);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -134,7 +171,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
             return;
         }
 
-        if (reset)
+        if (reset && !clearResults)
         {
             Builds.Clear();
         }
@@ -183,6 +220,16 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
 
         viewModel.Selected = true;
         _selectedPath = viewModel.Build.FilePath;
+        if (SearchText == string.Empty)
+        {
+            // The search box may still have text waiting for its binding delay.
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(SearchText)));
+        }
+        else
+        {
+            SearchText = string.Empty;
+        }
+
         BuildSelected?.Invoke(this, viewModel.Build);
     }
 

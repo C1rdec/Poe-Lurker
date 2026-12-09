@@ -42,12 +42,12 @@ public class BuildService
 
     public const int DefaultRecentCount = 100;
 
-    public Task<List<Build>> GetAsync(int skip = 0, int count = DefaultRecentCount)
+    public Task<List<Build>> GetAsync(int skip = 0, int count = DefaultRecentCount, string searchText = null)
     {
-        return Task.Run(() => Get(skip, count));
+        return Task.Run(() => Get(skip, count, searchText));
     }
 
-    public List<Build> Get(int skip = 0, int count = DefaultRecentCount)
+    public List<Build> Get(int skip = 0, int count = DefaultRecentCount, string searchText = null)
     {
         var builds = new List<Build>();
         var service = _pathOfBuildingService;
@@ -59,9 +59,11 @@ public class BuildService
             return builds;
         }
 
+        var query = searchText?.Trim();
         var files = new DirectoryInfo(pathOfBuildingFolder)
             .EnumerateFiles("*.xml", SearchOption.AllDirectories)
             .Where(f => !f.Name.StartsWith("."))
+            .Where(f => string.IsNullOrEmpty(query) || Path.GetFileNameWithoutExtension(f.Name).Contains(query, StringComparison.OrdinalIgnoreCase))
             .OrderByDescending(f => f.LastWriteTimeUtc)
             .Skip(skip)
             .Take(count)
@@ -72,7 +74,7 @@ public class BuildService
         {
             var file = files[i];
             var build = service.Decode(File.ReadAllText(file.FullName));
-            build.Name = file.Name.Replace(".xml", string.Empty);
+            build.Name = Path.GetFileNameWithoutExtension(file.Name);
             build.FilePath = file.FullName;
             results[i] = build;
         });

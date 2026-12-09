@@ -26,8 +26,33 @@ public partial class BuildSelectorView : UserControl
     public BuildSelectorView()
     {
         InitializeComponent();
+        IsVisibleChanged += OnIsVisibleChanged;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+    }
+
+    internal void FocusSearch(bool activateWindow = false)
+    {
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (!SearchBox.IsVisible || Window.GetWindow(this) is not BuildView { IsBuildFlyoutOpen: true } window)
+            {
+                return;
+            }
+
+            if (window.IsActive || (activateWindow && window.Activate()))
+            {
+                SearchBox.Focus();
+            }
+        }, DispatcherPriority.Input);
+    }
+
+    private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (IsVisible)
+        {
+            FocusSearch();
+        }
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
@@ -40,7 +65,7 @@ public partial class BuildSelectorView : UserControl
 
     private void ViewModel_BuildsReloaded(object sender, EventArgs e)
     {
-        CenterSelected();
+        PositionBuildList();
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -51,10 +76,11 @@ public partial class BuildSelectorView : UserControl
             viewModel.BuildsReloaded += ViewModel_BuildsReloaded;
         }
 
-        CenterSelected();
+        PositionBuildList();
+        FocusSearch(activateWindow: true);
     }
 
-    private void CenterSelected()
+    private void PositionBuildList()
     {
         Dispatcher.BeginInvoke(
             DispatcherPriority.ContextIdle,
@@ -65,9 +91,15 @@ public partial class BuildSelectorView : UserControl
                     return;
                 }
 
+                var scrollViewer = GetScrollViewer();
+                if (viewModel.IsSearching)
+                {
+                    scrollViewer?.ScrollToTop();
+                    return;
+                }
+
                 var selected = viewModel.Builds.FirstOrDefault(b => b.Selected);
                 var index = selected == null ? -1 : viewModel.Builds.IndexOf(selected);
-                var scrollViewer = GetScrollViewer();
                 var panel = FindChild<VirtualizingStackPanel>(Builds);
                 if (index < 0 || scrollViewer == null || panel == null)
                 {

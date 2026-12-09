@@ -11,6 +11,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using MahApps.Metro.Controls;
+using PoeLurker.UI.ViewModels;
 
 /// <summary>
 /// Interaction logic for BuildView.xaml.
@@ -36,6 +38,8 @@ public partial class BuildView : Window
 
     #endregion
 
+    internal bool IsBuildFlyoutOpen => BuildFlyout.IsOpen;
+
     #region Methods
 
     /// <summary>
@@ -58,6 +62,20 @@ public partial class BuildView : Window
         if (e.Key == Key.System)
         {
             e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && BuildContent.Content is BuildSelectorView && DataContext is BuildViewModel viewModel)
+        {
+            viewModel.DismissBuildSelector();
+            e.Handled = true;
+        }
+    }
+
+    private void BuildFlyout_IsOpenChanged(object sender, RoutedEventArgs e)
+    {
+        if (sender is Flyout { IsOpen: true } && BuildContent.Content is BuildSelectorView selector)
+        {
+            Activate();
+            selector.FocusSearch();
         }
     }
 
