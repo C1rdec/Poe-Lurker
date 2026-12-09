@@ -261,6 +261,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.UpdateItemFilterEnabled(value);
             NotifyOfPropertyChange();
+            if (value)
+            {
+                _ = ApplyFilter();
+            }
         }
     }
 
@@ -440,16 +444,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _lastAppliedBaseFilter = SelectedBaseFilter;
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = AdditionalFilter;
-        _itemFilterService.MarkFilterApplied();
         NotifyOfPropertyChange(nameof(CanSaveFilter));
-        NotifyOfPropertyChange(nameof(ShowApplyButton));
-    }
-
-    public bool ShowApplyButton => !_itemFilterService.HasAppliedItemFilter;
-
-    public void RefreshApplyButton()
-    {
-        NotifyOfPropertyChange(nameof(ShowApplyButton));
     }
 
     public bool ShowSupportCard => !_settingsService.ConnectedToPatreon;
@@ -457,11 +452,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public void RefreshSupportCard()
     {
         NotifyOfPropertyChange(nameof(ShowSupportCard));
-    }
-
-    public async Task ApplyToClient()
-    {
-        await ApplyFilter();
     }
 
     private async Task ApplyFilter()

@@ -637,7 +637,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             return;
         }
 
-        _session = new GameSession(_container, processId, _filterFiles);
+        _session = new GameSession(_container, processId, _filterFiles, _settingsService);
         var client = _session.Client;
         client.AdminRequested += CurrentLurker_AdminRequested;
         client.LeagueChanged += CurrentLurker_LeagueChanged;

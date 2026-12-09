@@ -714,7 +714,6 @@ public class BuildViewModel : PoeOverlayBase
         try
         {
             await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: filterStyle);
-            Execute.OnUIThread(() => BuildDetails?.RefreshApplyButton());
         }
         catch (Exception ex) when (ex is HttpRequestException or System.IO.IOException)
         {

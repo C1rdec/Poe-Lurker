@@ -13,7 +13,7 @@ internal sealed class GameSession : IDisposable
     private readonly CancellationTokenSource _lifetime = new();
     private bool _disposed;
 
-    public GameSession(SimpleContainer container, int processId, ItemFilterFiles filterFiles)
+    public GameSession(SimpleContainer container, int processId, ItemFilterFiles filterFiles, SettingsService settingsService)
     {
         _container = container;
         _processId = processId;
@@ -21,7 +21,7 @@ internal sealed class GameSession : IDisposable
         try
         {
             Player = new PlayerService(Client);
-            ItemFilter = new ItemFilterService(Player, filterFiles, _lifetime.Token);
+            ItemFilter = new ItemFilterService(Player, filterFiles, settingsService, _lifetime.Token);
             _container.RegisterInstance(typeof(PlayerService), null, Player);
             _container.RegisterInstance(typeof(ItemFilterService), null, ItemFilter);
         }

@@ -312,6 +312,22 @@ public class SettingsService
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the item filter is enabled.
+    /// </summary>
+    public bool ItemFilterEnabled
+    {
+        get
+        {
+            return _settings.ItemFilterEnabled;
+        }
+
+        set
+        {
+            _settings.ItemFilterEnabled = value;
+        }
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [join hideout enabled].
     /// </summary>
     public bool JoinHideoutEnabled

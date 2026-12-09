@@ -353,7 +353,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool IsDefaultFilterStyleSelected => true;
 
-    public bool ItemFilterEnabled { get; set; } = true;
+    public bool ItemFilterEnabled { get; set; }
 
     public bool ItemAlertEnabled { get; set; } = true;
 
@@ -373,15 +373,9 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool CanSaveFilter => false;
 
-    public bool ShowApplyButton => false;
-
     public bool ShowSupportCard { get; set; } = true;
 
     public void CheckFilterUpdate()
-    {
-    }
-
-    public void ApplyToClient()
     {
     }
 

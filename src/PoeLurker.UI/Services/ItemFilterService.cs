@@ -35,10 +35,10 @@ public class ItemFilterService
     private readonly CancellationToken _lifetime;
 
     private readonly PlayerService _playerService;
+    private readonly SettingsService _settingsService;
     private string _pendingBaseFilter;
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
-    private bool _pendingFilterApplied;
     public Func<string, Task> ApplyInGameAsync { get; set; }
     private readonly Dictionary<string, string> _baseFilterUrls = new()
     {
@@ -62,10 +62,11 @@ public class ItemFilterService
         "6 - Uber Plus Strict",
     ];
 
-    public ItemFilterService(PlayerService playerService, ItemFilterFiles files, CancellationToken lifetime)
+    public ItemFilterService(PlayerService playerService, ItemFilterFiles files, SettingsService settingsService, CancellationToken lifetime)
     {
         _playerService = playerService;
         _files = files;
+        _settingsService = settingsService;
         _lifetime = lifetime;
     }
 
@@ -109,7 +110,7 @@ public class ItemFilterService
         return [.. styles];
     }
 
-    public bool ItemFilterEnabled { get; private set; } = true;
+    public bool ItemFilterEnabled => _settingsService.ItemFilterEnabled;
 
     public string SelectedBaseFilter
     {
@@ -165,47 +166,17 @@ public class ItemFilterService
         }
     }
 
-    public bool HasAppliedItemFilter
-    {
-        get
-        {
-            var player = _playerService.ActivePlayer;
-            if (player != null)
-            {
-                return player.HasAppliedItemFilter;
-            }
-
-            return _playerService.IsCleared || _pendingFilterApplied;
-        }
-    }
-
-    public void MarkFilterApplied()
-    {
-        var player = _playerService.ActivePlayer;
-        if (player == null)
-        {
-            if (!_playerService.IsCleared)
-            {
-                _pendingFilterApplied = true;
-            }
-
-            return;
-        }
-
-        if (player.HasAppliedItemFilter)
-        {
-            return;
-        }
-
-        player.HasAppliedItemFilter = true;
-        _playerService.Save();
-    }
-
     public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter, SelectedFilterStyle);
 
     public void UpdateItemFilterEnabled(bool isEnabled)
     {
-        ItemFilterEnabled = isEnabled;
+        if (_settingsService.ItemFilterEnabled == isEnabled)
+        {
+            return;
+        }
+
+        _settingsService.ItemFilterEnabled = isEnabled;
+        _settingsService.Save(raiseEvent: false);
     }
 
     public void ClearPending()
@@ -213,7 +184,6 @@ public class ItemFilterService
         _pendingBaseFilter = null;
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
-        _pendingFilterApplied = false;
     }
 
     public void ApplyPendingTo(Core.Models.Player player)
@@ -246,20 +216,13 @@ public class ItemFilterService
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
 
-        if (_pendingFilterApplied)
-        {
-            player.HasAppliedItemFilter = true;
-            _pendingFilterApplied = false;
-            changed = true;
-        }
-
         if (changed)
         {
             _playerService.Save();
         }
     }
 
-    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null, bool markApplied = true)
+    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null)
     {
         var player = _playerService.ActivePlayer;
         if (player == null)
@@ -300,11 +263,6 @@ public class ItemFilterService
         }
 
         await apply(ItemFilterFiles.FilterName);
-
-        if (markApplied)
-        {
-            MarkFilterApplied();
-        }
     }
 
     public string GetBaseFilterUrl(string baseFilter, string style = null)

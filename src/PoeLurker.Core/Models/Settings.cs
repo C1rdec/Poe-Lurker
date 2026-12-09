@@ -40,6 +40,7 @@ public sealed class Settings
         SoldDetection = true;
         MapEnabled = true;
         ItemAlertEnabled = true;
+        ItemFilterEnabled = false;
         JoinHideoutEnabled = false;
         OutgoingDelayToClose = 100;
         JoinHideoutVolume = 0.5f;
@@ -127,6 +128,11 @@ public sealed class Settings
     /// Gets or sets a value indicating whether [alert enabled].
     /// </summary>
     public bool ItemAlertEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the item filter is enabled.
+    /// </summary>
+    public bool ItemFilterEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether [join hideout enabled].
