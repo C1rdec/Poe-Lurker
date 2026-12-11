@@ -154,7 +154,7 @@ public class PopupViewModel : PoeOverlayBase
     /// <summary>
     /// Clears the content.
     /// </summary>
-    private void ClearContent()
+    internal void ClearContent()
     {
         if (PopupContent != null && PopupContent is IDisposable disposable)
         {
@@ -163,6 +163,7 @@ public class PopupViewModel : PoeOverlayBase
 
         PopupContent = null;
         NotifyOfPropertyChange(() => PopupContent);
+        NotifyOfPropertyChange(() => ContentVisible);
         _mouseLurker.MouseMove -= MouseLurker_MouseMove;
     }
 

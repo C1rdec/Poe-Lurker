@@ -1,6 +1,8 @@
 ﻿using Caliburn.Micro;
+using PoeLurker.Core.Models;
 using PoeLurker.Patreon.Models;
 using PoeLurker.Patreon.Services;
+using PoeLurker.UI.Models;
 
 namespace PoeLurker.UI.ViewModels;
 
@@ -9,13 +11,19 @@ public class WaystoneViewModel : PropertyChangedBase
     private readonly string[] _damageAffixes;
     private readonly string[] _dangerousAffixes;
     private readonly string[] _curseAffixes;
+    private readonly IReadOnlyList<WaystoneModifier> _customModifiers = [];
+    private IReadOnlyList<WaystoneOverlayIcon> _customIcons = [];
     private double _contentScale = 1;
 
-    public WaystoneViewModel(Map map)
+    public WaystoneViewModel(Map map, string clipboardText = null)
         : this(map.DamageAffixes.Select(affix => affix.Text).ToArray(),
                map.DangerousAffixes.Select(affix => affix.Text).ToArray(),
                map.CurseAffixes.Select(affix => affix.Text).ToArray())
     {
+        if (map.IsWaystone && map.Affixes != null)
+        {
+            _customModifiers = WaystoneModifiers.Detect(map.Affixes.Select(affix => affix.ActualValue), clipboardText);
+        }
     }
 
     internal WaystoneViewModel(string[] damageAffixes, string[] dangerousAffixes, string[] curseAffixes)
@@ -32,6 +40,23 @@ public class WaystoneViewModel : PropertyChangedBase
     }
 
     public bool TemporalChain => _curseAffixes.Any(text => text.Contains("Temporal Chains"));
+
+    public IReadOnlyList<WaystoneOverlayIcon> CustomIcons
+    {
+        get => _customIcons;
+        internal set => Set(ref _customIcons, value);
+    }
+
+    internal void ApplyCustomIcons(Player player)
+    {
+        var icons = player?.WaystoneIcons;
+        CustomIcons = icons == null || icons.Count == 0 ? [] : _customModifiers
+            .Where(modifier => icons.ContainsKey(modifier.Id))
+            .GroupBy(modifier => WaystoneIcon.Find(icons[modifier.Id]))
+            .Where(group => group.Key != null)
+            .Select(group => new WaystoneOverlayIcon(group.Key.Data, string.Join(Environment.NewLine, group.Select(modifier => modifier.Label))))
+            .ToArray();
+    }
 
     public bool ElementalWeakness => _curseAffixes.Any(text => text.Contains("Elemental Weakness"));
 
@@ -65,3 +90,5 @@ public class WaystoneViewModel : PropertyChangedBase
 
     public bool HasCurse => _curseAffixes.Length > 0;
 }
+
+public sealed record WaystoneOverlayIcon(string Data, string Tooltip);

@@ -16,9 +16,15 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ToggleLabel" TargetType="TextBlock">
+                <Setter Property="Margin" Value="0,0,18,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid Margin="14,6,14,16" TextElement.Foreground="{StaticResource BuildOverlay.Brushes.Text}">
+    <Grid Margin="14,6,14,16"
+          Grid.IsSharedSizeScope="True"
+          TextElement.Foreground="{StaticResource BuildOverlay.Brushes.Text}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -186,10 +192,13 @@
         </Grid>
 
         <!--  Item filter card  -->
-        <Border Grid.Row="1" Margin="0,8,0,8">
+        <Border x:Name="MainFilterCard" Grid.Row="1" Margin="0,8,0,8">
             <Border.Style>
                 <Style BasedOn="{StaticResource BuildOverlay.Card}" TargetType="Border">
                     <Style.Triggers>
+                        <DataTrigger Binding="{Binding MainFilterViewVisible}" Value="False">
+                            <Setter Property="Visibility" Value="Hidden" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding ItemFilterEnabled}" Value="False">
                             <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.CardBorderDisabled}" />
                         </DataTrigger>
@@ -203,27 +212,30 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <StackPanel Margin="14,6,12,6" Orientation="Horizontal">
-                    <TextBlock VerticalAlignment="Center"
-                               FontSize="24"
+                <Grid Margin="14,6,12,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="ToggleLabel" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock FontSize="24"
+                               Style="{StaticResource ToggleLabel}"
                                Text="Item Filter" />
-                    <Controls:ToggleSwitch MinWidth="0"
-                                           Margin="24,0,0,0"
-                                           VerticalAlignment="Center"
+                    <Controls:ToggleSwitch Grid.Column="1"
                                            Focusable="False"
-                                           FontFamily="pack://application:,,,/Assets/#Fontin"
                                            FontSize="16"
                                            IsOn="{Binding ItemFilterEnabled, Mode=TwoWay}"
                                            OffContent="Off"
-                                           OnContent="On" />
-                </StackPanel>
+                                           OnContent="On"
+                                           Style="{StaticResource BuildOverlay.Switch}" />
+                </Grid>
 
                 <Rectangle Grid.Row="1"
                            Style="{StaticResource BuildOverlay.Divider}"
                            Visibility="{Binding ItemFilterEnabled, Converter={StaticResource BooleanToVisibilityConverter}}" />
 
-                <Grid Grid.Row="2" Margin="12,0,12,12">
+                <Grid Grid.Row="2" Margin="12,0,12,6">
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
@@ -232,18 +244,13 @@
                             <Style TargetType="Grid">
                                 <Setter Property="Visibility" Value="Collapsed" />
                                 <Style.Triggers>
-                                    <MultiDataTrigger>
-                                        <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding ItemFilterEnabled}" Value="True" />
-                                            <Condition Binding="{Binding MainFilterViewVisible}" Value="True" />
-                                        </MultiDataTrigger.Conditions>
+                                    <DataTrigger Binding="{Binding ItemFilterEnabled}" Value="True">
                                         <Setter Property="Visibility" Value="Visible" />
-                                    </MultiDataTrigger>
+                                    </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </Grid.Style>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
@@ -375,22 +382,26 @@
                                 </ComboBox.Template>
                             </ComboBox>
                         </Grid>
+                    </Grid>
 
+                    <StackPanel Grid.Row="1"
+                                Margin="0,6,0,0">
                         <Button x:Name="OpenAdditionalFilterEditor"
-                                Grid.Row="2"
-                                Margin="0,10,0,0"
+                                Margin="0,0,0,5"
+                                Padding="6,2"
+                                Visibility="{Binding ItemFilterEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
                                 HorizontalContentAlignment="Stretch"
-                                Style="{StaticResource BuildOverlay.BevelButton}">
+                                Style="{StaticResource BuildOverlay.Chip}">
                             <Grid>
-                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                    <Path Width="16"
-                                          Height="16"
-                                          Margin="0,0,8,0"
+                                <StackPanel Margin="0,0,9,0" HorizontalAlignment="Center" Orientation="Horizontal">
+                                    <Path Width="13"
+                                          Height="13"
+                                          Margin="0,0,5,0"
                                           VerticalAlignment="Center"
                                           Data="{StaticResource BuildOverlay.Icons.Filter}"
                                           Style="{StaticResource BuildOverlay.Icon}" />
                                     <TextBlock VerticalAlignment="Center"
-                                               FontSize="18"
+                                               FontSize="14"
                                                Text="Additional Condition" />
                                 </StackPanel>
                                 <Ellipse Width="8"
@@ -411,17 +422,59 @@
                                 </Ellipse>
                             </Grid>
                         </Button>
-                    </Grid>
+                        <Rectangle Margin="-12,4,-12,1" Style="{StaticResource BuildOverlay.Divider}" />
+                        <DockPanel Margin="2,3,0,0">
+                            <Button x:Name="OpenWaystoneIconEditor"
+                                    Margin="6,0,0,0"
+                                    Padding="7,2"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.Name="{Binding WaystoneIcons.Assignments.Count, StringFormat='Configure custom affixes ({0})', FallbackValue='Configure custom affixes (0)'}"
+                                    DockPanel.Dock="Right"
+                                    Focusable="True"
+                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                    Style="{StaticResource BuildOverlay.Chip}"
+                                    ToolTip="Configure custom Waystone affixes"
+                                    Visibility="{Binding MapLurkerEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock VerticalAlignment="Center" Text="Affixes" />
+                                    <Border MinWidth="16"
+                                            Margin="5,0,0,0"
+                                            Padding="3,0"
+                                            Background="{StaticResource BuildOverlay.Brushes.Inset}"
+                                            BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                                            BorderThickness="1"
+                                            CornerRadius="3">
+                                        <TextBlock HorizontalAlignment="Center"
+                                                   FontSize="12"
+                                                   Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                                   Text="{Binding WaystoneIcons.Assignments.Count, FallbackValue=0}" />
+                                    </Border>
+                                </StackPanel>
+                            </Button>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="ToggleLabel" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock FontSize="20" Style="{StaticResource ToggleLabel}" Text="Map Lurker" />
+                                <Controls:ToggleSwitch x:Name="MapLurkerToggle"
+                                                       Grid.Column="1"
+                                                       AutomationProperties.Name="Map Lurker"
+                                                       Focusable="False"
+                                                       FontSize="16"
+                                                       IsOn="{Binding MapLurkerEnabled, Mode=TwoWay}"
+                                                       OffContent="Off"
+                                                       OnContent="On"
+                                                       Style="{StaticResource BuildOverlay.Switch}" />
+                            </Grid>
+                        </DockPanel>
+                    </StackPanel>
 
-                    <Grid Grid.Row="1"
-                          Margin="0,10,0,0"
-                          Visibility="{Binding MainFilterViewVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <!--  OpenLurkerPro bubbles up to BuildViewModel, which hosts this view.  -->
-                        <Button cal:Message.Attach="OpenLurkerPro"
-                                Content="Support on Patreon"
-                                Tag="Support the project">
-                            <Button.Style>
-                                <Style BasedOn="{StaticResource BuildOverlay.SupportCard}" TargetType="Button">
+                    <Grid Grid.Row="2"
+                          Margin="0,5,0,0">
+                        <Grid>
+                            <Grid.Style>
+                                <Style TargetType="Grid">
                                     <Setter Property="Visibility" Value="{Binding ShowSupportCard, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding ShowBuildPlannerGuide}" Value="True">
@@ -429,8 +482,27 @@
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </Button.Style>
-                        </Button>
+                            </Grid.Style>
+                            <!-- OpenLurkerPro bubbles up to the hosting BuildViewModel. -->
+                            <Button cal:Message.Attach="OpenLurkerPro"
+                                    Content="Support on Patreon"
+                                    Style="{StaticResource BuildOverlay.SupportCard}"
+                                    Tag="Support the project" />
+                            <Button x:Name="DismissSupportCard"
+                                    Width="20"
+                                    Height="20"
+                                    Margin="0,3,3,0"
+                                    Padding="0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    AutomationProperties.Name="Hide Patreon message"
+                                    Content="×"
+                                    Focusable="True"
+                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                    Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                                    Style="{StaticResource BuildOverlay.IconButton}"
+                                    ToolTip="Hide Patreon message" />
+                        </Grid>
 
                         <Button x:Name="DismissBuildPlannerGuide"
                                 Panel.ZIndex="1"
@@ -530,88 +602,121 @@
                             </Grid>
                         </Button>
                     </Grid>
+                </Grid>
+            </Grid>
+        </Border>
 
-                    <Grid Grid.RowSpan="2"
-                          Visibility="{Binding AdditionalFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
+        <Border x:Name="FilterEditorCard" Grid.Row="1" Panel.ZIndex="1" Margin="0,8,0,8">
+            <Border.Style>
+                <Style BasedOn="{StaticResource BuildOverlay.Card}" TargetType="Border">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding MainFilterViewVisible}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Grid Margin="12,0,12,12">
+                <Grid x:Name="WaystoneIconEditorPanel"
+                      Visibility="{Binding WaystoneIconEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Margin="2,8,0,6" FontSize="19" Text="Custom Affixes" />
+                    <ContentControl x:Name="WaystoneIcons"
+                                    Grid.Row="1"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch" />
+                    <Button x:Name="CloseWaystoneIconEditor"
+                            Grid.Row="2"
+                            Margin="0,10,0,0"
+                            Content="Back"
+                            Focusable="True"
+                            FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                            Style="{StaticResource BuildOverlay.BevelButton}" />
+                </Grid>
 
-                        <StackPanel Grid.Row="0"
-                                    Margin="2,8,0,6"
-                                    Orientation="Horizontal">
-                            <Path Width="16"
-                                  Height="16"
-                                  Margin="0,0,8,0"
-                                  VerticalAlignment="Center"
-                                  Data="{StaticResource BuildOverlay.Icons.Filter}"
-                                  Style="{StaticResource BuildOverlay.Icon}" />
-                            <TextBlock VerticalAlignment="Center"
-                                       FontSize="19"
-                                       Text="Additional Condition" />
-                        </StackPanel>
+                <Grid x:Name="AdditionalFilterEditorPanel"
+                      Visibility="{Binding AdditionalFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                        <Button Grid.Row="0"
-                                Width="24"
-                                Height="24"
-                                Padding="0"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center"
-                                Click="OnAddShowBlockClick"
-                                Content="+"
-                                FontSize="20"
+                    <StackPanel Grid.Row="0"
+                                Margin="2,8,0,6"
+                                Orientation="Horizontal">
+                        <Path Width="16"
+                              Height="16"
+                              Margin="0,0,8,0"
+                              VerticalAlignment="Center"
+                              Data="{StaticResource BuildOverlay.Icons.Filter}"
+                              Style="{StaticResource BuildOverlay.Icon}" />
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="19"
+                                   Text="Additional Condition" />
+                    </StackPanel>
+
+                    <Button Grid.Row="0"
+                            Width="24"
+                            Height="24"
+                            Padding="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Click="OnAddShowBlockClick"
+                            Content="+"
+                            FontSize="20"
+                            Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                            Style="{StaticResource BuildOverlay.IconButton}"
+                            ToolTip="Add a new Show block to the additional filter" />
+
+                    <Border Grid.Row="1"
+                            Background="{StaticResource BuildOverlay.Brushes.Inset}"
+                            BorderBrush="#2E2924"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                        <local:BindableTextEditor x:Name="AdditionalFilterEditor"
+                                                  Padding="10"
+                                                  cal:Message.Attach="[Event PreviewKeyDown] = [Action SaveAdditionalFilterOnShortcut($eventArgs)]"
+                                                  Background="Transparent"
+                                                  BoundText="{Binding AdditionalFilterDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  CompletionProvider="{Binding CompletionProvider}"
+                                                  FontFamily="Consolas"
+                                                  FontSize="14"
+                                                  Foreground="White"
+                                                  HorizontalScrollBarVisibility="Auto"
+                                                  LineNumbersForeground="#808080"
+                                                  ShowLineNumbers="True"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  WordWrap="False" />
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="AddAdditionalFilter"
+                                Grid.Column="0"
+                                Content="Save"
                                 Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                Style="{StaticResource BuildOverlay.BevelButton}" />
+
+                        <Button Grid.Column="1"
+                                Width="34"
+                                Margin="8,0,0,0"
+                                Padding="0"
+                                Click="OnClearAdditionalFilterClick"
+                                Content="&#xE74D;"
+                                FontFamily="Segoe MDL2 Assets"
+                                FontSize="16"
+                                Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
                                 Style="{StaticResource BuildOverlay.IconButton}"
-                                ToolTip="Add a new Show block to the additional filter" />
-
-                        <Border Grid.Row="1"
-                                Background="{StaticResource BuildOverlay.Brushes.Inset}"
-                                BorderBrush="#2E2924"
-                                BorderThickness="1"
-                                CornerRadius="3">
-                            <local:BindableTextEditor x:Name="AdditionalFilterEditor"
-                                                      MinHeight="120"
-                                                      Padding="10"
-                                                      cal:Message.Attach="[Event PreviewKeyDown] = [Action SaveAdditionalFilterOnShortcut($eventArgs)]"
-                                                      Background="Transparent"
-                                                      BoundText="{Binding AdditionalFilterDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                      CompletionProvider="{Binding CompletionProvider}"
-                                                      FontFamily="Consolas"
-                                                      FontSize="14"
-                                                      Foreground="White"
-                                                      HorizontalScrollBarVisibility="Auto"
-                                                      LineNumbersForeground="#808080"
-                                                      ShowLineNumbers="True"
-                                                      VerticalScrollBarVisibility="Auto"
-                                                      WordWrap="False" />
-                        </Border>
-
-                        <Grid Grid.Row="2" Margin="0,10,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-
-                            <Button x:Name="AddAdditionalFilter"
-                                    Grid.Column="0"
-                                    Content="Save"
-                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
-                                    Style="{StaticResource BuildOverlay.BevelButton}" />
-
-                            <Button Grid.Column="1"
-                                    Width="34"
-                                    Margin="8,0,0,0"
-                                    Padding="0"
-                                    Click="OnClearAdditionalFilterClick"
-                                    Content="&#xE74D;"
-                                    FontFamily="Segoe MDL2 Assets"
-                                    FontSize="16"
-                                    Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
-                                    Style="{StaticResource BuildOverlay.IconButton}"
-                                    ToolTip="Clear the additional filter" />
-                        </Grid>
+                                ToolTip="Clear the additional filter" />
                     </Grid>
                 </Grid>
             </Grid>
@@ -630,23 +735,21 @@
             </Border.Style>
             <Grid Margin="14,6,8,6">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="ToggleLabel" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock VerticalAlignment="Center"
-                           FontSize="22"
+                <TextBlock FontSize="22"
+                           Style="{StaticResource ToggleLabel}"
                            Text="Item Alert" />
                 <Controls:ToggleSwitch Grid.Column="1"
-                                       MinWidth="0"
-                                       Margin="14,0,0,0"
-                                       VerticalAlignment="Center"
                                        Focusable="False"
                                        IsOn="{Binding ItemAlertEnabled, Mode=TwoWay}"
                                        OffContent=""
-                                       OnContent="" />
+                                       OnContent=""
+                                       Style="{StaticResource BuildOverlay.Switch}" />
                 <Rectangle Grid.Column="2"
                            Width="1"
                            Height="26"

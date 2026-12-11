@@ -54,6 +54,8 @@ public sealed class Player
     /// </summary>
     public List<string> IgnoredMapMods { get; set; }
 
+    public Dictionary<string, string> WaystoneIcons { get; set; } = [];
+
     /// <summary>
     /// Gets or sets the levels.
     /// </summary>

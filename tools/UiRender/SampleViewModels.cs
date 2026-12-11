@@ -21,6 +21,7 @@ public static class SampleViewModels
         {
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
             "BuildView" => new BuildSampleViewModel(),
+            "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
         };
     }
@@ -114,8 +115,6 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool HideoutEnabled { get; set; } = true;
 
     public bool KingsmarchEnabled { get; set; }
-
-    public bool MapEnabled { get; set; } = true;
 
     public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(1.5);
 
@@ -250,6 +249,12 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 {
     public BuildDetailsSampleViewModel()
     {
+        WaystoneIcons = new WaystoneIconsViewModel(
+            new Player
+            {
+                WaystoneIcons = new() { ["ailment-stun-threshold"] = "shield", ["additional-projectiles"] = "target" },
+            },
+            () => { });
         SkillTrees =
         [
             new SkillTreeInformation { Index = 0, Title = "Act 1-5 Leveling", RequiredLevel = 30 },
@@ -306,7 +311,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool IsDefaultFilterStyleSelected => true;
 
-    public bool ItemFilterEnabled { get; set; }
+    public bool ItemFilterEnabled { get; set; } = true;
 
     public bool ItemAlertEnabled { get; set; } = true;
 
@@ -318,7 +323,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool AdditionalFilterEditorOpen { get; set; }
 
-    public bool MainFilterViewVisible => true;
+    public bool MainFilterViewVisible => !AdditionalFilterEditorOpen && !WaystoneIconEditorOpen;
 
     public string AdditionalFilterDraft { get; set; } = string.Empty;
 
@@ -329,6 +334,44 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool ShowBuildPlannerGuide { get; set; } = true;
 
     public bool ShowSupportCard { get; set; } = true;
+
+    public WaystoneIconsViewModel WaystoneIcons { get; }
+
+    private bool _mapLurkerEnabled = true;
+
+    public bool MapLurkerEnabled
+    {
+        get => _mapLurkerEnabled;
+        set
+        {
+            if (Set(ref _mapLurkerEnabled, value))
+            {
+                NotifyOfPropertyChange(nameof(CanOpenWaystoneIconEditor));
+            }
+        }
+    }
+
+    public bool CanOpenWaystoneIconEditor => MapLurkerEnabled && MainFilterViewVisible;
+
+    public bool WaystoneIconEditorOpen { get; private set; }
+
+    public void OpenWaystoneIconEditor()
+    {
+        WaystoneIconEditorOpen = true;
+        RefreshEditor();
+    }
+
+    public void CloseWaystoneIconEditor()
+    {
+        WaystoneIconEditorOpen = false;
+        RefreshEditor();
+    }
+
+    public void DismissSupportCard()
+    {
+        ShowSupportCard = false;
+        NotifyOfPropertyChange(nameof(ShowSupportCard));
+    }
 
     public void DismissBuildPlannerGuide()
     {
@@ -342,13 +385,53 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public void OpenAdditionalFilterEditor()
     {
+        AdditionalFilterEditorOpen = true;
+        RefreshEditor();
     }
 
     public void AddAdditionalFilter()
     {
+        AdditionalFilterEditorOpen = false;
+        RefreshEditor();
+    }
+
+    private void RefreshEditor()
+    {
+        NotifyOfPropertyChange(nameof(MainFilterViewVisible));
+        NotifyOfPropertyChange(nameof(AdditionalFilterEditorOpen));
+        NotifyOfPropertyChange(nameof(WaystoneIconEditorOpen));
+        NotifyOfPropertyChange(nameof(CanOpenWaystoneIconEditor));
     }
 
     public void BackToBuildSelector()
     {
     }
+}
+
+public sealed class WaystoneSampleViewModel : PropertyChangedBase
+{
+    public double ContentScale => 1;
+    public bool FireDamage => true;
+    public bool TemporalChain => true;
+    public bool HasCurse => true;
+    public bool Safe => false;
+    public bool NoElemental => false;
+    public bool ReflectElemental => false;
+    public bool ReflectPhysical => false;
+    public bool BothReflect => false;
+    public bool LightningDamage => false;
+    public bool ColdDamage => false;
+    public bool ChaosDamage => false;
+    public bool ElementalWeakness => false;
+    public bool Vulnerability => false;
+    public bool Enfeeble => false;
+    public bool Critical => false;
+    public bool Damage => false;
+    public bool CritOrDamage => false;
+
+    public WaystoneOverlayIcon[] CustomIcons { get; } =
+    [
+        new(PoeLurker.UI.IconPackData.Shield, "Ailment & Stun Threshold"),
+        new(PoeLurker.UI.IconPackData.Target, "Additional Projectiles"),
+    ];
 }

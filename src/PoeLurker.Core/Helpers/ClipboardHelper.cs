@@ -54,17 +54,20 @@ public static class ClipboardHelper
     /// </summary>
     /// <returns>The item in the clipboard.</returns>
     public static async Task<PoeItem> GetItemInClipboard()
+        => (await GetItemWithClipboardText()).Item;
+
+    internal static async Task<(PoeItem Item, string Text)> GetItemWithClipboardText()
     {
         try
         {
             Robot.CombineKeys(Key.Control, Key.C);
             await Task.Delay(100);
             var text = GetClipboardText();
-            return ItemParser.Parse(text);
+            return (ItemParser.Parse(text), text);
         }
         catch
         {
-            return null;
+            return default;
         }
     }
 

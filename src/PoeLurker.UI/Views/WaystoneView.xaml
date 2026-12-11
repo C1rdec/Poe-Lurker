@@ -58,6 +58,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Margin="0,0,8,0"
                         VerticalAlignment="Center"
@@ -139,6 +140,37 @@
                             Visibility="{Binding Damage, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
             </Grid>
+            <ItemsControl x:Name="CustomIcons"
+                          Grid.Column="2"
+                          MaxWidth="136"
+                          Margin="6,0,0,0"
+                          VerticalAlignment="Center">
+                <ItemsControl.Style>
+                    <Style TargetType="ItemsControl">
+                        <Style.Triggers>
+                            <Trigger Property="HasItems" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel HorizontalAlignment="Center" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <local:IconPack Width="30"
+                                        Height="30"
+                                        Margin="2,0"
+                                        AutomationProperties.Name="{Binding Tooltip}"
+                                        Data="{Binding Data}"
+                                        Foreground="#e7b577"
+                                        ToolTip="{Binding Tooltip}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </Grid>
     </Border>
 </UserControl>

@@ -1,0 +1,140 @@
+<UserControl x:Class="PoeLurker.UI.Views.WaystoneIconsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:cal="http://www.caliburnproject.org"
+             xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:icons="clr-namespace:PoeLurker.UI">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style BasedOn="{StaticResource BuildOverlay.CompactComboBox}" TargetType="ComboBox" />
+            <Style x:Key="WaystoneIconChoice" BasedOn="{StaticResource BuildOverlay.ComboItem}" TargetType="ComboBoxItem">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding CanAssign}" Value="False">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <DataTemplate x:Key="WaystoneIconOption">
+                <Border Background="Transparent" ToolTip="{Binding Label}">
+                    <icons:IconPack Width="15"
+                                    Height="15"
+                                    AutomationProperties.Name="{Binding Label}"
+                                    Data="{Binding Data}"
+                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border Padding="6,3" Style="{StaticResource BuildOverlay.Card}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <ScrollViewer Grid.Row="1" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="Assignments">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="46" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Margin="0,0,4,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="13"
+                                           Text="{Binding Modifier.Label}"
+                                           TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding Modifier.Description}" />
+                                <ComboBox Grid.Column="1"
+                                          AutomationProperties.Name="{Binding Modifier.Label}"
+                                          ItemContainerStyle="{StaticResource WaystoneIconChoice}"
+                                          ItemTemplate="{StaticResource WaystoneIconOption}"
+                                          ItemsSource="{Binding Icons}"
+                                          SelectedItem="{Binding SelectedIcon}"
+                                          ToolTip="{Binding SelectedIcon.Label}" />
+                                <Button Grid.Column="2"
+                                        Width="22"
+                                        Margin="3,0,0,0"
+                                        Padding="0"
+                                        cal:Action.TargetWithoutContext="{Binding}"
+                                        cal:Message.Attach="Remove"
+                                        AutomationProperties.Name="{Binding Modifier.Label, StringFormat='Remove icon for {0}'}"
+                                        Content="×"
+                                        Focusable="True"
+                                        FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                        Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                                        Style="{StaticResource BuildOverlay.IconButton}"
+                                        ToolTip="Remove icon" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            <Grid Margin="0,2,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="46" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="AvailableModifiers"
+                          Margin="0,0,4,0"
+                          AutomationProperties.Name="Available modifier"
+                          DropDownOpened="FocusModifierSearch"
+                          IsTextSearchEnabled="False"
+                          MaxDropDownHeight="220"
+                          SelectedItem="{Binding SelectedModifier}"
+                          TextSearch.TextPath="Label">
+                    <ComboBox.Tag>
+                        <TextBox Margin="4,4,4,0"
+                                 AutomationProperties.Name="Search affixes"
+                                 Controls:TextBoxHelper.Watermark="Search affixes"
+                                 Style="{StaticResource BuildOverlay.TextBox}"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                    </ComboBox.Tag>
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Description}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Margin="6,0,22,0"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                           IsHitTestVisible="False"
+                           Text="Add a modifier…">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedModifier}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <ComboBox x:Name="Icons"
+                          Grid.Column="1"
+                          AutomationProperties.Name="Icon for new modifier"
+                          ItemTemplate="{StaticResource WaystoneIconOption}"
+                          SelectedItem="{Binding SelectedIcon}"
+                          ToolTip="{Binding SelectedIcon.Label}" />
+                <Button x:Name="Add"
+                        Grid.Column="2"
+                        Margin="4,0,0,0"
+                        Padding="5,0"
+                        Content="Add"
+                        Focusable="True"
+                        FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                        Style="{StaticResource BuildOverlay.Chip}" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

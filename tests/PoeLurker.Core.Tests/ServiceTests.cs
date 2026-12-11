@@ -95,6 +95,25 @@ public class ServiceTests
         Assert.Equal(expected, service.MapEnabled);
     }
 
+    [Fact]
+    public void MapLurkerToggleSavesToMainSettingsAndKeepsCharacterAffixes()
+    {
+        var settings = new Settings { UserId = "saved-id" };
+        var saves = new List<string>();
+        var service = new SettingsService(settings, () => saves.Add(JsonSerializer.Serialize(settings)));
+        var player = JsonSerializer.Deserialize<Player>(
+            """{"Name":"Existing","MapLurkerEnabled":false,"WaystoneIcons":{"ailment-stun-threshold":"shield"}}""")!;
+
+        service.UpdateMapEnabled(true);
+        service.UpdateMapEnabled(true);
+        Assert.True(JsonSerializer.Deserialize<Settings>(Assert.Single(saves))!.MapEnabled);
+
+        service.UpdateMapEnabled(false);
+        Assert.False(JsonSerializer.Deserialize<Settings>(saves[1])!.MapEnabled);
+        Assert.Equal("shield", player.WaystoneIcons["ailment-stun-threshold"]);
+        Assert.DoesNotContain("MapLurkerEnabled", JsonSerializer.Serialize(player));
+    }
+
     [Theory]
     [InlineData(1.5, 1.0)]
     [InlineData(-0.2, 0.0)]

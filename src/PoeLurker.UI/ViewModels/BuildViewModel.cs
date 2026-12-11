@@ -775,12 +775,14 @@ public class BuildViewModel : PoeOverlayBase
             _itemFilterService,
             SettingsService,
             _soundService,
+            _playerService,
             _includeInventorySlots,
             _includePassives,
             _includeSkills)
         {
             IsBuildPlannerGuideDismissed = BuildDetails?.IsBuildPlannerGuideDismissed ?? false,
             PlannerBuildSelected = BuildDetails?.PlannerBuildSelected,
+            IsSupportCardDismissed = BuildDetails?.IsSupportCardDismissed ?? false,
         };
     }
 

@@ -119,6 +119,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         StartWithWindows = File.Exists(ShortcutFilePath);
         ShowInTaskBar = true;
         _settingsService.OnSave += SettingsService_OnSave;
+        _settingsService.MapEnabledChanged += SettingsService_MapEnabledChanged;
         if (settingsService.FirstLaunch)
         {
             if (StartWithWindows)
@@ -453,6 +454,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _session.Keyboard.BuildToggled += KeyboardLurker_BuildToggled;
             _session.Mouse.ItemDetails += ShowItemDetails;
             _session.Mouse.ItemIdentified += ItemIdentified;
+            _session.Player.PlayerChanged += RefreshMapLurker;
 
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
             _outgoingTradeBarOverlay = _container.GetInstance<OutgoingbarViewModel>();
@@ -552,6 +554,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             _closing = true;
             _settingsService.OnSave -= SettingsService_OnSave;
+            _settingsService.MapEnabledChanged -= SettingsService_MapEnabledChanged;
             _eventAggregator.Unsubscribe(this);
         }
 
@@ -573,6 +576,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _buildViewModel = null;
         if (_session != null)
         {
+            _session.Player.PlayerChanged -= RefreshMapLurker;
             _session.Client.AdminRequested -= CurrentLurker_AdminRequested;
             _session.Client.LeagueChanged -= CurrentLurker_LeagueChanged;
             if (_session.Mouse != null)
@@ -771,11 +775,18 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
     }
 
-    private void ItemIdentified(object sender, PoeItem item)
+    private void ItemIdentified(object sender, (PoeItem Item, string ClipboardText) copy)
     {
+        var session = _session;
+        if (session == null || session.Mouse != sender)
+        {
+            return;
+        }
+
+        var (item, clipboardText) = copy;
         if (_settingsService.MapEnabled && item is Map map)
         {
-            _ = ObserveAsync(Execute.OnUIThreadAsync(() => ShowMap(map)), "show the map overlay");
+            _ = ObserveAsync(Execute.OnUIThreadAsync(() => ShowMap(session, map, clipboardText)), "show the map overlay");
         }
         else if (_settingsService.ItemAlertEnabled && item.IsGood(_settingsService.ItemScoreOptions))
         {
@@ -786,22 +797,49 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <summary>
     /// Shows the map.
     /// </summary>
+    /// <param name="session">The game session that copied the item.</param>
     /// <param name="item">The item.</param>
-    private async Task ShowMap(Map item)
+    /// <param name="clipboardText">The copied item text.</param>
+    private async Task ShowMap(GameSession session, Map item, string clipboardText)
     {
+        if (item.Rarity == Rarity.Normal || _session != session || !_settingsService.MapEnabled)
+        {
+            return;
+        }
+
         if (!_popup.IsActive)
         {
             await Execute.OnUIThreadAsync(() => _windowManager.ShowWindowAsync(_popup));
             await Execute.OnUIThreadAsync(() => ActivateItemAsync(_popup));
         }
 
-        if (item.Rarity == Rarity.Normal)
+        if (_session != session || !_settingsService.MapEnabled)
         {
             return;
         }
 
-        _popup.Open(new WaystoneViewModel(item));
+        var waystone = new WaystoneViewModel(item, clipboardText);
+        waystone.ApplyCustomIcons(session.Player.ActivePlayer);
+        _popup.Open(waystone);
     }
+
+    private void RefreshMapLurker(object sender, Player player)
+        => Execute.OnUIThread(() =>
+        {
+            if (_session?.Player == sender && _popup?.PopupContent is WaystoneViewModel waystone)
+            {
+                waystone.ApplyCustomIcons(_session.Player.ActivePlayer);
+            }
+        });
+
+    private void SettingsService_MapEnabledChanged(object sender, EventArgs e)
+        => Execute.OnUIThread(() =>
+        {
+            if (!_settingsService.MapEnabled && _popup?.PopupContent is WaystoneViewModel)
+            {
+                _popup.ClearContent();
+            }
+        });
 
     /// <summary>
     /// Clipboards the lurker newitem.

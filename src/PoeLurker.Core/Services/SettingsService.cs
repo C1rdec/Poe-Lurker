@@ -68,6 +68,8 @@ public class SettingsService
     /// </summary>
     public event EventHandler OnSave;
 
+    public event EventHandler MapEnabledChanged;
+
     #endregion
 
     #region Properties
@@ -222,19 +224,30 @@ public class SettingsService
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [map enabled].
+    /// Gets the application-wide Map Lurker setting.
     /// </summary>
-    public bool MapEnabled
+    public bool MapEnabled => _settings.MapEnabled;
+
+    public void UpdateMapEnabled(bool enabled)
     {
-        get
+        var previous = MapEnabled;
+        if (previous == enabled)
         {
-            return _settings.MapEnabled;
+            return;
         }
 
-        set
+        _settings.MapEnabled = enabled;
+        try
         {
-            _settings.MapEnabled = value;
+            Save(raiseEvent: false);
         }
+        catch
+        {
+            _settings.MapEnabled = previous;
+            throw;
+        }
+
+        MapEnabledChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>

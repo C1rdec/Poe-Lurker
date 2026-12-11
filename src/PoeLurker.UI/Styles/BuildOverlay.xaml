@@ -173,6 +173,81 @@
         <Setter Property="Padding" Value="10,6" />
     </Style>
 
+    <Style x:Key="BuildOverlay.CompactComboBox" TargetType="ComboBox">
+        <Setter Property="MinHeight" Value="23" />
+        <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+        <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Text}" />
+        <Setter Property="MaxDropDownHeight" Value="280" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource BuildOverlay.ComboItem}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="Toggle"
+                                      Padding="6,2"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Style="{StaticResource BuildOverlay.ComboToggle}">
+                            <Grid>
+                                <ContentPresenter Margin="0,0,13,0"
+                                                  VerticalAlignment="Center"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                  IsHitTestVisible="False" />
+                                <Path Width="8"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Center"
+                                      Style="{StaticResource BuildOverlay.Caret}" />
+                            </Grid>
+                        </ToggleButton>
+                        <Popup x:Name="PART_Popup"
+                               AllowsTransparency="True"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=Toggle}"
+                               StaysOpen="False">
+                            <Border MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxWidth="320"
+                                    Background="{StaticResource BuildOverlay.Brushes.Popup}"
+                                    BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorderHover}"
+                                    BorderThickness="1"
+                                    CornerRadius="3">
+                                <DockPanel>
+                                    <ContentPresenter Content="{TemplateBinding Tag}" DockPanel.Dock="Top" />
+                                    <Grid>
+                                        <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                                      Margin="3"
+                                                      HorizontalScrollBarVisibility="Disabled"
+                                                      VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                        <TextBlock Margin="8,5" Text="No matches" Foreground="{StaticResource BuildOverlay.Brushes.Muted}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Grid>
+                                </DockPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Toggle" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!--  Bronze toggle switch: overrides the MahApps ToggleSwitch brushes in this scope.  -->
     <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOn" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#B9844A" /><GradientStop Offset="1" Color="#7E5428" /></LinearGradientBrush>
     <LinearGradientBrush x:Key="MahApps.Brushes.ToggleSwitch.FillOnPointerOver" StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#B9844A" /><GradientStop Offset="1" Color="#7E5428" /></LinearGradientBrush>

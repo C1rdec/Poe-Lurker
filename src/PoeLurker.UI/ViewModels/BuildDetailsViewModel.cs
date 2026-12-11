@@ -24,12 +24,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private readonly ItemFilterService _itemFilterService;
     private readonly SettingsService _settingsService;
     private readonly SoundService _soundService;
+    private readonly PlayerService _playerService;
+    private readonly Player _player;
     private readonly SoundPreview _soundPreview = new();
     private CancellationTokenSource _pendingVolumeSave;
     private bool _includeInventorySlots;
     private bool _includePassives;
     private bool _includeSkills;
-    private bool _additionalFilterEditorOpen;
+    private DetailsEditor _editor;
     private string _additionalFilterDraft;
     private string _lastAppliedBaseFilter;
     private string _lastAppliedFilterStyle;
@@ -43,6 +45,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         ItemFilterService itemFilterService,
         SettingsService settingsService,
         SoundService soundService,
+        PlayerService playerService,
         bool includeInventorySlots,
         bool includePassives,
         bool includeSkills)
@@ -53,6 +56,12 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _itemFilterService = itemFilterService;
         _settingsService = settingsService;
         _soundService = soundService;
+        _playerService = playerService;
+        _player = playerService.ActivePlayer;
+        if (_player != null)
+        {
+            WaystoneIcons = new WaystoneIconsViewModel(_player, playerService.Save);
+        }
         _includeInventorySlots = includeInventorySlots;
         _includePassives = includePassives;
         _includeSkills = includeSkills;
@@ -392,29 +401,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter);
 
-    public bool AdditionalFilterEditorOpen
-    {
-        get
-        {
-            return _additionalFilterEditorOpen;
-        }
+    public bool AdditionalFilterEditorOpen => _editor == DetailsEditor.AdditionalFilter;
 
-        set
-        {
-            if (_additionalFilterEditorOpen == value)
-            {
-                return;
-            }
-
-            _additionalFilterEditorOpen = value;
-            NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(MainFilterViewVisible));
-        }
-    }
+    public bool WaystoneIconEditorOpen => _editor == DetailsEditor.WaystoneIcons;
 
     public ICompletionProvider CompletionProvider { get; } = new ItemFilterCompletionProvider();
 
-    public bool MainFilterViewVisible => !AdditionalFilterEditorOpen;
+    public bool MainFilterViewVisible => _editor == DetailsEditor.None;
 
     public string AdditionalFilterDraft
     {
@@ -471,7 +464,48 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         NotifyOfPropertyChange(nameof(ShowBuildPlannerGuide));
     }
 
-    public bool ShowSupportCard => !_settingsService.ConnectedToPatreon;
+    internal bool IsSupportCardDismissed { get; set; }
+
+    public bool ShowSupportCard => !_settingsService.ConnectedToPatreon && !IsSupportCardDismissed;
+
+    public void DismissSupportCard()
+    {
+        IsSupportCardDismissed = true;
+        RefreshSupportCard();
+    }
+
+    public WaystoneIconsViewModel WaystoneIcons { get; }
+
+    public bool MapLurkerEnabled
+    {
+        get => _settingsService.MapEnabled;
+        set
+        {
+            if (MapLurkerEnabled != value)
+            {
+                _settingsService.UpdateMapEnabled(value);
+                NotifyOfPropertyChange();
+                NotifyOfPropertyChange(nameof(CanOpenWaystoneIconEditor));
+                if (!value && WaystoneIconEditorOpen)
+                {
+                    CloseWaystoneIconEditor();
+                }
+            }
+        }
+    }
+
+    public bool CanOpenWaystoneIconEditor =>
+        MapLurkerEnabled && MainFilterViewVisible && _player != null && _player == _playerService.ActivePlayer;
+
+    public void OpenWaystoneIconEditor()
+    {
+        if (CanOpenWaystoneIconEditor)
+        {
+            SetEditor(DetailsEditor.WaystoneIcons);
+        }
+    }
+
+    public void CloseWaystoneIconEditor() => SetEditor(DetailsEditor.None);
 
     public void RefreshSupportCard()
     {
@@ -492,13 +526,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public void OpenAdditionalFilterEditor()
     {
         AdditionalFilterDraft = AdditionalFilter;
-        AdditionalFilterEditorOpen = true;
+        SetEditor(DetailsEditor.AdditionalFilter);
     }
 
     public async Task AddAdditionalFilter()
     {
         AdditionalFilter = AdditionalFilterDraft;
-        AdditionalFilterEditorOpen = false;
+        SetEditor(DetailsEditor.None);
         await SaveFilter();
     }
 
@@ -514,5 +548,26 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public void BackToBuildSelector()
     {
         _showBuildSelector?.Invoke();
+    }
+
+    private void SetEditor(DetailsEditor editor)
+    {
+        if (_editor == editor)
+        {
+            return;
+        }
+
+        _editor = editor;
+        NotifyOfPropertyChange(nameof(MainFilterViewVisible));
+        NotifyOfPropertyChange(nameof(AdditionalFilterEditorOpen));
+        NotifyOfPropertyChange(nameof(WaystoneIconEditorOpen));
+        NotifyOfPropertyChange(nameof(CanOpenWaystoneIconEditor));
+    }
+
+    private enum DetailsEditor
+    {
+        None,
+        AdditionalFilter,
+        WaystoneIcons,
     }
 }

@@ -375,21 +375,7 @@
                         <Border Margin="0,14,0,0"
                                 Padding="16,2"
                                 Style="{StaticResource BuildOverlay.Card}">
-                            <StackPanel>
-                                <Grid Height="46">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="140" />
-                                        <ColumnDefinition />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Map Lurker" />
-                                    <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding MapEnabled}" Style="{StaticResource Settings.Switch}" />
-                                </Grid>
-                                <StackPanel Margin="0,0,0,12"
-                                            Visibility="{Binding MapEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <Rectangle Style="{StaticResource BuildOverlay.Divider}" />
-                                    <ContentControl x:Name="WaystoneTutorial" Margin="0,12,0,0" Focusable="False" />
-                                </StackPanel>
-                            </StackPanel>
+                            <ContentControl x:Name="WaystoneTutorial" Margin="0,12,0,12" Focusable="False" />
                         </Border>
                     </StackPanel>
                 </ScrollViewer>

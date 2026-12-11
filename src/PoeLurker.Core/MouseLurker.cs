@@ -54,7 +54,7 @@ public class MouseLurker : IDisposable
     /// <summary>
     /// Occurs when [item identified].
     /// </summary>
-    public event EventHandler<PoeItem> ItemIdentified;
+    public event EventHandler<(PoeItem Item, string ClipboardText)> ItemIdentified;
 
     /// <summary>
     /// Occurs when a new item is in the clipboard.
@@ -149,11 +149,10 @@ public class MouseLurker : IDisposable
         }
 
         await Task.Delay(100);
-        var item = await ParseItem();
-
-        if (item != null)
+        var copy = await ParseItem();
+        if (copy.Item != null)
         {
-            ItemIdentified?.Invoke(this, item);
+            ItemIdentified?.Invoke(this, copy);
         }
 
         ClipboardHelper.ClearClipboard();
@@ -169,7 +168,7 @@ public class MouseLurker : IDisposable
         if (e.Alt && _settingsService.SearchEnabled)
         {
             await Task.Delay(100);
-            var item = await ParseItem();
+            var (item, _) = await ParseItem();
             if (item != null)
             {
                 ItemDetails?.Invoke(this, item);
@@ -182,19 +181,19 @@ public class MouseLurker : IDisposable
     /// <summary>
     /// Parses the item.
     /// </summary>
-    private async Task<PoeItem> ParseItem()
+    private async Task<(PoeItem Item, string ClipboardText)> ParseItem()
     {
-        PoeItem item = default;
+        (PoeItem Item, string ClipboardText) copy = default;
         var retryCount = 2;
         for (var i = 0; i < retryCount; i++)
         {
-            item = await ClipboardHelper.GetItemInClipboard();
-            if (item == null)
+            copy = await ClipboardHelper.GetItemWithClipboardText();
+            if (copy.Item == null)
             {
-                return null;
+                return default;
             }
 
-            if (!item.Identified)
+            if (!copy.Item.Identified)
             {
                 await Task.Delay(50);
                 continue;
@@ -203,17 +202,17 @@ public class MouseLurker : IDisposable
             break;
         }
 
-        if (item == null || !item.Identified)
+        if (copy.Item == null || !copy.Item.Identified)
         {
-            return null;
+            return default;
         }
 
-        if (item.ItemClass == ItemClass.Unknown)
+        if (copy.Item.ItemClass == ItemClass.Unknown)
         {
-            return null;
+            return default;
         }
 
-        return item;
+        return copy;
     }
 
     #endregion

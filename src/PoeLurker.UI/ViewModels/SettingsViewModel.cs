@@ -537,23 +537,6 @@ public class SettingsViewModel : Screen
         }
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether [map enabled].
-    /// </summary>
-    public bool MapEnabled
-    {
-        get
-        {
-            return _settingService.MapEnabled;
-        }
-
-        set
-        {
-            _settingService.MapEnabled = value;
-            NotifyOfPropertyChange();
-        }
-    }
-
     public WaystoneTutorialViewModel WaystoneTutorial { get; }
 
     /// <summary>
@@ -1083,7 +1066,6 @@ public class SettingsViewModel : Screen
                 {
                     SearchEnabled = false;
                     DashboardEnabled = false;
-                    MapEnabled = false;
                     _settingService.ConnectedToPatreon = false;
                     _settingService.Save();
                 }
