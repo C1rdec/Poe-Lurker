@@ -14,9 +14,10 @@ using System.Windows.Data;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using PoeLurker.Core.Models;
 
 /// <summary>
-/// Converts an ascendancy name to its cached avatar image.
+/// Converts a build to its cached ascendancy avatar image.
 /// </summary>
 public class AscendancyImageConverter : MarkupExtension, IValueConverter
 {
@@ -32,22 +33,17 @@ public class AscendancyImageConverter : MarkupExtension, IValueConverter
     /// <inheritdoc />
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is not string ascendancy || string.IsNullOrWhiteSpace(ascendancy))
-        {
-            return null;
-        }
-
-        return Cache.GetOrAdd(ascendancy, Load);
+        return GetAvatar(value as Build);
     }
 
     /// <summary>
-    /// Gets a value indicating whether an avatar exists for the ascendancy.
+    /// Gets a value indicating whether an avatar exists for the build's ascendancy.
     /// </summary>
-    /// <param name="ascendancy">The ascendancy name.</param>
+    /// <param name="build">The build.</param>
     /// <returns>True when an avatar can be loaded.</returns>
-    public static bool HasAvatar(string ascendancy)
+    public static bool HasAvatar(Build build)
     {
-        return !string.IsNullOrWhiteSpace(ascendancy) && Cache.GetOrAdd(ascendancy, Load) != null;
+        return GetAvatar(build) != null;
     }
 
     /// <inheritdoc />
@@ -56,9 +52,23 @@ public class AscendancyImageConverter : MarkupExtension, IValueConverter
         throw new NotSupportedException();
     }
 
-    private static ImageSource Load(string ascendancy)
+    private static ImageSource GetAvatar(Build build)
     {
-        var name = string.Concat(ascendancy
+        var ascendancy = build?.Ascendancy;
+        if (string.IsNullOrWhiteSpace(ascendancy))
+        {
+            return null;
+        }
+
+        var avatarName = build.IsPoe2 && string.Equals(ascendancy, "Assassin", StringComparison.OrdinalIgnoreCase)
+            ? "AssassinPoe2"
+            : ascendancy;
+        return Cache.GetOrAdd(avatarName, Load);
+    }
+
+    private static ImageSource Load(string avatarName)
+    {
+        var name = string.Concat(avatarName
             .Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(w => char.ToUpperInvariant(w[0]) + w[1..]));
 

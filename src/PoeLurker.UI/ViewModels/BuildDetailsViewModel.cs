@@ -85,7 +85,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string Ascendancy => Build?.Ascendancy ?? "Unknown";
 
-    public bool HasUnknownAscendancy => !PoeLurker.UI.Converters.AscendancyImageConverter.HasAvatar(Ascendancy);
+    public bool HasUnknownAscendancy => !PoeLurker.UI.Converters.AscendancyImageConverter.HasAvatar(Build);
 
     public System.Collections.Generic.List<SkillTreeInformation> SkillTrees => Build?.SkillTrees;
 

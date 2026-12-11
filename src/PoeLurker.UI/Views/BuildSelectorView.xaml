@@ -162,7 +162,25 @@
                                                     </Style>
                                                 </Image.Style>
                                             </Image>
-                                            <Image Height="50" HorizontalAlignment="Center" VerticalAlignment="Center" Source="{Binding Ascendancy, Converter={Converters:AscendancyImageConverter}}" />
+                                            <Image Width="50"
+                                                   Height="50"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Source="{Binding Build, Converter={Converters:AscendancyImageConverter}}"
+                                                   Stretch="UniformToFill">
+                                                <Image.Clip>
+                                                    <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25" />
+                                                </Image.Clip>
+                                                <Image.Style>
+                                                    <Style TargetType="Image">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasUnknownAscendancy}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Image.Style>
+                                            </Image>
                                             <ContentControl Height="40"
                                                             HorizontalAlignment="Center"
                                                             VerticalAlignment="Bottom"

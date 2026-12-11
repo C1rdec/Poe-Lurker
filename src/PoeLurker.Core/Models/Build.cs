@@ -86,6 +86,11 @@ public class Build
     public string Ascendancy { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the build is for Path of Exile 2.
+    /// </summary>
+    public bool IsPoe2 { get; set; }
+
+    /// <summary>
     /// Gets or sets the notes.
     /// </summary>
     public string Notes { get; set; }

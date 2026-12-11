@@ -193,6 +193,7 @@ public class PathOfBuildingService : HttpServiceBase
 
         build.Xml = xml;
         var document = XDocument.Parse(build.Xml);
+        build.IsPoe2 = document.Root.Name == "PathOfBuilding2";
         var buildElement = document.Root.Element("Build");
         if (buildElement != null)
         {
@@ -896,6 +897,8 @@ public class PathOfBuildingService : HttpServiceBase
             ["Invoker"] = "Monk1",
             ["Acolyte of Chayula"] = "Monk2",
             ["Martial Artist"] = "Monk3",
+            ["Assassin"] = "Shadow1",
+            ["Infiltrator"] = "Shadow2",
             ["Witchhunter"] = "Mercenary1",
             ["Gemling Legionnaire"] = "Mercenary2",
             ["Tactician"] = "Mercenary3",

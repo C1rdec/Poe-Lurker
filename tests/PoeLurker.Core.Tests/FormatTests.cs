@@ -35,6 +35,36 @@ public class FormatTests
         Assert.False(PathOfBuildingService.IsValid(service.Encode("<PathOfBuilding>")));
     }
 
+    [Theory]
+    [InlineData("Assassin", "Shadow1")]
+    [InlineData("Infiltrator", "Shadow2")]
+    public void ImportsAndExportsPoe2ShadowBuilds(string ascendancy, string internalId)
+    {
+        var service = new PathOfBuildingService();
+        var xml = $"""
+            <PathOfBuilding2><Build className="Shadow" ascendClassName="{ascendancy}" /></PathOfBuilding2>
+            """;
+
+        var build = service.Decode(xml);
+
+        Assert.True(build.IsPoe2);
+        Assert.Equal("Shadow", build.Class);
+        Assert.Equal(ascendancy, build.Ascendancy);
+        using var plannerBuild = JsonDocument.Parse(service.ConvertToOfficialBuild(build.Value));
+        Assert.Equal(internalId, plannerBuild.RootElement.GetProperty("ascendancy").GetString());
+    }
+
+    [Fact]
+    public void DistinguishesPoe1AssassinBuilds()
+    {
+        var service = new PathOfBuildingService();
+        const string xml = """
+            <PathOfBuilding><Build className="Shadow" ascendClassName="Assassin" /></PathOfBuilding>
+            """;
+
+        Assert.False(service.Decode(xml).IsPoe2);
+    }
+
     [Fact]
     public void PlannerExportPreservesUnicodeAndOmitsDisabledSections()
     {

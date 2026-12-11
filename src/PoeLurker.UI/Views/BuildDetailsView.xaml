@@ -176,7 +176,7 @@
                 </Image>
                 <Image Width="58"
                        Height="58"
-                       Source="{Binding Ascendancy, Converter={Converters:AscendancyImageConverter}}"
+                       Source="{Binding Build, Converter={Converters:AscendancyImageConverter}}"
                        Stretch="UniformToFill">
                     <Image.Clip>
                         <EllipseGeometry Center="29,29"

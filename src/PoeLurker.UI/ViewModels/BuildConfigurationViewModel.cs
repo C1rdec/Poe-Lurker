@@ -69,7 +69,7 @@ public class BuildConfigurationViewModel : PropertyChangedBase
         }
     }
 
-    public bool HasUnknownAscendancy => !PoeLurker.UI.Converters.AscendancyImageConverter.HasAvatar(Ascendancy);
+    public bool HasUnknownAscendancy => !PoeLurker.UI.Converters.AscendancyImageConverter.HasAvatar(Build);
 
     public bool Selected
     {

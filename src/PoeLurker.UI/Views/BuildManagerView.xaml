@@ -71,11 +71,29 @@
                                                         Grid.Column="0"
                                                         Margin="20,0,0,0"
                                                         Orientation="Horizontal">
-                                                <Image Height="50"
+                                                <Image Width="50"
+                                                       Height="50"
                                                        HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
-                                                       Source="/Assets/Assassin_avatar.png"
-                                                       Visibility="{Binding Ascendancy, Converter={Converters:StringConverter}, ConverterParameter='Assassin'}" />
+                                                       Source="{Binding Build, Converter={Converters:AscendancyImageConverter}}"
+                                                       Stretch="UniformToFill">
+                                                    <Image.Clip>
+                                                        <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25" />
+                                                    </Image.Clip>
+                                                    <Image.Style>
+                                                        <Style TargetType="Image">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Ascendancy}" Value="Assassin">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Ascendancy}" Value="Infiltrator">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Image.Style>
+                                                </Image>
                                                 <Image Height="50"
                                                        HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"

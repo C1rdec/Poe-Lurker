@@ -271,9 +271,11 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public string DisplayName => $"{ClassName} ({Ascendancy})";
 
-    public string ClassName => "Templar";
+    public Build Build { get; } = new() { Class = "Templar", Ascendancy = "Inquisitor" };
 
-    public string Ascendancy => "Inquisitor";
+    public string ClassName => Build.Class;
+
+    public string Ascendancy => Build.Ascendancy;
 
     public bool HasUnknownAscendancy => false;
 
