@@ -36,19 +36,21 @@ public class FormatTests
     }
 
     [Theory]
-    [InlineData("Assassin", "Shadow1")]
-    [InlineData("Infiltrator", "Shadow2")]
-    public void ImportsAndExportsPoe2ShadowBuilds(string ascendancy, string internalId)
+    [InlineData("Shadow", "Assassin", "Shadow1")]
+    [InlineData("Shadow", "Infiltrator", "Shadow2")]
+    [InlineData("Duelist", "Master at Arms", "Duelist1")]
+    [InlineData("Duelist", "Knight", "Duelist2")]
+    public void ImportsAndExportsPoe2AscendancyBuilds(string className, string ascendancy, string internalId)
     {
         var service = new PathOfBuildingService();
         var xml = $"""
-            <PathOfBuilding2><Build className="Shadow" ascendClassName="{ascendancy}" /></PathOfBuilding2>
+            <PathOfBuilding2><Build className="{className}" ascendClassName="{ascendancy}" /></PathOfBuilding2>
             """;
 
         var build = service.Decode(xml);
 
         Assert.True(build.IsPoe2);
-        Assert.Equal("Shadow", build.Class);
+        Assert.Equal(className, build.Class);
         Assert.Equal(ascendancy, build.Ascendancy);
         using var plannerBuild = JsonDocument.Parse(service.ConvertToOfficialBuild(build.Value));
         Assert.Equal(internalId, plannerBuild.RootElement.GetProperty("ascendancy").GetString());

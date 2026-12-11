@@ -899,6 +899,8 @@ public class PathOfBuildingService : HttpServiceBase
             ["Martial Artist"] = "Monk3",
             ["Assassin"] = "Shadow1",
             ["Infiltrator"] = "Shadow2",
+            ["Master at Arms"] = "Duelist1",
+            ["Knight"] = "Duelist2",
             ["Witchhunter"] = "Mercenary1",
             ["Gemling Legionnaire"] = "Mercenary2",
             ["Tactician"] = "Mercenary3",
