@@ -436,11 +436,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         {
             offer.BuyerInSameInstance = true;
         }
-
-        if (SettingsService.JoinHideoutEnabled)
-        {
-            _soundService.PlayJoinHideout(SettingsService.JoinHideoutVolume);
-        }
     }
 
     /// <summary>
