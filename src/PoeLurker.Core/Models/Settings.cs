@@ -49,6 +49,7 @@ public sealed class Settings
         ItemAlertResistanceThreshold = ItemScoreOptions.DefaultResistanceThreshold;
         ItemAlertLifeThreshold = ItemScoreOptions.DefaultLifeThreshold;
         TradebarScaling = 1;
+        DivineRatioEnabled = true;
         LifeForeground = "#FFFFFFFF";
         ToolTipDelay = 1000;
     }
@@ -210,6 +211,11 @@ public sealed class Settings
     /// Gets or sets a value indicating whether [hide in background].
     /// </summary>
     public bool DeleteItemEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the PoE 2 Divine ratio overlay is enabled.
+    /// </summary>
+    public bool DivineRatioEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets the life foreground.

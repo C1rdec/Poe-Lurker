@@ -398,14 +398,23 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
+                                    <RowDefinition Height="42" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="160" />
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="50" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Life Foreground" />
-                                <colorpicker:PortableColorPicker Grid.Column="1"
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Divine Ratio (PoE 2)" />
+                                <Controls:ToggleSwitch Grid.Column="1"
+                                                       AutomationProperties.Name="Divine Ratio (PoE 2)"
+                                                       IsOn="{Binding DivineRatioEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                                <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+
+                                <TextBlock Grid.Row="1" Style="{StaticResource BuildOverlay.RowLabel}" Text="Life Foreground" />
+                                <colorpicker:PortableColorPicker Grid.Row="1"
+                                                                 Grid.Column="1"
                                                                  Width="120"
                                                                  Height="28"
                                                                  Margin="8,0"
@@ -416,11 +425,11 @@
                                                                  ShowAlpha="False"
                                                                  ShowFractionalPart="False"
                                                                  Style="{StaticResource DefaultColorPickerStyle}" />
-                                <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-                                <TextBlock Grid.Row="1"
+                                <Rectangle Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+                                <TextBlock Grid.Row="2"
                                            Style="{StaticResource BuildOverlay.RowLabel}"
                                            Text="UI Scaling" />
-                                <Slider Grid.Row="1"
+                                <Slider Grid.Row="2"
                                         Grid.Column="1"
                                         Controls:SliderHelper.ChangeValueBy="SmallChange"
                                         Controls:SliderHelper.EnableMouseWheel="MouseHover"
@@ -431,7 +440,7 @@
                                         SmallChange="0.1"
                                         Value="{Binding TradebarScaling}"
                                         Style="{StaticResource Settings.Slider}" />
-                                <TextBlock Grid.Row="1"
+                                <TextBlock Grid.Row="2"
                                            Grid.Column="2"
                                            Style="{StaticResource BuildOverlay.Value}"
                                            Text="{Binding TradebarScaling, StringFormat={}{0:0.0}x}" />

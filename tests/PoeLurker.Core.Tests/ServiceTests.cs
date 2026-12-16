@@ -69,6 +69,7 @@ public class ServiceTests
         Assert.Equal("saved-id", service.UserId);
         Assert.Equal(0.25, service.AlertVolume);
         Assert.True(service.IncomingTradeEnabled);
+        Assert.True(service.DivineRatioEnabled);
         service.Save();
         service.Save(raiseEvent: false);
         Assert.Equal(new[] { "persist", "notify", "persist" }, calls);

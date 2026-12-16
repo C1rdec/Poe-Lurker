@@ -574,6 +574,15 @@ public class SettingsService
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the PoE 2 Divine ratio overlay is enabled.
+    /// </summary>
+    public bool DivineRatioEnabled
+    {
+        get => _settings.DivineRatioEnabled;
+        set => _settings.DivineRatioEnabled = value;
+    }
+
+    /// <summary>
     /// Gets or sets the life foreground.
     /// </summary>
     public string LifeForeground

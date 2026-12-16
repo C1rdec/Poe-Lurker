@@ -122,6 +122,8 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public HotkeySampleViewModel KingsmarchHotkey { get; set; } = new("Kingsmarch", Modifiers.None, KeyCode.None);
 
+    public bool DivineRatioEnabled { get; set; } = true;
+
     public Color LifebarColor { get; set; } = Color.FromRgb(0xC1, 0x1B, 0x17);
 
     public double TradebarScaling { get; set; } = 1.2;

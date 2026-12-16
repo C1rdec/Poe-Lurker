@@ -61,6 +61,8 @@ public class LifeBulbViewModel : BulbViewModelBase
         }
     }
 
+    private bool CanShowInHideout => SettingsService.DivineRatioEnabled && _session?.IsInHideout == true;
+
     #endregion
 
     #region Methods
@@ -80,7 +82,7 @@ public class LifeBulbViewModel : BulbViewModelBase
 
     protected override void ShowView()
     {
-        if (_session?.IsInHideout == true)
+        if (CanShowInHideout)
         {
             base.ShowView();
         }
@@ -90,6 +92,14 @@ public class LifeBulbViewModel : BulbViewModelBase
     {
         base.OnSettingsSaved(sender, e);
         NotifyOfPropertyChange(nameof(LifeForeground));
+        Execute.BeginOnUIThread(() =>
+        {
+            UpdateHideoutVisibility();
+            if (CanShowInHideout)
+            {
+                _session.RefreshDivineCurrencyLine();
+            }
+        });
     }
 
     protected override Task OnDeactivateAsync(bool close, CancellationToken cancellationToken)
@@ -133,7 +143,7 @@ public class LifeBulbViewModel : BulbViewModelBase
 
     private void UpdateHideoutVisibility()
     {
-        if (_session?.IsInHideout == true &&
+        if (CanShowInHideout &&
             (!SettingsService.HideInBackground || PoeApplicationContext.InForeground || DockingHelper.IsWindowInForeground))
         {
             ShowView();

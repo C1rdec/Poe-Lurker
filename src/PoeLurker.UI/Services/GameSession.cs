@@ -138,9 +138,9 @@ internal sealed class GameSession : IDisposable
     }
 
     // This runs on the shell's UI thread, which also disposes the session.
-    private void RefreshDivineCurrencyLine()
+    public void RefreshDivineCurrencyLine()
     {
-        if (!_disposed && _poe2Ninja != null && _divineCurrencyLoad.IsCompleted)
+        if (!_disposed && _settingsService.DivineRatioEnabled && _poe2Ninja != null && _divineCurrencyLoad.IsCompleted)
         {
             _divineCurrencyLoad = LoadDivineCurrencyLineAsync(_lifetime.Token);
         }

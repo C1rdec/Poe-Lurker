@@ -162,7 +162,18 @@ public class ItemFilterCompletionProvider : ICompletionProvider
                 insert += _closing;
             }
 
-            document.Replace(segment, insert);
+            var length = segment.Length;
+            if (insert.EndsWith(' ') && segment.EndOffset < document.TextLength)
+            {
+                var next = document.GetCharAt(segment.EndOffset);
+                if (next is ' ' or '\t')
+                {
+                    insert = insert[..^1] + next;
+                    length++;
+                }
+            }
+
+            document.Replace(segment.Offset, length, insert);
         }
     }
 }

@@ -272,6 +272,20 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the PoE 2 Divine ratio overlay is enabled.
+    /// </summary>
+    public bool DivineRatioEnabled
+    {
+        get => _settingService.DivineRatioEnabled;
+
+        set
+        {
+            _settingService.DivineRatioEnabled = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
+    /// <summary>
     /// Gets or sets the color of the lifebar.
     /// </summary>
     public Color LifebarColor
