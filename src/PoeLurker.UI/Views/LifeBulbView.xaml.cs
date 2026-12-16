@@ -8,12 +8,15 @@ namespace PoeLurker.UI.Views;
 
 using System;
 using System.Windows;
+using System.Windows.Interop;
+using PoeLurker.Core;
 
 /// <summary>
 /// Interaction logic for LifeBulbView.xaml.
 /// </summary>
 public partial class LifeBulbView : Window
 {
+    private const uint WsExTransparent = 0x00000020;
     private Window _parent;
 
     /// <summary>
@@ -25,12 +28,14 @@ public partial class LifeBulbView : Window
         HideFromAltTab();
     }
 
-    /// <summary>
-    /// Resizes the life bulb.
-    /// </summary>
-    public void ResizeLifeBulb()
+    protected override void OnSourceInitialized(EventArgs e)
     {
-        RectangleGeometry.Rect = new Rect(new Point(0, Height / 2), new Size(Width, Height / 2));
+        base.OnSourceInitialized(e);
+
+        var handle = new WindowInteropHelper(this).Handle;
+        var styleIndex = (int)Native.GWL.GWL_EXSTYLE;
+        var style = (uint)Native.GetWindowLong(handle, styleIndex).ToInt64();
+        Native.SetWindowLong(handle, styleIndex, style | WsExTransparent);
     }
 
     /// <summary>
@@ -56,6 +61,7 @@ public partial class LifeBulbView : Window
             Height = 1,
 
             WindowStyle = WindowStyle.ToolWindow, // Set window style as ToolWindow to avoid its icon in AltTab
+            ShowActivated = false,
             ShowInTaskbar = false,
         };
 

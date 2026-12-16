@@ -36,8 +36,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     private readonly KeyboardLurker _keyboardLurker;
     private readonly TradebarContext _context;
     private readonly List<OfferViewModel> _activeOffers = [];
-    private readonly IEventAggregator _eventAggregator;
-    private System.Action _removeActive;
     private readonly List<TradeEvent> _soldOffers;
     private readonly SoundService _soundService;
     private readonly PushBulletService _pushBulletService;
@@ -51,7 +49,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <summary>
     /// Initializes a new instance of the <see cref="TradebarViewModel" /> class.
     /// </summary>
-    /// <param name="eventAggregator">The event aggregator.</param>
     /// <param name="clientLurker">The client lurker.</param>
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="keyboardLurker">The keyboard lurker.</param>
@@ -64,7 +61,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <param name="pushHoverService">The PushHover service.</param>
     /// <param name="stashTabService">The stash tab service.</param>
     public TradebarViewModel(
-        IEventAggregator eventAggregator,
         ClientLurker clientLurker,
         ProcessService processLurker,
         KeyboardLurker keyboardLurker,
@@ -77,7 +73,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         StashTabService stashTabService)
         : base(dockingHelper, processLurker, settingsService)
     {
-        _eventAggregator = eventAggregator;
         _keyboardHelper = keyboardHelper;
         _soundService = soundService;
         _clientLurker = clientLurker;
@@ -407,8 +402,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
             }
         }
 
-        // Listener: LeagueViewModel
-        // this._eventAggregator.PublishOnUIThread(new TradeCompletedEvent());
         RemoveOffer(offer);
     }
 
@@ -482,7 +475,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
             {
                 if (offer.Active)
                 {
-                    _removeActive?.Invoke();
                     _stashTabService.Close();
                 }
 
@@ -492,11 +484,9 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
                 if (activeOffer != null)
                 {
                     activeOffer.Active = true;
-                    SendToLifeBulb(activeOffer.Event);
                 }
                 else
                 {
-                    _removeActive?.Invoke();
                     _stashTabService.Close();
                 }
 
@@ -517,27 +507,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         }
 
         ActiveOffer.Active = true;
-
-        if (offer.Equals(ActiveOffer))
-        {
-            SendToLifeBulb(ActiveOffer.Event);
-        }
-    }
-
-    /// <summary>
-    /// Sends to life bulb.
-    /// </summary>
-    /// <param name="tradeEvent">The trade event.</param>
-    private void SendToLifeBulb(TradeEvent tradeEvent)
-    {
-        var viewModel = new PositionViewModel(tradeEvent, SettingsService, _stashTabService);
-        _eventAggregator.PublishOnUIThreadAsync(new LifeBulbMessage()
-        {
-            View = viewModel,
-            OnShow = (a) => { _removeActive = a; },
-            Action = SearchItem,
-            SubAction = LocateItem,
-        });
     }
 
     /// <summary>
@@ -570,8 +539,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
 
         _activeOffers.Insert(0, offer);
         ActiveOffer.Active = true;
-
-        SendToLifeBulb(offer.Event);
     }
 
     /// <summary>
@@ -581,7 +548,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     {
         TradeOffers.Clear();
         _activeOffers.Clear();
-        _removeActive?.Invoke();
 
         NotifyOfPropertyChange("ActiveOffer");
     }

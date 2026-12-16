@@ -160,7 +160,7 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     /// <summary>
     /// Shows the view.
     /// </summary>
-    protected void ShowView()
+    protected virtual void ShowView()
     {
         if (_manualHide || View == null || !View.IsLoaded)
         {
@@ -250,7 +250,7 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    private void SettingsService_OnSave(object sender, EventArgs e)
+    protected virtual void OnSettingsSaved(object sender, EventArgs e)
     {
         NotifyOfPropertyChange(nameof(DebugEnabled));
 
@@ -314,7 +314,7 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     protected override Task OnActivatedAsync(CancellationToken token)
     {
         ProcessLurker.ProcessClosed += Lurker_PoeClosed;
-        SettingsService.OnSave += SettingsService_OnSave;
+        SettingsService.OnSave += OnSettingsSaved;
 
         if (DockingHelper != null)
         {
@@ -334,7 +334,7 @@ public abstract class PoeOverlayBase : Screen, IViewAware
         if (close)
         {
             ProcessLurker.ProcessClosed -= Lurker_PoeClosed;
-            SettingsService.OnSave -= SettingsService_OnSave;
+            SettingsService.OnSave -= OnSettingsSaved;
 
             if (DockingHelper != null)
             {

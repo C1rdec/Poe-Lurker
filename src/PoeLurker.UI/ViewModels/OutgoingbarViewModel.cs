@@ -34,8 +34,6 @@ public class OutgoingbarViewModel : PoeOverlayBase
     private readonly ClientLurker _clientLurker;
     private readonly PoeKeyboardHelper _keyboardHelper;
     private readonly Timer _timer;
-    private readonly IEventAggregator _eventAggregator;
-    private System.Action _removeActive;
     private OutgoingOfferViewModel _activeOffer;
     private string _searchValue;
 
@@ -46,14 +44,12 @@ public class OutgoingbarViewModel : PoeOverlayBase
     /// <summary>
     /// Initializes a new instance of the <see cref="OutgoingbarViewModel" /> class.
     /// </summary>
-    /// <param name="eventAggregator">The event aggregator.</param>
     /// <param name="clientLurker">The client lurker.</param>
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="dockingHelper">The docking helper.</param>
     /// <param name="keyboardHelper">The keyboard helper.</param>
     /// <param name="settingsService">The settings service.</param>
     public OutgoingbarViewModel(
-        IEventAggregator eventAggregator,
         ClientLurker clientLurker,
         ProcessService processLurker,
         DockingHelper dockingHelper,
@@ -66,7 +62,6 @@ public class OutgoingbarViewModel : PoeOverlayBase
         _timer = new Timer(50);
         _timer.Elapsed += Timer_Elapsed;
         _keyboardHelper = keyboardHelper;
-        _eventAggregator = eventAggregator;
         _clientLurker = clientLurker;
 
         Offers.CollectionChanged += Offers_CollectionChanged;
@@ -258,7 +253,6 @@ public class OutgoingbarViewModel : PoeOverlayBase
         await InsertEvent(_activeOffer.Event);
         RemoveOffer(_activeOffer);
         _activeOffer = null;
-        _removeActive = null;
     }
 
     /// <summary>
@@ -289,11 +283,6 @@ public class OutgoingbarViewModel : PoeOverlayBase
     /// <param name="offer">The offer.</param>
     private void RemoveOffer(OutgoingOfferViewModel offer)
     {
-        if (offer == _activeOffer)
-        {
-            _removeActive?.Invoke();
-        }
-
         _timer.Stop();
         Execute.OnUIThread(() => Offers.Remove(offer));
         _timer.Start();
@@ -304,7 +293,6 @@ public class OutgoingbarViewModel : PoeOverlayBase
     /// </summary>
     private void ClearAll()
     {
-        _removeActive?.Invoke();
         Offers.Clear();
     }
 
@@ -393,13 +381,6 @@ public class OutgoingbarViewModel : PoeOverlayBase
 
         _activeOffer = offer;
         _activeOffer.SetActive();
-
-        _eventAggregator.PublishOnUIThreadAsync(new LifeBulbMessage()
-        {
-            View = new TradeValueViewModel(offer.Event, SettingsService),
-            OnShow = (a) => { _removeActive = a; },
-            Action = async () => { await _keyboardHelper.Trade(offer.Event.PlayerName); },
-        });
     }
 
     #endregion

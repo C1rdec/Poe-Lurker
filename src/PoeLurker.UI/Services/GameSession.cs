@@ -3,17 +3,25 @@ namespace PoeLurker.UI.Services;
 using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Events;
+using PoeLurker.Patreon.Models.Ninja;
+using PoeLurker.Patreon.Services;
 using ProcessLurker;
 
 internal sealed class GameSession : IDisposable
 {
+    private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private readonly SimpleContainer _container;
     private readonly int _processId;
     private readonly SettingsService _settingsService;
     private readonly SoundService _soundService;
     private readonly CancellationTokenSource _lifetime = new();
+    private readonly Poe2NinjaService _poe2Ninja;
+    private Task _divineCurrencyLoad = Task.CompletedTask;
+    private string _leagueId;
+    private CurrencyLine _divineCurrencyLine;
     private bool _disposed;
 
     public GameSession(
@@ -30,6 +38,7 @@ internal sealed class GameSession : IDisposable
         Client = new ClientLurker(processId);
         try
         {
+            _poe2Ninja = PoeApplicationContext.Poe2 ? new Poe2NinjaService() : null;
             Client.GeneratingLevel += OnGeneratingLevel;
             Player = new PlayerService(Client);
             ItemFilter = new ItemFilterService(Player, filterFiles, settingsService, _lifetime.Token);
@@ -41,17 +50,30 @@ internal sealed class GameSession : IDisposable
         {
             Client.PlayerJoined -= OnPlayerJoined;
             Client.GeneratingLevel -= OnGeneratingLevel;
+            _poe2Ninja?.Dispose();
             Player?.Dispose();
             Client.Dispose();
             _lifetime.Dispose();
             throw;
         }
+
+        RefreshDivineCurrencyLine();
     }
 
     public ClientLurker Client { get; }
     public PlayerService Player { get; }
     public ItemFilterService ItemFilter { get; }
+
+    public string LeagueId => _leagueId;
+
+    /// <summary>Gets the latest PoE 2 Divine Orb quote cached for this session.</summary>
+    public CurrencyLine DivineCurrencyLine => _divineCurrencyLine;
+
     public bool IsInHideout { get; private set; }
+
+    public event EventHandler HideoutChanged;
+    public event EventHandler DivineCurrencyLineChanged;
+
     public DockingHelper Docking { get; private set; }
     public KeyboardLurker Keyboard { get; private set; }
     public MouseLurker Mouse { get; private set; }
@@ -83,9 +105,18 @@ internal sealed class GameSession : IDisposable
         }
 
         _disposed = true;
+        _leagueId = null;
+        _divineCurrencyLine = null;
+        if (IsInHideout)
+        {
+            IsInHideout = false;
+            HideoutChanged?.Invoke(this, EventArgs.Empty);
+        }
+
         Client.PlayerJoined -= OnPlayerJoined;
         Client.GeneratingLevel -= OnGeneratingLevel;
         _lifetime.Cancel();
+        _poe2Ninja?.Dispose();
         ItemFilter.ApplyInGameAsync = null;
         _container.UnregisterHandler<ItemFilterService>();
         _container.UnregisterHandler<PlayerService>();
@@ -106,16 +137,82 @@ internal sealed class GameSession : IDisposable
         _lifetime.Dispose();
     }
 
+    // This runs on the shell's UI thread, which also disposes the session.
+    private void RefreshDivineCurrencyLine()
+    {
+        if (!_disposed && _poe2Ninja != null && _divineCurrencyLoad.IsCompleted)
+        {
+            _divineCurrencyLoad = LoadDivineCurrencyLineAsync(_lifetime.Token);
+        }
+    }
+
+    private async Task LoadDivineCurrencyLineAsync(CancellationToken token)
+    {
+        try
+        {
+            var leagueId = LeagueId;
+            if (string.IsNullOrWhiteSpace(leagueId))
+            {
+                var leagues = await _poe2Ninja.GetLeaguesAsync(token);
+                if (_disposed)
+                {
+                    return;
+                }
+
+                leagueId = leagues.FirstOrDefault()?.Id;
+                if (string.IsNullOrWhiteSpace(leagueId))
+                {
+                    return;
+                }
+
+                _leagueId = leagueId;
+            }
+
+            var line = await _poe2Ninja.GetDivineRationAsync(leagueId, token);
+            if (!_disposed && line != null)
+            {
+                _divineCurrencyLine = line;
+                DivineCurrencyLineChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn(ex, "Could not load the PoE 2 Divine Orb price.");
+        }
+    }
+
     private void OnGeneratingLevel(object sender, GeneratingLevelEvent e)
     {
-        IsInHideout = e.Area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
+        var isInHideout = e.Area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
+        Execute.BeginOnUIThread(() => UpdateHideout(isInHideout));
     }
 
     private void OnPlayerJoined(object sender, PlayerJoinedEvent e)
     {
-        if (IsInHideout && _settingsService.JoinHideoutEnabled)
+        Execute.BeginOnUIThread(() =>
         {
-            _soundService.PlayJoinHideout(_settingsService.JoinHideoutVolume);
+            if (!_disposed && IsInHideout && _settingsService.JoinHideoutEnabled)
+            {
+                _soundService.PlayJoinHideout(_settingsService.JoinHideoutVolume);
+            }
+        });
+    }
+
+    private void UpdateHideout(bool isInHideout)
+    {
+        if (_disposed || IsInHideout == isInHideout)
+        {
+            return;
+        }
+
+        IsInHideout = isInHideout;
+        HideoutChanged?.Invoke(this, EventArgs.Empty);
+        if (isInHideout)
+        {
+            RefreshDivineCurrencyLine();
         }
     }
 }

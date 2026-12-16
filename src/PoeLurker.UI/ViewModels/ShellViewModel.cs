@@ -53,7 +53,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private BuildTimelineViewModel _skillTimelineOverlay;
     private OutgoingbarViewModel _outgoingTradeBarOverlay;
     private PopupViewModel _popup;
-    private LifeBulbViewModel _lifeBulbOverlay;
     private ManaBulbViewModel _manaBulbOverlay;
     private HideoutViewModel _hideoutOverlay;
     private readonly SettingsService _settingsService;
@@ -459,7 +458,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
             _outgoingTradeBarOverlay = _container.GetInstance<OutgoingbarViewModel>();
             _popup = _container.GetInstance<PopupViewModel>();
-            _lifeBulbOverlay = _container.GetInstance<LifeBulbViewModel>();
             _manaBulbOverlay = _container.GetInstance<ManaBulbViewModel>();
             _afkService = _container.GetInstance<AfkService>();
             _hideoutOverlay = _container.GetInstance<HideoutViewModel>();
@@ -480,7 +478,13 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
                 ShowViewModel(_hideoutOverlay);
             }
 
-            ShowViewModel(_lifeBulbOverlay);
+            if (PoeApplicationContext.Poe2)
+            {
+                var lifeBulbOverlay = _container.GetInstance<LifeBulbViewModel>();
+                lifeBulbOverlay.AttachSession(_session);
+                ShowViewModel(lifeBulbOverlay);
+            }
+
             ShowViewModel(_manaBulbOverlay);
             _session.Keyboard.InstallHandlers();
         });

@@ -11,19 +11,19 @@ using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
-using PoeLurker.UI.Models;
-using PoeLurker.UI.Views;
+using PoeLurker.UI.Services;
 using ProcessLurker;
 
 /// <summary>
 /// Represents the life bulb viewmodel.
 /// </summary>
 /// <seealso cref="PoeLurker.UI.ViewModels.BulbViewModelBase" />
-public class LifeBulbViewModel : BulbViewModelBase, IHandle<LifeBulbMessage>
+public class LifeBulbViewModel : BulbViewModelBase
 {
     #region Fields
 
-    private readonly IEventAggregator _eventAggregator;
+    private const int QuoteWidth = 248;
+    private GameSession _session;
 
     #endregion
 
@@ -32,16 +32,13 @@ public class LifeBulbViewModel : BulbViewModelBase, IHandle<LifeBulbMessage>
     /// <summary>
     /// Initializes a new instance of the <see cref="LifeBulbViewModel" /> class.
     /// </summary>
-    /// <param name="eventAggregator">The event aggregator.</param>
     /// <param name="dockingHelper">The docking helper.</param>
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="clientLurker">The client lurker.</param>
     /// <param name="settingsService">The settings service.</param>
-    public LifeBulbViewModel(IEventAggregator eventAggregator, DockingHelper dockingHelper, ProcessService processLurker, ClientLurker clientLurker, SettingsService settingsService)
+    public LifeBulbViewModel(DockingHelper dockingHelper, ProcessService processLurker, ClientLurker clientLurker, SettingsService settingsService)
         : base(dockingHelper, processLurker, settingsService, clientLurker)
     {
-        _eventAggregator = eventAggregator;
-        _eventAggregator.SubscribeOnPublishedThread(this);
     }
 
     #endregion
@@ -49,28 +46,62 @@ public class LifeBulbViewModel : BulbViewModelBase, IHandle<LifeBulbMessage>
     #region Properties
 
     /// <summary>
-    /// Gets a value indicating whether HasSubAction.
+    /// Gets the number of Chaos Orbs per Divine Orb.
     /// </summary>
-    public bool HasSubAction => SubAction != null;
+    public string DivineRatio => _session?.DivineCurrencyLine?.ChaosEquivalent.ToString("0") ?? "—";
+
+    public string LifeForeground => SettingsService.LifeForeground;
+
+    public IEnumerable<float?> DivineTrendSamples
+    {
+        get
+        {
+            var samples = _session?.DivineCurrencyLine?.BuyLine?.Data;
+            return samples?.OfType<float>().Where(float.IsFinite).Take(2).Count() == 2 ? samples : null;
+        }
+    }
 
     #endregion
 
     #region Methods
 
-    /// <summary>
-    /// Handles the SubAction.
-    /// </summary>
-    public Task OnSubAction() => SubAction?.Invoke() ?? Task.CompletedTask;
-
-    /// <summary>
-    /// Handles the message.
-    /// </summary>
-    /// <param name="message">The message.</param>
-    public Task HandleAsync(LifeBulbMessage message, CancellationToken cancellationToken)
+    internal void AttachSession(GameSession session)
     {
-        SetAction(message);
+        _session = session;
+        session.HideoutChanged += Session_HideoutChanged;
+        session.DivineCurrencyLineChanged += Session_DivineCurrencyLineChanged;
+    }
 
-        return Task.CompletedTask;
+    protected override void OnViewLoaded(object view)
+    {
+        base.OnViewLoaded(view);
+        UpdateHideoutVisibility();
+    }
+
+    protected override void ShowView()
+    {
+        if (_session?.IsInHideout == true)
+        {
+            base.ShowView();
+        }
+    }
+
+    protected override void OnSettingsSaved(object sender, EventArgs e)
+    {
+        base.OnSettingsSaved(sender, e);
+        NotifyOfPropertyChange(nameof(LifeForeground));
+    }
+
+    protected override Task OnDeactivateAsync(bool close, CancellationToken cancellationToken)
+    {
+        if (close && _session != null)
+        {
+            _session.HideoutChanged -= Session_HideoutChanged;
+            _session.DivineCurrencyLineChanged -= Session_DivineCurrencyLineChanged;
+            _session = null;
+        }
+
+        return base.OnDeactivateAsync(close, cancellationToken);
     }
 
     /// <summary>
@@ -79,18 +110,38 @@ public class LifeBulbViewModel : BulbViewModelBase, IHandle<LifeBulbMessage>
     /// <param name="windowInformation">The window information.</param>
     protected override void SetWindowPosition(PoeWindowInformation windowInformation)
     {
-        var value = DefaultBulbHeight * windowInformation.Height / 1080;
+        var scale = windowInformation.Height / DefaultHeight;
+        var height = DefaultBulbHeight * scale;
         var margin = SettingsService.CentredUI ? windowInformation.FlaskBarWidth * 0.8 : 0;
 
         Execute.OnUIThread(() =>
         {
-            View.Height = ApplyAbsoluteScalingY(value);
-            View.Width = ApplyAbsoluteScalingX(value);
+            View.Height = ApplyAbsoluteScalingY(height);
+            View.Width = ApplyAbsoluteScalingX(QuoteWidth * scale);
             View.Left = ApplyScalingX(windowInformation.Position.Left + 10 + margin);
-            View.Top = ApplyScalingY(windowInformation.Position.Bottom - value - 10);
-            var lifeView = View as LifeBulbView;
-            lifeView.ResizeLifeBulb();
+            View.Top = ApplyScalingY(windowInformation.Position.Bottom - height - 10);
         });
+    }
+
+    private void Session_HideoutChanged(object sender, EventArgs e) => UpdateHideoutVisibility();
+
+    private void Session_DivineCurrencyLineChanged(object sender, EventArgs e)
+    {
+        NotifyOfPropertyChange(nameof(DivineRatio));
+        NotifyOfPropertyChange(nameof(DivineTrendSamples));
+    }
+
+    private void UpdateHideoutVisibility()
+    {
+        if (_session?.IsInHideout == true &&
+            (!SettingsService.HideInBackground || PoeApplicationContext.InForeground || DockingHelper.IsWindowInForeground))
+        {
+            ShowView();
+        }
+        else
+        {
+            HideView();
+        }
     }
 
     #endregion
