@@ -21,6 +21,7 @@ public static class SampleViewModels
         {
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
             "BuildView" => new BuildSampleViewModel(),
+            "BuildDetailsView" => new BuildDetailsSampleViewModel { AdditionalFilterEditorOpen = true },
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
         };
@@ -330,6 +331,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool MainFilterViewVisible => !AdditionalFilterEditorOpen && !WaystoneIconEditorOpen;
 
     public string AdditionalFilterDraft { get; set; } = string.Empty;
+
+    public bool HighlightBuildAttributeDraft { get; set; } = true;
 
     public ICompletionProvider CompletionProvider { get; } = new ItemFilterCompletionProvider();
 

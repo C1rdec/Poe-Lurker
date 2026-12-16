@@ -33,9 +33,11 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private bool _includeSkills;
     private DetailsEditor _editor;
     private string _additionalFilterDraft;
+    private bool _highlightBuildAttributeDraft;
     private string _lastAppliedBaseFilter;
     private string _lastAppliedFilterStyle;
     private string _lastAppliedAdditionalFilter;
+    private string _lastAppliedBuildAttributeRule;
     private bool? _plannerBuildSelected;
 
     public BuildDetailsViewModel(
@@ -68,6 +70,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _lastAppliedBaseFilter = _itemFilterService.SelectedBaseFilter;
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = _itemFilterService.AdditionalFilter;
+        _lastAppliedBuildAttributeRule = _itemFilterService.BuildAttributeRule;
         _ = RefreshFilterVersion();
     }
 
@@ -110,6 +113,18 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             Build.SelectedSkillTree = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(nameof(IsDefaultSkillTreeSelected));
+            var previousRule = _itemFilterService.BuildAttributeRule;
+            _itemFilterService.SetBuild(Build);
+            if (!string.Equals(previousRule, _itemFilterService.BuildAttributeRule, StringComparison.Ordinal))
+            {
+                NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+                NotifyOfPropertyChange(nameof(CanSaveFilter));
+                if (ItemFilterEnabled)
+                {
+                    _ = ApplyFilter();
+                }
+            }
+
             _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
         }
     }
@@ -399,7 +414,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter);
+    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter) || _itemFilterService.BuildAttributeRule != null;
 
     public bool AdditionalFilterEditorOpen => _editor == DetailsEditor.AdditionalFilter;
 
@@ -428,16 +443,28 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
+    public bool HighlightBuildAttributeDraft
+    {
+        get => _highlightBuildAttributeDraft;
+        set => Set(ref _highlightBuildAttributeDraft, value);
+    }
+
     public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
         || !string.Equals(SelectedFilterStyle, _lastAppliedFilterStyle, StringComparison.Ordinal)
-        || !string.Equals(AdditionalFilter ?? string.Empty, _lastAppliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal);
+        || !string.Equals(AdditionalFilter ?? string.Empty, _lastAppliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal)
+        || !string.Equals(_itemFilterService.BuildAttributeRule, _lastAppliedBuildAttributeRule, StringComparison.Ordinal);
 
     public async Task SaveFilter()
     {
-        await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, style: SelectedFilterStyle);
-        _lastAppliedBaseFilter = SelectedBaseFilter;
-        _lastAppliedFilterStyle = SelectedFilterStyle;
-        _lastAppliedAdditionalFilter = AdditionalFilter;
+        var baseFilter = SelectedBaseFilter;
+        var style = SelectedFilterStyle;
+        var additionalFilter = AdditionalFilter;
+        var buildRule = _itemFilterService.BuildAttributeRule;
+        await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: style);
+        _lastAppliedBaseFilter = baseFilter;
+        _lastAppliedFilterStyle = style;
+        _lastAppliedAdditionalFilter = additionalFilter;
+        _lastAppliedBuildAttributeRule = buildRule;
         NotifyOfPropertyChange(nameof(CanSaveFilter));
     }
 
@@ -526,12 +553,16 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public void OpenAdditionalFilterEditor()
     {
         AdditionalFilterDraft = AdditionalFilter;
+        HighlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
         SetEditor(DetailsEditor.AdditionalFilter);
     }
 
     public async Task AddAdditionalFilter()
     {
         AdditionalFilter = AdditionalFilterDraft;
+        _itemFilterService.HighlightBuildAttribute = HighlightBuildAttributeDraft;
+        NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+        NotifyOfPropertyChange(nameof(CanSaveFilter));
         SetEditor(DetailsEditor.None);
         await SaveFilter();
     }

@@ -642,6 +642,7 @@
                       Visibility="{Binding AdditionalFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
@@ -673,7 +674,26 @@
                             Style="{StaticResource BuildOverlay.IconButton}"
                             ToolTip="Add a new Show block to the additional filter" />
 
-                    <Border Grid.Row="1"
+                    <DockPanel Grid.Row="1" Margin="2,0,0,6">
+                        <Controls:ToggleSwitch DockPanel.Dock="Right"
+                                               AutomationProperties.Name="Highlight gear by attribute"
+                                               IsOn="{Binding HighlightBuildAttributeDraft, Mode=TwoWay}"
+                                               OffContent="Off"
+                                               OnContent="On"
+                                               Style="{StaticResource BuildOverlay.Switch}">
+                            <Controls:ToggleSwitch.ToolTip>
+                                <TextBlock MaxWidth="260"
+                                           Text="Highlights Magic or better gear with a single-attribute base type. The attribute comes from the most common travel-node choice in the selected Path of Building tree."
+                                           TextWrapping="Wrap" />
+                            </Controls:ToggleSwitch.ToolTip>
+                        </Controls:ToggleSwitch>
+                        <TextBlock Margin="0,0,8,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="15"
+                                   Text="Highlight gear by attribute" />
+                    </DockPanel>
+
+                    <Border Grid.Row="2"
                             Background="{StaticResource BuildOverlay.Brushes.Inset}"
                             BorderBrush="#2E2924"
                             BorderThickness="1"
@@ -694,7 +714,7 @@
                                                   WordWrap="False" />
                     </Border>
 
-                    <Grid Grid.Row="2" Margin="0,10,0,0">
+                    <Grid Grid.Row="3" Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />

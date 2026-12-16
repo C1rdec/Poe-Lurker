@@ -48,9 +48,6 @@ public class BuildViewModel : PoeOverlayBase
     private Player _activePlayer;
     private readonly BuildService _buildService;
     private Build _currentBuild;
-    private string _appliedBaseFilter;
-    private string _appliedFilterStyle;
-    private string _appliedAdditionalFilter;
     private BuildDetailsViewModel _buildDetails;
     private bool _includeInventorySlots = true;
     private bool _includePassives = true;
@@ -138,6 +135,7 @@ public class BuildViewModel : PoeOverlayBase
             if (launchBuild != null)
             {
                 launchBuild.FilePath = launchPath;
+                ApplyPlayerSkillTree(launchBuild);
                 _currentBuild = launchBuild;
                 BuildDetails = CreateBuildDetails(launchBuild);
             }
@@ -148,10 +146,6 @@ public class BuildViewModel : PoeOverlayBase
         }
 
         BuildDetails ??= CreateBuildDetails(null);
-
-        _appliedBaseFilter = _itemFilterService.SelectedBaseFilter;
-        _appliedFilterStyle = _itemFilterService.SelectedFilterStyle;
-        _appliedAdditionalFilter = _itemFilterService.AdditionalFilter;
 
         if (_itemFilterService.ItemFilterEnabled)
         {
@@ -510,7 +504,7 @@ public class BuildViewModel : PoeOverlayBase
         });
 
         _buildWatcher.Watch(build.FilePath);
-        BuildDetails = CreateBuildDetails(build);
+        UpdateBuildDetailsAndFilter(build);
     }
 
     private void QueueBackgroundWork(System.Action work)
@@ -549,15 +543,24 @@ public class BuildViewModel : PoeOverlayBase
             }
 
             build.FilePath = path;
-            ApplyPlayerSkillTree(build);
-            _currentBuild = build;
-
-            if (BuildDetails != null && IsSamePath(BuildDetails.Build?.FilePath, build.FilePath))
+            var isSelected = false;
+            Execute.OnUIThread(() =>
             {
-                Execute.OnUIThread(() => BuildDetails = CreateBuildDetails(build));
-            }
+                if (!IsSamePath(_currentBuild?.FilePath, path))
+                {
+                    return;
+                }
 
-            _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills);
+                ApplyPlayerSkillTree(build);
+                _currentBuild = build;
+                UpdateBuildDetailsAndFilter(build);
+                isSelected = true;
+            });
+
+            if (isSelected)
+            {
+                _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills);
+            }
         }
         catch (Exception ex) when (ex is System.IO.IOException or System.Xml.XmlException)
         {
@@ -718,25 +721,14 @@ public class BuildViewModel : PoeOverlayBase
 
     private async Task ApplyFilterIfChanged(bool force = false)
     {
-        var baseFilter = _itemFilterService.SelectedBaseFilter;
-        var filterStyle = _itemFilterService.SelectedFilterStyle;
-        var additionalFilter = _itemFilterService.AdditionalFilter;
-        var changed = !string.Equals(baseFilter, _appliedBaseFilter, StringComparison.Ordinal)
-            || !string.Equals(filterStyle, _appliedFilterStyle, StringComparison.Ordinal)
-            || !string.Equals(additionalFilter ?? string.Empty, _appliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal);
-
-        _appliedBaseFilter = baseFilter;
-        _appliedFilterStyle = filterStyle;
-        _appliedAdditionalFilter = additionalFilter;
-
-        if (!(changed || force) || !_itemFilterService.ItemFilterEnabled)
+        if (!_itemFilterService.ItemFilterEnabled || (!force && _itemFilterService.IsSelectedFilterCurrent))
         {
             return;
         }
 
         try
         {
-            await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: filterStyle);
+            await _itemFilterService.SaveFilter(_itemFilterService.SelectedBaseFilter, _itemFilterService.AdditionalFilter);
         }
         catch (Exception ex) when (ex is HttpRequestException or System.IO.IOException)
         {
@@ -768,6 +760,7 @@ public class BuildViewModel : PoeOverlayBase
 
     private BuildDetailsViewModel CreateBuildDetails(Build build)
     {
+        _itemFilterService.SetBuild(build);
         return new BuildDetailsViewModel(
             build,
             ShowBuildSelector,
@@ -784,6 +777,16 @@ public class BuildViewModel : PoeOverlayBase
             PlannerBuildSelected = BuildDetails?.PlannerBuildSelected,
             IsSupportCardDismissed = BuildDetails?.IsSupportCardDismissed ?? false,
         };
+    }
+
+    private void UpdateBuildDetailsAndFilter(Build build)
+    {
+        var previousRule = _itemFilterService.BuildAttributeRule;
+        BuildDetails = CreateBuildDetails(build);
+        if (!string.Equals(previousRule, _itemFilterService.BuildAttributeRule, StringComparison.Ordinal))
+        {
+            _ = ApplyFilterIfChanged(force: true);
+        }
     }
 
     private void RefreshPlannerSelection()
@@ -1024,11 +1027,12 @@ public class BuildViewModel : PoeOverlayBase
 
         if (e == null)
         {
+            _pendingBuildPath = null;
             _itemFilterService.ClearPending();
         }
         else
         {
-            if (string.IsNullOrEmpty(e.BuildPath) && !string.IsNullOrEmpty(_pendingBuildPath))
+            if (!_playerService.IsManualSelection && string.IsNullOrEmpty(e.BuildPath) && !string.IsNullOrEmpty(_pendingBuildPath))
             {
                 e.BuildPath = _pendingBuildPath;
                 _playerService.Save();

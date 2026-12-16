@@ -12,6 +12,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 
 /// <summary>
@@ -33,12 +34,16 @@ public class ItemFilterService
     };
     private readonly ItemFilterFiles _files;
     private readonly CancellationToken _lifetime;
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
 
     private readonly PlayerService _playerService;
     private readonly SettingsService _settingsService;
     private string _pendingBaseFilter;
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
+    private bool _pendingHighlightBuildAttribute;
+    private string _buildAttributeRule;
+    private FilterSelection _lastSavedFilter;
     public Func<string, Task> ApplyInGameAsync { get; set; }
     private readonly Dictionary<string, string> _baseFilterUrls = new()
     {
@@ -166,6 +171,31 @@ public class ItemFilterService
         }
     }
 
+    public bool HighlightBuildAttribute
+    {
+        get => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
+        set
+        {
+            var player = _playerService.ActivePlayer;
+            if (player == null)
+            {
+                _pendingHighlightBuildAttribute = value;
+            }
+            else if (player.HighlightBuildAttribute != value)
+            {
+                player.HighlightBuildAttribute = value;
+                _playerService.Save();
+            }
+        }
+    }
+
+    internal string BuildAttributeRule => HighlightBuildAttribute ? _buildAttributeRule : null;
+
+    internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
+        && Volatile.Read(ref _lastSavedFilter) == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+
+    internal void SetBuild(Build build) => _buildAttributeRule = ItemBaseTypes.GetBuildRule(build);
+
     public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter, SelectedFilterStyle);
 
     public void UpdateItemFilterEnabled(bool isEnabled)
@@ -184,6 +214,7 @@ public class ItemFilterService
         _pendingBaseFilter = null;
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
+        _pendingHighlightBuildAttribute = false;
     }
 
     public void ApplyPendingTo(Core.Models.Player player)
@@ -212,9 +243,13 @@ public class ItemFilterService
             changed = true;
         }
 
-        _pendingBaseFilter = null;
-        _pendingFilterStyle = null;
-        _pendingAdditionalFilter = null;
+        if (_pendingHighlightBuildAttribute && !player.HighlightBuildAttribute)
+        {
+            player.HighlightBuildAttribute = true;
+            changed = true;
+        }
+
+        ClearPending();
 
         if (changed)
         {
@@ -237,32 +272,48 @@ public class ItemFilterService
             _playerService.Save();
         }
 
-        var baseFilterUrl = GetBaseFilterUrl(baseFilter, style ?? SelectedFilterStyle);
-        if (string.IsNullOrWhiteSpace(baseFilterUrl))
+        var selection = GetFilterSelection(baseFilter, additionalFilter, style ?? SelectedFilterStyle);
+        if (string.IsNullOrWhiteSpace(selection.BaseFilterUrl))
         {
             return;
         }
 
-        var downloadedBaseFilter = await GetBaseFilterContentAsync(baseFilterUrl);
-        if (string.IsNullOrWhiteSpace(downloadedBaseFilter))
+        await _saveLock.WaitAsync(_lifetime);
+        try
         {
-            return;
+            var downloadedBaseFilter = await GetBaseFilterContentAsync(selection.BaseFilterUrl);
+            if (string.IsNullOrWhiteSpace(downloadedBaseFilter) || player != _playerService.ActivePlayer)
+            {
+                return;
+            }
+
+            Volatile.Write(ref _lastSavedFilter, null);
+            await _files.WriteAsync(selection.AdditionalRules, downloadedBaseFilter, _lifetime);
+
+            if (player != _playerService.ActivePlayer)
+            {
+                return;
+            }
+
+            var apply = ApplyInGameAsync;
+            if (applyInGame && apply != null && !_lifetime.IsCancellationRequested)
+            {
+                await apply(ItemFilterFiles.FilterName);
+            }
+
+            Volatile.Write(ref _lastSavedFilter, selection);
         }
-
-        await _files.WriteAsync(additionalFilter, downloadedBaseFilter, _lifetime);
-
-        if (!applyInGame)
+        finally
         {
-            return;
+            _saveLock.Release();
         }
+    }
 
-        var apply = ApplyInGameAsync;
-        if (apply == null || _lifetime.IsCancellationRequested)
-        {
-            return;
-        }
-
-        await apply(ItemFilterFiles.FilterName);
+    private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
+    {
+        var buildRule = BuildAttributeRule;
+        var additionalRules = buildRule == null ? additionalFilter : FilterText.Compose(additionalFilter, buildRule);
+        return new FilterSelection(GetBaseFilterUrl(baseFilter, style), additionalRules?.TrimEnd() ?? string.Empty);
     }
 
     public string GetBaseFilterUrl(string baseFilter, string style = null)
@@ -338,4 +389,5 @@ public class ItemFilterService
         }
     }
 
+    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules);
 }

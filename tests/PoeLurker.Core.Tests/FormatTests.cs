@@ -67,6 +67,59 @@ public class FormatTests
         Assert.False(service.Decode(xml).IsPoe2);
     }
 
+    [Theory]
+    [InlineData("PathOfBuilding2", "1,2,3,4,5", "1,8,9", "2, 3, 3", "4", "Dex")]
+    [InlineData("PathOfBuilding2", "1,2,3", "1", "2", "3", "Str")]
+    [InlineData("PathOfBuilding2", "4,5", "1", "2", "3", null)]
+    [InlineData("PathOfBuilding", "1,2,3", "1", "2,3", "", null)]
+    public void CountsAllocatedTravelNodeChoices(string root, string nodes, string str, string dex, string intelligence, string expected)
+    {
+        var service = new PathOfBuildingService();
+        var xml = $"""
+            <{root}>
+                <Build />
+                <Tree activeSpec="1">
+                    <Spec nodes="{nodes}">
+                        <Overrides>
+                            <AttributeOverride strNodes="{str}" dexNodes="{dex}" intNodes="{intelligence}" />
+                        </Overrides>
+                    </Spec>
+                </Tree>
+            </{root}>
+            """;
+
+        var build = service.Decode(service.Encode(xml));
+
+        Assert.Equal(expected, build.SelectedSkillTree.DominantTravelAttribute);
+    }
+
+    [Fact]
+    public void KeepsTravelChoiceInferenceSeparateForEachPassiveTree()
+    {
+        var service = new PathOfBuildingService();
+        const string xml = """
+            <PathOfBuilding2>
+                <Build />
+                <Tree activeSpec="1">
+                    <Spec title="Leveling" nodes="1,2">
+                        <Overrides><AttributeOverride intNodes="1,2" /></Overrides>
+                    </Spec>
+                    <Spec title="Endgame" nodes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25">
+                        <Overrides><AttributeOverride dexNodes="1,2,3,4,5,6" /></Overrides>
+                    </Spec>
+                    <Spec title="Legacy" nodes="1,2" />
+                </Tree>
+            </PathOfBuilding2>
+            """;
+
+        var build = service.Decode(xml);
+
+        Assert.Equal("Dex", build.SelectedSkillTree.DominantTravelAttribute);
+        build.SelectedSkillTree = build.SkillTrees.Single(tree => tree.Title == "Leveling");
+        Assert.Equal("Int", build.SelectedSkillTree.DominantTravelAttribute);
+        Assert.Null(build.SkillTrees.Single(tree => tree.Title == "Legacy").DominantTravelAttribute);
+    }
+
     [Fact]
     public void PlannerExportPreservesUnicodeAndOmitsDisabledSections()
     {

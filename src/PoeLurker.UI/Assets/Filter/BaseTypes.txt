@@ -4,117 +4,120 @@
 Abberathine Horns
 Aberrant Fossil
 Aberrant Sledge
-Abiding Hex
+Abiding Hex	Int
 Absent Amulet
-Abundant Remnants I
-Abundant Remnants II
+Abundant Remnants I	Int
+Abundant Remnants II	Int
 Abyss Tablet
 Abyssal Apparition
-Abyssal Cuirass
+Abyssal Cuirass	Str	Gear
 Abyssal Flail
 Abyssal Incubator
-Abyssal Pact
+Abyssal Pact	Int
 Abyssal Signet
-Accelerated Growth
+Accelerated Growth	Int or None
 Acidic Concoction
 Acrid Wand
-Acrimony
-Acute Affliction
+Acrimony	Int
+Acute Affliction	Dex
 Adaptive Alloy
 Adaptive Catalyst
 Adept Rune
-Adherent Cuffs
-Adherent Leggings
-Adhesive Grenades I
-Adhesive Grenades II
-Adhesive Grenades III
+Adherent Cuffs	Str + Int	Gear
+Adherent Leggings	Str + Int	Gear
+Adherent's Raiment	Int	Gear
+Adhesive Grenades I	Dex
+Adhesive Grenades II	Dex
+Adhesive Grenades III	Dex
 Admiral Darnaw
 Admiral Darnaw's Papers
 Admiral Proclar's Pipe
-Admixture
-Adorned Coat
-Adorned Gloves
-Advancing Storm
-Aegis Buckler
+Admixture	Dex
+Adorned Coat	Dex	Gear
+Adorned Gloves	Int	Gear
+Adorned Wraps	Dex + Int	Gear
+Advancing Storm	Int
+Aegis Buckler	Dex	Gear
 Aegis Quarterstaff
 Aeonic Quarterstaff
 Aetheric Fossil
-Aftershock I
-Aftershock II
-Aftershock III
-Aged Cuffs
-Aged Tower Shield
+Aftershock I	Str
+Aftershock II	Str
+Aftershock III	Str
+Aged Cuffs	Str + Int	Gear
+Aged Tower Shield	Str	Gear
 Aggregator Charm
-Ahn's Citadel
-Ailith's Chimes
+Ahn's Citadel	Int
+Ailith's Chimes	Dex
 Akoyan Club
 Akoyan Spear
 Albino Rhoa Feather
 Alchemical Chalice
 Alchemical Supplies
-Alchemist's Boon
+Alchemist's Boon	Dex
 Alchemy Shard
 Aldur's Legacy
 Aldur's Saga
 Al-Hezmin's Crest
 Align Fate
-Alignment I
-Alignment II
-Alignment III
+Alignment I	Dex
+Alignment II	Dex
+Alignment III	Dex
 Alloy Crossbow
 Alpha Talisman
-Altar Robe
+Altar Robe	Int	Gear
 Alteration Shard
 Altered Collarbone
 Alva's Memory
 Amanamu's Gaze
-Amanamu's Tithe
+Amanamu's Tithe	Str
 Amber Amulet
-Ambrosia I
-Ambrosia II
+Ambrosia I	Int
+Ambrosia II	Int
 Amethyst Charm
 Amethyst Ring
-Ammo Conservation I
-Ammo Conservation II
+Ammo Conservation I	Dex
+Ammo Conservation II	Dex
 Amphora Relic
 Amphora Trap
-Amplification
+Amplification	Dex
 An Audience with the King
-Ancestor Tower Shield
-Ancestral Advantage
-Ancestral Aid
-Ancestral Call I
-Ancestral Call II
-Ancestral Call III
-Ancestral Crescendo
-Ancestral Cry
-Ancestral Inferno
-Ancestral Mail
+Ancestor Tower Shield	Str	Gear
+Ancestral Advantage	Str
+Ancestral Aid	Str
+Ancestral Call I	Str
+Ancestral Call II	Str
+Ancestral Call III	Str
+Ancestral Crescendo	Int
+Ancestral Cry	Str
+Ancestral Inferno	Str
+Ancestral Mail	Str + Dex	Gear
 Ancestral Spirits
 Ancestral Steel
 Ancestral Sword
-Ancestral Tiara
-Ancestral Warrior Totem
-Anchorite Garb
-Ancient Buckler
+Ancestral Tiara	Int	Gear
+Ancestral Warrior Totem	Str
+Anchorite Garb	Dex + Int	Gear
+Ancient Buckler	Dex	Gear
 Ancient Collarbone
 Ancient Concentrated Liquid Fear
 Ancient Concentrated Liquid Isolation
 Ancient Concentrated Liquid Suffering
 Ancient Crisis Fragment
-Ancient Cuffs
+Ancient Cuffs	Str + Int	Gear
 Ancient Diluted Liquid Greed
 Ancient Diluted Liquid Guilt
 Ancient Diluted Liquid Ire
-Ancient Gauntlets
+Ancient Gauntlets	Str + Dex	Gear
 Ancient Infuser
 Ancient Jawbone
-Ancient Leggings
+Ancient Leggings	Str + Int	Gear
 Ancient Liquid Despair
 Ancient Liquid Disgust
 Ancient Liquid Envy
 Ancient Liquid Paranoia
-Ancient Mail
+Ancient Mail	Str + Int	Gear
+Ancient Mitts	Str	Gear
 Ancient Orb
 Ancient Potent Liquid Contempt
 Ancient Potent Liquid Ferocity
@@ -136,30 +139,30 @@ Ancient Rune of the Titan
 Ancient Rune of Witchcraft
 Ancient Seal
 Ancient Shard
-Ancient Visor
+Ancient Visor	Str + Dex	Gear
 Anemic Flask
 Anima Quarterstaff
 Animus Exchange
 Animus Splinters
 Annulment Shard
 Antidote Charm
-Antler Focus
+Antler Focus	Int	Gear
 Anvil Maul
 Apocalypse
-Apostle Leggings
+Apostle Leggings	Str + Int	Gear
 Apprentice Cartographer's Seal
-Arakaali's Lust
+Arakaali's Lust	Dex
 Arbiter's Book of Knowledge I
 Arbiter's Book of Knowledge II
 Arbiter's Book of Knowledge III
 Arbiter's Book of Knowledge IV
-Arbiter's Ignition
+Arbiter's Ignition	Int
 Arbiter's Reach
-Arc
+Arc	Int
 Arcane Dirk
-Arcane Parry
-Arcane Raiment
-Arcane Surge
+Arcane Parry	Str + Dex
+Arcane Raiment	Int	Gear
+Arcane Surge	Int
 Arcanist's Etcher
 Arced Blade
 Arced Claw
@@ -167,66 +170,69 @@ Arced Longsword
 Arched Greataxe
 Architect's Orb
 Archive Reliquary Key
-Archmage
+Archmage	Int
 Archnemesis Mod
-Archon Crown
+Archon Crown	Str + Int	Gear
 Archon Kite Shield Piece
 Archon of Chayula
 Arcing Quarterstaff
-Arctic Armour
-Arctic Howl
-Arjun's Medal
+Arctic Armour	Int
+Arctic Howl	Str + Int
+Arjun's Medal	Dex
 Arming Longsword
-Armour Break I
-Armour Break II
-Armour Break III
-Armour Breaker
-Armour Demolisher I
-Armour Demolisher II
-Armour Explosion
-Armour Implosion
-Armour Piercing Rounds
-Armoured Cap
+Armour Break I	Str
+Armour Break II	Str
+Armour Break III	Str
+Armour Breaker	Str
+Armour Demolisher I	Str
+Armour Demolisher II	Str
+Armour Explosion	Str
+Armour Implosion	Str
+Armour Piercing Rounds	Str + Dex
+Armoured Cap	Dex
 Armoured Claw
-Armoured Vest
+Armoured Vest	Dex
 Armourer's Scrap
-Arms Length
+Arms Length	Str
 Aromatic Sceptre
-Array Buckler
+Array Buckler	Dex	Gear
+Arrayed Focus	Int	Gear
 Arsonist's Trap
 Artificer's Orb
 Artificer's Shard
-Artillery Ballista
+Artillery Ballista	Str + Dex
 Artillery Bow
-Ascetic Garb
+Ascetic Garb	Dex + Int	Gear
 Ashbark Talisman
 Ashen Staff
 Asinia's Memorial Key Piece
-Assassin Garb
-Astral Projection
+Assassin Garb	Dex + Int	Gear
+Astral Projection	Int
 Astrid's Creativity
-Atalui's Bloodletting
+Atalui's Bloodletting	Str
 Atlas Book of Skill
 Atmohua's Soul Core of Retreat
-Atmospheric Mana
-Attrition
-Attuned Focus
+Atmospheric Mana	Int
+Attrition	Str + Dex
+Attuned Focus	Int	Gear
 Attuned Wand
-Atziri's Allure
-Atziri's Call
-Atziri's Communion
-Atziri's Impatience
+Atziri's Allure	Int
+Atziri's Call	Int
+Atziri's Communion	Int
+Atziri's Impatience	Dex
 Atziri's Medallion
 Atziri's Soul Core of Alacrity
 Atziri's Soul Core of Devotion
 Atziri's Soul Core of Inoculation
 Atziri's Soul Core of Vitality
-Aureate Targe
+Aureate Targe	Str + Dex	Gear
 Auric Gold
-Austere Garb
-Auto Reload
-Avian Robe
-Avian Tiara
+Austere Garb	Dex + Int	Gear
+Auto Reload	Str
+Avian Mask	Dex + Int	Gear
+Avian Robe	Int	Gear
+Avian Targe	Str + Dex	Gear
+Avian Tiara	Int	Gear
 Awakened Sextant
 Awakener's Orb
 Axe Slash
@@ -238,51 +244,53 @@ Azurite Flashpowder
 Baffling Blueprints
 Balanced Longsword
 Balbala's Barya
-Ball Lightning
-Bandage Wraps
+Ball Lightning	Int
+Bandage Wraps	Dex + Int	Gear
 Banded Wombgift
 Bandit Hatchet
-Bandit Mask
-Bangled Sandals
+Bandit Mask	Dex + Int	Gear
+Bangled Sandals	Int	Gear
 Baran's Crest
-Barbarian Plate
+Barbarian Plate	Str	Gear
 Barbarous Quarterstaff
-Barbed Bracers
+Barbed Bracers	Dex	Gear
 Barbed Spear
-Barbs I
-Barbs II
-Barbs III
-Barkskin
-Baroque Targe
-Barrage
-Barricade Tower Shield
-Barrier Invocation
+Barbs I	Str
+Barbs II	Str
+Barbs III	Str
+Barkskin	Str + Int
+Baroque Gloves	Int	Gear
+Baroque Targe	Str + Dex	Gear
+Barrage	Dex
+Barricade Tower Shield	Str	Gear
+Barrier Invocation	Dex + Int
 Barrier Quarterstaff
 Basic Disguise Kit
 Basket Trap
 Bastard Sword
-Battershout
+Bastion Sabatons	Str + Dex	Gear
+Battershout	Str
 Battle Axe
 Battle Pick
-Beaded Circlet
+Beaded Circlet	Int	Gear
 Bear Idol
 Bearded Axe
-Bearskin Mantle
-Beguiling Shades
-Behead I
-Behead II
-Belted Coat
-Berserk
+Bearskin Mantle	Str + Int	Gear
+Beguiling Shades	Int
+Behead I	Str
+Behead II	Str
+Belted Coat	Dex	Gear
+Berserk	Str
 Bestiary Orb
 Betrayal of Aldur
-Bhatair's Vengeance
-Bidding I
-Bidding II
-Bind Spectre
+Bhatair's Vengeance	Int
+Bidding I	Int
+Bidding II	Int
+Bind Spectre	Int
 Binding Shard
 Biostatic Ring
-Biting Frost I
-Biting Frost II
+Biting Frost I	Int
+Biting Frost II	Int
 Bitter Dead
 Black Powder Blitz
 Black Scythe Artifact
@@ -290,31 +298,32 @@ Blackfire Crossbow
 Blackguard Personnel Files
 Blacksmith Maul
 Blacksmith's Whetstone
-Blacksteel Crest Shield
-Blacksteel Gauntlets
-Blacksteel Sabatons
-Blacksteel Tower Shield
-Blade Conduit
-Blade Eruption
-Blade of Night
-Blade Plunge
-Blade Vortex
-Bladed Shoes
+Blacksteel Crest Shield	Str + Int	Gear
+Blacksteel Gauntlets	Str + Dex	Gear
+Blacksteel Sabatons	Str + Dex	Gear
+Blacksteel Tower Shield	Str	Gear
+Blade Conduit	Str + Dex
+Blade Eruption	Dex
+Blade of Night	Dex + Int
+Blade Plunge	Str + Dex
+Blade Vortex	Dex + Int
+Bladed Shoes	Dex + Int	Gear
 Bladed Spear
 Bladed Trap
+Bladeguard Buckler	Dex	Gear
 Blank Greater Rune
 Blank Rune
 Blank Tattoo of Ngamahu
 Blank Tattoo of Tasalio
 Blank Tattoo of Tawhoa
-Blasphemy
-Blazing Critical
+Blasphemy	Int
+Blazing Critical	Int
 Blazing Flux
-Blazon Crest Shield
-Bleed I
-Bleed II
-Bleed III
-Bleed IV
+Blazon Crest Shield	Str + Int	Gear
+Bleed I	Str
+Bleed II	Str
+Bleed III	Str
+Bleed IV	Str
 Bleeding Concoction
 Blessed Claymore
 Blessed Orb
@@ -325,23 +334,23 @@ Blessing of Uul-Netol
 Blessing of Xoph
 Blighted Incubator
 Blighted Scouting Report
-Blinding Potency
-Blindside
-Blink
+Blinding Potency	Dex
+Blindside	Dex
+Blink	Int
 Blood Boil
 Blood Crucible
-Blood Hunt
+Blood Hunt	Dex
 Blood of Innocence
-Blood Rage
-Blood Reave
+Blood Rage	Str + Dex
+Blood Reave	Dex
 Blood-filled Vessel
-Bloodhound's Mark
-Bloodied Blade
+Bloodhound's Mark	Dex
+Bloodied Blade	Str + Dex
 Bloodletting Dagger
-Bloodlust
+Bloodlust	Str
 Bloodstained Fossil
 Bloodstone Amulet
-Bloodthirst
+Bloodthirst	Str
 Bloodvial of Eldra
 Bloodvial of Komaki
 Bloodvial of Rithva
@@ -362,18 +371,18 @@ Boar Idol
 Boarding Hatchet
 Boat Charter
 Body Rune
-Bold Sabatons
-Bolstered Mitts
+Bold Sabatons	Str + Dex	Gear
+Bolstered Mitts	Str	Gear
 Bolting Quarterstaff
 Bombard Crossbow
-Bone Blast
-Bone Cage
-Bone Offering
-Bone Raiment
-Bone Shrapnel
+Bone Blast	Int
+Bone Cage	Int
+Bone Offering	Int
+Bone Raiment	Int	Gear
+Bone Shrapnel	Int or None
 Bone Wand
-Boneshatter
-Bonestorm
+Boneshatter	Str
+Bonestorm	Int
 Book of Regression
 Book of Regrets
 Book of Skill
@@ -383,24 +392,24 @@ Book of Unique Knowledge II
 Book of Unique Knowledge III
 Book of Unique Knowledge IV
 Book of Unique Knowledge V
-Bound Boots
-Bound Bracers
-Bound Cuffs
+Bound Boots	Dex	Gear
+Bound Bracers	Dex	Gear
+Bound Cuffs	Str + Int	Gear
 Bound Fossil
-Bound Leggings
-Bound Sandals
-Boundless Energy I
-Boundless Energy II
-Bounty
-Bounty II
+Bound Leggings	Str + Int	Gear
+Bound Sandals	Int	Gear
+Boundless Energy I	Int
+Boundless Energy II	Int
+Bounty	Dex
+Bounty II	Dex
 Bow Shot
 Box of Tripyxis
-Braced Sabatons
-Braced Tower Shield
-Braided Cuffs
-Brambleslam
-Branching Fissures I
-Branching Fissures II
+Braced Sabatons	Str + Dex	Gear
+Braced Tower Shield	Str	Gear
+Braided Cuffs	Str + Int	Gear
+Brambleslam	Str
+Branching Fissures I	Str
+Branching Fissures II	Str
 Brazier Trap
 Breach Ring
 Breach Splinter
@@ -409,55 +418,57 @@ Breachlord Sac
 Breachlord's Amalgam
 Breachlord's Rift
 Breachstone
-Break Endurance
-Break Posture
-Breaking Pin
+Break Endurance	Str
+Break Posture	Dex
+Breaking Pin	Str
 Breath of Aldur
-Briarpatch
+Briarpatch	Str + Int
 Brigand Mace
-Brigand Mask
-Brimmed Helm
-Brink I
-Brink II
+Brigand Mask	Dex + Int	Gear
+Brimmed Helm	Str + Dex	Gear
+Brink I	Str
+Brink II	Str
 Brittle Arm
-Brittle Armour
+Brittle Armour	Int
 Broad Greatsword
 Broad Spear
 Broadhead Quiver
 Broadsword
 Broken Circle Artifact
-Bronze Greaves
+Bronze Greaves	Str	Gear
 Bronze Key
 Brother's Gift
-Brutality I
-Brutality II
-Buckled Wraps
-Bulwark Greaves
-Burgeon I
-Burgeon II
+Brutality I	Str
+Brutality II	Str
+Buckled Wraps	Dex + Int	Gear
+Bulwark Greaves	Str	Gear
+Bulwark Tower Shield	Str	Gear
+Burgeon I	Int
+Burgeon II	Int
 Burning Heart
-Burning Inscription
-Burnished Gauntlets
+Burning Inscription	Int
+Burnished Gauntlets	Str + Dex	Gear
 Burst Band
-Burst Nova
+Burst Nova	Dex
 Bursting Fen Toad
-Bursting Plague
+Bursting Plague	Dex
 Bust of Emperor Caspiro
+Cabalist Helm	Str + Dex	Gear
 Cackling Companions
-Cadence
+Cadence	Dex
 Cadigan's Epiphany
-Calculated Traps
+Calculated Traps	Int
 Calescent Hammer
 Call of the Shadows
 Called Shots
 Callous Mask Piece
 Calm Leg
-Caltrops
-Cambric Wraps
+Caltrops	Dex
+Cambric Wraps	Dex + Int	Gear
 Candlemass' Essence
-Cannibalism I
-Cannibalism II
-Captain Gauntlets
+Cannibalism I	Str
+Cannibalism II	Str
+Captain Gauntlets	Str + Dex	Gear
 Captured Soul of a Redblade Warlord
 Captured Soul of Captain Clayborne, The Accursed
 Captured Soul of Captain Tanner Lightfoot
@@ -482,32 +493,34 @@ Carapace Catalyst
 Cartographer's Chisel
 Cartographer's Incubator
 Carved Cunning
+Carved Greaves	Str	Gear
 Carved Majesty
 Carved Mischief
-Carved Targe
+Carved Targe	Str + Dex	Gear
 Carved Tenacity
 Carving Hatchet
+Cassis Helm	Str + Dex	Gear
 Cast on Block
 Cast on Charm Use
-Cast on Critical
-Cast on Death
-Cast on Dodge
-Cast on Elemental Ailment
-Cast on Freeze
-Cast on Ignite
-Cast on Melee Kill
-Cast on Melee Stun
-Cast on Minion Death
-Cast on Shock
-Cast when Damage Taken
-Cast when Stunned
-Cast while Channelling
+Cast on Critical	Int
+Cast on Death	Dex + Int
+Cast on Dodge	Dex + Int
+Cast on Elemental Ailment	Int
+Cast on Freeze	Int
+Cast on Ignite	Int
+Cast on Melee Kill	Str + Int
+Cast on Melee Stun	Str
+Cast on Minion Death	Int
+Cast on Shock	Int
+Cast when Damage Taken	Str + Int
+Cast when Stunned	Int
+Cast while Channelling	Int
 Caster Arm
 Cat Idol
-Catalysing Elements
-Catharsis
+Catalysing Elements	Int
+Catharsis	Int
 Catha's Brilliance
-Cavalry Boots
+Cavalry Boots	Dex	Gear
 Cavalry Bow
 Celestial Alloy
 Celestial Armoursmith's Incubator
@@ -517,43 +530,44 @@ Celestial Stone
 Census Records
 Ceremonial Goblet
 Ceremonial Halberd
+Ceremonial Robe	Int	Gear
 Ceremonial Voidstone
 Chain Flail
-Chain I
-Chain II
-Chain III
-Chain Mail
-Chain Reaction
-Chain Tiara
-Chain Vestments
-Champion Cuirass
-Champion Helm
+Chain I	Dex
+Chain II	Dex
+Chain III	Dex
+Chain Mail	Str + Dex	Gear
+Chain Reaction	Dex
+Chain Tiara	Int	Gear
+Chain Vestments	Str + Int	Gear
+Champion Cuirass	Str	Gear
+Champion Helm	Str + Dex	Gear
 Chance Shard
-Chance to Freeze
+Chance to Freeze	Dex + Int
 Changeling Talisman
-Chaos Attunement
-Chaos Bolt
-Chaos Mastery
+Chaos Attunement	Int
+Chaos Bolt	Int
+Chaos Mastery	Int
 Chaos Orb
 Chaos Shard
-Chaotic Freeze
+Chaotic Freeze	Int
 Chaotic Surge
 Chapel Key
-Charge Inhibitor
-Charge Profusion I
-Charge Profusion II
-Charge Regulation
+Charge Inhibitor	Dex
+Charge Profusion I	Dex
+Charge Profusion II	Dex
+Charge Regulation	Dex + Int
 Charged Compass
 Charged Dirk
-Charged Mark
-Charged Shots I
-Charged Shots II
-Charged Slash
-Charged Sparks
-Charged Staff
+Charged Mark	Dex
+Charged Shots I	Dex
+Charged Shots II	Dex
+Charged Slash	Str + Dex
+Charged Sparks	Int
+Charged Staff	Dex + Int
 Charging Rune
-Charm Bounty
-Charmed Shoes
+Charm Bounty	Dex
+Charmed Shoes	Dex + Int	Gear
 Charred Shortsword
 Chayula's Breachstone
 Chayula's Catalyst
@@ -562,12 +576,12 @@ Chayula's Enriched Breachstone
 Chayula's Flawless Breachstone
 Chayula's Pure Breachstone
 Chieftain Bow
-Chieftain Cuirass
+Chieftain Cuirass	Str	Gear
 Chieftain Sword
 Chilling Flux
 Chimeral Inscribed Ultimatum
 Chiming Staff
-Chiseled Targe
+Chiseled Targe	Str + Dex	Gear
 Cholotl's Soul Core of War
 Chromatic Orb
 Chromium Glennach Cairns Watchstone
@@ -580,92 +594,92 @@ Chromium Tirn's End Watchstone
 Chromium Valdo's Rest Watchstone
 Chronal Sceptre
 Chronicle of Atzoatl
-Cinched Boots
+Cinched Boots	Dex	Gear
 Cinderbark Talisman
 Cinquedea
-Cirel's Cultivation
+Cirel's Cultivation	Str
 Citaqualotl's Soul Core of Foulness
 Citaqualotl's Thesis
 Clamping Trap
-Clandestine Jacket
-Clarity I
-Clarity II
-Clash
+Clandestine Jacket	Dex + Int	Gear
+Clarity I	Int
+Clarity II	Int
+Clash	Str
 Clasped Sceptre
 Claw Stab
 Clay Trap
 Claymore
 Cleansing Charm
-Cleaving Stance
-Cleric Vestments
-Cloak of Darkness
-Cloaked Mail
+Cleaving Stance	Dex
+Cleric Vestments	Str + Int	Gear
+Cloak of Darkness	Dex + Int
+Cloaked Mail	Str + Dex	Gear
 Clockwork Trap
-Close Combat I
-Close Combat II
-Closed Helm
+Close Combat I	Dex
+Close Combat II	Dex
+Closed Helm	Str + Dex	Gear
 Cloth Belt Piece
-Cloud Of Vipers
-Cluster Grenade
-Cluster Trap
+Cloud Of Vipers	Dex
+Cluster Grenade	Str + Dex
+Cluster Trap	Dex + Int
 Cobalt Watchstone
-Cobra Lash
+Cobra Lash	Dex + Int
 Coffer Relic
-Coiled Buckler
+Coiled Buckler	Dex	Gear
 Coiled Trap
-Coiling Bolts
-Cold Attunement
-Cold Exposure
-Cold Inhibitor
-Cold Mastery
-Cold Penetration
+Coiling Bolts	Int
+Cold Attunement	Int
+Cold Exposure	Int
+Cold Inhibitor	Int
+Cold Mastery	Int
+Cold Penetration	Int
 Cold Tattoo of Tasalio
 Colossal Life Flask
 Colossal Mana Flask
-Colosseum Plate
+Colosseum Plate	Str	Gear
 Combat Arm
-Combat Frenzy
-Combo Finisher I
-Combo Finisher II
-Combustion
-Comet
-Coming Soon
-Commander Gauntlets
-Commander Greathelm
+Combat Frenzy	Dex
+Combo Finisher I	Dex
+Combo Finisher II	Dex
+Combustion	Str
+Comet	Int
+Coming Soon	Int or None or Str + Dex + Int
+Commander Gauntlets	Str + Dex	Gear
+Commander Greathelm	Str	Gear
 Commander Sword
 Commanding Arm
-Commandment
-Commiserate
-Companion: {0}
+Commandment	Int
+Commiserate	Dex
+Companion: {0}	Dex
 Composite Bow
 Comprehensive Scouting Report
-Compressed Duration I
-Compressed Duration II
-Conceal
-Concentrated Area
+Compressed Duration I	Str
+Compressed Duration II	Str
+Conceal	Dex
+Concentrated Area	Int
 Concentrated Liquid Fear
 Concentrated Liquid Isolation
 Concentrated Liquid Suffering
-Concoct I
-Concoct II
+Concoct I	Str
+Concoct II	Str
 Concussive Runes
-Concussive Spells
-Concussive Trap
+Concussive Spells	Int
+Concussive Trap	Dex + Int
 Condemned Talisman
 Conductive Runes
-Conductivity
+Conductivity	Int
 Conduit Line
 Conduit Trap
 Confront Nashta
-Conjurer Mantle
-Conqueror Plate
+Conjurer Mantle	Str + Int	Gear
+Conqueror Plate	Str	Gear
 Conscripted Instrument
-Consecrate
-Considered Casting
+Consecrate	Str + Int
+Considered Casting	Int
 Construct Crossbow
 Construct Hammer
-Contagion
-Contingency Plan
+Contagion	Int
+Contingency Plan	Dex + Int
 Contract: A Matter of Honour
 Contract: A Mundane Sample
 Contract: Bunker
@@ -703,56 +717,56 @@ Contract: The Wedding Dress
 Contract: Trial Run
 Contract: Tunnels
 Contract: Underbelly
-Controlled Destruction
-Controlled Hazard
-Convalescence
+Controlled Destruction	Int
+Controlled Hazard	Dex
+Convalescence	Int
 Convention Treasure
-Cool Headed
-Cooldown Recovery I
-Cooldown Recovery II
+Cool Headed	Str
+Cooldown Recovery I	Dex
+Cooldown Recovery II	Dex
 Core Destabiliser
 Corona Amulet
-Corpse Conservation
+Corpse Conservation	Int
 Corpse-snake Venom
 Corroded Fossil
-Corroded Greathelm
+Corroded Greathelm	Str	Gear
 Corroded Longsword
-Corrosion
+Corrosion	Dex
 Corrupted Verisium
-Corrupting Cry I
-Corrupting Cry II
-Corsair Cap
-Corsair Coat
-Corsair Vest
-Corvus Mantle
+Corrupting Cry I	Str
+Corrupting Cry II	Str
+Corsair Cap	Dex	Gear
+Corsair Coat	Dex	Gear
+Corsair Vest	Dex	Gear
+Corvus Mantle	Str + Int	Gear
 Cosmic Reliquary Key
 Count Lachlann's Ring
 Countess Seske's Rune of Archery
-Coursing Current
+Coursing Current	Int
 Coursing Spear
 Courtesan Mannan's Rune of Cruelty
-Covered Sabatons
-Covert Hood
+Covered Sabatons	Str + Dex	Gear
+Covert Hood	Dex	Gear
 Covetous Blade
 Cowardly Fate
-Cowled Helm
-Crackling Barrier
+Cowled Helm	Str + Dex	Gear
+Crackling Barrier	Int
 Crackling Flux
 Crackling Palm
 Crackling Quarterstaff
 Craiceann's Rune of Recovery
 Craiceann's Rune of Warding
 Craicic Lure
-Crater
-Crazed Minions
-Creeping Chill
-Crescendo I
-Crescendo II
+Crater	None or Str
+Crazed Minions	Int
+Creeping Chill	Int
+Crescendo I	Int
+Crescendo II	Int
 Crescent Axe
 Crescent Dagger
 Crescent Quarterstaff
 Crescent Splinter
-Crescent Targe
+Crescent Targe	Str + Dex	Gear
 Crest of Ezomyr
 Crest of the Elderslayers
 Crested Golden Idol
@@ -764,11 +778,11 @@ Crimson Silver
 Crimson Watchstone
 Critical Wand
 Crone Knife
-Cross Slash
+Cross Slash	Str + Int
 Crossblade Spear
 Crossbow Shot
 Crown Mace
-Crucible Tower Shield
+Crucible Tower Shield	Str	Gear
 Crude Bow
 Crude Claw
 Crude Sensing Charm
@@ -776,11 +790,11 @@ Crude Ward
 Crumbling Maul
 Crusader's Exalted Orb
 Crushing Fear
-Cryptic Crown
-Cryptic Helm
+Cryptic Crown	Str + Int	Gear
+Cryptic Helm	Str + Dex	Gear
 Cryptic Key
-Cryptic Leggings
-Crystal Focus
+Cryptic Leggings	Str + Int	Gear
+Crystal Focus	Int	Gear
 Crystalline Core of Knowledge I
 Crystalline Core of Knowledge II
 Crystalline Core of Knowledge III
@@ -793,28 +807,29 @@ Crystalline Core of Knowledge X
 Crystalline Core of Knowledge XI
 Crystalline Core of Knowledge XIII
 Crystalline Core of Knowledge XIV
-Crystalline Shards
+Crystalline Shards	Int
 Crystallised Corruption
-Cull The Weak
-Culling Strike I
-Culling Strike II
-Culmination I
-Culmination II
+Cull The Weak	Dex
+Culling Strike I	Dex
+Culling Strike II	Dex
+Culmination I	Dex
+Culmination II	Dex
 Cultist Bow
-Cultist Crown
-Cultist Gauntlets
+Cultist Crown	Str + Int	Gear
+Cultist Focus	Int	Gear
+Cultist Gauntlets	Str + Dex	Gear
 Cultist Greathammer
-Cultist Tower Shield
+Cultist Tower Shield	Str	Gear
 Cumbrous Crossbow
-Curse on Block
+Curse on Block	Dex + Int
 Cursed Blade
-Cursed Ground
-Cursespeaker's Robe
+Cursed Ground	Int
+Cursespeaker's Robe	Int	Gear
 Cutlass
-Cyclone
+Cyclone	Str + Dex
 Cyclonic Alloy
 Dagger Stab
-Daggerfoot Shoes
+Daggerfoot Shoes	Dex + Int	Gear
 Dance - Duelist
 Dance - Marauder
 Dance - Ranger
@@ -822,241 +837,248 @@ Dance - Scion
 Dance - Shadow
 Dance - Templar
 Dance - Witch
-Danse Macabre
-Daresso's Passion
+Danse Macabre	Int
+Daresso's Passion	Str
 Dark Blade
-Dark Effigy
-Dark Pact
+Dark Effigy	Int
+Dark Pact	Int
 Dark Staff
-Dark Torture
-Darktongue's Reproach
+Dark Torture	Dex
+Darktongue's Reproach	Int
 Dart Trap
-Dastard Armour
-Dauntless
-Daze
-Dazing Cry
-Dazzle
+Dastard Armour	Str + Dex	Gear
+Dauntless	Str
+Daze	Dex
+Dazing Cry	Str
+Dazzle	Dex
 Deadly Fate
-Deadly Herald
-Deadly Poison I
-Deadly Poison II
-Deadly Resolve
-Death Mail
-Death Mantle
-Death Mask
-Deatheater
-Deathmarch
-Decay Support
+Deadly Herald	Dex
+Deadly Poison I	Dex
+Deadly Poison II	Dex
+Deadly Resolve	Str
+Death Mail	Str + Dex	Gear
+Death Mantle	Str + Int	Gear
+Death Mask	Dex + Int	Gear
+Deatheater	Dex
+Deathmarch	Int
+Decay Support	Int
 Decayed Voidstone
-Decaying Hex
+Decaying Hex	Int
 Decaying Reliquary Key
-Decompose
-Decorated Helm
+Decompose	Int or None
+Decorated Helm	Str + Dex	Gear
 Decrepifying Arm
 Dedalian Crossbow
 Dedication to the Goddess
-Deep Cuts I
-Deep Cuts II
-Deep Freeze
-Defensive Stance
-Defiance Banner
-Defiant Tower Shield
+Deep Cuts I	Str
+Deep Cuts II	Str
+Deep Freeze	Int
+Deerstalker Hood	Dex	Gear
+Defensive Stance	Str
+Defiance Banner	Str + Dex
+Defiant Tower Shield	Str	Gear
 Deflective Arm
 Deft Fossil
-Defy I
-Defy II
-Deified Crest Shield
+Defy I	Str
+Defy II	Str
+Deified Crest Shield	Str + Int	Gear
 Dekhara's Resolve
-Delayed Gratification
-Delayed Reaction
-Deliberation
+Dekharan Crest Shield	Str + Int	Gear
+Delayed Gratification	Dex
+Delayed Reaction	Dex
+Deliberation	Dex
 Delirious Scouting Report
 Delirium Tablet
 Demon Form
 Demon Magus
 Dense Fossil
 Depleted Mana Rune
-Derange
+Derange	Int
 Deranging Book of Knowledge I
 Deranging Book of Knowledge II
 Deranging Book of Knowledge III
 Deranging Book of Knowledge IV
 Deregulation Scroll
-Descry Crest Shield
-Desert Buckler
-Desert Cap
-Desert Circlet
+Descry Crest Shield	Str + Int	Gear
+Desert Buckler	Dex	Gear
+Desert Cap	Dex	Gear
+Desert Circlet	Int	Gear
 Desert Rune
 Desolate Crossbow
-Despair
-Desperation
-Destroyer Mitts
-Detailed Mitts
-Detonate
-Detonate Dead
+Despair	Int
+Desperation	Str
+Destroyer Mitts	Str	Gear
+Detailed Mitts	Str	Gear
+Detonate	Dex + Int
+Detonate Dead	Int
 Detonate Living
-Detonate Minion
-Detonating Arrow
-Devastate
+Detonate Minion	Dex
+Detonating Arrow	Dex
+Devastate	Str
 Devotional Sceptre
-Devour
+Devour	Str + Int
 Devouring Sceptre
-Devout Garb
+Devout Garb	Dex + Int
 Dexterity Tattoo of Tawhoa
-Dialla's Desire
+Dialla's Desire	Int
 Diamond
 Diluted Liquid Greed
 Diluted Liquid Guilt
 Diluted Liquid Ire
-Direstrike I
-Direstrike II
-Discipline
-Disengage
-Dismember I
-Dismember II
+Direstrike I	Str
+Direstrike II	Str
+Discipline	Str + Int
+Disengage	Dex
+Dismember I	Dex
+Dismember II	Dex
 Distorted Amulet
-Divine Crown
+Divine Crown	Str + Int	Gear
 Divine Orb
 Divine Vessel
 Diviner's Incubator
 Djinn Barya
-Doedre's Undoing
-Domed Helm
-Dominus' Grasp
-Double Barrel I
-Double Barrel II
-Double Barrel III
+Doedre's Undoing	Int
+Domed Helm	Str + Dex	Gear
+Dominus' Grasp	Dex
+Double Barrel I	Str
+Double Barrel II	Str
+Double Barrel III	Str
 Double Belt
 Double Limb Bow
-Doubled Gauntlets
+Doubled Gauntlets	Str + Dex	Gear
 Dousing Charm
-Dragonscale Boots
-Drain Ailments
-Drakeskin Boots
+Dragonscale Boots	Dex	Gear
+Drain Ailments	Int
+Drakeskin Boots	Dex	Gear
 Draven's Memorial Key Piece
-Dread Banner
+Dread Banner	Str + Dex
 Dread Hatchet
 Dread Longsword
 Dream Furnace
-Dreamer's Knell
+Dreamer's Knell	Dex
 Dreaming Quarterstaff
 Drox's Crest
-Druidic Circlet
-Druidic Crown
-Druidic Focus
+Druidic Circlet	Int	Gear
+Druidic Crown	Str + Int	Gear
+Druidic Focus	Int	Gear
 Druidic Staff
 Dualstring Bow
 Dueling Wand
 Dull Hatchet
-Duplicity
-Durability I
-Durability II
+Dunerunner Sandals	Int	Gear
+Duplicity	Dex + Int
+Durability I	Dex
+Durability II	Dex
 Dusk Amulet
 Dusk Ring
 Dyad Crossbow
-Earthquake
-Earthrend
-Earthshatter
+Earthquake	Str
+Earthrend	Str + Dex
+Earthshatter	Str
 Eber's Key
-Echoing Cry
-Echoing Strikes
-Eclipse
-Edged Buckler
+Echoing Cry	Str
+Echoing Strikes	Str + Dex
+Eclipse	Dex + Int
+Edged Buckler	Dex	Gear
 Edged Claw
 Eelskin Sole
-Efficiency I
-Efficiency II
-Effigial Tower Shield
-Einhar's Beastrite
+Efficiency I	Str
+Efficiency II	Str
+Effigial Tower Shield	Str	Gear
+Einhar's Beastrite	Str
 Einhar's Memory
-Elaborate Sandals
+Elaborate Sandals	Int	Gear
 Elder's Orb
 Eldritch Chaos Orb
 Eldritch Exalted Orb
 Eldritch Incubator
 Eldritch Orb of Annulment
-Electrocute
-Electrocuting Arrow
-Electrocution Trap
-Electromagnetism
+Electrocute	Dex
+Electrocuting Arrow	Dex
+Electrocution Trap	Dex + Int
+Electromagnetism	Int
 Electroshock Scroll
 Elegant Crossbow
-Elegant Focus
+Elegant Focus	Int
 Elegant Glaive
+Elegant Greathelm	Str	Gear
+Elegant Greaves	Str	Gear
 Elegant Idol
-Elegant Mitts
-Elegant Wraps
-Elemental Armament I
-Elemental Armament II
-Elemental Army
-Elemental Conflux
-Elemental Discharge
+Elegant Mitts	Str	Gear
+Elegant Plate	Str	Gear
+Elegant Slippers	Int	Gear
+Elegant Wraps	Dex + Int	Gear
+Elemental Armament I	Str
+Elemental Armament II	Str
+Elemental Army	Int
+Elemental Conflux	Int
+Elemental Discharge	Int or None
 Elemental Expression
-Elemental Focus
-Elemental Invocation
-Elemental Penetration
-Elemental Siphon
+Elemental Focus	Int
+Elemental Invocation	Dex + Int
+Elemental Penetration	Int
+Elemental Siphon	Dex
 Elemental Storm
-Elemental Sundering
+Elemental Sundering	Dex
 Elemental Surge
-Elemental Weakness
-Elementalist Robe
+Elemental Weakness	Int
+Elementalist Robe	Int	Gear
 Elevated Sextant
-Elite Greathelm
-Embellished Gloves
-Ember Fusillade
+Elite Greathelm	Str	Gear
+Embellished Gloves	Int	Gear
+Ember Fusillade	Int
 Ember Greataxe
-Embitter
-Emblem Crest Shield
-Embossed Boots
-Embroidered Boots
-Embroidered Gloves
+Embitter	Int
+Emblem Crest Shield	Str + Int	Gear
+Embossed Boots	Dex	Gear
+Embroidered Boots	Dex	Gear
+Embroidered Gloves	Int	Gear
 Emerald
 Emerald Ring
-Emergency Reload
+Emergency Reload	Str + Dex
 Emergent Instinct
 Emergent Possibility
 Emergent Protection
 Emergent Vigour
 Empty Decanter Djinnus
-Empyreal Crest Shield
+Empyreal Crest Shield	Str + Int	Gear
 Enamel Brooch
 Encase in Jade
 Enchanted Incubator
-Encroaching Ground
-Enduring Impact I
-Enduring Impact II
-Energy Barrier
+Encroaching Ground	Int
+Enduring Impact I	Str
+Enduring Impact II	Str
+Energy Barrier	Int
 Energy Blade
-Energy Capacitor
-Energy Retention
-Enervating Nova
-Enervation
-Enfeeble
-Engage
+Energy Capacitor	Int
+Energy Retention	Int
+Enervating Nova	Int
+Enervation	Dex + Int
+Enfeeble	Int
+Engage	Str + Dex
 Engineer's Orb
 Engineer's Shard
-Engraved Bracers
-Engraved Crest Shield
+Engraved Bracers	Dex	Gear
+Engraved Crest Shield	Str + Int	Gear
 Engraved Crossbow
-Engraved Focus
-Engraved Helm
+Engraved Focus	Int	Gear
+Engraved Helm	Str + Dex	Gear
 Engraved Knife
 Enigmatic Assembly A4
 Enigmatic Assembly B2
 Enigmatic Assembly C5
 Enigmatic Assembly D1
 Enkindling Orb
-Enlightened Robe
+Enlightened Robe	Int	Gear
 Enoch's Tags
-Enraged Warcry I
-Enraged Warcry II
-Entangle
-Eonyr's Thunder
-Eroding Sands
-Escalating Poison
-Escalating Totems
-Escape Shot
+Enraged Warcry I	Str
+Enraged Warcry II	Str
+Entangle	Str + Int
+Eonyr's Thunder	Dex
+Eroding Sands	Str
+Escalating Poison	Dex
+Escalating Totems	Str
+Escape Shot	Dex
 Esh's Breachstone
 Esh's Catalyst
 Esh's Charged Breachstone
@@ -1064,12 +1086,12 @@ Esh's Enriched Breachstone
 Esh's Flawless Breachstone
 Esh's Prowess
 Esh's Pure Breachstone
-Esh's Radiance
+Esh's Radiance	Int
 Esoteric Crossbow
 Espionage Disguise Kit
 Essence Burner
-Essence Drain
-Essence Harvest
+Essence Drain	Int
+Essence Harvest	Int
 Essence of Abrasion
 Essence of Alacrity
 Essence of Battle
@@ -1097,180 +1119,181 @@ Essence of the Infinite
 Essence of the Mind
 Essential Keyring
 Estazunti's Soul Core of Convalescence
-Eternal Flame I
-Eternal Flame II
+Eternal Flame I	Str
+Eternal Flame II	Str
 Eternal Gold
 Eternal March
-Eternal Mark
-Eternal Rage
+Eternal Mark	Int
+Eternal Rage	Str
 Ethereal Blade
-Ethereal Knives
-Evangelist Garb
+Ethereal Knives	Dex + Int
+Evangelist Garb	Dex + Int	Gear
 Evasive Leg
 Ever-healing Liver
-Eviscerate
+Eviscerate	Str + Dex
 Exalted Orb
 Exalted Shard
 Exceptional Eldritch Ember
 Exceptional Eldritch Ichor
 Exceptional Idol
 Exceptional Verisium
-Excise
-Excision
-Excoriate
-Execrate
+Excise	Int
+Excision	Dex
+Excoriate	Dex
+Execrate	Int
 Execratus Hammer
-Execute I
-Execute II
-Execute III
+Execute I	Str
+Execute II	Str
+Execute III	Str
 Executioner Greataxe
 Exotic Coinage
-Expand
-Expanse
+Expand	Int
+Expanse	Int
 Expansive Alloy
 Expedition Logbook
 Expedition Tablet
-Exploit Weakness
-Explorer Armour
+Exploit Weakness	Str
+Explorer Armour	Str + Dex	Gear
 Explorer's Scouting Report
 Explosive Concoction
-Explosive Grenade
-Explosive Retreat
-Explosive Shot
-Explosive Spear
+Explosive Grenade	Str + Dex
+Explosive Retreat	Dex
+Explosive Shot	Str + Dex
+Explosive Spear	Dex
 Explosive Transmutation
-Exposing Cry
+Exposing Cry	Str
 Exquisite Idol
-Exquisite Vest
-Exsanguinate
+Exquisite Vest	Dex	Gear
+Exsanguinate	Int
 Extended Cleaver
-Extraction
+Extraction	Int
 Extravagant Crossbow
-Eye of Winter
+Eye of Winter	Int
 Ez Myrae Tome
-Face Mask
+Face Mask	Dex + Int	Gear
 Faceted Fossil
 Facetor's Lens
 Faded Crisis Fragment
-Faithful Leggings
+Faithful Leggings	Str + Int	Gear
 Falchion
-Falconer's Jacket
-Falling Thunder
+Falconer's Jacket	Dex + Int	Gear
+Falling Thunder	Dex + Int
 Familial Contract
 Familial Talisman
-Fan The Flames I
-Fan The Flames II
+Fan The Flames I	Str
+Fan The Flames II	Str
 Fanatic Bow
 Fanatic Greathammer
 Fang Talisman
-Fangs of Frost
-Faridun Mask
+Fangs of Frost	Dex
+Faridun Mask	Dex + Int	Gear
 Farric Lure
 Farrul's Rune of Grace
 Farrul's Rune of the Chase
 Farrul's Rune of the Hunt
-Feast of Flesh
-Feathered Raiment
-Feathered Robe
-Feathered Sandals
-Feathered Targe
-Feathered Tiara
-Featherweight Boots
-Feeding Frenzy I
-Feeding Frenzy II
+Feast of Flesh	Int
+Feathered Mitts	Str	Gear
+Feathered Raiment	Int	Gear
+Feathered Robe	Int	Gear
+Feathered Sandals	Int	Gear
+Feathered Targe	Str + Dex	Gear
+Feathered Tiara	Int	Gear
+Featherweight Boots	Dex	Gear
+Feeding Frenzy I	Int
+Feeding Frenzy II	Int
 Felled Greatclub
-Felt Cap
+Felt Cap	Dex	Gear
 Fenumal Lure
 Fenumus' Rune of Agony
 Fenumus' Rune of Draining
 Fenumus' Rune of Spinning
 Feral Incubator
-Feral Invocation
-Ferocious Roar
-Ferocity
-Fierce Greathelm
-Fiery Death
+Feral Invocation	Str + Int
+Ferocious Roar	Str + Int
+Ferocity	Dex
+Fierce Greathelm	Str	Gear
+Fiery Death	Int
 Final Letter
-Find Weakness
+Find Weakness	Int
 Fine Belt
-Fine Bracers
+Fine Bracers	Dex	Gear
 Fine Incubator
 Fine Lockpick
 Fine Sensing Charm
 Fine Sharpening Stone
-Fire Attunement
-Fire Exposure
-Fire Inhibitor
-Fire Mastery
-Fire Penetration I
-Fire Penetration II
+Fire Attunement	Str
+Fire Exposure	Str
+Fire Inhibitor	Str
+Fire Mastery	Int
+Fire Penetration I	Str
+Fire Penetration II	Str
 Fire Quiver
 Fire Spell on Hit
 Fire Tattoo of Ngamahu
-Fire Trap
-Fireball
-Firebolt
-Firestorm
-Firm Bracers
-First Blood
+Fire Trap	Dex + Int
+Fireball	Int
+Firebolt	Int
+Firestorm	Int
+Firm Bracers	Dex	Gear
+First Blood	Str
 Fishing Rod
 Fist Of Kalguur
-Fist of War I
-Fist of War II
-Fist of War III
-Fists of Stone
+Fist of War I	Str
+Fist of War II	Str
+Fist of War III	Str
+Fists of Stone	Dex + Int	Gear
 Flail Strike
 Flamberge
-Flame Breath
-Flame Pillar
-Flame Wall
-Flameblast
-Flammability
+Flame Breath	Str + Int
+Flame Pillar	Str
+Flame Wall	Int
+Flameblast	Int
+Flammability	Int
 Flanged Arrowhead
 Flanged Drill
 Flanged Greatblade
 Flanged Mace
-Flared Boots
+Flared Boots	Dex	Gear
 Flared Mace
-Flash Grenade
+Flash Grenade	Str + Dex
 Flashpowder Keg
 Flask of Welakath
-Flax Sandals
+Flax Sandals	Int	Gear
 Fleet Orders
 Flesh Catalyst
 Flesh Compass
 Flexed Crossbow
-Flexile Sabatons
-Flicker Strike
+Flexile Sabatons	Str + Dex	Gear
+Flicker Strike	Dex + Int
 Flourished Longsword
-Flow
-Flowing Raiment
-Fluke
+Flow	Dex
+Flowing Raiment	Int	Gear
+Fluke	Int
 Flying Spear
 Focal Stone
-Focused Curse
+Focused Curse	Int
 Foliate Brooch
-Font of Anger
-Font of Blood
-Font of Mana
-Font of Rage
+Font of Anger	Str
+Font of Blood	Str
+Font of Mana	Int
+Font of Rage	Str
 Forbidden Contract
 Forbidden Lamp
 Foreboding Incubator
-Forest Crown
-Forge Hammer
+Forest Crown	Str + Int	Gear
+Forge Hammer	Str
 Forge Maul
 Forgotten Reliquary Key
-Fork
+Fork	Dex
 Forked Claw
 Forked Spear
 Forking Belt
 Fortified Hammer
-Fortifying Cry
-Fortress I
-Fortress II
-Fortress Sabatons
-Fortress Tower Shield
+Fortifying Cry	Str
+Fortress I	Int
+Fortress II	Int
+Fortress Sabatons	Str + Dex	Gear
+Fortress Tower Shield	Str	Gear
 Fossilised Incubator
 Founders Verisium
 Fox Idol
@@ -1290,68 +1313,68 @@ Fragment of the Chimera
 Fragment of the Hydra
 Fragment of the Minotaur
 Fragment of the Phoenix
-Fragmentation Rounds
+Fragmentation Rounds	Str + Dex
 Fragmentation Scroll
 Fragmented Incubator
 Fragmenting Arrowhead
 Fragments Of The Past
 Frayed Cloth
 Frayed Map Piece
-Frayed Shoes
-Freebooter Cap
-Freeze
-Freezing Mark
-Freezing Salvo
-Freezing Shards
-Freezing Trap
-Frenzied Riposte
+Frayed Shoes	Dex + Int	Gear
+Freebooter Cap	Dex	Gear
+Freeze	Int
+Freezing Mark	Dex + Int
+Freezing Salvo	Dex
+Freezing Shards	Int
+Freezing Trap	Dex + Int
+Frenzied Riposte	Dex
 Frenzied Talisman
-Fresh Clip
+Fresh Clip	Str
 Frigid Fossil
 Frigid Wand
-From the Icy Brink
-Frost Bomb
+From the Icy Brink	Int
+Frost Bomb	Int
 Frost Core
-Frost Darts
-Frost Nexus
-Frost Wall
-Frostbolt
-Frostfire
+Frost Darts	Int
+Frost Nexus	Int
+Frost Wall	Int
+Frostbolt	Int
+Frostfire	Int
 Frostflame Nova
-Frozen Locus
-Frozen Spite
-Frozen Vortex
+Frozen Locus	Dex + Int
+Frozen Spite	Dex
+Frozen Vortex	Int
 Full Decanter Djinnus
-Full Plate
+Full Plate	Str	Gear
 Fulminating Concoction
-Fulmination
+Fulmination	Int
 Fumarole Tar
 Fundamental Fossil
 Fungal Talisman
-Fur Plate
-Furious Slam
-Fur-lined Targe
-Furtive Wraps
+Fur Plate	Str	Gear
+Furious Slam	Str + Int
+Fur-lined Targe	Str + Dex	Gear
+Furtive Wraps	Dex + Int	Gear
 Fury Cleaver
-Fury of the Mountain
-Fusillade
+Fury of the Mountain	Str + Int
+Fusillade	Dex
 Future-Past
-Gallant Helm
-Galvanic Field
-Galvanic Rounds
+Gallant Helm	Str + Dex	Gear
+Galvanic Field	Int
+Galvanic Rounds	Str + Dex
 Galvanic Wand
-Galvanising Blades I
-Galvanising Blades II
-Gambleshot
+Galvanising Blades I	Dex
+Galvanising Blades II	Dex
+Gambleshot	Int
 Gargantuan Life Flask
 Gargantuan Mana Flask
-Garment
-Garukhan's Resolve
-Gas Arrow
+Garment	Str + Dex + Int	Gear
+Garukhan's Resolve	Dex
+Gas Arrow	Dex
 Gas Filled Bladder
-Gas Grenade
-Gathering Storm
-Gauze Wraps
+Gas Grenade	Str + Dex
+Gathering Storm	Dex + Int
+Gauze Wraps	Dex + Int	Gear
 Gelid Palm
 Gelid Staff
 Gembloom Skull
@@ -1363,7 +1386,7 @@ Gemini Crossbow
 Gemini Surge
 Gemrot Skull
 Geomancer's Incubator
-Ghost Dance
+Ghost Dance	Dex + Int
 Giant Life Flask
 Giant Mana Flask
 Giant Maul
@@ -1385,35 +1408,37 @@ Gilded Reliquary Scarab
 Gilded Shaper Scarab
 Gilded Sulphite Scarab
 Gilded Torment Scarab
-Gilded Vestments
-Gilt Leggings
-Glacial Bolt
-Glacial Cascade
-Glacial Fortress
-Glacial Lance
+Gilded Vestments	Str + Int	Gear
+Gilt Leggings	Str + Int	Gear
+Glacial Bolt	Str + Dex
+Glacial Cascade	Dex + Int
+Glacial Fortress	Str	Gear
+Glacial Lance	Dex
 Glacial Rune
-Glacier
-Gladiator Armour
-Gladiatorial Helm
-Gladiator's Prowess
+Glacier	Int
+Gladiator Armour	Str + Dex	Gear
+Gladiatorial Helm	Str + Dex	Gear
+Gladiator's Prowess	Str + Dex
 Glass Shank
 Glassblower's Bauble
-Gleaming Cuffs
+Gleaming Cuffs	Str + Int	Gear
 Gloam Amulet
 Gloam Ring
-Glorious Carnage
+Glorious Carnage	Str
 Glorious Idol
-Glorious Plate
+Glorious Plate	Str	Gear
+Glowering Crest Shield	Str + Int	Gear
 Glyphic Fossil
 Gnawed Collarbone
 Gnawed Jawbone
 Gnawed Rib
 Gold
 Gold Amulet
-Gold Circlet
+Gold Circlet	Int	Gear
+Gold Gloves	Int	Gear
 Gold Key
 Gold Ring
-Goldcast Cuffs
+Goldcast Cuffs	Str + Int	Gear
 Golden Blade
 Golden Bracers
 Golden Brooch
@@ -1423,6 +1448,7 @@ Golden Greaves
 Golden Grotesque
 Golden Hetzapal Idol
 Golden Idol
+Golden Mail	Str + Dex	Gear
 Golden Matatl Idol
 Golden Napuatzi Idol
 Golden Plate
@@ -1430,33 +1456,34 @@ Golden Prayer Idol
 Golden Sacrificial Glyph
 Golden Shield
 Golden Slave Idol
-Golden Targe
+Golden Targe	Str + Dex	Gear
 Golden Visage
 Golden Vulture Feather
 Golden Watchstone
 Golden Xoplotli Idol
-Goldwork Sabatons
-Goliath Greathelm
-Gorge
+Goldwork Sabatons	Str + Dex	Gear
+Goldworked Tower Shield	Str	Gear
+Goliath Greathelm	Str	Gear
+Gorge	Int
 Gothic Quarterstaff
 Gothic Sword
-Gouge
+Gouge	Str
 Graceful Quarterstaff
-Grand Bracers
-Grand Cuisses
+Grand Bracers	Dex	Gear
+Grand Cuisses	Str + Dex + Int	Gear
 Grand Eldritch Ember
 Grand Eldritch Ichor
 Grand Idol
 Grand Life Flask
 Grand Mana Flask
-Grand Manchettes
-Grand Mitts
-Grand Regalia
+Grand Manchettes	Str + Dex + Int	Gear
+Grand Mitts	Str
+Grand Regalia	Str + Dex + Int	Gear
 Grand Spear
-Grand Targe
-Grand Visage
+Grand Targe	Str + Dex	Gear
+Grand Visage	Str + Dex + Int	Gear
 Grandmaster Keyring
-Grasping Mail
+Grasping Mail	Str + Dex + Int	Gear
 Grasping Ring
 Grasping Voidstone
 Great Flail
@@ -1511,147 +1538,153 @@ Greater Tempered Rune
 Greater Ward Rune
 Greatmace
 Greatsword
-Greatwolf's Bane
-Greatwood II
+Greatwolf's Bane	Str
+Greatwood II	Str
 Green Mushroom
 Grenade
-Grim Bargain
-Grim Feast
-Grim Gloves
+Grim Bargain	Dex + Int
+Grim Feast	Int
+Grim Gloves	Int	Gear
 Grim Pillars
-Grinning Mask
+Grinning Mask	Dex + Int	Gear
 Grounding Charm
-Grounding Rod
-Growing Storm
+Grounding Rod	Int
+Growing Storm	Int
 Guarded Flail
-Guarded Helm
+Guarded Helm	Str + Dex	Gear
 Guardian Bow
-Guardian Greathelm
+Guardian Greathelm	Str	Gear
 Guardian Spear
 Guarding Arm
-Guatelitzi's Ablation
+Guatelitzi's Ablation	Int
 Guatelitzi's Soul Core of Endurance
 Guatelitzi's Thesis
-Gutspike Buckler
+Gutspike Buckler	Dex	Gear
 Haemocombustion Scroll
-Haemocrystals
-Haemorrhage
-Hailstorm Rounds
+Haemocrystals	Str
+Haemorrhage	Str + Dex
+Hailstorm Rounds	Str + Dex
 Half-Digested Sulphite
+Hallowed Crown	Str + Int	Gear
+Hallowed Focus	Int	Gear
 Hallowed Sceptre
-Hammer of the Gods
+Hammer of the Gods	Str
 Hand of Arimor
-Hand of Chayula
+Hand of Chayula	Dex + Int
 Hapihapi's Charm
 Harbinger of Madness
 Harbinger's Orb
 Harbinger's Shard
-Hardened Bracers
-Hardleather Coat
+Hardened Bracers	Dex	Gear
+Hardleather Coat	Dex	Gear
 Hardwood Spear
-Hardwood Targe
-Hardy Totems I
-Hardy Totems II
-Harmonic Remnants I
-Harmonic Remnants II
-Havoc Raiment
+Hardwood Targe	Str + Dex	Gear
+Hardy Totems I	Str
+Hardy Totems II	Str
+Harmonic Remnants I	Int
+Harmonic Remnants II	Int
+Hatungo Garb	Dex + Int	Gear
+Havoc Raiment	Int	Gear
 Hawk Idol
-Hayoxi's Fulmination
+Hawker's Jacket	Dex + Int	Gear
+Hayoxi's Fulmination	Int
 Hayoxi's Soul Core of Heatproofing
 Head of the King
 Head of the Winter Wolf
 Healing Runes
 Heart Coil
-Heart of Ice
+Heart of Ice	Int
+Heartcarver Mantle	Str + Int	Gear
 Heartwood Shortbow
 Heavy Belt
 Heavy Bow
-Heavy Crown
-Heavy Projectiles I
-Heavy Projectiles II
-Heavy Swing
+Heavy Crown	Str + Int	Gear
+Heavy Plate	Str	Gear
+Heavy Projectiles I	Dex
+Heavy Projectiles II	Dex
+Heavy Swing	Str
 Heavy Trap
 Hedgewitch Assandra's Rune of Wisdom
-Heft
+Heft	Str
 Hefty Quarterstaff
-Heightened Accuracy I
-Heightened Accuracy II
-Heightened Charges
-Heightened Curse
-Heirloom Cuffs
-Helbrym's Hide
+Heightened Accuracy I	Dex
+Heightened Accuracy II	Dex
+Heightened Charges	Dex
+Heightened Curse	Int
+Heirloom Cuffs	Str + Int	Gear
+Helbrym's Hide	Str
 Helix Spear
 Her Declaration
-Herald of Ash
-Herald of Blood
-Herald of Ice
-Herald of Plague
+Herald of Ash	None or Str
+Herald of Blood	Str + Dex
+Herald of Ice	Dex + Int or None
+Herald of Plague	Dex
 Herald of the Royal Queen
-Herald of Thunder
-Heraldric Tower Shield
-Herbalism I
-Herbalism II
-Hermit Garb
-Heroic Armour
-Hewn Mask
-Hex Bloom
-Hexblast
+Herald of Thunder	Dex or None
+Heraldric Tower Shield	Str	Gear
+Herbalism I	Str
+Herbalism II	Str
+Hermit Garb	Dex + Int	Gear
+Heroic Armour	Str + Dex	Gear
+Hewn Mask	Dex + Int	Gear
+Hex Bloom	Int
+Hexblast	Int
 Hexed Blade
-Hexer's Robe
+Hexer's Robe	Int	Gear
 Hidden Item
-High Velocity Rounds
-Hinder
+High Velocity Rounds	Str + Dex
+Hinder	Int
 Hinekora's Lock
-His Dark Horizon
-His Foul Emergence
-His Grave Command
-His Scattering Calamity
-His Vile Intrusion
-His Winnowing Flame
-Hit and Run
-Hoarfrost
-Hobble
+His Dark Horizon	Int
+His Foul Emergence	Int
+His Grave Command	Int
+His Scattering Calamity	Int
+His Vile Intrusion	Int
+His Winnowing Flame	Int
+Hit and Run	Dex
+Hoarfrost	Int
+Hobble	Dex
 Hollow Focus
 Hollow Form
 Hollow Fossil
 Hollow Resonance
 Hollow Shell
 Hollowpoint Arrowhead
-Holy Descent
+Holy Descent	Str
 Holy Flail
 Holy Longsword
-Homeguard Greathelm
+Homeguard Greathelm	Str	Gear
 Honed Dagger
 Hooded Cloak
-Hooded Mask
+Hooded Mask	Dex + Int	Gear
 Hook Axe
 Hook Trap
 Hooked Claw
 Horizon Shard
-Horned Crown
-Hourglass
-Hulking Minions
+Horned Crown	Str + Int	Gear
+Hourglass	Int
+Hulking Minions	Int
 Humming Pearl
 Hungering Longsword
-Hunter Hood
+Hunter Hood	Dex	Gear
 Hunter's Exalted Orb
-Hunting Bracers
-Hunting Coat
-Hunting Shoes
+Hunting Bracers	Dex	Gear
+Hunting Coat	Dex	Gear
+Hunting Shoes	Dex + Int	Gear
 Hunting Spear
-Hydra Familiar
-Hypothermia
-Hyrri's Draw
-Ice Bite I
-Ice Bite II
+Hydra Familiar	Int
+Hypothermia	Int
+Hyrri's Draw	Dex
+Ice Bite I	Int
+Ice Bite II	Int
 Ice Fragments
-Ice Nova
-Ice Shards
-Ice Shot
-Ice Strike
-Icestorm
-Ice-Tipped Arrows
-Icicle
+Ice Nova	Int
+Ice Shards	Str + Dex
+Ice Shot	Dex
+Ice Strike	Dex + Int
+Icestorm	Int
+Ice-Tipped Arrows	Dex
+Icicle	Int
 Icicle Flail
 Icicle Staff
 Icy Tusks
@@ -1674,98 +1707,101 @@ Idol of the Sycophant
 Idol of Thruldana
 Idol of Yeena
 Ignagduk's Ghastly Spear
-Ignite I
-Ignite II
-Ignite III
-Imminent Doom
-Immolate
-Impact Shockwave
-Impale
-Impaling Blade I
-Impaling Blade II
-Impaling Blade III
-Impending Doom
-Imperial Greathelm
-Imperial Robe
+Ignite I	Str
+Ignite II	Str
+Ignite III	Str
+Imminent Doom	Int
+Immolate	Str
+Impact Shockwave	Str
+Impale	Dex
+Impaling Blade I	Dex
+Impaling Blade II	Dex
+Impaling Blade III	Dex
+Impending Doom	Int
+Imperial Greathelm	Str	Gear
+Imperial Robe	Int	Gear
 Imperial Staff Piece
 Imperial Sword
 Impossible Crystal
 Imprinted Bestiary Orb
-Impurity
+Impurity	Str + Int
 Incandescent Invitation
-Incendiary Shot
+Incendiary Shot	Str + Dex
 Incense of Keth
 Incense Relic
 Incense Trap
-Incinerate
-Incision
+Incinerate	Int
+Incision	Str
 Incurable Hide
 Inevitable Agony
-Inexorable Critical I
-Inexorable Critical II
+Inexorable Critical I	Int
+Inexorable Critical II	Int
 Infernal Crossbow
-Infernal Cry
-Infernal Empowerment
-Infernal Legion I
-Infernal Legion II
-Infernal Legion III
-Inferno
+Infernal Cry	Str
+Infernal Empowerment	Str
+Infernal Legion I	Str
+Infernal Legion II	Str
+Infernal Legion III	Str
+Inferno	Str
 Influenced Scouting Report
 Infused Engineer's Orb
 Infused Incubator
 Infused Mana Rune
-Infusion
-Infusion Inhibitor
-Inner Rage
-Innervate
-Innocence's Ambition
+Infusion	Dex
+Infusion Inhibitor	Int
+Inner Rage	Str
+Innervate	Dex
+Innocence's Ambition	Str
+Inquisitor Crown	Str + Int	Gear
 Inscribed Ultimatum
 Inspiration Rune
 Instilling Orb
 Intelligence Tattoo of Tasalio
-Intense Agony
-Intimidate
+Intense Agony	Int
+Intimidate	Str + Dex
 Into the Breach
-Intricate Crest Shield
+Intricate Crest Shield	Str + Int	Gear
 Intricate Crossbow
-Intricate Gloves
+Intricate Gloves	Int	Gear
 Intricate Trap
-Invocation
+Invocation	Int
 Invoking Belt
 Inya's Key
 Ire of Aldur
-Iron Buckler
-Iron Crown
-Iron Cuirass
+Iron Buckler	Dex	Gear
+Iron Crown	Str + Int	Gear
+Iron Cuirass	Str	Gear
 Iron Flail
 Iron Greatsword
-Iron Greaves
+Iron Greaves	Str	Gear
 Iron Ring
 Iron Rune
-Iron Ward
-Ironclad Vestments
+Iron Ward	Str
+Ironclad Vestments	Str + Int	Gear
 Ironhead Spear
-Ironmail Gauntlets
+Ironmail Gauntlets	Str + Dex	Gear
 Ironwood Greathammer
 Ironwood Shortbow
-Ironwood Targe
+Ironwood Targe	Str + Dex	Gear
 Irradiated Tablet
+Itinerant Jacket	Dex + Int	Gear
 Ivory Watchstone
-Ixchel's Torment
+Ixchel's Torment	Int
 Jade Amulet
 Jade Club
 Jade Kiwi Feather
 Jade Talisman
-Jade Tiara
-Jagged Edge
+Jade Tiara	Int	Gear
+Jagged Edge	Dex + Int
 Jagged Fossil
 Jagged Greataxe
-Jagged Ground
+Jagged Ground	Str
 Jamanra, the Legendary Warrior
 Jaw Trap
-Jewelled Gloves
-Jingling Crest Shield
-Jingling Focus
+Jewelled Gloves	Int	Gear
+Jingling Buckler	Dex	Gear
+Jingling Crest Shield	Str + Int	Gear
+Jingling Focus	Int	Gear
 Jiquani's Soul Core of Abundance
 Jiquani's Soul Core of Automation
 Jiquani's Soul Core of Malediction
@@ -1782,17 +1818,18 @@ Jiquani's Soul Core of Thundering
 Jiquani's Thesis
 Journey to the East
 Journeyman Cartographer's Seal
-Juggernaut Plate
+Juggernaut Plate	Str	Gear
+Jungle Tiara	Int	Gear
 Kabala Clan Relic
-Kalguuran Cuffs
+Kalguuran Cuffs	Str + Int	Gear
 Kalguuran Forgehammer
 Kalguuran Incubator
 Kalguuran Shortsword
-Kalisa's Crescendo
-Kamasan Tiara
+Kalisa's Crescendo	Int
+Kamasan Tiara	Int	Gear
 Kamasa's Orb of Sacrifice
 Kaom's Lesson
-Kaom's Madness
+Kaom's Madness	Str
 Karst's Lockpicks
 Katla's Gloom
 Keen Greatsword
@@ -1800,52 +1837,53 @@ Kelari, the Tainted Sands
 Kelari's Deception
 Kelari's Judgment
 Kelari's Malediction
-Keth Raiment
+Keth Raiment	Int	Gear
 Key to Decay
 Key to the Crucible
 Khanda
-Khatal's Rejuvenation
-Killing Palm
+Khatal's Rejuvenation	Int
+Killing Palm	Dex + Int
 Kinetic Bash
 Kinetic Ring
 Kirac's Memory
-Knight Armour
-Knightly Mitts
-Knockback
+Knight Armour	Str + Dex	Gear
+Knightly Mitts	Str	Gear
+Knockback	Str
 Kolr's Hunt
 Kopec's Orb of Sacrifice
 Kopis
 Kris Knife
 Krutog's Lip Plate
-Kulemak's Dominion
+Kulemak's Dominion	Int
 Kulemak's Invitation
 Kurgal's Gaze
-Kurgal's Leash
-Lace Hood
-Laced Boots
-Laced Sandals
+Kurgal's Leash	Int
+Lace Hood	Dex	Gear
+Laced Boots	Dex	Gear
+Laced Sandals	Int	Gear
 Lady Hestra's Rune of Winter
-Lamellar Mail
+Lamellar Mail	Str + Dex	Gear
 Lament Amulet
-Laminate Buckler
+Laminate Buckler	Dex	Gear
 Lapis Amulet
 Large Soul Core
-Last Gasp
-Lasting Ground
-Lasting Shock
-Lattice Sandals
-Lavish Crown
+Last Gasp	Int
+Lasting Ground	Str
+Lasting Shock	Dex
+Lattice Sandals	Int	Gear
+Lavish Crown	Str + Int	Gear
 Lavish Wombgift
-Layered Gauntlets
+Layered Gauntlets	Str + Dex	Gear
+Layered Vest	Dex	Gear
 Lazuli Ring
 Lead Trap
 Leaden Greathammer
-Leap Slam
+Leap Slam	Str
 Leather Bracers
-Leather Buckler
-Leather Vest
-Leatherbound Hood
-Leatherplate Boots
+Leather Buckler	Dex	Gear
+Leather Vest	Dex	Gear
+Leatherbound Hood	Dex	Gear
+Leatherplate Boots	Dex	Gear
 Legacy of Adonia's Ego
 Legacy of Aegis Aurora
 Legacy of Alkem Eira
@@ -1961,123 +1999,125 @@ Lesser Storm Rune
 Lesser Tempered Rune
 Lesser Ward Rune
 Lethal Trap
-Leverage
-Leyline Focus
+Leverage	Dex
+Leyline Focus	Int	Gear
 Leylines
-Life Bounty
-Life Drain
-Life Leech I
-Life Leech II
-Life Leech III
+Life Bounty	Dex
+Life Drain	Dex
+Life Leech I	Str
+Life Leech II	Str
+Life Leech III	Str
 Life Remnants
-Lifetap
+Lifetap	Str
 Light Halberd
 Lightless Book of Knowledge I
 Lightless Book of Knowledge II
 Lightless Book of Knowledge III
 Lightless Book of Knowledge IV
-Lightning Arrow
-Lightning Attunement
-Lightning Bolt
-Lightning Conduit
-Lightning Exposure
-Lightning Inhibitor
-Lightning Mastery
-Lightning Penetration
-Lightning Rod
-Lightning Spear
+Lightning Arrow	Dex
+Lightning Attunement	Dex
+Lightning Bolt	Int
+Lightning Conduit	Int
+Lightning Exposure	Dex
+Lightning Inhibitor	Dex
+Lightning Mastery	Int
+Lightning Penetration	Dex
+Lightning Rod	Dex
+Lightning Spear	Dex
 Lightning Tattoo of Tawhoa
-Lightning Warp
+Lightning Warp	Int
 Linen Belt
-Linen Wraps
-Lingering Illusion
-Lionheart Greaves
+Linen Wraps	Dex + Int	Gear
+Lingering Illusion	Dex + Int
+Lionheart Greaves	Str	Gear
 Liquid Despair
 Liquid Disgust
 Liquid Envy
 Liquid Paranoia
 Liquid Verisium
 Lithe Blade
-Living Bomb
+Living Bomb	Int
 Living Ice
-Living Lightning I
-Living Lightning II
-Lizardscale Boots
+Living Lightning I	Int
+Living Lightning II	Int
+Lizardscale Boots	Dex	Gear
+Lizardscale Coat	Dex	Gear
 Loaded Belt
-Lockdown
+Lockdown	Dex
 Long Belt
-Long Fuse I
-Long Fuse II
+Long Fuse I	Str
+Long Fuse II	Str
 Long Quarterstaff
-Longshot I
-Longshot II
-Loyalty
+Longshot I	Dex
+Longshot II	Dex
+Loyalty	Int
 Lucent Fossil
 Lumbering Talisman
 Lumen Mace
 Luminous Astrolabe
 Lunar Amulet
-Lunar Assault
-Lunar Blessing
-Lunar Bombardment
+Lunar Assault	Str + Int
+Lunar Blessing	Str + Int
+Lunar Bombardment	Int
 Lunar Quarterstaff
-Lundara's Gale
+Lundara's Gale	Int
 Lupine Sceptre
 Lustrous Ward
-Luxurious Robe
-Luxurious Slippers
+Luxurious Robe	Int	Gear
+Luxurious Slippers	Int	Gear
 Mace Strike
 Machete
 Maddening Incubator
 Maddening Object
 Maggot Husk
-Magma Barrier
-Magnetic Remnants
-Magnetic Salvo
-Magnified Area I
-Magnified Area II
-Magus Focus
-Magus Tiara
+Magma Barrier	Str
+Magnetic Remnants	Int
+Magnetic Salvo	Dex
+Magnified Area I	Int
+Magnified Area II	Int
+Magus Focus	Int
+Magus Tiara	Int	Gear
 Mail Belt
 Mail Breaker
-Mail Coat
-Mail Sabatons
-Mail Vestments
-Mailed Crown
-Maim
-Maji Platemail
+Mail Coat	Dex
+Mail Sabatons	Str + Dex	Gear
+Mail Vestments	Str + Int	Gear
+Mailed Crown	Str + Int	Gear
+Maim	Dex
+Maji Platemail	Str + Dex	Gear
 Maji Talisman
 Makeshift Crossbow
 Makoru's Logbook
-Malady
-Malice
-Malignant Growth
-Mammoth Targe
-Mana Bounty
-Mana Drain
-Mana Flare
-Mana Leech
-Mana Remnants
-Mana Tempest
+Malady	Dex
+Malice	Str + Int
+Malignant Growth	Int
+Mammoth Targe	Str + Dex	Gear
+Mana Bounty	Dex
+Mana Drain	Int
+Mana Flare	Int
+Mana Leech	Int
+Mana Remnants	Int
+Mana Tempest	Int
 Manifest Weapon
-Mantra of Destruction
-Marabout Garb
-Maraketh Cuirass
+Mantled Mail	Str + Dex	Gear
+Mantra of Destruction	Dex + Int
+Marabout Garb	Dex + Int	Gear
+Maraketh Cuirass	Str	Gear
 Marauding Mace
-Mark for Death I
-Mark for Death II
+Mark for Death I	Str
+Mark for Death II	Str
 Mark of Silas
-Mark of Siphoning I
-Mark of Siphoning II
-Martyr Crown
-Masked Greathelm
+Mark of Siphoning I	Int
+Mark of Siphoning II	Int
+Martyr Crown	Str + Int	Gear
+Masked Greathelm	Str	Gear
 Massive Greathammer
-Massive Mitts
+Massive Mitts	Str	Gear
 Massive Spear
 Master Cartographer's Seal
 Master Key
 Master Lockpick
-Master's Will
+Master's Will	Int
 Masterwork Rune
 Masterwork Trap
 Mastodon Tusks
@@ -2097,9 +2137,9 @@ Maven's Invitation: The Hidden
 Maven's Invitation: The Twisted
 Maven's Invitation: Tirn's End
 Maven's Invitation: Valdo's Rest
-Measured Ammo Conservation
-Meat Shield I
-Meat Shield II
+Measured Ammo Conservation	Dex
+Meat Shield I	Str
+Meat Shield II	Str
 Mechanised Trap
 Medallion Trap
 Meditate
@@ -2111,7 +2151,7 @@ Medved's Crest of the Circle
 Medved's Felling
 Medved's Saga
 Medved's Tending
-Meginord's Pride
+Meginord's Pride	Str
 Memory Fragment I
 Memory Fragment II
 Memory Fragment III
@@ -2127,45 +2167,45 @@ Memory Fragment XII
 Memory Fragment XIII
 Memory Fragment XIV
 Memory Fragment XV
-Mercenary Greathelm
-Mercenary Targe
+Mercenary Greathelm	Str	Gear
+Mercenary Targe	Str + Dex	Gear
 Merveil's Wedding Dress
 Messer
 Metallic Fossil
-Metalworked Tower Shield
+Metalworked Tower Shield	Str	Gear
 Midnight Dirk
 Midnight Zenith
 Mind Rune
-Minion Instability
-Minion Mastery
-Minion Pact I
-Minion Pact II
-Minion Splash I
-Minion Splash II
+Minion Instability	Int
+Minion Mastery	Int
+Minion Pact I	Int
+Minion Pact II	Int
+Minion Splash I	Str
+Minion Splash II	Str
 Mirage Deadeye
 Mirror of Kalandra
-Mirror of Refraction
+Mirror of Refraction	Int
 Mirror of Teklatipitzi
 Mirror Shard
 Mist Raven
 Mist-shrouded Tome
 Mnemonic Ring
-Mobility
-Molten Blast
+Mobility	Dex
+Molten Blast	Str
 Molten Crash
-Molten Forge
+Molten Forge	Str
 Molten Hammer
 Molten One's Gift
 Molten Shortsword
 Molten Shower
 Moment of Vulnerability
-Momentum
-Monastic Garb
+Momentum	Dex
+Monastic Garb	Dex + Int	Gear
 Montante
 Monument Greataxe
-Monument Greaves
+Monument Greaves	Str	Gear
 Moon Dagger
-Morgana's Tempest
+Morgana's Tempest	Int
 Morning Star
 Morphing Incubator
 Mórrigan's Insight
@@ -2174,26 +2214,26 @@ Mortal Hope
 Mortal Ignorance
 Mortal Rage
 Mortal Set
-Mortar Cannon
+Mortar Cannon	Str + Dex
 Mortuary Sword
-Mosaic Targe
+Mosaic Targe	Str + Dex	Gear
 Mossy Arm
-Moulded Mitts
+Moulded Mitts	Str	Gear
 MTX Wrapper
-Multishot I
-Multishot II
-Multitrap
-Murderous Intent
-Muster
+Multishot I	Dex
+Multishot II	Dex
+Multitrap	Dex
+Murderous Intent	Dex
+Muster	Int
 Mutated Verisium
 Mysterious Incubator
 Mystery Box
 Mystic Alloy
-Mystic Raiment
-Mysticism I
-Mysticism II
-Nadir
-Narrow Hood
+Mystic Raiment	Int	Gear
+Mysticism I	Int
+Mysticism II	Int
+Nadir	Int
+Narrow Hood	Dex	Gear
 Nashta's War Journal
 Naval Contract
 Navira, the Last Mirage
@@ -2205,32 +2245,35 @@ Necrotic Catalyst
 Negotiate with the Client
 Nettle Talisman
 Neural Catalyst
-Neural Overload
-Ngamahu's Fire
-Nightmare
+Neural Overload	Dex
+Ngamahu's Fire	Str
+Nightmare	Dex + Int
 Niko's Memory
-Nimble Reload
-Noble Circlet
-Noble Sabatons
-Nova Projectiles
-Null Trap
-Oak Buckler
+Nimble Reload	Dex
+Noble Circlet	Int	Gear
+Noble Greathelm	Str	Gear
+Noble Sabatons	Str + Dex	Gear
+Noble Tower Shield	Str	Gear
+Nova Projectiles	Dex
+Null Trap	Dex + Int
+Oak Buckler	Dex	Gear
 Oak Greathammer
-Oak Mask
+Oak Mask	Dex + Int	Gear
 Obliterator Bow
 Obscured Incubator
 Obsidian Dagger
 Obsidian Greatsword
 Obsidian Sharpening Stone
+Occultist Mantle	Str + Int	Gear
 Ochre Sceptre
 Offering to the Goddess
 Offering Wand
 Ogham Candelabra
-Oil Barrage
+Oil Barrage	Str + Int
 Oil Extractor
-Oil Grenade
-Oiled Jacket
-Oisín's Oath
+Oil Grenade	Str + Dex
+Oiled Jacket	Dex + Int	Gear
+Oisín's Oath	Int
 Olroth's Boon
 Olroth's Conviction
 Olroth's Crest of the Sun
@@ -2238,7 +2281,7 @@ Olroth's Hubris
 Olroth's Logbook
 Olroth's Reliquary Key
 Olroth's Saga
-Omen Crest Shield
+Omen Crest Shield	Str + Int	Gear
 Omen of Abyssal Echoes
 Omen of Amelioration
 Omen of Answered Prayers
@@ -2281,16 +2324,16 @@ Omen of the Liege
 Omen of the Sovereign
 Omen of Whittling
 Omen Sceptre
-Ominous Gloves
+Ominous Gloves	Int	Gear
 Omniscient Voidstone
 Oneiric Ring
-Open Wound
-Open Wound II
-Opening Move
+Open Wound	Str
+Open Wound II	Str
+Opening Move	Str
 Operative's Scouting Report
 Opiloti's Soul Core of Assault
-Opulent Gloves
-Oracular Focus
+Opulent Gloves	Int	Gear
+Oracular Focus	Int	Gear
 Orb of Alchemy
 Orb of Alteration
 Orb of Annulment
@@ -2304,7 +2347,7 @@ Orb of Fusing
 Orb of Horizons
 Orb of Regret
 Orb of Scouring
-Orb of Storms
+Orb of Storms	Int
 Orb of Transmutation
 Orb of Unmaking
 Orbala's Fifth Adventure
@@ -2314,15 +2357,16 @@ Origin Core
 Origin Cradle
 Origin Spark
 Ornate Belt
-Ornate Buckler
-Ornate Gauntlets
-Ornate Greaves
+Ornate Buckler	Dex	Gear
+Ornate Cuffs	Str + Int	Gear
+Ornate Gauntlets	Str + Dex	Gear
+Ornate Greaves	Str	Gear
 Ornate Incubator
 Ornate Knife
 Ornate Longsword
-Ornate Mitts
-Ornate Plate
-Ornate Ringmail
+Ornate Mitts	Str	Gear
+Ornate Plate	Str	Gear
+Ornate Ringmail	Str + Int	Gear
 Ornate Wombgift
 Otherworldly Book of Knowledge I
 Otherworldly Book of Knowledge II
@@ -2331,44 +2375,45 @@ Otherworldly Book of Knowledge IV
 Otherworldly Incubator
 Otherworldly Scouting Report
 Oubliette Reliquary Key
-Outmaneuver
-Overabundance I
-Overabundance II
-Overabundance III
-Overamplification
-Overchannel
-Overclad Armour
-Overextend
-Overpowering Fury
-Overreach
+Outmaneuver	Dex
+Overabundance I	Dex
+Overabundance II	Dex
+Overabundance III	Dex
+Overamplification	Dex
+Overchannel	Dex
+Overclad Armour	Str + Dex	Gear
+Overextend	Dex
+Overpowering Fury	Str
+Overreach	Dex
 Overseer Tablet
-Overwhelming Presence
+Overwhelming Presence	Str
 Owl Idol
 Ox Idol
-Padded Leggings
-Pain Offering
-Painted Buckler
-Painted Crest Shield
+Padded Leggings	Str + Int	Gear
+Pain Offering	Int
+Painted Buckler	Dex	Gear
+Painted Crest Shield	Str + Int	Gear
 Painted Crossbow
-Painted Tower Shield
+Painted Tower Shield	Str	Gear
 Pale Court Set
 Panther Idol
-Paquate's Pact
-Paragon Greathelm
+Paquate's Pact	Str
+Paragon Greathelm	Str	Gear
 Paralysing Staff
+Pariah Mask	Dex + Int	Gear
 Parry
 Parrying Dagger
 Passion of Aldur
-Patchwork Vest
-Pathfinder Coat
-Pauascale Gloves
-Payload
-Pearl Buckler
+Patchwork Vest	Dex	Gear
+Pathfinder Coat	Dex	Gear
+Pauascale Gloves	Int	Gear
+Payload	Dex
+Pearl Buckler	Dex	Gear
 Pearl Ring
 Pearlescent Amulet
-Pelage Targe
-Pelt Leggings
-Pelt Mantle
+Pelage Targe	Str + Dex	Gear
+Pelt Leggings	Str + Int	Gear
+Pelt Mantle	Str + Int	Gear
 Penetrating Quiver
 Penumbra Amulet
 Penumbra Ring
@@ -2414,55 +2459,56 @@ Perfect Resolve Rune
 Perfect Robust Rune
 Perfect Stone Rune
 Perfect Storm Rune
-Perfect Strike
+Perfect Strike	Str
 Perfect Vision Rune
 Perfect Ward Rune
-Perfected Endurance
-Perfection
-Perforate
-Permafrost Bolts
+Perfected Endurance	Dex
+Perfection	Dex
+Perforate	Str + Dex
+Permafrost Bolts	Str + Dex
 Permafrost Staff
-Perpetual Charge
-Persistent Ground I
-Persistent Ground II
-Persistent Ground III
-Pervasive Profanity
-Pestilent Volley
+Perpetual Charge	Int
+Persistent Ground I	Str
+Persistent Ground II	Str
+Persistent Ground III	Str
+Pervasive Profanity	Int
+Pestilent Volley	Dex + Int
 Petition Splinter
-Phalanx Tower Shield
+Phalanx Tower Shield	Str	Gear
 Phantasmal Arrow
 Phantom Kris
-Phasing
-Physical Mastery
+Phasing	Dex
+Physical Mastery	Int
 Pict Claw
-Pierce I
-Pierce II
-Pierce III
+Pierce I	Dex
+Pierce II	Dex
+Pierce III	Dex
 Piercing Claw
 Piercing Crossbow
 Pile of Inexplicable Junk
-Pilgrim Vestments
-Pin
-Pin II
-Pin III
+Pilgrim Vestments	Str + Int	Gear
+Pin	Dex
+Pin II	Dex
+Pin III	Dex
 Pinnacle of Power
-Pinned
-Pinpoint Critical
-Pious Leggings
+Pinned	Int
+Pinpoint Critical	Int
+Pious Leggings	Str + Int	Gear
 Pious Quarterstaff
 Pious Sceptre
-Plague Bearer
-Planned Fuse
-Plasma Blast
+Plague Bearer	Dex
+Planned Fuse	Str
+Plasma Blast	Str + Dex
 Plate Belt
-Plate Gauntlets
+Plate Gauntlets	Str + Dex	Gear
 Plate Piercer
-Plated Buckler
+Plated Buckler	Dex	Gear
 Plated Claw
-Plated Greaves
+Plated Greaves	Str	Gear
 Plated Mace
-Plated Mitts
-Plated Raiment
+Plated Mitts	Str	Gear
+Plated Raiment	Int
+Plated Vestments	Str + Int	Gear
 Platinum Glennach Cairns Watchstone
 Platinum Haewark Hamlet Watchstone
 Platinum Lex Ejoris Watchstone
@@ -2472,23 +2518,23 @@ Platinum New Vastir Watchstone
 Platinum Tirn's End Watchstone
 Platinum Valdo's Rest Watchstone
 Plucked Eyeballs
-Plumed Cap
-Plumed Focus
+Plumed Cap	Dex	Gear
+Plumed Focus	Int	Gear
 Pointed Maul
-Poison I
-Poison II
-Poison III
-Poison Spores
-Poison Trap
-Poisonburst Arrow
+Poison I	Dex
+Poison II	Dex
+Poison III	Dex
+Poison Spores	Dex
+Poison Trap	Dex + Int
+Poisonburst Arrow	Dex
 Poisoned Lockpick
-Polar Sparks
+Polar Sparks	Int
 Polaric Invitation
 Polished Abyss Scarab
 Polished Ambush Scarab
 Polished Bestiary Scarab
 Polished Blight Scarab
-Polished Bracers
+Polished Bracers	Dex	Gear
 Polished Breach Scarab
 Polished Cartography Scarab
 Polished Divination Scarab
@@ -2501,41 +2547,42 @@ Polished Reliquary Scarab
 Polished Sensing Charm
 Polished Shaper Scarab
 Polished Sulphite Scarab
+Polished Targe	Str + Dex	Gear
 Polished Torment Scarab
 Portal Scroll
 Portent Amulet
 Potent Alchemical Resonator
 Potent Chaotic Resonator
-Potent Exposure
+Potent Exposure	Int
 Potent Liquid Contempt
 Potent Liquid Ferocity
 Potent Liquid Melancholy
-Potential
-Pounce
-Power Siphon
+Potential	Int
+Pounce	Str + Int
+Power Siphon	Int
 Powered by Verisium
 Powerful Alchemical Resonator
 Powerful Chaotic Resonator
-Practical Magic
-Practical Magic II
-Practiced Combo
+Practical Magic	Int
+Practical Magic II	Int
+Practiced Combo	Dex
 Precise Arrowhead
 Precise Greathammer
-Precision I
-Precision II
-Premeditation
+Precision I	Dex
+Precision II	Dex
+Premeditation	Str
 Preserved Collarbone
 Preserved Cranium
 Preserved Jawbone
 Preserved Rib
 Preserved Vertebrae
 Preventative Contract
-Primal Avatar
+Primal Avatar	Str + Int
 Primal Bounty
 Primal Crystallised Lifeforce
 Primal Incubator
-Primal Markings
-Primal Strikes
+Primal Markings	Dex + Int	Gear
+Primal Strikes	Dex
 Primal Talisman
 Primary Calamity Fragment
 Primate Idol
@@ -2553,15 +2600,15 @@ Prismatic Fossil
 Prismatic Ring
 Pristine Fossil
 Profane Cleaver
-Profane Ritual
-Profanity
-Projected Mirage
-Projectile Acceleration
-Projectile Acceleration III
-Prolonged Duration I
-Prolonged Duration II
-Prolonged Duration III
-Prolonged Electrocution
+Profane Ritual	Int
+Profanity	Int
+Projected Mirage	Dex
+Projectile Acceleration	Dex
+Projectile Acceleration III	Dex
+Prolonged Duration I	Str
+Prolonged Duration II	Str
+Prolonged Duration III	Str
+Prolonged Electrocution	Int
 Pronged Spear
 Prophecy
 Prospero's Coin
@@ -2569,64 +2616,65 @@ Protective Alloy
 Protector Bow
 Prototype Seventeen
 Punch
-Punch Through
-Puppet Master I
-Puppet Master II
-Pure Brutality
-Purity of Fire
-Purity of Ice
-Purity of Lightning
-Pursuit I
-Pursuit II
-Pursuit III
+Punch Through	Dex
+Puppet Master I	Int
+Puppet Master II	Int
+Pure Brutality	Str
+Purity of Fire	Str + Int
+Purity of Ice	Str + Int
+Purity of Lightning	Str + Int
+Pursuit I	Dex
+Pursuit II	Dex
+Pursuit III	Dex
 Pyrophyte Staff
+Quartered Crest Shield	Str + Int	Gear
 Quarterstaff Strike
 Queen's Procession
-Quench
-Quickslip Shoes
-Quill Burst
-Quilted Vest
+Quench	Dex
+Quickslip Shoes	Dex + Int	Gear
+Quill Burst	Str
+Quilted Vest	Dex	Gear
 Quipolatl's Soul Core of Flow
 Quipolatl's Thesis
 Rabbit Idol
 Rabid Talisman
-Radiant Focus
-Rage I
-Rage II
-Rage III
-Rageforged I
-Rageforged II
+Radiant Focus	Int	Gear
+Rage I	Str
+Rage II	Str
+Rage III	Str
+Rageforged I	Str
+Rageforged II	Str
 Ragged Cloth
 Ragged Map Piece
-Raging Cry
-Raging Spirits
-Raider Plate
-Rain of Arrows
+Raging Cry	Str
+Raging Spirits	Int
+Raider Plate	Str	Gear
+Rain of Arrows	Dex
 Rain of Blades
-Rain of Steel
+Rain of Steel	Str + Dex
 Rainbow Toucan Feather
 Raise Shield
-Raise Zombie
-Rake
-Rakiata's Flow
+Raise Zombie	Int
+Rake	Dex
+Rakiata's Flow	Dex
 Rakiata's Lesson
-Rally
-Rambler Jacket
-Rampage
-Rampart Tower Shield
+Rally	Str
+Rambler Jacket	Dex + Int	Gear
+Rampage	Str + Int
+Rampart Tower Shield	Str	Gear
 Random Amulet
 Random Belt
-Random Body Armour
-Random Boots
+Random Body Armour	Dex or Dex + Int or Int or Str or Str + Dex or Str + Int
+Random Boots	Dex or Dex + Int or Int or Str or Str + Dex or Str + Int
 Random Bow
-Random Buckler
+Random Buckler	Dex
 Random Claw
 Random Crossbow
 Random Dagger
 Random Flail
-Random Focus
-Random Gloves
-Random Helmet
+Random Focus	Int
+Random Gloves	Dex or Dex + Int or Int or Str or Str + Dex or Str + Int
+Random Helmet	Dex or Dex + Int or Int or Str or Str + Dex or Str + Int
 Random One Handed Axe
 Random One Handed Mace
 Random One Handed Sword
@@ -2635,7 +2683,7 @@ Random Quiver
 Random Ring
 Random Rune
 Random Sceptre
-Random Shield
+Random Shield	Str or Str + Dex or Str + Int
 Random Spear
 Random Staff
 Random Talisman
@@ -2645,41 +2693,42 @@ Random Two Handed Mace
 Random Two Handed Sword
 Random Wand
 Rangeen's Barya
-Rapid Assault
-Rapid Attacks I
-Rapid Attacks II
-Rapid Attacks III
-Rapid Casting I
-Rapid Casting II
-Rapid Clip
-Rapid Shot
-Ratha's Assault
+Rapid Assault	Dex
+Rapid Attacks I	Dex
+Rapid Attacks II	Dex
+Rapid Attacks III	Dex
+Rapid Casting I	Int
+Rapid Casting II	Int
+Rapid Clip	Str
+Rapid Shot	Str + Dex
+Ratha's Assault	Dex
 Rattling Sceptre
 Ravenous Staff
-Ravenous Swarm
+Ravenous Swarm	Int
 Raven's Reflection
 Raven-Touched Shard
 Raw Bloodstone
 Rawhide Belt
-Rawhide Boots
+Rawhide Boots	Dex	Gear
 Razor Quarterstaff
 Razorglass Claw
 Reaching Quarterstaff
-Reap
-Reaper's Invocation
+Reap	Int
+Reaper's Invocation	Dex + Int
 Reaping Staff
-Rearm I
-Rearm II
+Rearm I	Dex
+Rearm II	Dex
 Reaver Catalyst
 Reaver Glaive
 Rebirth Rune
-Reckoner Jacket
+Reckoner Jacket	Dex + Int	Gear
 Recurve Bow
 Red Mushroom
 Red Packet
 Redeemer's Exalted Orb
-Reefsteel Greaves
+Reefsteel Greaves	Str	Gear
 Refined Adaptive Catalyst
+Refined Bracers	Dex	Gear
 Refined Breach Ring
 Refined Carapace Catalyst
 Refined Chayula's Catalyst
@@ -2695,8 +2744,8 @@ Refined Tul's Catalyst
 Refined Uul-Netol's Catalyst
 Refined Xoph's Catalyst
 Reflecting Staff
-Refraction I
-Refraction II
+Refraction I	Str
+Refraction II	Str
 Refutation
 Regal Orb
 Regal Shard
@@ -2705,60 +2754,60 @@ Regicide Disguise Kit
 Reinforced Iron Net
 Reinforced Rope Net
 Reinforced Steel Net
-Reinforced Totems I
-Reinforced Totems II
-Relentless Rage
-Relentless Stun
-Remnant Potency
-Remnant Potency III
-Remnant Resonance
+Reinforced Totems I	Str
+Reinforced Totems II	Str
+Relentless Rage	Str
+Relentless Stun	Str
+Remnant Potency	Str
+Remnant Potency III	Str
+Remnant Resonance	Str
 Remnants of Kalguur
 Removed Skill
 Rend
-Rending Apex
-Rending Dash
+Rending Apex	Str
+Rending Dash	None or Str + Dex
 Rending Halberd
 Rending Staff
-Reprieve
+Reprieve	Int
 Repulsion
 Requiem
 Rescue Hana
-Resilient Shades I
-Resilient Shades II
+Resilient Shades I	Int
+Resilient Shades II	Int
 Resolve Rune
-Resonating Shield
+Resonating Shield	Str
 Restorative Leg
-Retaliate I
-Retaliate II
-Retreat I
-Retreat II
-Retreat III
+Retaliate I	Str
+Retaliate II	Str
+Retreat I	Dex
+Retreat II	Dex
+Retreat III	Dex
 Revelatory Wombgift
-Reverberate
+Reverberate	Str
 Revered Starlit Ore
-Revered Vestments
-Rhoa Mount
-Rhoahide Coat
-Ricochet I
-Ricochet II
-Ricochet III
+Revered Vestments	Str + Int	Gear
+Rhoa Mount	Dex
+Rhoahide Coat	Dex	Gear
+Ricochet I	Dex
+Ricochet II	Dex
+Ricochet III	Dex
 Rider Bow
-Ridged Buckler
-Riding Coat
-Righteous Cuffs
+Ridged Buckler	Dex	Gear
+Riding Coat	Dex	Gear
+Righteous Cuffs	Str + Int	Gear
 Righteous Descent
-Rigwald's Ferocity
-Rime
+Rigwald's Ferocity	Dex
+Rime	Int
 Ring
 Ring Flail
-Ring Mail
-Ringed Buckler
-Ringmail Gauntlets
-Rip
+Ring Mail	Str + Dex	Gear
+Ringed Buckler	Dex	Gear
+Ringmail Gauntlets	Str + Dex	Gear
+Rip	Str
 Ripped Map Piece
 Rippled Greatsword
 Rippled Longsword
-Rising Tempest
+Rising Tempest	Int
 Rite of Restoration
 Ritual Dagger
 Ritual Sacrifice
@@ -2770,28 +2819,29 @@ Ritualistic Book of Knowledge I
 Ritualistic Book of Knowledge II
 Ritualistic Book of Knowledge III
 Ritualistic Book of Knowledge IV
-Ritualistic Curse
+Ritualistic Curse	Int
 Ritualistic Reliquary Key
-Riveted Mitts
+River Raiment	Int	Gear
+Riveted Mitts	Str	Gear
 Roaring Staff
 Roaring Talisman
 Robust Crossbow
 Robust Rune
-Rogue Armour
+Rogue Armour	Str + Dex	Gear
 Rogue's Marker
-Rolling Magma
-Rolling Slam
-Romira's Requital
-Rope Cuffs
-Rotted Hood
+Rolling Magma	Str + Int
+Rolling Slam	Str
+Romira's Requital	Int
+Rope Cuffs	Str + Int	Gear
+Rotted Hood	Dex	Gear
 Rotten Satchel Charge
-Rough Greaves
+Rough Greaves	Str	Gear
 Rough Sharpening Stone
-Royal Tower Shield
+Royal Tower Shield	Str	Gear
 Ruby
 Ruby Charm
 Ruby Ring
-Rugged Cuirass
+Rugged Cuirass	Str	Gear
 Ruination Maul
 Rune of Accumulation
 Rune of Confrontation
@@ -2807,752 +2857,768 @@ Rune of the Prism
 Rune of Vital Flame
 Rune of Vitality
 Runed Bracers
-Runed Focus
+Runed Focus	Int	Gear
 Runed Girdle
 Runed Guard
 Runed Skull Cap
 Runed Spikes
-Runefather's Grasping Mail
-Runeforged Abyssal Cuirass
-Runeforged Adherent Cuffs
-Runeforged Adherent's Raiment
-Runeforged Adorned Gloves
-Runeforged Adorned Wraps
-Runeforged Aegis Buckler
-Runeforged Aged Cuffs
-Runeforged Altar Robe
-Runeforged Ancestor Tower Shield
-Runeforged Ancestral Mail
-Runeforged Ancestral Tiara
-Runeforged Anchorite Garb
-Runeforged Ancient Buckler
-Runeforged Ancient Cuffs
-Runeforged Ancient Mitts
-Runeforged Antler Focus
-Runeforged Apostle Leggings
-Runeforged Arcane Raiment
-Runeforged Archon Crown
-Runeforged Armoured Cap
-Runeforged Armoured Vest
-Runeforged Array Buckler
-Runeforged Arrayed Focus
-Runeforged Ascetic Garb
-Runeforged Assassin Garb
-Runeforged Attuned Focus
-Runeforged Aureate Targe
-Runeforged Austere Garb
-Runeforged Avian Mask
-Runeforged Avian Targe
-Runeforged Barbed Bracers
+Runefather's Grasping Mail	Str + Dex + Int	Gear
+Runeforged Abyssal Cuirass	Str	Gear
+Runeforged Adherent Cuffs	Str + Int	Gear
+Runeforged Adherent's Raiment	Int	Gear
+Runeforged Adorned Coat	Dex	Gear
+Runeforged Adorned Gloves	Int	Gear
+Runeforged Adorned Wraps	Dex + Int	Gear
+Runeforged Aegis Buckler	Dex	Gear
+Runeforged Aged Cuffs	Str + Int	Gear
+Runeforged Altar Robe	Int	Gear
+Runeforged Ancestor Tower Shield	Str	Gear
+Runeforged Ancestral Mail	Str + Dex	Gear
+Runeforged Ancestral Tiara	Int	Gear
+Runeforged Anchorite Garb	Dex + Int	Gear
+Runeforged Ancient Buckler	Dex	Gear
+Runeforged Ancient Cuffs	Str + Int	Gear
+Runeforged Ancient Mitts	Str	Gear
+Runeforged Antler Focus	Int	Gear
+Runeforged Apostle Leggings	Str + Int	Gear
+Runeforged Arcane Raiment	Int	Gear
+Runeforged Archon Crown	Str + Int	Gear
+Runeforged Armoured Cap	Dex
+Runeforged Armoured Vest	Dex
+Runeforged Array Buckler	Dex	Gear
+Runeforged Arrayed Focus	Int	Gear
+Runeforged Ascetic Garb	Dex + Int	Gear
+Runeforged Assassin Garb	Dex + Int	Gear
+Runeforged Attuned Focus	Int	Gear
+Runeforged Aureate Targe	Str + Dex	Gear
+Runeforged Austere Garb	Dex + Int	Gear
+Runeforged Avian Mask	Dex + Int	Gear
+Runeforged Avian Targe	Str + Dex	Gear
+Runeforged Barbed Bracers	Dex	Gear
 Runeforged Barbed Spear
-Runeforged Baroque Gloves
-Runeforged Baroque Targe
-Runeforged Barricade Tower Shield
-Runeforged Bastion Sabatons
-Runeforged Beaded Circlet
-Runeforged Blacksteel Crest Shield
-Runeforged Blacksteel Gauntlets
-Runeforged Blacksteel Sabatons
-Runeforged Blacksteel Tower Shield
-Runeforged Bladed Shoes
-Runeforged Bladeguard Buckler
+Runeforged Baroque Gloves	Int	Gear
+Runeforged Baroque Targe	Str + Dex	Gear
+Runeforged Barricade Tower Shield	Str	Gear
+Runeforged Bastion Sabatons	Str + Dex	Gear
+Runeforged Beaded Circlet	Int	Gear
+Runeforged Belted Coat	Dex	Gear
+Runeforged Blacksteel Crest Shield	Str + Int	Gear
+Runeforged Blacksteel Gauntlets	Str + Dex	Gear
+Runeforged Blacksteel Sabatons	Str + Dex	Gear
+Runeforged Blacksteel Tower Shield	Str	Gear
+Runeforged Bladed Shoes	Dex + Int	Gear
+Runeforged Bladeguard Buckler	Dex	Gear
 Runeforged Blades
-Runeforged Blazon Crest Shield
-Runeforged Bold Sabatons
-Runeforged Bolstered Mitts
+Runeforged Blazon Crest Shield	Str + Int	Gear
+Runeforged Bold Sabatons	Str + Dex	Gear
+Runeforged Bolstered Mitts	Str	Gear
 Runeforged Bombard Crossbow
-Runeforged Bone Raiment
-Runeforged Bound Bracers
-Runeforged Bound Cuffs
-Runeforged Bound Sandals
-Runeforged Braced Sabatons
-Runeforged Braced Tower Shield
-Runeforged Brigand Mask
-Runeforged Brimmed Helm
-Runeforged Bronze Greaves
-Runeforged Buckled Wraps
-Runeforged Bulwark Greaves
-Runeforged Bulwark Tower Shield
-Runeforged Burnished Gauntlets
-Runeforged Cabalist Helm
-Runeforged Carved Greaves
-Runeforged Carved Targe
-Runeforged Cavalry Boots
-Runeforged Ceremonial Robe
-Runeforged Chain Mail
-Runeforged Chain Tiara
-Runeforged Champion Cuirass
-Runeforged Champion Helm
+Runeforged Bone Raiment	Int	Gear
+Runeforged Bound Bracers	Dex	Gear
+Runeforged Bound Cuffs	Str + Int	Gear
+Runeforged Bound Sandals	Int	Gear
+Runeforged Braced Sabatons	Str + Dex	Gear
+Runeforged Braced Tower Shield	Str	Gear
+Runeforged Brigand Mask	Dex + Int	Gear
+Runeforged Brimmed Helm	Str + Dex	Gear
+Runeforged Bronze Greaves	Str	Gear
+Runeforged Buckled Wraps	Dex + Int	Gear
+Runeforged Bulwark Greaves	Str	Gear
+Runeforged Bulwark Tower Shield	Str	Gear
+Runeforged Burnished Gauntlets	Str + Dex	Gear
+Runeforged Cabalist Helm	Str + Dex	Gear
+Runeforged Carved Greaves	Str	Gear
+Runeforged Carved Targe	Str + Dex	Gear
+Runeforged Cavalry Boots	Dex	Gear
+Runeforged Ceremonial Robe	Int	Gear
+Runeforged Chain Mail	Str + Dex	Gear
+Runeforged Chain Tiara	Int	Gear
+Runeforged Champion Cuirass	Str	Gear
+Runeforged Champion Helm	Str + Dex	Gear
 Runeforged Changeling Talisman
-Runeforged Charmed Shoes
-Runeforged Chieftain Cuirass
-Runeforged Chiseled Targe
-Runeforged Cinched Boots
-Runeforged Clandestine Jacket
-Runeforged Cleric Vestments
-Runeforged Cloaked Mail
-Runeforged Closed Helm
-Runeforged Colosseum Plate
-Runeforged Commander Gauntlets
-Runeforged Commander Greathelm
+Runeforged Charmed Shoes	Dex + Int	Gear
+Runeforged Chieftain Cuirass	Str	Gear
+Runeforged Chiseled Targe	Str + Dex	Gear
+Runeforged Cinched Boots	Dex	Gear
+Runeforged Clandestine Jacket	Dex + Int	Gear
+Runeforged Cleric Vestments	Str + Int	Gear
+Runeforged Cloaked Mail	Str + Dex	Gear
+Runeforged Closed Helm	Str + Dex	Gear
+Runeforged Colosseum Plate	Str	Gear
+Runeforged Commander Gauntlets	Str + Dex	Gear
+Runeforged Commander Greathelm	Str	Gear
 Runeforged Composite Bow
-Runeforged Conjurer Mantle
-Runeforged Conqueror Plate
-Runeforged Corsair Cap
-Runeforged Corsair Coat
-Runeforged Corsair Vest
-Runeforged Corvus Mantle
-Runeforged Covered Sabatons
-Runeforged Covert Hood
-Runeforged Cowled Helm
+Runeforged Conjurer Mantle	Str + Int	Gear
+Runeforged Conqueror Plate	Str	Gear
+Runeforged Corsair Cap	Dex	Gear
+Runeforged Corsair Coat	Dex	Gear
+Runeforged Corsair Vest	Dex	Gear
+Runeforged Corvus Mantle	Str + Int	Gear
+Runeforged Covered Sabatons	Str + Dex	Gear
+Runeforged Covert Hood	Dex	Gear
+Runeforged Cowled Helm	Str + Dex	Gear
 Runeforged Crescent Quarterstaff
-Runeforged Crescent Targe
-Runeforged Crucible Tower Shield
+Runeforged Crescent Targe	Str + Dex	Gear
+Runeforged Crucible Tower Shield	Str	Gear
 Runeforged Crude Bow
 Runeforged Crumbling Maul
-Runeforged Cryptic Crown
-Runeforged Cryptic Helm
-Runeforged Cryptic Leggings
-Runeforged Crystal Focus
-Runeforged Cultist Crown
-Runeforged Cultist Focus
-Runeforged Cultist Gauntlets
+Runeforged Cryptic Crown	Str + Int	Gear
+Runeforged Cryptic Helm	Str + Dex	Gear
+Runeforged Cryptic Leggings	Str + Int	Gear
+Runeforged Crystal Focus	Int	Gear
+Runeforged Cultist Crown	Str + Int	Gear
+Runeforged Cultist Focus	Int	Gear
+Runeforged Cultist Gauntlets	Str + Dex	Gear
 Runeforged Cultist Greathammer
-Runeforged Daggerfoot Shoes
-Runeforged Dastard Armour
-Runeforged Death Mail
-Runeforged Death Mantle
-Runeforged Death Mask
-Runeforged Decorated Helm
-Runeforged Deerstalker Hood
-Runeforged Defiant Tower Shield
-Runeforged Deified Crest Shield
-Runeforged Dekharan Crest Shield
-Runeforged Desert Buckler
-Runeforged Desert Cap
-Runeforged Detailed Mitts
-Runeforged Devout Garb
-Runeforged Divine Crown
-Runeforged Doubled Gauntlets
-Runeforged Dragonscale Boots
-Runeforged Drakeskin Boots
-Runeforged Druidic Crown
-Runeforged Druidic Focus
+Runeforged Daggerfoot Shoes	Dex + Int	Gear
+Runeforged Dastard Armour	Str + Dex	Gear
+Runeforged Death Mail	Str + Dex	Gear
+Runeforged Death Mantle	Str + Int	Gear
+Runeforged Death Mask	Dex + Int	Gear
+Runeforged Decorated Helm	Str + Dex	Gear
+Runeforged Deerstalker Hood	Dex	Gear
+Runeforged Defiant Tower Shield	Str	Gear
+Runeforged Deified Crest Shield	Str + Int	Gear
+Runeforged Dekharan Crest Shield	Str + Int	Gear
+Runeforged Desert Buckler	Dex	Gear
+Runeforged Desert Cap	Dex	Gear
+Runeforged Destroyer Mitts	Str	Gear
+Runeforged Detailed Mitts	Str	Gear
+Runeforged Devout Garb	Dex + Int
+Runeforged Divine Crown	Str + Int	Gear
+Runeforged Doubled Gauntlets	Str + Dex	Gear
+Runeforged Dragonscale Boots	Dex	Gear
+Runeforged Drakeskin Boots	Dex	Gear
+Runeforged Druidic Crown	Str + Int	Gear
+Runeforged Druidic Focus	Int	Gear
 Runeforged Dualstring Bow
-Runeforged Dunerunner Sandals
+Runeforged Dunerunner Sandals	Int	Gear
 Runeforged Dyad Crossbow
-Runeforged Edged Buckler
-Runeforged Effigial Tower Shield
-Runeforged Elaborate Sandals
-Runeforged Elegant Focus
-Runeforged Elegant Greathelm
-Runeforged Elegant Greaves
-Runeforged Elegant Plate
-Runeforged Elegant Slippers
-Runeforged Elegant Wraps
-Runeforged Elementalist Robe
-Runeforged Elite Greathelm
-Runeforged Emblem Crest Shield
-Runeforged Embossed Boots
-Runeforged Embroidered Boots
-Runeforged Embroidered Gloves
-Runeforged Empyreal Crest Shield
-Runeforged Engraved Bracers
-Runeforged Engraved Focus
-Runeforged Enlightened Robe
-Runeforged Explorer Armour
-Runeforged Exquisite Vest
-Runeforged Face Mask
-Runeforged Faithful Leggings
-Runeforged Falconer's Jacket
+Runeforged Edged Buckler	Dex	Gear
+Runeforged Effigial Tower Shield	Str	Gear
+Runeforged Elaborate Sandals	Int	Gear
+Runeforged Elegant Focus	Int	Gear
+Runeforged Elegant Greathelm	Str	Gear
+Runeforged Elegant Greaves	Str	Gear
+Runeforged Elegant Plate	Str	Gear
+Runeforged Elegant Slippers	Int	Gear
+Runeforged Elegant Wraps	Dex + Int	Gear
+Runeforged Elementalist Robe	Int	Gear
+Runeforged Elite Greathelm	Str	Gear
+Runeforged Emblem Crest Shield	Str + Int	Gear
+Runeforged Embossed Boots	Dex	Gear
+Runeforged Embroidered Boots	Dex	Gear
+Runeforged Embroidered Gloves	Int	Gear
+Runeforged Empyreal Crest Shield	Str + Int	Gear
+Runeforged Engraved Bracers	Dex	Gear
+Runeforged Engraved Focus	Int	Gear
+Runeforged Enlightened Robe	Int	Gear
+Runeforged Explorer Armour	Str + Dex	Gear
+Runeforged Exquisite Vest	Dex + Int	Gear
+Runeforged Face Mask	Dex + Int	Gear
+Runeforged Faithful Leggings	Str + Int	Gear
+Runeforged Falconer's Jacket	Dex + Int	Gear
 Runeforged Familial Talisman
-Runeforged Faridun Mask
-Runeforged Feathered Mitts
-Runeforged Feathered Raiment
-Runeforged Feathered Robe
-Runeforged Feathered Sandals
-Runeforged Feathered Targe
-Runeforged Feathered Tiara
+Runeforged Faridun Mask	Dex + Int	Gear
+Runeforged Feathered Mitts	Str	Gear
+Runeforged Feathered Raiment	Int	Gear
+Runeforged Feathered Robe	Int	Gear
+Runeforged Feathered Sandals	Int	Gear
+Runeforged Feathered Targe	Str + Dex	Gear
+Runeforged Feathered Tiara	Int	Gear
 Runeforged Felled Greatclub
-Runeforged Felt Cap
-Runeforged Fierce Greathelm
-Runeforged Fine Bracers
-Runeforged Firm Bracers
-Runeforged Fists of Stone
-Runeforged Flared Boots
-Runeforged Flax Sandals
-Runeforged Flexile Sabatons
-Runeforged Flowing Raiment
+Runeforged Felt Cap	Dex	Gear
+Runeforged Fierce Greathelm	Str	Gear
+Runeforged Fine Bracers	Dex	Gear
+Runeforged Firm Bracers	Dex	Gear
+Runeforged Fists of Stone	Dex + Int	Gear
+Runeforged Flared Boots	Dex	Gear
+Runeforged Flax Sandals	Int	Gear
+Runeforged Flexile Sabatons	Str + Dex	Gear
+Runeforged Flowing Raiment	Int	Gear
 Runeforged Forge Maul
 Runeforged Forked Spear
-Runeforged Fortress Sabatons
-Runeforged Fortress Tower Shield
-Runeforged Frayed Shoes
-Runeforged Freebooter Cap
-Runeforged Full Plate
-Runeforged Fur Plate
-Runeforged Furtive Wraps
-Runeforged Gallant Helm
-Runeforged Garment
-Runeforged Gauze Wraps
-Runeforged Gilded Vestments
-Runeforged Gilt Leggings
-Runeforged Gladiator Armour
-Runeforged Gladiatorial Helm
-Runeforged Gleaming Cuffs
-Runeforged Glorious Plate
-Runeforged Glowering Crest Shield
-Runeforged Gold Circlet
-Runeforged Gold Gloves
-Runeforged Goldcast Cuffs
-Runeforged Golden Mail
-Runeforged Golden Targe
-Runeforged Goldworked Tower Shield
-Runeforged Goliath Greathelm
+Runeforged Fortress Sabatons	Str + Dex	Gear
+Runeforged Fortress Tower Shield	Str	Gear
+Runeforged Frayed Shoes	Dex + Int	Gear
+Runeforged Freebooter Cap	Dex	Gear
+Runeforged Full Plate	Str	Gear
+Runeforged Fur Plate	Str	Gear
+Runeforged Furtive Wraps	Dex + Int	Gear
+Runeforged Gallant Helm	Str + Dex	Gear
+Runeforged Garment	Str + Dex + Int	Gear
+Runeforged Gauze Wraps	Dex + Int	Gear
+Runeforged Gilded Vestments	Str + Int	Gear
+Runeforged Gilt Leggings	Str + Int	Gear
+Runeforged Gladiator Armour	Str + Dex	Gear
+Runeforged Gladiatorial Helm	Str + Dex	Gear
+Runeforged Gleaming Cuffs	Str + Int	Gear
+Runeforged Glorious Plate	Str	Gear
+Runeforged Glowering Crest Shield	Str + Int	Gear
+Runeforged Gold Circlet	Int	Gear
+Runeforged Gold Gloves	Int	Gear
+Runeforged Goldcast Cuffs	Str + Int	Gear
+Runeforged Golden Mail	Str + Dex	Gear
+Runeforged Golden Targe	Str + Dex	Gear
+Runeforged Goldworked Tower Shield	Str	Gear
+Runeforged Goliath Greathelm	Str	Gear
 Runeforged Gothic Quarterstaff
-Runeforged Grand Bracers
-Runeforged Grand Cuisses
-Runeforged Grand Manchettes
-Runeforged Grand Mitts
-Runeforged Grand Regalia
-Runeforged Grand Targe
-Runeforged Grand Visage
-Runeforged Grasping Mail
-Runeforged Grim Gloves
-Runeforged Grinning Mask
-Runeforged Guarded Helm
-Runeforged Guardian Greathelm
-Runeforged Gutspike Buckler
-Runeforged Hallowed Crown
-Runeforged Hallowed Focus
-Runeforged Hardened Bracers
-Runeforged Hardleather Coat
+Runeforged Grand Bracers	Dex	Gear
+Runeforged Grand Cuisses	Str + Dex + Int	Gear
+Runeforged Grand Manchettes	Str + Dex + Int	Gear
+Runeforged Grand Mitts	Str
+Runeforged Grand Regalia	Str + Dex + Int	Gear
+Runeforged Grand Targe	Str + Dex	Gear
+Runeforged Grand Visage	Str + Dex + Int	Gear
+Runeforged Grasping Mail	Dex + Int or Str + Dex or Str + Dex + Int or Str + Int	Gear
+Runeforged Grim Gloves	Int	Gear
+Runeforged Grinning Mask	Dex + Int	Gear
+Runeforged Guarded Helm	Str + Dex	Gear
+Runeforged Guardian Greathelm	Str	Gear
+Runeforged Gutspike Buckler	Dex	Gear
+Runeforged Hallowed Crown	Str + Int	Gear
+Runeforged Hallowed Focus	Int	Gear
+Runeforged Hardened Bracers	Dex	Gear
+Runeforged Hardleather Coat	Dex	Gear
 Runeforged Hardwood Spear
-Runeforged Hardwood Targe
-Runeforged Hatungo Garb
-Runeforged Havoc Raiment
-Runeforged Hawker's Jacket
-Runeforged Heartcarver Mantle
-Runeforged Heavy Crown
-Runeforged Heavy Plate
-Runeforged Heraldric Tower Shield
-Runeforged Hermit Garb
-Runeforged Heroic Armour
-Runeforged Hewn Mask
-Runeforged Hexer's Robe
-Runeforged Hooded Mask
-Runeforged Horned Crown
-Runeforged Hunter Hood
-Runeforged Hunting Shoes
+Runeforged Hardwood Targe	Str + Dex	Gear
+Runeforged Hatungo Garb	Dex + Int	Gear
+Runeforged Havoc Raiment	Int	Gear
+Runeforged Hawker's Jacket	Dex + Int	Gear
+Runeforged Heartcarver Mantle	Str + Int	Gear
+Runeforged Heavy Crown	Str + Int	Gear
+Runeforged Heavy Plate	Str	Gear
+Runeforged Heraldric Tower Shield	Str	Gear
+Runeforged Hermit Garb	Dex + Int	Gear
+Runeforged Heroic Armour	Str + Dex	Gear
+Runeforged Hewn Mask	Dex + Int	Gear
+Runeforged Hexer's Robe	Int	Gear
+Runeforged Hooded Mask	Dex + Int	Gear
+Runeforged Horned Crown	Str + Int	Gear
+Runeforged Hunter Hood	Dex	Gear
+Runeforged Hunting Shoes	Dex + Int	Gear
 Runeforged Hunting Spear
-Runeforged Imperial Greathelm
-Runeforged Imperial Robe
-Runeforged Inquisitor Crown
-Runeforged Intricate Crest Shield
-Runeforged Intricate Gloves
-Runeforged Iron Buckler
-Runeforged Iron Crown
-Runeforged Iron Cuirass
-Runeforged Iron Greaves
-Runeforged Ironclad Vestments
+Runeforged Imperial Greathelm	Str	Gear
+Runeforged Imperial Robe	Int	Gear
+Runeforged Inquisitor Crown	Str + Int	Gear
+Runeforged Intricate Crest Shield	Str + Int	Gear
+Runeforged Intricate Gloves	Int	Gear
+Runeforged Iron Buckler	Dex	Gear
+Runeforged Iron Crown	Str + Int	Gear
+Runeforged Iron Cuirass	Str	Gear
+Runeforged Iron Greaves	Str	Gear
+Runeforged Ironclad Vestments	Str + Int	Gear
 Runeforged Ironhead Spear
-Runeforged Itinerant Jacket
-Runeforged Jade Tiara
-Runeforged Jewelled Gloves
-Runeforged Jingling Buckler
-Runeforged Jingling Crest Shield
-Runeforged Juggernaut Plate
-Runeforged Jungle Tiara
-Runeforged Kalguuran Cuffs
+Runeforged Itinerant Jacket	Dex + Int	Gear
+Runeforged Jade Tiara	Int	Gear
+Runeforged Jewelled Gloves	Int	Gear
+Runeforged Jingling Buckler	Dex	Gear
+Runeforged Jingling Crest Shield	Str + Int	Gear
+Runeforged Juggernaut Plate	Str	Gear
+Runeforged Jungle Tiara	Int	Gear
+Runeforged Kalguuran Cuffs	Str + Int	Gear
 Runeforged Kalguuran Forgehammer
-Runeforged Kamasan Tiara
-Runeforged Keth Raiment
-Runeforged Knight Armour
-Runeforged Knightly Mitts
-Runeforged Lace Hood
-Runeforged Laced Boots
-Runeforged Lamellar Mail
-Runeforged Laminate Buckler
-Runeforged Lattice Sandals
-Runeforged Lavish Crown
-Runeforged Layered Gauntlets
-Runeforged Layered Vest
+Runeforged Kamasan Tiara	Int	Gear
+Runeforged Keth Raiment	Int	Gear
+Runeforged Knight Armour	Str + Dex	Gear
+Runeforged Knightly Mitts	Str	Gear
+Runeforged Lace Hood	Dex	Gear
+Runeforged Laced Boots	Dex	Gear
+Runeforged Lamellar Mail	Str + Dex	Gear
+Runeforged Laminate Buckler	Dex	Gear
+Runeforged Lattice Sandals	Int	Gear
+Runeforged Lavish Crown	Str + Int	Gear
+Runeforged Layered Gauntlets	Str + Dex	Gear
+Runeforged Layered Vest	Dex	Gear
 Runeforged Leaden Greathammer
-Runeforged Leather Buckler
-Runeforged Leather Vest
-Runeforged Leatherbound Hood
-Runeforged Leatherplate Boots
-Runeforged Leyline Focus
-Runeforged Linen Wraps
-Runeforged Lizardscale Boots
-Runeforged Lizardscale Coat
+Runeforged Leather Buckler	Dex	Gear
+Runeforged Leather Vest	Dex	Gear
+Runeforged Leatherbound Hood	Dex	Gear
+Runeforged Leatherplate Boots	Dex	Gear
+Runeforged Leyline Focus	Int	Gear
+Runeforged Linen Wraps	Dex + Int	Gear
+Runeforged Lizardscale Boots	Dex	Gear
+Runeforged Lizardscale Coat	Dex	Gear
 Runeforged Long Quarterstaff
-Runeforged Luxurious Slippers
-Runeforged Magus Focus
-Runeforged Magus Tiara
-Runeforged Mail Coat
-Runeforged Mail Sabatons
-Runeforged Mail Vestments
+Runeforged Luxurious Slippers	Int	Gear
+Runeforged Magus Focus	Int	Gear
+Runeforged Magus Tiara	Int	Gear
+Runeforged Mail Coat	Dex
+Runeforged Mail Sabatons	Str + Dex	Gear
+Runeforged Mail Vestments	Str + Int	Gear
 Runeforged Makeshift Crossbow
-Runeforged Mammoth Targe
-Runeforged Mantled Mail
-Runeforged Marabout Garb
-Runeforged Maraketh Cuirass
+Runeforged Mammoth Targe	Str + Dex	Gear
+Runeforged Mantled Mail	Str + Dex	Gear
+Runeforged Marabout Garb	Dex + Int	Gear
+Runeforged Maraketh Cuirass	Str	Gear
 Runeforged Marching Mace
-Runeforged Martyr Crown
-Runeforged Masked Greathelm
-Runeforged Massive Mitts
-Runeforged Monastic Garb
-Runeforged Monument Greaves
+Runeforged Martyr Crown	Str + Int	Gear
+Runeforged Masked Greathelm	Str	Gear
+Runeforged Massive Mitts	Str	Gear
+Runeforged Monastic Garb	Dex + Int	Gear
+Runeforged Monument Greaves	Str	Gear
 Runeforged Morning Star
-Runeforged Mosaic Targe
-Runeforged Moulded Mitts
-Runeforged Mystic Raiment
+Runeforged Mosaic Targe	Str + Dex	Gear
+Runeforged Moulded Mitts	Str	Gear
+Runeforged Mystic Raiment	Int	Gear
 Runeforged Nettle Talisman
-Runeforged Noble Circlet
-Runeforged Noble Greathelm
-Runeforged Noble Sabatons
-Runeforged Noble Tower Shield
+Runeforged Noble Circlet	Int	Gear
+Runeforged Noble Greathelm	Str	Gear
+Runeforged Noble Sabatons	Str + Dex	Gear
+Runeforged Noble Tower Shield	Str	Gear
 Runeforged Oak Greathammer
-Runeforged Occultist Mantle
-Runeforged Omen Crest Shield
-Runeforged Opulent Gloves
-Runeforged Ornate Buckler
-Runeforged Ornate Cuffs
-Runeforged Ornate Gauntlets
-Runeforged Ornate Greaves
-Runeforged Ornate Mitts
-Runeforged Ornate Plate
-Runeforged Padded Leggings
-Runeforged Painted Tower Shield
-Runeforged Paragon Greathelm
-Runeforged Pariah Mask
-Runeforged Pathfinder Coat
-Runeforged Pauascale Gloves
-Runeforged Pearl Buckler
-Runeforged Pelage Targe
-Runeforged Pelt Leggings
-Runeforged Pelt Mantle
-Runeforged Phalanx Tower Shield
-Runeforged Pilgrim Vestments
-Runeforged Pious Leggings
-Runeforged Plate Gauntlets
-Runeforged Plated Buckler
-Runeforged Plated Raiment
-Runeforged Plated Vestments
-Runeforged Plumed Focus
+Runeforged Occultist Mantle	Str + Int	Gear
+Runeforged Omen Crest Shield	Str + Int	Gear
+Runeforged Opulent Gloves	Int	Gear
+Runeforged Ornate Buckler	Dex	Gear
+Runeforged Ornate Cuffs	Str + Int	Gear
+Runeforged Ornate Gauntlets	Str + Dex	Gear
+Runeforged Ornate Greaves	Str	Gear
+Runeforged Ornate Mitts	Str	Gear
+Runeforged Ornate Plate	Str	Gear
+Runeforged Overclad Armour	Str + Dex	Gear
+Runeforged Padded Leggings	Str + Int	Gear
+Runeforged Painted Tower Shield	Str	Gear
+Runeforged Paragon Greathelm	Str	Gear
+Runeforged Pariah Mask	Dex + Int	Gear
+Runeforged Pathfinder Coat	Dex	Gear
+Runeforged Pauascale Gloves	Int	Gear
+Runeforged Pearl Buckler	Dex	Gear
+Runeforged Pelage Targe	Str + Dex	Gear
+Runeforged Pelt Leggings	Str + Int	Gear
+Runeforged Pelt Mantle	Str + Int	Gear
+Runeforged Phalanx Tower Shield	Str	Gear
+Runeforged Pilgrim Vestments	Str + Int	Gear
+Runeforged Pious Leggings	Str + Int	Gear
+Runeforged Plate Gauntlets	Str + Dex	Gear
+Runeforged Plated Buckler	Dex	Gear
+Runeforged Plated Raiment	Int
+Runeforged Plated Vestments	Str + Int	Gear
+Runeforged Plumed Cap	Dex	Gear
+Runeforged Plumed Focus	Int	Gear
 Runeforged Pointed Maul
-Runeforged Polished Bracers
-Runeforged Polished Targe
-Runeforged Primal Markings
-Runeforged Quartered Crest Shield
-Runeforged Quickslip Shoes
-Runeforged Quilted Vest
-Runeforged Raider Plate
-Runeforged Rambler Jacket
-Runeforged Rampart Tower Shield
-Runeforged Rawhide Boots
+Runeforged Polished Bracers	Dex	Gear
+Runeforged Polished Targe	Str + Dex	Gear
+Runeforged Primal Markings	Dex + Int	Gear
+Runeforged Quartered Crest Shield	Str + Int	Gear
+Runeforged Quickslip Shoes	Dex + Int	Gear
+Runeforged Quilted Vest	Dex	Gear
+Runeforged Raider Plate	Str	Gear
+Runeforged Rambler Jacket	Dex + Int	Gear
+Runeforged Rampart Tower Shield	Str	Gear
+Runeforged Rawhide Boots	Dex	Gear
+Runeforged Reckoner Jacket	Dex + Int	Gear
 Runeforged Recurve Bow
-Runeforged Reefsteel Greaves
-Runeforged Refined Bracers
-Runeforged Revered Vestments
-Runeforged Rhoahide Coat
-Runeforged Ridged Buckler
-Runeforged Righteous Cuffs
-Runeforged Ringed Buckler
-Runeforged Ringmail Gauntlets
-Runeforged River Raiment
-Runeforged Riveted Mitts
-Runeforged Rogue Armour
-Runeforged Rope Cuffs
-Runeforged Rough Greaves
-Runeforged Royal Tower Shield
-Runeforged Runed Focus
-Runeforged Runner Vest
-Runeforged Rusted Cuirass
-Runeforged Rusted Greathelm
-Runeforged Sacramental Robe
-Runeforged Sacred Focus
-Runeforged Sacrificial Mantle
-Runeforged Sacrificial Regalia
-Runeforged Saintly Crown
-Runeforged Sandsworn Sandals
-Runeforged Sandsworn Tiara
-Runeforged Scale Mail
-Runeforged Scalper's Jacket
-Runeforged Scoundrel Jacket
-Runeforged Scout's Vest
-Runeforged Seastorm Mantle
-Runeforged Sectarian Crest Shield
-Runeforged Sectioned Bracers
-Runeforged Secured Leggings
-Runeforged Secured Wraps
-Runeforged Seer Crest Shield
-Runeforged Sekhema Sandals
-Runeforged Sekheman Crest Shield
-Runeforged Sentinel Greathelm
-Runeforged Serpentscale Boots
-Runeforged Serpentscale Coat
-Runeforged Shabby Hood
-Runeforged Shaded Mask
-Runeforged Shaman Mantle
-Runeforged Shamanistic Leggings
-Runeforged Shielded Helm
+Runeforged Reefsteel Greaves	Str	Gear
+Runeforged Refined Bracers	Dex	Gear
+Runeforged Revered Vestments	Str + Int	Gear
+Runeforged Rhoahide Coat	Dex	Gear
+Runeforged Ridged Buckler	Dex	Gear
+Runeforged Righteous Cuffs	Str + Int	Gear
+Runeforged Ringed Buckler	Dex	Gear
+Runeforged Ringmail Gauntlets	Str + Dex	Gear
+Runeforged River Raiment	Int	Gear
+Runeforged Riveted Mitts	Str	Gear
+Runeforged Rogue Armour	Str + Dex	Gear
+Runeforged Rope Cuffs	Str + Int	Gear
+Runeforged Rough Greaves	Str	Gear
+Runeforged Royal Tower Shield	Str	Gear
+Runeforged Runed Focus	Int	Gear
+Runeforged Runner Vest	Dex	Gear
+Runeforged Rusted Cuirass	Str	Gear
+Runeforged Rusted Greathelm	Str	Gear
+Runeforged Sacramental Robe	Int	Gear
+Runeforged Sacred Focus	Int	Gear
+Runeforged Sacrificial Mantle	Str + Int	Gear
+Runeforged Sacrificial Regalia	Dex + Int or Str + Dex or Str + Dex + Int or Str + Int	Gear
+Runeforged Saintly Crown	Str + Int	Gear
+Runeforged Sandsworn Sandals	Int	Gear
+Runeforged Sandsworn Tiara	Int	Gear
+Runeforged Scale Mail	Str + Dex	Gear
+Runeforged Scalper's Jacket	Dex + Int	Gear
+Runeforged Scholar's Raiment	Int	Gear
+Runeforged Scoundrel Jacket	Dex + Int	Gear
+Runeforged Scout's Vest	Dex	Gear
+Runeforged Seastorm Mantle	Str + Int	Gear
+Runeforged Sectarian Crest Shield	Str + Int	Gear
+Runeforged Sectioned Bracers	Dex	Gear
+Runeforged Secured Leggings	Str + Int	Gear
+Runeforged Secured Wraps	Dex + Int	Gear
+Runeforged Seer Crest Shield	Str + Int	Gear
+Runeforged Sekhema Sandals	Int	Gear
+Runeforged Sekheman Crest Shield	Str + Int	Gear
+Runeforged Sentinel Greathelm	Str	Gear
+Runeforged Serpentscale Boots	Dex	Gear
+Runeforged Serpentscale Coat	Dex	Gear
+Runeforged Shabby Hood	Dex	Gear
+Runeforged Shaded Mask	Dex + Int	Gear
+Runeforged Shaman Mantle	Str + Int	Gear
+Runeforged Shamanistic Leggings	Str + Int	Gear
+Runeforged Shielded Helm	Str + Dex	Gear
 Runeforged Shortbow
-Runeforged Shrouded Mail
-Runeforged Shrouded Vest
-Runeforged Sigil Crest Shield
-Runeforged Signet Cuffs
-Runeforged Silk Robe
-Runeforged Silk Slippers
-Runeforged Sirenscale Gloves
-Runeforged Skycrown Tiara
-Runeforged Slayer Armour
-Runeforged Sleek Jacket
+Runeforged Shrouded Mail	Str + Dex	Gear
+Runeforged Shrouded Vest	Dex	Gear
+Runeforged Sigil Crest Shield	Str + Int	Gear
+Runeforged Signet Cuffs	Str + Int	Gear
+Runeforged Silk Robe	Int	Gear
+Runeforged Silk Slippers	Int	Gear
+Runeforged Sirenscale Gloves	Int	Gear
+Runeforged Skycrown Tiara	Int	Gear
+Runeforged Slayer Armour	Str + Dex
+Runeforged Sleek Jacket	Dex + Int	Gear
 Runeforged Slim Mace
-Runeforged Slipstrike Vest
-Runeforged Smuggler Coat
-Runeforged Soaring Mask
-Runeforged Soaring Targe
-Runeforged Soldier Cuirass
-Runeforged Soldier Greathelm
-Runeforged Solid Mask
-Runeforged Sombre Gloves
-Runeforged Sorcerous Tiara
-Runeforged Spiked Bracers
-Runeforged Spiked Buckler
+Runeforged Slipstrike Vest	Dex	Gear
+Runeforged Smuggler Coat	Dex	Gear
+Runeforged Soaring Mask	Dex + Int	Gear
+Runeforged Soaring Targe	Str + Dex	Gear
+Runeforged Soldier Cuirass	Str	Gear
+Runeforged Soldier Greathelm	Str	Gear
+Runeforged Solid Mask	Dex + Int	Gear
+Runeforged Sombre Gloves	Int	Gear
+Runeforged Sorcerous Tiara	Int	Gear
+Runeforged Spiked Bracers	Dex	Gear
+Runeforged Spiked Buckler	Dex	Gear
 Runeforged Spiked Club
-Runeforged Spikeward Buckler
-Runeforged Spined Bracers
-Runeforged Spiral Wraps
-Runeforged Spired Greathelm
-Runeforged Spiritbone Crown
-Runeforged Splintered Tower Shield
-Runeforged Stacked Sabatons
-Runeforged Stalking Bracers
-Runeforged Steel Plate
-Runeforged Steelmail Gauntlets
+Runeforged Spikeward Buckler	Dex	Gear
+Runeforged Spined Bracers	Dex	Gear
+Runeforged Spiral Wraps	Dex + Int	Gear
+Runeforged Spired Greathelm	Str	Gear
+Runeforged Spiritbone Crown	Str + Int	Gear
+Runeforged Splintered Tower Shield	Str	Gear
+Runeforged Stacked Sabatons	Str + Dex	Gear
+Runeforged Stalking Bracers	Dex	Gear
+Runeforged Steel Plate	Str	Gear
+Runeforged Steelmail Gauntlets	Str + Dex	Gear
 Runeforged Steelpoint Quarterstaff
-Runeforged Steelpoint Shoes
-Runeforged Steeltoe Boots
-Runeforged Stitched Gloves
-Runeforged Stocky Mitts
-Runeforged Stoic Crest Shield
-Runeforged Stone Cuirass
-Runeforged Stone Greaves
-Runeforged Stone Targe
-Runeforged Stone Tower Shield
-Runeforged Stratified Targe
-Runeforged Straw Sandals
-Runeforged Strider Vest
-Runeforged Studded Boots
+Runeforged Steelpoint Shoes	Dex + Int	Gear
+Runeforged Steeltoe Boots	Dex
+Runeforged Stitched Gloves	Int	Gear
+Runeforged Stocky Mitts	Str	Gear
+Runeforged Stoic Crest Shield	Str + Int	Gear
+Runeforged Stone Cuirass	Str	Gear
+Runeforged Stone Greaves	Str	Gear
+Runeforged Stone Targe	Str + Dex	Gear
+Runeforged Stone Tower Shield	Str	Gear
+Runeforged Stratified Targe	Str + Dex	Gear
+Runeforged Straw Sandals	Int	Gear
+Runeforged Strider Vest	Dex	Gear
+Runeforged Studded Boots	Dex	Gear
 Runeforged Studded Greatclub
-Runeforged Studded Sandals
-Runeforged Studded Targe
-Runeforged Studded Vest
+Runeforged Studded Sandals	Int	Gear
+Runeforged Studded Targe	Str + Dex	Gear
+Runeforged Studded Vest	Dex	Gear
 Runeforged Sturdy Crossbow
-Runeforged Suede Bracers
-Runeforged Swathed Cap
-Runeforged Swiftstalker Coat
-Runeforged Tasalian Focus
-Runeforged Tasalian Greaves
-Runeforged Tattered Robe
-Runeforged Tawhoan Tower Shield
-Runeforged Tempered Mitts
+Runeforged Suede Bracers	Dex	Gear
+Runeforged Swathed Cap	Dex	Gear
+Runeforged Swiftstalker Coat	Dex	Gear
+Runeforged Tasalian Focus	Int	Gear
+Runeforged Tasalian Greaves	Str	Gear
+Runeforged Tattered Robe	Int	Gear
+Runeforged Tawhoan Tower Shield	Str	Gear
+Runeforged Tempered Mitts	Str	Gear
 Runeforged Temple Maul
 Runeforged Tense Crossbow
-Runeforged Thane Mail
-Runeforged Threaded Shoes
-Runeforged Tideseer Mantle
-Runeforged Titan Mitts
-Runeforged Tonal Focus
-Runeforged Torment Jacket
-Runeforged Torn Gloves
-Runeforged Totemic Greaves
-Runeforged Tournament Mail
-Runeforged Trailblazer Armour
-Runeforged Trapper Hood
-Runeforged Treerunner Shoes
-Runeforged Tribal Mask
-Runeforged Trimmed Greaves
-Runeforged Twig Circlet
-Runeforged Twig Focus
-Runeforged Twilight Tiara
-Runeforged Utility Wraps
-Runeforged Utzaal Cuirass
-Runeforged Vaal Crest Shield
-Runeforged Vaal Cuirass
-Runeforged Vaal Gloves
-Runeforged Vaal Greaves
-Runeforged Vaal Mitts
-Runeforged Vaal Tower Shield
-Runeforged Vaal Wraps
-Runeforged Vagabond Armour
-Runeforged Veiled Mask
-Runeforged Velour Shoes
-Runeforged Velvet Cap
-Runeforged Venerated Mantle
-Runeforged Vermeil Circlet
-Runeforged Veteran Sabatons
+Runeforged Thane Mail	Str + Dex	Gear
+Runeforged Threaded Shoes	Dex + Int	Gear
+Runeforged Tideseer Mantle	Str + Int	Gear
+Runeforged Titan Mitts	Str	Gear
+Runeforged Tonal Focus	Int	Gear
+Runeforged Torment Jacket	Dex + Int
+Runeforged Torn Gloves	Int	Gear
+Runeforged Totemic Greaves	Str	Gear
+Runeforged Tournament Mail	Str + Dex	Gear
+Runeforged Trailblazer Armour	Str + Dex	Gear
+Runeforged Trapper Hood	Dex	Gear
+Runeforged Treerunner Shoes	Dex + Int	Gear
+Runeforged Tribal Mask	Dex + Int	Gear
+Runeforged Trimmed Greaves	Str	Gear
+Runeforged Twig Circlet	Int	Gear
+Runeforged Twig Focus	Int	Gear
+Runeforged Twilight Tiara	Int	Gear
+Runeforged Umbral Garb	Dex + Int	Gear
+Runeforged Utility Wraps	Dex + Int	Gear
+Runeforged Utzaal Cuirass	Str	Gear
+Runeforged Vaal Crest Shield	Str + Int	Gear
+Runeforged Vaal Cuirass	Str	Gear
+Runeforged Vaal Gloves	Int	Gear
+Runeforged Vaal Greaves	Str	Gear
+Runeforged Vaal Mitts	Str	Gear
+Runeforged Vaal Tower Shield	Str	Gear
+Runeforged Vaal Wraps	Dex + Int	Gear
+Runeforged Vagabond Armour	Str + Dex	Gear
+Runeforged Veiled Mask	Dex + Int	Gear
+Runeforged Velour Shoes	Dex + Int	Gear
+Runeforged Velvet Cap	Dex	Gear
+Runeforged Venerated Mantle	Str + Int	Gear
+Runeforged Vermeil Circlet	Int	Gear
+Runeforged Veteran Sabatons	Str + Dex	Gear
 Runeforged Vicious Talisman
-Runeforged Vile Robe
-Runeforged Viper Cap
-Runeforged Visored Helm
-Runeforged Voodoo Focus
-Runeforged Votive Raiment
-Runeforged Wanderer Shoes
+Runeforged Vile Robe	Int	Gear
+Runeforged Viper Cap	Dex	Gear
+Runeforged Visored Helm	Str + Dex	Gear
+Runeforged Voodoo Focus	Int	Gear
+Runeforged Votive Raiment	Int	Gear
+Runeforged Wanderer Shoes	Dex + Int	Gear
 Runeforged War Spear
-Runeforged War Wraps
-Runeforged Warded Helm
+Runeforged War Wraps	Dex + Int	Gear
+Runeforged Warded Helm	Str + Dex	Gear
 Runeforged Warden Bow
-Runeforged Warlock Leggings
-Runeforged Warlord Cuirass
-Runeforged Warmonger Greathelm
+Runeforged Warlock Leggings	Str + Int	Gear
+Runeforged Warlord Cuirass	Str	Gear
+Runeforged Warmonger Greathelm	Str	Gear
 Runeforged Warpick
-Runeforged Warrior Greathelm
-Runeforged Waxed Jacket
-Runeforged Wayfarer Jacket
-Runeforged Wayward Crest Shield
-Runeforged Weaver Leggings
-Runeforged Whorl Focus
-Runeforged Wicker Tiara
+Runeforged Warrior Greathelm	Str	Gear
+Runeforged Waxed Jacket	Dex + Int	Gear
+Runeforged Wayfarer Jacket	Dex + Int	Gear
+Runeforged Wayward Crest Shield	Str + Int	Gear
+Runeforged Weaver Leggings	Str + Int	Gear
+Runeforged Whorl Focus	Int	Gear
+Runeforged Wicker Tiara	Int	Gear
 Runeforged Winged Spear
-Runeforged Wolfskin Mantle
-Runeforged Wooden Buckler
+Runeforged Wolfskin Mantle	Str + Int	Gear
+Runeforged Wooden Buckler	Dex	Gear
 Runeforged Wooden Club
-Runeforged Woven Cap
-Runeforged Woven Focus
-Runeforged Wrapped Cap
-Runeforged Wrapped Greathelm
+Runeforged Woven Cap	Dex	Gear
+Runeforged Woven Focus	Int	Gear
+Runeforged Wrapped Cap	Dex	Gear
+Runeforged Wrapped Greathelm	Str	Gear
 Runeforged Wrapped Quarterstaff
-Runeforged Wrapped Sandals
-Runeforged Wyrmscale Coat
+Runeforged Wrapped Sandals	Int	Gear
+Runeforged Wyrmscale Coat	Dex	Gear
 Runeforged Zealot Bow
-Runeforged Zealot Gauntlets
-Runeforged Zenith Vestments
+Runeforged Zealot Gauntlets	Str + Dex	Gear
+Runeforged Zenith Vestments	Str + Int	Gear
 Runemastered Aberrant Sledge
-Runemastered Aged Cuffs
-Runemastered Altar Robe
-Runemastered Ancestral Mail
-Runemastered Anchorite Garb
-Runemastered Ancient Leggings
-Runemastered Ancient Mail
-Runemastered Ancient Visor
-Runemastered Antler Focus
-Runemastered Armoured Cap
-Runemastered Armoured Vest
-Runemastered Array Buckler
-Runemastered Assassin Garb
-Runemastered Barricade Tower Shield
-Runemastered Beaded Circlet
-Runemastered Blacksteel Tower Shield
-Runemastered Blazon Crest Shield
-Runemastered Bolstered Mitts
-Runemastered Bone Raiment
-Runemastered Braced Sabatons
-Runemastered Braced Tower Shield
-Runemastered Brimmed Helm
-Runemastered Bronze Greaves
-Runemastered Burnished Gauntlets
-Runemastered Chain Mail
-Runemastered Chain Tiara
-Runemastered Cinched Boots
-Runemastered Cleric Vestments
-Runemastered Cloaked Mail
-Runemastered Corsair Cap
-Runemastered Corvus Mantle
-Runemastered Covered Sabatons
-Runemastered Covert Hood
-Runemastered Cowled Helm
-Runemastered Crescent Targe
-Runemastered Crucible Tower Shield
-Runemastered Crystal Focus
-Runemastered Cultist Crown
-Runemastered Death Mask
-Runemastered Decorated Helm
-Runemastered Doubled Gauntlets
+Runemastered Adorned Coat	Dex	Gear
+Runemastered Aged Cuffs	Str + Int	Gear
+Runemastered Altar Robe	Int	Gear
+Runemastered Ancestral Mail	Str + Dex	Gear
+Runemastered Anchorite Garb	Dex + Int	Gear
+Runemastered Ancient Leggings	Str + Int	Gear
+Runemastered Ancient Mail	Str + Int	Gear
+Runemastered Ancient Visor	Str + Dex	Gear
+Runemastered Antler Focus	Int	Gear
+Runemastered Arcane Raiment	Int	Gear
+Runemastered Armoured Cap	Dex
+Runemastered Armoured Vest	Dex
+Runemastered Array Buckler	Dex	Gear
+Runemastered Assassin Garb	Dex + Int	Gear
+Runemastered Barricade Tower Shield	Str	Gear
+Runemastered Beaded Circlet	Int	Gear
+Runemastered Blacksteel Tower Shield	Str	Gear
+Runemastered Blazon Crest Shield	Str + Int	Gear
+Runemastered Bolstered Mitts	Str	Gear
+Runemastered Bone Raiment	Int	Gear
+Runemastered Braced Sabatons	Str + Dex	Gear
+Runemastered Braced Tower Shield	Str	Gear
+Runemastered Brimmed Helm	Str + Dex	Gear
+Runemastered Bronze Greaves	Str	Gear
+Runemastered Buckled Wraps	Dex + Int	Gear
+Runemastered Burnished Gauntlets	Str + Dex	Gear
+Runemastered Chain Mail	Str + Dex	Gear
+Runemastered Chain Tiara	Int	Gear
+Runemastered Cinched Boots	Dex	Gear
+Runemastered Cleric Vestments	Str + Int	Gear
+Runemastered Cloaked Mail	Str + Dex	Gear
+Runemastered Corsair Cap	Dex	Gear
+Runemastered Corvus Mantle	Str + Int	Gear
+Runemastered Covered Sabatons	Str + Dex	Gear
+Runemastered Covert Hood	Dex	Gear
+Runemastered Cowled Helm	Str + Dex	Gear
+Runemastered Crescent Targe	Str + Dex	Gear
+Runemastered Crucible Tower Shield	Dex or Str	Gear
+Runemastered Crystal Focus	Int	Gear
+Runemastered Cultist Crown	Str + Int	Gear
+Runemastered Death Mask	Dex + Int	Gear
+Runemastered Decorated Helm	Str + Dex	Gear
+Runemastered Doubled Gauntlets	Str + Dex	Gear
 Runemastered Dyad Crossbow
-Runemastered Effigial Tower Shield
-Runemastered Elementalist Robe
-Runemastered Elite Greathelm
-Runemastered Emblem Crest Shield
-Runemastered Embossed Boots
-Runemastered Embroidered Gloves
-Runemastered Engraved Focus
-Runemastered Enlightened Robe
-Runemastered Explorer Armour
-Runemastered Exquisite Vest
-Runemastered Face Mask
+Runemastered Effigial Tower Shield	Str	Gear
+Runemastered Elementalist Robe	Int	Gear
+Runemastered Elite Greathelm	Str	Gear
+Runemastered Emblem Crest Shield	Str + Int	Gear
+Runemastered Embossed Boots	Dex	Gear
+Runemastered Embroidered Gloves	Int	Gear
+Runemastered Engraved Focus	Int	Gear
+Runemastered Enlightened Robe	Int
+Runemastered Explorer Armour	Str + Dex	Gear
+Runemastered Exquisite Vest	Dex	Gear
+Runemastered Face Mask	Dex + Int	Gear
 Runemastered Familial Talisman
-Runemastered Feathered Robe
-Runemastered Feathered Sandals
-Runemastered Feathered Tiara
+Runemastered Feathered Robe	Int	Gear
+Runemastered Feathered Sandals	Int	Gear
+Runemastered Feathered Tiara	Int	Gear
 Runemastered Felled Greatclub
-Runemastered Felt Cap
-Runemastered Fierce Greathelm
-Runemastered Fine Bracers
-Runemastered Firm Bracers
-Runemastered Full Plate
-Runemastered Furtive Wraps
-Runemastered Garment
-Runemastered Gauze Wraps
-Runemastered Gilded Vestments
-Runemastered Glacial Fortress
-Runemastered Gold Circlet
-Runemastered Goldcast Cuffs
+Runemastered Felt Cap	Dex	Gear
+Runemastered Fierce Greathelm	Str	Gear
+Runemastered Fine Bracers	Dex	Gear
+Runemastered Firm Bracers	Dex	Gear
+Runemastered Full Plate	Str	Gear
+Runemastered Furtive Wraps	Dex + Int	Gear
+Runemastered Garment	Str + Dex + Int	Gear
+Runemastered Gauze Wraps	Dex + Int	Gear
+Runemastered Gilded Vestments	Str + Int	Gear
+Runemastered Glacial Fortress	Str	Gear
+Runemastered Gold Circlet	Int	Gear
+Runemastered Goldcast Cuffs	Str + Int	Gear
 Runemastered Gothic Quarterstaff
-Runemastered Grand Cuisses
-Runemastered Grand Manchettes
-Runemastered Grand Regalia
-Runemastered Grand Visage
-Runemastered Grasping Mail
-Runemastered Guarded Helm
-Runemastered Hardwood Targe
-Runemastered Havoc Raiment
+Runemastered Grand Cuisses	Str + Dex + Int	Gear
+Runemastered Grand Manchettes	Str + Dex + Int	Gear
+Runemastered Grand Regalia	Str + Dex + Int	Gear
+Runemastered Grand Visage	Str + Dex + Int	Gear
+Runemastered Grasping Mail	Dex or Int or Str or Str + Dex + Int	Gear
+Runemastered Guarded Helm	Str + Dex	Gear
+Runemastered Hardwood Targe	Str + Dex	Gear
+Runemastered Havoc Raiment	Int	Gear
 Runemastered Heavy Belt
-Runemastered Heavy Crown
-Runemastered Heraldric Tower Shield
-Runemastered Hermit Garb
-Runemastered Heroic Armour
-Runemastered Hewn Mask
-Runemastered Hexer's Robe
-Runemastered Hooded Mask
-Runemastered Horned Crown
-Runemastered Hunter Hood
-Runemastered Hunting Shoes
-Runemastered Intricate Crest Shield
-Runemastered Intricate Gloves
-Runemastered Iron Buckler
-Runemastered Iron Crown
-Runemastered Iron Cuirass
-Runemastered Iron Greaves
-Runemastered Ironclad Vestments
+Runemastered Heavy Crown	Str + Int	Gear
+Runemastered Heraldric Tower Shield	Str	Gear
+Runemastered Hermit Garb	Dex + Int	Gear
+Runemastered Heroic Armour	Str + Dex	Gear
+Runemastered Hewn Mask	Dex + Int	Gear
+Runemastered Hexer's Robe	Int	Gear
+Runemastered Hooded Mask	Dex + Int	Gear
+Runemastered Horned Crown	Str + Int	Gear
+Runemastered Hunter Hood	Dex	Gear
+Runemastered Hunting Shoes	Dex + Int	Gear
+Runemastered Intricate Crest Shield	Str + Int	Gear
+Runemastered Intricate Gloves	Int	Gear
+Runemastered Iron Buckler	Dex	Gear
+Runemastered Iron Crown	Str + Int	Gear
+Runemastered Iron Cuirass	Str	Gear
+Runemastered Iron Greaves	Str	Gear
+Runemastered Ironclad Vestments	Str + Int	Gear
 Runemastered Ironhead Spear
-Runemastered Jade Tiara
-Runemastered Jewelled Gloves
-Runemastered Jingling Crest Shield
-Runemastered Keth Raiment
-Runemastered Knight Armour
-Runemastered Laced Boots
-Runemastered Lattice Sandals
-Runemastered Layered Gauntlets
-Runemastered Leather Buckler
-Runemastered Leather Vest
-Runemastered Leatherbound Hood
-Runemastered Linen Wraps
-Runemastered Lizardscale Boots
+Runemastered Jade Tiara	Int	Gear
+Runemastered Jewelled Gloves	Int	Gear
+Runemastered Jingling Crest Shield	Str + Int	Gear
+Runemastered Keth Raiment	Int	Gear
+Runemastered Knight Armour	Str + Dex	Gear
+Runemastered Lace Hood	Dex	Gear
+Runemastered Laced Boots	Dex	Gear
+Runemastered Lattice Sandals	Int	Gear
+Runemastered Layered Gauntlets	Str + Dex	Gear
+Runemastered Leather Buckler	Dex	Gear
+Runemastered Leather Vest	Dex	Gear
+Runemastered Leatherbound Hood	Dex	Gear
+Runemastered Linen Wraps	Dex + Int	Gear
+Runemastered Lizardscale Boots	Dex	Gear
 Runemastered Long Quarterstaff
-Runemastered Magus Tiara
-Runemastered Mail Sabatons
-Runemastered Mail Vestments
-Runemastered Marabout Garb
-Runemastered Maraketh Cuirass
-Runemastered Martyr Crown
-Runemastered Moulded Mitts
+Runemastered Magus Tiara	Int	Gear
+Runemastered Mail Sabatons	Str + Dex	Gear
+Runemastered Mail Vestments	Str + Int	Gear
+Runemastered Marabout Garb	Dex + Int	Gear
+Runemastered Maraketh Cuirass	Str	Gear
+Runemastered Martyr Crown	Str + Int	Gear
+Runemastered Moulded Mitts	Str	Gear
 Runemastered Nettle Talisman
 Runemastered Oak Greathammer
-Runemastered Omen Crest Shield
-Runemastered Ornate Buckler
-Runemastered Ornate Ringmail
-Runemastered Painted Tower Shield
-Runemastered Pathfinder Coat
-Runemastered Pauascale Gloves
-Runemastered Pilgrim Vestments
-Runemastered Plate Gauntlets
-Runemastered Plated Buckler
-Runemastered Plated Raiment
-Runemastered Plumed Focus
-Runemastered Primal Markings
-Runemastered Quilted Vest
-Runemastered Raider Plate
-Runemastered Rampart Tower Shield
-Runemastered Revered Vestments
-Runemastered Rhoahide Coat
-Runemastered Ridged Buckler
-Runemastered Ringmail Gauntlets
-Runemastered Riveted Mitts
-Runemastered Rogue Armour
-Runemastered Rope Cuffs
-Runemastered Rough Greaves
+Runemastered Omen Crest Shield	Str + Int	Gear
+Runemastered Ornate Buckler	Dex	Gear
+Runemastered Ornate Ringmail	Str + Int	Gear
+Runemastered Painted Tower Shield	Str	Gear
+Runemastered Pathfinder Coat	Dex	Gear
+Runemastered Pauascale Gloves	Int	Gear
+Runemastered Pilgrim Vestments	Str + Int	Gear
+Runemastered Plate Gauntlets	Str + Dex	Gear
+Runemastered Plated Buckler	Dex	Gear
+Runemastered Plated Raiment	Int
+Runemastered Plumed Cap	Dex	Gear
+Runemastered Plumed Focus	Int	Gear
+Runemastered Primal Markings	Dex + Int	Gear
+Runemastered Quilted Vest	Dex	Gear
+Runemastered Raider Plate	Str	Gear
+Runemastered Rampart Tower Shield	Str	Gear
+Runemastered Revered Vestments	Str + Int	Gear
+Runemastered Rhoahide Coat	Dex	Gear
+Runemastered Ridged Buckler	Dex	Gear
+Runemastered Ringmail Gauntlets	Str + Dex	Gear
+Runemastered Riveted Mitts	Str	Gear
+Runemastered Rogue Armour	Str + Dex	Gear
+Runemastered Rope Cuffs	Str + Int	Gear
+Runemastered Rough Greaves	Str	Gear
 Runemastered Runic Fork
-Runemastered Rusted Cuirass
-Runemastered Rusted Greathelm
-Runemastered Sacrificial Mantle
-Runemastered Sacrificial Regalia
-Runemastered Scale Mail
-Runemastered Scalper's Jacket
-Runemastered Scout's Vest
-Runemastered Sectioned Bracers
-Runemastered Secured Leggings
-Runemastered Serpentscale Coat
-Runemastered Shabby Hood
-Runemastered Shaman Mantle
-Runemastered Shielded Helm
-Runemastered Shrouded Vest
-Runemastered Sigil Crest Shield
-Runemastered Silk Robe
-Runemastered Silk Slippers
-Runemastered Smuggler Coat
-Runemastered Soldier Greathelm
-Runemastered Solid Mask
-Runemastered Sombre Gloves
-Runemastered Spiked Buckler
-Runemastered Spined Bracers
-Runemastered Spiral Wraps
-Runemastered Spired Greathelm
-Runemastered Spiritbone Crown
-Runemastered Splintered Tower Shield
-Runemastered Stacked Sabatons
-Runemastered Steel Plate
-Runemastered Steeltoe Boots
-Runemastered Stitched Gloves
-Runemastered Stocky Mitts
-Runemastered Stone Greaves
-Runemastered Straw Sandals
-Runemastered Strider Vest
+Runemastered Rusted Cuirass	Str	Gear
+Runemastered Rusted Greathelm	Str	Gear
+Runemastered Sacrificial Mantle	Str + Int	Gear
+Runemastered Sacrificial Regalia	Str + Dex + Int	Gear
+Runemastered Scale Mail	Str + Dex	Gear
+Runemastered Scalper's Jacket	Dex + Int	Gear
+Runemastered Scholar's Raiment	Int	Gear
+Runemastered Scout's Vest	Dex	Gear
+Runemastered Sectioned Bracers	Dex	Gear
+Runemastered Secured Leggings	Str + Int	Gear
+Runemastered Serpentscale Coat	Dex	Gear
+Runemastered Shabby Hood	Dex	Gear
+Runemastered Shaman Mantle	Str + Int	Gear
+Runemastered Shielded Helm	Str + Dex	Gear
+Runemastered Shrouded Vest	Dex	Gear
+Runemastered Sigil Crest Shield	Str + Int	Gear
+Runemastered Silk Robe	Int	Gear
+Runemastered Silk Slippers	Int	Gear
+Runemastered Smuggler Coat	Dex	Gear
+Runemastered Soldier Greathelm	Str	Gear
+Runemastered Solid Mask	Dex + Int	Gear
+Runemastered Sombre Gloves	Int	Gear
+Runemastered Spiked Buckler	Dex	Gear
+Runemastered Spined Bracers	Dex	Gear
+Runemastered Spiral Wraps	Dex + Int	Gear
+Runemastered Spired Greathelm	Str	Gear
+Runemastered Spiritbone Crown	Str + Int	Gear
+Runemastered Splintered Tower Shield	Str	Gear
+Runemastered Stacked Sabatons	Str + Dex	Gear
+Runemastered Steel Plate	Str	Gear
+Runemastered Steeltoe Boots	Dex
+Runemastered Stitched Gloves	Int	Gear
+Runemastered Stocky Mitts	Str	Gear
+Runemastered Stone Greaves	Str	Gear
+Runemastered Straw Sandals	Int	Gear
+Runemastered Strider Vest	Dex	Gear
+Runemastered Studded Boots	Dex	Gear
 Runemastered Studded Greatclub
-Runemastered Studded Vest
-Runemastered Suede Bracers
-Runemastered Tattered Robe
-Runemastered Tempered Mitts
-Runemastered Tenebrous Crown
+Runemastered Studded Vest	Dex	Gear
+Runemastered Suede Bracers	Dex	Gear
+Runemastered Tattered Robe	Int	Gear
+Runemastered Tempered Mitts	Str	Gear
+Runemastered Tenebrous Crown	Str + Int	Gear
 Runemastered Tense Crossbow
-Runemastered Threaded Shoes
-Runemastered Tideseer Mantle
-Runemastered Titan Mitts
-Runemastered Tonal Focus
+Runemastered Threaded Shoes	Dex + Int	Gear
+Runemastered Tideseer Mantle	Str + Int	Gear
+Runemastered Titan Mitts	Str	Gear
+Runemastered Tonal Focus	Int	Gear
 Runemastered Torment Club
-Runemastered Torn Gloves
-Runemastered Tribal Mask
-Runemastered Trimmed Greaves
-Runemastered Twig Circlet
-Runemastered Twig Focus
-Runemastered Twilight Tiara
-Runemastered Utility Wraps
-Runemastered Vaal Cuirass
-Runemastered Vaal Tower Shield
-Runemastered Vagabond Armour
-Runemastered Veiled Mask
-Runemastered Velour Shoes
-Runemastered Velvet Cap
-Runemastered Venerable Defender
+Runemastered Torment Jacket	Dex + Int	Gear
+Runemastered Torn Gloves	Int	Gear
+Runemastered Tribal Mask	Dex + Int	Gear
+Runemastered Trimmed Greaves	Str	Gear
+Runemastered Twig Circlet	Int	Gear
+Runemastered Twig Focus	Int	Gear
+Runemastered Twilight Tiara	Int	Gear
+Runemastered Utility Wraps	Dex + Int	Gear
+Runemastered Vaal Cuirass	Str	Gear
+Runemastered Vaal Tower Shield	Str	Gear
+Runemastered Vagabond Armour	Str + Dex	Gear
+Runemastered Veiled Mask	Dex + Int	Gear
+Runemastered Velour Shoes	Dex + Int	Gear
+Runemastered Velvet Cap	Dex	Gear
+Runemastered Venerable Defender	Dex or Int or Str or Str + Dex	Gear
 Runemastered Veridical Chain
-Runemastered Verisium Cuffs
-Runemastered Vermeil Circlet
-Runemastered Viper Cap
-Runemastered Visored Helm
-Runemastered Voodoo Focus
-Runemastered Votive Raiment
+Runemastered Verisium Cuffs	Str + Int	Gear
+Runemastered Vermeil Circlet	Int	Gear
+Runemastered Viper Cap	Dex	Gear
+Runemastered Visored Helm	Str + Dex	Gear
+Runemastered Voodoo Focus	Int	Gear
+Runemastered Votive Raiment	Int	Gear
 Runemastered Warding Quarterstaff
-Runemastered Warrior Greathelm
-Runemastered Waxed Jacket
-Runemastered Wayfarer Jacket
-Runemastered Wicker Tiara
-Runemastered Wooden Buckler
+Runemastered Warrior Greathelm	Str	Gear
+Runemastered Waxed Jacket	Dex + Int	Gear
+Runemastered Wayfarer Jacket	Dex + Int	Gear
+Runemastered Wicker Tiara	Int	Gear
+Runemastered Wooden Buckler	Dex	Gear
 Runemastered Wooden Club
-Runemastered Woven Focus
-Runemastered Wrapped Greathelm
-Runemastered Wrapped Sandals
+Runemastered Woven Focus	Int	Gear
+Runemastered Wrapped Greathelm	Str	Gear
+Runemastered Wrapped Sandals	Int	Gear
 Runic Alloy
 Runic Book of Knowledge I
 Runic Book of Knowledge II
@@ -3565,41 +3631,42 @@ Runic Reprieve
 Runic Shortsword
 Runic Splinter
 Runic Tempering
-Rupture
+Runner Vest	Dex	Gear
+Rupture	Str
 Rusted Abyss Scarab
 Rusted Ambush Scarab
 Rusted Bestiary Scarab
 Rusted Blight Scarab
 Rusted Breach Scarab
 Rusted Cartography Scarab
-Rusted Cuirass
+Rusted Cuirass	Str	Gear
 Rusted Divination Scarab
 Rusted Elder Scarab
 Rusted Expedition Scarab
-Rusted Greathelm
+Rusted Greathelm	Str	Gear
 Rusted Harbinger Scarab
 Rusted Legion Scarab
 Rusted Metamorph Scarab
 Rusted Reliquary Scarab
 Rusted Shaper Scarab
-Rusted Spikes
+Rusted Spikes	Str
 Rusted Sulphite Scarab
 Rusted Torment Scarab
-Ruthless
+Ruthless	Str
 Ruzhan, the Blazing Sword
 Ruzhan's Fury
 Ruzhan's Reckoning
 Ruzhan's Trap
 Sabre
 Sacral Quiver
-Sacramental Robe
+Sacramental Robe	Int	Gear
 Sacred Bloom
 Sacred Blossom
 Sacred Crystallised Lifeforce
-Sacred Focus
+Sacred Focus	Int	Gear
 Sacred Maul
 Sacred Orb
-Sacrifice
+Sacrifice	Int
 Sacrifice at Dawn
 Sacrifice at Dusk
 Sacrifice at Midnight
@@ -3608,23 +3675,24 @@ Sacrifice Set
 Sacrificial Axe
 Sacrificial Dagger
 Sacrificial Heart
-Sacrificial Lamb I
-Sacrificial Lamb II
-Sacrificial Mantle
-Sacrificial Offering
-Sacrificial Regalia
-Saintly Crown
-Salvo
+Sacrificial Lamb I	Int
+Sacrificial Lamb II	Int
+Sacrificial Mantle	Str + Int	Gear
+Sacrificial Offering	Int
+Sacrificial Regalia	Str + Dex + Int	Gear
+Saintly Crown	Str + Int	Gear
+Salvo	Dex
 Sanctified Fossil
 Sanctified Relic
 Sanctified Staff
 Sanctuary Sword
-Sand and Death
-Sand Scour
-Sandblast
-Sandstorm
-Sandsworn Cuirass
-Sandsworn Sandals
+Sand and Death	Dex
+Sand Scour	Str + Dex
+Sandblast	Str + Dex
+Sandstorm	Dex
+Sandsworn Cuirass	Str	Gear
+Sandsworn Sandals	Int	Gear
+Sandsworn Tiara	Int	Gear
 Sanguine Iron
 Sanguine Revelry
 Sapphire
@@ -3634,22 +3702,22 @@ Saqawal's Rune of Erosion
 Saqawal's Rune of Memory
 Saqawal's Rune of the Sky
 Saqawine Lure
-Savage Fury
+Savage Fury	Str + Int
 Savage Greataxe
 Saw Blade
-Scale Mail
-Scalper's Jacket
+Scale Mail	Str + Dex	Gear
+Scalper's Jacket	Dex + Int	Gear
 Scarlet Hide
 Scarlet Pendant
-Scavenged Plating
-Scholar's Raiment
+Scavenged Plating	Str
+Scholar's Raiment	Int	Gear
 Scimitar
 Scorched Fossil
-Scoundrel Armour
-Scoundrel Jacket
+Scoundrel Armour	Str + Dex	Gear
+Scoundrel Jacket	Dex + Int	Gear
 Scouring Flame
-Scout's Vest
-Scrap Collector
+Scout's Vest	Dex	Gear
+Scrap Collector	Dex + Int
 Screaming Invitation
 Scroll Fragment
 Scroll of Wisdom
@@ -3657,45 +3725,47 @@ Seaglass Spear
 Seal of Lunaris
 Seal of Solaris
 Seal Relic
-Searing Flame I
-Searing Flame II
-Searing Flame III
+Searing Flame I	Str
+Searing Flame II	Str
+Searing Flame III	Str
 Searing Wand
-Seastorm Mantle
-Second Wind I
-Second Wind II
-Second Wind III
+Seastorm Mantle	Str + Int	Gear
+Second Wind I	Dex
+Second Wind II	Dex
+Second Wind III	Dex
 Secondary Calamity Fragment
 Secondary Regrading Lens
-Sectarian Crest Shield
-Sectioned Bracers
-Secured Leggings
-Secured Wraps
-See Red
-Seer Crest Shield
-Seething Metal
-Seismic Cry
-Seismic Upheaval
-Sekhema Sandals
-Sekheman Crest Shield
-Selfless Remnants
-Sentinel Greathelm
+Sectarian Crest Shield	Str + Int	Gear
+Sectioned Bracers	Dex	Gear
+Secured Leggings	Str + Int	Gear
+Secured Wraps	Dex + Int	Gear
+See Red	Str
+Seer Crest Shield	Str + Int	Gear
+Seething Metal	Str + Dex
+Seismic Cry	Str
+Seismic Upheaval	Str
+Sekhema Sandals	Int	Gear
+Sekheman Crest Shield	Str + Int	Gear
+Selfless Remnants	Str
+Sentinel Greathelm	Str	Gear
 Seraph's Heart
 Serle's Triumph
-Serpentscale Coat
+Serpentscale Boots	Dex	Gear
+Serpentscale Coat	Dex	Gear
 Serrated Fossil
 Serrated Quiver
 Severed Talon
-Sevira's Devotion
+Sevira's Devotion	Str
 Sevira's First Signet
-Sevira's Malice
+Sevira's Malice	Int
 Sevira's Second Signet
 Sevira's Third Signet
-Shabby Hood
-Shaded Mask
-Shadow Assault
-Shadow Extraction
-Shaman Mantle
+Shabby Hood	Dex	Gear
+Shaded Mask	Dex + Int	Gear
+Shadow Assault	Dex + Int
+Shadow Extraction	Dex + Int
+Shaman Mantle	Str + Int	Gear
+Shamanistic Leggings	Str + Int	Gear
 Shaper's Orb (Tier 1)
 Shaper's Orb (Tier 10)
 Shaper's Orb (Tier 2)
@@ -3706,60 +3776,61 @@ Shaper's Orb (Tier 6)
 Shaper's Orb (Tier 7)
 Shaper's Orb (Tier 8)
 Shaper's Orb (Tier 9)
-Shard Scavenger
+Shard Scavenger	Str + Dex
 Shark Fin
 Sharktooth Claw
-Sharpened Blades
+Sharpened Blades	Dex
 Shattered Triskelion
 Shattering Concoction
-Shattering Palm
-Shattering Parry
+Shattering Palm	Dex + Int
+Shattering Parry	Dex
 Shattering Spite
-Shield Charge
-Shield Wall
-Shielded Helm
-Shifting Rapid Casting
+Shield Charge	Str
+Shield Wall	Str
+Shielded Helm	Str + Dex	Gear
+Shifting Rapid Casting	Int
 Shining Ward
 Shiny Reliquary Key
-Shock
-Shock and Awe
-Shock Conduction I
-Shock Conduction II
-Shock Siphon
-Shockburst Shards
-Shockchain Arrow
-Shocking Leap
-Shockwave Totem
-Short Fuse I
-Short Fuse II
+Shock	Dex
+Shock and Awe	Str + Dex
+Shock Conduction I	Int
+Shock Conduction II	Int
+Shock Siphon	Int
+Shockburst Shards	Str + Dex
+Shockchain Arrow	Dex
+Shocking Leap	Dex
+Shockwave Totem	Str
+Short Fuse I	Str
+Short Fuse II	Str
 Shortbow
 Shortsword
 Shovel
 Shrapnel Trap
 Shred
 Shrine Sceptre
-Shroud
-Shrouded Vest
+Shroud	Dex + Int
+Shrouded Mail	Str + Dex	Gear
+Shrouded Vest	Dex	Gear
 Shuddering Fossil
 Sibilant Catalyst
 Sickle Sword
-Siege Ballista
-Siege Cascade
+Siege Ballista	Str + Dex
+Siege Cascade	Str + Dex
 Siege Crossbow
-Sigil Crest Shield
-Sigil of Power
+Sigil Crest Shield	Str + Int	Gear
+Sigil of Power	Int
 Sigil of the Third Pact
-Signet Cuffs
+Signet Cuffs	Str + Int	Gear
 Signet Wombgift
-Silas' Hunger
-Silk Robe
-Silk Slippers
+Silas' Hunger	Dex
+Silk Robe	Int	Gear
+Silk Slippers	Int	Gear
 Silkweave Sole
 Silver Brooch
 Silver Charm
 Silver Coin
 Silver Key
-Silverbuckled Shoes
+Silverbuckled Shoes	Dex + Int	Gear
 Simple Dagger
 Simple Iron Net
 Simple Lockpick
@@ -3772,72 +3843,72 @@ Sinew Belt
 Singular Incubator
 Singular Scouting Report
 Sinister Quarterstaff
-Sin's Lament
-Sione's Temper
-Siphon Elements
-Siphoning Strike
+Sin's Lament	Int
+Sione's Temper	Int
+Siphon Elements	Int
+Siphoning Strike	Dex + Int
 Siphoning Wand
-Sirenscale Gloves
-Sitting Duck
-Skeletal Arsonist
-Skeletal Brute
-Skeletal Cleric
-Skeletal Frost Mage
-Skeletal Reaver
-Skeletal Sniper
-Skeletal Storm Mage
-Skeletal Warrior
+Sirenscale Gloves	Int	Gear
+Sitting Duck	Dex
+Skeletal Arsonist	Int
+Skeletal Brute	Int
+Skeletal Cleric	Int
+Skeletal Frost Mage	Int
+Skeletal Reaver	Int
+Skeletal Sniper	Int
+Skeletal Storm Mage	Int
+Skeletal Warrior	Int
 Skeleton Keyring
-Skewer
+Skewer	Str + Dex
 Skinning Knife
-Skitterbots
+Skitterbots	Int
 Skittering Catalyst
 Skittering Incubator
-Skittering Stone I
-Skittering Stone II
-Skulking Mask
+Skittering Stone I	Str
+Skittering Stone II	Str
+Skulking Mask	Dex + Int	Gear
 Skullcrusher Quarterstaff
-Skycrown Tiara
+Skycrown Tiara	Int	Gear
 Skyfall
 Slaughter Blade
 Slaver's Records
-Slayer Armour
-Sleek Boots
-Sleek Jacket
+Slayer Armour	Str + Dex
+Sleek Boots	Dex	Gear
+Sleek Jacket	Dex + Int	Gear
 Slender Flail
 Slicing Quarterstaff
-Slicing Winds
+Slicing Winds	Str + Dex
 Slim Mace
-Slipstrike Vest
-Slow Potency
+Slipstrike Vest	Dex	Gear
+Slow Potency	Dex
 Small Soul Core
 Smash to Smithereens
 Smithing Hammer
 Smithing Tools
 Smooth Quarterstaff
-Smuggler Coat
+Smuggler Coat	Dex	Gear
 Snake Idol
 Snakewood Greathammer
 Snakewood Shortbow
-Snap
+Snap	Int
 Snare Trap
-Snipe
-Sniper's Mark
-Soaring Mask
+Snipe	Dex
+Sniper's Mark	Dex
+Soaring Mask	Dex + Int	Gear
 Soaring Midnight
 Soaring Spear
-Soaring Targe
+Soaring Targe	Str + Dex	Gear
 Solar Amulet
-Solar Orb
-Soldier Cuirass
-Soldier Greathelm
-Soldier Helm
-Soldiering Sabatons
+Solar Orb	Int
+Soldier Cuirass	Str	Gear
+Soldier Greathelm	Str	Gear
+Soldier Helm	Str + Dex	Gear
+Soldiering Sabatons	Str + Dex	Gear
 Solerai's Spear
 Solerai's Spite
-Solid Mask
-Sombre Gloves
-Sorcerous Tiara
+Solid Mask	Dex + Int	Gear
+Sombre Gloves	Int	Gear
+Sorcerous Tiara	Int	Gear
 Sorcery Ward
 Soul Core of Atmohua
 Soul Core of Azcapa
@@ -3855,161 +3926,166 @@ Soul Core of Vizoma
 Soul Core of Xopec
 Soul Core of Zalatl
 Soul Core of Zantipi
-Soul Crystal: {0}
-Soul Drain
-Soul Extraction
-Soul Offering
-Soulbreaker
-Soulrend
+Soul Crystal: {0}	Int
+Soul Drain	Dex
+Soul Extraction	Int
+Soul Offering	Int
+Soulbreaker	Int
+Soulrend	Int
 Sovereign Alloy
 Sovereign Iron
-Spar
-Spark
-Spear of Solaris
+Spar	Str
+Spark	Int
+Spear of Solaris	Dex
 Spear Stab
 Spear Throw
-Spearfield
+Spearfield	Dex
 Spectral Kris
-Spectral Staggershot
-Spectral Twinshot
-Spectral Volley
-Spectre: {0}
+Spectral Staggershot	Dex
+Spectral Twinshot	Dex
+Spectral Volley	Dex
+Spectre: {0}	Int
 Specularity Scroll
-Spell Cascade
-Spell Echo
-Spell Totem
-Spellslinger
+Spell Cascade	Int
+Spell Echo	Int
+Spell Totem	Str + Int
+Spellslinger	Int
 Spike Trap
-Spiked Buckler
+Spiked Bracers	Dex	Gear
+Spiked Buckler	Dex	Gear
 Spiked Club
 Spiked Spear
-Spined Bracers
-Spinning Inferno
+Spikeward Buckler	Dex	Gear
+Spined Bracers	Dex	Gear
+Spinning Inferno	Str
 Spiny Talisman
-Spiral Volley
-Spiral Wraps
-Spiraling Conspiracy
-Spired Greathelm
+Spiral Volley	Dex
+Spiral Wraps	Dex + Int	Gear
+Spiraling Conspiracy	Int
+Spired Greathelm	Str	Gear
 Spirit Vessel
-Spiritbone Crown
-Spirits of Solerai
+Spiritbone Crown	Str + Int	Gear
+Spirits of Solerai	Int
 Splinter of Chayula
 Splinter of Esh
 Splinter of Tul
 Splinter of Uul-Netol
 Splinter of Xoph
-Splinter Totem I
-Splinter Totem II
+Splinter Totem I	Str
+Splinter Totem II	Str
 Splintered Flail
-Splintered Tower Shield
-Splintering Ice
+Splintered Tower Shield	Str	Gear
+Splintering Ice	Int
 Splitting Greataxe
-Spreading Frost
+Spreading Frost	Int
 Spriggan Staff
 Sprinters Leg
-Stacked Sabatons
+Stacked Sabatons	Str + Dex	Gear
 Staff of the First Sin Eater
 Stag Idol
-Staggering Palm
-Staghorn Focus
+Staggering Palm	Dex + Int
+Staghorn Focus	Int	Gear
 Stalking Belt
-Stalking Bracers
+Stalking Bracers	Dex	Gear
 Stalking Spear
-Stampede
+Stampede	Str
 Standard Lockpick
 Standard Sharpening Stone
 Starborn Onslaught
 Starlit Ore
-Static Shocks
+Static Shocks	Int
 Staunching Charm
-Steadfast I
-Steadfast II
+Steadfast I	Str
+Steadfast II	Str
 Steel Bracers
 Steel Drill
-Steel Plate
+Steel Plate	Str	Gear
 Steelhead Spear
-Steelmail Gauntlets
+Steelmail Gauntlets	Str + Dex	Gear
 Steelpoint Quarterstaff
-Steelpoint Shoes
-Steeltoe Boots
+Steelpoint Shoes	Dex + Int	Gear
+Steeltoe Boots	Dex
 Stellar Amulet
 Stitched Bladder
-Stitched Gloves
+Stitched Gloves	Int	Gear
 Stoat Idol
-Stocky Mitts
-Stoic Crest Shield
+Stocky Mitts	Str	Gear
+Stoic Crest Shield	Str + Int	Gear
 Stoic Sceptre
-Stoicism I
-Stoicism II
-Stomping Ground
+Stoicism I	Str
+Stoicism II	Str
+Stomping Ground	Str
 Stone Charm
+Stone Cuirass	Str	Gear
 Stone Flail
 Stone Greatsword
-Stone Greaves
+Stone Greaves	Str	Gear
 Stone of Passage
 Stone Rune
-Stone Tower Shield
+Stone Targe	Str + Dex	Gear
+Stone Tower Shield	Str	Gear
 Storm Dagger
-Storm Lance
+Storm Lance	Dex
 Storm Rune
-Storm Wave
-Stormblast Bolts
-Stormcaller Arrow
-Stormchain
-Stormfire
+Storm Wave	Dex + Int
+Stormblast Bolts	Str + Dex
+Stormcaller Arrow	Dex
+Stormchain	Dex
+Stormfire	Int
 Stout Crossbow
-Stratified Targe
-Straw Sandals
-Streamlined Rounds
+Stratified Targe	Str + Dex	Gear
+Straw Sandals	Int	Gear
+Streamlined Rounds	Dex
 Strength Tattoo of Ngamahu
-Strider Vest
+Strider Vest	Dex	Gear
 Strife Pick
 Striking Quarterstaff
 Striking Spear
-Strong Hearted
+Strong Hearted	Int
 Strong Iron Net
 Strong Rope Net
 Strong Steel Net
+Studded Boots	Dex	Gear
 Studded Bracers
 Studded Greatclub
-Studded Sandals
-Studded Targe
-Studded Vest
-Stun I
-Stun II
-Stunforged
+Studded Sandals	Int	Gear
+Studded Targe	Str + Dex	Gear
+Studded Vest	Dex	Gear
+Stun I	Str
+Stun II	Str
+Stunforged	Str
 Sturdy Crossbow
 Sturdy Leg
 Stygian Peacock Feather
 Styrn's Anthem
 Styrn's Ferocity
 Styrn's Mountain
-Subjugation
-Suede Bracers
+Subjugation	Str
+Suede Bracers	Dex	Gear
 Sulphite Potion
 Sulphur Blowtorch
 Summon Companion
 Summon Infernal Hound
 Sun Artifact
 Sun Clan Relic
-Sunder
-Supercharged Slam
-Supercritical
+Sunder	Str
+Supercharged Slam	Str
+Supercritical	Int
 Supporting Fire
 Surefooted Leg
-Surprise Attack
+Surprise Attack	Dex
 Surveyor's Compass
-Swathed Cap
-Swift Affliction I
-Swift Affliction II
+Swathed Cap	Dex	Gear
+Swift Affliction I	Dex
+Swift Affliction II	Dex
 Swift Alloy
-Swift Bracers
+Swift Bracers	Dex	Gear
 Swift Spear
-Swiftstalker Coat
+Swiftstalker Coat	Dex	Gear
 Sword of the Inverse Relic
 Sword Slash
-Syzygy
-Tacati's Ire
+Syzygy	Str
+Tacati's Ire	Dex
 Tacati's Soul Core of Affliction
 Tailoring Orb
 Tainted Armourer's Scrap
@@ -4022,45 +4098,45 @@ Tainted Jeweller's Orb
 Tainted Mythic Orb
 Tainted Orb of Fusing
 Talon Claw
-Tame Beast
+Tame Beast	Dex
 Tangled Fossil
 Tangled Torso
 Tangmazu's Reliquary Key
 Tangmazu's Thurible
 Tapestry Relic
-Tasalian Focus
-Tasalian Greaves
-Tasalio's Rhythm
+Tasalian Focus	Int	Gear
+Tasalian Greaves	Str	Gear
+Tasalio's Rhythm	Dex
 Tattered Cloak
-Tattered Robe
+Tattered Robe	Int	Gear
 Tattoo of Hinekora
 Taut Crossbow
 Tawhoan Greatclub
-Tawhoan Tower Shield
-Tawhoa's Tending
-Tear
+Tawhoan Tower Shield	Str	Gear
+Tawhoa's Tending	Str
+Tear	Str
 Tearing Flail
 Tecrod's Gaze
-Tecrod's Revenge
-Tectonic Ground
-Tectonic Slams
+Tecrod's Revenge	Int
+Tectonic Ground	Str
+Tectonic Slams	Str
 Temper Weapon
-Tempered Mitts
+Tempered Mitts	Str	Gear
 Tempered Rune
 Tempering Orb
-Tempest Bell
-Tempest Flurry
+Tempest Bell	Dex + Int
+Tempest Flurry	Dex + Int
 Templar Uniforms
-Templar Vestments
+Templar Vestments	Str + Int	Gear
 Temple Door Idol
 Temple Maul
 Temple Spear
 Temple Tablet
 Temporal Blade
-Temporal Chains
+Temporal Chains	Int
 Temporal Rift
 Tenebrous Amulet
-Tenebrous Crown
+Tenebrous Crown	Str + Int	Gear
 Tenebrous Ring
 Tense Crossbow
 Tertiary Calamity Fragment
@@ -4068,11 +4144,11 @@ Test of Cunning Barya
 Test of Strength Barya
 Test of Time Barya
 Test of Will Barya
-Tethering Bands
+Tethering Bands	Str + Int	Gear
 Thane Girt's Rune of Wildness
 Thane Grannell's Rune of Mastery
 Thane Leld's Rune of Spring
-Thane Mail
+Thane Mail	Str + Dex	Gear
 Thane Myrk's Rune of Summer
 Thaumaturge's Incubator
 Thaumaturgic Flux (Level 1)
@@ -4129,21 +4205,21 @@ The Triskelion Reforged
 The Unbreakable
 The Vox Twins
 Theatre Disguise Kit
-Thornskin I
-Thornskin II
-Thrashing Vines
-Threaded Shoes
-Thrill of the Kill I
-Thrill of the Kill II
+Thornskin I	Str
+Thornskin II	Str
+Thrashing Vines	Str + Int
+Threaded Shoes	Dex + Int	Gear
+Thrill of the Kill I	Int
+Thrill of the Kill II	Int
 Thrud's Might
 Thunder Talisman
 Thundergod's Wrath
-Thunderous Leap
-Thunderstorm
+Thunderous Leap	Dex
+Thunderstorm	Str + Int
 Tibbs' Wealth
-Tideseer Mantle
+Tideseer Mantle	Str + Int	Gear
 Time Freeze
-Time of Need
+Time of Need	Str + Int
 Time Snap
 Timeless Eternal Emblem
 Timeless Eternal Empire Splinter
@@ -4162,8 +4238,8 @@ Time-Lost Incubator
 Time-Lost Ruby
 Time-Lost Sapphire
 Timeworn Reliquary Key
-Tireless
-Titan Mitts
+Tireless	Str
+Titan Mitts	Str	Gear
 Titanium Glennach Cairns Watchstone
 Titanium Haewark Hamlet Watchstone
 Titanium Lex Ejoris Watchstone
@@ -4172,40 +4248,42 @@ Titanium Lira Arthain Watchstone
 Titanium New Vastir Watchstone
 Titanium Tirn's End Watchstone
 Titanium Valdo's Rest Watchstone
-Tonal Focus
+Tonal Focus	Int	Gear
 Topaz Charm
 Topaz Ring
 Topotante's Soul Core of Dampening
 Torment Club
-Torment Jacket
+Torment Jacket	Dex + Int
 Torn Cloak
-Torn Gloves
+Torn Gloves	Int	Gear
 Torn Map Piece
-Tornado
-Tornado Shot
+Tornado	Str + Int
+Tornado Shot	Dex
 Torture Wand
 Totemic Greatclub
-Totemic Greaves
-Tournament Mail
-Toxic Domain
-Toxic Growth
+Totemic Greaves	Str	Gear
+Tournament Mail	Str + Dex	Gear
+Toxic Domain	Dex
+Toxic Growth	Dex
 Toxic Quiver
-Trail of Caltrops
+Trail of Caltrops	Dex
+Trailblazer Armour	Str + Dex	Gear
 Transcendent Alloy
 Transcendent Life Flask
 Transcendent Mana Flask
 Transmutation Shard
-Trapper Hood
+Trapper Hood	Dex	Gear
 Trarthan Cannon
 Trarthan Flashpowder
 Treasured Blade
-Tremors
+Treerunner Shoes	Dex + Int	Gear
+Tremors	Str
 Tribal Bow
-Tribal Mask
+Tribal Mask	Dex + Int	Gear
 Tribute to the Goddess
 Trickster's Shard
-Trimmed Greaves
-Trinity
+Trimmed Greaves	Str	Gear
+Trinity	Dex + Int
 Triskelion Cascade
 Tullina's Engagement Ring
 Tul's Avalanche
@@ -4215,29 +4293,29 @@ Tul's Charged Breachstone
 Tul's Enriched Breachstone
 Tul's Flawless Breachstone
 Tul's Pure Breachstone
-Tul's Stillness
-Tumult
+Tul's Stillness	Dex
+Tumult	Dex
 Tusked Hominid Skull
-Twig Circlet
-Twig Focus
+Twig Circlet	Int	Gear
+Twig Focus	Int	Gear
 Twilight Longsword
 Twilight Reliquary Key
-Twilight Tiara
+Twilight Tiara	Int	Gear
 Twin Flail
 Twisted Amulet
 Twisted Wand
-Twister
+Twister	Dex
 Two-Point Quiver
 Two-Stone Ring
 Tyrant Blade
 Tzamoto's Soul Core of Ferocity
-Uhtred's Augury
+Uhtred's Augury	Str
 Uhtred's Boon
 Uhtred's Constellation
 Uhtred's Crest of the Chalice
-Uhtred's Exodus
+Uhtred's Exodus	Str
 Uhtred's Logbook
-Uhtred's Omen
+Uhtred's Omen	Str
 Uhtred's Rite
 Uhtred's Saga
 Uhtred's Sidereus
@@ -4246,12 +4324,12 @@ Ultimate Life Flask
 Ultimate Mana Flask
 Ultimatum Aspect
 Ultra Greatsword
-Umbral Garb
-Unabating
+Umbral Garb	Dex + Int	Gear
+Unabating	Str
 Una's Lute
-Unbending
+Unbending	Int
 Unbound Avatar
-Unbreakable
+Unbreakable	Str
 Uncarved Gemstone
 Uncut Skill Gem
 Uncut Skill Gem (Level 1)
@@ -4298,11 +4376,11 @@ Uncut Support Gem (Level 2)
 Uncut Support Gem (Level 3)
 Uncut Support Gem (Level 4)
 Uncut Support Gem (Level 5)
-Undermine
+Undermine	Str
 Undying Hide
-Unearth
-Unerring Power
-Unleash
+Unearth	Int
+Unerring Power	Dex
+Unleash	Int or None
 Unrelenting Timeless Eternal Emblem
 Unrelenting Timeless Karui Emblem
 Unrelenting Timeless Maraketh Emblem
@@ -4310,30 +4388,30 @@ Unrelenting Timeless Templar Emblem
 Unrelenting Timeless Vaal Emblem
 Unset Ring
 Unshaping Orb
-Unstable Ground
-Unsteady Tempo
-Untether
-Untouchable
-Unyielding
-Upheaval
-Upwelling I
-Upwelling II
-Urgent Totems I
-Urgent Totems II
-Urgent Totems III
+Unstable Ground	Str
+Unsteady Tempo	Str
+Untether	Int
+Untouchable	Dex
+Unyielding	Str
+Upheaval	Str
+Upwelling I	Int
+Upwelling II	Int
+Urgent Totems I	Str
+Urgent Totems II	Str
+Urgent Totems III	Str
 Urn of Farud
 Urn of the Original Ashes
 Urn Relic
 Urn Trap
 Uromoti's Soul Core of Attenuation
-Uruk's Smelting
+Uruk's Smelting	Str
 Utility Belt
-Utility Wraps
-Utzaal Cuirass
+Utility Wraps	Dex + Int	Gear
+Utzaal Cuirass	Str	Gear
 Uul-Netol's Breachstone
 Uul-Netol's Catalyst
 Uul-Netol's Charged Breachstone
-Uul-Netol's Embrace
+Uul-Netol's Embrace	Str
 Uul-Netol's Enriched Breachstone
 Uul-Netol's Flawless Breachstone
 Uul-Netol's Pure Breachstone
@@ -4341,43 +4419,43 @@ Vaal Arcanist's Infuser
 Vaal Armourer's Infuser
 Vaal Blacksmith's Infuser
 Vaal Catalysing Infuser
-Vaal Crest Shield
-Vaal Cuirass
+Vaal Crest Shield	Str + Int	Gear
+Vaal Cuirass	Str	Gear
 Vaal Cultivation Orb
-Vaal Gloves
-Vaal Greaves
-Vaal Mitts
+Vaal Gloves	Int	Gear
+Vaal Greaves	Str	Gear
+Vaal Mitts	Str	Gear
 Vaal Orb
 Vaal Reliquary Key
 Vaal Scouting Report
 Vaal Siphoner
-Vaal Tower Shield
-Vaal Wraps
-Vagabond Armour
+Vaal Tower Shield	Str	Gear
+Vaal Wraps	Dex + Int	Gear
+Vagabond Armour	Str + Dex	Gear
 Vagrant's Brew
 Valako's Charge
 Vampiric Blade
 Vampiric Longsword
 Vampiric Sword
-Vampirism
-Vanguard I
-Vanguard II
+Vampirism	Dex
+Vanguard I	Str
+Vanguard II	Str
 Vanquisher's Book of Knowledge I
 Vanquisher's Book of Knowledge II
 Vanquisher's Book of Knowledge III
 Vanquisher's Book of Knowledge IV
 Vanquisher's Book of Knowledge V
-Varashta's Blessing
+Varashta's Blessing	Int
 Varnished Crossbow
 Vase Relic
 Vault Key
-Vaulting Impact
-Veiled Mask
-Velour Shoes
-Velvet Cap
-Venerable Defender
+Vaulting Impact	Dex + Int
+Veiled Mask	Dex + Int	Gear
+Velour Shoes	Dex + Int	Gear
+Velvet Cap	Dex	Gear
+Venerable Defender	Str + Dex	Gear
 Venerable Starlit Ore
-Venerated Mantle
+Venerated Mantle	Str + Int	Gear
 Vengeful Contract
 Venom Draught of Clarity
 Venom Draught of Stone
@@ -4385,7 +4463,7 @@ Venom Draught of the Lost
 Venom Draught of the Marshes
 Venom Draught of the Sky
 Venom Draught of the Veil
-Verglas
+Verglas	Int
 Veridical Chain
 Veridical Starlit Ore
 Verisium
@@ -4394,10 +4472,10 @@ Verisium Manifestations
 Verisium Sentry
 Verisium Spikes
 Veritania's Crest
-Vermeil Circlet
+Vermeil Circlet	Int	Gear
 Vermilion Gold
 Versatile Keyring
-Veteran Sabatons
+Veteran Sabatons	Str + Dex	Gear
 Vial of Awakening
 Vial of Consequence
 Vial of Dominance
@@ -4412,67 +4490,67 @@ Vicious Talisman
 Victorious Fate
 Vigilante Contract
 Vile Greataxe
-Vile Robe
-Vilenta's Propulsion
-Vine Arrow
-Viper Cap
-Viper Strike
-Viper's Bite
+Vile Robe	Int	Gear
+Vilenta's Propulsion	Int
+Vine Arrow	Dex
+Viper Cap	Dex	Gear
+Viper Strike	Dex + Int
+Viper's Bite	Dex + Int
 Viridian Watchstone
 Viridi's Finger
-Viridi's Lead
+Viridi's Lead	Dex
 Virtuous Barrier
 Viscera Cauldron
 Visceral Quiver
 Visceral Reliquary Key
-Visored Helm
+Visored Helm	Str + Dex	Gear
 Vitalic Ring
-Vitality I
-Vitality II
+Vitality I	Str
+Vitality II	Str
 Vivid Crystallised Lifeforce
 Vivid Stampede
 Void Flux
 Void Illusion
 Voidborn Reliquary Key
 Volant Quiver
-Volatile Dead
-Volatile Power
-Volatile Shades
+Volatile Dead	Int
+Volatile Power	Int
+Volatile Shades	Int
 Volatile Wand
-Volatility
-Volcanic Eruption
-Volcanic Fissure
-Volcano
+Volatility	Int
+Volcanic Eruption	Str
+Volcanic Fissure	Str
+Volcano	Str + Int
 Volkuur's Key
-Volt
+Volt	Dex
 Voltaic Barrier
-Voltaic Grenade
-Voltaic Mark
+Voltaic Grenade	Str + Dex
+Voltaic Mark	Dex
 Voltaic Staff
 Voltaic Trap
 Voltaxic Flashpowder
 Voltfang Talisman
-Voodoo Focus
+Voodoo Focus	Int	Gear
 Vorana's Boon
 Vorana's Carnage
 Vorana's Crest of the Scythe
 Vorana's Logbook
 Vorana's Saga
 Vorana's Siege
-Votive Raiment
+Votive Raiment	Int	Gear
 Vruun's Aftermath
-Vruun's Inevitability
-Vulnerability
-Walking Calamity
-Wanderer Armour
-Wanderer Shoes
-War Banner
+Vruun's Inevitability	Str
+Vulnerability	Int
+Walking Calamity	Str + Int
+Wanderer Armour	Str + Dex	Gear
+Wanderer Shoes	Dex + Int	Gear
+War Banner	Str + Dex
 War Spear
-War Wraps
+War Wraps	Dex + Int	Gear
 Warbow
 Ward Rune
 Wardbound Minions
-Warded Helm
+Warded Helm	Str + Dex	Gear
 Warden Bow
 Warden's Ledger
 Warding Quarterstaff
@@ -4494,19 +4572,19 @@ Warding Rune of Salvaging
 Warding Rune of Stability
 Warding Rune of Symbiosis
 Warding Starlit Ore
-Warlock Leggings
-Warlord Cuirass
+Warlock Leggings	Str + Int	Gear
+Warlord Cuirass	Str	Gear
 Warlord's Exalted Orb
-Warm Blooded
+Warm Blooded	Dex
 Warmonger Bow
-Warmonger Greathelm
+Warmonger Greathelm	Str	Gear
 Warpick
-Warrior Greathelm
-Wasting Hex
-Wave of Frost
-Waxed Jacket
-Wayfarer Jacket
-Wayfarer Shoes
+Warrior Greathelm	Str	Gear
+Wasting Hex	Int
+Wave of Frost	Dex + Int
+Waxed Jacket	Dex + Int	Gear
+Wayfarer Jacket	Dex + Int	Gear
+Wayfarer Shoes	Dex + Int	Gear
 Waystone (Tier 1)
 Waystone (Tier 10)
 Waystone (Tier 11)
@@ -4523,35 +4601,35 @@ Waystone (Tier 6)
 Waystone (Tier 7)
 Waystone (Tier 8)
 Waystone (Tier 9)
-Wayward Crest Shield
+Wayward Crest Shield	Str + Int	Gear
 Weathered Crisis Fragment
-Weaver Leggings
-Weaver's Trap
-Whirling Assault
-Whirling Blades
-Whirling Slash
-Whirlwind Lance
+Weaver Leggings	Str + Int	Gear
+Weaver's Trap	Dex + Int
+Whirling Assault	Dex + Int
+Whirling Blades	Dex + Int
+Whirling Slash	Dex
+Whirlwind Lance	Dex
 Whispering Incubator
-Whispers of the Damned
+Whispers of the Damned	Dex + Int
 Whisper-woven Cloak
-Whorl Focus
-Wicker Tiara
+Whorl Focus	Int	Gear
+Wicker Tiara	Int	Gear
 Wide Belt
 Wild Crystallised Lifeforce
 Wild Protector
-Wildfire
-Wildshards I
-Wildshards II
+Wildfire	Int
+Wildshards I	Int
+Wildshards II	Int
 Wildwood Talisman
 Wildwood's Gifts
-Wind Blades
-Wind Blast
-Wind Dancer
-Wind Serpent's Fury
-Wind Wave
-Window of Opportunity I
-Window of Opportunity II
-Wing Blast
+Wind Blades	Dex
+Wind Blast	Dex + Int
+Wind Dancer	Dex
+Wind Serpent's Fury	Dex
+Wind Wave	Dex
+Window of Opportunity I	Dex
+Window of Opportunity II	Dex
+Wing Blast	Str + Int
 Wingbeat Talisman
 Winged Abyss Scarab
 Winged Ambush Scarab
@@ -4571,31 +4649,32 @@ Winged Sole
 Winged Spear
 Winged Sulphite Scarab
 Winged Torment Scarab
-Wither
+Wither	Int
 Withered Wand
-Withering Presence
-Withering Touch
+Withering Presence	Int or None
+Withering Touch	Int
 Wolf Idol
-Wolf Pack
+Wolf Pack	Str + Int
 Wolfbone Claw
-Wolfskin Mantle
-Wooden Buckler
+Wolfskin Mantle	Str + Int	Gear
+Wooden Buckler	Dex	Gear
 Wooden Club
-Wool Cap
-Worldcutter
-Woven Cap
-Woven Focus
+Wool Cap	Dex	Gear
+Worldcutter	Str + Dex
+Woven Cap	Dex	Gear
+Woven Focus	Int	Gear
+Wrapped Cap	Dex	Gear
 Wrapped Gift
-Wrapped Greathelm
+Wrapped Greathelm	Str	Gear
 Wrapped Quarterstaff
-Wrapped Sandals
+Wrapped Sandals	Int	Gear
 Wrath Sceptre
-Wreath Focus
+Wreath Focus	Int	Gear
 Writhing Invitation
 Wyrm Quarterstaff
-Wyrmscale Coat
+Wyrmscale Coat	Dex	Gear
 Xesht's Reliquary Key
-Xibaqua's Rending
+Xibaqua's Rending	Int
 Xipocado's Soul Core of Dominion
 Xopec's Soul Core of Power
 Xoph's Breachstone
@@ -4604,24 +4683,25 @@ Xoph's Charged Breachstone
 Xoph's Enriched Breachstone
 Xoph's Flawless Breachstone
 Xoph's Pure Breachstone
-Xoph's Pyre
+Xoph's Pyre	Str
 Yaomac's Orb of Sacrifice
 Yoon's Barya
 Yriel's Key
 Yugul's Orb of Sacrifice
 Zalatl's Soul Core of Insulation
-Zarokh's Refrain
+Zarokh's Refrain	Int
 Zarokh's Reliquary Key
 Zarokh's Reliquary Key: Against the Darkness
 Zarokh's Reliquary Key: Blessed Bonds
 Zarokh's Reliquary Key: Sandstorm Visage
 Zarokh's Reliquary Key: Sekhema's Resolve
 Zarokh's Reliquary Key: Temporalis
-Zarokh's Revolt
+Zarokh's Revolt	Int
 Zealot Bow
-Zealot Crown
+Zealot Crown	Str + Int	Gear
+Zealot Gauntlets	Str + Dex	Gear
 Zealot Greathammer
-Zenith I
-Zenith II
-Zenith Vestments
-Zerphi's Infamy
+Zenith I	Int
+Zenith II	Int
+Zenith Vestments	Str + Int	Gear
+Zerphi's Infamy	Str

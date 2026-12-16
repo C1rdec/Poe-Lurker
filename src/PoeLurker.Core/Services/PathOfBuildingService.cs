@@ -32,6 +32,9 @@ public class PathOfBuildingService : HttpServiceBase
         @"^[ \t]*active_builds[ \t]*=[ \t]*(?<builds>[^\r\n]*)",
         RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+    private static readonly (string Field, string Attribute)[] TravelNodeAttributes =
+        [("strNodes", "Str"), ("dexNodes", "Dex"), ("intNodes", "Int")];
+
     private readonly object _initializeLock = new();
     private Task _initializeTask;
     private List<Gem> _knownGems = [];
@@ -264,6 +267,7 @@ public class PathOfBuildingService : HttpServiceBase
                     Version = element?.Attribute("treeVersion")?.Value.Replace('_', '.'),
                     Title = element?.Attribute("title")?.Value,
                     RequiredLevel = EstimateRequiredLevel(element),
+                    DominantTravelAttribute = build.IsPoe2 ? GetDominantTravelAttribute(element) : null,
                 };
 
                 build.SkillTrees.Add(information);
@@ -352,6 +356,34 @@ public class PathOfBuildingService : HttpServiceBase
         }
 
         return Convert.ToBase64String(output.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+    }
+
+    private static string GetDominantTravelAttribute(XElement spec)
+    {
+        var overrides = spec.Element("Overrides")?.Element("AttributeOverride");
+        var nodes = spec.Attribute("nodes")?.Value;
+        if (overrides == null || string.IsNullOrWhiteSpace(nodes))
+        {
+            return null;
+        }
+
+        const StringSplitOptions nodeListOptions = StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries;
+        var allocatedNodes = nodes.Split(',', nodeListOptions).ToHashSet(StringComparer.Ordinal);
+        var selectedAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (field, attribute) in TravelNodeAttributes)
+        {
+            foreach (var node in overrides.Attribute(field)?.Value.Split(',', nodeListOptions) ?? [])
+            {
+                if (allocatedNodes.Contains(node))
+                {
+                    selectedAttributes[node] = attribute;
+                }
+            }
+        }
+
+        return selectedAttributes.Count == 0
+            ? null
+            : TravelNodeAttributes.OrderByDescending(choice => selectedAttributes.Values.Count(attribute => attribute == choice.Attribute)).First().Attribute;
     }
 
     private static int EstimateRequiredLevel(XElement spec)

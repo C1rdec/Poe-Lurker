@@ -49,6 +49,8 @@ public sealed class Player
     /// </summary>
     public string AdditionalFilter { get; set; }
 
+    public bool HighlightBuildAttribute { get; set; }
+
     /// <summary>
     /// Gets or sets the ignored map mods.
     /// </summary>

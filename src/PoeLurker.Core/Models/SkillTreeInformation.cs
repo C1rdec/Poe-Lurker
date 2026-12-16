@@ -37,6 +37,11 @@ public class SkillTreeInformation
     public int RequiredLevel { get; set; }
 
     /// <summary>
+    /// Gets the most common attribute among allocated PoE 2 travel nodes with a saved choice.
+    /// </summary>
+    public string DominantTravelAttribute { get; internal set; }
+
+    /// <summary>
     /// Gets the display name.
     /// </summary>
     /// <returns>The display name.</returns>
