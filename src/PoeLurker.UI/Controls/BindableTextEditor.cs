@@ -29,6 +29,7 @@ public class BindableTextEditor : TextEditor
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 4;
         TextArea.TextView.ElementGenerators.Add(new ColorSwatchGenerator());
+        TextArea.LeftMargins.Insert(0, new FilterBlockDeleteMargin(this));
         TextArea.TextEntered += OnTextEntered;
         TextArea.PreviewKeyDown += OnPreviewKeyDown;
         IsVisibleChanged += OnIsVisibleChanged;
@@ -120,15 +121,12 @@ public class BindableTextEditor : TextEditor
     }
 
     private static bool IsBlockRoot(string text)
-    {
-        var trimmed = text.Trim();
-        var end = trimmed.IndexOf('#');
-        if (end >= 0)
-        {
-            trimmed = trimmed.Substring(0, end).Trim();
-        }
+        => GetFilterStatement(text) is "Show" or "Hide" or "Minimal";
 
-        return trimmed is "Show" or "Hide" or "Minimal";
+    internal static string GetFilterStatement(string text)
+    {
+        var comment = text.IndexOf('#');
+        return (comment >= 0 ? text[..comment] : text).Trim();
     }
 
     private void OnTextEntered(object sender, TextCompositionEventArgs e)
