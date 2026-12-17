@@ -27,11 +27,6 @@ namespace PoeLurker.UI.Views
             Dispatcher.InvokeAsync(() => ItemClassSearchBox.Focus(), DispatcherPriority.Input);
         }
 
-        private void OnAddShowBlockClick(object sender, System.Windows.RoutedEventArgs e)
-        {
-            AdditionalFilterEditor.AppendShowBlock();
-        }
-
         private void OnClearAdditionalFilterClick(object sender, System.Windows.RoutedEventArgs e)
         {
             AdditionalFilterEditor.ClearContent();

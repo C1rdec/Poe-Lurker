@@ -1,15 +1,25 @@
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using ICSharpCode.AvalonEdit;
 using ICSharpCode.AvalonEdit.CodeCompletion;
+using ICSharpCode.AvalonEdit.Document;
+using ICSharpCode.AvalonEdit.Editing;
 using PoeLurker.Core.Services;
 
 namespace PoeLurker.UI.Controls;
 
 public class BindableTextEditor : TextEditor
 {
+    private const string DefaultBlockCondition = "BaseType";
+    private const string DefaultBlockValue = "Divine Orb";
+    private static readonly Regex FilterStatementFields = new(
+        @"^\s*(?<left>\w+)(?:\s*(?<separator>==|!=|<=|>=|[=<>])\s*|(?<separator>\s+))(?:""(?<value>[^""]*)""|(?<value>[^#!<=>\s""]+))",
+        RegexOptions.Compiled);
+
     public static readonly DependencyProperty BoundTextProperty = DependencyProperty.Register(
         nameof(BoundText),
         typeof(string),
@@ -23,16 +33,45 @@ public class BindableTextEditor : TextEditor
         new PropertyMetadata(null));
 
     private CompletionWindow _completionWindow;
+    private FilterBlockActionMargin _blockActionMargin;
+
+    static BindableTextEditor()
+    {
+        ShowLineNumbersProperty.OverrideMetadata(typeof(BindableTextEditor),
+            new FrameworkPropertyMetadata(false, OnShowLineNumbersChanged));
+    }
 
     public BindableTextEditor()
     {
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 4;
+        Options.AllowScrollBelowDocument = true;
         TextArea.TextView.ElementGenerators.Add(new ColorSwatchGenerator());
-        TextArea.LeftMargins.Insert(0, new FilterBlockDeleteMargin(this));
         TextArea.TextEntered += OnTextEntered;
-        TextArea.PreviewKeyDown += OnPreviewKeyDown;
+        PreviewKeyDown += OnPreviewKeyDown;
         IsVisibleChanged += OnIsVisibleChanged;
+    }
+
+    private static void OnShowLineNumbersChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is not true)
+        {
+            return;
+        }
+
+        var editor = (BindableTextEditor)sender;
+        var margins = editor.TextArea.LeftMargins;
+        for (var index = 0; index < margins.Count; index++)
+        {
+            if (margins[index] is LineNumberMargin)
+            {
+                editor._blockActionMargin ??= new FilterBlockActionMargin(editor);
+                editor._blockActionMargin.SetBinding(Control.ForegroundProperty,
+                    new Binding(nameof(LineNumbersForeground)) { Source = editor });
+                margins[index] = editor._blockActionMargin;
+                break;
+            }
+        }
     }
 
     private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -100,24 +139,33 @@ public class BindableTextEditor : TextEditor
         Keyboard.Focus(TextArea);
     }
 
-    public void AppendShowBlock()
+    internal void AppendShowBlockAtEnd()
     {
-        var text = Document.Text;
-        var hasContent = text.Trim().Length > 0;
-        var suffix = hasContent ? "\n\n" : string.Empty;
+        var lastContent = GetLastContentLine();
+        var offset = lastContent?.EndOffset ?? 0;
+        var newLine = TextUtilities.GetNewLineFromDocument(Document, lastContent?.LineNumber ?? 1);
+        var prefix = lastContent != null ? newLine + newLine : string.Empty;
         var indent = new string(' ', Options.IndentationSize);
-        const string baseType = "Divine Orb";
-        var block = "Show\n"
-            + indent + "BaseType == \"" + baseType + "\"\n"
-            + indent + "SetFontSize 45\n"
-            + indent + $"SetBorderColor {FilterText.DefaultShowBorderColor}"
-            + suffix;
-        var leadingLength = text.Length - text.TrimStart().Length;
-        Document.Replace(0, leadingLength, block);
+        var header = prefix + "Show" + newLine + indent;
+        var block = header + $"{DefaultBlockCondition} == \"{DefaultBlockValue}\"" + newLine
+            + indent + "SetFontSize 45" + newLine
+            + indent + $"SetBorderColor {FilterText.DefaultShowBorderColor}";
+        Document.Replace(offset, Document.TextLength - offset, block);
         TextArea.Focus();
         Keyboard.Focus(TextArea);
-        Select(block.IndexOf(baseType, StringComparison.Ordinal), baseType.Length);
-        ScrollToHome();
+        Select(offset + header.Length, DefaultBlockCondition.Length);
+        TextArea.Caret.BringCaretToView();
+    }
+
+    internal DocumentLine GetLastContentLine()
+    {
+        var line = Document.GetLineByNumber(Document.LineCount);
+        while (line != null && string.IsNullOrWhiteSpace(Document.GetText(line)))
+        {
+            line = line.PreviousLine;
+        }
+
+        return line;
     }
 
     private static bool IsBlockRoot(string text)
@@ -154,11 +202,59 @@ public class BindableTextEditor : TextEditor
 
     private void OnPreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.Tab && Keyboard.Modifiers == ModifierKeys.None && _completionWindow == null && SelectNextFilterField())
+        {
+            e.Handled = true;
+            return;
+        }
+
         if (e.Key == Key.Space && Keyboard.Modifiers == ModifierKeys.Control)
         {
             e.Handled = true;
             ShowCompletion(true);
         }
+    }
+
+    private bool SelectNextFilterField()
+    {
+        if (Document == null || TextArea.Selection.IsMultiline)
+        {
+            return false;
+        }
+
+        var line = Document.GetLineByOffset(CaretOffset);
+        var fields = FilterStatementFields.Match(Document.GetText(line));
+        if (!fields.Success)
+        {
+            return false;
+        }
+
+        var separator = fields.Groups["separator"];
+        var column = CaretOffset - line.Offset;
+        if (column <= separator.Index)
+        {
+            var value = fields.Groups["value"];
+            Select(line.Offset + value.Index, value.Length);
+            return true;
+        }
+
+        if (column < separator.Index + separator.Length)
+        {
+            return false;
+        }
+
+        for (var next = line.NextLine; next != null; next = next.NextLine)
+        {
+            var left = FilterStatementFields.Match(Document.GetText(next)).Groups["left"];
+            if (left.Length > 0)
+            {
+                Select(next.Offset + left.Index, left.Length);
+                TextArea.Caret.BringCaretToView();
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void ApplyCompletionTheme(CompletionWindow window)
@@ -258,7 +354,7 @@ public class BindableTextEditor : TextEditor
             return;
         }
 
-        _completionWindow = new CompletionWindow(TextArea)
+        var window = new CompletionWindow(TextArea)
         {
             StartOffset = CaretOffset - prefixLength,
             CloseWhenCaretAtBeginning = prefixLength > 0,
@@ -266,16 +362,17 @@ public class BindableTextEditor : TextEditor
 
         foreach (var item in items)
         {
-            _completionWindow.CompletionList.CompletionData.Add(item);
+            window.CompletionList.CompletionData.Add(item);
         }
 
-        ApplyCompletionTheme(_completionWindow);
+        _completionWindow = window;
+        ApplyCompletionTheme(window);
 
-        _completionWindow.Closed += (_, _) => _completionWindow = null;
-        _completionWindow.Show();
+        window.Closed += (_, _) => _completionWindow = null;
+        window.Show();
         if (prefixLength > 0)
         {
-            _completionWindow.CompletionList.SelectItem(Document.GetText(CaretOffset - prefixLength, prefixLength));
+            window.CompletionList.SelectItem(Document.GetText(CaretOffset - prefixLength, prefixLength));
         }
     }
 }

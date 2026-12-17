@@ -662,19 +662,6 @@
                                    Text="Advanced" />
                     </StackPanel>
 
-                    <Button Grid.Row="0"
-                            Width="24"
-                            Height="24"
-                            Padding="0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            Click="OnAddShowBlockClick"
-                            Content="+"
-                            FontSize="20"
-                            Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
-                            Style="{StaticResource BuildOverlay.IconButton}"
-                            ToolTip="Add a new Show block to the additional filter" />
-
                     <StackPanel Grid.Row="1" Margin="2,0,0,8">
                         <DockPanel>
                             <Controls:ToggleSwitch DockPanel.Dock="Right"
