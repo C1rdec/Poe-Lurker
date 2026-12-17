@@ -12,29 +12,30 @@ internal static class ItemBaseTypes
     internal static IReadOnlyList<BaseType> All => BaseTypes.Value;
     internal static IReadOnlyList<string> AttributeItemClasses => ItemClasses.Value;
 
-    internal static string GetBuildRule(SkillTreeInformation tree, string itemClass)
+    internal static string GetBuildRule(Build build, string itemClass)
     {
-        if (tree?.DominantTravelAttribute is not { } attribute)
+        if (build?.DominantAttribute == null)
         {
             return null;
         }
 
-        if (itemClass == null)
+        var preferredAttributes = build.PreferredAttributes;
+        var candidates = All.Where(item => item.ItemClass != null && (itemClass == null || item.ItemClass == itemClass));
+        var matches = candidates.Where(item => GetAttributeOptions(item).Any(attributes =>
+            attributes.Length == preferredAttributes.Count && attributes.All(preferredAttributes.Contains)));
+        var names = QuoteNames(matches);
+        if (names.Length == 0)
         {
-            var names = QuoteNames(All.Where(item => item.ItemClass != null && item.Category == attribute));
-            return names.Length == 0 ? null : $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    SetBorderColor 80 235 210";
+            return null;
         }
 
-        var bestMatches = All.Where(item => item.ItemClass == itemClass)
-            .GroupBy(item => item.Category.Split(" or ")
-                .Select(requirement => requirement.Split(" + "))
-                .Max(attributes => (double)attributes.Count(tree.TravelAttributes.Contains) / attributes.Length))
-            .Where(group => group.Key > 0)
-            .MaxBy(group => group.Key);
-        return bestMatches == null
-            ? null
-            : $"Show\n    Class == \"{itemClass}\"\n    BaseType == {QuoteNames(bestMatches)}\n    Rarity >= Magic\n    SetBorderColor {FilterText.DefaultShowBorderColor}";
+        return itemClass == null
+            ? $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    SetBorderColor 80 235 210"
+            : $"Show\n    Class == \"{itemClass}\"\n    BaseType == {names}\n    Rarity >= Magic\n    SetBorderColor {FilterText.DefaultShowBorderColor}";
     }
+
+    private static IEnumerable<string[]> GetAttributeOptions(BaseType item) => item.Category.Split(" or ")
+        .Select(requirement => requirement.Split(" + "));
 
     private static string QuoteNames(IEnumerable<BaseType> items) => string.Join(' ', items.Select(item => $"\"{item.Name}\""));
 

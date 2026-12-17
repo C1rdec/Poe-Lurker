@@ -43,7 +43,7 @@ public class ItemFilterService
     private string _pendingAdditionalFilter;
     private bool _pendingHighlightBuildAttribute;
     private string _pendingBuildAttributeItemClass;
-    private SkillTreeInformation _buildAttributeTree;
+    private Build _build;
     private FilterSelection _lastSavedFilter;
     public Func<string, Task> ApplyInGameAsync { get; set; }
     internal event EventHandler BuildAttributeFilterChanged;
@@ -198,7 +198,7 @@ public class ItemFilterService
     }
 
     internal string BuildAttributeRule => HighlightBuildAttribute
-        ? ItemBaseTypes.GetBuildRule(_buildAttributeTree, BuildAttributeItemClass)
+        ? ItemBaseTypes.GetBuildRule(_build, BuildAttributeItemClass)
         : null;
 
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
@@ -206,7 +206,7 @@ public class ItemFilterService
 
     internal void SetBuild(Build build)
     {
-        _buildAttributeTree = build?.SelectedSkillTree;
+        _build = build;
         BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
 

@@ -32,9 +32,6 @@ public class PathOfBuildingService : HttpServiceBase
         @"^[ \t]*active_builds[ \t]*=[ \t]*(?<builds>[^\r\n]*)",
         RegexOptions.Multiline | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    private static readonly (string Field, string Attribute)[] TravelNodeAttributes =
-        [("strNodes", "Str"), ("dexNodes", "Dex"), ("intNodes", "Int")];
-
     private readonly object _initializeLock = new();
     private Task _initializeTask;
     private List<Gem> _knownGems = [];
@@ -200,6 +197,17 @@ public class PathOfBuildingService : HttpServiceBase
         var buildElement = document.Root.Element("Build");
         if (buildElement != null)
         {
+            if (build.IsPoe2)
+            {
+                var stats = buildElement.Elements("PlayerStat").ToList();
+                if (TryGetAttributeTotal(stats, "Str", out var strength)
+                    && TryGetAttributeTotal(stats, "Dex", out var dexterity)
+                    && TryGetAttributeTotal(stats, "Int", out var intelligence))
+                {
+                    build.AttributeTotals = (strength, dexterity, intelligence);
+                }
+            }
+
             double totalDps = 0;
             double totalDotDps = 0;
 
@@ -267,7 +275,6 @@ public class PathOfBuildingService : HttpServiceBase
                     Version = element?.Attribute("treeVersion")?.Value.Replace('_', '.'),
                     Title = element?.Attribute("title")?.Value,
                     RequiredLevel = EstimateRequiredLevel(element),
-                    TravelAttributes = build.IsPoe2 ? GetTravelAttributes(element) : [],
                 };
 
                 build.SkillTrees.Add(information);
@@ -358,35 +365,10 @@ public class PathOfBuildingService : HttpServiceBase
         return Convert.ToBase64String(output.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_');
     }
 
-    private static string[] GetTravelAttributes(XElement spec)
+    private static bool TryGetAttributeTotal(List<XElement> stats, string name, out int total)
     {
-        var overrides = spec.Element("Overrides")?.Element("AttributeOverride");
-        var nodes = spec.Attribute("nodes")?.Value;
-        if (overrides == null || string.IsNullOrWhiteSpace(nodes))
-        {
-            return [];
-        }
-
-        const StringSplitOptions nodeListOptions = StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries;
-        var allocatedNodes = nodes.Split(',', nodeListOptions).ToHashSet(StringComparer.Ordinal);
-        var selectedAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var (field, attribute) in TravelNodeAttributes)
-        {
-            foreach (var node in overrides.Attribute(field)?.Value.Split(',', nodeListOptions) ?? [])
-            {
-                if (allocatedNodes.Contains(node))
-                {
-                    selectedAttributes[node] = attribute;
-                }
-            }
-        }
-
-        var counts = selectedAttributes.Values.GroupBy(attribute => attribute)
-            .ToDictionary(group => group.Key, group => group.Count());
-        return TravelNodeAttributes.Select(choice => choice.Attribute)
-            .Where(counts.ContainsKey)
-            .OrderByDescending(attribute => counts[attribute])
-            .ToArray();
+        var stat = stats.FirstOrDefault(element => (string)element.Attribute("stat") == name);
+        return int.TryParse((string)stat?.Attribute("value"), out total) && total >= 0;
     }
 
     private static int EstimateRequiredLevel(XElement spec)

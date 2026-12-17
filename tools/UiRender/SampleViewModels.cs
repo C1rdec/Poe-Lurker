@@ -383,6 +383,14 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
         }
     }
 
+    public string BuildAttributeClass { get; set; } = "INT + DEX";
+
+    public bool HasHybridAttributeClass { get; set; } = true;
+
+    public Color PrimaryAttributeColor { get; set; } = Color.FromRgb(105, 169, 238);
+
+    public Color SecondaryAttributeColor { get; set; } = Color.FromRgb(125, 187, 103);
+
     public string[] MatchingAttributeItemClasses { get; set; } = ["All classes", "Body Armours", "Boots", "Helmets"];
 
     public string ItemClassSearchText { get; set; } = string.Empty;

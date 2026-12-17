@@ -9,6 +9,7 @@ namespace PoeLurker.UI.ViewModels;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Media;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.UI.Controls;
@@ -118,18 +119,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             Build.SelectedSkillTree = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(nameof(IsDefaultSkillTreeSelected));
-            var previousRule = _itemFilterService.BuildAttributeRule;
-            _itemFilterService.SetBuild(Build);
-            if (!string.Equals(previousRule, _itemFilterService.BuildAttributeRule, StringComparison.Ordinal))
-            {
-                NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-                NotifyOfPropertyChange(nameof(CanSaveFilter));
-                if (ItemFilterEnabled)
-                {
-                    _ = ApplyFilter();
-                }
-            }
-
             _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
         }
     }
@@ -464,6 +453,24 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             ApplyBuildAttributeFilter();
         }
     }
+
+    public string BuildAttributeClass => Build == null
+        ? string.Empty
+        : string.Join(" + ", Build.PreferredAttributes).ToUpperInvariant();
+
+    public bool HasHybridAttributeClass => Build?.PreferredAttributes.Count == 2;
+
+    public Color PrimaryAttributeColor => GetAttributeColor(Build?.DominantAttribute);
+
+    public Color SecondaryAttributeColor => GetAttributeColor(Build?.PreferredAttributes.LastOrDefault());
+
+    private static Color GetAttributeColor(string attribute) => attribute switch
+    {
+        "Str" => Color.FromRgb(228, 102, 98),
+        "Dex" => Color.FromRgb(125, 187, 103),
+        "Int" => Color.FromRgb(105, 169, 238),
+        _ => Colors.Transparent,
+    };
 
     public IEnumerable<string> MatchingAttributeItemClasses
     {

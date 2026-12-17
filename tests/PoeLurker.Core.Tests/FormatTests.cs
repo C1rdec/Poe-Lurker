@@ -68,58 +68,52 @@ public class FormatTests
     }
 
     [Theory]
-    [InlineData("PathOfBuilding2", "1,2,3,4,5", "1,8,9", "2, 3, 3", "4", "Dex Str Int")]
-    [InlineData("PathOfBuilding2", "1,2,3", "1", "2", "3", "Str Dex Int")]
-    [InlineData("PathOfBuilding2", "4,5", "1", "2", "3", null)]
-    [InlineData("PathOfBuilding", "1,2,3", "1", "2,3", "", null)]
-    public void CountsAllocatedTravelNodeChoices(string root, string nodes, string str, string dex, string intelligence, string expected)
+    [InlineData("57", "154", "119", "Dex Int")]
+    [InlineData("100", "75", "15", "Str Dex")]
+    [InlineData("100", "74", "15", "Str")]
+    [InlineData("75", "90", "100", "Int Dex")]
+    [InlineData("75", "75", "100", "Int Str")]
+    [InlineData("29", "74", "100", "Int")]
+    [InlineData("90", "72", "invalid", "")]
+    public void DetectsHybridBuildsFromExportedAttributeTotals(string str, string dex, string intelligence, string expected)
     {
         var service = new PathOfBuildingService();
         var xml = $"""
-            <{root}>
-                <Build />
-                <Tree activeSpec="1">
-                    <Spec nodes="{nodes}">
-                        <Overrides>
-                            <AttributeOverride strNodes="{str}" dexNodes="{dex}" intNodes="{intelligence}" />
-                        </Overrides>
-                    </Spec>
-                </Tree>
-            </{root}>
+            <PathOfBuilding2>
+                <Build>
+                    <PlayerStat stat="Str" value="{str}" />
+                    <PlayerStat stat="Dex" value="{dex}" />
+                    <PlayerStat stat="Int" value="{intelligence}" />
+                </Build>
+            </PathOfBuilding2>
             """;
 
         var build = service.Decode(service.Encode(xml));
 
-        var expectedAttributes = expected?.Split(' ') ?? [];
-        Assert.Equal(expectedAttributes, build.SelectedSkillTree.TravelAttributes);
-        Assert.Equal(expectedAttributes.FirstOrDefault(), build.SelectedSkillTree.DominantTravelAttribute);
+        var expectedAttributes = expected.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        Assert.Equal(expectedAttributes, build.PreferredAttributes);
+        Assert.Equal(expectedAttributes.FirstOrDefault(), build.DominantAttribute);
     }
 
     [Fact]
-    public void KeepsTravelChoiceInferenceSeparateForEachPassiveTree()
+    public void LeavesDominantAttributeUnsetWithoutExportedTotals()
     {
         var service = new PathOfBuildingService();
         const string xml = """
             <PathOfBuilding2>
                 <Build />
-                <Tree activeSpec="1">
-                    <Spec title="Leveling" nodes="1,2">
-                        <Overrides><AttributeOverride intNodes="1,2" /></Overrides>
+                <Tree>
+                    <Spec nodes="1">
+                        <Overrides><AttributeOverride strNodes="1" /></Overrides>
                     </Spec>
-                    <Spec title="Endgame" nodes="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25">
-                        <Overrides><AttributeOverride dexNodes="1,2,3,4,5,6" /></Overrides>
-                    </Spec>
-                    <Spec title="Legacy" nodes="1,2" />
                 </Tree>
             </PathOfBuilding2>
             """;
 
-        var build = service.Decode(xml);
+        var build = service.Decode(service.Encode(xml));
 
-        Assert.Equal("Dex", build.SelectedSkillTree.DominantTravelAttribute);
-        build.SelectedSkillTree = build.SkillTrees.Single(tree => tree.Title == "Leveling");
-        Assert.Equal("Int", build.SelectedSkillTree.DominantTravelAttribute);
-        Assert.Null(build.SkillTrees.Single(tree => tree.Title == "Legacy").DominantTravelAttribute);
+        Assert.Empty(build.PreferredAttributes);
+        Assert.Null(build.DominantAttribute);
     }
 
     [Fact]

@@ -685,14 +685,55 @@
                                                    Style="{StaticResource BuildOverlay.Switch}">
                                 <Controls:ToggleSwitch.ToolTip>
                                     <TextBlock MaxWidth="260"
-                                               Text="Highlights Magic or better gear based on the travel-node choices in the selected Path of Building tree."
+                                               Text="Highlights Magic or better gear using attribute totals exported by Path of Building."
                                                TextWrapping="Wrap" />
                                 </Controls:ToggleSwitch.ToolTip>
                             </Controls:ToggleSwitch>
-                            <TextBlock Margin="0,0,8,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="15"
-                                       Text="Highlight gear by attribute" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock VerticalAlignment="Center"
+                                           FontSize="15"
+                                           Text="Highlight gear by attribute" />
+                                <Ellipse Margin="8,0,0,0"
+                                         VerticalAlignment="Center"
+                                         AutomationProperties.Name="{Binding BuildAttributeClass}"
+                                         ToolTip="{Binding BuildAttributeClass}">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Width" Value="10" />
+                                            <Setter Property="Height" Value="10" />
+                                            <Setter Property="Fill">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="{Binding PrimaryAttributeColor}" />
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasHybridAttributeClass}" Value="True">
+                                                    <Setter Property="Width" Value="14" />
+                                                    <Setter Property="Height" Value="14" />
+                                                    <Setter Property="Stroke" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                                    <Setter Property="StrokeThickness" Value="0.8" />
+                                                    <Setter Property="Fill">
+                                                        <Setter.Value>
+                                                            <LinearGradientBrush StartPoint="0,0.22" EndPoint="1,0.78">
+                                                                <GradientStop Offset="0.46" Color="{Binding PrimaryAttributeColor}" />
+                                                                <GradientStop Offset="0.46" Color="Black" />
+                                                                <GradientStop Offset="0.54" Color="Black" />
+                                                                <GradientStop Offset="0.54" Color="{Binding SecondaryAttributeColor}" />
+                                                            </LinearGradientBrush>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding HighlightBuildAttributeDraft}" Value="False">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding BuildAttributeClass}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                            </StackPanel>
                         </DockPanel>
                         <Grid Margin="0,6,0,0"
                               Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -714,7 +755,7 @@
                                       IsTextSearchEnabled="False"
                                       SelectedItem="{Binding SelectedAttributeItemClass, Mode=TwoWay}"
                                       Style="{StaticResource BuildOverlay.CompactComboBox}"
-                                      ToolTip="Highlights bases with the highest share of attribute requirements matching the build's travel-node choices. All classes highlights single-attribute bases for the most common choice.">
+                                      ToolTip="Highlights bases that match the displayed attribute class. A second attribute joins the class if its total is at least 75% of the highest.">
                                 <ComboBox.Tag>
                                     <TextBox x:Name="ItemClassSearchBox"
                                              Margin="4,4,4,0"

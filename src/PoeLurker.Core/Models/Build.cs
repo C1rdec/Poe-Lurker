@@ -100,6 +100,39 @@ public class Build
     /// </summary>
     public DamageValue Damage { get; set; }
 
+    /// <summary>
+    /// Gets the attribute totals calculated by Path of Building for the exported configuration.
+    /// </summary>
+    public (int Strength, int Dexterity, int Intelligence)? AttributeTotals { get; internal set; }
+
+    /// <summary>
+    /// Gets the attribute with the highest exported total.
+    /// </summary>
+    public string DominantAttribute => PreferredAttributes.FirstOrDefault();
+
+    /// <summary>
+    /// Gets the highest attribute and the runner-up if it reaches 75% of the highest total.
+    /// </summary>
+    public IReadOnlyList<string> PreferredAttributes
+    {
+        get
+        {
+            if (AttributeTotals is not { } totals)
+            {
+                return [];
+            }
+
+            (string Name, int Total)[] attributes =
+                [("Str", totals.Strength), ("Dex", totals.Dexterity), ("Int", totals.Intelligence)];
+            var highest = attributes.Max(attribute => attribute.Total);
+            return attributes.Where(attribute => attribute.Total > 0 && attribute.Total >= highest * 0.75m)
+                .OrderByDescending(attribute => attribute.Total)
+                .Take(2)
+                .Select(attribute => attribute.Name)
+                .ToArray();
+        }
+    }
+
     #endregion
 
     #region Methods
