@@ -11,6 +11,7 @@ using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
 using ProcessLurker;
 
@@ -23,6 +24,8 @@ public class LifeBulbViewModel : BulbViewModelBase
     #region Fields
 
     private const int QuoteWidth = 248;
+    private readonly IEventAggregator _eventAggregator;
+    private readonly SettingsViewModel _settings;
     private GameSession _session;
 
     #endregion
@@ -36,9 +39,19 @@ public class LifeBulbViewModel : BulbViewModelBase
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="clientLurker">The client lurker.</param>
     /// <param name="settingsService">The settings service.</param>
-    public LifeBulbViewModel(DockingHelper dockingHelper, ProcessService processLurker, ClientLurker clientLurker, SettingsService settingsService)
+    /// <param name="eventAggregator">The event aggregator.</param>
+    /// <param name="settings">The settings view model.</param>
+    public LifeBulbViewModel(
+        DockingHelper dockingHelper,
+        ProcessService processLurker,
+        ClientLurker clientLurker,
+        SettingsService settingsService,
+        IEventAggregator eventAggregator,
+        SettingsViewModel settings)
         : base(dockingHelper, processLurker, settingsService, clientLurker)
     {
+        _eventAggregator = eventAggregator;
+        _settings = settings;
     }
 
     #endregion
@@ -61,28 +74,37 @@ public class LifeBulbViewModel : BulbViewModelBase
         }
     }
 
-    private bool CanShowInHideout => SettingsService.DivineRatioEnabled && _session?.IsInHideout == true;
+    private bool CanShowDivineRatio => SettingsService.DivineRatioEnabled && _session?.IsInHideoutOrTown == true;
 
     #endregion
 
     #region Methods
 
+    /// <summary>
+    /// Opens Advanced settings, where the Divine Ratio overlay can be disabled.
+    /// </summary>
+    public Task OpenDivineRatioSettings()
+    {
+        _settings.SelectedTab = SettingsTab.Advanced;
+        return _eventAggregator.PublishOnUIThreadAsync(_settings);
+    }
+
     internal void AttachSession(GameSession session)
     {
         _session = session;
-        session.HideoutChanged += Session_HideoutChanged;
+        session.HideoutOrTownChanged += Session_HideoutOrTownChanged;
         session.DivineCurrencyLineChanged += Session_DivineCurrencyLineChanged;
     }
 
     protected override void OnViewLoaded(object view)
     {
         base.OnViewLoaded(view);
-        UpdateHideoutVisibility();
+        UpdateDivineRatioVisibility();
     }
 
     protected override void ShowView()
     {
-        if (CanShowInHideout)
+        if (CanShowDivineRatio)
         {
             base.ShowView();
         }
@@ -94,8 +116,8 @@ public class LifeBulbViewModel : BulbViewModelBase
         NotifyOfPropertyChange(nameof(LifeForeground));
         Execute.BeginOnUIThread(() =>
         {
-            UpdateHideoutVisibility();
-            if (CanShowInHideout)
+            UpdateDivineRatioVisibility();
+            if (CanShowDivineRatio)
             {
                 _session.RefreshDivineCurrencyLine();
             }
@@ -106,7 +128,7 @@ public class LifeBulbViewModel : BulbViewModelBase
     {
         if (close && _session != null)
         {
-            _session.HideoutChanged -= Session_HideoutChanged;
+            _session.HideoutOrTownChanged -= Session_HideoutOrTownChanged;
             _session.DivineCurrencyLineChanged -= Session_DivineCurrencyLineChanged;
             _session = null;
         }
@@ -133,7 +155,7 @@ public class LifeBulbViewModel : BulbViewModelBase
         });
     }
 
-    private void Session_HideoutChanged(object sender, EventArgs e) => UpdateHideoutVisibility();
+    private void Session_HideoutOrTownChanged(object sender, EventArgs e) => UpdateDivineRatioVisibility();
 
     private void Session_DivineCurrencyLineChanged(object sender, EventArgs e)
     {
@@ -141,9 +163,9 @@ public class LifeBulbViewModel : BulbViewModelBase
         NotifyOfPropertyChange(nameof(DivineTrendSamples));
     }
 
-    private void UpdateHideoutVisibility()
+    private void UpdateDivineRatioVisibility()
     {
-        if (CanShowInHideout &&
+        if (CanShowDivineRatio &&
             (!SettingsService.HideInBackground || PoeApplicationContext.InForeground || DockingHelper.IsWindowInForeground))
         {
             ShowView();

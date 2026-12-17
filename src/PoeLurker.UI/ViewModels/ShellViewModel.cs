@@ -464,6 +464,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _helpOverlay = _container.GetInstance<HelpViewModel>();
             _helpOverlay.Initialize(ToggleBuildHelper);
             _buildViewModel = _container.GetInstance<BuildViewModel>();
+            _manaBulbOverlay.Initialize(_session, _buildViewModel.OpenAdvancedItemFilter);
 
             ShowViewModel(_buildViewModel);
             ShowViewModel(_helpOverlay);

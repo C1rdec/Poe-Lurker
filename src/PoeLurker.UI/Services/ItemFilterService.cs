@@ -46,6 +46,7 @@ public class ItemFilterService
     private SkillTreeInformation _buildAttributeTree;
     private FilterSelection _lastSavedFilter;
     public Func<string, Task> ApplyInGameAsync { get; set; }
+    internal event EventHandler BuildAttributeFilterChanged;
     private readonly Dictionary<string, string> _baseFilterUrls = new()
     {
         ["0 - Soft"] = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/NeverSink%27s%20filter%202%20-%200-SOFT.filter",
@@ -192,6 +193,8 @@ public class ItemFilterService
             player.BuildAttributeItemClass = itemClass;
             _playerService.Save();
         }
+
+        BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
 
     internal string BuildAttributeRule => HighlightBuildAttribute
@@ -201,7 +204,11 @@ public class ItemFilterService
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
         && Volatile.Read(ref _lastSavedFilter) == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
 
-    internal void SetBuild(Build build) => _buildAttributeTree = build?.SelectedSkillTree;
+    internal void SetBuild(Build build)
+    {
+        _buildAttributeTree = build?.SelectedSkillTree;
+        BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
+    }
 
     public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter, SelectedFilterStyle);
 
@@ -214,6 +221,7 @@ public class ItemFilterService
 
         _settingsService.ItemFilterEnabled = isEnabled;
         _settingsService.Save(raiseEvent: false);
+        BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public void ClearPending()

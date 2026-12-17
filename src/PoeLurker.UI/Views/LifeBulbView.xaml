@@ -1,4 +1,4 @@
-﻿<Window x:Class="PoeLurker.UI.Views.LifeBulbView"
+<Window x:Class="PoeLurker.UI.Views.LifeBulbView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:PoeLurker.UI.Controls"
@@ -6,50 +6,84 @@
         AllowsTransparency="True"
         Background="Transparent"
         Focusable="False"
-        IsHitTestVisible="False"
         ShowActivated="False"
         ShowInTaskbar="False"
         Topmost="True"
         WindowStyle="None">
-    <Grid>
-        <Viewbox HorizontalAlignment="Left" VerticalAlignment="Bottom">
-            <Ellipse x:Name="BulbEllipse"
-                     Width="220" Height="220"
-                     Fill="Green"
-                     Visibility="{Binding DebugEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Ellipse.Clip>
-                    <RectangleGeometry Rect="0,110,220,110" />
-                </Ellipse.Clip>
-            </Ellipse>
-        </Viewbox>
-        <Viewbox Margin="4" VerticalAlignment="Center" StretchDirection="DownOnly">
-            <Border Width="240"
-                    Padding="8,6"
-                    TextElement.Foreground="{Binding LifeForeground, FallbackValue=White, TargetNullValue=White}">
-                <StackPanel>
-                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" TextElement.FontSize="32">
-                        <Image Width="46" Height="46" Source="/Assets/Poe2/Divine.png" AutomationProperties.Name="One Divine Orb" />
-                        <TextBlock Margin="8,0" VerticalAlignment="Center" Text="≈" />
-                        <TextBlock x:Name="DivineRatio" VerticalAlignment="Center" FontWeight="SemiBold" />
-                        <Image Width="34" Height="34" Margin="4,0,0,0" Source="/Assets/Poe2/Chaos.png" AutomationProperties.Name="Chaos Orbs" />
+    <Window.Resources>
+        <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
+    </Window.Resources>
+    <Grid x:Name="Overlay">
+        <Grid x:Name="RatioDisplay" LayoutUpdated="RatioDisplay_LayoutUpdated">
+            <Viewbox HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                <Ellipse x:Name="BulbEllipse"
+                         Width="220" Height="220"
+                         Fill="Green"
+                         Visibility="{Binding DebugEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Ellipse.Clip>
+                        <RectangleGeometry Rect="0,110,220,110" />
+                    </Ellipse.Clip>
+                </Ellipse>
+            </Viewbox>
+            <Viewbox Margin="4" VerticalAlignment="Center" StretchDirection="DownOnly">
+                <Border Width="240"
+                        Padding="8,6"
+                        TextElement.Foreground="{Binding LifeForeground, FallbackValue=White, TargetNullValue=White}">
+                    <StackPanel>
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" TextElement.FontSize="32">
+                            <Image Width="46" Height="46" Source="/Assets/Poe2/Divine.png" AutomationProperties.Name="One Divine Orb" />
+                            <TextBlock Margin="8,0" VerticalAlignment="Center" Text="≈" />
+                            <TextBlock x:Name="DivineRatio" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            <Image x:Name="ChaosOrb" Width="34" Height="34" Margin="4,0,0,0" Source="/Assets/Poe2/Chaos.png" AutomationProperties.Name="Chaos Orbs" />
+                        </StackPanel>
+                        <controls:Sparkline Height="42" Margin="0,4,0,0"
+                                            AutomationProperties.Name="Chaos per Divine price trend"
+                                            Foreground="#4BD7B3"
+                                            Visibility="Collapsed"
+                                            Samples="{Binding DivineTrendSamples}">
+                            <controls:Sparkline.Style>
+                                <Style TargetType="controls:Sparkline">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DivineTrendSamples}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </controls:Sparkline.Style>
+                        </controls:Sparkline>
                     </StackPanel>
-                    <controls:Sparkline Height="42" Margin="0,4,0,0"
-                                        AutomationProperties.Name="Chaos per Divine price trend"
-                                        Foreground="#4BD7B3"
-                                        Visibility="Collapsed"
-                                        Samples="{Binding DivineTrendSamples}">
-                        <controls:Sparkline.Style>
-                            <Style TargetType="controls:Sparkline">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding DivineTrendSamples}" Value="{x:Null}">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </controls:Sparkline.Style>
-                    </controls:Sparkline>
-                </StackPanel>
-            </Border>
-        </Viewbox>
+                </Border>
+            </Viewbox>
+        </Grid>
+        <!-- The layered window needs a nonzero alpha for the gear's hit area. -->
+        <Button x:Name="OpenDivineRatioSettings"
+                Width="30"
+                Height="30"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutomationProperties.Name="Open Divine Ratio settings"
+                Background="#01000000"
+                Style="{StaticResource BuildOverlay.IconButton}"
+                ToolTip="Open Divine Ratio settings">
+            <Button.RenderTransform>
+                <TranslateTransform x:Name="SettingsButtonOffset" />
+            </Button.RenderTransform>
+            <Path Width="14"
+                  Height="14"
+                  Data="{StaticResource BuildOverlay.Icons.Cog}">
+                <Path.Style>
+                    <Style BasedOn="{StaticResource BuildOverlay.Icon}" TargetType="Path">
+                        <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Bronze}" />
+                        <Setter Property="Opacity" Value="0.5" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                                <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                <Setter Property="Opacity" Value="1" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Path.Style>
+            </Path>
+        </Button>
     </Grid>
 </Window>

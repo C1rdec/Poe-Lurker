@@ -217,15 +217,27 @@ public static class Program
         {
             context.DrawRectangle(window.Background ?? Brushes.Black, null, bounds);
             // Absolute viewbox pins (0,0) to the window origin; the default bounding-box mapping shifts content that overflows to negative offsets.
-            var brush = new VisualBrush(window)
+            void DrawLayer(Window layer)
             {
-                Stretch = Stretch.None,
-                AlignmentX = AlignmentX.Left,
-                AlignmentY = AlignmentY.Top,
-                Viewbox = bounds,
-                ViewboxUnits = BrushMappingMode.Absolute,
-            };
-            context.DrawRectangle(brush, null, bounds);
+                var brush = new VisualBrush(layer)
+                {
+                    Stretch = Stretch.None,
+                    AlignmentX = AlignmentX.Left,
+                    AlignmentY = AlignmentY.Top,
+                    Viewbox = bounds,
+                    ViewboxUnits = BrushMappingMode.Absolute,
+                };
+                context.DrawRectangle(brush, null, bounds);
+            }
+
+            DrawLayer(window);
+            if (window is PoeLurker.UI.Views.ManaBulbView or PoeLurker.UI.Views.LifeBulbView)
+            {
+                foreach (var layer in window.OwnedWindows.OfType<Window>().Where(layer => layer.IsVisible))
+                {
+                    DrawLayer(layer);
+                }
+            }
         }
 
         var bitmap = new RenderTargetBitmap(

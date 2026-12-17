@@ -22,6 +22,8 @@ internal sealed class GameSession : IDisposable
     private Task _divineCurrencyLoad = Task.CompletedTask;
     private string _leagueId;
     private CurrencyLine _divineCurrencyLine;
+    private bool _inHideout;
+    private bool _inTown;
     private bool _disposed;
 
     public GameSession(
@@ -69,9 +71,9 @@ internal sealed class GameSession : IDisposable
     /// <summary>Gets the latest PoE 2 Divine Orb quote cached for this session.</summary>
     public CurrencyLine DivineCurrencyLine => _divineCurrencyLine;
 
-    public bool IsInHideout { get; private set; }
+    public bool IsInHideoutOrTown => _inHideout || _inTown;
 
-    public event EventHandler HideoutChanged;
+    public event EventHandler HideoutOrTownChanged;
     public event EventHandler DivineCurrencyLineChanged;
 
     public DockingHelper Docking { get; private set; }
@@ -107,10 +109,11 @@ internal sealed class GameSession : IDisposable
         _disposed = true;
         _leagueId = null;
         _divineCurrencyLine = null;
-        if (IsInHideout)
+        if (IsInHideoutOrTown)
         {
-            IsInHideout = false;
-            HideoutChanged?.Invoke(this, EventArgs.Empty);
+            _inHideout = false;
+            _inTown = false;
+            HideoutOrTownChanged?.Invoke(this, EventArgs.Empty);
         }
 
         Client.PlayerJoined -= OnPlayerJoined;
@@ -186,31 +189,37 @@ internal sealed class GameSession : IDisposable
 
     private void OnGeneratingLevel(object sender, GeneratingLevelEvent e)
     {
-        var isInHideout = e.Area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
-        Execute.BeginOnUIThread(() => UpdateHideout(isInHideout));
+        Execute.BeginOnUIThread(() => UpdateLocation(e.Area));
     }
 
     private void OnPlayerJoined(object sender, PlayerJoinedEvent e)
     {
         Execute.BeginOnUIThread(() =>
         {
-            if (!_disposed && IsInHideout && _settingsService.JoinHideoutEnabled)
+            if (!_disposed && _inHideout && _settingsService.JoinHideoutEnabled)
             {
                 _soundService.PlayJoinHideout(_settingsService.JoinHideoutVolume);
             }
         });
     }
 
-    private void UpdateHideout(bool isInHideout)
+    private void UpdateLocation(string area)
     {
-        if (_disposed || IsInHideout == isInHideout)
+        if (_disposed)
         {
             return;
         }
 
-        IsInHideout = isInHideout;
-        HideoutChanged?.Invoke(this, EventArgs.Empty);
-        if (isInHideout)
+        var wasInHideoutOrTown = IsInHideoutOrTown;
+        _inHideout = area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
+        _inTown = area?.EndsWith("_town", StringComparison.Ordinal) == true;
+        if (IsInHideoutOrTown == wasInHideoutOrTown)
+        {
+            return;
+        }
+
+        HideoutOrTownChanged?.Invoke(this, EventArgs.Empty);
+        if (IsInHideoutOrTown)
         {
             RefreshDivineCurrencyLine();
         }

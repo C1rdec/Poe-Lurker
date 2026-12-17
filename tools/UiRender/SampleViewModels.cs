@@ -21,6 +21,8 @@ public static class SampleViewModels
         {
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
             "BuildView" => new BuildSampleViewModel(),
+            "LifeBulbView" => new LifeBulbSampleViewModel(),
+            "ManaBulbView" => new ManaBulbSampleViewModel(),
             "BuildDetailsView" => new BuildDetailsSampleViewModel
             {
                 AdditionalFilterEditorOpen = true,
@@ -248,6 +250,36 @@ public sealed class PlayerSampleViewModel : PropertyChangedBase
     public string SelectedPlayer { get; set; } = "LurkerWitch";
 
     public bool SelectionVisible { get; set; }
+}
+
+public sealed class LifeBulbSampleViewModel : PropertyChangedBase
+{
+    public string DivineRatio { get; set; } = "125";
+
+    public string LifeForeground => "White";
+
+    public IEnumerable<float?> DivineTrendSamples { get; } = [0, -1, 1, 2, 1, 3];
+
+    public bool DebugEnabled => false;
+
+    public void OpenDivineRatioSettings()
+    {
+    }
+}
+
+public sealed class ManaBulbSampleViewModel : PropertyChangedBase
+{
+    public bool HasAction => false;
+    public bool DebugEnabled => false;
+    public object ActionView { get; set; }
+    public LeagueViewModel LeagueAction => ActionView as LeagueViewModel;
+    public bool ShowBuildAttributeStatus { get; set; } = true;
+    public string BuildAttributeItemClass { get; set; } = "Helmets";
+    public bool HasBuildAttributeItemClass => !string.IsNullOrEmpty(BuildAttributeItemClass);
+
+    public void OpenAdvancedItemFilter()
+    {
+    }
 }
 
 /// <summary>

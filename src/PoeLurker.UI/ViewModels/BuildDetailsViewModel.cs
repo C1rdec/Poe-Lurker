@@ -623,6 +623,11 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public void OpenAdditionalFilterEditor()
     {
+        if (AdditionalFilterEditorOpen)
+        {
+            return;
+        }
+
         AdditionalFilterDraft = AdditionalFilter;
         HighlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
         var itemClass = _itemFilterService.BuildAttributeItemClass;
