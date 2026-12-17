@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using ICSharpCode.AvalonEdit;
 using ICSharpCode.AvalonEdit.CodeCompletion;
+using PoeLurker.Core.Services;
 
 namespace PoeLurker.UI.Controls;
 
@@ -108,7 +109,7 @@ public class BindableTextEditor : TextEditor
         var block = "Show\n"
             + indent + "BaseType == \"" + baseType + "\"\n"
             + indent + "SetFontSize 45\n"
-            + indent + "SetBorderColor 255 105 247 255"
+            + indent + $"SetBorderColor {FilterText.DefaultShowBorderColor}"
             + suffix;
         var leadingLength = text.Length - text.TrimStart().Length;
         Document.Replace(0, leadingLength, block);

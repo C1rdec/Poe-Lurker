@@ -68,8 +68,8 @@ public class FormatTests
     }
 
     [Theory]
-    [InlineData("PathOfBuilding2", "1,2,3,4,5", "1,8,9", "2, 3, 3", "4", "Dex")]
-    [InlineData("PathOfBuilding2", "1,2,3", "1", "2", "3", "Str")]
+    [InlineData("PathOfBuilding2", "1,2,3,4,5", "1,8,9", "2, 3, 3", "4", "Dex Str Int")]
+    [InlineData("PathOfBuilding2", "1,2,3", "1", "2", "3", "Str Dex Int")]
     [InlineData("PathOfBuilding2", "4,5", "1", "2", "3", null)]
     [InlineData("PathOfBuilding", "1,2,3", "1", "2,3", "", null)]
     public void CountsAllocatedTravelNodeChoices(string root, string nodes, string str, string dex, string intelligence, string expected)
@@ -90,7 +90,9 @@ public class FormatTests
 
         var build = service.Decode(service.Encode(xml));
 
-        Assert.Equal(expected, build.SelectedSkillTree.DominantTravelAttribute);
+        var expectedAttributes = expected?.Split(' ') ?? [];
+        Assert.Equal(expectedAttributes, build.SelectedSkillTree.TravelAttributes);
+        Assert.Equal(expectedAttributes.FirstOrDefault(), build.SelectedSkillTree.DominantTravelAttribute);
     }
 
     [Fact]

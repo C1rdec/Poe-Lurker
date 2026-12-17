@@ -21,7 +21,12 @@ public static class SampleViewModels
         {
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
             "BuildView" => new BuildSampleViewModel(),
-            "BuildDetailsView" => new BuildDetailsSampleViewModel { AdditionalFilterEditorOpen = true },
+            "BuildDetailsView" => new BuildDetailsSampleViewModel
+            {
+                AdditionalFilterEditorOpen = true,
+                AdditionalFilterDraft = "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
+                SelectedAttributeItemClass = "Body Armours",
+            },
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
         };
@@ -332,7 +337,47 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public string AdditionalFilterDraft { get; set; } = string.Empty;
 
-    public bool HighlightBuildAttributeDraft { get; set; } = true;
+    private bool _highlightBuildAttributeDraft = true;
+
+    public bool HighlightBuildAttributeDraft
+    {
+        get => _highlightBuildAttributeDraft;
+        set
+        {
+            if (Set(ref _highlightBuildAttributeDraft, value) && !value)
+            {
+                ClearSelectedItemClass();
+            }
+        }
+    }
+
+    public string[] MatchingAttributeItemClasses { get; set; } = ["All classes", "Body Armours", "Boots", "Helmets"];
+
+    public string ItemClassSearchText { get; set; } = string.Empty;
+
+    public void ClearItemClassSearch() => ItemClassSearchText = string.Empty;
+
+    private string _selectedAttributeItemClass = "All classes";
+
+    public string SelectedAttributeItemClass
+    {
+        get => _selectedAttributeItemClass;
+        set
+        {
+            if (Set(ref _selectedAttributeItemClass, value))
+            {
+                NotifyOfPropertyChange(nameof(CanClearSelectedItemClass));
+            }
+        }
+    }
+
+    public bool CanClearSelectedItemClass => SelectedAttributeItemClass != "All classes";
+
+    public void ClearSelectedItemClass()
+    {
+        ClearItemClassSearch();
+        SelectedAttributeItemClass = "All classes";
+    }
 
     public ICompletionProvider CompletionProvider { get; } = new ItemFilterCompletionProvider();
 

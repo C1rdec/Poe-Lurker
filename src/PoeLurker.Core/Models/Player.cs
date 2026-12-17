@@ -51,6 +51,8 @@ public sealed class Player
 
     public bool HighlightBuildAttribute { get; set; }
 
+    public string BuildAttributeItemClass { get; set; }
+
     /// <summary>
     /// Gets or sets the ignored map mods.
     /// </summary>

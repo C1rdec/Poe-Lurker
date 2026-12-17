@@ -672,7 +672,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             if (itemFilterService.ItemFilterEnabled)
             {
-                await itemFilterService.UpdateFilterIfNewerAsync(applyInGame: false);
+                await itemFilterService.RefreshFilterAsync(applyInGame: false);
             }
         }
         catch (Exception ex)

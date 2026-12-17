@@ -273,7 +273,8 @@
                                 <Button x:Name="CheckFilterUpdate"
                                         Padding="1"
                                         Style="{StaticResource BuildOverlay.IconButton}"
-                                        ToolTip="Check for filter update"
+                                        AutomationProperties.Name="Refresh and apply item filter"
+                                        ToolTip="Check for updates and reapply the filter"
                                         Visibility="{Binding CanCheckFilterUpdate, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <Path Width="18"
                                           Height="18"
@@ -402,7 +403,7 @@
                                           Style="{StaticResource BuildOverlay.Icon}" />
                                     <TextBlock VerticalAlignment="Center"
                                                FontSize="14"
-                                               Text="Additional Condition" />
+                                               Text="Advanced" />
                                 </StackPanel>
                                 <Ellipse Width="8"
                                          Height="8"
@@ -658,7 +659,7 @@
                               Style="{StaticResource BuildOverlay.Icon}" />
                         <TextBlock VerticalAlignment="Center"
                                    FontSize="19"
-                                   Text="Additional Condition" />
+                                   Text="Advanced" />
                     </StackPanel>
 
                     <Button Grid.Row="0"
@@ -674,24 +675,76 @@
                             Style="{StaticResource BuildOverlay.IconButton}"
                             ToolTip="Add a new Show block to the additional filter" />
 
-                    <DockPanel Grid.Row="1" Margin="2,0,0,6">
-                        <Controls:ToggleSwitch DockPanel.Dock="Right"
-                                               AutomationProperties.Name="Highlight gear by attribute"
-                                               IsOn="{Binding HighlightBuildAttributeDraft, Mode=TwoWay}"
-                                               OffContent="Off"
-                                               OnContent="On"
-                                               Style="{StaticResource BuildOverlay.Switch}">
-                            <Controls:ToggleSwitch.ToolTip>
-                                <TextBlock MaxWidth="260"
-                                           Text="Highlights Magic or better gear with a single-attribute base type. The attribute comes from the most common travel-node choice in the selected Path of Building tree."
-                                           TextWrapping="Wrap" />
-                            </Controls:ToggleSwitch.ToolTip>
-                        </Controls:ToggleSwitch>
-                        <TextBlock Margin="0,0,8,0"
-                                   VerticalAlignment="Center"
-                                   FontSize="15"
-                                   Text="Highlight gear by attribute" />
-                    </DockPanel>
+                    <StackPanel Grid.Row="1" Margin="2,0,0,8">
+                        <DockPanel>
+                            <Controls:ToggleSwitch DockPanel.Dock="Right"
+                                                   AutomationProperties.Name="Highlight gear by attribute"
+                                                   IsOn="{Binding HighlightBuildAttributeDraft, Mode=TwoWay}"
+                                                   OffContent="Off"
+                                                   OnContent="On"
+                                                   Style="{StaticResource BuildOverlay.Switch}">
+                                <Controls:ToggleSwitch.ToolTip>
+                                    <TextBlock MaxWidth="260"
+                                               Text="Highlights Magic or better gear based on the travel-node choices in the selected Path of Building tree."
+                                               TextWrapping="Wrap" />
+                                </Controls:ToggleSwitch.ToolTip>
+                            </Controls:ToggleSwitch>
+                            <TextBlock Margin="0,0,8,0"
+                                       VerticalAlignment="Center"
+                                       FontSize="15"
+                                       Text="Highlight gear by attribute" />
+                        </DockPanel>
+                        <Grid Margin="0,6,0,0"
+                              Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Margin="0,0,12,0"
+                                       VerticalAlignment="Center"
+                                       FontSize="15"
+                                       Text="Item Class" />
+                            <ComboBox x:Name="MatchingAttributeItemClasses"
+                                      Grid.Column="1"
+                                      AutomationProperties.Name="Item Class"
+                                      cal:Message.Attach="[Event DropDownClosed] = [Action ClearItemClassSearch]"
+                                      DropDownOpened="FocusItemClassSearch"
+                                      FontSize="14"
+                                      IsTextSearchEnabled="False"
+                                      SelectedItem="{Binding SelectedAttributeItemClass, Mode=TwoWay}"
+                                      Style="{StaticResource BuildOverlay.CompactComboBox}"
+                                      ToolTip="Highlights bases with the highest share of attribute requirements matching the build's travel-node choices. All classes highlights single-attribute bases for the most common choice.">
+                                <ComboBox.Tag>
+                                    <TextBox x:Name="ItemClassSearchBox"
+                                             Margin="4,4,4,0"
+                                             AutomationProperties.Name="Search item classes"
+                                             Controls:TextBoxHelper.Watermark="Search item classes"
+                                             Style="{StaticResource BuildOverlay.TextBox}"
+                                             Text="{Binding ItemClassSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                </ComboBox.Tag>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button x:Name="ClearSelectedItemClass"
+                                    Grid.Column="2"
+                                    Width="23"
+                                    Margin="4,0,0,0"
+                                    Padding="0"
+                                    AutomationProperties.Name="Clear selected item class"
+                                    Content="×"
+                                    Focusable="True"
+                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                    FontSize="18"
+                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                    Style="{StaticResource BuildOverlay.IconButton}"
+                                    ToolTip="Clear selected item class"
+                                    Visibility="{Binding CanClearSelectedItemClass, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </Grid>
+                    </StackPanel>
 
                     <Border Grid.Row="2"
                             Background="{StaticResource BuildOverlay.Brushes.Inset}"
@@ -747,6 +800,9 @@
             <Border.Style>
                 <Style BasedOn="{StaticResource BuildOverlay.Card}" TargetType="Border">
                     <Style.Triggers>
+                        <DataTrigger Binding="{Binding AdditionalFilterEditorOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding ItemAlertEnabled}" Value="False">
                             <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.CardBorderDisabled}" />
                         </DataTrigger>

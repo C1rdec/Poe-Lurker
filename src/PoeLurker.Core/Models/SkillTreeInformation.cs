@@ -6,6 +6,9 @@
 
 namespace PoeLurker.Core.Models;
 
+using System.Collections.Generic;
+using System.Linq;
+
 /// <summary>
 /// Represent tree information.
 /// </summary>
@@ -39,7 +42,12 @@ public class SkillTreeInformation
     /// <summary>
     /// Gets the most common attribute among allocated PoE 2 travel nodes with a saved choice.
     /// </summary>
-    public string DominantTravelAttribute { get; internal set; }
+    public string DominantTravelAttribute => TravelAttributes.FirstOrDefault();
+
+    /// <summary>
+    /// Gets the distinct attributes chosen on allocated PoE 2 travel nodes, most common first.
+    /// </summary>
+    public IReadOnlyList<string> TravelAttributes { get; internal set; } = [];
 
     /// <summary>
     /// Gets the display name.

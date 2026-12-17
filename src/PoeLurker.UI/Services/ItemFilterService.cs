@@ -42,7 +42,8 @@ public class ItemFilterService
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
     private bool _pendingHighlightBuildAttribute;
-    private string _buildAttributeRule;
+    private string _pendingBuildAttributeItemClass;
+    private SkillTreeInformation _buildAttributeTree;
     private FilterSelection _lastSavedFilter;
     public Func<string, Task> ApplyInGameAsync { get; set; }
     private readonly Dictionary<string, string> _baseFilterUrls = new()
@@ -171,30 +172,36 @@ public class ItemFilterService
         }
     }
 
-    public bool HighlightBuildAttribute
+    public bool HighlightBuildAttribute => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
+
+    public string BuildAttributeItemClass => _playerService.ActivePlayer is { } player
+        ? player.BuildAttributeItemClass
+        : _pendingBuildAttributeItemClass;
+
+    public void SetBuildAttributeFilter(bool enabled, string itemClass)
     {
-        get => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
-        set
+        var player = _playerService.ActivePlayer;
+        if (player == null)
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingHighlightBuildAttribute = value;
-            }
-            else if (player.HighlightBuildAttribute != value)
-            {
-                player.HighlightBuildAttribute = value;
-                _playerService.Save();
-            }
+            _pendingHighlightBuildAttribute = enabled;
+            _pendingBuildAttributeItemClass = itemClass;
+        }
+        else if (player.HighlightBuildAttribute != enabled || player.BuildAttributeItemClass != itemClass)
+        {
+            player.HighlightBuildAttribute = enabled;
+            player.BuildAttributeItemClass = itemClass;
+            _playerService.Save();
         }
     }
 
-    internal string BuildAttributeRule => HighlightBuildAttribute ? _buildAttributeRule : null;
+    internal string BuildAttributeRule => HighlightBuildAttribute
+        ? ItemBaseTypes.GetBuildRule(_buildAttributeTree, BuildAttributeItemClass)
+        : null;
 
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
         && Volatile.Read(ref _lastSavedFilter) == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
 
-    internal void SetBuild(Build build) => _buildAttributeRule = ItemBaseTypes.GetBuildRule(build);
+    internal void SetBuild(Build build) => _buildAttributeTree = build?.SelectedSkillTree;
 
     public string SelectedBaseFilterUrl => GetBaseFilterUrl(SelectedBaseFilter, SelectedFilterStyle);
 
@@ -215,6 +222,7 @@ public class ItemFilterService
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
         _pendingHighlightBuildAttribute = false;
+        _pendingBuildAttributeItemClass = null;
     }
 
     public void ApplyPendingTo(Core.Models.Player player)
@@ -246,6 +254,12 @@ public class ItemFilterService
         if (_pendingHighlightBuildAttribute && !player.HighlightBuildAttribute)
         {
             player.HighlightBuildAttribute = true;
+            changed = true;
+        }
+
+        if (_pendingBuildAttributeItemClass != null && player.BuildAttributeItemClass == null)
+        {
+            player.BuildAttributeItemClass = _pendingBuildAttributeItemClass;
             changed = true;
         }
 
@@ -361,7 +375,7 @@ public class ItemFilterService
         }
     }
 
-    public async Task<bool> UpdateFilterIfNewerAsync(bool applyInGame = true)
+    public async Task<bool> RefreshFilterAsync(bool applyInGame, bool onlyIfNewer = true)
     {
         var url = SelectedBaseFilterUrl;
         if (string.IsNullOrWhiteSpace(url))
@@ -375,7 +389,7 @@ public class ItemFilterService
 
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
-            if (previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
+            if (onlyIfNewer && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
             {
                 return false;
             }

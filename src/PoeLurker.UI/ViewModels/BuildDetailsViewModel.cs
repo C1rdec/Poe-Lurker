@@ -19,6 +19,9 @@ using PoeLurker.UI.Services;
 /// </summary>
 public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 {
+    private const string AllItemClasses = "All classes";
+    private static readonly string[] AttributeItemClasses = [AllItemClasses, .. ItemBaseTypes.AttributeItemClasses];
+
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
     private readonly ItemFilterService _itemFilterService;
@@ -34,6 +37,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private DetailsEditor _editor;
     private string _additionalFilterDraft;
     private bool _highlightBuildAttributeDraft;
+    private string _selectedAttributeItemClass = AllItemClasses;
+    private string _itemClassSearchText = string.Empty;
     private string _lastAppliedBaseFilter;
     private string _lastAppliedFilterStyle;
     private string _lastAppliedAdditionalFilter;
@@ -198,9 +203,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string FilterVersion => string.IsNullOrEmpty(_itemFilterService.FilterVersion) ? string.Empty : $"v{_itemFilterService.FilterVersion}";
 
-    private static readonly TimeSpan FilterUpdateCooldown = TimeSpan.FromSeconds(5);
     private bool _isCheckingFilterUpdate;
-    private DateTime _lastFilterUpdateCheck = DateTime.MinValue;
 
     public bool IsCheckingFilterUpdate
     {
@@ -217,7 +220,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public async Task CheckFilterUpdate()
     {
-        if (IsCheckingFilterUpdate || DateTime.UtcNow - _lastFilterUpdateCheck < FilterUpdateCooldown)
+        if (IsCheckingFilterUpdate)
         {
             return;
         }
@@ -225,12 +228,11 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         IsCheckingFilterUpdate = true;
         try
         {
-            await _itemFilterService.UpdateFilterIfNewerAsync();
+            await _itemFilterService.RefreshFilterAsync(applyInGame: true, onlyIfNewer: false);
             NotifyOfPropertyChange(nameof(FilterVersion));
         }
         finally
         {
-            _lastFilterUpdateCheck = DateTime.UtcNow;
             IsCheckingFilterUpdate = false;
         }
     }
@@ -446,7 +448,76 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public bool HighlightBuildAttributeDraft
     {
         get => _highlightBuildAttributeDraft;
-        set => Set(ref _highlightBuildAttributeDraft, value);
+        set
+        {
+            if (!Set(ref _highlightBuildAttributeDraft, value))
+            {
+                return;
+            }
+
+            if (!value)
+            {
+                ClearItemClassSearch();
+                SetSelectedAttributeItemClass(AllItemClasses);
+            }
+
+            ApplyBuildAttributeFilter();
+        }
+    }
+
+    public IEnumerable<string> MatchingAttributeItemClasses
+    {
+        get
+        {
+            var query = ItemClassSearchText.Trim();
+            return AttributeItemClasses.Where(itemClass => itemClass.Contains(query, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    public string ItemClassSearchText
+    {
+        get => _itemClassSearchText;
+        set
+        {
+            if (Set(ref _itemClassSearchText, value ?? string.Empty))
+            {
+                NotifyOfPropertyChange(nameof(MatchingAttributeItemClasses));
+                NotifyOfPropertyChange(nameof(SelectedAttributeItemClass));
+            }
+        }
+    }
+
+    public string SelectedAttributeItemClass
+    {
+        get => _selectedAttributeItemClass;
+        set
+        {
+            if (value != null && SetSelectedAttributeItemClass(value))
+            {
+                ApplyBuildAttributeFilter();
+            }
+        }
+    }
+
+    private bool SetSelectedAttributeItemClass(string value)
+    {
+        if (!Set(ref _selectedAttributeItemClass, value, nameof(SelectedAttributeItemClass)))
+        {
+            return false;
+        }
+
+        NotifyOfPropertyChange(nameof(CanClearSelectedItemClass));
+        return true;
+    }
+
+    public void ClearItemClassSearch() => ItemClassSearchText = string.Empty;
+
+    public bool CanClearSelectedItemClass => SelectedAttributeItemClass != AllItemClasses;
+
+    public void ClearSelectedItemClass()
+    {
+        ClearItemClassSearch();
+        SelectedAttributeItemClass = AllItemClasses;
     }
 
     public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
@@ -554,17 +625,39 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     {
         AdditionalFilterDraft = AdditionalFilter;
         HighlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
+        var itemClass = _itemFilterService.BuildAttributeItemClass;
+        SelectedAttributeItemClass = HighlightBuildAttributeDraft && AttributeItemClasses.Contains(itemClass) ? itemClass : AllItemClasses;
         SetEditor(DetailsEditor.AdditionalFilter);
     }
 
     public async Task AddAdditionalFilter()
     {
         AdditionalFilter = AdditionalFilterDraft;
-        _itemFilterService.HighlightBuildAttribute = HighlightBuildAttributeDraft;
-        NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-        NotifyOfPropertyChange(nameof(CanSaveFilter));
+        UpdateBuildAttributeFilter();
         SetEditor(DetailsEditor.None);
         await SaveFilter();
+    }
+
+    private void ApplyBuildAttributeFilter()
+    {
+        if (!AdditionalFilterEditorOpen || _player != _playerService.ActivePlayer)
+        {
+            return;
+        }
+
+        UpdateBuildAttributeFilter();
+        if (ItemFilterEnabled)
+        {
+            _ = ApplyFilter();
+        }
+    }
+
+    private void UpdateBuildAttributeFilter()
+    {
+        _itemFilterService.SetBuildAttributeFilter(HighlightBuildAttributeDraft,
+            SelectedAttributeItemClass == AllItemClasses ? null : SelectedAttributeItemClass);
+        NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+        NotifyOfPropertyChange(nameof(CanSaveFilter));
     }
 
     public async Task SaveAdditionalFilterOnShortcut(System.Windows.Input.KeyEventArgs e)

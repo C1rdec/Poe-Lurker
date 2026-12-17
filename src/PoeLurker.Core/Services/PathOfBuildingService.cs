@@ -267,7 +267,7 @@ public class PathOfBuildingService : HttpServiceBase
                     Version = element?.Attribute("treeVersion")?.Value.Replace('_', '.'),
                     Title = element?.Attribute("title")?.Value,
                     RequiredLevel = EstimateRequiredLevel(element),
-                    DominantTravelAttribute = build.IsPoe2 ? GetDominantTravelAttribute(element) : null,
+                    TravelAttributes = build.IsPoe2 ? GetTravelAttributes(element) : [],
                 };
 
                 build.SkillTrees.Add(information);
@@ -358,13 +358,13 @@ public class PathOfBuildingService : HttpServiceBase
         return Convert.ToBase64String(output.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '_');
     }
 
-    private static string GetDominantTravelAttribute(XElement spec)
+    private static string[] GetTravelAttributes(XElement spec)
     {
         var overrides = spec.Element("Overrides")?.Element("AttributeOverride");
         var nodes = spec.Attribute("nodes")?.Value;
         if (overrides == null || string.IsNullOrWhiteSpace(nodes))
         {
-            return null;
+            return [];
         }
 
         const StringSplitOptions nodeListOptions = StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries;
@@ -381,9 +381,12 @@ public class PathOfBuildingService : HttpServiceBase
             }
         }
 
-        return selectedAttributes.Count == 0
-            ? null
-            : TravelNodeAttributes.OrderByDescending(choice => selectedAttributes.Values.Count(attribute => attribute == choice.Attribute)).First().Attribute;
+        var counts = selectedAttributes.Values.GroupBy(attribute => attribute)
+            .ToDictionary(group => group.Key, group => group.Count());
+        return TravelNodeAttributes.Select(choice => choice.Attribute)
+            .Where(counts.ContainsKey)
+            .OrderByDescending(attribute => counts[attribute])
+            .ToArray();
     }
 
     private static int EstimateRequiredLevel(XElement spec)
