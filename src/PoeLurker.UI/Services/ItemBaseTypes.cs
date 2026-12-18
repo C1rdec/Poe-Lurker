@@ -14,10 +14,38 @@ internal static class ItemBaseTypes
         .Distinct().Order(StringComparer.Ordinal).ToArray());
     internal static IReadOnlyList<BaseType> All => Data.Value.BaseTypes;
     internal static IReadOnlyList<string> ItemClasses => Data.Value.ItemClasses;
+    internal static IEnumerable<string> WeaponClasses => Data.Value.WeaponClasses.Keys.Order(StringComparer.Ordinal);
     internal static IEnumerable<BaseType> Weapons => All.Where(item => item.IsWeapon);
     internal static IReadOnlyList<string> AttributeItemClasses => BuildAttributeClasses.Value;
     private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass is
         "Body Armours" or "Boots" or "Gloves" or "Helmets" or "Bucklers" or "Crest Shields" or "Foci" or "Targes" or "Tower Shields");
+
+    internal static string GetWeaponRule(string weaponClass)
+    {
+        const int campaignEnd = 67;
+        const int upgradeGrace = 2;
+        var tiers = Weapons.Where(item => item.ItemClass == weaponClass && item.RequiredLevel < campaignEnd)
+            .GroupBy(item => item.RequiredLevel.Value)
+            .OrderBy(tier => tier.Key)
+            .ToArray();
+        if (tiers.Length == 0)
+        {
+            return null;
+        }
+
+        var rules = new List<string>();
+        for (var i = 0; i < tiers.Length - 1; i++)
+        {
+            var hideFrom = tiers[i + 1].Key + upgradeGrace;
+            if (hideFrom < campaignEnd)
+            {
+                rules.Add($"Hide\n    Class == \"{weaponClass}\"\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}\n    AreaLevel < {campaignEnd}");
+            }
+        }
+
+        rules.Add($"Show\n    Class == \"{weaponClass}\"\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetBorderColor {FilterText.DefaultShowBorderColor}");
+        return string.Join("\n\n", rules);
+    }
 
     internal static string GetBuildRule(Build build, string itemClass)
     {

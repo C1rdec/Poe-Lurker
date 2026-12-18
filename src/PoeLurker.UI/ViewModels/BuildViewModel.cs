@@ -61,6 +61,7 @@ public class BuildViewModel : PoeOverlayBase
     private bool _isPlannerSettingsOpen;
     private bool _isSelectorOpen;
     private string _pendingBuildPath;
+    private string _pendingWeaponClass;
     private readonly BuildFileWatcher _buildWatcher;
     private readonly BuildFileWatcher _plannerConfigWatcher;
 
@@ -135,7 +136,7 @@ public class BuildViewModel : PoeOverlayBase
             if (launchBuild != null)
             {
                 launchBuild.FilePath = launchPath;
-                ApplyPlayerSkillTree(launchBuild);
+                ApplyPlayerBuildSelections(launchBuild);
                 _currentBuild = launchBuild;
                 BuildDetails = CreateBuildDetails(launchBuild);
             }
@@ -474,18 +475,26 @@ public class BuildViewModel : PoeOverlayBase
         {
             if (IsSamePath(_activePlayer.BuildPath, build.FilePath))
             {
-                ApplyPlayerSkillTree(build);
+                ApplyPlayerBuildSelections(build);
             }
             else
             {
                 _activePlayer.SkillTreeIndex = null;
+                _activePlayer.BuildWeaponClass = null;
+                build.SelectedWeaponClass = null;
             }
 
             _activePlayer.BuildPath = build.FilePath;
         }
         else
         {
+            if (!IsSamePath(_pendingBuildPath, build.FilePath))
+            {
+                _pendingWeaponClass = null;
+            }
+
             _pendingBuildPath = build.FilePath;
+            build.SelectedWeaponClass = _pendingWeaponClass;
         }
 
         // Add the build to POE 2 Build Planner
@@ -551,7 +560,7 @@ public class BuildViewModel : PoeOverlayBase
                     return;
                 }
 
-                ApplyPlayerSkillTree(build);
+                ApplyPlayerBuildSelections(build);
                 _currentBuild = build;
                 UpdateBuildDetailsAndFilter(build);
                 isSelected = true;
@@ -780,6 +789,7 @@ public class BuildViewModel : PoeOverlayBase
             build,
             ShowBuildSelector,
             UpdatePlannerBuild,
+            SaveWeaponClass,
             _itemFilterService,
             SettingsService,
             _soundService,
@@ -796,9 +806,9 @@ public class BuildViewModel : PoeOverlayBase
 
     private void UpdateBuildDetailsAndFilter(Build build)
     {
-        var previousRule = _itemFilterService.BuildAttributeRule;
+        var previousRule = _itemFilterService.BuildFilterRule;
         BuildDetails = CreateBuildDetails(build);
-        if (!string.Equals(previousRule, _itemFilterService.BuildAttributeRule, StringComparison.Ordinal))
+        if (!string.Equals(previousRule, _itemFilterService.BuildFilterRule, StringComparison.Ordinal))
         {
             _ = ApplyFilterIfChanged(force: true);
         }
@@ -844,10 +854,47 @@ public class BuildViewModel : PoeOverlayBase
         });
     }
 
-    private void ApplyPlayerSkillTree(Build build)
+    private void SaveWeaponClass(Build build)
     {
-        var index = _activePlayer?.SkillTreeIndex;
-        if (build == null || index == null || !IsSamePath(_activePlayer.BuildPath, build.FilePath))
+        if (!ReferenceEquals(build, _currentBuild))
+        {
+            return;
+        }
+
+        if (_activePlayer != null && IsSamePath(_activePlayer.BuildPath, build.FilePath))
+        {
+            _activePlayer.BuildWeaponClass = build.SelectedWeaponClass;
+            QueueBackgroundWork(_playerService.Save);
+        }
+        else if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
+        {
+            _pendingWeaponClass = build.SelectedWeaponClass;
+        }
+    }
+
+    private void ApplyPlayerBuildSelections(Build build)
+    {
+        if (build == null)
+        {
+            return;
+        }
+
+        if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
+        {
+            build.SelectedWeaponClass = _pendingWeaponClass;
+            return;
+        }
+
+        if (!IsSamePath(_activePlayer?.BuildPath, build.FilePath))
+        {
+            return;
+        }
+
+        var weaponClass = _activePlayer.BuildWeaponClass;
+        build.SelectedWeaponClass = weaponClass != null && ItemBaseTypes.WeaponClasses.Contains(weaponClass)
+            ? weaponClass : null;
+        var index = _activePlayer.SkillTreeIndex;
+        if (index == null)
         {
             return;
         }
@@ -1043,6 +1090,7 @@ public class BuildViewModel : PoeOverlayBase
         if (e == null)
         {
             _pendingBuildPath = null;
+            _pendingWeaponClass = null;
             _itemFilterService.ClearPending();
         }
         else
@@ -1050,10 +1098,12 @@ public class BuildViewModel : PoeOverlayBase
             if (!_playerService.IsManualSelection && string.IsNullOrEmpty(e.BuildPath) && !string.IsNullOrEmpty(_pendingBuildPath))
             {
                 e.BuildPath = _pendingBuildPath;
+                e.BuildWeaponClass = _pendingWeaponClass;
                 _playerService.Save();
             }
 
             _pendingBuildPath = null;
+            _pendingWeaponClass = null;
             if (_playerService.IsManualSelection)
             {
                 _itemFilterService.ClearPending();
@@ -1071,7 +1121,7 @@ public class BuildViewModel : PoeOverlayBase
             if (_currentBuild != null)
             {
                 _currentBuild.FilePath = e.BuildPath;
-                ApplyPlayerSkillTree(_currentBuild);
+                ApplyPlayerBuildSelections(_currentBuild);
                 var build = _currentBuild;
                 QueueBackgroundWork(() => _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills));
             }

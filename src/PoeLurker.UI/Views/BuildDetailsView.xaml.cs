@@ -7,6 +7,7 @@
 namespace PoeLurker.UI.Views
 {
     using System.Windows.Controls;
+    using System.Windows.Input;
     using System.Windows.Threading;
 
     /// <summary>
@@ -14,6 +15,8 @@ namespace PoeLurker.UI.Views
     /// </summary>
     public partial class BuildDetailsView : UserControl
     {
+        private ComboBoxItem _highlightedWeaponItem;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="BuildDetailsView"/> class.
         /// </summary>
@@ -25,6 +28,76 @@ namespace PoeLurker.UI.Views
         private void FocusItemClassSearch(object sender, EventArgs e)
         {
             Dispatcher.InvokeAsync(() => ItemClassSearchBox.Focus(), DispatcherPriority.Input);
+        }
+
+        private void FocusWeaponSearch(object sender, EventArgs e)
+        {
+            ResetWeaponKeyboardHighlight();
+            Dispatcher.InvokeAsync(() => WeaponSearchBox.Focus(), DispatcherPriority.Input);
+        }
+
+        private void OnWeaponSelectorKeyDown(object sender, KeyEventArgs e)
+        {
+            if (!WeaponClassSelector.IsDropDownOpen && e.Key is Key.Enter or Key.Space)
+            {
+                e.Handled = true;
+                WeaponClassSelector.SetCurrentValue(ComboBox.IsDropDownOpenProperty, true);
+            }
+        }
+
+        private void OnWeaponSearchKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key is not (Key.Enter or Key.Up or Key.Down or Key.Escape))
+            {
+                return;
+            }
+
+            e.Handled = true;
+            if (e.Key == Key.Escape)
+            {
+                WeaponClassSelector.SetCurrentValue(ComboBox.IsDropDownOpenProperty, false);
+                return;
+            }
+
+            var itemCount = WeaponClassSelector.Items.Count;
+            if (itemCount == 0)
+            {
+                return;
+            }
+
+            var generator = WeaponClassSelector.ItemContainerGenerator;
+            var highlightedIndex = _highlightedWeaponItem == null ? -1 : generator.IndexFromContainer(_highlightedWeaponItem);
+            if (e.Key == Key.Enter)
+            {
+                WeaponClassSelector.SetCurrentValue(ComboBox.SelectedIndexProperty, Math.Max(highlightedIndex, 0));
+                WeaponClassSelector.SetCurrentValue(ComboBox.IsDropDownOpenProperty, false);
+                return;
+            }
+
+            var nextIndex = e.Key == Key.Down
+                ? Math.Min(highlightedIndex + 1, itemCount - 1)
+                : highlightedIndex < 0 ? itemCount - 1 : Math.Max(highlightedIndex - 1, 0);
+            ResetWeaponKeyboardHighlight();
+            WeaponClassSelector.UpdateLayout();
+            if (generator.ContainerFromIndex(nextIndex) is ComboBoxItem item)
+            {
+                _highlightedWeaponItem = item;
+                item.Tag = true;
+                item.BringIntoView();
+            }
+        }
+
+        private void OnWeaponSearchTextChanged(object sender, TextChangedEventArgs e) => ResetWeaponKeyboardHighlight();
+
+        private void OnWeaponDropDownClosed(object sender, EventArgs e) => ResetWeaponKeyboardHighlight();
+
+        private void ResetWeaponKeyboardHighlight()
+        {
+            if (_highlightedWeaponItem != null)
+            {
+                _highlightedWeaponItem.ClearValue(TagProperty);
+                _highlightedWeaponItem = null;
+            }
         }
 
         private void OnClearAdditionalFilterClick(object sender, System.Windows.RoutedEventArgs e)

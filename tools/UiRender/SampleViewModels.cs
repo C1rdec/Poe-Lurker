@@ -335,6 +335,45 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool IsDefaultSkillTreeSelected => true;
 
+    public bool HasBuild => true;
+
+    public string[] WeaponClasses { get; } = ["None", "Bows", "Claws", "Crossbows", "Daggers", "Fishing Rods", "Flails", "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Sceptres", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces", "Two Hand Swords", "Wands"];
+
+    public IEnumerable<string> MatchingWeaponClasses => WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private string _weaponSearchText = string.Empty;
+
+    public string WeaponSearchText
+    {
+        get => _weaponSearchText;
+        set
+        {
+            if (Set(ref _weaponSearchText, value ?? string.Empty))
+            {
+                NotifyOfPropertyChange(nameof(MatchingWeaponClasses));
+                NotifyOfPropertyChange(nameof(SelectedWeaponClass));
+            }
+        }
+    }
+
+    public void ClearWeaponSearch() => WeaponSearchText = string.Empty;
+
+    private string _selectedWeaponClass = "Daggers";
+
+    public string SelectedWeaponClass
+    {
+        get => _selectedWeaponClass;
+        set
+        {
+            if (value != null && Set(ref _selectedWeaponClass, value))
+            {
+                NotifyOfPropertyChange(nameof(HasSelectedWeaponClass));
+            }
+        }
+    }
+
+    public bool HasSelectedWeaponClass => SelectedWeaponClass != "None";
+
     public bool IncludeInventorySlots { get; set; } = true;
 
     public bool IncludePassives { get; set; } = true;

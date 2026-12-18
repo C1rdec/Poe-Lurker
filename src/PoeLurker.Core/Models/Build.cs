@@ -63,6 +63,8 @@ public class Build
     /// </summary>
     public SkillTreeInformation DefaultSkillTree { get; set; }
 
+    public string SelectedWeaponClass { get; set; }
+
     /// <summary>
     /// Gets or sets the value.
     /// </summary>

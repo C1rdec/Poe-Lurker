@@ -21,10 +21,12 @@ using PoeLurker.UI.Services;
 public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 {
     private const string AllItemClasses = "All classes";
+    private const string NoWeaponClass = "None";
     private static readonly string[] AttributeItemClasses = [AllItemClasses, .. ItemBaseTypes.AttributeItemClasses];
 
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
+    private readonly Action<Build> _saveWeaponClass;
     private readonly ItemFilterService _itemFilterService;
     private readonly SettingsService _settingsService;
     private readonly SoundService _soundService;
@@ -40,16 +42,18 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private bool _highlightBuildAttributeDraft;
     private string _selectedAttributeItemClass = AllItemClasses;
     private string _itemClassSearchText = string.Empty;
+    private string _weaponSearchText = string.Empty;
     private string _lastAppliedBaseFilter;
     private string _lastAppliedFilterStyle;
     private string _lastAppliedAdditionalFilter;
-    private string _lastAppliedBuildAttributeRule;
+    private string _lastAppliedBuildFilterRule;
     private bool? _plannerBuildSelected;
 
     public BuildDetailsViewModel(
         Build build,
         Action showBuildSelector,
         Action<bool, bool, bool> updatePlannerBuild,
+        Action<Build> saveWeaponClass,
         ItemFilterService itemFilterService,
         SettingsService settingsService,
         SoundService soundService,
@@ -61,6 +65,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         Build = build;
         _showBuildSelector = showBuildSelector;
         _updatePlannerBuild = updatePlannerBuild;
+        _saveWeaponClass = saveWeaponClass;
         _itemFilterService = itemFilterService;
         _settingsService = settingsService;
         _soundService = soundService;
@@ -76,7 +81,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _lastAppliedBaseFilter = _itemFilterService.SelectedBaseFilter;
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = _itemFilterService.AdditionalFilter;
-        _lastAppliedBuildAttributeRule = _itemFilterService.BuildAttributeRule;
+        _lastAppliedBuildFilterRule = _itemFilterService.BuildFilterRule;
         _ = RefreshFilterVersion();
     }
 
@@ -101,6 +106,53 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public bool HasMultipleSkillTrees => SkillTrees?.Count > 1;
 
     public bool IsDefaultSkillTreeSelected => Build?.SelectedSkillTree == Build?.DefaultSkillTree;
+
+    public bool HasBuild => Build != null;
+
+    public IReadOnlyList<string> WeaponClasses { get; } = [NoWeaponClass, .. ItemBaseTypes.WeaponClasses];
+
+    public IEnumerable<string> MatchingWeaponClasses => WeaponClasses.Where(itemClass =>
+        itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public string WeaponSearchText
+    {
+        get => _weaponSearchText;
+        set
+        {
+            if (Set(ref _weaponSearchText, value ?? string.Empty))
+            {
+                NotifyOfPropertyChange(nameof(MatchingWeaponClasses));
+                NotifyOfPropertyChange(nameof(SelectedWeaponClass));
+            }
+        }
+    }
+
+    public void ClearWeaponSearch() => WeaponSearchText = string.Empty;
+
+    public bool HasSelectedWeaponClass => Build?.SelectedWeaponClass != null;
+
+    public string SelectedWeaponClass
+    {
+        get => Build?.SelectedWeaponClass ?? NoWeaponClass;
+        set
+        {
+            if (Build == null || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            {
+                return;
+            }
+
+            Build.SelectedWeaponClass = value == NoWeaponClass ? null : value;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasSelectedWeaponClass));
+            _saveWeaponClass?.Invoke(Build);
+            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
 
     public SkillTreeInformation SelectedSkillTree
     {
@@ -405,7 +457,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter) || _itemFilterService.BuildAttributeRule != null;
+    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter) || _itemFilterService.BuildFilterRule != null;
 
     public bool AdditionalFilterEditorOpen => _editor == DetailsEditor.AdditionalFilter;
 
@@ -530,19 +582,19 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
         || !string.Equals(SelectedFilterStyle, _lastAppliedFilterStyle, StringComparison.Ordinal)
         || !string.Equals(AdditionalFilter ?? string.Empty, _lastAppliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal)
-        || !string.Equals(_itemFilterService.BuildAttributeRule, _lastAppliedBuildAttributeRule, StringComparison.Ordinal);
+        || !string.Equals(_itemFilterService.BuildFilterRule, _lastAppliedBuildFilterRule, StringComparison.Ordinal);
 
     public async Task SaveFilter()
     {
         var baseFilter = SelectedBaseFilter;
         var style = SelectedFilterStyle;
         var additionalFilter = AdditionalFilter;
-        var buildRule = _itemFilterService.BuildAttributeRule;
+        var buildRule = _itemFilterService.BuildFilterRule;
         await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: style);
         _lastAppliedBaseFilter = baseFilter;
         _lastAppliedFilterStyle = style;
         _lastAppliedAdditionalFilter = additionalFilter;
-        _lastAppliedBuildAttributeRule = buildRule;
+        _lastAppliedBuildFilterRule = buildRule;
         NotifyOfPropertyChange(nameof(CanSaveFilter));
     }
 

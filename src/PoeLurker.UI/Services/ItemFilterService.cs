@@ -208,6 +208,16 @@ public class ItemFilterService
         ? ItemBaseTypes.GetBuildRule(_build, BuildAttributeItemClass)
         : null;
 
+    internal string BuildFilterRule
+    {
+        get
+        {
+            var weaponRule = ItemBaseTypes.GetWeaponRule(_build?.SelectedWeaponClass);
+            var attributeRule = BuildAttributeRule;
+            return attributeRule == null ? weaponRule : FilterText.Compose(weaponRule, attributeRule);
+        }
+    }
+
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
         && Volatile.Read(ref _lastSavedFilter) == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
 
@@ -340,7 +350,7 @@ public class ItemFilterService
 
     private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
     {
-        var buildRule = BuildAttributeRule;
+        var buildRule = BuildFilterRule;
         var additionalRules = buildRule == null ? additionalFilter : FilterText.Compose(additionalFilter, buildRule);
         return new FilterSelection(GetBaseFilterUrl(baseFilter, style), additionalRules?.TrimEnd() ?? string.Empty);
     }

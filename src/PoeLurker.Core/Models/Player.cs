@@ -38,6 +38,8 @@ public sealed class Player
     /// </summary>
     public int? SkillTreeIndex { get; set; }
 
+    public string BuildWeaponClass { get; set; }
+
     /// <summary>
     /// Gets or sets the selected base filter strictness.
     /// </summary>
