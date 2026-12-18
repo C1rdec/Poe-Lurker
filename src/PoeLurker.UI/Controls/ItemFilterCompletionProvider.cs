@@ -7,7 +7,6 @@ using PoeLurker.UI.Services;
 
 namespace PoeLurker.UI.Controls;
 
-using System.IO;
 public class ItemFilterCompletionProvider : ICompletionProvider
 {
     private static readonly Regex ConditionRegex = new(@"^\s*(?<key>Class|BaseType)\b(?<rest>.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
@@ -38,8 +37,6 @@ public class ItemFilterCompletionProvider : ICompletionProvider
         "EnableDropSound", "EnableDropSoundIfAlertSound", "MinimapIcon", "PlayAlertSound", "PlayAlertSoundPositional",
         "PlayEffect", "SetBackgroundColor", "SetBorderColor", "SetFontSize", "SetTextColor",
     };
-
-    private static readonly Lazy<IReadOnlyList<string>> Classes = new(() => ReadLines("ItemClasses.txt"));
 
     public IReadOnlyList<ICompletionData> GetCompletions(string textBeforeCaret, bool forced, out int prefixLength)
     {
@@ -97,51 +94,25 @@ public class ItemFilterCompletionProvider : ICompletionProvider
 
         prefixLength = prefix.Length;
         var closingQuote = insideQuote ? "\"" : null;
-        FilterCompletionData CompleteValue(string name, string category = null)
-            => new(name, insideQuote ? name : $"\"{name}\"", closingQuote, 0, attributeCategory: category);
+        FilterCompletionData CompleteValue(string name)
+            => new(name, insideQuote ? name : $"\"{name}\"", closingQuote, 0);
 
         return string.Equals(condition.Groups["key"].Value, "Class", StringComparison.OrdinalIgnoreCase)
-            ? Classes.Value.Select(name => (ICompletionData)CompleteValue(name)).ToList()
-            : ItemBaseTypes.All.Select(item => (ICompletionData)CompleteValue(item.Name, item.Category)).ToList();
-    }
-
-    private static IReadOnlyList<string> ReadLines(string fileName)
-    {
-        var assembly = typeof(ItemFilterCompletionProvider).Assembly;
-        var resource = assembly.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith(fileName, StringComparison.OrdinalIgnoreCase));
-        if (resource == null)
-        {
-            return Array.Empty<string>();
-        }
-
-        using var stream = assembly.GetManifestResourceStream(resource);
-        using var reader = new StreamReader(stream);
-        var values = new List<string>();
-        string line;
-        while ((line = reader.ReadLine()) != null)
-        {
-            if (!string.IsNullOrWhiteSpace(line))
-            {
-                values.Add(line.Trim());
-            }
-        }
-
-        return values;
+            ? ItemBaseTypes.ItemClasses.Select(name => (ICompletionData)CompleteValue(name)).ToList()
+            : ItemBaseTypes.All.Select(item => (ICompletionData)CompleteValue(item.Name)).ToList();
     }
 
     private class FilterCompletionData : ICompletionData
     {
         private readonly string _insertText;
         private readonly string _closing;
-        private readonly string _attributeCategory;
 
         public FilterCompletionData(string text, string insertText, string closing, double priority,
-            string description = null, string attributeCategory = null)
+            string description = null)
         {
             Text = text;
             _insertText = insertText;
             _closing = closing;
-            _attributeCategory = attributeCategory;
             Priority = priority;
             Description = description;
         }
@@ -150,7 +121,7 @@ public class ItemFilterCompletionProvider : ICompletionProvider
 
         public object Content => new System.Windows.Controls.TextBlock
         {
-            Text = _attributeCategory == null ? Text : $"{Text}  ({_attributeCategory})",
+            Text = Text,
             Foreground = System.Windows.Media.Brushes.White,
             Padding = new System.Windows.Thickness(4, 2, 4, 2),
         };

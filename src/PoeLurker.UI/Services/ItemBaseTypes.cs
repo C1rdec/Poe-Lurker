@@ -1,19 +1,23 @@
 namespace PoeLurker.UI.Services;
 
-using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 
 internal static class ItemBaseTypes
 {
-    private static readonly Lazy<BaseType[]> BaseTypes = new(Load);
-    private static readonly Lazy<string[]> ItemClasses = new(() => AttributeBases
+    private static readonly Lazy<ItemData> Data = new(Load);
+    private static readonly Lazy<string[]> BuildAttributeClasses = new(() => AttributeBases
         .Select(item => item.ItemClass)
         .Where(itemClass => itemClass is not ("Bucklers" or "Crest Shields" or "Foci" or "Targes" or "Tower Shields"))
         .Distinct().Order(StringComparer.Ordinal).ToArray());
-    internal static IReadOnlyList<BaseType> All => BaseTypes.Value;
-    internal static IReadOnlyList<string> AttributeItemClasses => ItemClasses.Value;
-    private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass != null);
+    internal static IReadOnlyList<BaseType> All => Data.Value.BaseTypes;
+    internal static IReadOnlyList<string> ItemClasses => Data.Value.ItemClasses;
+    internal static IEnumerable<BaseType> Weapons => All.Where(item => item.IsWeapon);
+    internal static IReadOnlyList<string> AttributeItemClasses => BuildAttributeClasses.Value;
+    private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass is
+        "Body Armours" or "Boots" or "Gloves" or "Helmets" or "Bucklers" or "Crest Shields" or "Foci" or "Targes" or "Tower Shields");
 
     internal static string GetBuildRule(Build build, string itemClass)
     {
@@ -23,11 +27,10 @@ internal static class ItemBaseTypes
             return null;
         }
 
-        var dominantAttribute = preferredAttributes[0];
-        var matches = AttributeBases.Where(item => GetAttributeOptions(item).Any(attributes =>
-            attributes.Length == 1
-                ? attributes[0] == dominantAttribute
-                : attributes.Length == preferredAttributes.Count && attributes.All(preferredAttributes.Contains))).ToArray();
+        var dominantAttribute = Enum.Parse<ItemAttribute>(preferredAttributes[0]);
+        var preferredCombination = Enum.Parse<ItemAttribute>(string.Join(", ", preferredAttributes));
+        var matches = AttributeBases.Where(item => item.AttributeRequirements?.Any(attributes =>
+            attributes == dominantAttribute || attributes == preferredCombination) == true).ToArray();
         var names = QuoteNames(matches);
         if (names.Length == 0)
         {
@@ -50,31 +53,41 @@ internal static class ItemBaseTypes
         return FilterText.Compose(classRule, attributeRule);
     }
 
-    private static IEnumerable<string[]> GetAttributeOptions(BaseType item) => item.Category.Split(" or ")
-        .Select(requirement => requirement.Split(" + "));
-
     private static string QuoteNames(IEnumerable<BaseType> items) => string.Join(' ', items.Select(item => $"\"{item.Name}\""));
 
-    private static BaseType[] Load()
+    private static ItemData Load()
     {
-        using var stream = typeof(ItemBaseTypes).Assembly.GetManifestResourceStream("PoeLurker.UI.Assets.Filter.BaseTypes.txt");
-        using var reader = new StreamReader(stream);
-        var items = new List<BaseType>();
-        while (reader.ReadLine() is { } line)
+        using var stream = typeof(ItemBaseTypes).Assembly.GetManifestResourceStream("PoeLurker.UI.Assets.Filter.ItemData.json");
+        return JsonSerializer.Deserialize<ItemData>(stream, new JsonSerializerOptions
         {
-            if (string.IsNullOrWhiteSpace(line))
-            {
-                continue;
-            }
-
-            var fields = line.Split('\t', 3);
-            var category = fields.ElementAtOrDefault(1);
-            var itemClass = fields.ElementAtOrDefault(2);
-            items.Add(new BaseType(fields[0], category, itemClass));
-        }
-
-        return items.ToArray();
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        });
     }
 
-    internal sealed record BaseType(string Name, string Category, string ItemClass);
+    private sealed record ItemData(string[] ItemClasses, Dictionary<string, WeaponHandedness> WeaponClasses, BaseType[] BaseTypes);
+
+    [JsonConverter(typeof(JsonStringEnumConverter<WeaponHandedness>))]
+    internal enum WeaponHandedness
+    {
+        None = 0,
+        OneHanded = 1,
+        TwoHanded = 2,
+    }
+
+    [Flags]
+    [JsonConverter(typeof(JsonStringEnumConverter<ItemAttribute>))]
+    internal enum ItemAttribute
+    {
+        None = 0,
+        Str = 1,
+        Dex = 2,
+        Int = 4,
+    }
+
+    internal sealed record BaseType(string Name, string ItemClass, ItemAttribute[] AttributeRequirements, int? RequiredLevel)
+    {
+        internal WeaponHandedness Handedness => ItemClass == null ? WeaponHandedness.None : Data.Value.WeaponClasses.GetValueOrDefault(ItemClass);
+
+        internal bool IsWeapon => Handedness != WeaponHandedness.None;
+    }
 }
