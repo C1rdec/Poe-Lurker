@@ -228,7 +228,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Path Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
+                <Image Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
                 <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Select a build" />
                 <Path Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource BuildOverlay.Caret}" />
             </Grid>

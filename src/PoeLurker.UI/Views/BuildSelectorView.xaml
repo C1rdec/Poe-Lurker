@@ -45,7 +45,7 @@
                 </Style>
             </Button.Style>
             <StackPanel Orientation="Horizontal">
-                <Path Margin="0,0,12,0" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
+                <Image Margin="0,0,12,0" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
                 <TextBlock Text="No build" />
             </StackPanel>
         </Button>
