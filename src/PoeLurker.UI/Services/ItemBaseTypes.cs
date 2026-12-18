@@ -21,8 +21,11 @@ internal static class ItemBaseTypes
 
         var preferredAttributes = build.PreferredAttributes;
         var candidates = All.Where(item => item.ItemClass != null && (itemClass == null || item.ItemClass == itemClass));
+        var dominantAttribute = preferredAttributes[0];
         var matches = candidates.Where(item => GetAttributeOptions(item).Any(attributes =>
-            attributes.Length == preferredAttributes.Count && attributes.All(preferredAttributes.Contains)));
+            attributes.Length == 1
+                ? attributes[0] == dominantAttribute
+                : attributes.Length == preferredAttributes.Count && attributes.All(preferredAttributes.Contains)));
         var names = QuoteNames(matches);
         if (names.Length == 0)
         {
