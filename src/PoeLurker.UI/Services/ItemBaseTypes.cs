@@ -39,7 +39,7 @@ internal static class ItemBaseTypes
             var hideFrom = tiers[i + 1].Key + upgradeGrace;
             if (hideFrom < campaignEnd)
             {
-                rules.Add($"Hide\n    Class == \"{weaponClass}\"\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}\n    AreaLevel < {campaignEnd}");
+                rules.Add($"Hide\n    Class == \"{weaponClass}\"\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}");
             }
         }
 
