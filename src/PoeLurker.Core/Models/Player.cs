@@ -41,6 +41,8 @@ public sealed class Player
     // Null follows the build's equipped weapon; an empty string explicitly disables weapon rules.
     public string BuildWeaponClass { get; set; }
 
+    public string StandaloneWeaponClass { get; set; }
+
     public bool HighlightWeapon { get; set; }
 
     /// <summary>
@@ -58,6 +60,9 @@ public sealed class Player
     public bool HighlightBuildAttribute { get; set; }
 
     public string BuildAttributeItemClass { get; set; }
+
+    // The first attribute is dominant; an optional second attribute forms a hybrid.
+    public string[] StandaloneAttributes { get; set; }
 
     /// <summary>
     /// Gets or sets the ignored map mods.

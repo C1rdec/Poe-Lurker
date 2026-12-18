@@ -20,6 +20,17 @@
                 <Setter Property="Margin" Value="0,0,18,0" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
+            <DataTemplate x:Key="AttributeOptionTemplate">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="12" Height="12" Margin="0,0,7,0" VerticalAlignment="Center"
+                             Stroke="{StaticResource BuildOverlay.Brushes.Muted}" StrokeThickness="0.6">
+                        <Ellipse.Fill>
+                            <SolidColorBrush Color="{Binding Color}" />
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                </StackPanel>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid Margin="14,6,14,16"
@@ -32,7 +43,7 @@
         </Grid.RowDefinitions>
 
         <!--  Build row: portrait overlapping the build card  -->
-        <Grid Grid.Row="0" Height="66">
+        <Grid Grid.Row="0" Height="66" Visibility="{Binding HasBuild, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Border Height="46"
                     Margin="30,0,0,0"
                     VerticalAlignment="Center"
@@ -190,6 +201,38 @@
                          StrokeThickness="1" />
             </Grid>
         </Grid>
+
+        <Button x:Name="BackToBuildSelector"
+                Grid.Row="0"
+                MinHeight="30"
+                Height="30"
+                Padding="12,3"
+                HorizontalContentAlignment="Stretch"
+                FontSize="16"
+                Focusable="True"
+                FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                ToolTip="Select a build">
+            <Button.Style>
+                <Style BasedOn="{StaticResource BuildOverlay.BevelButton}" TargetType="Button">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasBuild}" Value="False">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Path Margin="0,0,12,0" VerticalAlignment="Center" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Select a build" />
+                <Path Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource BuildOverlay.Caret}" />
+            </Grid>
+        </Button>
 
         <!--  Item filter card  -->
         <Border x:Name="MainFilterCard" Grid.Row="1" Margin="0,8,0,8">
@@ -667,8 +710,7 @@
                     </Grid>
 
                     <StackPanel Grid.Row="1" Margin="2,0,0,8">
-                        <Grid Margin="0,0,0,8"
-                              Visibility="{Binding HasBuild, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Grid Margin="0,0,0,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
                                 <ColumnDefinition Width="*" />
@@ -731,7 +773,80 @@
                                                    OnContent="On"
                                                    Style="{StaticResource BuildOverlay.Switch}" />
                         </Grid>
-                        <Grid>
+                        <Button x:Name="OpenAttributePicker"
+                                Margin="0,0,0,4"
+                                Padding="0,2"
+                                HorizontalAlignment="Left"
+                                Focusable="True"
+                                FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                AutomationProperties.Name="Select dominant attributes"
+                                ToolTip="Choose the attributes used to highlight armour"
+                                Visibility="{Binding ShowAttributePrompt, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Style="{StaticResource BuildOverlay.IconButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <Grid Width="30" Height="30" Margin="0,0,10,0">
+                                    <Ellipse Fill="{StaticResource BuildOverlay.Brushes.Inset}"
+                                             Stroke="{StaticResource BuildOverlay.Brushes.Gold}" StrokeThickness="1.3" />
+                                    <Path Width="10" Height="10" Data="M5,0 L5,10 M0,5 L10,5"
+                                          Stroke="{StaticResource BuildOverlay.Brushes.Gold}" StrokeThickness="1.4" Stretch="Uniform" />
+                                </Grid>
+                                <TextBlock Text="Select dominant attributes" FontSize="15" VerticalAlignment="Center"
+                                           Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Border Margin="0,0,0,4"
+                                Padding="9,7"
+                                Background="{StaticResource BuildOverlay.Brushes.Inset}"
+                                BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                                BorderThickness="1" CornerRadius="3"
+                                Visibility="{Binding IsAttributePickerOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Dominant attributes" Grid.ColumnSpan="2" FontSize="16"
+                                           Foreground="{StaticResource BuildOverlay.Brushes.Gold}" Margin="0,0,0,7" />
+                                <StackPanel Grid.Row="1" Margin="0,0,5,0">
+                                    <TextBlock Text="Primary" FontSize="13" Margin="0,0,0,3" />
+                                    <ComboBox AutomationProperties.Name="Primary attribute" FontSize="14"
+                                              ItemsSource="{Binding DominantAttributeOptions}"
+                                              SelectedItem="{Binding SelectedDominantAttribute, Mode=TwoWay}"
+                                              ItemTemplate="{StaticResource AttributeOptionTemplate}"
+                                              Style="{StaticResource BuildOverlay.CompactComboBox}" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="5,0,0,0">
+                                    <TextBlock Text="Secondary (optional)" FontSize="13" Margin="0,0,0,3" />
+                                    <ComboBox AutomationProperties.Name="Secondary attribute" FontSize="14"
+                                              ItemsSource="{Binding SecondaryAttributeOptions}"
+                                              SelectedItem="{Binding SelectedSecondaryAttribute, Mode=TwoWay}"
+                                              ItemTemplate="{StaticResource AttributeOptionTemplate}"
+                                              Style="{StaticResource BuildOverlay.CompactComboBox}" />
+                                </StackPanel>
+                                <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,9,0,0" LastChildFill="False">
+                                    <Button x:Name="ClearAttributes" DockPanel.Dock="Left" Content="Clear"
+                                            Focusable="True" FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                            Visibility="{Binding HasStandaloneAttributes, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                            Style="{StaticResource BuildOverlay.Chip}" />
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button x:Name="CancelAttributePicker" Content="Cancel" Margin="0,0,6,0"
+                                                Focusable="True" FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                                Style="{StaticResource BuildOverlay.Chip}" />
+                                        <Button x:Name="ConfirmAttributes" Content="Apply"
+                                                Focusable="True" FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                                Style="{StaticResource BuildOverlay.Chip}" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+
+                        <Grid Visibility="{Binding ShowArmourControls, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
                                 <ColumnDefinition Width="*" />
@@ -741,46 +856,68 @@
                                 <TextBlock VerticalAlignment="Center"
                                            FontSize="15"
                                            Text="Armour" />
-                                <Ellipse Margin="8,0,0,0"
-                                         VerticalAlignment="Center"
-                                         AutomationProperties.Name="{Binding BuildAttributeClass}"
-                                         ToolTip="{Binding BuildAttributeClass}">
-                                    <Ellipse.Style>
-                                        <Style TargetType="Ellipse">
-                                            <Setter Property="Width" Value="10" />
-                                            <Setter Property="Height" Value="10" />
-                                            <Setter Property="Fill">
-                                                <Setter.Value>
-                                                    <SolidColorBrush Color="{Binding PrimaryAttributeColor}" />
-                                                </Setter.Value>
-                                            </Setter>
+                                <Button Margin="8,0,0,0" Padding="0" VerticalAlignment="Center"
+                                        cal:Message.Attach="OpenAttributePicker"
+                                        AutomationProperties.Name="{Binding BuildAttributeClass}"
+                                        ToolTipService.ShowOnDisabled="True">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.IconButton}">
+                                            <Setter Property="ToolTip" Value="{Binding BuildAttributeClass}" />
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HasHybridAttributeClass}" Value="True">
-                                                    <Setter Property="Width" Value="14" />
-                                                    <Setter Property="Height" Value="14" />
-                                                    <Setter Property="Stroke" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                                    <Setter Property="StrokeThickness" Value="0.8" />
-                                                    <Setter Property="Fill">
-                                                        <Setter.Value>
-                                                            <LinearGradientBrush StartPoint="0,0.22" EndPoint="1,0.78">
-                                                                <GradientStop Offset="0.46" Color="{Binding PrimaryAttributeColor}" />
-                                                                <GradientStop Offset="0.46" Color="Black" />
-                                                                <GradientStop Offset="0.54" Color="Black" />
-                                                                <GradientStop Offset="0.54" Color="{Binding SecondaryAttributeColor}" />
-                                                            </LinearGradientBrush>
-                                                        </Setter.Value>
-                                                    </Setter>
+                                                <DataTrigger Binding="{Binding HasBuild}" Value="False">
+                                                    <Setter Property="ToolTip" Value="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}" />
+                                                    <Setter Property="Focusable" Value="True" />
+                                                    <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}" />
                                                 </DataTrigger>
-                                                <DataTrigger Binding="{Binding HighlightBuildAttributeDraft}" Value="False">
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding HasBuild}" Value="True" />
+                                                        <Condition Binding="{Binding HighlightBuildAttributeDraft}" Value="False" />
+                                                    </MultiDataTrigger.Conditions>
                                                     <Setter Property="Visibility" Value="Collapsed" />
-                                                </DataTrigger>
+                                                </MultiDataTrigger>
                                                 <DataTrigger Binding="{Binding BuildAttributeClass}" Value="">
                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </Ellipse.Style>
-                                </Ellipse>
+                                    </Button.Style>
+                                    <Ellipse>
+                                        <Ellipse.Style>
+                                            <Style TargetType="Ellipse">
+                                                <Setter Property="Width" Value="10" />
+                                                <Setter Property="Height" Value="10" />
+                                                <Setter Property="Fill">
+                                                    <Setter.Value>
+                                                        <SolidColorBrush Color="{Binding PrimaryAttributeColor}" />
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasHybridAttributeClass}" Value="True">
+                                                        <Setter Property="Width" Value="14" />
+                                                        <Setter Property="Height" Value="14" />
+                                                        <Setter Property="Stroke" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                                        <Setter Property="StrokeThickness" Value="0.8" />
+                                                        <Setter Property="Fill">
+                                                            <Setter.Value>
+                                                                <LinearGradientBrush StartPoint="0,0.22" EndPoint="1,0.78">
+                                                                    <GradientStop Offset="0.46" Color="{Binding PrimaryAttributeColor}" />
+                                                                    <GradientStop Offset="0.46" Color="Black" />
+                                                                    <GradientStop Offset="0.54" Color="Black" />
+                                                                    <GradientStop Offset="0.54" Color="{Binding SecondaryAttributeColor}" />
+                                                                </LinearGradientBrush>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding HasBuild}" Value="False">
+                                                        <Setter Property="Width" Value="16" />
+                                                        <Setter Property="Height" Value="16" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Ellipse.Style>
+                                    </Ellipse>
+                                </Button>
                             </StackPanel>
                             <ComboBox x:Name="MatchingAttributeItemClasses"
                                       Grid.Column="1"
@@ -793,7 +930,7 @@
                                       IsTextSearchEnabled="False"
                                       SelectedItem="{Binding SelectedAttributeItemClass, Mode=TwoWay}"
                                       Style="{StaticResource BuildOverlay.CompactComboBox}"
-                                      ToolTip="Adds a pink border to bases in this class that match the build's attributes."
+                                      ToolTip="Adds a pink border to bases in this class that match the selected attributes."
                                       Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <ComboBox.Tag>
                                     <TextBox x:Name="ItemClassSearchBox"
@@ -817,7 +954,7 @@
                                                    Style="{StaticResource BuildOverlay.Switch}">
                                 <Controls:ToggleSwitch.ToolTip>
                                     <TextBlock MaxWidth="260"
-                                               Text="Highlights Magic or better gear using attribute totals exported by Path of Building."
+                                               Text="Highlights Magic or better gear matching the dominant attributes."
                                                TextWrapping="Wrap" />
                                 </Controls:ToggleSwitch.ToolTip>
                             </Controls:ToggleSwitch>

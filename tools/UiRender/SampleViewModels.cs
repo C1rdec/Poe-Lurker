@@ -15,12 +15,12 @@ using Winook;
 /// </summary>
 public static class SampleViewModels
 {
-    public static object Create(string viewName, string tab)
+    public static object Create(string viewName, string tab, string sample = null)
     {
         return viewName switch
         {
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
-            "BuildView" => new BuildSampleViewModel(),
+            "BuildView" => new BuildSampleViewModel(sample),
             "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
             "ManaBulbView" => new ManaBulbSampleViewModel(),
@@ -196,6 +196,29 @@ public sealed class HotkeySampleViewModel(string name, Modifiers modifier, KeyCo
 /// </summary>
 public sealed class BuildSampleViewModel : PropertyChangedBase
 {
+    public BuildSampleViewModel(string sample = null)
+    {
+        BuildDetails.HasBuild = sample is not ("no-build" or "no-build-hidden-tip" or "no-build-advanced" or "no-build-attribute-picker" or "no-build-attributes-selected");
+        if (sample is "no-build-advanced" or "no-build-attribute-picker" or "no-build-attributes-selected")
+        {
+            BuildDetails.AdditionalFilterEditorOpen = true;
+            BuildDetails.HighlightWeapon = true;
+            BuildDetails.HasStandaloneAttributes = sample == "no-build-attributes-selected";
+            BuildDetails.IsAttributePickerOpen = sample == "no-build-attribute-picker";
+            BuildDetails.HighlightBuildAttributeDraft = BuildDetails.HasStandaloneAttributes;
+            BuildDetails.BuildAttributeClass = BuildDetails.HasStandaloneAttributes ? "STR + DEX" : string.Empty;
+            BuildDetails.HasHybridAttributeClass = BuildDetails.HasStandaloneAttributes;
+            BuildDetails.PrimaryAttributeColor = Color.FromRgb(228, 102, 98);
+        }
+
+        if (sample == "no-build-hidden-tip")
+        {
+            BuildDetails.ShowBuildPlannerGuide = false;
+            BuildDetails.ShowSupportCard = false;
+        }
+        IsBuildSelectorVisible = sample == "selector";
+    }
+
     public double ContentScale { get; set; } = 1;
 
     public bool IsOpen { get; set; } = true;
@@ -203,10 +226,11 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
     public PlayerSampleViewModel ActivePlayer { get; } = new();
 
     public BuildDetailsSampleViewModel BuildDetails { get; } = new();
+    public BuildSelectorSampleViewModel BuildSelector { get; } = new();
 
-    public object ActiveBuildContent => BuildDetails;
+    public object ActiveBuildContent => IsBuildSelectorVisible ? BuildSelector : BuildDetails;
 
-    public bool IsBuildSelectorVisible => false;
+    public bool IsBuildSelectorVisible { get; }
 
     public bool HasNoBuilds => false;
 
@@ -235,6 +259,24 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
     public void ShowBuildDetails()
     {
     }
+}
+
+public sealed class BuildSelectorSampleViewModel : PropertyChangedBase
+{
+    public ObservableCollection<BuildConfigurationViewModel> Builds { get; } =
+    [
+        new(new Build { Name = "Lightning Arrow", Class = "Ranger", Ascendancy = "Deadeye" }) { Selected = true },
+        new(new Build { Name = "Spark Stormweaver", Class = "Sorceress", Ascendancy = "Stormweaver" }),
+    ];
+
+    public string SearchText { get; set; } = string.Empty;
+    public bool IsSearching => false;
+    public bool IsNoBuildSelected => false;
+    public bool ShowSkeleton => false;
+    public bool ShowNoSearchResults => false;
+
+    public void SelectNoBuild() { }
+    public void Select(BuildConfigurationViewModel build) { }
 }
 
 /// <summary>
@@ -335,7 +377,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool IsDefaultSkillTreeSelected => true;
 
-    public bool HasBuild => true;
+    public bool HasBuild { get; set; } = true;
 
     public string[] WeaponClasses { get; } = ["None", "Bows", "Claws", "Crossbows", "Daggers", "Fishing Rods", "Flails", "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Sceptres", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces", "Two Hand Swords", "Wands"];
 
@@ -438,6 +480,31 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public Color PrimaryAttributeColor { get; set; } = Color.FromRgb(105, 169, 238);
 
     public Color SecondaryAttributeColor { get; set; } = Color.FromRgb(125, 187, 103);
+
+    public bool HasStandaloneAttributes { get; set; }
+    public bool IsAttributePickerOpen { get; set; }
+    public bool ShowAttributePrompt => !HasBuild && !HasStandaloneAttributes && !IsAttributePickerOpen;
+    public bool ShowArmourControls => (HasBuild || HasStandaloneAttributes) && !IsAttributePickerOpen;
+    public bool CanOpenAttributePicker => !HasBuild;
+    public bool CanConfirmAttributes => true;
+
+    private static readonly BuildDetailsViewModel.AttributeOption[] SampleAttributeOptions =
+    [
+        new(null, "None", Colors.Transparent),
+        new("Str", "Strength", Color.FromRgb(228, 102, 98)),
+        new("Dex", "Dexterity", Color.FromRgb(125, 187, 103)),
+        new("Int", "Intelligence", Color.FromRgb(105, 169, 238)),
+    ];
+
+    public IReadOnlyList<BuildDetailsViewModel.AttributeOption> DominantAttributeOptions => SampleAttributeOptions;
+    public IEnumerable<BuildDetailsViewModel.AttributeOption> SecondaryAttributeOptions => SampleAttributeOptions.Where(option => option != SelectedDominantAttribute);
+    public BuildDetailsViewModel.AttributeOption SelectedDominantAttribute { get; set; } = SampleAttributeOptions[1];
+    public BuildDetailsViewModel.AttributeOption SelectedSecondaryAttribute { get; set; } = SampleAttributeOptions[2];
+
+    public void OpenAttributePicker() { }
+    public void CancelAttributePicker() { }
+    public void ConfirmAttributes() { }
+    public void ClearAttributes() { }
 
     public string[] MatchingAttributeItemClasses { get; set; } = ["All classes", "Body Armours", "Boots", "Helmets"];
 

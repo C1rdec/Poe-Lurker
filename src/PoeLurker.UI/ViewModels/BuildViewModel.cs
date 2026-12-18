@@ -349,7 +349,7 @@ public class BuildViewModel : PoeOverlayBase
     /// <summary>
     /// Gets a value indicating whether no build is selected.
     /// </summary>
-    public bool HasNoBuildSelected => BuildSelector?.Builds.Count > 0 && !BuildSelector.Builds.Any(b => b.Selected);
+    public bool HasNoBuildSelected => BuildSelector?.Builds.Count > 0 && BuildSelector.IsNoBuildSelected;
 
     /// <summary>
     /// Gets a value indicating whether no build was detected.
@@ -466,8 +466,20 @@ public class BuildViewModel : PoeOverlayBase
         _currentBuild = build;
         if (build == null)
         {
-            ShowBuildSelector();
+            _pendingBuildPath = null;
+            _pendingWeaponClass = null;
+            if (_activePlayer != null)
+            {
+                _activePlayer.BuildPath = null;
+                _activePlayer.SkillTreeIndex = null;
+                _activePlayer.BuildWeaponClass = null;
+                QueueBackgroundWork(_playerService.Save);
+            }
+
+            BuildSelector.SetSelected(null);
             _buildWatcher.Watch(null);
+            IsPlannerSettingsOpen = false;
+            UpdateBuildDetailsAndFilter(null);
             return;
         }
 
@@ -1083,6 +1095,11 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="e">The e.</param>
     private void PlayerService_PlayerChanged(object sender, Player e)
     {
+        if (e != null && ReferenceEquals(_activePlayer, e))
+        {
+            return;
+        }
+
         _activePlayer = e;
 
         if (e == null)

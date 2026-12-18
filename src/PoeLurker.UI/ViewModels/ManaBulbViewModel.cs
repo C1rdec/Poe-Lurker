@@ -68,7 +68,8 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
 
     public bool ShowBuildAttributeStatus => PoeApplicationContext.Poe2
         && _session?.IsInHideoutOrTown == true
-        && _itemFilterService.ItemFilterEnabled && _itemFilterService.HighlightBuildAttribute;
+        && _itemFilterService.ItemFilterEnabled && _itemFilterService.HighlightBuildAttribute
+        && _itemFilterService.HasAttributeSelection;
 
     public string BuildAttributeItemClass => _itemFilterService.BuildAttributeItemClass;
 

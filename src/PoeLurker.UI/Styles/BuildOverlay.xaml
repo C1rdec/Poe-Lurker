@@ -62,6 +62,7 @@
     <Geometry x:Key="BuildOverlay.Icons.Tree">M10,21V18H3L8,13H5L10,8H7L12,3L17,8H14L19,13H16L21,18H14V21H10Z</Geometry>
     <Geometry x:Key="BuildOverlay.Icons.Weapon">M21,3 L21,7 L10,18 L12,20 L10,22 L7,19 L3,23 L1,21 L5,17 L2,14 L4,12 L6,14 L17,3 Z</Geometry>
     <Geometry x:Key="BuildOverlay.Icons.Caret">M0,0 L10,0 L5,6 Z</Geometry>
+    <Geometry x:Key="BuildOverlay.Icons.NoBuild">M12,2 A10,10 0 1 1 12,22 A10,10 0 1 1 12,2 M5,19 L19,5</Geometry>
     <Geometry x:Key="BuildOverlay.Icons.Patreon">M14.82 2.41C18.78 2.41 22 5.65 22 9.62C22 13.58 18.78 16.8 14.82 16.8C10.85 16.8 7.61 13.58 7.61 9.62C7.61 5.65 10.85 2.41 14.82 2.41M2 21.6H5.5V2.41H2V21.6Z</Geometry>
 
     <Style x:Key="BuildOverlay.Icon" TargetType="Path">
@@ -76,6 +77,15 @@
         <Setter Property="Data" Value="{StaticResource BuildOverlay.Icons.Caret}" />
         <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
         <Setter Property="Stretch" Value="Fill" />
+    </Style>
+
+    <Style x:Key="BuildOverlay.NoBuildIcon" TargetType="Path">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Data" Value="{StaticResource BuildOverlay.Icons.NoBuild}" />
+        <Setter Property="Stroke" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="Stretch" Value="Uniform" />
     </Style>
 
     <Style x:Key="BuildOverlay.Divider" TargetType="Rectangle">

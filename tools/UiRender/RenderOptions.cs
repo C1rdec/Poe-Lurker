@@ -12,6 +12,8 @@ public sealed class RenderOptions
 
     public string Tab { get; private set; }
 
+    public string Sample { get; private set; }
+
     public string OutputDirectory { get; private set; }
 
     public double? Width { get; private set; }
@@ -33,6 +35,8 @@ public sealed class RenderOptions
 
           --view <Name>     View type in PoeLurker.UI.Views (default: SettingsView)
           --tab <Name>      Tab to select, by SettingsTab value, Tag or Header (SettingsView default: ItemAlerts)
+          --sample <Name>   BuildView sample (no-build, no-build-hidden-tip, no-build-advanced,
+                            no-build-attribute-picker, no-build-attributes-selected, or selector)
           --out <Dir>       Output folder (default: tools/UiRender/output)
           --width <Px>      Override window width
           --height <Px>     Override window height
@@ -58,6 +62,9 @@ public sealed class RenderOptions
                     break;
                 case "--tab":
                     options.Tab = Next();
+                    break;
+                case "--sample":
+                    options.Sample = Next();
                     break;
                 case "--out":
                     options.OutputDirectory = Next();

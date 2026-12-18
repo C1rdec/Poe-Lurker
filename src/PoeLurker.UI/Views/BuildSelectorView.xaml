@@ -16,6 +16,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBox x:Name="SearchBox"
@@ -25,7 +26,30 @@
                  Controls:TextBoxHelper.Watermark="Search builds"
                  Style="{StaticResource BuildOverlay.TextBox}"
                  Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
-    <ItemsControl Grid.Row="1"
+        <Button x:Name="SelectNoBuild"
+                Grid.Row="1"
+                Margin="8,4"
+                MinHeight="30"
+                Padding="12,4"
+                Focusable="True"
+                FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                FontFamily="pack://application:,,,/Assets/#Fontin"
+                ToolTip="Clear the selected build">
+            <Button.Style>
+                <Style BasedOn="{StaticResource BuildOverlay.BevelButton}" TargetType="Button">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsNoBuildSelected}" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+            <StackPanel Orientation="Horizontal">
+                <Path Margin="0,0,12,0" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
+                <TextBlock Text="No build" />
+            </StackPanel>
+        </Button>
+    <ItemsControl Grid.Row="2"
                   ItemsSource="{Binding SkeletonItems}"
                   IsHitTestVisible="False"
                   Visibility="{Binding ShowSkeleton, Converter={StaticResource BooleanToVisibilityConverter}}">
@@ -68,7 +92,7 @@
         </ItemsControl.ItemTemplate>
     </ItemsControl>
         <ItemsControl x:Name="Builds"
-                      Grid.Row="1"
+                      Grid.Row="2"
                       PreviewMouseWheel="ScrollViewer_PreviewMouseWheel"
                       ScrollViewer.ScrollChanged="ScrollViewer_ScrollChanged"
                       VirtualizingPanel.IsVirtualizing="True"
@@ -199,7 +223,7 @@
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ItemsControl>
-        <TextBlock Grid.Row="1"
+        <TextBlock Grid.Row="2"
                    Margin="8,16"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"

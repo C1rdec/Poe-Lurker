@@ -97,6 +97,8 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public bool IsSearching => !string.IsNullOrWhiteSpace(SearchText);
 
+    public bool IsNoBuildSelected => string.IsNullOrEmpty(_selectedPath);
+
     /// <summary>
     /// Gets a value indicating whether the search returned no builds.
     /// </summary>
@@ -205,21 +207,24 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
         {
             build.Selected = !string.IsNullOrEmpty(buildPath) && build.Build.FilePath == buildPath;
         }
+
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsNoBuildSelected)));
     }
 
     /// <summary>
     /// Selects the specified build.
     /// </summary>
-    /// <param name="build">The build.</param>
+    /// <param name="viewModel">The build configuration.</param>
     public void Select(BuildConfigurationViewModel viewModel)
     {
-        foreach (var build in Builds)
-        {
-            build.Selected = false;
-        }
+        SelectBuild(viewModel.Build);
+    }
 
-        viewModel.Selected = true;
-        _selectedPath = viewModel.Build.FilePath;
+    public void SelectNoBuild() => SelectBuild(null);
+
+    private void SelectBuild(Build build)
+    {
+        SetSelected(build?.FilePath);
         if (SearchText == string.Empty)
         {
             // The search box may still have text waiting for its binding delay.
@@ -230,7 +235,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
             SearchText = string.Empty;
         }
 
-        BuildSelected?.Invoke(this, viewModel.Build);
+        BuildSelected?.Invoke(this, build);
     }
 
     #endregion

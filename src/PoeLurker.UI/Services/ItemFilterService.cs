@@ -42,8 +42,10 @@ public class ItemFilterService
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
     private bool _pendingHighlightWeapon;
+    private string _pendingStandaloneWeaponClass;
     private bool _pendingHighlightBuildAttribute;
     private string _pendingBuildAttributeItemClass;
+    private string[] _pendingStandaloneAttributes;
     private Build _build;
     private FilterSelection _lastSavedFilter;
     public Func<string, Task> ApplyInGameAsync { get; set; }
@@ -192,7 +194,59 @@ public class ItemFilterService
         }
     }
 
+    public string StandaloneWeaponClass
+    {
+        get
+        {
+            var weaponClass = _playerService.ActivePlayer is { } player
+                ? player.StandaloneWeaponClass
+                : _pendingStandaloneWeaponClass;
+            return weaponClass != null && ItemBaseTypes.WeaponClasses.Contains(weaponClass) ? weaponClass : null;
+        }
+
+        set
+        {
+            var player = _playerService.ActivePlayer;
+            if (player == null)
+            {
+                _pendingStandaloneWeaponClass = value;
+            }
+            else if (player.StandaloneWeaponClass != value)
+            {
+                player.StandaloneWeaponClass = value;
+                _playerService.Save();
+            }
+        }
+    }
+
     public bool HighlightBuildAttribute => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
+
+    public IReadOnlyList<string> StandaloneAttributes => NormalizeStandaloneAttributes(_playerService.ActivePlayer is { } player
+        ? player.StandaloneAttributes
+        : _pendingStandaloneAttributes);
+
+    public void SetStandaloneAttributes(IEnumerable<string> attributes)
+    {
+        var selection = NormalizeStandaloneAttributes(attributes);
+        var player = _playerService.ActivePlayer;
+        if (player == null)
+        {
+            _pendingStandaloneAttributes = selection;
+        }
+        else if (player.StandaloneAttributes == null || !player.StandaloneAttributes.SequenceEqual(selection))
+        {
+            player.StandaloneAttributes = selection;
+            _playerService.Save();
+        }
+
+        BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private static string[] NormalizeStandaloneAttributes(IEnumerable<string> attributes) => (attributes ?? [])
+        .Where(attribute => attribute is "Str" or "Dex" or "Int")
+        .Distinct(StringComparer.Ordinal)
+        .Take(2)
+        .ToArray();
 
     public string BuildAttributeItemClass
     {
@@ -223,15 +277,20 @@ public class ItemFilterService
         BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    private IReadOnlyList<string> PreferredAttributes => _build?.PreferredAttributes ?? StandaloneAttributes;
+
+    internal bool HasAttributeSelection => PreferredAttributes.Count > 0;
+
     internal string BuildAttributeRule => HighlightBuildAttribute
-        ? ItemBaseTypes.GetBuildRule(_build, BuildAttributeItemClass)
+        ? ItemBaseTypes.GetAttributeRule(PreferredAttributes, BuildAttributeItemClass)
         : null;
 
     internal string BuildFilterRule
     {
         get
         {
-            var weaponRule = HighlightWeapon ? ItemBaseTypes.GetWeaponRule(_build?.SelectedWeaponClass) : null;
+            var weaponClass = _build == null ? StandaloneWeaponClass : _build.SelectedWeaponClass;
+            var weaponRule = HighlightWeapon ? ItemBaseTypes.GetWeaponRule(weaponClass) : null;
             var attributeRule = BuildAttributeRule;
             return attributeRule == null ? weaponRule : FilterText.Compose(weaponRule, attributeRule);
         }
@@ -266,8 +325,10 @@ public class ItemFilterService
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
         _pendingHighlightWeapon = false;
+        _pendingStandaloneWeaponClass = null;
         _pendingHighlightBuildAttribute = false;
         _pendingBuildAttributeItemClass = null;
+        _pendingStandaloneAttributes = null;
     }
 
     public void ApplyPendingTo(Core.Models.Player player)
@@ -302,6 +363,12 @@ public class ItemFilterService
             changed = true;
         }
 
+        if (_pendingStandaloneWeaponClass != null && player.StandaloneWeaponClass == null)
+        {
+            player.StandaloneWeaponClass = _pendingStandaloneWeaponClass;
+            changed = true;
+        }
+
         if (_pendingHighlightBuildAttribute && !player.HighlightBuildAttribute)
         {
             player.HighlightBuildAttribute = true;
@@ -311,6 +378,12 @@ public class ItemFilterService
         if (_pendingBuildAttributeItemClass != null && player.BuildAttributeItemClass == null)
         {
             player.BuildAttributeItemClass = _pendingBuildAttributeItemClass;
+            changed = true;
+        }
+
+        if (_pendingStandaloneAttributes is { Length: > 0 } && NormalizeStandaloneAttributes(player.StandaloneAttributes).Length == 0)
+        {
+            player.StandaloneAttributes = _pendingStandaloneAttributes;
             changed = true;
         }
 

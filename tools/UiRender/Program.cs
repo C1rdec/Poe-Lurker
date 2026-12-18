@@ -80,7 +80,7 @@ public static class Program
         window.Width = options.Width ?? (double.IsNaN(window.Width) ? 800 : window.Width);
         window.Height = options.Height ?? (double.IsNaN(window.Height) ? 450 : window.Height);
 
-        var viewModel = SampleViewModels.Create(viewType.Name, tab);
+        var viewModel = SampleViewModels.Create(viewType.Name, tab, options.Sample);
         if (viewModel == null)
         {
             Console.WriteLine($"No sample view model for {viewType.Name}; bindings will be empty.");

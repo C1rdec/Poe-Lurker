@@ -64,17 +64,16 @@ internal static class ItemBaseTypes
             var hideFrom = tiers[i + 1].Key + upgradeGrace;
             if (hideFrom < campaignEnd)
             {
-                rules.Add($"Hide\n    Class == \"{weaponClass}\"\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}");
+                rules.Add($"Hide\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}");
             }
         }
 
-        rules.Add($"Show\n    Class == \"{weaponClass}\"\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetBorderColor {FilterText.DefaultShowBorderColor}");
+        rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetBorderColor {FilterText.DefaultShowBorderColor}");
         return string.Join("\n\n", rules);
     }
 
-    internal static string GetBuildRule(Build build, string itemClass)
+    internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes, string itemClass)
     {
-        var preferredAttributes = build?.PreferredAttributes;
         if (preferredAttributes == null || preferredAttributes.Count == 0)
         {
             return null;

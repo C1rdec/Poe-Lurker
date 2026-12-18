@@ -23,6 +23,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private const string AllItemClasses = "All classes";
     private const string NoWeaponClass = "None";
     private static readonly string[] AttributeItemClasses = [AllItemClasses, .. ItemBaseTypes.AttributeItemClasses];
+    private static readonly AttributeOption NoAttribute = new(null, "None", Colors.Transparent);
+    private static readonly AttributeOption[] AttributeOptions =
+    [
+        new("Str", "Strength", GetAttributeColor("Str")),
+        new("Dex", "Dexterity", GetAttributeColor("Dex")),
+        new("Int", "Intelligence", GetAttributeColor("Int")),
+    ];
 
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
@@ -40,6 +47,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private DetailsEditor _editor;
     private string _additionalFilterDraft;
     private bool _highlightBuildAttributeDraft;
+    private AttributeOption _selectedDominantAttribute = NoAttribute;
+    private AttributeOption _selectedSecondaryAttribute = NoAttribute;
     private string _selectedAttributeItemClass = AllItemClasses;
     private string _itemClassSearchText = string.Empty;
     private string _weaponSearchText = string.Empty;
@@ -152,17 +161,26 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string SelectedWeaponClass
     {
-        get => Build?.SelectedWeaponClass ?? NoWeaponClass;
+        get => (Build == null ? _itemFilterService.StandaloneWeaponClass : Build.SelectedWeaponClass) ?? NoWeaponClass;
         set
         {
-            if (Build == null || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            if (_player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
             {
                 return;
             }
 
-            Build.SelectedWeaponClass = value == NoWeaponClass ? null : value;
+            var weaponClass = value == NoWeaponClass ? null : value;
+            if (Build == null)
+            {
+                _itemFilterService.StandaloneWeaponClass = weaponClass;
+            }
+            else
+            {
+                Build.SelectedWeaponClass = weaponClass;
+                _saveWeaponClass?.Invoke(Build);
+            }
+
             NotifyOfPropertyChange();
-            _saveWeaponClass?.Invoke(Build);
             NotifyOfPropertyChange(nameof(HasAdditionalFilter));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (ItemFilterEnabled && HighlightWeapon)
@@ -524,15 +542,129 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    public string BuildAttributeClass => Build == null
-        ? string.Empty
-        : string.Join(" + ", Build.PreferredAttributes).ToUpperInvariant();
+    private IReadOnlyList<string> PreferredAttributes => Build?.PreferredAttributes ?? _itemFilterService.StandaloneAttributes;
 
-    public bool HasHybridAttributeClass => Build?.PreferredAttributes.Count == 2;
+    public string BuildAttributeClass => string.Join(" + ", PreferredAttributes).ToUpperInvariant();
 
-    public Color PrimaryAttributeColor => GetAttributeColor(Build?.DominantAttribute);
+    public bool HasHybridAttributeClass => PreferredAttributes.Count == 2;
 
-    public Color SecondaryAttributeColor => GetAttributeColor(Build?.PreferredAttributes.LastOrDefault());
+    public Color PrimaryAttributeColor => GetAttributeColor(PreferredAttributes.FirstOrDefault());
+
+    public Color SecondaryAttributeColor => GetAttributeColor(PreferredAttributes.LastOrDefault());
+
+    public bool HasStandaloneAttributes => !HasBuild && PreferredAttributes.Count > 0;
+
+    public bool IsAttributePickerOpen { get; private set; }
+
+    public bool ShowAttributePrompt => !HasBuild && !HasStandaloneAttributes && !IsAttributePickerOpen;
+
+    public bool ShowArmourControls => (HasBuild || HasStandaloneAttributes) && !IsAttributePickerOpen;
+
+    public bool CanOpenAttributePicker => !HasBuild && _player == _playerService.ActivePlayer;
+
+    public IReadOnlyList<AttributeOption> DominantAttributeOptions { get; } = [NoAttribute, .. AttributeOptions];
+
+    public IEnumerable<AttributeOption> SecondaryAttributeOptions => new[] { NoAttribute }
+        .Concat(AttributeOptions.Where(attribute => attribute != SelectedDominantAttribute));
+
+    public AttributeOption SelectedDominantAttribute
+    {
+        get => _selectedDominantAttribute;
+        set
+        {
+            if (value == null || !Set(ref _selectedDominantAttribute, value))
+            {
+                return;
+            }
+
+            if (SelectedSecondaryAttribute == value)
+            {
+                SelectedSecondaryAttribute = NoAttribute;
+            }
+
+            NotifyOfPropertyChange(nameof(SecondaryAttributeOptions));
+            NotifyOfPropertyChange(nameof(SelectedSecondaryAttribute));
+            NotifyOfPropertyChange(nameof(CanConfirmAttributes));
+        }
+    }
+
+    public AttributeOption SelectedSecondaryAttribute
+    {
+        get => _selectedSecondaryAttribute;
+        set
+        {
+            if (value != null && (value == NoAttribute || value != SelectedDominantAttribute))
+            {
+                Set(ref _selectedSecondaryAttribute, value);
+            }
+        }
+    }
+
+    public bool CanConfirmAttributes => CanOpenAttributePicker && SelectedDominantAttribute.Code != null;
+
+    public void OpenAttributePicker()
+    {
+        if (!CanOpenAttributePicker)
+        {
+            return;
+        }
+
+        var selection = _itemFilterService.StandaloneAttributes;
+        SelectedDominantAttribute = AttributeOptions.FirstOrDefault(attribute => attribute.Code == selection.FirstOrDefault()) ?? NoAttribute;
+        SelectedSecondaryAttribute = AttributeOptions.FirstOrDefault(attribute => attribute.Code == selection.Skip(1).FirstOrDefault()) ?? NoAttribute;
+        IsAttributePickerOpen = true;
+        NotifyAttributePickerState();
+    }
+
+    public void CancelAttributePicker()
+    {
+        IsAttributePickerOpen = false;
+        NotifyAttributePickerState();
+    }
+
+    public void ConfirmAttributes()
+    {
+        if (CanConfirmAttributes)
+        {
+            SaveStandaloneAttributes([SelectedDominantAttribute.Code, SelectedSecondaryAttribute.Code]);
+        }
+    }
+
+    public void ClearAttributes()
+    {
+        if (CanOpenAttributePicker)
+        {
+            SaveStandaloneAttributes([]);
+        }
+    }
+
+    private void SaveStandaloneAttributes(string[] attributes)
+    {
+        var previousRule = _itemFilterService.BuildAttributeRule;
+        _itemFilterService.SetStandaloneAttributes(attributes);
+        NotifyOfPropertyChange(nameof(BuildAttributeClass));
+        NotifyOfPropertyChange(nameof(HasHybridAttributeClass));
+        NotifyOfPropertyChange(nameof(PrimaryAttributeColor));
+        NotifyOfPropertyChange(nameof(SecondaryAttributeColor));
+        NotifyOfPropertyChange(nameof(HasStandaloneAttributes));
+        NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+        NotifyOfPropertyChange(nameof(CanSaveFilter));
+        CancelAttributePicker();
+
+        if (ItemFilterEnabled && previousRule != _itemFilterService.BuildAttributeRule)
+        {
+            _ = ApplyFilter();
+        }
+    }
+
+    private void NotifyAttributePickerState()
+    {
+        NotifyOfPropertyChange(nameof(IsAttributePickerOpen));
+        NotifyOfPropertyChange(nameof(ShowAttributePrompt));
+        NotifyOfPropertyChange(nameof(ShowArmourControls));
+    }
+
+    public sealed record AttributeOption(string Code, string Name, Color Color);
 
     private static Color GetAttributeColor(string attribute) => attribute switch
     {
@@ -745,6 +877,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
 
         _editor = editor;
+        if (IsAttributePickerOpen)
+        {
+            CancelAttributePicker();
+        }
         NotifyOfPropertyChange(nameof(MainFilterViewVisible));
         NotifyOfPropertyChange(nameof(AdditionalFilterEditorOpen));
         NotifyOfPropertyChange(nameof(WaystoneIconEditorOpen));
