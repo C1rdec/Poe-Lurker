@@ -20,6 +20,31 @@ internal static class ItemBaseTypes
     private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass is
         "Body Armours" or "Boots" or "Gloves" or "Helmets" or "Bucklers" or "Crest Shields" or "Foci" or "Targes" or "Tower Shields");
 
+    internal static string GetSelectedWeaponClass(Build build, string weaponClassOverride)
+    {
+        if (weaponClassOverride != null)
+        {
+            return WeaponClasses.Contains(weaponClassOverride) ? weaponClassOverride : null;
+        }
+
+        foreach (var (name, isMagic) in build.EquippedWeapons)
+        {
+            var weapon = Weapons.FirstOrDefault(item => item.Name == name);
+            if (weapon == null && isMagic)
+            {
+                weapon = Weapons.Where(item => $" {name} ".Contains($" {item.Name} ", StringComparison.Ordinal))
+                    .OrderByDescending(item => item.Name.Length).FirstOrDefault();
+            }
+
+            if (weapon != null)
+            {
+                return weapon.ItemClass;
+            }
+        }
+
+        return null;
+    }
+
     internal static string GetWeaponRule(string weaponClass)
     {
         const int campaignEnd = 67;

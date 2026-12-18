@@ -302,6 +302,7 @@
                                         <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                                       Margin="3"
                                                       HorizontalScrollBarVisibility="Disabled"
+                                                      Style="{StaticResource BuildOverlay.PopupScrollViewer}"
                                                       VerticalScrollBarVisibility="Auto">
                                             <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
                                         </ScrollViewer>

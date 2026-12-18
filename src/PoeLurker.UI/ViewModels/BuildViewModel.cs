@@ -481,7 +481,7 @@ public class BuildViewModel : PoeOverlayBase
             {
                 _activePlayer.SkillTreeIndex = null;
                 _activePlayer.BuildWeaponClass = null;
-                build.SelectedWeaponClass = null;
+                build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, null);
             }
 
             _activePlayer.BuildPath = build.FilePath;
@@ -494,7 +494,7 @@ public class BuildViewModel : PoeOverlayBase
             }
 
             _pendingBuildPath = build.FilePath;
-            build.SelectedWeaponClass = _pendingWeaponClass;
+            build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, _pendingWeaponClass);
         }
 
         // Add the build to POE 2 Build Planner
@@ -863,12 +863,12 @@ public class BuildViewModel : PoeOverlayBase
 
         if (_activePlayer != null && IsSamePath(_activePlayer.BuildPath, build.FilePath))
         {
-            _activePlayer.BuildWeaponClass = build.SelectedWeaponClass;
+            _activePlayer.BuildWeaponClass = build.SelectedWeaponClass ?? string.Empty;
             QueueBackgroundWork(_playerService.Save);
         }
         else if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
         {
-            _pendingWeaponClass = build.SelectedWeaponClass;
+            _pendingWeaponClass = build.SelectedWeaponClass ?? string.Empty;
         }
     }
 
@@ -881,7 +881,7 @@ public class BuildViewModel : PoeOverlayBase
 
         if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
         {
-            build.SelectedWeaponClass = _pendingWeaponClass;
+            build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, _pendingWeaponClass);
             return;
         }
 
@@ -890,9 +890,7 @@ public class BuildViewModel : PoeOverlayBase
             return;
         }
 
-        var weaponClass = _activePlayer.BuildWeaponClass;
-        build.SelectedWeaponClass = weaponClass != null && ItemBaseTypes.WeaponClasses.Contains(weaponClass)
-            ? weaponClass : null;
+        build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, _activePlayer.BuildWeaponClass);
         var index = _activePlayer.SkillTreeIndex;
         if (index == null)
         {

@@ -41,6 +41,7 @@ public class ItemFilterService
     private string _pendingBaseFilter;
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
+    private bool _pendingHighlightWeapon;
     private bool _pendingHighlightBuildAttribute;
     private string _pendingBuildAttributeItemClass;
     private Build _build;
@@ -173,6 +174,24 @@ public class ItemFilterService
         }
     }
 
+    public bool HighlightWeapon
+    {
+        get => _playerService.ActivePlayer?.HighlightWeapon ?? _pendingHighlightWeapon;
+        set
+        {
+            var player = _playerService.ActivePlayer;
+            if (player == null)
+            {
+                _pendingHighlightWeapon = value;
+            }
+            else if (player.HighlightWeapon != value)
+            {
+                player.HighlightWeapon = value;
+                _playerService.Save();
+            }
+        }
+    }
+
     public bool HighlightBuildAttribute => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
 
     public string BuildAttributeItemClass
@@ -212,7 +231,7 @@ public class ItemFilterService
     {
         get
         {
-            var weaponRule = ItemBaseTypes.GetWeaponRule(_build?.SelectedWeaponClass);
+            var weaponRule = HighlightWeapon ? ItemBaseTypes.GetWeaponRule(_build?.SelectedWeaponClass) : null;
             var attributeRule = BuildAttributeRule;
             return attributeRule == null ? weaponRule : FilterText.Compose(weaponRule, attributeRule);
         }
@@ -246,6 +265,7 @@ public class ItemFilterService
         _pendingBaseFilter = null;
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
+        _pendingHighlightWeapon = false;
         _pendingHighlightBuildAttribute = false;
         _pendingBuildAttributeItemClass = null;
     }
@@ -273,6 +293,12 @@ public class ItemFilterService
         if (!string.IsNullOrWhiteSpace(_pendingAdditionalFilter) && string.IsNullOrWhiteSpace(player.AdditionalFilter))
         {
             player.AdditionalFilter = _pendingAdditionalFilter;
+            changed = true;
+        }
+
+        if (_pendingHighlightWeapon && !player.HighlightWeapon)
+        {
+            player.HighlightWeapon = true;
             changed = true;
         }
 

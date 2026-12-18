@@ -129,7 +129,26 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public void ClearWeaponSearch() => WeaponSearchText = string.Empty;
 
-    public bool HasSelectedWeaponClass => Build?.SelectedWeaponClass != null;
+    public bool HighlightWeapon
+    {
+        get => _itemFilterService.HighlightWeapon;
+        set
+        {
+            if (_player != _playerService.ActivePlayer || HighlightWeapon == value)
+            {
+                return;
+            }
+
+            _itemFilterService.HighlightWeapon = value;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
 
     public string SelectedWeaponClass
     {
@@ -143,11 +162,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             Build.SelectedWeaponClass = value == NoWeaponClass ? null : value;
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(HasSelectedWeaponClass));
             _saveWeaponClass?.Invoke(Build);
             NotifyOfPropertyChange(nameof(HasAdditionalFilter));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
-            if (ItemFilterEnabled)
+            if (ItemFilterEnabled && HighlightWeapon)
             {
                 _ = ApplyFilter();
             }
@@ -499,7 +517,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             if (!value)
             {
                 ClearItemClassSearch();
-                SetSelectedAttributeItemClass(AllItemClasses);
+                Set(ref _selectedAttributeItemClass, AllItemClasses, nameof(SelectedAttributeItemClass));
             }
 
             ApplyBuildAttributeFilter();
@@ -551,33 +569,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => _selectedAttributeItemClass;
         set
         {
-            if (value != null && SetSelectedAttributeItemClass(value))
+            if (value != null && Set(ref _selectedAttributeItemClass, value))
             {
                 ApplyBuildAttributeFilter();
             }
         }
     }
 
-    private bool SetSelectedAttributeItemClass(string value)
-    {
-        if (!Set(ref _selectedAttributeItemClass, value, nameof(SelectedAttributeItemClass)))
-        {
-            return false;
-        }
-
-        NotifyOfPropertyChange(nameof(CanClearSelectedItemClass));
-        return true;
-    }
-
     public void ClearItemClassSearch() => ItemClassSearchText = string.Empty;
-
-    public bool CanClearSelectedItemClass => SelectedAttributeItemClass != AllItemClasses;
-
-    public void ClearSelectedItemClass()
-    {
-        ClearItemClassSearch();
-        SelectedAttributeItemClass = AllItemClasses;
-    }
 
     public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
         || !string.Equals(SelectedFilterStyle, _lastAppliedFilterStyle, StringComparison.Ordinal)

@@ -38,7 +38,10 @@ public sealed class Player
     /// </summary>
     public int? SkillTreeIndex { get; set; }
 
+    // Null follows the build's equipped weapon; an empty string explicitly disables weapon rules.
     public string BuildWeaponClass { get; set; }
+
+    public bool HighlightWeapon { get; set; }
 
     /// <summary>
     /// Gets or sets the selected base filter strictness.

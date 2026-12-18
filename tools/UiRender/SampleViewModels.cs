@@ -365,14 +365,14 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
         get => _selectedWeaponClass;
         set
         {
-            if (value != null && Set(ref _selectedWeaponClass, value))
+            if (value != null)
             {
-                NotifyOfPropertyChange(nameof(HasSelectedWeaponClass));
+                Set(ref _selectedWeaponClass, value);
             }
         }
     }
 
-    public bool HasSelectedWeaponClass => SelectedWeaponClass != "None";
+    public bool HighlightWeapon { get; set; }
 
     public bool IncludeInventorySlots { get; set; } = true;
 
@@ -425,7 +425,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
         {
             if (Set(ref _highlightBuildAttributeDraft, value) && !value)
             {
-                ClearSelectedItemClass();
+                ClearItemClassSearch();
+                SelectedAttributeItemClass = "All classes";
             }
         }
     }
@@ -449,21 +450,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public string SelectedAttributeItemClass
     {
         get => _selectedAttributeItemClass;
-        set
-        {
-            if (Set(ref _selectedAttributeItemClass, value))
-            {
-                NotifyOfPropertyChange(nameof(CanClearSelectedItemClass));
-            }
-        }
-    }
-
-    public bool CanClearSelectedItemClass => SelectedAttributeItemClass != "All classes";
-
-    public void ClearSelectedItemClass()
-    {
-        ClearItemClassSearch();
-        SelectedAttributeItemClass = "All classes";
+        set => Set(ref _selectedAttributeItemClass, value);
     }
 
     public ICompletionProvider CompletionProvider { get; } = new ItemFilterCompletionProvider();

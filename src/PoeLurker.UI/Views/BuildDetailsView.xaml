@@ -664,132 +664,83 @@
                                        FontSize="19"
                                        Text="Advanced" />
                         </StackPanel>
-
-                        <ComboBox x:Name="WeaponClassSelector"
-                                  Grid.Column="1"
-                                  Margin="0,0,28,0"
-                                  HorizontalAlignment="Right"
-                                  VerticalAlignment="Center"
-                                  AutomationProperties.Name="Weapon class"
-                                  cal:Message.Attach="[Event DropDownClosed] = [Action ClearWeaponSearch]"
-                                  DropDownClosed="OnWeaponDropDownClosed"
-                                  DropDownOpened="FocusWeaponSearch"
-                                  IsTextSearchEnabled="False"
-                                  ItemContainerStyle="{StaticResource BuildOverlay.ComboItem}"
-                                  ItemsSource="{Binding MatchingWeaponClasses}"
-                                  PreviewKeyDown="OnWeaponSelectorKeyDown"
-                                  SelectedItem="{Binding SelectedWeaponClass, Mode=TwoWay}"
-                                  ToolTip="{Binding SelectedWeaponClass, StringFormat='Weapon class - {0}'}"
-                                  VirtualizingPanel.IsVirtualizing="False"
-                                  Visibility="{Binding HasBuild, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <ComboBox.Tag>
-                                <TextBox x:Name="WeaponSearchBox"
-                                         Margin="6,6,6,0"
-                                         AutomationProperties.Name="Search weapon classes"
-                                         Controls:TextBoxHelper.Watermark="Search weapons"
-                                         PreviewKeyDown="OnWeaponSearchKeyDown"
-                                         Style="{StaticResource BuildOverlay.TextBox}"
-                                         TextChanged="OnWeaponSearchTextChanged"
-                                         Text="{Binding WeaponSearchText, UpdateSourceTrigger=PropertyChanged}" />
-                            </ComboBox.Tag>
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Padding="2,0" BorderThickness="1" CornerRadius="2">
-                                        <Border.Style>
-                                            <Style TargetType="Border">
-                                                <Setter Property="BorderBrush" Value="Transparent" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True">
-                                                        <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                                        <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.BevelHover}" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Border.Style>
-                                        <TextBlock FontSize="16" Text="{Binding}" />
-                                    </Border>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                            <ComboBox.Template>
-                                <ControlTemplate TargetType="{x:Type ComboBox}">
-                                    <Grid>
-                                        <ToggleButton x:Name="WeaponToggle"
-                                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-                                            <Path Width="16"
-                                                  Height="16"
-                                                  Data="{StaticResource BuildOverlay.Icons.Weapon}"
-                                                  Style="{StaticResource BuildOverlay.Icon}" />
-                                            <ToggleButton.Style>
-                                                <Style BasedOn="{StaticResource BuildOverlay.IconButton}" TargetType="ToggleButton">
-                                                    <Setter Property="Opacity" Value="1" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding HasSelectedWeaponClass}" Value="False">
-                                                            <Setter Property="Opacity" Value="0.5" />
-                                                        </DataTrigger>
-                                                        <Trigger Property="IsMouseOver" Value="True">
-                                                            <Setter Property="Opacity" Value="1" />
-                                                        </Trigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </ToggleButton.Style>
-                                        </ToggleButton>
-                                        <Popup x:Name="PART_Popup"
-                                               AllowsTransparency="True"
-                                               IsOpen="{TemplateBinding IsDropDownOpen}"
-                                               Placement="Bottom"
-                                               PlacementTarget="{Binding ElementName=WeaponToggle}"
-                                               StaysOpen="False">
-                                            <Border MinWidth="180"
-                                                    Background="{StaticResource BuildOverlay.Brushes.Popup}"
-                                                    BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorderHover}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="4">
-                                                <DockPanel>
-                                                    <ContentPresenter Content="{TemplateBinding Tag}" DockPanel.Dock="Top" />
-                                                    <Grid>
-                                                        <ScrollViewer MaxHeight="300" Margin="6" Style="{StaticResource BuildOverlay.PopupScrollViewer}">
-                                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
-                                                        </ScrollViewer>
-                                                        <TextBlock Margin="10,6" Text="No matches" Foreground="{StaticResource BuildOverlay.Brushes.Muted}">
-                                                            <TextBlock.Style>
-                                                                <Style TargetType="TextBlock">
-                                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
-                                                                            <Setter Property="Visibility" Value="Visible" />
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </TextBlock.Style>
-                                                        </TextBlock>
-                                                    </Grid>
-                                                </DockPanel>
-                                            </Border>
-                                        </Popup>
-                                    </Grid>
-                                </ControlTemplate>
-                            </ComboBox.Template>
-                        </ComboBox>
                     </Grid>
 
                     <StackPanel Grid.Row="1" Margin="2,0,0,8">
-                        <DockPanel>
-                            <Controls:ToggleSwitch DockPanel.Dock="Right"
-                                                   AutomationProperties.Name="Highlight gear by attribute"
-                                                   IsOn="{Binding HighlightBuildAttributeDraft, Mode=TwoWay}"
+                        <Grid Margin="0,0,0,8"
+                              Visibility="{Binding HasBuild, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Margin="0,0,8,0"
+                                       VerticalAlignment="Center"
+                                       FontSize="15"
+                                       Text="Weapon" />
+                            <ComboBox x:Name="WeaponClassSelector"
+                                      Grid.Column="1"
+                                      Margin="0,0,6,0"
+                                      FontSize="14"
+                                      VerticalAlignment="Center"
+                                      AutomationProperties.Name="Weapon class"
+                                      cal:Message.Attach="[Event DropDownClosed] = [Action ClearWeaponSearch]"
+                                      DropDownClosed="OnWeaponDropDownClosed"
+                                      DropDownOpened="FocusWeaponSearch"
+                                      IsTextSearchEnabled="False"
+                                      Style="{StaticResource BuildOverlay.CompactComboBox}"
+                                      ItemsSource="{Binding MatchingWeaponClasses}"
+                                      PreviewKeyDown="OnWeaponSelectorKeyDown"
+                                      SelectedItem="{Binding SelectedWeaponClass, Mode=TwoWay}"
+                                      ToolTip="{Binding SelectedWeaponClass, StringFormat='Weapon class - {0}'}"
+                                      Visibility="{Binding HighlightWeapon, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                      VirtualizingPanel.IsVirtualizing="False">
+                                <ComboBox.Tag>
+                                    <TextBox x:Name="WeaponSearchBox"
+                                             Margin="4,4,4,0"
+                                             AutomationProperties.Name="Search weapon classes"
+                                             Controls:TextBoxHelper.Watermark="Search weapons"
+                                             PreviewKeyDown="OnWeaponSearchKeyDown"
+                                             Style="{StaticResource BuildOverlay.TextBox}"
+                                             TextChanged="OnWeaponSearchTextChanged"
+                                             Text="{Binding WeaponSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                </ComboBox.Tag>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="2,0" BorderThickness="1" CornerRadius="2">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True">
+                                                            <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                                            <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.BevelHover}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Controls:ToggleSwitch Grid.Column="2"
+                                                   AutomationProperties.Name="Highlight Weapon"
+                                                   IsOn="{Binding HighlightWeapon, Mode=TwoWay}"
                                                    OffContent="Off"
                                                    OnContent="On"
-                                                   Style="{StaticResource BuildOverlay.Switch}">
-                                <Controls:ToggleSwitch.ToolTip>
-                                    <TextBlock MaxWidth="260"
-                                               Text="Highlights Magic or better gear using attribute totals exported by Path of Building."
-                                               TextWrapping="Wrap" />
-                                </Controls:ToggleSwitch.ToolTip>
-                            </Controls:ToggleSwitch>
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                   Style="{StaticResource BuildOverlay.Switch}" />
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock VerticalAlignment="Center"
                                            FontSize="15"
-                                           Text="Highlight gear by attribute" />
+                                           Text="Armour" />
                                 <Ellipse Margin="8,0,0,0"
                                          VerticalAlignment="Center"
                                          AutomationProperties.Name="{Binding BuildAttributeClass}"
@@ -831,20 +782,10 @@
                                     </Ellipse.Style>
                                 </Ellipse>
                             </StackPanel>
-                        </DockPanel>
-                        <Grid Margin="0,6,0,0"
-                              Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Margin="0,0,12,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="15"
-                                       Text="Item Class" />
                             <ComboBox x:Name="MatchingAttributeItemClasses"
                                       Grid.Column="1"
+                                      Margin="0,0,6,0"
+                                      VerticalAlignment="Center"
                                       AutomationProperties.Name="Item Class"
                                       cal:Message.Attach="[Event DropDownClosed] = [Action ClearItemClassSearch]"
                                       DropDownOpened="FocusItemClassSearch"
@@ -852,7 +793,8 @@
                                       IsTextSearchEnabled="False"
                                       SelectedItem="{Binding SelectedAttributeItemClass, Mode=TwoWay}"
                                       Style="{StaticResource BuildOverlay.CompactComboBox}"
-                                      ToolTip="Adds a pink border to bases in this class that match the build's attributes.">
+                                      ToolTip="Adds a pink border to bases in this class that match the build's attributes."
+                                      Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}">
                                 <ComboBox.Tag>
                                     <TextBox x:Name="ItemClassSearchBox"
                                              Margin="4,4,4,0"
@@ -863,24 +805,22 @@
                                 </ComboBox.Tag>
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding}" />
+                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" />
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Button x:Name="ClearSelectedItemClass"
-                                    Grid.Column="2"
-                                    Width="23"
-                                    Margin="4,0,0,0"
-                                    Padding="0"
-                                    AutomationProperties.Name="Clear selected item class"
-                                    Content="×"
-                                    Focusable="True"
-                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                                    FontSize="18"
-                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
-                                    Style="{StaticResource BuildOverlay.IconButton}"
-                                    ToolTip="Clear selected item class"
-                                    Visibility="{Binding CanClearSelectedItemClass, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <Controls:ToggleSwitch Grid.Column="2"
+                                                   AutomationProperties.Name="Armour"
+                                                   IsOn="{Binding HighlightBuildAttributeDraft, Mode=TwoWay}"
+                                                   OffContent="Off"
+                                                   OnContent="On"
+                                                   Style="{StaticResource BuildOverlay.Switch}">
+                                <Controls:ToggleSwitch.ToolTip>
+                                    <TextBlock MaxWidth="260"
+                                               Text="Highlights Magic or better gear using attribute totals exported by Path of Building."
+                                               TextWrapping="Wrap" />
+                                </Controls:ToggleSwitch.ToolTip>
+                            </Controls:ToggleSwitch>
                         </Grid>
                     </StackPanel>
 

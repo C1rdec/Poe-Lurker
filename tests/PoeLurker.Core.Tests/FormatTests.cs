@@ -67,6 +67,36 @@ public class FormatTests
         Assert.False(service.Decode(xml).IsPoe2);
     }
 
+    [Fact]
+    public void ReadsPrimaryWeaponsFromActiveItemSet()
+    {
+        const string xml = """
+            <PathOfBuilding2>
+                <Build />
+                <Items activeItemSet="3">
+                    <Item id="1">Rarity: RARE
+            Vengeance Hunger
+            Ornate Knife</Item>
+                    <Item id="2">Rarity: RARE
+            Pandemonium Skewer
+            Ritual Dagger</Item>
+                    <Item id="3">Rarity: NORMAL
+            Slim Mace</Item>
+                    <ItemSet id="1"><Slot name="Weapon 1" itemId="3" /></ItemSet>
+                    <ItemSet id="3">
+                        <Slot name="Weapon 2" itemId="2" />
+                        <Slot name="Weapon 1 Swap" itemId="3" />
+                        <Slot name="Weapon 1" itemId="1" />
+                    </ItemSet>
+                </Items>
+            </PathOfBuilding2>
+            """;
+
+        var build = new PathOfBuildingService().Decode(xml);
+
+        Assert.Equal(new[] { ("Ornate Knife", false), ("Ritual Dagger", false) }, build.EquippedWeapons);
+    }
+
     [Theory]
     [InlineData("57", "154", "119", "Dex Int")]
     [InlineData("100", "75", "15", "Str Dex")]

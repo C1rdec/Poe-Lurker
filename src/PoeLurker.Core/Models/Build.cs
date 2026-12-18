@@ -65,6 +65,8 @@ public class Build
 
     public string SelectedWeaponClass { get; set; }
 
+    public IReadOnlyList<(string Name, bool IsMagic)> EquippedWeapons { get; internal set; } = [];
+
     /// <summary>
     /// Gets or sets the value.
     /// </summary>

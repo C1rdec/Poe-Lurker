@@ -290,6 +290,7 @@ public class PathOfBuildingService : HttpServiceBase
         var itemsElement = document.Root.Element("Items");
         if (itemsElement != null)
         {
+            build.EquippedWeapons = GetEquippedWeapons(itemsElement);
             foreach (var element in itemsElement.Elements())
             {
                 var value = element.Value.GetLineAfter("Rarity: ");
@@ -311,6 +312,41 @@ public class PathOfBuildingService : HttpServiceBase
         }
 
         return build;
+    }
+
+    private static IReadOnlyList<(string Name, bool IsMagic)> GetEquippedWeapons(XElement itemsElement)
+    {
+        var activeItemSet = (string)itemsElement.Attribute("activeItemSet");
+        var itemSets = itemsElement.Elements("ItemSet");
+        var itemSet = itemSets.FirstOrDefault(set => (string)set.Attribute("id") == activeItemSet)
+            ?? itemSets.FirstOrDefault() ?? itemsElement;
+        var weapons = new List<(string Name, bool IsMagic)>();
+        foreach (var slotName in new[] { "Weapon 1", "Weapon 2" })
+        {
+            var slot = itemSet.Elements("Slot").FirstOrDefault(element => (string)element.Attribute("name") == slotName);
+            var itemId = (string)slot?.Attribute("itemId");
+            if (string.IsNullOrEmpty(itemId) || itemId == "0")
+            {
+                continue;
+            }
+
+            var item = itemsElement.Elements("Item").FirstOrDefault(element => (string)element.Attribute("id") == itemId);
+            var lines = item?.Value.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            var rarityIndex = lines == null ? -1 : Array.FindIndex(lines, line => line.StartsWith("Rarity:", StringComparison.Ordinal));
+            if (rarityIndex < 0)
+            {
+                continue;
+            }
+
+            var rarity = lines[rarityIndex];
+            var baseIndex = rarityIndex + (rarity is "Rarity: RARE" or "Rarity: UNIQUE" ? 2 : 1);
+            if (baseIndex < lines.Length)
+            {
+                weapons.Add((lines[baseIndex], rarity == "Rarity: MAGIC"));
+            }
+        }
+
+        return weapons;
     }
 
     /// <summary>
