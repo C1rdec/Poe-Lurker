@@ -773,27 +773,41 @@
                                                    OnContent="On"
                                                    Style="{StaticResource BuildOverlay.Switch}" />
                         </Grid>
-                        <Button x:Name="OpenAttributePicker"
-                                Margin="0,0,0,4"
-                                Padding="0,2"
-                                HorizontalAlignment="Left"
-                                Focusable="True"
-                                FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                                AutomationProperties.Name="Select dominant attributes"
-                                ToolTip="Choose the attributes used to highlight armour"
-                                Visibility="{Binding ShowAttributePrompt, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                Style="{StaticResource BuildOverlay.IconButton}">
-                            <StackPanel Orientation="Horizontal">
-                                <Grid Width="30" Height="30" Margin="0,0,10,0">
-                                    <Ellipse Fill="{StaticResource BuildOverlay.Brushes.Inset}"
-                                             Stroke="{StaticResource BuildOverlay.Brushes.Gold}" StrokeThickness="1.3" />
-                                    <Path Width="10" Height="10" Data="M5,0 L5,10 M0,5 L10,5"
-                                          Stroke="{StaticResource BuildOverlay.Brushes.Gold}" StrokeThickness="1.4" Stretch="Uniform" />
-                                </Grid>
-                                <TextBlock Text="Select dominant attributes" FontSize="15" VerticalAlignment="Center"
-                                           Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
-                            </StackPanel>
-                        </Button>
+                        <Border Margin="0,0,0,4"
+                                Padding="8,6"
+                                Background="{StaticResource BuildOverlay.Brushes.Card}"
+                                BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                                BorderThickness="1"
+                                CornerRadius="3"
+                                Visibility="{Binding ShowAttributePrompt, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Gear highlighting" FontSize="15"
+                                               Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                    <TextBlock Margin="0,2,0,0" Text="Choose attributes to highlight compatible gear."
+                                               FontSize="12" TextWrapping="Wrap" Opacity="0.8" />
+                                </StackPanel>
+                                <Button x:Name="OpenAttributePicker"
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Focusable="True"
+                                        FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                        AutomationProperties.Name="Set up gear highlighting"
+                                        Style="{StaticResource BuildOverlay.Chip}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Set up" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                        <Path Width="5" Height="8" Margin="6,0,0,0" VerticalAlignment="Center"
+                                              Data="M0,0 L4,4 L0,8" Stretch="Fill"
+                                              Stroke="{StaticResource BuildOverlay.Brushes.Gold}" StrokeThickness="1.3" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
 
                         <Border Margin="0,0,0,4"
                                 Padding="9,7"
@@ -969,45 +983,76 @@
                         <Grid>
                             <local:BindableTextEditor x:Name="AdditionalFilterEditor"
                                                       Padding="10"
+                                                      AddBlockCard="{Binding ElementName=FilterEmptyStateCard}"
                                                       cal:Message.Attach="[Event PreviewKeyDown] = [Action SaveAdditionalFilterOnShortcut($eventArgs)]"
                                                       Background="Transparent"
                                                       BoundText="{Binding AdditionalFilterDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                       CompletionProvider="{Binding CompletionProvider}"
                                                       FontFamily="Consolas"
-                                                      FontSize="14"
+                                                      FontSize="12"
                                                       Foreground="White"
                                                       HorizontalScrollBarVisibility="Auto"
                                                       LineNumbersForeground="#808080"
                                                       ShowLineNumbers="True"
                                                       VerticalScrollBarVisibility="Auto"
-                                                      WordWrap="False" />
-                            <StackPanel Margin="16"
-                                        HorizontalAlignment="Center"
-                                        VerticalAlignment="Center">
-                                <StackPanel.Style>
-                                    <Style TargetType="StackPanel">
-                                        <Setter Property="Visibility" Value="Collapsed" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding BoundText, ElementName=AdditionalFilterEditor, TargetNullValue=''}" Value="">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </StackPanel.Style>
-                                <TextBlock FontSize="16"
-                                           Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
-                                           IsHitTestVisible="False"
-                                           Text="Additional Filter Conditions"
-                                           TextAlignment="Center"
-                                           TextWrapping="Wrap" />
-                                <TextBlock Margin="0,6,0,0"
-                                           TextAlignment="Center"
-                                           TextWrapping="Wrap">
-                                    <Hyperlink Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
-                                               NavigateUri="https://www.pathofexile.com/item-filter/about"
-                                               RequestNavigate="OnFilterDocumentationNavigate">Item filter documentation</Hyperlink>
-                                </TextBlock>
-                            </StackPanel>
+                                                      WordWrap="False">
+                                <local:BindableTextEditor.Resources>
+                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource BuildOverlay.PopupScrollBar}" />
+                                </local:BindableTextEditor.Resources>
+                            </local:BindableTextEditor>
+                            <Grid>
+                                <StackPanel Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding BoundText, ElementName=AdditionalFilterEditor, TargetNullValue=''}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <TextBlock FontSize="16"
+                                               Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
+                                               IsHitTestVisible="False"
+                                               Text="Additional Filter Conditions"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Margin="0,6,0,0"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap">
+                                        <Hyperlink Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                                   NavigateUri="https://www.pathofexile.com/item-filter/about"
+                                                   RequestNavigate="OnFilterDocumentationNavigate">Item filter documentation</Hyperlink>
+                                    </TextBlock>
+                                </StackPanel>
+                                <Grid x:Name="FilterEmptyStateCard"
+                                      Width="200"
+                                      MinHeight="34"
+                                      Margin="0,0,0,18"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Bottom"
+                                      KeyboardNavigation.TabNavigation="Local"
+                                      MouseLeave="OnFilterEmptyStateInteractionEnded"
+                                      LostKeyboardFocus="OnFilterEmptyStateInteractionEnded"
+                                      Visibility="{Binding IsAddBlockAvailable, ElementName=AdditionalFilterEditor, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Button Content="Add filter block" Click="OnChooseFilterBlockClick">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.FilterActionButton}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsAddBlockChoosing, ElementName=AdditionalFilterEditor}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                    <UniformGrid Columns="2" Visibility="{Binding IsAddBlockChoosing, ElementName=AdditionalFilterEditor, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <Button Margin="0,0,2,0" Content="Show" Click="OnAddShowFilterBlockClick" Style="{StaticResource BuildOverlay.ShowFilterActionButton}" />
+                                        <Button Margin="2,0,0,0" Content="Hide" Click="OnAddHideFilterBlockClick" Style="{StaticResource BuildOverlay.HideFilterActionButton}" />
+                                    </UniformGrid>
+                                </Grid>
+                            </Grid>
                         </Grid>
                     </Border>
 

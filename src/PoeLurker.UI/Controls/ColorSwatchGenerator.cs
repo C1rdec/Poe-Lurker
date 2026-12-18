@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using ColorPicker;
 using ICSharpCode.AvalonEdit.Document;
@@ -11,8 +12,10 @@ namespace PoeLurker.UI.Controls;
 public class ColorSwatchGenerator : VisualLineElementGenerator
 {
     private static readonly Regex ColorRegex = new(
-        @"^\s*Set(?:Text|Border|Background)Color\s+(?<r>\d{1,3})\s+(?<g>\d{1,3})\s+(?<b>\d{1,3})(?<a>\s+\d{1,3})?",
+        @"^\s*Set(?:Text|Border|Background)Color\s+(?<value>(?<r>\d{1,3})\s+(?<g>\d{1,3})\s+(?<b>\d{1,3})(?<a>\s+\d{1,3})?)",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    internal static Group GetColorOperand(string text) => ColorRegex.Match(text).Groups["value"];
 
     public override int GetFirstInterestedOffset(int startOffset)
     {
@@ -42,11 +45,13 @@ public class ColorSwatchGenerator : VisualLineElementGenerator
             Width = 14,
             Height = 14,
             Margin = new Thickness(0, 0, 6, 0),
-            Cursor = System.Windows.Input.Cursors.Hand,
+            Cursor = Cursors.Hand,
+            IsTabStop = false,
             ShowAlpha = false,
             ShowFractionalPart = false,
             SelectedColor = Color.FromRgb(ToByte(match.Groups["r"].Value), ToByte(match.Groups["g"].Value), ToByte(match.Groups["b"].Value)),
         };
+        KeyboardNavigation.SetTabNavigation(picker, KeyboardNavigationMode.None);
 
         if (Application.Current.TryFindResource("DefaultColorPickerStyle") is Style style)
         {

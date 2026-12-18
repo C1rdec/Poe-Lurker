@@ -8,6 +8,7 @@ using ICSharpCode.AvalonEdit;
 using ICSharpCode.AvalonEdit.CodeCompletion;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Editing;
+using ICSharpCode.AvalonEdit.Rendering;
 using PoeLurker.Core.Services;
 
 namespace PoeLurker.UI.Controls;
@@ -16,8 +17,10 @@ public class BindableTextEditor : TextEditor
 {
     private const string DefaultBlockCondition = "BaseType";
     private const string DefaultBlockValue = "Divine Orb";
+    private const string FilterValuePattern = @"(?:""(?<value>[^""]*)""|(?<value>[^#!<=>\s""]+))";
     private static readonly Regex FilterStatementFields = new(
-        @"^\s*(?<left>\w+)(?:\s*(?<separator>==|!=|<=|>=|[=<>])\s*|(?<separator>\s+))(?:""(?<value>[^""]*)""|(?<value>[^#!<=>\s""]+))",
+        @"^\s*(?<left>\w+)(?:(?:\s*(?<separator>==|!=|<=|>=|[=<>])\s*|(?<separator>\s+))" + FilterValuePattern
+        + @"(?:\s+" + FilterValuePattern + ")*)?",
         RegexOptions.Compiled);
 
     public static readonly DependencyProperty BoundTextProperty = DependencyProperty.Register(
@@ -32,8 +35,18 @@ public class BindableTextEditor : TextEditor
         typeof(BindableTextEditor),
         new PropertyMetadata(null));
 
+    public static readonly DependencyProperty AddBlockCardProperty = DependencyProperty.Register(
+        nameof(AddBlockCard), typeof(FrameworkElement), typeof(BindableTextEditor));
+
+    public static readonly DependencyProperty IsAddBlockAvailableProperty = DependencyProperty.Register(
+        nameof(IsAddBlockAvailable), typeof(bool), typeof(BindableTextEditor));
+
+    public static readonly DependencyProperty IsAddBlockChoosingProperty = DependencyProperty.Register(
+        nameof(IsAddBlockChoosing), typeof(bool), typeof(BindableTextEditor));
+
     private CompletionWindow _completionWindow;
     private FilterBlockActionMargin _blockActionMargin;
+    private (Point Point, int Offset, int Length, ITextSourceVersion Version)? _fieldClick;
 
     static BindableTextEditor()
     {
@@ -48,6 +61,9 @@ public class BindableTextEditor : TextEditor
         Options.AllowScrollBelowDocument = true;
         TextArea.TextView.ElementGenerators.Add(new ColorSwatchGenerator());
         TextArea.TextEntered += OnTextEntered;
+        TextArea.PreviewMouseLeftButtonDown += OnFieldMouseDown;
+        TextArea.PreviewMouseMove += OnFieldMouseMove;
+        TextArea.AddHandler(MouseLeftButtonUpEvent, new MouseButtonEventHandler(OnFieldMouseUp), true);
         PreviewKeyDown += OnPreviewKeyDown;
         IsVisibleChanged += OnIsVisibleChanged;
     }
@@ -99,6 +115,58 @@ public class BindableTextEditor : TextEditor
         set => SetValue(CompletionProviderProperty, value);
     }
 
+    public FrameworkElement AddBlockCard
+    {
+        get => (FrameworkElement)GetValue(AddBlockCardProperty);
+        set => SetValue(AddBlockCardProperty, value);
+    }
+
+    public bool IsAddBlockAvailable
+    {
+        get => (bool)GetValue(IsAddBlockAvailableProperty);
+        internal set => SetValue(IsAddBlockAvailableProperty, value);
+    }
+
+    public bool IsAddBlockChoosing
+    {
+        get => (bool)GetValue(IsAddBlockChoosingProperty);
+        internal set => SetValue(IsAddBlockChoosingProperty, value);
+    }
+
+    internal void ChooseBlockType()
+    {
+        if (IsAddBlockAvailable && !IsReadOnly)
+        {
+            IsAddBlockChoosing = true;
+            Dispatcher.BeginInvoke(() =>
+            {
+                if (IsAddBlockChoosing && AddBlockCard?.IsVisible == true)
+                {
+                    AddBlockCard.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+                }
+
+                _blockActionMargin?.CompleteKeyboardAdd();
+            }, System.Windows.Threading.DispatcherPriority.Input);
+        }
+    }
+
+    internal void RefreshBlockAction() => _blockActionMargin?.UpdateHover();
+
+    private bool ChooseBlockFromKeyboard()
+    {
+        if (IsReadOnly || _blockActionMargin?.TextView == null || AddBlockCard == null)
+        {
+            return false;
+        }
+
+        _blockActionMargin.ShowAddFromKeyboard();
+        ChooseBlockType();
+        return true;
+    }
+
+    private bool IsCaretAtFilterEnd()
+        => SelectionLength == 0 && CaretOffset >= (GetLastContentLine()?.EndOffset ?? 0);
+
     protected override void OnTextChanged(EventArgs e)
     {
         base.OnTextChanged(e);
@@ -139,17 +207,26 @@ public class BindableTextEditor : TextEditor
         Keyboard.Focus(TextArea);
     }
 
-    internal void AppendShowBlockAtEnd()
+    internal void AppendBlockAtEnd(bool show)
     {
+        if (IsReadOnly || !IsAddBlockAvailable)
+        {
+            return;
+        }
+
         var lastContent = GetLastContentLine();
         var offset = lastContent?.EndOffset ?? 0;
         var newLine = TextUtilities.GetNewLineFromDocument(Document, lastContent?.LineNumber ?? 1);
         var prefix = lastContent != null ? newLine + newLine : string.Empty;
         var indent = new string(' ', Options.IndentationSize);
-        var header = prefix + "Show" + newLine + indent;
-        var block = header + $"{DefaultBlockCondition} == \"{DefaultBlockValue}\"" + newLine
-            + indent + "SetFontSize 45" + newLine
-            + indent + $"SetBorderColor {FilterText.DefaultShowBorderColor}";
+        var header = prefix + (show ? "Show" : "Hide") + newLine + indent;
+        var block = header + $"{DefaultBlockCondition} == \"{DefaultBlockValue}\"";
+        if (show)
+        {
+            block += newLine + indent + "SetFontSize 45" + newLine
+                + indent + $"SetBorderColor {FilterText.DefaultShowBorderColor}";
+        }
+
         Document.Replace(offset, Document.TextLength - offset, block);
         TextArea.Focus();
         Keyboard.Focus(TextArea);
@@ -215,6 +292,108 @@ public class BindableTextEditor : TextEditor
         }
     }
 
+    private void OnFieldMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        _fieldClick = null;
+        if (e.ClickCount != 1 || Keyboard.Modifiers != ModifierKeys.None || IsReadOnly || Document == null)
+        {
+            return;
+        }
+
+        var textView = TextArea.TextView;
+        var point = e.GetPosition(textView);
+        if (!new Rect(textView.RenderSize).Contains(point) || !textView.VisualLinesValid)
+        {
+            return;
+        }
+
+        var position = textView.GetPositionFloor(point + textView.ScrollOffset);
+        if (position.HasValue
+            && textView.GetVisualLine(position.Value.Line)?.Elements.OfType<InlineObjectElement>()
+                .Any(element => element.Element.IsMouseOver) != true
+            && GetFilterFieldAt(position.Value) is { } field)
+        {
+            _fieldClick = (point, field.Offset, field.Length, Document.Version);
+        }
+    }
+
+    private void OnFieldMouseMove(object sender, MouseEventArgs e)
+    {
+        if (_fieldClick is { } click)
+        {
+            var delta = e.GetPosition(TextArea.TextView) - click.Point;
+            if (Math.Abs(delta.X) >= SystemParameters.MinimumHorizontalDragDistance
+                || Math.Abs(delta.Y) >= SystemParameters.MinimumVerticalDragDistance)
+            {
+                _fieldClick = null;
+            }
+        }
+    }
+
+    private void OnFieldMouseUp(object sender, MouseButtonEventArgs e)
+    {
+        var click = _fieldClick;
+        _fieldClick = null;
+        if (click is { } pending && Keyboard.Modifiers == ModifierKeys.None
+            && ReferenceEquals(Document?.Version, pending.Version))
+        {
+            Select(pending.Offset, pending.Length);
+        }
+    }
+
+    private (int Offset, int Length)? GetFilterFieldAt(TextViewPosition position)
+    {
+        var line = Document.GetLineByNumber(position.Line);
+        var text = Document.GetText(line);
+        var fields = FilterStatementFields.Match(text);
+        if (!fields.Success)
+        {
+            return null;
+        }
+
+        var column = position.Column - 1;
+        var left = fields.Groups["left"];
+        if (column >= left.Index && column < left.Index + left.Length)
+        {
+            return (line.Offset + left.Index, left.Length);
+        }
+
+        foreach (var value in GetRightOperands(text, fields))
+        {
+            var quoted = value.Index > 0 && text[value.Index - 1] == '"';
+            var start = value.Index - (quoted ? 1 : 0);
+            var end = value.Index + value.Length + (quoted ? 1 : 0);
+            if (column >= start && column < end)
+            {
+                return (line.Offset + value.Index, value.Length);
+            }
+        }
+
+        return null;
+    }
+
+    private static IEnumerable<Capture> GetRightOperands(string text, Match fields)
+    {
+        var color = ColorSwatchGenerator.GetColorOperand(text);
+        return color.Success ? new[] { color } : fields.Groups["value"].Captures.Cast<Capture>();
+    }
+
+    internal static void SelectFirstRightOperand(TextArea textArea, int statementOffset)
+    {
+        var document = textArea.Document;
+        var line = document.GetLineByOffset(statementOffset);
+        var text = document.GetText(line);
+        var value = GetRightOperands(text, FilterStatementFields.Match(text)).FirstOrDefault();
+        if (value != null)
+        {
+            var start = line.Offset + value.Index;
+            var end = start + value.Length;
+            textArea.Selection = Selection.Create(textArea, start, end);
+            textArea.Caret.Offset = end;
+            textArea.Caret.BringCaretToView();
+        }
+    }
+
     private bool SelectNextFilterField()
     {
         if (Document == null || TextArea.Selection.IsMultiline)
@@ -223,35 +402,66 @@ public class BindableTextEditor : TextEditor
         }
 
         var line = Document.GetLineByOffset(CaretOffset);
-        var fields = FilterStatementFields.Match(Document.GetText(line));
+        var text = Document.GetText(line);
+        var fields = FilterStatementFields.Match(text);
         if (!fields.Success)
         {
-            return false;
+            return IsCaretAtFilterEnd() && ChooseBlockFromKeyboard();
         }
 
+        var left = fields.Groups["left"];
+        var leftSelected = SelectionStart == line.Offset + left.Index && SelectionLength == left.Length;
         var separator = fields.Groups["separator"];
-        var column = CaretOffset - line.Offset;
-        if (column <= separator.Index)
+        var values = GetRightOperands(text, fields).ToList();
+        var column = (SelectionLength > 0 ? SelectionStart + SelectionLength : CaretOffset) - line.Offset;
+        if (values.Count == 0)
         {
-            var value = fields.Groups["value"];
-            Select(line.Offset + value.Index, value.Length);
-            return true;
+            if (!leftSelected)
+            {
+                return IsCaretAtFilterEnd() && ChooseBlockFromKeyboard();
+            }
         }
-
-        if (column < separator.Index + separator.Length)
+        else
         {
-            return false;
+            if (leftSelected || column <= separator.Index)
+            {
+                var value = values[0];
+                Select(line.Offset + value.Index, value.Length);
+                TextArea.Caret.BringCaretToView();
+                return true;
+            }
+
+            if (column < separator.Index + separator.Length)
+            {
+                return false;
+            }
+
+            var nextValue = values.FirstOrDefault(value => value.Index > column);
+            if (nextValue != null)
+            {
+                Select(line.Offset + nextValue.Index, nextValue.Length);
+                TextArea.Caret.BringCaretToView();
+                return true;
+            }
         }
 
         for (var next = line.NextLine; next != null; next = next.NextLine)
         {
-            var left = FilterStatementFields.Match(Document.GetText(next)).Groups["left"];
-            if (left.Length > 0)
+            var nextFields = FilterStatementFields.Match(Document.GetText(next));
+            if (nextFields.Success)
             {
-                Select(next.Offset + left.Index, left.Length);
+                var nextLeft = nextFields.Groups["left"];
+                Select(next.Offset + nextLeft.Index, nextLeft.Length);
                 TextArea.Caret.BringCaretToView();
                 return true;
             }
+        }
+
+        var finalFieldSelected = leftSelected || values.Any(value => SelectionStart == line.Offset + value.Index && SelectionLength == value.Length);
+        var atLastValue = SelectionLength == 0 && values.Count > 0 && column >= values[^1].Index + values[^1].Length;
+        if (finalFieldSelected || atLastValue || IsCaretAtFilterEnd())
+        {
+            return ChooseBlockFromKeyboard() || finalFieldSelected;
         }
 
         return false;

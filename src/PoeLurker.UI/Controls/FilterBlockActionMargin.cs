@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using ICSharpCode.AvalonEdit.Document;
 using ICSharpCode.AvalonEdit.Editing;
 
@@ -14,6 +15,7 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
     private readonly Button _actionButton;
     private DocumentLine _blockStart;
     private Rect _buttonRow;
+    private bool _keyboardAddPending;
 
     public FilterBlockActionMargin(BindableTextEditor editor)
     {
@@ -36,11 +38,11 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
 
         var textArea = editor.TextArea;
         textArea.PreviewMouseMove += (_, _) => UpdateHover();
-        textArea.MouseLeave += (_, _) => HideButton();
+        textArea.MouseLeave += (_, _) => Dispatcher.BeginInvoke(UpdateHover, DispatcherPriority.Input);
         textArea.TextView.VisualLinesChanged += (_, _) => UpdateHover();
         textArea.TextView.ScrollOffsetChanged += (_, _) =>
         {
-            if (_actionButton.IsMouseOver)
+            if (!_keyboardAddPending && (_actionButton.IsMouseOver || _editor.AddBlockCard?.IsMouseOver == true))
             {
                 HideButton();
             }
@@ -72,10 +74,21 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
         return base.ArrangeOverride(finalSize);
     }
 
-    private void UpdateHover()
+    internal void UpdateHover()
     {
+        if (_keyboardAddPending)
+        {
+            return;
+        }
+
         var textArea = _editor.TextArea;
         var textView = TextView;
+        if (_editor.IsAddBlockAvailable && !_editor.IsReadOnly
+            && (_editor.AddBlockCard?.IsMouseOver == true || _editor.AddBlockCard?.IsKeyboardFocusWithin == true))
+        {
+            return;
+        }
+
         if (textView == null || !textArea.IsMouseOver || _editor.IsReadOnly || !textView.VisualLinesValid)
         {
             HideButton();
@@ -98,10 +111,7 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
         }
 
         var documentY = y + textView.ScrollOffset.Y;
-        var lastContent = _editor.GetLastContentLine();
-        var addRowTop = lastContent == null ? 0
-            : lastContent.NextLine == null ? textView.DocumentHeight
-            : textView.GetVisualTopByDocumentLine(lastContent.NextLine.LineNumber);
+        var addRowTop = GetAddRowTop();
         if (documentY >= addRowTop)
         {
             ShowButton(null, Math.Max(0, addRowTop - textView.ScrollOffset.Y), textView.DefaultLineHeight);
@@ -121,13 +131,45 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
         ShowButton(blockStart, header.VisualTop - textView.ScrollOffset.Y, header.TextLines[0].Height);
     }
 
+    internal void ShowAddFromKeyboard()
+    {
+        _keyboardAddPending = true;
+        var textView = TextView;
+        var card = _editor.AddBlockCard;
+        var cardSpace = Math.Max(card.ActualHeight, card.MinHeight) + card.Margin.Bottom;
+        if (GetAddRowTop() - textView.ScrollOffset.Y + textView.DefaultLineHeight + cardSpace > textView.ActualHeight)
+        {
+            _editor.ScrollToEnd();
+        }
+
+        ShowButton(null, Math.Max(0, GetAddRowTop() - textView.ScrollOffset.Y), textView.DefaultLineHeight);
+    }
+
+    internal void CompleteKeyboardAdd()
+    {
+        if (_keyboardAddPending)
+        {
+            var textView = TextView;
+            ShowButton(null, Math.Max(0, GetAddRowTop() - textView.ScrollOffset.Y), textView.DefaultLineHeight);
+            _keyboardAddPending = false;
+        }
+    }
+
+    private double GetAddRowTop()
+    {
+        var lastContent = _editor.GetLastContentLine();
+        return lastContent == null ? 0
+            : lastContent.NextLine == null ? TextView.DocumentHeight
+            : TextView.GetVisualTopByDocumentLine(lastContent.NextLine.LineNumber);
+    }
+
     private void ShowButton(DocumentLine blockStart, double y, double height)
     {
         _blockStart = blockStart;
         var icon = blockStart == null ? "\uE710" : "\uE74D";
         if (!Equals(_actionButton.Content, icon))
         {
-            var label = blockStart == null ? "Add Show block" : "Delete block";
+            var label = blockStart == null ? "Add filter block" : "Delete block";
             _actionButton.Content = icon;
             _actionButton.ToolTip = label;
             AutomationProperties.SetName(_actionButton, label);
@@ -141,12 +183,22 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
         }
 
         _actionButton.Visibility = Visibility.Visible;
+        var canAdd = blockStart == null;
+        if (!canAdd)
+        {
+            _editor.IsAddBlockChoosing = false;
+        }
+
+        _editor.IsAddBlockAvailable = canAdd;
     }
 
     private void HideButton()
     {
+        _keyboardAddPending = false;
         _blockStart = null;
         _actionButton.Visibility = Visibility.Collapsed;
+        _editor.IsAddBlockAvailable = false;
+        _editor.IsAddBlockChoosing = false;
     }
 
     private void OnActionClick(object sender, RoutedEventArgs e)
@@ -157,13 +209,13 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
             return;
         }
 
-        HideButton();
         if (start == null)
         {
-            _editor.AppendShowBlockAtEnd();
+            _editor.ChooseBlockType();
         }
         else if (!start.IsDeleted)
         {
+            HideButton();
             DeleteBlock(start);
         }
     }

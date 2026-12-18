@@ -184,6 +184,103 @@
         </Setter>
     </Style>
 
+    <Style x:Key="BuildOverlay.FilterActionButton" BasedOn="{StaticResource BuildOverlay.BevelButton}" TargetType="Button">
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="IsTabStop" Value="True" />
+        <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.Bevel}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorder}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                        <Grid>
+                            <Border x:Name="PressedShade" Background="#55000000" CornerRadius="2" IsHitTestVisible="False" Visibility="Collapsed" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                            <Border x:Name="FocusRing"
+                                    Margin="3"
+                                    BorderBrush="{StaticResource BuildOverlay.Brushes.Gold}"
+                                    BorderThickness="1"
+                                    CornerRadius="2"
+                                    IsHitTestVisible="False"
+                                    Visibility="Collapsed" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressedShade" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.BevelHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="BuildOverlay.HideFilterActionButton" BasedOn="{StaticResource BuildOverlay.FilterActionButton}" TargetType="Button">
+        <Setter Property="BorderBrush" Value="#A16D68" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0" Color="#362927" />
+                    <GradientStop Offset="1" Color="#251E1D" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="#D39790" />
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#493431" />
+                            <GradientStop Offset="1" Color="#302422" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="BuildOverlay.ShowFilterActionButton" BasedOn="{StaticResource BuildOverlay.FilterActionButton}" TargetType="Button">
+        <Setter Property="BorderBrush" Value="#78976B" />
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0" Color="#293128" />
+                    <GradientStop Offset="1" Color="#1C261E" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="BorderBrush" Value="#A3C58D" />
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#344330" />
+                            <GradientStop Offset="1" Color="#243024" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!--  Dark inset toggle used as a ComboBox face.  -->
     <Style x:Key="BuildOverlay.ComboToggle" TargetType="ToggleButton">
         <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
@@ -224,6 +321,7 @@
     <Style x:Key="BuildOverlay.PopupScrollBar" TargetType="ScrollBar">
         <Setter Property="Width" Value="8" />
         <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
@@ -240,13 +338,13 @@
                             </Setter>
                         </Style>
                     </ControlTemplate.Resources>
-                    <Border Margin="1,0,0,0" Background="{StaticResource BuildOverlay.Brushes.Inset}" CornerRadius="3">
-                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                    <Border x:Name="TrackBorder" Margin="1,0,0,0" Background="{StaticResource BuildOverlay.Brushes.Inset}" CornerRadius="3">
+                        <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True">
                             <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageUpCommand" />
+                                <RepeatButton x:Name="DecreaseButton" Command="ScrollBar.PageUpCommand" />
                             </Track.DecreaseRepeatButton>
                             <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="ScrollBar.PageDownCommand" />
+                                <RepeatButton x:Name="IncreaseButton" Command="ScrollBar.PageDownCommand" />
                             </Track.IncreaseRepeatButton>
                             <Track.Thumb>
                                 <Thumb>
@@ -270,9 +368,23 @@
                             </Track.Thumb>
                         </Track>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Orientation" Value="Horizontal">
+                            <Setter TargetName="TrackBorder" Property="Margin" Value="0,1,0,0" />
+                            <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False" />
+                            <Setter TargetName="DecreaseButton" Property="Command" Value="ScrollBar.PageLeftCommand" />
+                            <Setter TargetName="IncreaseButton" Property="Command" Value="ScrollBar.PageRightCommand" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="Height" Value="8" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="BuildOverlay.PopupScrollViewer" TargetType="ScrollViewer">

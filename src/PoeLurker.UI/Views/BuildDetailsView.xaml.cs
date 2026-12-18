@@ -107,6 +107,20 @@ namespace PoeLurker.UI.Views
             AdditionalFilterEditor.ClearContent();
         }
 
+        private void OnFilterEmptyStateInteractionEnded(object sender, System.Windows.RoutedEventArgs e)
+        {
+            Dispatcher.BeginInvoke(AdditionalFilterEditor.RefreshBlockAction, DispatcherPriority.Input);
+        }
+
+        private void OnChooseFilterBlockClick(object sender, System.Windows.RoutedEventArgs e)
+            => AdditionalFilterEditor.ChooseBlockType();
+
+        private void OnAddHideFilterBlockClick(object sender, System.Windows.RoutedEventArgs e)
+            => AdditionalFilterEditor.AppendBlockAtEnd(show: false);
+
+        private void OnAddShowFilterBlockClick(object sender, System.Windows.RoutedEventArgs e)
+            => AdditionalFilterEditor.AppendBlockAtEnd(show: true);
+
         private void OnFilterDocumentationNavigate(object sender, RequestNavigateEventArgs e)
         {
             ProcessExtensions.OpenUrl(e.Uri.AbsoluteUri);

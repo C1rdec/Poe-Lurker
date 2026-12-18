@@ -479,7 +479,7 @@ public class BuildViewModel : PoeOverlayBase
             BuildSelector.SetSelected(null);
             _buildWatcher.Watch(null);
             IsPlannerSettingsOpen = false;
-            UpdateBuildDetailsAndFilter(null);
+            UpdateBuildDetailsAndFilter(null, forceApply: true);
             return;
         }
 
@@ -525,7 +525,7 @@ public class BuildViewModel : PoeOverlayBase
         });
 
         _buildWatcher.Watch(build.FilePath);
-        UpdateBuildDetailsAndFilter(build);
+        UpdateBuildDetailsAndFilter(build, forceApply: true);
     }
 
     private void QueueBackgroundWork(System.Action work)
@@ -816,11 +816,11 @@ public class BuildViewModel : PoeOverlayBase
         };
     }
 
-    private void UpdateBuildDetailsAndFilter(Build build)
+    private void UpdateBuildDetailsAndFilter(Build build, bool forceApply = false)
     {
         var previousRule = _itemFilterService.BuildFilterRule;
         BuildDetails = CreateBuildDetails(build);
-        if (!string.Equals(previousRule, _itemFilterService.BuildFilterRule, StringComparison.Ordinal))
+        if (forceApply || !string.Equals(previousRule, _itemFilterService.BuildFilterRule, StringComparison.Ordinal))
         {
             _ = ApplyFilterIfChanged(force: true);
         }

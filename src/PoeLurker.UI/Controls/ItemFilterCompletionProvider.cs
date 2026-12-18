@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Windows.Input;
 using System.Windows.Media;
 using ICSharpCode.AvalonEdit.CodeCompletion;
 using ICSharpCode.AvalonEdit.Document;
@@ -66,8 +67,8 @@ public class ItemFilterCompletionProvider : ICompletionProvider
         }
 
         prefixLength = word.Groups["word"].Length;
-        return Conditions.Select(k => (ICompletionData)new FilterCompletionData(k, k + " ", null, 1, "Condition"))
-            .Concat(Actions.Select(k => (ICompletionData)new FilterCompletionData(k, ColorActions.Contains(k) ? k + " 255 105 180" : k + " ", null, 0, "Action")))
+        return Conditions.Select(k => (ICompletionData)new FilterCompletionData(k, k + " ", null, 1, "Condition", isStatement: true))
+            .Concat(Actions.Select(k => (ICompletionData)new FilterCompletionData(k, ColorActions.Contains(k) ? k + " 255 105 180" : k + " ", null, 0, "Action", isStatement: true)))
             .ToList();
     }
 
@@ -106,13 +107,15 @@ public class ItemFilterCompletionProvider : ICompletionProvider
     {
         private readonly string _insertText;
         private readonly string _closing;
+        private readonly bool _isStatement;
 
         public FilterCompletionData(string text, string insertText, string closing, double priority,
-            string description = null)
+            string description = null, bool isStatement = false)
         {
             Text = text;
             _insertText = insertText;
             _closing = closing;
+            _isStatement = isStatement;
             Priority = priority;
             Description = description;
         }
@@ -152,7 +155,12 @@ public class ItemFilterCompletionProvider : ICompletionProvider
                 }
             }
 
-            document.Replace(segment.Offset, length, insert);
+            var offset = segment.Offset;
+            document.Replace(offset, length, insert);
+            if (_isStatement && insertionRequestEventArgs is KeyEventArgs { Key: Key.Tab or Key.Enter })
+            {
+                BindableTextEditor.SelectFirstRightOperand(textArea, offset);
+            }
         }
     }
 }
