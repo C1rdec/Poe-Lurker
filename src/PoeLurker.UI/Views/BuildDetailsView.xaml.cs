@@ -8,7 +8,9 @@ namespace PoeLurker.UI.Views
 {
     using System.Windows.Controls;
     using System.Windows.Input;
+    using System.Windows.Navigation;
     using System.Windows.Threading;
+    using PoeLurker.Core.Extensions;
 
     /// <summary>
     /// Interaction logic for BuildDetailsView.xaml.
@@ -103,6 +105,12 @@ namespace PoeLurker.UI.Views
         private void OnClearAdditionalFilterClick(object sender, System.Windows.RoutedEventArgs e)
         {
             AdditionalFilterEditor.ClearContent();
+        }
+
+        private void OnFilterDocumentationNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            ProcessExtensions.OpenUrl(e.Uri.AbsoluteUri);
+            e.Handled = true;
         }
 
     }
