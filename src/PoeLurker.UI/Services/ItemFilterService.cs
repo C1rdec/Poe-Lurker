@@ -175,9 +175,16 @@ public class ItemFilterService
 
     public bool HighlightBuildAttribute => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
 
-    public string BuildAttributeItemClass => _playerService.ActivePlayer is { } player
-        ? player.BuildAttributeItemClass
-        : _pendingBuildAttributeItemClass;
+    public string BuildAttributeItemClass
+    {
+        get
+        {
+            var itemClass = _playerService.ActivePlayer is { } player
+                ? player.BuildAttributeItemClass
+                : _pendingBuildAttributeItemClass;
+            return ItemBaseTypes.AttributeItemClasses.Contains(itemClass) ? itemClass : null;
+        }
+    }
 
     public void SetBuildAttributeFilter(bool enabled, string itemClass)
     {

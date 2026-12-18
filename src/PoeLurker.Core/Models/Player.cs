@@ -6,6 +6,7 @@
 
 namespace PoeLurker.Core.Models;
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -65,6 +66,11 @@ public sealed class Player
     /// </summary>
     public List<int> Levels { get; set; }
 
+    /// <summary>
+    /// Gets or sets the most recent level-up timestamp recorded in the game log.
+    /// </summary>
+    public DateTime? LastLevelUpAt { get; set; }
+
     #endregion
 
     #region Methods
@@ -82,9 +88,18 @@ public sealed class Player
     /// Adds the level.
     /// </summary>
     /// <param name="level">The level.</param>
-    public void AddLevel(int level)
+    /// <param name="date">The timestamp from the game log.</param>
+    public void AddLevel(int level, DateTime date)
     {
+        // The log watcher can deliver a batch of level-ups newest first.
+        if (LastLevelUpAt > date || (LastLevelUpAt == date && GetCurrentLevel() > level))
+        {
+            Levels.Add(level);
+            return;
+        }
+
         Levels.Insert(0, level);
+        LastLevelUpAt = date;
     }
 
     /// <summary>

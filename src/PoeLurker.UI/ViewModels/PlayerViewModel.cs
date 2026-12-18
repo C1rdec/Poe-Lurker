@@ -36,7 +36,7 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     {
         _service = service;
         _activePlayer = service.FirstPlayer;
-        Players = [.. service.Players];
+        Players = [.. GetPlayerChoices(service.Players)];
 
         _service.PlayerChanged += Service_PlayerChanged;
         _service.PlayerListChanged += Service_PlayerListChanged;
@@ -64,9 +64,9 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     public bool HasNoPlayer => _activePlayer == null;
 
     /// <summary>
-    /// Gets or sets the players.
+    /// Gets the character dropdown entries.
     /// </summary>
-    public ObservableCollection<Player> Players { get; set; }
+    public ObservableCollection<PlayerChoice> Players { get; }
 
     /// <summary>
     /// Gets the name.
@@ -205,18 +205,37 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     /// </summary>
     /// <param name="sender">The sender.</param>
     /// <param name="e">The e.</param>
-    private void Service_PlayerListChanged(object sender, System.Collections.Generic.IEnumerable<Player> e)
+    private void Service_PlayerListChanged(object sender, IEnumerable<Player> e)
     {
         Caliburn.Micro.Execute.OnUIThread(() =>
         {
             Players.Clear();
 
-            foreach (var player in e)
+            foreach (var player in GetPlayerChoices(e))
             {
                 Players.Add(player);
             }
         });
     }
 
+    private static IEnumerable<PlayerChoice> GetPlayerChoices(IEnumerable<Player> players)
+    {
+        return players.OrderByDescending(player => player.LastLevelUpAt).Select(player => new PlayerChoice(player));
+    }
+
     #endregion
+
+    public sealed class PlayerChoice(Player player)
+    {
+        public Player Player { get; } = player;
+
+        public int? Level
+        {
+            get
+            {
+                var level = Player.GetCurrentLevel();
+                return level > 0 ? level : null;
+            }
+        }
+    }
 }

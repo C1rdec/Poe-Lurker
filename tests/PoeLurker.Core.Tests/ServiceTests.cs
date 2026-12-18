@@ -9,6 +9,22 @@ namespace PoeLurker.Core.Tests;
 public class ServiceTests
 {
     [Fact]
+    public void LatestLevelUpSurvivesOutOfOrderEventsAndPersistence()
+    {
+        var player = JsonSerializer.Deserialize<Player>("""{"Name":"Existing","Levels":[85]}""")!;
+        Assert.Null(player.LastLevelUpAt);
+
+        var latest = new DateTime(2026, 12, 17, 12, 0, 0);
+        player.AddLevel(88, latest);
+        player.AddLevel(87, latest);
+        player.AddLevel(86, latest.AddMinutes(-1));
+
+        var restored = JsonSerializer.Deserialize<Player>(JsonSerializer.Serialize(player))!;
+        Assert.Equal(latest, restored.LastLevelUpAt);
+        Assert.Equal(88, restored.GetCurrentLevel());
+    }
+
+    [Fact]
     public async Task WikiRetriesFailedDataRequestsAndSearchesCompletedIndex()
     {
         var gemRequests = 0;

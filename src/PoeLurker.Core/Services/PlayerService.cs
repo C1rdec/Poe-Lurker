@@ -258,10 +258,11 @@ public class PlayerService : IDisposable
             var knownPlayer = _playerBank.GetKnownPlayer(e.PlayerName);
             if (knownPlayer != null)
             {
-                knownPlayer.AddLevel(e.Level);
+                knownPlayer.AddLevel(e.Level, e.Date);
                 _playerBank.Entity.Players.Remove(knownPlayer);
                 _playerBank.Entity.Players.Insert(0, knownPlayer);
                 _isCleared = false;
+                PlayerListChanged?.Invoke(this, _playerBank.Entity.Players);
                 PlayerChanged?.Invoke(this, knownPlayer);
                 return;
             }
@@ -269,12 +270,13 @@ public class PlayerService : IDisposable
             var externalPlayer = _playerBank.GetExternalPlayer(e.PlayerName);
             if (externalPlayer != null)
             {
-                externalPlayer.AddLevel(e.Level);
+                externalPlayer.AddLevel(e.Level, e.Date);
                 return;
             }
 
             // Wait for location changed event to confirm the new player
-            var newPlayer = new Player() { Name = e.PlayerName, Levels = [e.Level] };
+            var newPlayer = new Player() { Name = e.PlayerName };
+            newPlayer.AddLevel(e.Level, e.Date);
             InsertPlayer(newPlayer);
             _isCleared = false;
             PlayerChanged?.Invoke(this, newPlayer);

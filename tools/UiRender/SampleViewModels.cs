@@ -21,6 +21,7 @@ public static class SampleViewModels
         {
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
             "BuildView" => new BuildSampleViewModel(),
+            "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
             "ManaBulbView" => new ManaBulbSampleViewModel(),
             "BuildDetailsView" => new BuildDetailsSampleViewModel
@@ -241,13 +242,20 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
 /// </summary>
 public sealed class PlayerSampleViewModel : PropertyChangedBase
 {
+    private static readonly Player Witch = new() { Name = "LurkerWitch", Levels = [92] };
+
     public string DisplayName => "LurkerWitch (92)";
 
     public bool HasNoPlayer => false;
 
-    public ObservableCollection<string> Players { get; set; } = ["LurkerWitch"];
+    public ObservableCollection<PlayerViewModel.PlayerChoice> Players { get; } =
+    [
+        new(Witch),
+        new(new Player { Name = "LurkerRanger", Levels = [78] }),
+        new(new Player { Name = "UndetectedCharacter" }),
+    ];
 
-    public string SelectedPlayer { get; set; } = "LurkerWitch";
+    public Player SelectedPlayer { get; set; } = Witch;
 
     public bool SelectionVisible { get; set; }
 }

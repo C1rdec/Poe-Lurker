@@ -742,7 +742,7 @@
                                       IsTextSearchEnabled="False"
                                       SelectedItem="{Binding SelectedAttributeItemClass, Mode=TwoWay}"
                                       Style="{StaticResource BuildOverlay.CompactComboBox}"
-                                      ToolTip="Highlights bases that match the displayed attribute class. A second attribute joins the class if its total is at least 75% of the highest.">
+                                      ToolTip="Adds a pink border to bases in this class that match the build's attributes.">
                                 <ComboBox.Tag>
                                     <TextBox x:Name="ItemClassSearchBox"
                                              Margin="4,4,4,0"

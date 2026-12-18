@@ -12,17 +12,40 @@
         <ComboBox HorizontalAlignment="Left"
                   VerticalAlignment="Bottom"
                   Cursor="Hand"
-                  DisplayMemberPath="Name"
                   FontSize="18"
                   IsDropDownOpen="{Binding SelectionVisible, Mode=TwoWay}"
                   ItemsSource="{Binding Players}"
-                  SelectedItem="{Binding SelectedPlayer}">
+                  SelectedValue="{Binding SelectedPlayer}"
+                  SelectedValuePath="Player"
+                  TextSearch.TextPath="Player.Name">
             <ComboBox.ItemContainerStyle>
                 <Style TargetType="{x:Type ComboBoxItem}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Stretch" />
                     <Setter Property="MinHeight" Value="36" />
-                    <Setter Property="Padding" Value="10,6" />
+                    <Setter Property="Padding" Value="10,0" />
                 </Style>
             </ComboBox.ItemContainerStyle>
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="46" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Margin="0,0,12,0"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding Player.Name}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <Border Grid.Column="1" Background="#6B5234" />
+                        <TextBlock Grid.Column="2"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding Level}"
+                                   TextAlignment="Right" />
+                    </Grid>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
             <ComboBox.Template>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
                     <Grid>
