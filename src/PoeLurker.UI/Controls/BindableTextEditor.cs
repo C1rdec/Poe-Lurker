@@ -59,6 +59,7 @@ public class BindableTextEditor : TextEditor
         Options.ConvertTabsToSpaces = true;
         Options.IndentationSize = 4;
         Options.AllowScrollBelowDocument = true;
+        TextArea.TextView.LineTransformers.Add(new ItemFilterSyntaxColorizer());
         TextArea.TextView.ElementGenerators.Add(new ColorSwatchGenerator());
         TextArea.TextEntered += OnTextEntered;
         TextArea.PreviewMouseLeftButtonDown += OnFieldMouseDown;
@@ -232,6 +233,9 @@ public class BindableTextEditor : TextEditor
         Keyboard.Focus(TextArea);
         Select(offset + header.Length, DefaultBlockCondition.Length);
         TextArea.Caret.BringCaretToView();
+
+        var blockStart = Document.GetLineByOffset(offset + prefix.Length);
+        ScrollToVerticalOffset(TextArea.TextView.GetVisualTopByDocumentLine(blockStart.LineNumber));
     }
 
     internal DocumentLine GetLastContentLine()

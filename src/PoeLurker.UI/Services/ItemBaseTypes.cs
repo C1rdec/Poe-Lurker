@@ -10,7 +10,6 @@ internal static class ItemBaseTypes
     private static readonly Lazy<ItemData> Data = new(Load);
     private static readonly Lazy<string[]> BuildAttributeClasses = new(() => AttributeBases
         .Select(item => item.ItemClass)
-        .Where(itemClass => itemClass is not ("Bucklers" or "Crest Shields" or "Foci" or "Targes" or "Tower Shields"))
         .Distinct().Order(StringComparer.Ordinal).ToArray());
     internal static IReadOnlyList<BaseType> All => Data.Value.BaseTypes;
     internal static IReadOnlyList<string> ItemClasses => Data.Value.ItemClasses;
@@ -18,7 +17,7 @@ internal static class ItemBaseTypes
     internal static IEnumerable<BaseType> Weapons => All.Where(item => item.IsWeapon);
     internal static IReadOnlyList<string> AttributeItemClasses => BuildAttributeClasses.Value;
     private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass is
-        "Body Armours" or "Boots" or "Gloves" or "Helmets" or "Bucklers" or "Crest Shields" or "Foci" or "Targes" or "Tower Shields");
+        "Body Armours" or "Boots" or "Gloves" or "Helmets");
 
     internal static string GetSelectedWeaponClass(Build build, string weaponClassOverride)
     {
@@ -68,7 +67,7 @@ internal static class ItemBaseTypes
             }
         }
 
-        rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetBorderColor {FilterText.DefaultShowBorderColor}");
+        rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
         return string.Join("\n\n", rules);
     }
 
@@ -89,7 +88,7 @@ internal static class ItemBaseTypes
             return null;
         }
 
-        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    SetBorderColor 80 235 210";
+        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    SetBorderColor 80 235 210\n    Continue";
         if (itemClass == null)
         {
             return attributeRule;
@@ -101,8 +100,8 @@ internal static class ItemBaseTypes
             return attributeRule;
         }
 
-        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    SetBorderColor {FilterText.DefaultShowBorderColor}";
-        return FilterText.Compose(classRule, attributeRule);
+        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue";
+        return FilterText.Compose(attributeRule, classRule);
     }
 
     private static string QuoteNames(IEnumerable<BaseType> items) => string.Join(' ', items.Select(item => $"\"{item.Name}\""));

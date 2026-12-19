@@ -20,6 +20,37 @@
                 <Setter Property="Margin" Value="0,0,18,0" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
+            <Style x:Key="OverlayToolTip" TargetType="ToolTip">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Text}" />
+                <Setter Property="Padding" Value="10,7" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToolTip">
+                            <Border Padding="{TemplateBinding Padding}"
+                                    Background="{StaticResource BuildOverlay.Brushes.Popup}"
+                                    BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                                    BorderThickness="1"
+                                    CornerRadius="4">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="FilterInfoIcon" TargetType="TextBlock">
+                <Setter Property="Margin" Value="6,0,0,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="ToolTipService.InitialShowDelay" Value="100" />
+                <Setter Property="Text" Value="ⓘ" />
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Style>
             <DataTemplate x:Key="AttributeOptionTemplate">
                 <StackPanel Orientation="Horizontal">
                     <Ellipse Width="12" Height="12" Margin="0,0,7,0" VerticalAlignment="Center"
@@ -559,21 +590,7 @@
                                 ToolTipService.Placement="Bottom"
                                 Visibility="{Binding ShowBuildPlannerGuide, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Button.ToolTip>
-                                <ToolTip FontFamily="pack://application:,,,/Assets/#Fontin"
-                                         FontSize="13"
-                                         Foreground="{StaticResource BuildOverlay.Brushes.Text}"
-                                         Padding="10,7">
-                                    <ToolTip.Template>
-                                        <ControlTemplate TargetType="ToolTip">
-                                            <Border Padding="{TemplateBinding Padding}"
-                                                    Background="{StaticResource BuildOverlay.Brushes.Popup}"
-                                                    BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="4">
-                                                <ContentPresenter />
-                                            </Border>
-                                        </ControlTemplate>
-                                    </ToolTip.Template>
+                                <ToolTip FontSize="13" Style="{StaticResource OverlayToolTip}">
                                     <TextBlock MaxWidth="220" TextWrapping="Wrap">
                                         1. Open the Passive Skill Tree (<Bold>P</Bold> by default).<LineBreak />
                                         2. Click <Bold>Build Planner</Bold> in the top-left corner.<LineBreak />
@@ -716,10 +733,26 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Margin="0,0,8,0"
-                                       VerticalAlignment="Center"
-                                       FontSize="15"
-                                       Text="Weapon" />
+                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock VerticalAlignment="Center" FontSize="15" Text="Weapon" />
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HighlightWeapon}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Style="{StaticResource OverlayToolTip}">
+                                            <TextBlock MaxWidth="260" TextWrapping="Wrap"
+                                                       Text="Highlights your chosen weapon type during the campaign and hides outdated bases as you progress." />
+                                        </ToolTip>
+                                    </TextBlock.ToolTip>
+                                </TextBlock>
+                            </StackPanel>
                             <ComboBox x:Name="WeaponClassSelector"
                                       Grid.Column="1"
                                       Margin="0,0,6,0"
@@ -870,6 +903,23 @@
                                 <TextBlock VerticalAlignment="Center"
                                            FontSize="15"
                                            Text="Armour" />
+                                <TextBlock>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HighlightBuildAttributeDraft}" Value="False">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Style="{StaticResource OverlayToolTip}">
+                                            <TextBlock MaxWidth="260" TextWrapping="Wrap"
+                                                       Text="Highlights Magic or better armour that matches your preferred attributes." />
+                                        </ToolTip>
+                                    </TextBlock.ToolTip>
+                                </TextBlock>
                                 <Button Margin="8,0,0,0" Padding="0" VerticalAlignment="Center"
                                         cal:Message.Attach="OpenAttributePicker"
                                         AutomationProperties.Name="{Binding BuildAttributeClass}"
@@ -1039,7 +1089,11 @@
                                     <Button Content="Add filter block" Click="OnChooseFilterBlockClick">
                                         <Button.Style>
                                             <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.FilterActionButton}">
+                                                <Setter Property="Opacity" Value="0.6" />
                                                 <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                    </Trigger>
                                                     <DataTrigger Binding="{Binding IsAddBlockChoosing, ElementName=AdditionalFilterEditor}" Value="True">
                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                     </DataTrigger>
