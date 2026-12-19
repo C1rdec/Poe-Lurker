@@ -83,7 +83,7 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
 
         var textArea = _editor.TextArea;
         var textView = TextView;
-        if (_editor.IsAddBlockAvailable && !_editor.IsReadOnly
+        if (textView != null && _editor.IsAddBlockAvailable && !_editor.IsReadOnly && HasAddBlockSpace()
             && (_editor.AddBlockCard?.IsMouseOver == true || _editor.AddBlockCard?.IsKeyboardFocusWithin == true))
         {
             return;
@@ -114,6 +114,13 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
         var addRowTop = GetAddRowTop();
         if (documentY >= addRowTop)
         {
+            if (!HasAddBlockSpace())
+            {
+                HideButton();
+                EnsureAddBlockSpace();
+                return;
+            }
+
             ShowButton(null, Math.Max(0, addRowTop - textView.ScrollOffset.Y), textView.DefaultLineHeight);
             return;
         }
@@ -135,14 +142,35 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
     {
         _keyboardAddPending = true;
         var textView = TextView;
+        EnsureAddBlockSpace();
+        ShowButton(null, Math.Max(0, GetAddRowTop() - textView.ScrollOffset.Y), textView.DefaultLineHeight);
+    }
+
+    private double GetAddBlockScrollOffset()
+    {
+        var textView = TextView;
         var card = _editor.AddBlockCard;
-        var cardSpace = Math.Max(card.ActualHeight, card.MinHeight) + card.Margin.Bottom;
-        if (GetAddRowTop() - textView.ScrollOffset.Y + textView.DefaultLineHeight + cardSpace > textView.ActualHeight)
+        var reservedHeight = 3 * textView.DefaultLineHeight;
+        if (card != null)
         {
-            _editor.ScrollToEnd();
+            reservedHeight = Math.Max(reservedHeight,
+                Math.Max(card.ActualHeight, card.MinHeight) + card.Margin.Bottom - _editor.Padding.Bottom);
         }
 
-        ShowButton(null, Math.Max(0, GetAddRowTop() - textView.ScrollOffset.Y), textView.DefaultLineHeight);
+        return Math.Max(0, GetAddRowTop() + reservedHeight - textView.ActualHeight);
+    }
+
+    private bool HasAddBlockSpace() => TextView.ScrollOffset.Y >= GetAddBlockScrollOffset() - 0.5;
+
+    internal void EnsureAddBlockSpace()
+    {
+        var textView = TextView;
+        textView.EnsureVisualLines();
+        var offset = GetAddBlockScrollOffset();
+        if (offset > textView.ScrollOffset.Y)
+        {
+            _editor.ScrollToVerticalOffset(offset + textView.DefaultLineHeight);
+        }
     }
 
     internal void CompleteKeyboardAdd()

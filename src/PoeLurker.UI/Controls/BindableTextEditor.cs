@@ -234,8 +234,7 @@ public class BindableTextEditor : TextEditor
         Select(offset + header.Length, DefaultBlockCondition.Length);
         TextArea.Caret.BringCaretToView();
 
-        var blockStart = Document.GetLineByOffset(offset + prefix.Length);
-        ScrollToVerticalOffset(TextArea.TextView.GetVisualTopByDocumentLine(blockStart.LineNumber));
+        _blockActionMargin?.EnsureAddBlockSpace();
     }
 
     internal DocumentLine GetLastContentLine()
