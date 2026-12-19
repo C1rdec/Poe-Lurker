@@ -13,11 +13,14 @@ using System.Text;
 public static class Native
 {
     public static void MakeWindowClickThrough(IntPtr handle)
+        => SetWindowClickThrough(handle, true);
+
+    public static void SetWindowClickThrough(IntPtr handle, bool clickThrough)
     {
         const uint transparent = 0x00000020;
         var styleIndex = (int)GWL.GWL_EXSTYLE;
         var style = (uint)GetWindowLong(handle, styleIndex).ToInt64();
-        SetWindowLong(handle, styleIndex, style | transparent);
+        SetWindowLong(handle, styleIndex, clickThrough ? style | transparent : style & ~transparent);
     }
 
     public static bool IsKeyPressed(VirtualKeyStates nVirtKey)

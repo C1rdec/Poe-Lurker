@@ -8,6 +8,8 @@ namespace PoeLurker.UI.Views;
 
 using System;
 using System.Windows;
+using System.Windows.Interop;
+using PoeLurker.Core;
 
 /// <summary>
 /// Interaction logic for HideoutView.xaml.
@@ -23,6 +25,26 @@ public partial class HideoutView : Window
     {
         InitializeComponent();
         HideFromAltTab();
+    }
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        const uint noActivate = 0x08000000;
+        var handle = new WindowInteropHelper(this).Handle;
+        var styleIndex = (int)Native.GWL.GWL_EXSTYLE;
+        var style = (uint)Native.GetWindowLong(handle, styleIndex).ToInt64();
+        Native.SetWindowLong(handle, styleIndex, style | noActivate);
+    }
+
+    internal void SetClickThrough(bool clickThrough)
+    {
+        var handle = new WindowInteropHelper(this).Handle;
+        if (handle != IntPtr.Zero)
+        {
+            Native.SetWindowClickThrough(handle, clickThrough);
+        }
     }
 
     /// <summary>

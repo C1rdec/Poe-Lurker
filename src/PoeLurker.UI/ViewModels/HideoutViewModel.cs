@@ -10,6 +10,7 @@ using Caliburn.Micro;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.UI.Views;
 using ProcessLurker;
 
 /// <summary>
@@ -24,6 +25,7 @@ public class HideoutViewModel : PoeOverlayBase
     private readonly PoeKeyboardHelper _keyboardHelper;
     private bool _isVisible;
     private bool _KingsmarchVisible;
+    private bool _joiningHideout;
 
     #endregion
 
@@ -105,7 +107,24 @@ public class HideoutViewModel : PoeOverlayBase
     /// </summary>
     public async Task JoinHideout()
     {
-        await _keyboardHelper.JoinHideout();
+        if (_joiningHideout)
+        {
+            return;
+        }
+
+        _joiningHideout = true;
+        var view = View as HideoutView;
+        try
+        {
+            view?.SetClickThrough(true);
+            await _keyboardHelper.JoinHideout();
+            await Task.Delay(500);
+        }
+        finally
+        {
+            _joiningHideout = false;
+            view?.SetClickThrough(false);
+        }
     }
 
     /// <summary>
