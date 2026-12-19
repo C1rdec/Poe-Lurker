@@ -67,7 +67,7 @@ internal static class ItemBaseTypes
             }
         }
 
-        rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
+        rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetFontSize 45\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
         return string.Join("\n\n", rules);
     }
 
