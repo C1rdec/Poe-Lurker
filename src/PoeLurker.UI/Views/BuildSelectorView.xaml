@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="PoeLurker.UI.Views.BuildSelectorView"
+<UserControl x:Class="PoeLurker.UI.Views.BuildSelectorView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
@@ -11,64 +11,146 @@
              d:DesignWidth="800"
              mc:Ignorable="d">
     <UserControl.Resources>
-        <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SelectorAction" TargetType="Button">
+                <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Text}" />
+                <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.Bevel}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorder}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="MinHeight" Value="35" />
+                <Setter Property="Padding" Value="6,3" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Root"
+                                    Padding="{TemplateBinding Padding}"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                    <Setter TargetName="Root" Property="Opacity" Value="0.85" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Root" Property="Opacity" Value="0.5" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBox x:Name="SearchBox"
-                 Margin="8,4"
+                 Margin="8,7,8,9"
                  AutomationProperties.Name="Search builds"
                  Controls:TextBoxHelper.ClearTextButton="True"
                  Controls:TextBoxHelper.Watermark="Search builds"
                  Style="{StaticResource BuildOverlay.TextBox}"
+                 BorderBrush="{StaticResource BuildOverlay.Brushes.Gold}"
                  Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=200}" />
-        <Button x:Name="SelectNoBuild"
-                Grid.Row="1"
-                Margin="8,4"
-                MinHeight="30"
-                Padding="12,4"
-                Focusable="True"
-                FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                FontFamily="pack://application:,,,/Assets/#Fontin"
-                ToolTip="Clear the selected build">
-            <Button.Style>
-                <Style BasedOn="{StaticResource BuildOverlay.BevelButton}" TargetType="Button">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsNoBuildSelected}" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Button.Style>
-            <StackPanel Orientation="Horizontal">
-                <Image Margin="0,0,12,0" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
-                <TextBlock Text="No build" />
-            </StackPanel>
-        </Button>
-    <ItemsControl Grid.Row="2"
+        <Border Grid.Row="1" Margin="8,0,8,4" Padding="5" Background="#24211D" CornerRadius="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="SelectNoBuild" ToolTip="Clear the selected build">
+                    <Button.Style>
+                        <Style BasedOn="{StaticResource SelectorAction}" TargetType="Button">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsNoBuildSelected}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                    <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Margin="0,0,6,0" Style="{StaticResource BuildOverlay.NoBuildIcon}" />
+                        <TextBlock VerticalAlignment="Center" Text="No build" />
+                    </StackPanel>
+                </Button>
+                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                            Visibility="{Binding CanShowMobalyticsImport, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Rectangle Width="1" Margin="7,0" Fill="{StaticResource BuildOverlay.Brushes.Gold}" />
+                    <Button x:Name="ToggleImportPanel"
+                            Style="{StaticResource SelectorAction}"
+                            BorderBrush="{StaticResource BuildOverlay.Brushes.Gold}"
+                            ToolTip="Import a Mobalytics build">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Offset="0" Color="#4B3A1D" />
+                                <GradientStop Offset="1" Color="#2E2614" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="24" Height="24" Margin="0,0,7,0"
+                                   Source="{StaticResource BuildOverlay.MobalyticsIcon}" />
+                            <TextBlock VerticalAlignment="Center" Text="Import Mobalytics" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Margin="8,4" Visibility="{Binding IsImportPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <TextBox x:Name="ImportUrl"
+                     Text="{Binding ImportUrl, UpdateSourceTrigger=PropertyChanged}"
+                     Controls:TextBoxHelper.Watermark="Mobalytics build URL"
+                     AutomationProperties.Name="Mobalytics build URL"
+                     Style="{StaticResource BuildOverlay.TextBox}" />
+            <DockPanel Margin="0,4,0,0">
+                <Button x:Name="CancelImport" DockPanel.Dock="Right" Content="Cancel"
+                        Visibility="{Binding IsImporting, Converter={StaticResource BooleanToVisibilityConverter}}"
+                        Style="{StaticResource BuildOverlay.Chip}" />
+                <Button x:Name="ImportMobalytics" Content="Import Mobalytics build"
+                        Style="{StaticResource BuildOverlay.BevelButton}" />
+            </DockPanel>
+            <TextBlock Text="{Binding ImportStatus}" TextWrapping="Wrap" FontSize="12" MaxHeight="60" ToolTip="{Binding ImportStatus}"
+                       Visibility="{Binding HasImportStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        </StackPanel>
+        <Rectangle Grid.Row="3"
+                   Margin="8,0"
+                   VerticalAlignment="Top"
+                   Height="1"
+                   Fill="{StaticResource BuildOverlay.Brushes.Divider}"
+                   IsHitTestVisible="False" />
+    <ItemsControl Grid.Row="3"
                   ItemsSource="{Binding SkeletonItems}"
                   IsHitTestVisible="False"
                   Visibility="{Binding ShowSkeleton, Converter={StaticResource BooleanToVisibilityConverter}}">
         <ItemsControl.ItemTemplate>
             <DataTemplate>
-                <Border Height="66"
+                <Border Height="54"
                         Margin="8,4,8,0"
                         Background="#1a1a1a"
                         CornerRadius="4">
-                    <Grid Margin="20,0">
+                    <Grid Margin="19,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="50" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Ellipse Width="46" Height="46" Fill="#333333" />
                         <Border Grid.Column="1"
-                                Width="220"
+                                Width="160"
                                 Height="18"
-                                Margin="20,0,0,0"
+                                Margin="19,0,0,0"
                                 HorizontalAlignment="Left"
                                 Background="#333333"
                                 CornerRadius="4" />
@@ -92,7 +174,7 @@
         </ItemsControl.ItemTemplate>
     </ItemsControl>
         <ItemsControl x:Name="Builds"
-                      Grid.Row="2"
+                      Grid.Row="3"
                       PreviewMouseWheel="ScrollViewer_PreviewMouseWheel"
                       ScrollViewer.ScrollChanged="ScrollViewer_ScrollChanged"
                       VirtualizingPanel.IsVirtualizing="True"
@@ -116,20 +198,20 @@
                             Cursor="Hand">
                         <Button.Template>
                             <ControlTemplate TargetType="{x:Type Button}">
-                                <Border CornerRadius="4">
+                                <Border CornerRadius="5" MinHeight="54">
                                     <Border.Style>
                                         <Style TargetType="{x:Type Border}">
                                             <Setter Property="Background" Value="#1a1a1a" />
                                             <Setter Property="BorderBrush" Value="#4d4d4d" />
-                                            <Setter Property="BorderThickness" Value="0,0,1,1" />
+                                            <Setter Property="BorderThickness" Value="1" />
                                             <Style.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter Property="Background" Value="#333333" />
-                                                    <Setter Property="BorderThickness" Value="0" />
+                                                    <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
                                                 </Trigger>
                                                 <DataTrigger Binding="{Binding Selected}" Value="True">
                                                     <Setter Property="Background" Value="#2e2614" />
-                                                    <Setter Property="BorderBrush" Value="#af8404" />
+                                                    <Setter Property="BorderBrush" Value="#E8B900" />
                                                     <Setter Property="BorderThickness" Value="3,1,1,1" />
                                                 </DataTrigger>
                                             </Style.Triggers>
@@ -148,26 +230,30 @@
                                         <Grid Grid.RowSpan="2"
                                               Grid.Column="1"
                                               Visibility="{Binding HasNoBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock Margin="20,0,0,0"
+                                            <TextBlock Margin="19,0,8,0"
                                                        HorizontalAlignment="Left"
                                                        VerticalAlignment="Center"
-                                                       FontSize="24"
+                                                       FontSize="22" FontWeight="Bold" Foreground="White"
                                                        Text="{Binding DisplayName}"
                                                        TextTrimming="CharacterEllipsis" />
                                         </Grid>
                                         <Grid Grid.RowSpan="2"
                                               Grid.Column="1"
                                               Visibility="{Binding HasBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock Margin="20,0,0,0"
+                                            <StackPanel Margin="19,0,8,0" VerticalAlignment="Center">
+                                                <TextBlock
                                                        HorizontalAlignment="Left"
                                                        VerticalAlignment="Center"
-                                                       FontSize="24"
+                                                       FontSize="22" FontWeight="Bold" Foreground="White"
                                                        Text="{Binding BuildName}"
                                                        TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="Mobalytics" FontSize="12" FontWeight="SemiBold" Foreground="White"
+                                                       Visibility="{Binding IsMobalytics, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                            </StackPanel>
                                         </Grid>
                                         <StackPanel Grid.RowSpan="2"
                                                     Grid.Column="0"
-                                                    Margin="20,0,0,0"
+                                                    Margin="19,0,0,0"
                                                     MinWidth="50"
                                                     Orientation="Horizontal">
                                             <Image Height="50"
@@ -223,7 +309,7 @@
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
         </ItemsControl>
-        <TextBlock Grid.Row="2"
+        <TextBlock Grid.Row="3"
                    Margin="8,16"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"

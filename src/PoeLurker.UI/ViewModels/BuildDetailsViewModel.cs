@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Media;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.Core.Extensions;
 using PoeLurker.UI.Controls;
 using PoeLurker.UI.Services;
 
@@ -34,6 +35,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
     private readonly Action<Build> _saveWeaponClass;
+    private readonly Action<SkillTreeInformation> _selectVariant;
+    private readonly Func<CancellationToken, Task> _refreshGuide;
+    private CancellationTokenSource _guideRefresh;
+    private string _guideStatus;
     private readonly ItemFilterService _itemFilterService;
     private readonly SettingsService _settingsService;
     private readonly SoundService _soundService;
@@ -69,12 +74,16 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         PlayerService playerService,
         bool includeInventorySlots,
         bool includePassives,
-        bool includeSkills)
+        bool includeSkills,
+        Action<SkillTreeInformation> selectVariant = null,
+        Func<CancellationToken, Task> refreshGuide = null)
     {
         Build = build;
         _showBuildSelector = showBuildSelector;
         _updatePlannerBuild = updatePlannerBuild;
         _saveWeaponClass = saveWeaponClass;
+        _selectVariant = selectVariant;
+        _refreshGuide = refreshGuide;
         _itemFilterService = itemFilterService;
         _settingsService = settingsService;
         _soundService = soundService;
@@ -87,6 +96,9 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _includeInventorySlots = includeInventorySlots;
         _includePassives = includePassives;
         _includeSkills = includeSkills;
+        _highlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
+        var itemClass = _itemFilterService.BuildAttributeItemClass;
+        _selectedAttributeItemClass = _highlightBuildAttributeDraft && AttributeItemClasses.Contains(itemClass) ? itemClass : AllItemClasses;
         _lastAppliedBaseFilter = _itemFilterService.SelectedBaseFilter;
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = _itemFilterService.AdditionalFilter;
@@ -118,10 +130,74 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool HasBuild => Build != null;
 
+    public bool IsMobalytics => Build?.IsMobalytics == true;
+
+    public bool CanSelectConfiguration => IsMobalytics || IncludePassives;
+
+    public bool CanRefreshGuide => IsMobalytics && _guideRefresh == null;
+
+    public bool CanCancelGuideRefresh => _guideRefresh != null;
+
+    public string GuideStatus
+    {
+        get => _guideStatus;
+        set
+        {
+            if (Set(ref _guideStatus, value))
+            {
+                NotifyOfPropertyChange(nameof(HasGuideStatus));
+            }
+        }
+    }
+
+    public bool HasGuideStatus => !string.IsNullOrEmpty(GuideStatus);
+
+    public void OpenGuide()
+    {
+        if (IsMobalytics)
+        {
+            ProcessExtensions.OpenUrl(Build.SourceUrl);
+        }
+    }
+
+    public async Task RefreshGuide()
+    {
+        if (!CanRefreshGuide || _refreshGuide == null) return;
+        using var cancellation = new CancellationTokenSource();
+        _guideRefresh = cancellation;
+        NotifyOfPropertyChange(nameof(CanRefreshGuide));
+        NotifyOfPropertyChange(nameof(CanCancelGuideRefresh));
+        GuideStatus = "Refreshing guide…";
+        try
+        {
+            await _refreshGuide(cancellation.Token);
+            GuideStatus = "Guide refreshed.";
+        }
+        catch (OperationCanceledException)
+        {
+            GuideStatus = "Refresh canceled.";
+        }
+        catch (Exception ex)
+        {
+            GuideStatus = ex.Message;
+        }
+        finally
+        {
+            _guideRefresh = null;
+            NotifyOfPropertyChange(nameof(CanRefreshGuide));
+            NotifyOfPropertyChange(nameof(CanCancelGuideRefresh));
+        }
+    }
+
+    public void CancelGuideRefresh() => _guideRefresh?.Cancel();
+
     public IReadOnlyList<string> WeaponClasses { get; } = [NoWeaponClass, .. ItemBaseTypes.WeaponClasses];
 
-    public IEnumerable<string> MatchingWeaponClasses => WeaponClasses.Where(itemClass =>
-        itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
+    public bool CanSearchWeaponClasses => !IsMobalytics;
+
+    public IEnumerable<string> MatchingWeaponClasses => IsMobalytics
+        ? [SelectedWeaponClass]
+        : WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
 
     public string WeaponSearchText
     {
@@ -164,7 +240,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => (Build == null ? _itemFilterService.StandaloneWeaponClass : Build.SelectedWeaponClass) ?? NoWeaponClass;
         set
         {
-            if (_player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            if (IsMobalytics || _player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
             {
                 return;
             }
@@ -199,8 +275,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (Build == null || value == null || Build.SelectedSkillTree == value)
+            if (Build == null || value == null || !value.IsAvailable || Build.SelectedSkillTree == value)
             {
+                return;
+            }
+
+            if (IsMobalytics)
+            {
+                _selectVariant?.Invoke(value);
                 return;
             }
 
@@ -248,6 +330,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _includePassives = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(CanSelectConfiguration));
             NotifyOfPropertyChange(nameof(HasPlannerSyncExclusions));
             _updatePlannerBuild?.Invoke(IncludeInventorySlots, IncludePassives, IncludeSkills);
         }
@@ -609,7 +692,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             return;
         }
 
-        var selection = _itemFilterService.StandaloneAttributes;
+        var selection = PreferredAttributes;
         SelectedDominantAttribute = AttributeOptions.FirstOrDefault(attribute => attribute.Code == selection.FirstOrDefault()) ?? NoAttribute;
         SelectedSecondaryAttribute = AttributeOptions.FirstOrDefault(attribute => attribute.Code == selection.Skip(1).FirstOrDefault()) ?? NoAttribute;
         IsAttributePickerOpen = true;

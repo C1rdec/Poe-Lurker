@@ -42,6 +42,8 @@ public class BuildConfigurationViewModel : PropertyChangedBase
 
     public Build Build => _build;
 
+    public bool IsMobalytics => Build.IsMobalytics;
+
     /// <summary>
     /// Gets or sets skill trees.
     /// </summary>

@@ -95,6 +95,13 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
             return;
         }
 
+        if (_editor.Document.TextLength == 0 && _editor.AddBlockHoverAnchor is { IsVisible: true } anchor
+            && Mouse.GetPosition(anchor).Y < anchor.ActualHeight)
+        {
+            HideButton();
+            return;
+        }
+
         if (!_actionButton.IsMouseCaptured)
         {
             ShowActionAt(Mouse.GetPosition(textView).Y);
@@ -197,7 +204,7 @@ internal sealed class FilterBlockActionMargin : LineNumberMargin
         var icon = blockStart == null ? "\uE710" : "\uE74D";
         if (!Equals(_actionButton.Content, icon))
         {
-            var label = blockStart == null ? "Add filter block" : "Delete block";
+            var label = blockStart == null ? "Add Block" : "Delete block";
             _actionButton.Content = icon;
             _actionButton.ToolTip = label;
             AutomationProperties.SetName(_actionButton, label);

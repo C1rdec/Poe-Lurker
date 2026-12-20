@@ -1,0 +1,218 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using PoeLurker.Core.Models;
+using PoeLurker.Core.Services;
+using Xunit;
+
+namespace PoeLurker.Core.Tests;
+
+public class MobalyticsTests
+{
+    private const string GuideId = "5e34fffe-0160-4b2d-bd17-dce56cacc467";
+    private const string Url = "https://mobalytics.gg/poe-2/builds/cyclone";
+
+    [Fact]
+    public async Task GuideWithoutPobCodeImportsVariantsAndPersistsOriginalUrl()
+    {
+        var root = Directory.CreateTempSubdirectory("LurkerMobalytics-");
+        try
+        {
+            using var handler = new GuideHandler();
+            using var client = new HttpClient(handler);
+            var pathOfBuilding = new PathOfBuildingService();
+            var mobalytics = new MobalyticsService(client);
+            var builds = new BuildService(pathOfBuilding, mobalytics, root.FullName, Path.Combine(root.FullName, "missing-pob"));
+            var token = TestContext.Current.CancellationToken;
+
+            var imported = await builds.ImportMobalyticsAsync(Url + "?source=guide#equipment", token);
+            Assert.True(imported.IsMobalytics);
+            Assert.Equal(Url + "?source=guide#equipment", imported.SourceUrl);
+            Assert.Equal(Url, imported.MobalyticsGuide.CanonicalUrl);
+            Assert.Equal(["late", "early", "missing"], imported.SkillTrees.Select(tree => tree.VariantId));
+            Assert.Equal("late", imported.SelectedVariant.Id);
+            Assert.False(imported.SkillTrees[2].IsAvailable);
+
+            pathOfBuilding.SelectMobalyticsVariant(imported, "early");
+            Assert.Equal("early", imported.SelectedVariant.Id);
+            using var planner = JsonDocument.Parse(PathOfBuildingService.ConvertNativeBuild(imported.SelectedVariant.NativeBuild, "Poe Lurker", false, true, false));
+            Assert.Equal("Poe Lurker", planner.RootElement.GetProperty("name").GetString());
+            Assert.Equal("early", planner.RootElement.GetProperty("futureField").GetString());
+            Assert.False(planner.RootElement.TryGetProperty("skills", out _));
+            Assert.False(planner.RootElement.TryGetProperty("inventory_slots", out _));
+            Assert.True(imported.SelectedVariant.NativeBuild.ContainsKey("skills"));
+
+            var duplicate = await builds.ImportMobalyticsAsync(Url + "?source=duplicate", token);
+            Assert.Equal(imported.FilePath, duplicate.FilePath);
+            Assert.Equal(imported.SourceUrl, duplicate.SourceUrl);
+            Assert.Single(builds.Get(searchText: "Cyclone"));
+            Assert.Empty(builds.Get(skip: 1, count: 1));
+
+            handler.FailExport = true;
+            await Assert.ThrowsAsync<HttpRequestException>(() => builds.ImportMobalyticsAsync(Url, token));
+            var restored = builds.Get(imported.FilePath);
+            Assert.Equal(imported.SourceUrl, restored.SourceUrl);
+            Assert.Equal(3, restored.SkillTrees.Count);
+            Assert.Single(root.GetFiles());
+        }
+        finally
+        {
+            root.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ProfileGuideUsesProfileQueryAndRejectsUnrelatedHosts()
+    {
+        using var handler = new GuideHandler();
+        using var client = new HttpClient(handler);
+        var service = new MobalyticsService(client);
+        var token = TestContext.Current.CancellationToken;
+        await Assert.ThrowsAsync<ArgumentException>(() => service.GetGuideAsync("https://mobalytics.gg.example.com/poe-2/builds/guide", token));
+        Assert.Empty(handler.Operations);
+        var guide = await service.GetGuideAsync("https://mobalytics.gg/poe-2/profile/author/builds/cyclone", token);
+        Assert.Equal(GuideId, guide.DocumentId);
+        Assert.Contains("userGeneratedDocumentBySlugifiedName", handler.Operations);
+    }
+
+    [Fact]
+    public void AttributeInferencePrioritizesArmourAndFallsBackToNodesOrGemRequirements()
+    {
+        var variant = new MobalyticsVariant
+        {
+            AttributeNodes = [.. Enumerable.Repeat("str", 26), .. Enumerable.Repeat("dex", 7)],
+            GemRequirements = new(80, 30, 10),
+        };
+        Assert.Equal(["Dex", "Str"], variant.InferAttributes(new Dictionary<string, decimal> { ["Dex"] = 2, ["Str"] = 1 }));
+        Assert.Equal(["Str"], variant.InferAttributes(new Dictionary<string, decimal>()));
+        variant.AttributeNodes = ["any", "any", "int"];
+        variant.GemRequirements = new(60, 50, 10);
+        Assert.Equal(["Str", "Dex"], variant.InferAttributes(new Dictionary<string, decimal> { ["Str"] = 2, ["Dex"] = 1 }));
+        Assert.Equal(["Int"], variant.InferAttributes(new Dictionary<string, decimal> { ["Int"] = 2 }));
+        Assert.Equal(["Str", "Dex"], variant.InferAttributes(new Dictionary<string, decimal>()));
+        variant.GemRequirements = null;
+        Assert.Equal(["Str", "Dex"], variant.InferAttributes(new Dictionary<string, decimal> { ["Str"] = 1, ["Dex"] = 1 }));
+        Assert.Empty(variant.InferAttributes(new Dictionary<string, decimal> { ["Str"] = 1, ["Dex"] = 1, ["Int"] = 1 }));
+    }
+
+    [Fact]
+    public void ShadowArmourCombinationTakesPriorityOverUnrelatedStrengthAllocations()
+    {
+        var variant = new MobalyticsVariant
+        {
+            AttributeNodes = [.. Enumerable.Repeat("str", 17), .. Enumerable.Repeat("dex", 8), .. Enumerable.Repeat("int", 2)],
+            GemRequirements = new(30, 100, 35),
+        };
+
+        Assert.Equal(["Int", "Dex"], variant.InferAttributes(new Dictionary<string, decimal> { ["Str"] = 0, ["Dex"] = 1.5m, ["Int"] = 2.5m }));
+    }
+
+    [Fact]
+    public void EviscerateHybridArmourKeepsDexterityDespiteLowerGemRequirements()
+    {
+        var variant = new MobalyticsVariant
+        {
+            AttributeNodes = [.. Enumerable.Repeat("any", 15), "dex"],
+            GemRequirements = new(85, 45, 20),
+        };
+
+        // Gladiatorial Helm and Blacksteel Sabatons are STR/DEX. Massive Mitts are STR.
+        Assert.Equal(["Str", "Dex"], variant.InferAttributes(new Dictionary<string, decimal> { ["Str"] = 2, ["Dex"] = 1 }));
+    }
+
+    [Fact]
+    public void GuideFilterPreferencesUseMostAllocatedExportableVariantAndPublishedOrderForTies()
+    {
+        var guide = new MobalyticsGuide
+        {
+            Variants =
+            [
+                new() { Id = "leveling", NativeBuild = JsonNode.Parse("""{"passives":[{}]}""")!.AsObject(), AttributeNodes = ["str"], Weapons = [new("Sword", "sword", false)] },
+                new() { Id = "maps", NativeBuild = JsonNode.Parse("""{"passives":[{}]}""")!.AsObject(), AttributeNodes = ["str"], Weapons = [new("Sword", "sword", false)] },
+                new() { Id = "endgame", NativeBuild = JsonNode.Parse("""{"passives":[{},{},{}]}""")!.AsObject(), AttributeNodes = ["int"], Weapons = [new("Wand", "wand", false)] },
+                new() { Id = "unavailable", AttributeNodes = ["dex"], Weapons = [new("Bow", "bow", false)] },
+                new() { Id = "unknown", NativeBuild = new JsonObject() },
+            ],
+        };
+        var service = new PathOfBuildingService();
+        var build = service.CreateMobalyticsBuild(guide, "guide.json");
+        foreach (var id in new[] { "leveling", "maps", "endgame" })
+        {
+            service.SelectMobalyticsVariant(build, id);
+            Assert.Equal("wand", guide.InferWeaponClass(variant => variant.Weapons.FirstOrDefault()?.ItemClassSlug));
+            Assert.Equal(["Int"], guide.InferAttributes(_ => new Dictionary<string, decimal>()));
+        }
+
+        guide.Variants.RemoveAt(2);
+        Assert.Equal("sword", guide.InferWeaponClass(variant => variant.Weapons.FirstOrDefault()?.ItemClassSlug));
+        Assert.Equal(["Str"], guide.InferAttributes(_ => new Dictionary<string, decimal>()));
+    }
+
+    [Fact]
+    public void CharacterPersistencePreservesStableVariantAndLegacyWeaponSelection()
+    {
+        var legacy = JsonSerializer.Deserialize<Player>("""{"Name":"Legacy","BuildPath":"build.xml","SkillTreeIndex":3}""")!;
+        Assert.Null(legacy.MobalyticsVariantId);
+        Assert.Equal(3, legacy.SkillTreeIndex);
+
+        var character = new Player
+        {
+            Name = "Duelist", BuildPath = "guide.json", MobalyticsVariantId = "stable-variant",
+            BuildWeaponClass = null,
+        };
+        var restored = JsonSerializer.Deserialize<Player>(JsonSerializer.Serialize(character))!;
+        Assert.Equal("stable-variant", restored.MobalyticsVariantId);
+        Assert.Null(restored.BuildWeaponClass);
+        var obsolete = JsonSerializer.Deserialize<Player>("""{"Name":"Old","BuildPath":"guide.json","BuildAttributeOverride":["Int"],"MobalyticsVariantId":"stable-variant"}""")!;
+        Assert.Equal("stable-variant", obsolete.MobalyticsVariantId);
+        Assert.DoesNotContain("BuildAttributeOverride", JsonSerializer.Serialize(obsolete));
+    }
+
+    private sealed class GuideHandler : HttpMessageHandler
+    {
+        public bool FailExport { get; set; }
+        public List<string> Operations { get; } = [];
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Assert.Equal(HttpMethod.Post, request.Method);
+            Assert.Equal("https://mobalytics.gg/api/poe-2/v1/graphql/query", request.RequestUri!.AbsoluteUri);
+            var input = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!;
+            if (input["operationName"]!.GetValue<string>() == "ExportBuild")
+            {
+                if (FailExport) return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+                var id = input["variables"]!["variantId"]!.GetValue<string>();
+                var native = id == "missing" ? """{"name":"Unavailable","ascendancy":"Duelist1"}""" : JsonSerializer.Serialize(new
+                {
+                    name = id,
+                    passives = new[] { new { id = "passive" } },
+                    skills = new[] { new { id = "skill" } },
+                    inventory_slots = Array.Empty<object>(),
+                    futureField = id,
+                });
+                return Ok("userGeneratedDocumentById", new { exportToGame = native });
+            }
+
+            var profile = input["query"]!.GetValue<string>().Contains("userGeneratedDocumentBySlugifiedName");
+            var field = profile ? "userGeneratedDocumentBySlugifiedName" : "userGeneratedDocumentBySlug";
+            Operations.Add(field);
+            return Ok(field, JsonNode.Parse("""
+                {
+                  "id": "5e34fffe-0160-4b2d-bd17-dce56cacc467", "status": "PUBLISHED",
+                  "data": { "name": "Cyclone", "pobCode": null, "buildVariants": { "values": [
+                    { "id": "early" }, { "id": "late" }, { "id": "missing" }
+                  ] }},
+                  "content": [{ "data": { "childrenVariants": [
+                    { "id": "late", "title": "Late Endgame" }, { "id": "early", "title": "Leveling" }, { "id": "missing", "title": "Unavailable" }
+                  ] }}]
+                }
+                """));
+        }
+
+        private static HttpResponseMessage Ok(string field, object data) => new(HttpStatusCode.OK)
+        {
+            Content = JsonContent.Create(new { data = new { poe2 = new { documents = new Dictionary<string, object> { [field] = new { error = (string)null, data } } } } }),
+        };
+    }
+}

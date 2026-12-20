@@ -16,6 +16,10 @@ public class SkillTreeInformation
     /// </summary>
     public int Index { get; set; }
 
+    public string VariantId { get; set; }
+
+    public bool IsAvailable { get; set; } = true;
+
     /// <summary>
     /// Gets or Sets the url.
     /// </summary>
@@ -36,9 +40,11 @@ public class SkillTreeInformation
     /// </summary>
     public int RequiredLevel { get; set; }
 
+    public bool HasRequiredLevel => RequiredLevel > 0;
+
     /// <summary>
     /// Gets the display name.
     /// </summary>
     /// <returns>The display name.</returns>
-    public string DisplayName => string.IsNullOrEmpty(Title) ? Version : Title;
+    public string DisplayName => (string.IsNullOrEmpty(Title) ? Version : Title) + (IsAvailable ? string.Empty : " (unavailable)");
 }

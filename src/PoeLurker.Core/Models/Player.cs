@@ -38,6 +38,8 @@ public sealed class Player
     /// </summary>
     public int? SkillTreeIndex { get; set; }
 
+    public string MobalyticsVariantId { get; set; }
+
     // Null follows the build's equipped weapon; an empty string explicitly disables weapon rules.
     public string BuildWeaponClass { get; set; }
 

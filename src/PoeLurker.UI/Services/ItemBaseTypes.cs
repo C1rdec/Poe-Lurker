@@ -21,9 +21,14 @@ internal static class ItemBaseTypes
 
     internal static string GetSelectedWeaponClass(Build build, string weaponClassOverride)
     {
-        if (weaponClassOverride != null)
+        if (!build.IsMobalytics && weaponClassOverride != null)
         {
             return WeaponClasses.Contains(weaponClassOverride) ? weaponClassOverride : null;
+        }
+
+        if (build.IsMobalytics)
+        {
+            return build.MobalyticsGuide.InferWeaponClass(GetMobalyticsVariantWeaponClass);
         }
 
         foreach (var (name, isMagic) in build.EquippedWeapons)
@@ -44,18 +49,77 @@ internal static class ItemBaseTypes
         return null;
     }
 
+    private static string GetMobalyticsVariantWeaponClass(MobalyticsVariant variant)
+    {
+        foreach (var item in variant.Weapons)
+        {
+            var mapped = item.ItemClassSlug switch
+            {
+                "one-hand-sword" => "One Hand Swords",
+                "two-hand-sword" => "Two Hand Swords",
+                "one-hand-axe" => "One Hand Axes",
+                "two-hand-axe" => "Two Hand Axes",
+                "one-hand-mace" => "One Hand Maces",
+                "two-hand-mace" => "Two Hand Maces",
+                "bow" => "Bows",
+                "crossbow" => "Crossbows",
+                "dagger" => "Daggers",
+                "claw" => "Claws",
+                "flail" => "Flails",
+                "quarterstaff" => "Quarterstaves",
+                "sceptre" => "Sceptres",
+                "spear" => "Spears",
+                "staff" => "Staves",
+                "talisman" => "Talismans",
+                "trap" => "Traps",
+                "wand" => "Wands",
+                _ => null,
+            };
+            mapped ??= Weapons.FirstOrDefault(weapon => weapon.Name == item.Name)?.ItemClass;
+            if (mapped != null && WeaponClasses.Contains(mapped))
+            {
+                return mapped;
+            }
+        }
+
+        return null;
+    }
+
+    internal static IReadOnlyList<string> InferMobalyticsAttributes(Build build)
+        => build.MobalyticsGuide?.InferAttributes(GetMobalyticsArmourVotes) ?? [];
+
+    private static IReadOnlyDictionary<string, decimal> GetMobalyticsArmourVotes(MobalyticsVariant variant)
+    {
+        var votes = new Dictionary<string, decimal> { ["Str"] = 0, ["Dex"] = 0, ["Int"] = 0 };
+        foreach (var item in variant.Armour)
+        {
+            var requirements = AttributeBases.FirstOrDefault(baseType => baseType.Name == item.Name)?.AttributeRequirements;
+            if (requirements is not { Length: 1 })
+            {
+                continue;
+            }
+
+            var matching = new[] { ItemAttribute.Str, ItemAttribute.Dex, ItemAttribute.Int }
+                .Where(attribute => requirements[0].HasFlag(attribute)).ToArray();
+            foreach (var attribute in matching)
+            {
+                votes[attribute.ToString()] += 1m / matching.Length;
+            }
+        }
+
+        return votes;
+    }
+
     internal static string GetWeaponRule(string weaponClass)
     {
         const int campaignEnd = 67;
+        const int endgameBaseLevel = 65;
         const int upgradeGrace = 2;
-        var tiers = Weapons.Where(item => item.ItemClass == weaponClass && item.RequiredLevel < campaignEnd)
+        var weapons = Weapons.Where(item => item.ItemClass == weaponClass).ToArray();
+        var tiers = weapons.Where(item => item.RequiredLevel < endgameBaseLevel)
             .GroupBy(item => item.RequiredLevel.Value)
             .OrderBy(tier => tier.Key)
             .ToArray();
-        if (tiers.Length == 0)
-        {
-            return null;
-        }
 
         var rules = new List<string>();
         for (var i = 0; i < tiers.Length - 1; i++)
@@ -67,12 +131,23 @@ internal static class ItemBaseTypes
             }
         }
 
-        rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetFontSize 45\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
-        return string.Join("\n\n", rules);
+        if (tiers.Length > 0)
+        {
+            rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetFontSize 45\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
+        }
+
+        var endgameNames = QuoteNames(weapons.Where(item => item.RequiredLevel >= endgameBaseLevel));
+        if (endgameNames.Length > 0)
+        {
+            rules.Add($"# End Game\nShow\n    Rarity < Unique\n    BaseType == {endgameNames}\n    SetFontSize 45\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
+        }
+
+        return rules.Count == 0 ? null : string.Join("\n\n", rules);
     }
 
     internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes, string itemClass)
     {
+        const int campaignEnd = 67;
         if (preferredAttributes == null || preferredAttributes.Count == 0)
         {
             return null;
@@ -88,7 +163,7 @@ internal static class ItemBaseTypes
             return null;
         }
 
-        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    SetBorderColor 80 235 210\n    Continue";
+        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    AreaLevel <= {campaignEnd}\n    SetBorderColor 80 235 210\n    Continue";
         if (itemClass == null)
         {
             return attributeRule;
@@ -100,7 +175,7 @@ internal static class ItemBaseTypes
             return attributeRule;
         }
 
-        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue";
+        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    AreaLevel <= {campaignEnd}\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue";
         return FilterText.Compose(attributeRule, classRule);
     }
 

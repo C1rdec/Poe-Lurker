@@ -88,6 +88,7 @@ public class AppBootstrapper : BootstrapperBase
         _container.PerRequest<PushHoverService, PushHoverService>();
         _container.Singleton<GithubService, GithubService>();
         _container.Singleton<PathOfBuildingService, PathOfBuildingService>();
+        _container.Singleton<MobalyticsService, MobalyticsService>();
         _container.Singleton<ItemFilterFiles, ItemFilterFiles>();
 
         _container.Singleton<SettingsViewModel, SettingsViewModel>();

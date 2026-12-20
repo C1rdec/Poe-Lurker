@@ -125,6 +125,17 @@
         <Setter Property="Stretch" Value="Uniform" />
     </Style>
 
+    <!-- Vector equivalent of Mobalytics.svg. -->
+    <DrawingImage x:Key="BuildOverlay.MobalyticsIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H48 V48 H0 Z" />
+                <GeometryDrawing Brush="#A38AB9" Geometry="F0 M24 2 43 13v22L24 46 5 35V13L24 2Z M24 6.6L9 15.3v17.4l15 8.7 15-8.7V15.3L24 6.6Z" />
+                <GeometryDrawing Brush="#C4ACD2" Geometry="M13 15.5 24 25l11-9.5v17l-4 2.3V24.2L24 30.3l-7-6.1v10.6l-4-2.3V15.5Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
     <Style x:Key="BuildOverlay.Divider" TargetType="Rectangle">
         <Setter Property="Height" Value="1" />
         <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.CardBorder}" />

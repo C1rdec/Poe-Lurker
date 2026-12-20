@@ -62,6 +62,8 @@ public class BuildViewModel : PoeOverlayBase
     private bool _isSelectorOpen;
     private string _pendingBuildPath;
     private string _pendingWeaponClass;
+    private string _pendingVariantId;
+    private int _selectionVersion;
     private readonly BuildFileWatcher _buildWatcher;
     private readonly BuildFileWatcher _plannerConfigWatcher;
 
@@ -121,14 +123,12 @@ public class BuildViewModel : PoeOverlayBase
 
         ActivePlayer = new PlayerViewModel(playerService);
 
-        BuildSelector = new BuildSelectorViewModel(buildService, _activePlayer?.BuildPath);
+        BuildSelector = new BuildSelectorViewModel(buildService, _activePlayer?.BuildPath, ImportMobalyticsAsync);
         BuildSelector.BuildsReloaded += (_, _) =>
         {
             NotifyOfPropertyChange(nameof(HasNoBuilds));
             NotifyOfPropertyChange(nameof(HasNoBuildSelected));
         };
-        _buildWatcher.Watch(_activePlayer?.BuildPath);
-
         var launchPath = _activePlayer?.BuildPath;
         if (!string.IsNullOrEmpty(launchPath))
         {
@@ -141,6 +141,7 @@ public class BuildViewModel : PoeOverlayBase
                 BuildDetails = CreateBuildDetails(launchBuild);
             }
         }
+        _buildWatcher.Watch(_currentBuild?.IsMobalytics == true ? null : launchPath);
         if (!string.IsNullOrEmpty(launchPath) && System.IO.File.Exists(launchPath))
         {
             QueueBackgroundWork(() => RefreshWatchedBuild(launchPath));
@@ -463,16 +464,19 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="build">The build.</param>
     public void SelectBuild(Build build)
     {
+        _selectionVersion++;
         _currentBuild = build;
         if (build == null)
         {
             _pendingBuildPath = null;
             _pendingWeaponClass = null;
+            _pendingVariantId = null;
             if (_activePlayer != null)
             {
                 _activePlayer.BuildPath = null;
                 _activePlayer.SkillTreeIndex = null;
                 _activePlayer.BuildWeaponClass = null;
+                _activePlayer.MobalyticsVariantId = null;
                 QueueBackgroundWork(_playerService.Save);
             }
 
@@ -493,20 +497,32 @@ public class BuildViewModel : PoeOverlayBase
             {
                 _activePlayer.SkillTreeIndex = null;
                 _activePlayer.BuildWeaponClass = null;
-                build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, null);
+                _activePlayer.MobalyticsVariantId = null;
+                ApplyBuildPreferences(build, null, null);
             }
 
             _activePlayer.BuildPath = build.FilePath;
+            if (build.IsMobalytics)
+            {
+                _activePlayer.BuildWeaponClass = null;
+                _activePlayer.MobalyticsVariantId = build.SelectedSkillTree?.VariantId;
+            }
         }
         else
         {
             if (!IsSamePath(_pendingBuildPath, build.FilePath))
             {
                 _pendingWeaponClass = null;
+                _pendingVariantId = null;
             }
 
             _pendingBuildPath = build.FilePath;
-            build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, _pendingWeaponClass);
+            ApplyBuildPreferences(build, _pendingWeaponClass, _pendingVariantId);
+            if (build.IsMobalytics)
+            {
+                _pendingWeaponClass = null;
+                _pendingVariantId = build.SelectedSkillTree?.VariantId;
+            }
         }
 
         // Add the build to POE 2 Build Planner
@@ -521,11 +537,74 @@ public class BuildViewModel : PoeOverlayBase
                 _playerService.Save();
             }
 
-            _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
+            if (ReferenceEquals(_currentBuild, build))
+            {
+                _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
+            }
         });
 
-        _buildWatcher.Watch(build.FilePath);
+        _buildWatcher.Watch(build.IsMobalytics ? null : build.FilePath);
         UpdateBuildDetailsAndFilter(build, forceApply: true);
+    }
+
+    private async Task ImportMobalyticsAsync(string url, CancellationToken token)
+    {
+        var selectionVersion = _selectionVersion;
+        var player = _activePlayer;
+        var build = await _buildService.ImportMobalyticsAsync(url, token);
+        if (!token.IsCancellationRequested && selectionVersion == _selectionVersion && ReferenceEquals(player, _activePlayer))
+        {
+            BuildSelector.SetSelected(build.FilePath);
+            BuildSelector.SearchText = string.Empty;
+            SelectBuild(build);
+            DockingHelper.SetForeground();
+        }
+
+        BuildSelector.Refresh();
+    }
+
+    private async Task RefreshMobalyticsAsync(Build current, CancellationToken token)
+    {
+        var selectionVersion = _selectionVersion;
+        var selectedVariant = current.SelectedSkillTree?.VariantId;
+        var refreshed = await _buildService.ImportMobalyticsAsync(current.MobalyticsGuide.CanonicalUrl, token, current.MobalyticsGuide.DocumentId);
+        if (!token.IsCancellationRequested && selectionVersion == _selectionVersion && ReferenceEquals(current, _currentBuild))
+        {
+            if (!IsSamePath(current.FilePath, refreshed.FilePath))
+            {
+                throw new InvalidOperationException("The guide URL now points to a different build. Import it as a new guide.");
+            }
+
+            SelectBuild(refreshed);
+            var removed = selectedVariant != null && refreshed.SelectedSkillTree?.VariantId != selectedVariant;
+            BuildDetails.GuideStatus = removed ? "Selected variant is unavailable. Using the guide default." : "Guide refreshed.";
+        }
+
+        BuildSelector.Refresh();
+    }
+
+    private void SelectMobalyticsVariant(SkillTreeInformation configuration)
+    {
+        if (_currentBuild is not { IsMobalytics: true } build || !configuration.IsAvailable || !build.SkillTrees.Contains(configuration))
+        {
+            return;
+        }
+
+        _selectionVersion++;
+        ApplyBuildPreferences(build, null, configuration.VariantId);
+        UpdatePlannerBuild(_includeInventorySlots, _includePassives, _includeSkills);
+        UpdateBuildDetailsAndFilter(build);
+    }
+
+    private void ApplyBuildPreferences(Build build, string weaponOverride, string variantId)
+    {
+        if (build.IsMobalytics)
+        {
+            _pathOfBuildingService.SelectMobalyticsVariant(build, variantId);
+            build.InferredAttributes = ItemBaseTypes.InferMobalyticsAttributes(build);
+        }
+
+        build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, weaponOverride);
     }
 
     private void QueueBackgroundWork(System.Action work)
@@ -808,7 +887,9 @@ public class BuildViewModel : PoeOverlayBase
             _playerService,
             _includeInventorySlots,
             _includePassives,
-            _includeSkills)
+            _includeSkills,
+            SelectMobalyticsVariant,
+            token => RefreshMobalyticsAsync(build, token))
         {
             IsBuildPlannerGuideDismissed = BuildDetails?.IsBuildPlannerGuideDismissed ?? false,
             PlannerBuildSelected = BuildDetails?.PlannerBuildSelected,
@@ -847,12 +928,28 @@ public class BuildViewModel : PoeOverlayBase
         var savePlayer = false;
         if (_activePlayer != null && IsSamePath(_activePlayer.BuildPath, build.FilePath))
         {
-            var index = build.SelectedSkillTree == build.DefaultSkillTree ? (int?)null : build.SelectedSkillTree?.Index;
-            if (_activePlayer.SkillTreeIndex != index)
+            if (build.IsMobalytics)
             {
-                _activePlayer.SkillTreeIndex = index;
-                savePlayer = true;
+                var variantId = build.SelectedSkillTree?.VariantId;
+                if (_activePlayer.MobalyticsVariantId != variantId)
+                {
+                    _activePlayer.MobalyticsVariantId = variantId;
+                    savePlayer = true;
+                }
             }
+            else
+            {
+                var index = build.SelectedSkillTree == build.DefaultSkillTree ? (int?)null : build.SelectedSkillTree?.Index;
+                if (_activePlayer.SkillTreeIndex != index)
+                {
+                    _activePlayer.SkillTreeIndex = index;
+                    savePlayer = true;
+                }
+            }
+        }
+        else if (_activePlayer == null && build.IsMobalytics)
+        {
+            _pendingVariantId = build.SelectedSkillTree?.VariantId;
         }
 
         QueueBackgroundWork(() =>
@@ -862,7 +959,10 @@ public class BuildViewModel : PoeOverlayBase
                 _playerService.Save();
             }
 
-            _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
+            if (ReferenceEquals(_currentBuild, build))
+            {
+                _pathOfBuildingService.AddToPlanner(build, includeInventorySlots, includePassives, includeSkills);
+            }
         });
     }
 
@@ -875,12 +975,12 @@ public class BuildViewModel : PoeOverlayBase
 
         if (_activePlayer != null && IsSamePath(_activePlayer.BuildPath, build.FilePath))
         {
-            _activePlayer.BuildWeaponClass = build.SelectedWeaponClass ?? string.Empty;
+            _activePlayer.BuildWeaponClass = build.IsMobalytics ? null : build.SelectedWeaponClass ?? string.Empty;
             QueueBackgroundWork(_playerService.Save);
         }
         else if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
         {
-            _pendingWeaponClass = build.SelectedWeaponClass ?? string.Empty;
+            _pendingWeaponClass = build.IsMobalytics ? null : build.SelectedWeaponClass ?? string.Empty;
         }
     }
 
@@ -893,7 +993,7 @@ public class BuildViewModel : PoeOverlayBase
 
         if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
         {
-            build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, _pendingWeaponClass);
+            ApplyBuildPreferences(build, _pendingWeaponClass, _pendingVariantId);
             return;
         }
 
@@ -902,7 +1002,11 @@ public class BuildViewModel : PoeOverlayBase
             return;
         }
 
-        build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, _activePlayer.BuildWeaponClass);
+        ApplyBuildPreferences(build, _activePlayer.BuildWeaponClass, _activePlayer.MobalyticsVariantId);
+        if (build.IsMobalytics)
+        {
+            return;
+        }
         var index = _activePlayer.SkillTreeIndex;
         if (index == null)
         {
@@ -946,7 +1050,7 @@ public class BuildViewModel : PoeOverlayBase
         SettingsService.OnSave += SettingsService_OnSave;
         _settings.PropertyChanged += Settings_PropertyChanged;
         BuildDetails?.RefreshSupportCard();
-        _buildWatcher.Watch(_activePlayer?.BuildPath);
+        _buildWatcher.Watch(_currentBuild?.IsMobalytics == true ? null : _activePlayer?.BuildPath);
         _plannerConfigWatcher.Watch(_pathOfBuildingService.PlannerConfigPath, watchForCreation: true);
         QueueBackgroundWork(RefreshPlannerSelection);
         if (View != null)
@@ -998,6 +1102,9 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="close">Inidicates whether this instance will be closed.</param>
     protected override Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        _selectionVersion++;
+        BuildSelector.CancelImport();
+        BuildDetails?.CancelGuideRefresh();
         _mouseLurker.MouseLeftButtonUp -= MouseLurker_MouseLeftButtonUp;
         _playerService.PlayerChanged -= PlayerService_PlayerChanged;
         BuildSelector.BuildSelected -= BuildSelector_BuildSelected;
@@ -1101,11 +1208,13 @@ public class BuildViewModel : PoeOverlayBase
         }
 
         _activePlayer = e;
+        _selectionVersion++;
 
         if (e == null)
         {
             _pendingBuildPath = null;
             _pendingWeaponClass = null;
+            _pendingVariantId = null;
             _itemFilterService.ClearPending();
         }
         else
@@ -1114,11 +1223,13 @@ public class BuildViewModel : PoeOverlayBase
             {
                 e.BuildPath = _pendingBuildPath;
                 e.BuildWeaponClass = _pendingWeaponClass;
+                e.MobalyticsVariantId = _pendingVariantId;
                 _playerService.Save();
             }
 
             _pendingBuildPath = null;
             _pendingWeaponClass = null;
+            _pendingVariantId = null;
             if (_playerService.IsManualSelection)
             {
                 _itemFilterService.ClearPending();
@@ -1138,11 +1249,17 @@ public class BuildViewModel : PoeOverlayBase
                 _currentBuild.FilePath = e.BuildPath;
                 ApplyPlayerBuildSelections(_currentBuild);
                 var build = _currentBuild;
-                QueueBackgroundWork(() => _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills));
+                QueueBackgroundWork(() =>
+                {
+                    if (ReferenceEquals(_currentBuild, build))
+                    {
+                        _pathOfBuildingService.AddToPlanner(build, _includeInventorySlots, _includePassives, _includeSkills);
+                    }
+                });
             }
 
             BuildDetails = CreateBuildDetails(_currentBuild);
-            _buildWatcher.Watch(e?.BuildPath);
+            _buildWatcher.Watch(_currentBuild?.IsMobalytics == true ? null : e?.BuildPath);
             NotifyOfPropertyChange(() => HasNoBuildSelected);
             _ = ApplyFilterIfChanged(e == null);
             DockingHelper.SetForeground();

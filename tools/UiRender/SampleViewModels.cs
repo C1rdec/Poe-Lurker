@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Media;
 using Caliburn.Micro;
 using PoeLurker.Core.Models;
+using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Models;
 using PoeLurker.UI.Controls;
 using PoeLurker.UI.Models;
@@ -216,7 +217,25 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
             BuildDetails.ShowBuildPlannerGuide = false;
             BuildDetails.ShowSupportCard = false;
         }
-        IsBuildSelectorVisible = sample == "selector";
+        if (sample is "mobalytics" or "mobalytics-advanced")
+        {
+            BuildDetails.IsMobalytics = true;
+            BuildDetails.AdditionalFilterEditorOpen = sample == "mobalytics-advanced";
+            BuildDetails.HighlightWeapon = sample == "mobalytics-advanced";
+            BuildDetails.BuildAttributeClass = "STR";
+            BuildDetails.HasHybridAttributeClass = false;
+            BuildDetails.SelectedWeaponClass = "Two Hand Swords";
+            BuildDetails.SkillTrees.Clear();
+            BuildDetails.SkillTrees.Add(new SkillTreeInformation { Title = "Lvl 1-23", VariantId = "default-variant" });
+            BuildDetails.SkillTrees.Add(new SkillTreeInformation { Title = "Late Endgame", VariantId = "endgame" });
+            BuildDetails.SelectedSkillTree = BuildDetails.SkillTrees[1];
+        }
+        IsBuildSelectorVisible = sample is "selector" or "selector-empty" or "selector-import";
+        BuildSelector.IsImportPanelVisible = sample == "selector-import";
+        if (sample == "selector-empty")
+        {
+            BuildSelector.Builds.Clear();
+        }
     }
 
     public double ContentScale { get; set; } = 1;
@@ -232,7 +251,7 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
 
     public bool IsBuildSelectorVisible { get; }
 
-    public bool HasNoBuilds => false;
+    public bool HasNoBuilds => BuildSelector.Builds.Count == 0;
 
     public bool HasNoBuildSelected => false;
 
@@ -265,8 +284,17 @@ public sealed class BuildSelectorSampleViewModel : PropertyChangedBase
 {
     public ObservableCollection<BuildConfigurationViewModel> Builds { get; } =
     [
-        new(new Build { Name = "Lightning Arrow", Class = "Ranger", Ascendancy = "Deadeye" }) { Selected = true },
-        new(new Build { Name = "Spark Stormweaver", Class = "Sorceress", Ascendancy = "Stormweaver" }),
+        new(new PathOfBuildingService().CreateMobalyticsBuild(new MobalyticsGuide
+        {
+            Name = "[1.0] Spark Comet Stormweaver", ClassName = "Sorceress", Ascendancy = "Stormweaver",
+        }, "sample.json")),
+        new(new PathOfBuildingService().CreateMobalyticsBuild(new MobalyticsGuide
+        {
+            Name = "[1.0] Behemoth - Armour Stacker", ClassName = "Warrior", Ascendancy = "Titan",
+        }, "sample2.json")),
+        new(new Build { Name = "Master", Class = "Mercenary", Ascendancy = "Witchhunter", IsPoe2 = true }),
+        new(new Build { Name = "Perma Eclipse", Class = "Monk", Ascendancy = "Acolyte of Chayula", IsPoe2 = true }) { Selected = true },
+        new(new Build { Name = "Living-Balls", Class = "Sorceress", Ascendancy = "Stormweaver", IsPoe2 = true }),
     ];
 
     public string SearchText { get; set; } = string.Empty;
@@ -274,6 +302,16 @@ public sealed class BuildSelectorSampleViewModel : PropertyChangedBase
     public bool IsNoBuildSelected => false;
     public bool ShowSkeleton => false;
     public bool ShowNoSearchResults => false;
+    public bool CanShowMobalyticsImport => true;
+    public bool IsImportPanelVisible { get; set; }
+    public void ToggleImportPanel() { }
+    public string ImportUrl { get; set; } = string.Empty;
+    public string ImportStatus => string.Empty;
+    public bool HasImportStatus => false;
+    public bool IsImporting => false;
+    public bool CanImportMobalytics => true;
+    public void ImportMobalytics() { }
+    public void CancelImport() { }
 
     public void SelectNoBuild() { }
     public void Select(BuildConfigurationViewModel build) { }
@@ -353,7 +391,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
         SelectedSkillTree = SkillTrees[1];
     }
 
-    public string BuildName => "Righteous Fire Inquisitor";
+    public string BuildName => IsMobalytics ? "Cyclone / Charged Slash" : "Righteous Fire Inquisitor";
 
     public bool HasBuildName => true;
 
@@ -378,10 +416,23 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool IsDefaultSkillTreeSelected => true;
 
     public bool HasBuild { get; set; } = true;
+    public bool IsMobalytics { get; set; }
+    public bool CanSelectConfiguration => IsMobalytics || IncludePassives;
+    public bool CanRefreshGuide => IsMobalytics;
+    public bool CanCancelGuideRefresh => false;
+    public string GuideStatus { get; set; }
+    public bool HasGuideStatus => !string.IsNullOrEmpty(GuideStatus);
+    public void OpenGuide() { }
+    public void RefreshGuide() { }
+    public void CancelGuideRefresh() { }
 
     public string[] WeaponClasses { get; } = ["None", "Bows", "Claws", "Crossbows", "Daggers", "Fishing Rods", "Flails", "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Sceptres", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces", "Two Hand Swords", "Wands"];
 
-    public IEnumerable<string> MatchingWeaponClasses => WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
+    public bool CanSearchWeaponClasses => !IsMobalytics;
+
+    public IEnumerable<string> MatchingWeaponClasses => IsMobalytics
+        ? [SelectedWeaponClass]
+        : WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
 
     private string _weaponSearchText = string.Empty;
 

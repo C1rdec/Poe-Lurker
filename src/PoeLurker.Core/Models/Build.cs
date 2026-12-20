@@ -33,6 +33,16 @@ public class Build
 
     public string FilePath { get; set; }
 
+    public MobalyticsGuide MobalyticsGuide { get; internal set; }
+
+    public bool IsMobalytics => MobalyticsGuide != null;
+
+    public MobalyticsVariant SelectedVariant => MobalyticsGuide?.Variants.FirstOrDefault(variant => variant.Id == SelectedSkillTree?.VariantId);
+
+    public string SourceUrl => MobalyticsGuide?.SourceUrl;
+
+    public IReadOnlyList<string> InferredAttributes { get; set; } = [];
+
     /// <summary>
     /// List
     /// </summary>
@@ -121,6 +131,11 @@ public class Build
     {
         get
         {
+            if (IsMobalytics)
+            {
+                return InferredAttributes;
+            }
+
             if (AttributeTotals is not { } totals)
             {
                 return [];

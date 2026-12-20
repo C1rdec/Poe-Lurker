@@ -1,0 +1,100 @@
+namespace PoeLurker.Core.Models;
+
+using System.Text.Json.Nodes;
+
+public sealed class MobalyticsGuide
+{
+    public string Source => "Mobalytics";
+    public string DocumentId { get; set; }
+    public string SourceUrl { get; set; }
+    public string CanonicalUrl { get; set; }
+    public string Name { get; set; }
+    public string ClassName { get; set; }
+    public string Ascendancy { get; set; }
+    public DateTimeOffset? SourceUpdatedAt { get; set; }
+    public DateTimeOffset ImportedAt { get; set; }
+    public List<MobalyticsVariant> Variants { get; set; } = [];
+
+    public string InferWeaponClass(Func<MobalyticsVariant, string> resolveVariantWeapon)
+        => GetMostAllocatedVariant() is { } variant ? resolveVariantWeapon(variant) : null;
+
+    public IReadOnlyList<string> InferAttributes(Func<MobalyticsVariant, IReadOnlyDictionary<string, decimal>> getArmourVotes)
+    {
+        return GetMostAllocatedVariant() is { } variant ? variant.InferAttributes(getArmourVotes(variant)) : [];
+    }
+
+    private MobalyticsVariant GetMostAllocatedVariant()
+        => Variants.Where(variant => variant.NativeBuild != null)
+            .OrderByDescending(variant => (variant.NativeBuild["passives"] as JsonArray)?.Count ?? 0)
+            .FirstOrDefault();
+}
+
+public sealed class MobalyticsVariant
+{
+    public string Id { get; set; }
+    public string Name { get; set; }
+    public JsonObject NativeBuild { get; set; }
+    public List<MobalyticsItem> Weapons { get; set; } = [];
+    public List<MobalyticsItem> Armour { get; set; } = [];
+    public List<string> UniqueItems { get; set; } = [];
+    public List<string> AttributeNodes { get; set; } = [];
+    public MobalyticsAttributes GemRequirements { get; set; }
+    public List<MobalyticsSkill> Skills { get; set; } = [];
+
+    public IReadOnlyList<string> InferAttributes(IReadOnlyDictionary<string, decimal> armourVotes)
+    {
+        string[] attributes = ["Str", "Dex", "Int"];
+        var explicitCounts = attributes.ToDictionary(attribute => attribute,
+            attribute => (decimal)AttributeNodes.Count(node => string.Equals(node, attribute, StringComparison.OrdinalIgnoreCase)));
+        var gemCounts = new Dictionary<string, decimal>
+        {
+            ["Str"] = GemRequirements?.Str ?? 0,
+            ["Dex"] = GemRequirements?.Dex ?? 0,
+            ["Int"] = GemRequirements?.Int ?? 0,
+        };
+
+        // Recommended armour bases directly identify compatible filter bases.
+        // Passive allocations and support gem requirements can resolve equal armour votes.
+        var armour = attributes.Select(attribute => (Attribute: attribute, Votes: armourVotes.GetValueOrDefault(attribute)))
+            .Where(attribute => attribute.Votes > 0)
+            .OrderByDescending(attribute => attribute.Votes)
+            .ThenByDescending(attribute => explicitCounts[attribute.Attribute])
+            .ThenByDescending(attribute => gemCounts[attribute.Attribute])
+            .ToArray();
+        if (armour.Length > 0 && (armour.Length < 3 || armour[0].Votes > armour[2].Votes))
+        {
+            var preferred = armour.Where(attribute => attribute.Votes * 2 >= armour[0].Votes).ToArray();
+            // When both secondary attributes have equal support, keep only the clear primary.
+            var count = preferred.Length == 3 && preferred[1].Votes == preferred[2].Votes ? 1 : 2;
+            return preferred.Take(count).Select(attribute => attribute.Attribute).ToArray();
+        }
+
+        var explicitTotal = explicitCounts.Values.Sum();
+        if (explicitTotal > 0 && explicitTotal * 2 >= AttributeNodes.Count)
+        {
+            return Rank(explicitCounts);
+        }
+
+        return Rank(gemCounts);
+    }
+
+    private static IReadOnlyList<string> Rank(IReadOnlyDictionary<string, decimal> values)
+    {
+        var ranked = values.Where(value => value.Value > 0)
+            .OrderByDescending(value => value.Value).ToArray();
+        if (ranked.Length == 0 || (ranked.Length > 1 && ranked[0].Value == ranked[1].Value))
+        {
+            return [];
+        }
+
+        return ranked.Where(value => value.Value >= ranked[0].Value * 0.75m).Take(2).Select(value => value.Key).ToArray();
+    }
+}
+
+public sealed record MobalyticsItem(string Name, string ItemClassSlug, bool IsUnique);
+
+public sealed record MobalyticsAttributes(int Str, int Dex, int Int);
+
+public sealed record MobalyticsSkill(string Name, string Slug, int Level, string IconUrl, List<MobalyticsSupport> Supports);
+
+public sealed record MobalyticsSupport(string Name, string Slug, string IconUrl);

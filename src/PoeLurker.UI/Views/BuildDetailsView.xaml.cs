@@ -35,7 +35,10 @@ namespace PoeLurker.UI.Views
         private void FocusWeaponSearch(object sender, EventArgs e)
         {
             ResetWeaponKeyboardHighlight();
-            Dispatcher.InvokeAsync(() => WeaponSearchBox.Focus(), DispatcherPriority.Input);
+            if (WeaponSearchBox.Visibility == System.Windows.Visibility.Visible)
+            {
+                Dispatcher.InvokeAsync(() => WeaponSearchBox.Focus(), DispatcherPriority.Input);
+            }
         }
 
         private void OnWeaponSelectorKeyDown(object sender, KeyEventArgs e)

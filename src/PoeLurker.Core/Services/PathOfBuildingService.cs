@@ -7,6 +7,7 @@
 namespace PoeLurker.Core.Services;
 
 using PoeLurker.Core.Extensions;
+using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -314,6 +316,128 @@ public class PathOfBuildingService : HttpServiceBase
         return build;
     }
 
+    public Build CreateMobalyticsBuild(MobalyticsGuide guide, string path)
+    {
+        var build = new Build
+        {
+            MobalyticsGuide = guide,
+            Name = guide.Name,
+            Class = guide.ClassName,
+            Ascendancy = guide.Ascendancy,
+            IsPoe2 = true,
+            FilePath = path,
+            SkillTrees = guide.Variants.Select((variant, index) => new SkillTreeInformation
+            {
+                Index = index + 1,
+                VariantId = variant.Id,
+                Title = variant.Name,
+                IsAvailable = variant.NativeBuild != null,
+            }).ToList(),
+        };
+
+        build.DefaultSkillTree = build.SkillTrees.FirstOrDefault(tree => tree.IsAvailable);
+        SelectMobalyticsVariant(build, build.DefaultSkillTree?.VariantId);
+        return build;
+    }
+
+    public void SelectMobalyticsVariant(Build build, string variantId)
+    {
+        if (!build.IsMobalytics)
+        {
+            return;
+        }
+
+        build.SelectedSkillTree = build.SkillTrees.FirstOrDefault(tree => tree.IsAvailable && tree.VariantId == variantId)
+            ?? build.DefaultSkillTree;
+        var variant = build.SelectedVariant;
+        build.Skills.Clear();
+        build.Items.Clear();
+        if (variant == null)
+        {
+            return;
+        }
+
+        foreach (var group in variant.Skills)
+        {
+            if (string.IsNullOrWhiteSpace(group.Name) && string.IsNullOrWhiteSpace(group.Slug))
+            {
+                continue;
+            }
+
+            var skill = new Skill();
+            skill.AddGem(CreateGuideGem(group.Slug, group.Name, group.IconUrl, group.Level, false));
+            foreach (var support in group.Supports)
+            {
+                skill.AddGem(CreateGuideGem(support.Slug, support.Name, support.IconUrl, 0, true));
+            }
+
+            build.AddSkill(skill);
+        }
+
+        if (build.Skills.Count == 0 && variant.NativeBuild?["skills"] is JsonArray nativeSkills)
+        {
+            foreach (var group in nativeSkills)
+            {
+                var id = group?["id"]?.GetValue<string>();
+                if (string.IsNullOrWhiteSpace(id))
+                {
+                    continue;
+                }
+
+                var skill = new Skill();
+                skill.AddGem(CreateNativeGem(id, false));
+                foreach (var support in group["support_skills"] as JsonArray ?? [])
+                {
+                    var supportId = support?["id"]?.GetValue<string>();
+                    if (!string.IsNullOrWhiteSpace(supportId))
+                    {
+                        skill.AddGem(CreateNativeGem(supportId, true));
+                    }
+                }
+                build.AddSkill(skill);
+            }
+        }
+
+        var nativeItems = variant.NativeBuild?["inventory_slots"] as JsonArray ?? [];
+        var uniqueNames = variant.UniqueItems.Concat(nativeItems.Select(item => item?["unique_name"]?.GetValue<string>()))
+            .Where(name => !string.IsNullOrWhiteSpace(name)).Distinct(StringComparer.OrdinalIgnoreCase);
+        foreach (var name in uniqueNames)
+        {
+            build.AddItem(_knownUniques.FirstOrDefault(item => item.Name == name) ?? new UniqueItem { Name = name, WikiUrl = PoeDBHelper.CreateItemUri(name) });
+        }
+    }
+
+    private static Gem CreateGuideGem(string slug, string name, string iconUrl, int level, bool isSupport)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            name = System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(slug.Replace('-', ' '));
+        }
+
+        return new Gem
+        {
+            Id = slug,
+            Name = name,
+            Level = level,
+            Support = isSupport,
+            ImageUrl = Uri.TryCreate(iconUrl, UriKind.Absolute, out var image) && image.Scheme == Uri.UriSchemeHttps ? image : null,
+            WikiUrl = PoeDBHelper.CreateItemUri(name),
+        };
+    }
+
+    private static Gem CreateNativeGem(string id, bool isSupport)
+    {
+        var name = id.Split('/').Last();
+        var prefix = isSupport ? "SupportGem" : "SkillGem";
+        if (name.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            name = name[prefix.Length..];
+        }
+
+        name = Regex.Replace(name, "([a-z0-9])([A-Z])", "$1 $2");
+        return CreateGuideGem(id, name, null, 0, isSupport);
+    }
+
     private static IReadOnlyList<(string Name, bool IsMagic)> GetEquippedWeapons(XElement itemsElement)
     {
         var activeItemSet = (string)itemsElement.Attribute("activeItemSet");
@@ -362,7 +486,9 @@ public class PathOfBuildingService : HttpServiceBase
             return;
         }
 
-        var json = ConvertToOfficialBuild(build.Value, PlannerBuildName, includeInventorySlots, includePassives, includeSkills, build.SelectedSkillTree?.Index);
+        var json = build.IsMobalytics
+            ? ConvertNativeBuild(build.SelectedVariant?.NativeBuild, PlannerBuildName, includeInventorySlots, includePassives, includeSkills)
+            : ConvertToOfficialBuild(build.Value, PlannerBuildName, includeInventorySlots, includePassives, includeSkills, build.SelectedSkillTree?.Index);
         if (json == null)
         {
             return;
@@ -378,11 +504,36 @@ public class PathOfBuildingService : HttpServiceBase
             var buildPlannerFolder = Path.Combine(BuildPlannerFolder, "BuildPlanner");
             Directory.CreateDirectory(buildPlannerFolder);
 
-            File.WriteAllText(GetPlannerFilePath(), json);
+            var path = GetPlannerFilePath();
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllText(temporary, json);
+                File.Move(temporary, path, overwrite: true);
+            }
+            finally
+            {
+                File.Delete(temporary);
+            }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
         }
+    }
+
+    internal static string ConvertNativeBuild(JsonObject nativeBuild, string name, bool includeInventorySlots, bool includePassives, bool includeSkills)
+    {
+        if (nativeBuild == null)
+        {
+            return null;
+        }
+
+        var output = (JsonObject)nativeBuild.DeepClone();
+        output["name"] = name;
+        if (!includeInventorySlots) output.Remove("inventory_slots");
+        if (!includePassives) output.Remove("passives");
+        if (!includeSkills) output.Remove("skills");
+        return output.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
     }
 
     /// <summary>

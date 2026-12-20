@@ -38,6 +38,9 @@ public class BindableTextEditor : TextEditor
     public static readonly DependencyProperty AddBlockCardProperty = DependencyProperty.Register(
         nameof(AddBlockCard), typeof(FrameworkElement), typeof(BindableTextEditor));
 
+    public static readonly DependencyProperty AddBlockHoverAnchorProperty = DependencyProperty.Register(
+        nameof(AddBlockHoverAnchor), typeof(FrameworkElement), typeof(BindableTextEditor));
+
     public static readonly DependencyProperty IsAddBlockAvailableProperty = DependencyProperty.Register(
         nameof(IsAddBlockAvailable), typeof(bool), typeof(BindableTextEditor));
 
@@ -120,6 +123,12 @@ public class BindableTextEditor : TextEditor
     {
         get => (FrameworkElement)GetValue(AddBlockCardProperty);
         set => SetValue(AddBlockCardProperty, value);
+    }
+
+    public FrameworkElement AddBlockHoverAnchor
+    {
+        get => (FrameworkElement)GetValue(AddBlockHoverAnchorProperty);
+        set => SetValue(AddBlockHoverAnchorProperty, value);
     }
 
     public bool IsAddBlockAvailable

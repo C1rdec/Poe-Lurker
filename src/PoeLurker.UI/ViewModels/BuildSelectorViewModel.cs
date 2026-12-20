@@ -24,6 +24,11 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     #region Fields
 
     private readonly BuildService _buildService;
+    private readonly Func<string, CancellationToken, Task> _importGuide;
+    private CancellationTokenSource _importCancellation;
+    private string _importUrl = string.Empty;
+    private string _importStatus;
+    private bool _isImportPanelOpen;
     private bool _hasMore = true;
     private bool _isLoading;
     private int _loadVersion;
@@ -38,9 +43,10 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// Initializes a new instance of the <see cref="BuildSelectorViewModel"/> class.
     /// </summary>
     /// <param name="buildService">The build service.</param>
-    public BuildSelectorViewModel(BuildService buildService, string activeBuildPath)
+    public BuildSelectorViewModel(BuildService buildService, string activeBuildPath, Func<string, CancellationToken, Task> importGuide)
     {
         _buildService = buildService;
+        _importGuide = importGuide;
         Builds = new ObservableCollection<BuildConfigurationViewModel>();
         _selectedPath = activeBuildPath;
         _ = LoadAsync(reset: true);
@@ -97,6 +103,86 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public bool IsSearching => !string.IsNullOrWhiteSpace(SearchText);
 
+    public bool CanShowMobalyticsImport => PoeApplicationContext.Poe2;
+
+    public bool IsImportPanelVisible => CanShowMobalyticsImport && _isImportPanelOpen;
+
+    public void ToggleImportPanel()
+    {
+        _isImportPanelOpen = !_isImportPanelOpen;
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsImportPanelVisible)));
+    }
+
+    public bool IsImporting => _importCancellation != null;
+
+    public bool CanImportMobalytics => CanShowMobalyticsImport && !IsImporting && !string.IsNullOrWhiteSpace(ImportUrl);
+
+    public string ImportUrl
+    {
+        get => _importUrl;
+        set
+        {
+            if (_importUrl == value)
+            {
+                return;
+            }
+
+            _importUrl = value;
+            NotifyImportState();
+        }
+    }
+
+    public string ImportStatus
+    {
+        get => _importStatus;
+        private set
+        {
+            _importStatus = value;
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(ImportStatus)));
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(HasImportStatus)));
+        }
+    }
+
+    public bool HasImportStatus => !string.IsNullOrEmpty(ImportStatus);
+
+    public async Task ImportMobalytics()
+    {
+        if (!CanImportMobalytics) return;
+        using var cancellation = new CancellationTokenSource();
+        _importCancellation = cancellation;
+        NotifyImportState();
+        ImportStatus = "Importing guide…";
+        try
+        {
+            await _importGuide(ImportUrl, cancellation.Token);
+            ImportStatus = "Guide imported.";
+            ImportUrl = string.Empty;
+        }
+        catch (OperationCanceledException)
+        {
+            ImportStatus = "Import canceled.";
+        }
+        catch (Exception ex)
+        {
+            ImportStatus = ex.Message;
+        }
+        finally
+        {
+            _importCancellation = null;
+            NotifyImportState();
+        }
+    }
+
+    public void CancelImport() => _importCancellation?.Cancel();
+
+    private void NotifyImportState()
+    {
+        foreach (var name in new[] { nameof(ImportUrl), nameof(IsImporting), nameof(CanImportMobalytics) })
+        {
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+        }
+    }
+
     public bool IsNoBuildSelected => string.IsNullOrEmpty(_selectedPath);
 
     /// <summary>
@@ -123,6 +209,9 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public void Refresh()
     {
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CanShowMobalyticsImport)));
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsImportPanelVisible)));
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CanImportMobalytics)));
         _selectedPath = Builds.FirstOrDefault(b => b.Selected)?.Build.FilePath ?? _selectedPath;
         _ = LoadAsync(reset: true);
     }
