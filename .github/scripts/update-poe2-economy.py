@@ -83,19 +83,19 @@ def collect_category(league, category, exchange, previous):
     items = []
     for line in data["lines"]:
         price = line["primaryValue"]
-        if price <= MINIMUM_DIVINES:
+        if price < MINIMUM_DIVINES:
             continue
 
         details = metadata[line["id"]] if exchange else line
         item = {
             "category": category,
             "name": details["name"],
+            "baseType": details["name"] if exchange else line["baseType"],
             "detailsId": details["detailsId"],
             "divineValue": price,
         }
         if not exchange:
             item.update({
-                "baseType": line["baseType"],
                 "variant": line.get("variant"),
                 "corrupted": line.get("corrupted", False),
                 "listingCount": line.get("listingCount"),
@@ -118,7 +118,7 @@ def select_league(configured_league):
 def refresh(previous, configured_league=None):
     league = select_league(configured_league)
     if (previous.get("league") != league
-            or previous.get("minimumDivinesExclusive") != MINIMUM_DIVINES):
+            or previous.get("minimumDivinesInclusive") != MINIMUM_DIVINES):
         previous = {}
 
     items = []
@@ -138,7 +138,7 @@ def refresh(previous, configured_league=None):
     return {
         "league": league,
         "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
-        "minimumDivinesExclusive": MINIMUM_DIVINES,
+        "minimumDivinesInclusive": MINIMUM_DIVINES,
         **quote,
         "items": items,
         "etags": etags,
