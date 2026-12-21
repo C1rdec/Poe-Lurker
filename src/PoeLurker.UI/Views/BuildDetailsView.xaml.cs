@@ -6,10 +6,13 @@
 
 namespace PoeLurker.UI.Views
 {
+    using System.Windows;
     using System.Windows.Controls;
     using System.Windows.Input;
     using System.Windows.Navigation;
     using System.Windows.Threading;
+    using MahApps.Metro.Controls;
+    using MahApps.Metro.Controls.Dialogs;
     using PoeLurker.Core.Extensions;
 
     /// <summary>
@@ -105,9 +108,26 @@ namespace PoeLurker.UI.Views
             }
         }
 
-        private void OnClearAdditionalFilterClick(object sender, System.Windows.RoutedEventArgs e)
+        private async void OnClearAdditionalFilterClick(object sender, RoutedEventArgs e)
         {
-            AdditionalFilterEditor.ClearContent();
+            if (AdditionalFilterEditor.Document.TextLength == 0 || Window.GetWindow(this) is not MetroWindow window)
+            {
+                return;
+            }
+
+            var result = await window.ShowMessageAsync("Clear additional filter?",
+                "Remove all custom rules from the editor?", MessageDialogStyle.AffirmativeAndNegative,
+                new MetroDialogSettings
+                {
+                    AffirmativeButtonText = "Clear",
+                    NegativeButtonText = "Cancel",
+                    DefaultButtonFocus = MessageDialogResult.Negative,
+                });
+
+            if (result == MessageDialogResult.Affirmative)
+            {
+                AdditionalFilterEditor.ClearContent();
+            }
         }
 
         private void OnFilterEmptyStateInteractionEnded(object sender, System.Windows.RoutedEventArgs e)

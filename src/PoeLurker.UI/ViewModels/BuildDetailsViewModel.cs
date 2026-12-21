@@ -957,13 +957,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         SetEditor(DetailsEditor.AdditionalFilter);
     }
 
-    public async Task AddAdditionalFilter()
+    public async Task ApplyAdditionalFilter()
     {
         AdditionalFilter = AdditionalFilterDraft;
         UpdateBuildAttributeFilter();
-        SetEditor(DetailsEditor.None);
         await SaveFilter();
     }
+
+    public void CloseAdditionalFilterEditor() => SetEditor(DetailsEditor.None);
 
     private void ApplyBuildAttributeFilter()
     {
@@ -992,7 +993,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         if (e.Key == System.Windows.Input.Key.S && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Control)
         {
             e.Handled = true;
-            await AddAdditionalFilter();
+            await ApplyAdditionalFilter();
         }
     }
 

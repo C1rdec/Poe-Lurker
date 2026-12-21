@@ -30,7 +30,8 @@ public static class SampleViewModels
                 AdditionalFilterEditorOpen = true,
                 AdditionalFilterDraft = "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
                 SelectedAttributeItemClass = "Body Armours",
-                HighlightValuableItems = sample == "valuable-items-on",
+                HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound",
+                HasCustomNinjaSound = sample == "valuable-items-custom-sound",
             },
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
@@ -647,7 +648,9 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
         RefreshEditor();
     }
 
-    public void AddAdditionalFilter()
+    public void ApplyAdditionalFilter() { }
+
+    public void CloseAdditionalFilterEditor()
     {
         AdditionalFilterEditorOpen = false;
         RefreshEditor();

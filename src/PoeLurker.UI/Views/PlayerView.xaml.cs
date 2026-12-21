@@ -6,7 +6,9 @@
 
 namespace PoeLurker.UI.Views;
 
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 
 /// <summary>
 /// Interaction logic for PlayerView.xaml.
@@ -20,4 +22,14 @@ public partial class PlayerView : UserControl
     {
         InitializeComponent();
     }
+
+    public static CustomPopupPlacementCallback CenteredPopupPlacement { get; } = (popupSize, targetSize, offset) =>
+    {
+        var x = (targetSize.Width - popupSize.Width) / 2;
+        return
+        [
+            new CustomPopupPlacement(new Point(x, targetSize.Height), PopupPrimaryAxis.Horizontal),
+            new CustomPopupPlacement(new Point(x, -popupSize.Height), PopupPrimaryAxis.Horizontal),
+        ];
+    };
 }

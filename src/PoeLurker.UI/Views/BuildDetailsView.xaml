@@ -1228,16 +1228,32 @@
                     <Grid Grid.Row="3" Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <Button x:Name="AddAdditionalFilter"
+                        <Button x:Name="ApplyAdditionalFilter"
                                 Grid.Column="0"
-                                Content="Save"
+                                Height="28"
+                                MinHeight="28"
+                                Margin="0,0,4,0"
+                                Padding="8,2"
+                                Content="Apply"
+                                FontSize="15"
                                 Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
                                 Style="{StaticResource BuildOverlay.BevelButton}" />
 
-                        <Button Grid.Column="1"
+                        <Button x:Name="CloseAdditionalFilterEditor"
+                                Grid.Column="1"
+                                Height="28"
+                                MinHeight="28"
+                                Margin="4,0,0,0"
+                                Padding="8,2"
+                                Content="Back"
+                                FontSize="15"
+                                Style="{StaticResource BuildOverlay.BevelButton}" />
+
+                        <Button Grid.Column="2"
                                 Width="34"
                                 Margin="8,0,0,0"
                                 Padding="0"

@@ -770,6 +770,7 @@
     <Style x:Key="BuildOverlay.CustomSoundToggle" TargetType="ToggleButton" BasedOn="{StaticResource BuildOverlay.IconToggle}">
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Opacity" Value="0.45" />
         <Setter Property="ToolTip" Value="Custom Sound" />
         <Setter Property="Content" Value="Custom Sound" />
         <Setter Property="ContentTemplate">
@@ -781,6 +782,14 @@
                 </DataTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Opacity" Value="1" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.35" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <!--  Compact Fontin toggle switch for setting rows.  -->

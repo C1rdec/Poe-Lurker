@@ -21,6 +21,7 @@
                   TextSearch.TextPath="Player.Name">
             <ComboBox.ItemContainerStyle>
                 <Style TargetType="{x:Type ComboBoxItem}">
+                    <Setter Property="Cursor" Value="Hand" />
                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                     <Setter Property="VerticalContentAlignment" Value="Stretch" />
                     <Setter Property="MinHeight" Value="36" />
@@ -105,8 +106,10 @@
                             </ToggleButton.Template>
                         </ToggleButton>
                         <Popup AllowsTransparency="True"
+                               CustomPopupPlacementCallback="{x:Static local:PlayerView.CenteredPopupPlacement}"
                                IsOpen="{TemplateBinding IsDropDownOpen}"
-                               Placement="Bottom"
+                               Placement="Custom"
+                               PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
                                StaysOpen="False">
                             <Border MinWidth="280"
                                     Background="#1A1918"
