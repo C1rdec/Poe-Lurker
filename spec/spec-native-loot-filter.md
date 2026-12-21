@@ -1,6 +1,7 @@
 ---
 title: Native build-aware Poe Lurker loot filter
 date_created: 2026-12-21
+last_updated: 2026-12-21
 status: Proposed
 ---
 
@@ -16,7 +17,7 @@ The existing NeverSink integration provides a benchmark for coverage, visual hie
 
 - `ItemFilterService` downloads a NeverSink filter selected by strictness and style, then prepends custom rules, economy highlights and build rules.
 - `ItemBaseTypes` loads the bundled item catalog and can infer preferred weapons and armour attributes from imported builds. It already generates area-level-dependent weapon rules.
-- `Poe2NinjaService` consumes a published economy snapshot. The existing workflow and service both restrict valuable-item entries to at least 10 Divine Orbs.
+- The economy snapshot publisher has five tiers and includes all valid positive prices in its supported categories. `Poe2NinjaService` still selects items worth at least 10 Divine Orbs for the existing valuable-item highlight.
 - `ItemFilterFiles` atomically writes `Poe-Lurker.filter` in the PoE 2 user directory. `GameSession` can apply it while the game is running and refresh it automatically in town or hideout.
 - Per-character selections and additional rules are stored in `Player`. Pending selections support character creation and automatic discovery.
 
@@ -36,7 +37,7 @@ The specification covers PoE 2. Support for PoE 1, a visual clone of FilterBlade
 
 ### Economy
 
-- **REQ-004** Extend the published economy data to include eligible entries below 10 Divine Orbs across supported exchange and stash categories. Publish a versioned filter-economy snapshot containing the league, publication timestamp, conversion rates, category coverage and item price records. Preserve compatibility for existing consumers of the high-value snapshot and Divine rates.
+- **REQ-004** Publish a versioned filter-economy snapshot containing the league, publication timestamp, conversion rates, category coverage and item price records. Use the five-tier contract defined below, retaining all eligible positive prices across supported exchange and stash categories. Reclassify existing cached prices using the revised thresholds when migrating from the previous six-tier snapshot. Preserve compatibility for existing consumers of the high-value snapshot and Divine rates.
 - **REQ-005** Assign market tiers from a finite, positive unit price in a common currency. Convert stackable items using supported in-game stack-size conditions when a stack can cross an economic threshold. Group only items whose filter-visible conditions and presentation are equivalent.
 - **REQ-006** Use the selected character's known league when it is available. If the league cannot be determined, expose an explicit league selection and show the snapshot league in the UI. Never use a different league's prices to hide items. In SSF, market prices may offer visual information but never be the sole reason to hide a useful item.
 - **REQ-007** Handle uniques sharing a base type conservatively. An unidentified unique that could be valuable must remain visible with a distinct inspection cue. Where pricing is specific to corruption, level, variant or other attributes, use those conditions only when supported by the official filter language. In the absence of a reliable distinction, keep the plausible valuable drop visible.
@@ -53,7 +54,7 @@ The specification covers PoE 2. Support for PoE 1, a visual clone of FilterBlade
 
 ### Presentation and rule ordering
 
-- **REQ-015** Native visual tiers have consistent font size, text/background/border colors, optional alert sounds, minimap icons and beams. Present distinct visual cues for build-relevant equipment, valuable items, ambiguous uniques and unknown items. Changes to style alter presentation while preserving the profile's visibility decisions.
+- **REQ-015** Native visual tiers have consistent font size, text/background/border colors, optional alert sounds, minimap icons and beams. The default Divine tier uses NeverSink's red-on-white Divine Orb presentation and matching alert. Economy tiers use no yellow labels, beams or minimap icons, preserving the game's existing item-rarity color cues. Present distinct visual cues for build-relevant equipment, valuable items, ambiguous uniques and unknown items. Changes to style alter presentation while preserving the profile's visibility decisions and the exclusion of yellow from economy tiers.
 - **REQ-016** Generate deterministic, ordered, valid PoE 2 filter text. Use specific rules before broad hide rules and `Continue` only for deliberate decoration. Generated defaults obey the precedence in the data contracts below. Existing explicit custom rules retain their override semantics, including the ability to intentionally hide an item.
 - **REQ-017** Keep the existing additional-rule editor, completion and custom sound behavior. Show native generator version, economy league, age, and save/apply state in the existing filter controls. Native-only preferences appear when the native source is selected. Existing NeverSink styles and selections remain independently available.
 
@@ -80,18 +81,21 @@ The specification covers PoE 2. Support for PoE 1, a visual clone of FilterBlade
 
 Campaign/endgame boundary and profile thresholds are tunable defaults. Explicit profiles still retain protective campaign rules for important progression drops when revisiting low-level areas.
 
-### Proposed value tiers
+### Value tiers
 
-Thresholds are inclusive. Prices are illustrative defaults and can be adjusted based on telemetry and gameplay review. Convert Exalted Orb thresholds using the matching snapshot's exchange rate.
+Thresholds are inclusive. Convert Exalted Orb thresholds using the matching snapshot's exchange rate. The five default tiers below are shared by the publisher and native filter generator.
 
 | Tier | Minimum price | Default presentation |
 | --- | --- | --- |
 | Exceptional | 10 Divine | Large purple label, prominent sound, beam and icon |
-| High | 1 Divine | Large orange label, distinct sound and icon |
-| Valuable | 20 Exalted | Yellow label and moderate sound |
-| Useful | 5 Exalted | Green label and subtle sound |
+| High (Divine) | 1 Divine | Red text and border on white, NeverSink Divine Orb alert, red beam and star |
+| Valuable | 10 Exalted | Teal label and moderate sound |
 | Regular | 1 Exalted | Standard visible label |
 | Low | Below 1 Exalted | Reduced label or hidden according to profile and category |
+
+The Divine tier uses the default NeverSink PoE 2 Strict currency presentation for Divine Orb (v1.0.1a). Use font size 45, opaque red text and border (RGB 255, 0, 0), and an opaque white background (RGB 255, 255, 255). Use in-game alert sound ID 6 at volume 300, a red beam and a size-0 red star minimap icon. These values are bundled native style defaults, with no NeverSink download required. See the [reference currency rule](https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/NeverSink%27s%20filter%202%20-%203-STRICT.filter).
+
+The existing snapshot tier key `High` denotes the Divine tier. Remove the `Useful` tier key. Prices previously assigned to `Useful` or priced between 10 and 20 Exalted are classified again using the new boundaries. For example, when a Divine Orb is worth more than 10 Exalted, a price of 5 Exalted falls into Regular and a price of 10 Exalted falls into Valuable.
 
 Evaluate the tiers from Exceptional through Low in the listed priority order, using the snapshot's Divine-to-Exalted conversion. If exchange rates cause thresholds to cross, the highest-priority qualifying tier wins. A missing or invalid conversion cannot be treated as a zero price.
 
@@ -132,14 +136,14 @@ This ordering protects value before broad exclusions. Specific generated rules m
 | --- | --- | --- |
 | AC-001 | REQ-001, REQ-022 | On a new installation or with networking disabled, select Native and generate a valid filter without downloading NeverSink. An existing character with a saved NeverSink selection still uses it. |
 | AC-002 | REQ-002, REQ-003 | Switching among profiles, changing a threshold or style and resetting defaults produces the corresponding effective settings and enables Apply when appropriate. Reopen the character and verify persistence. |
-| AC-003 | REQ-004, REQ-005 | Given a fixture containing items priced below, exactly at and above each threshold, generated rules classify them correctly. A low-unit-value stack crossing a supported threshold is highlighted accordingly. Existing high-value and rate consumers still read their data. |
+| AC-003 | REQ-004, REQ-005 | Given a fixture containing items priced below, exactly at and above each of the five thresholds, the snapshot and generated rules classify them identically. With 100 Exalted per Divine, 5 Exalted is Regular and 10 Exalted is Valuable; after refreshing a six-tier snapshot, no items have a Useful tier. A low-unit-value stack crossing a supported threshold is highlighted accordingly. Existing high-value and rate consumers still read their data. |
 | AC-004 | REQ-006, REQ-008 | When the snapshot is missing, stale, malformed, belongs to another league or lacks a category, no item becomes hidden solely due to that fact. The UI shows its effective league/data status. |
 | AC-005 | REQ-007 | Given expensive and inexpensive unique variants sharing one base, the generated filter keeps the ambiguous drop visible. A variant-specific condition is used only when supported by the game. |
 | AC-006 | REQ-009, REQ-010 | Validate every generated base type/class against the catalog. In campaign area fixtures below and above an upgrade boundary, relevant weapon/flask bases remain visible and obsolete ordinary equipment is suppressed. Important drops survive the transition. |
 | AC-007 | REQ-011 | Link a bow-oriented build and then a different weapon build. The generated preferences follow the active build and respect a manual override. Clearing the build uses standalone or neutral settings. |
 | AC-008 | REQ-012, REQ-013 | In endgame fixtures, a valuable crafting base and a high-value league reward survive strict equipment filtering. A low-value ordinary base is suppressed in High Efficiency, while SSF retains configured crafting resources. |
 | AC-009 | REQ-014, REQ-016 | An unknown item, quest item, ambiguous unique and high-value ordinary base survive all generated fallback and hide rules. A user-authored explicit override still takes priority. |
-| AC-010 | REQ-015, REQ-017 | Compare two native styles using identical item fixtures. Visibility is identical and visual/audio presentation changes. Native settings, the editor and version/data state are available in the existing filter interface. |
+| AC-010 | REQ-015, REQ-017 | Given a Divine Orb, verify the default style uses the specified red text and border, white background, alert sound 6 at volume 300, red beam and red star. A 10-Exalted drop uses the teal Valuable presentation. Economy tiers contain no yellow visual treatments. Compare two native styles using identical item fixtures and verify visibility is identical while visual/audio presentation changes. Native settings, the editor and version/data state are available in the existing filter interface. |
 | AC-011 | REQ-018 | Exercise first launch, New Character, automatic discovery, manual switching and restart. Pending settings transfer only on eligible discovery; each existing character restores its own selection and rules. |
 | AC-012 | REQ-019, REQ-021 | Inject generation, write and apply failures. The last valid file remains usable, unpublished changes stay pending and retry succeeds. Identical generated content avoids redundant reloads. |
 | AC-013 | REQ-020 | Switch characters during a delayed economy request and refresh repeatedly in town/hideout. Only the final active character's filter is committed/applied and duplicate automatic reloads are suppressed. No automatic game application occurs outside eligible conditions. |
@@ -162,9 +166,9 @@ This ordering protects value before broad exclusions. Specific generated rules m
 
 ## Dependencies and open decisions
 
-- The economy publisher currently discards prices under 10 Divine Orbs. Broader coverage is a prerequisite for price-based hiding. Confirm category coverage, league identities and market reliability thresholds before enabling strict economic hiding.
+- The economy publisher implements the five-tier classification and includes prices below 10 Divine Orbs. Confirm category coverage, league identities and market reliability thresholds before enabling strict economic hiding.
 - The native item catalog needs maintained neutral base-quality rankings, crafting exceptions and progression policies. NeverSink's published filter demonstrates why this domain data matters. The generator must have independently maintained rules with updates for new leagues.
-- Decide the final tier thresholds, profile defaults, palette, sound set and which categories deserve independent visibility floors after inspecting real league data.
+- Decide profile defaults, the remaining palette and sounds, and which categories deserve independent visibility floors after inspecting real league data. The five market tier thresholds, default Divine presentation and teal Valuable presentation are specified above.
 - Decide how supported economy league IDs map to character state, including SSF and leagues without published prices. The initial explicit override must work without automatic league discovery.
 - The companion `PoeLurker.Patreon` package owns the existing economy API. If its public snapshot contract changes, publish a compatible package before updating the application dependency.
 - The official item filter language provides visibility and decoration predicates. It can distinguish only data exposed through those predicates. Price estimates for variants and unidentified equipment must account for that constraint.

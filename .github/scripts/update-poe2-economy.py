@@ -15,8 +15,7 @@ SNAPSHOT_SCHEMA_VERSION = 2
 ITEM_TIERS = (
     {"name": "Exceptional", "minimumPrice": 10, "currency": "divine"},
     {"name": "High", "minimumPrice": 1, "currency": "divine"},
-    {"name": "Valuable", "minimumPrice": 20, "currency": "exalted"},
-    {"name": "Useful", "minimumPrice": 5, "currency": "exalted"},
+    {"name": "Valuable", "minimumPrice": 10, "currency": "exalted"},
     {"name": "Regular", "minimumPrice": 1, "currency": "exalted"},
     {"name": "Low", "minimumPrice": 0, "currency": "exalted"},
 )
