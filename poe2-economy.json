@@ -1,10 +1,24 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-21T01:40:12.533866+00:00",
+  "updatedAtUtc": "2026-12-21T01:44:30.853933+00:00",
   "minimumDivinesExclusive": 10,
   "divineRates": {
     "exalted": 323.1,
     "chaos": 24.32
+  },
+  "currencyTypeName": "Divine Orb",
+  "chaosEquivalent": 24.32,
+  "receiveSparkLine": {
+    "totalChange": 14.92,
+    "data": [
+      19.87,
+      48.19,
+      39.95,
+      4.67,
+      -8.36,
+      3.48,
+      14.92
+    ]
   },
   "items": [
     {
