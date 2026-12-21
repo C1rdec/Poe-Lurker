@@ -14,6 +14,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.Patreon.Services;
 
 /// <summary>
 /// Represents item filter settings and actions.
@@ -34,6 +35,7 @@ public class ItemFilterService
     };
     private readonly ItemFilterFiles _files;
     private readonly CancellationToken _lifetime;
+    private readonly Poe2NinjaService _poe2Ninja;
     private readonly SemaphoreSlim _saveLock = new(1, 1);
 
     private readonly PlayerService _playerService;
@@ -42,6 +44,7 @@ public class ItemFilterService
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
     private bool _pendingHighlightWeapon;
+    private bool _pendingHighlightValuableItems;
     private string _pendingStandaloneWeaponClass;
     private bool _pendingHighlightBuildAttribute;
     private string _pendingBuildAttributeItemClass;
@@ -73,12 +76,13 @@ public class ItemFilterService
         "6 - Uber Plus Strict",
     ];
 
-    public ItemFilterService(PlayerService playerService, ItemFilterFiles files, SettingsService settingsService, CancellationToken lifetime)
+    public ItemFilterService(PlayerService playerService, ItemFilterFiles files, SettingsService settingsService, CancellationToken lifetime, Poe2NinjaService poe2Ninja)
     {
         _playerService = playerService;
         _files = files;
         _settingsService = settingsService;
         _lifetime = lifetime;
+        _poe2Ninja = poe2Ninja;
     }
 
     public string SelectedFilterStyle
@@ -190,6 +194,24 @@ public class ItemFilterService
             else if (player.HighlightWeapon != value)
             {
                 player.HighlightWeapon = value;
+                _playerService.Save();
+            }
+        }
+    }
+
+    public bool HighlightValuableItems
+    {
+        get => _playerService.ActivePlayer?.HighlightValuableItems ?? _pendingHighlightValuableItems;
+        set
+        {
+            var player = _playerService.ActivePlayer;
+            if (player == null)
+            {
+                _pendingHighlightValuableItems = value;
+            }
+            else if (player.HighlightValuableItems != value)
+            {
+                player.HighlightValuableItems = value;
                 _playerService.Save();
             }
         }
@@ -350,6 +372,7 @@ public class ItemFilterService
         _pendingFilterStyle = null;
         _pendingAdditionalFilter = null;
         _pendingHighlightWeapon = false;
+        _pendingHighlightValuableItems = false;
         _pendingStandaloneWeaponClass = null;
         _pendingHighlightBuildAttribute = false;
         _pendingBuildAttributeItemClass = null;
@@ -386,6 +409,12 @@ public class ItemFilterService
         if (_pendingHighlightWeapon && !player.HighlightWeapon)
         {
             player.HighlightWeapon = true;
+            changed = true;
+        }
+
+        if (_pendingHighlightValuableItems && !player.HighlightValuableItems)
+        {
+            player.HighlightValuableItems = true;
             changed = true;
         }
 
@@ -459,8 +488,22 @@ public class ItemFilterService
                 return;
             }
 
+            var valuableRules = string.Empty;
+            if (selection.HighlightValuableItems && _poe2Ninja != null)
+            {
+                var items = await _poe2Ninja.GetValuableItemsAsync(_lifetime);
+                var validBaseTypes = ItemBaseTypes.All.Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
+                valuableRules = FilterText.GetValuableItemRules(items.Where(item => validBaseTypes.Contains(item.BaseType)));
+            }
+
+            if (player != _playerService.ActivePlayer || selection.HighlightValuableItems != HighlightValuableItems)
+            {
+                return;
+            }
+
+            var rules = FilterText.Compose(selection.AdditionalRules, FilterText.Compose(valuableRules, selection.BuildRules));
             Volatile.Write(ref _lastSavedFilter, null);
-            await _files.WriteAsync(selection.AdditionalRules, downloadedBaseFilter, _lifetime);
+            await _files.WriteAsync(rules, downloadedBaseFilter, _lifetime);
 
             if (player != _playerService.ActivePlayer)
             {
@@ -483,9 +526,8 @@ public class ItemFilterService
 
     private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
     {
-        var buildRule = BuildFilterRule;
-        var additionalRules = buildRule == null ? additionalFilter : FilterText.Compose(additionalFilter, buildRule);
-        return new FilterSelection(GetBaseFilterUrl(baseFilter, style), additionalRules?.TrimEnd() ?? string.Empty);
+        return new FilterSelection(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
+            BuildFilterRule, HighlightValuableItems);
     }
 
     public string GetBaseFilterUrl(string baseFilter, string style = null)
@@ -547,7 +589,7 @@ public class ItemFilterService
 
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
-            if (onlyIfNewer && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
+            if (onlyIfNewer && !HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
             {
                 return false;
             }
@@ -561,5 +603,5 @@ public class ItemFilterService
         }
     }
 
-    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules);
+    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules, bool HighlightValuableItems);
 }

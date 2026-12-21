@@ -43,7 +43,7 @@ internal sealed class GameSession : IDisposable
             _poe2Ninja = PoeApplicationContext.Poe2 ? new Poe2NinjaService() : null;
             Client.GeneratingLevel += OnGeneratingLevel;
             Player = new PlayerService(Client);
-            ItemFilter = new ItemFilterService(Player, filterFiles, settingsService, _lifetime.Token);
+            ItemFilter = new ItemFilterService(Player, filterFiles, settingsService, _lifetime.Token, _poe2Ninja);
             _container.RegisterInstance(typeof(PlayerService), null, Player);
             _container.RegisterInstance(typeof(ItemFilterService), null, ItemFilter);
             Client.PlayerJoined += OnPlayerJoined;

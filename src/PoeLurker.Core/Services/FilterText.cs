@@ -1,6 +1,7 @@
 namespace PoeLurker.Core.Services;
 
 using System.Text.RegularExpressions;
+using PoeLurker.Patreon.Models.Ninja;
 
 public static class FilterText
 {
@@ -18,4 +19,29 @@ public static class FilterText
         => string.IsNullOrWhiteSpace(additionalRules)
             ? baseFilter
             : $"{additionalRules.TrimEnd()}\n\n{baseFilter}";
+
+    public static string GetValuableItemRules(IEnumerable<Poe2ValuableItem> items)
+    {
+        var blocks = items.GroupBy(item => item.Category?.StartsWith("Unique", StringComparison.Ordinal) == true)
+            .OrderBy(group => group.Key)
+            .Select(group =>
+            {
+                var names = string.Join(' ', group.Select(item => item.BaseType)
+                    .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)
+                    .Select(name => $"\"{name}\""));
+                var rarity = group.Key ? "\n    Rarity == Unique" : string.Empty;
+                return $"""
+                    Show
+                        BaseType == {names}{rarity}
+                        SetFontSize 45
+                        SetBackgroundColor 30 0 65 255
+                        SetBorderColor 185 100 255
+                        SetTextColor 230 195 255
+                        PlayAlertSound 15 300
+                        PlayEffect Purple
+                        MinimapIcon 0 Purple Star
+                    """;
+            });
+        return string.Join("\n\n", blocks);
+    }
 }

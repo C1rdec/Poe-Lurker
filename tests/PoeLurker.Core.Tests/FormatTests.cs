@@ -1,5 +1,7 @@
 using PoeLurker.Core.Helpers;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.Patreon.Models.Ninja;
 using System.Text.Json;
 using Xunit;
 
@@ -23,6 +25,41 @@ public class FormatTests
         Assert.Equal("Show\n\n" + baseFilter, FilterText.Compose("Show\r\n", baseFilter));
         Assert.Equal("v0.9.1", FilterText.GetVersion(baseFilter));
         Assert.Null(FilterText.GetVersion("Hide"));
+    }
+
+    [Fact]
+    public void HighlightsValuableItemsWithoutHighlightingOrdinaryUniqueBases()
+    {
+        var rules = FilterText.GetValuableItemRules([
+            new() { BaseType = "Heavy Belt", Category = "UniqueAccessories" },
+            new() { BaseType = "Heavy Belt", Category = "UniqueAccessories" },
+            new() { BaseType = "Mirror of Kalandra", Category = "Currency" },
+            new() { BaseType = "Omen of Light", Category = "Ritual" },
+        ]);
+
+        var blocks = rules.Split("\n\n");
+        Assert.Equal(2, blocks.Length);
+        Assert.Contains("BaseType == \"Mirror of Kalandra\" \"Omen of Light\"", blocks[0]);
+        Assert.DoesNotContain("Rarity", blocks[0]);
+        Assert.Contains("BaseType == \"Heavy Belt\"\n    Rarity == Unique", blocks[1]);
+        Assert.All(blocks, block =>
+        {
+            Assert.Contains("SetBackgroundColor 30 0 65 255", block);
+            Assert.Contains("PlayAlertSound 15 300", block);
+            Assert.Contains("PlayEffect Purple", block);
+            Assert.Contains("MinimapIcon 0 Purple Star", block);
+        });
+        Assert.Equal(string.Empty, FilterText.GetValuableItemRules([]));
+    }
+
+    [Fact]
+    public void ValuableItemHighlightDefaultsOffAndPersistsPerPlayer()
+    {
+        var player = JsonSerializer.Deserialize<Player>("{\"Name\":\"Resuma\"}");
+        Assert.False(player.HighlightValuableItems);
+        player.HighlightValuableItems = true;
+        Assert.True(JsonSerializer.Deserialize<Player>(JsonSerializer.Serialize(player)).HighlightValuableItems);
+        Assert.False(new Player().HighlightValuableItems);
     }
 
     [Fact]

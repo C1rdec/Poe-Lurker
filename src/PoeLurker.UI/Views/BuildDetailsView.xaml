@@ -831,6 +831,48 @@
                                        FontSize="19"
                                        Text="Advanced" />
                         </StackPanel>
+                        <ToggleButton x:Name="HighlightValuableItems"
+                                      Grid.Column="1"
+                                      Margin="0,0,2,0"
+                                      AutomationProperties.Name="poe.ninja valuable items">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton" BasedOn="{StaticResource BuildOverlay.IconToggle}">
+                                    <Setter Property="Opacity" Value="0.45" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ToggleButton.Style>
+                            <ToggleButton.ToolTip>
+                                <ToolTip Style="{StaticResource OverlayToolTip}">
+                                    <TextBlock MaxWidth="240" TextWrapping="Wrap"
+                                               Text="poe.ninja — highlight items worth 10 or more Divine Orbs." />
+                                </ToolTip>
+                            </ToggleButton.ToolTip>
+                            <Image Width="20"
+                                   Height="20"
+                                   Stretch="Uniform">
+                                <Image.Source>
+                                    <DrawingImage>
+                                        <DrawingImage.Drawing>
+                                            <DrawingGroup>
+                                                <GeometryDrawing Brush="{StaticResource BuildOverlay.Brushes.ControlBorder}">
+                                                    <GeometryDrawing.Geometry>
+                                                        <EllipseGeometry Center="12,12" RadiusX="11" RadiusY="11" />
+                                                    </GeometryDrawing.Geometry>
+                                                </GeometryDrawing>
+                                                <GeometryDrawing Brush="{StaticResource BuildOverlay.Brushes.Gold}"
+                                                                 Geometry="M1.4,13.5 L22.8,10.1 Q23.1,12.5 22.1,15.1 L3.3,17.8 Q1.9,15.6 1.4,13.5 Z" />
+                                                <GeometryDrawing Brush="{StaticResource BuildOverlay.Brushes.Inset}"
+                                                                 Geometry="M7,14.1 L11,13.7 Q10.7,15.8 8.9,15.9 Q7.3,15.9 7,14.1 Z M15.1,13.3 L18.8,11.5 Q19.2,13.5 17.6,14.3 Q15.9,14.9 15.1,13.3 Z" />
+                                            </DrawingGroup>
+                                        </DrawingImage.Drawing>
+                                    </DrawingImage>
+                                </Image.Source>
+                            </Image>
+                        </ToggleButton>
                     </Grid>
 
                     <StackPanel Grid.Row="1" Margin="2,0,0,8">

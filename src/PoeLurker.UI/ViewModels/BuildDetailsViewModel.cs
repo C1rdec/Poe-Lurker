@@ -61,6 +61,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private string _lastAppliedFilterStyle;
     private string _lastAppliedAdditionalFilter;
     private string _lastAppliedBuildFilterRule;
+    private bool _lastAppliedHighlightValuableItems;
     private bool? _plannerBuildSelected;
 
     public BuildDetailsViewModel(
@@ -103,6 +104,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _lastAppliedFilterStyle = SelectedFilterStyle;
         _lastAppliedAdditionalFilter = _itemFilterService.AdditionalFilter;
         _lastAppliedBuildFilterRule = _itemFilterService.BuildFilterRule;
+        _lastAppliedHighlightValuableItems = _itemFilterService.HighlightValuableItems;
         _ = RefreshFilterVersion();
     }
 
@@ -225,6 +227,27 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             }
 
             _itemFilterService.HighlightWeapon = value;
+            NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
+
+    public bool HighlightValuableItems
+    {
+        get => _itemFilterService.HighlightValuableItems;
+        set
+        {
+            if (_player != _playerService.ActivePlayer || HighlightValuableItems == value)
+            {
+                return;
+            }
+
+            _itemFilterService.HighlightValuableItems = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(nameof(HasAdditionalFilter));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
@@ -576,7 +599,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter) || _itemFilterService.BuildFilterRule != null;
+    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter)
+        || _itemFilterService.BuildFilterRule != null || HighlightValuableItems;
 
     public bool AdditionalFilterEditorOpen => _editor == DetailsEditor.AdditionalFilter;
 
@@ -800,7 +824,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
         || !string.Equals(SelectedFilterStyle, _lastAppliedFilterStyle, StringComparison.Ordinal)
         || !string.Equals(AdditionalFilter ?? string.Empty, _lastAppliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal)
-        || !string.Equals(_itemFilterService.BuildFilterRule, _lastAppliedBuildFilterRule, StringComparison.Ordinal);
+        || !string.Equals(_itemFilterService.BuildFilterRule, _lastAppliedBuildFilterRule, StringComparison.Ordinal)
+        || HighlightValuableItems != _lastAppliedHighlightValuableItems;
 
     public async Task SaveFilter()
     {
@@ -808,11 +833,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         var style = SelectedFilterStyle;
         var additionalFilter = AdditionalFilter;
         var buildRule = _itemFilterService.BuildFilterRule;
+        var highlightValuableItems = HighlightValuableItems;
         await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: style);
         _lastAppliedBaseFilter = baseFilter;
         _lastAppliedFilterStyle = style;
         _lastAppliedAdditionalFilter = additionalFilter;
         _lastAppliedBuildFilterRule = buildRule;
+        _lastAppliedHighlightValuableItems = highlightValuableItems;
         NotifyOfPropertyChange(nameof(CanSaveFilter));
     }
 
