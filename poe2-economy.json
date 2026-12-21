@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-21T06:40:32.850800+00:00",
+  "updatedAtUtc": "2026-12-21T07:26:03.106445+00:00",
   "minimumDivinesInclusive": 10,
   "divineRates": {
     "exalted": 318.8,
@@ -210,10 +210,10 @@
       "name": "Pragmatism",
       "baseType": "Runemastered Explorer Armour",
       "detailsId": "pragmatism-runemastered-explorer-armour",
-      "divineValue": 53.6,
+      "divineValue": 50.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 3
+      "listingCount": 1
     },
     {
       "category": "LineageSupportGems",
@@ -275,6 +275,16 @@
       "divineValue": 29.83
     },
     {
+      "category": "UniqueArmours",
+      "name": "Indigon",
+      "baseType": "Runemastered Magus Tiara",
+      "detailsId": "indigon-runemastered-magus-tiara",
+      "divineValue": 29.14,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Xoph's Pyre",
       "baseType": "Xoph's Pyre",
@@ -332,16 +342,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Sine Aequo",
-      "baseType": "Runemastered Grand Manchettes",
-      "detailsId": "sine-aequo-runemastered-grand-manchettes",
-      "divineValue": 18.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 14
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Master's Reach",
       "baseType": "Tethering Bands",
       "detailsId": "the-masters-reach-tethering-bands",
@@ -392,21 +392,21 @@
       "listingCount": 10000
     },
     {
+      "category": "UniqueArmours",
+      "name": "Morior Invictus",
+      "baseType": "Runemastered Grand Regalia",
+      "detailsId": "morior-invictus-runemastered-grand-regalia",
+      "divineValue": 14.6,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 19
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Light",
       "baseType": "Omen of Light",
       "detailsId": "omen-of-light",
       "divineValue": 13.68
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Morior Invictus",
-      "baseType": "Runemastered Grand Regalia",
-      "detailsId": "morior-invictus-runemastered-grand-regalia",
-      "divineValue": 12.9,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 14
     },
     {
       "category": "Ritual",
@@ -417,13 +417,23 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Sine Aequo",
+      "baseType": "Runemastered Grand Manchettes",
+      "detailsId": "sine-aequo-runemastered-grand-manchettes",
+      "divineValue": 12.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 19
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Tabula Rasa",
       "baseType": "Runeforged Garment",
       "detailsId": "tabula-rasa-runeforged-garment",
       "divineValue": 12.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 3
+      "listingCount": 1
     },
     {
       "category": "UniqueJewels",
@@ -462,7 +472,7 @@
   ],
   "etags": {
     "UniqueWeapons": "W/fe48dddd52b4184c8baef09e0d68af2d",
-    "UniqueArmours": "W/fe0659a5d0037f1e520f3ef1e33c3d03",
+    "UniqueArmours": "W/1f2350d7e2144f31cd058d13c75bc572",
     "UniqueAccessories": "W/440d55dc6c904a693ee9dc489f210e65",
     "UniqueFlasks": "W/799656f00af3792466a04f8e44a54a12",
     "UniqueCharms": "W/97f321ec79fd74005f3c5f8670fcf7f7",
