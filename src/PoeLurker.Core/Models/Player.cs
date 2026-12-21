@@ -66,6 +66,9 @@ public sealed class Player
     // The first attribute is dominant; an optional second attribute forms a hybrid.
     public string[] StandaloneAttributes { get; set; }
 
+    // Null follows the selected build's inferred attributes.
+    public string[] BuildAttributeSelection { get; set; }
+
     /// <summary>
     /// Gets or sets the ignored map mods.
     /// </summary>

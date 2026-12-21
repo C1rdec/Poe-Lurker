@@ -25,6 +25,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
 
     private readonly BuildService _buildService;
     private readonly Func<string, CancellationToken, Task> _importGuide;
+    private readonly Func<Build, Task> _deleteBuild;
     private CancellationTokenSource _importCancellation;
     private string _importUrl = string.Empty;
     private string _importStatus;
@@ -43,10 +44,11 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// Initializes a new instance of the <see cref="BuildSelectorViewModel"/> class.
     /// </summary>
     /// <param name="buildService">The build service.</param>
-    public BuildSelectorViewModel(BuildService buildService, string activeBuildPath, Func<string, CancellationToken, Task> importGuide)
+    public BuildSelectorViewModel(BuildService buildService, string activeBuildPath, Func<string, CancellationToken, Task> importGuide, Func<Build, Task> deleteBuild)
     {
         _buildService = buildService;
         _importGuide = importGuide;
+        _deleteBuild = deleteBuild;
         Builds = new ObservableCollection<BuildConfigurationViewModel>();
         _selectedPath = activeBuildPath;
         _ = LoadAsync(reset: true);
@@ -308,6 +310,8 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     {
         SelectBuild(viewModel.Build);
     }
+
+    public Task Remove(BuildConfigurationViewModel viewModel) => _deleteBuild(viewModel.Build);
 
     public void SelectNoBuild() => SelectBuild(null);
 

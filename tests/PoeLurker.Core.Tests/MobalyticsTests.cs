@@ -55,6 +55,11 @@ public class MobalyticsTests
             Assert.Equal(imported.SourceUrl, restored.SourceUrl);
             Assert.Equal(3, restored.SkillTrees.Count);
             Assert.Single(root.GetFiles());
+
+            await builds.DeleteAsync(restored);
+            Assert.False(File.Exists(restored.FilePath));
+            Assert.Null(builds.Get(restored.FilePath));
+            Assert.Empty(builds.Get());
         }
         finally
         {
@@ -154,16 +159,21 @@ public class MobalyticsTests
     {
         var legacy = JsonSerializer.Deserialize<Player>("""{"Name":"Legacy","BuildPath":"build.xml","SkillTreeIndex":3}""")!;
         Assert.Null(legacy.MobalyticsVariantId);
+        Assert.Null(legacy.BuildAttributeSelection);
         Assert.Equal(3, legacy.SkillTreeIndex);
 
         var character = new Player
         {
             Name = "Duelist", BuildPath = "guide.json", MobalyticsVariantId = "stable-variant",
             BuildWeaponClass = null,
+            BuildAttributeSelection = ["Int", "Dex"],
+            StandaloneAttributes = ["Str"],
         };
         var restored = JsonSerializer.Deserialize<Player>(JsonSerializer.Serialize(character))!;
         Assert.Equal("stable-variant", restored.MobalyticsVariantId);
         Assert.Null(restored.BuildWeaponClass);
+        Assert.Equal(["Int", "Dex"], restored.BuildAttributeSelection);
+        Assert.Equal(["Str"], restored.StandaloneAttributes);
         var obsolete = JsonSerializer.Deserialize<Player>("""{"Name":"Old","BuildPath":"guide.json","BuildAttributeOverride":["Int"],"MobalyticsVariantId":"stable-variant"}""")!;
         Assert.Equal("stable-variant", obsolete.MobalyticsVariantId);
         Assert.DoesNotContain("BuildAttributeOverride", JsonSerializer.Serialize(obsolete));

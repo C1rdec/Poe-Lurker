@@ -17,7 +17,7 @@ using PoeLurker.UI.ViewModels;
 /// <summary>
 /// Interaction logic for BuildView.xaml.
 /// </summary>
-public partial class BuildView : Window
+public partial class BuildView : MetroWindow
 {
     #region Fields
 
@@ -63,7 +63,7 @@ public partial class BuildView : Window
         {
             e.Handled = true;
         }
-        else if (e.Key == Key.Escape && BuildContent.Content is BuildSelectorView && DataContext is BuildViewModel viewModel)
+        else if (e.Key == Key.Escape && !IsAnyDialogOpen && BuildContent.Content is BuildSelectorView && DataContext is BuildViewModel viewModel)
         {
             viewModel.DismissBuildSelector();
             e.Handled = true;

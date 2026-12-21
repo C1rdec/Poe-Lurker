@@ -11,6 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Caliburn.Micro;
+using MahApps.Metro.Controls.Dialogs;
 
 /// <summary>
 /// Renders a PoeLurker.UI view offscreen to PNG files with <see cref="RenderTargetBitmap"/>.
@@ -92,6 +93,21 @@ public static class Program
 
         window.Show();
         Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        using var dialogCancellation = new CancellationTokenSource();
+        Task<MessageDialogResult> dialog = null;
+        if (options.Sample == "selector-delete" && viewModel is BuildSampleViewModel)
+        {
+            dialog = DialogCoordinator.Instance.ShowMessageAsync(viewModel, "Delete build?",
+                "Permanently delete Raxx's 1.0 Plant Oracle Druid Endgame Build Guide? This will delete the locally imported Mobalytics build and clear its character selections.",
+                MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings
+                {
+                    AffirmativeButtonText = "Delete",
+                    NegativeButtonText = "Cancel",
+                    DefaultButtonFocus = MessageDialogResult.Negative,
+                    CancellationToken = dialogCancellation.Token,
+                });
+            Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        }
         var baseName = viewType.Name;
         if (!string.IsNullOrEmpty(tab))
         {
@@ -118,6 +134,18 @@ public static class Program
         {
             var crop = Crop(window, largest, largestScale, options.CropText);
             Save(crop, Path.Combine(options.OutputDirectory, $"{baseName}-crop{ScaleSuffix(largestScale)}.png"));
+        }
+
+        if (dialog != null)
+        {
+            dialogCancellation.Cancel();
+            Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+            if (!dialog.IsCompleted)
+            {
+                throw new InvalidOperationException("The sample dialog did not close.");
+            }
+
+            dialog.GetAwaiter().GetResult();
         }
 
         window.Close();

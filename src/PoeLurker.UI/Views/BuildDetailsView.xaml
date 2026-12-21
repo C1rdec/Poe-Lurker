@@ -77,10 +77,6 @@
                             </Setter.Value>
                         </Setter>
                     </DataTrigger>
-                    <DataTrigger Binding="{Binding HasBuild}" Value="False">
-                        <Setter Property="Width" Value="16" />
-                        <Setter Property="Height" Value="16" />
-                    </DataTrigger>
                 </Style.Triggers>
             </Style>
             <DataTemplate x:Key="AttributeOptionTemplate">
@@ -989,9 +985,10 @@
                                               Style="{StaticResource BuildOverlay.CompactComboBox}" />
                                 </StackPanel>
                                 <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,9,0,0" LastChildFill="False">
-                                    <Button x:Name="ClearAttributes" DockPanel.Dock="Left" Content="Clear"
+                                    <Button x:Name="ClearAttributes" DockPanel.Dock="Left" Content="{Binding ClearAttributesText}"
+                                            ToolTip="{Binding ClearAttributesToolTip}"
                                             Focusable="True" FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                                            Visibility="{Binding HasStandaloneAttributes, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                            Visibility="{Binding HasCustomAttributes, Converter={StaticResource BooleanToVisibilityConverter}}"
                                             Style="{StaticResource BuildOverlay.Chip}" />
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                         <Button x:Name="CancelAttributePicker" Content="Cancel" Margin="0,0,6,0"
@@ -1034,31 +1031,13 @@
                                 </TextBlock>
                                 <Button Margin="8,0,0,0" Padding="0" VerticalAlignment="Center"
                                         cal:Message.Attach="OpenAttributePicker"
+                                        Focusable="True"
+                                        FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                        Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}"
                                         AutomationProperties.Name="{Binding BuildAttributeClass}"
-                                        ToolTipService.ShowOnDisabled="True">
-                                    <Button.Style>
-                                        <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.IconButton}">
-                                            <Setter Property="ToolTip" Value="{Binding BuildAttributeClass}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HasBuild}" Value="False">
-                                                    <Setter Property="ToolTip" Value="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}" />
-                                                    <Setter Property="Focusable" Value="True" />
-                                                    <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}" />
-                                                </DataTrigger>
-                                                <MultiDataTrigger>
-                                                    <MultiDataTrigger.Conditions>
-                                                        <Condition Binding="{Binding HasBuild}" Value="True" />
-                                                        <Condition Binding="{Binding HighlightBuildAttributeDraft}" Value="False" />
-                                                    </MultiDataTrigger.Conditions>
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                </MultiDataTrigger>
-                                                <DataTrigger Binding="{Binding BuildAttributeClass}" Value="">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Button.Style>
-                                    <Ellipse Style="{StaticResource BuildAttributeIndicator}" />
+                                        ToolTip="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}"
+                                        Style="{StaticResource BuildOverlay.IconButton}">
+                                    <Ellipse Width="16" Height="16" Style="{StaticResource BuildAttributeIndicator}" />
                                 </Button>
                             </StackPanel>
                             <ComboBox x:Name="MatchingAttributeItemClasses"

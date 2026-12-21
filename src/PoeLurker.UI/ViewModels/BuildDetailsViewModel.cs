@@ -625,7 +625,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    private IReadOnlyList<string> PreferredAttributes => Build?.PreferredAttributes ?? _itemFilterService.StandaloneAttributes;
+    private IReadOnlyList<string> PreferredAttributes => _itemFilterService.PreferredAttributes;
 
     public string BuildAttributeClass => string.Join(" + ", PreferredAttributes).ToUpperInvariant();
 
@@ -635,15 +635,19 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public Color SecondaryAttributeColor => GetAttributeColor(PreferredAttributes.LastOrDefault());
 
-    public bool HasStandaloneAttributes => !HasBuild && PreferredAttributes.Count > 0;
+    public bool HasCustomAttributes => _itemFilterService.CustomAttributes.Count > 0;
+
+    public string ClearAttributesText => HasBuild ? "Reset" : "Clear";
+
+    public string ClearAttributesToolTip => HasBuild ? "Use the build's inferred attributes" : "Clear the selected attributes";
 
     public bool IsAttributePickerOpen { get; private set; }
 
-    public bool ShowAttributePrompt => !HasBuild && !HasStandaloneAttributes && !IsAttributePickerOpen;
+    public bool ShowAttributePrompt => PreferredAttributes.Count == 0 && !IsAttributePickerOpen;
 
-    public bool ShowArmourControls => (HasBuild || HasStandaloneAttributes) && !IsAttributePickerOpen;
+    public bool ShowArmourControls => PreferredAttributes.Count > 0 && !IsAttributePickerOpen;
 
-    public bool CanOpenAttributePicker => !HasBuild && _player == _playerService.ActivePlayer;
+    public bool CanOpenAttributePicker => _player == _playerService.ActivePlayer;
 
     public IReadOnlyList<AttributeOption> DominantAttributeOptions { get; } = [NoAttribute, .. AttributeOptions];
 
@@ -709,7 +713,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     {
         if (CanConfirmAttributes)
         {
-            SaveStandaloneAttributes([SelectedDominantAttribute.Code, SelectedSecondaryAttribute.Code]);
+            SavePreferredAttributes([SelectedDominantAttribute.Code, SelectedSecondaryAttribute.Code]);
         }
     }
 
@@ -717,19 +721,19 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     {
         if (CanOpenAttributePicker)
         {
-            SaveStandaloneAttributes([]);
+            SavePreferredAttributes([]);
         }
     }
 
-    private void SaveStandaloneAttributes(string[] attributes)
+    private void SavePreferredAttributes(string[] attributes)
     {
         var previousRule = _itemFilterService.BuildAttributeRule;
-        _itemFilterService.SetStandaloneAttributes(attributes);
+        _itemFilterService.SetPreferredAttributes(attributes);
         NotifyOfPropertyChange(nameof(BuildAttributeClass));
         NotifyOfPropertyChange(nameof(HasHybridAttributeClass));
         NotifyOfPropertyChange(nameof(PrimaryAttributeColor));
         NotifyOfPropertyChange(nameof(SecondaryAttributeColor));
-        NotifyOfPropertyChange(nameof(HasStandaloneAttributes));
+        NotifyOfPropertyChange(nameof(HasCustomAttributes));
         NotifyOfPropertyChange(nameof(HasAdditionalFilter));
         NotifyOfPropertyChange(nameof(CanSaveFilter));
         CancelAttributePicker();

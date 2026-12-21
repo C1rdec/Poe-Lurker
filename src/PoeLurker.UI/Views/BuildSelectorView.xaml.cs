@@ -35,7 +35,7 @@ public partial class BuildSelectorView : UserControl
     {
         Dispatcher.InvokeAsync(() =>
         {
-            if (!SearchBox.IsVisible || Window.GetWindow(this) is not BuildView { IsBuildFlyoutOpen: true } window)
+            if (!SearchBox.IsVisible || Window.GetWindow(this) is not BuildView { IsBuildFlyoutOpen: true, IsAnyDialogOpen: false } window)
             {
                 return;
             }

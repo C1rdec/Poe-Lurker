@@ -13,6 +13,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Caliburn.Micro;
+using MahApps.Metro.Controls.Dialogs;
 using PoeLurker.Core;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
@@ -123,7 +124,7 @@ public class BuildViewModel : PoeOverlayBase
 
         ActivePlayer = new PlayerViewModel(playerService);
 
-        BuildSelector = new BuildSelectorViewModel(buildService, _activePlayer?.BuildPath, ImportMobalyticsAsync);
+        BuildSelector = new BuildSelectorViewModel(buildService, _activePlayer?.BuildPath, ImportMobalyticsAsync, DeleteBuildAsync);
         BuildSelector.BuildsReloaded += (_, _) =>
         {
             NotifyOfPropertyChange(nameof(HasNoBuilds));
@@ -476,6 +477,7 @@ public class BuildViewModel : PoeOverlayBase
                 _activePlayer.BuildPath = null;
                 _activePlayer.SkillTreeIndex = null;
                 _activePlayer.BuildWeaponClass = null;
+                _activePlayer.BuildAttributeSelection = null;
                 _activePlayer.MobalyticsVariantId = null;
                 QueueBackgroundWork(_playerService.Save);
             }
@@ -497,6 +499,7 @@ public class BuildViewModel : PoeOverlayBase
             {
                 _activePlayer.SkillTreeIndex = null;
                 _activePlayer.BuildWeaponClass = null;
+                _activePlayer.BuildAttributeSelection = null;
                 _activePlayer.MobalyticsVariantId = null;
                 ApplyBuildPreferences(build, null, null);
             }
@@ -545,6 +548,62 @@ public class BuildViewModel : PoeOverlayBase
 
         _buildWatcher.Watch(build.IsMobalytics ? null : build.FilePath);
         UpdateBuildDetailsAndFilter(build, forceApply: true);
+    }
+
+    private async Task DeleteBuildAsync(Build build)
+    {
+        var coordinator = DialogCoordinator.Instance;
+        var source = build.IsMobalytics ? "the locally imported Mobalytics build" : "the Path of Building file";
+        var result = await coordinator.ShowMessageAsync(this, "Delete build?",
+            $"Permanently delete {build.Name}? This will delete {source} and clear its character selections.",
+            MessageDialogStyle.AffirmativeAndNegative, new MetroDialogSettings
+            {
+                AffirmativeButtonText = "Delete",
+                NegativeButtonText = "Cancel",
+                DefaultButtonFocus = MessageDialogResult.Negative,
+            });
+        if (result != MessageDialogResult.Affirmative)
+        {
+            return;
+        }
+
+        if (IsSamePath(_currentBuild?.FilePath, build.FilePath))
+        {
+            BuildDetails?.CancelGuideRefresh();
+        }
+
+        try
+        {
+            await _buildService.DeleteAsync(build);
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            await coordinator.ShowMessageAsync(this, "Could not delete build", ex.Message);
+            return;
+        }
+
+        if (IsSamePath(_currentBuild?.FilePath, build.FilePath) || IsSamePath(_activePlayer?.BuildPath, build.FilePath))
+        {
+            SelectBuild(null);
+            ShowBuildSelector();
+        }
+
+        var players = _playerService.Players.Where(player => IsSamePath(player.BuildPath, build.FilePath)).ToArray();
+        foreach (var player in players)
+        {
+            player.BuildPath = null;
+            player.SkillTreeIndex = null;
+            player.BuildWeaponClass = null;
+            player.BuildAttributeSelection = null;
+            player.MobalyticsVariantId = null;
+        }
+
+        if (players.Length > 0)
+        {
+            QueueBackgroundWork(_playerService.Save);
+        }
+
+        BuildSelector.Refresh();
     }
 
     private async Task ImportMobalyticsAsync(string url, CancellationToken token)

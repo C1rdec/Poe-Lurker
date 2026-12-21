@@ -46,6 +46,7 @@ public class ItemFilterService
     private bool _pendingHighlightBuildAttribute;
     private string _pendingBuildAttributeItemClass;
     private string[] _pendingStandaloneAttributes;
+    private string[] _pendingBuildAttributeSelection;
     private Build _build;
     private FilterSelection _lastSavedFilter;
     public Func<string, Task> ApplyInGameAsync { get; set; }
@@ -221,15 +222,27 @@ public class ItemFilterService
 
     public bool HighlightBuildAttribute => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
 
-    public IReadOnlyList<string> StandaloneAttributes => NormalizeStandaloneAttributes(_playerService.ActivePlayer is { } player
-        ? player.StandaloneAttributes
-        : _pendingStandaloneAttributes);
+    internal IReadOnlyList<string> CustomAttributes => NormalizeAttributes(_playerService.ActivePlayer is { } player
+        ? (_build == null ? player.StandaloneAttributes : player.BuildAttributeSelection)
+        : (_build == null ? _pendingStandaloneAttributes : _pendingBuildAttributeSelection));
 
-    public void SetStandaloneAttributes(IEnumerable<string> attributes)
+    public void SetPreferredAttributes(IEnumerable<string> attributes)
     {
-        var selection = NormalizeStandaloneAttributes(attributes);
+        var selection = NormalizeAttributes(attributes);
         var player = _playerService.ActivePlayer;
-        if (player == null)
+        if (_build != null)
+        {
+            if (player == null)
+            {
+                _pendingBuildAttributeSelection = selection.Length > 0 ? selection : null;
+            }
+            else if (!NormalizeAttributes(player.BuildAttributeSelection).SequenceEqual(selection))
+            {
+                player.BuildAttributeSelection = selection.Length > 0 ? selection : null;
+                _playerService.Save();
+            }
+        }
+        else if (player == null)
         {
             _pendingStandaloneAttributes = selection;
         }
@@ -242,7 +255,7 @@ public class ItemFilterService
         BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    private static string[] NormalizeStandaloneAttributes(IEnumerable<string> attributes) => (attributes ?? [])
+    private static string[] NormalizeAttributes(IEnumerable<string> attributes) => (attributes ?? [])
         .Where(attribute => attribute is "Str" or "Dex" or "Int")
         .Distinct(StringComparer.Ordinal)
         .Take(2)
@@ -277,7 +290,14 @@ public class ItemFilterService
         BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    private IReadOnlyList<string> PreferredAttributes => _build?.PreferredAttributes ?? StandaloneAttributes;
+    internal IReadOnlyList<string> PreferredAttributes
+    {
+        get
+        {
+            var selection = CustomAttributes;
+            return selection.Count > 0 ? selection : _build?.PreferredAttributes ?? [];
+        }
+    }
 
     internal bool HasAttributeSelection => PreferredAttributes.Count > 0;
 
@@ -301,6 +321,11 @@ public class ItemFilterService
 
     internal void SetBuild(Build build)
     {
+        if (!string.Equals(_build?.FilePath, build?.FilePath, StringComparison.OrdinalIgnoreCase))
+        {
+            _pendingBuildAttributeSelection = null;
+        }
+
         _build = build;
         BuildAttributeFilterChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -329,6 +354,7 @@ public class ItemFilterService
         _pendingHighlightBuildAttribute = false;
         _pendingBuildAttributeItemClass = null;
         _pendingStandaloneAttributes = null;
+        _pendingBuildAttributeSelection = null;
     }
 
     public void ApplyPendingTo(Core.Models.Player player)
@@ -381,9 +407,17 @@ public class ItemFilterService
             changed = true;
         }
 
-        if (_pendingStandaloneAttributes is { Length: > 0 } && NormalizeStandaloneAttributes(player.StandaloneAttributes).Length == 0)
+        if (_pendingStandaloneAttributes is { Length: > 0 } && NormalizeAttributes(player.StandaloneAttributes).Length == 0)
         {
             player.StandaloneAttributes = _pendingStandaloneAttributes;
+            changed = true;
+        }
+
+        if (_pendingBuildAttributeSelection is { Length: > 0 }
+            && _build != null && string.Equals(_build.FilePath, player.BuildPath, StringComparison.OrdinalIgnoreCase)
+            && NormalizeAttributes(player.BuildAttributeSelection).Length == 0)
+        {
+            player.BuildAttributeSelection = _pendingBuildAttributeSelection;
             changed = true;
         }
 

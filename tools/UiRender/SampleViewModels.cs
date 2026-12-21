@@ -204,11 +204,20 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
         {
             BuildDetails.AdditionalFilterEditorOpen = true;
             BuildDetails.HighlightWeapon = true;
-            BuildDetails.HasStandaloneAttributes = sample == "no-build-attributes-selected";
+            BuildDetails.HasCustomAttributes = sample == "no-build-attributes-selected";
             BuildDetails.IsAttributePickerOpen = sample == "no-build-attribute-picker";
-            BuildDetails.HighlightBuildAttributeDraft = BuildDetails.HasStandaloneAttributes;
-            BuildDetails.BuildAttributeClass = BuildDetails.HasStandaloneAttributes ? "STR + DEX" : string.Empty;
-            BuildDetails.HasHybridAttributeClass = BuildDetails.HasStandaloneAttributes;
+            BuildDetails.HighlightBuildAttributeDraft = BuildDetails.HasCustomAttributes;
+            BuildDetails.BuildAttributeClass = BuildDetails.HasCustomAttributes ? "STR + DEX" : string.Empty;
+            BuildDetails.HasHybridAttributeClass = BuildDetails.HasCustomAttributes;
+            BuildDetails.PrimaryAttributeColor = Color.FromRgb(228, 102, 98);
+        }
+
+        if (sample == "build-attribute-picker")
+        {
+            BuildDetails.AdditionalFilterEditorOpen = true;
+            BuildDetails.HasCustomAttributes = true;
+            BuildDetails.IsAttributePickerOpen = true;
+            BuildDetails.BuildAttributeClass = "STR + DEX";
             BuildDetails.PrimaryAttributeColor = Color.FromRgb(228, 102, 98);
         }
 
@@ -217,11 +226,12 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
             BuildDetails.ShowBuildPlannerGuide = false;
             BuildDetails.ShowSupportCard = false;
         }
-        if (sample is "mobalytics" or "mobalytics-advanced")
+        if (sample is "mobalytics" or "mobalytics-advanced" or "mobalytics-armour-off" or "mobalytics-armour-off-summary")
         {
             BuildDetails.IsMobalytics = true;
-            BuildDetails.AdditionalFilterEditorOpen = sample == "mobalytics-advanced";
-            BuildDetails.HighlightWeapon = sample == "mobalytics-advanced";
+            BuildDetails.AdditionalFilterEditorOpen = sample is "mobalytics-advanced" or "mobalytics-armour-off";
+            BuildDetails.HighlightWeapon = BuildDetails.AdditionalFilterEditorOpen;
+            BuildDetails.HighlightBuildAttributeDraft = sample is not ("mobalytics-armour-off" or "mobalytics-armour-off-summary");
             BuildDetails.BuildAttributeClass = "STR";
             BuildDetails.HasHybridAttributeClass = false;
             BuildDetails.SelectedWeaponClass = "Two Hand Swords";
@@ -230,7 +240,7 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
             BuildDetails.SkillTrees.Add(new SkillTreeInformation { Title = "Late Endgame", VariantId = "endgame" });
             BuildDetails.SelectedSkillTree = BuildDetails.SkillTrees[1];
         }
-        IsBuildSelectorVisible = sample is "selector" or "selector-empty" or "selector-import";
+        IsBuildSelectorVisible = sample is "selector" or "selector-empty" or "selector-import" or "selector-delete";
         BuildSelector.IsImportPanelVisible = sample == "selector-import";
         if (sample == "selector-empty")
         {
@@ -315,6 +325,7 @@ public sealed class BuildSelectorSampleViewModel : PropertyChangedBase
 
     public void SelectNoBuild() { }
     public void Select(BuildConfigurationViewModel build) { }
+    public void Remove(BuildConfigurationViewModel build) { }
 }
 
 /// <summary>
@@ -532,11 +543,13 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public Color SecondaryAttributeColor { get; set; } = Color.FromRgb(125, 187, 103);
 
-    public bool HasStandaloneAttributes { get; set; }
+    public bool HasCustomAttributes { get; set; }
+    public string ClearAttributesText => HasBuild ? "Reset" : "Clear";
+    public string ClearAttributesToolTip => HasBuild ? "Use the build's inferred attributes" : "Clear the selected attributes";
     public bool IsAttributePickerOpen { get; set; }
-    public bool ShowAttributePrompt => !HasBuild && !HasStandaloneAttributes && !IsAttributePickerOpen;
-    public bool ShowArmourControls => (HasBuild || HasStandaloneAttributes) && !IsAttributePickerOpen;
-    public bool CanOpenAttributePicker => !HasBuild;
+    public bool ShowAttributePrompt => string.IsNullOrEmpty(BuildAttributeClass) && !IsAttributePickerOpen;
+    public bool ShowArmourControls => !string.IsNullOrEmpty(BuildAttributeClass) && !IsAttributePickerOpen;
+    public bool CanOpenAttributePicker => true;
     public bool CanConfirmAttributes => true;
 
     private static readonly BuildDetailsViewModel.AttributeOption[] SampleAttributeOptions =

@@ -193,114 +193,140 @@
             </ItemsControl.Template>
             <ItemsControl.ItemTemplate>
                 <ItemContainerTemplate>
-                    <Button Margin="8,4,8,0"
-                            cal:Message.Attach="[Event Click] = [Action Select($dataContext)]"
-                            Cursor="Hand">
-                        <Button.Template>
-                            <ControlTemplate TargetType="{x:Type Button}">
-                                <Border CornerRadius="5" MinHeight="54">
-                                    <Border.Style>
-                                        <Style TargetType="{x:Type Border}">
-                                            <Setter Property="Background" Value="#1a1a1a" />
-                                            <Setter Property="BorderBrush" Value="#4d4d4d" />
-                                            <Setter Property="BorderThickness" Value="1" />
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#333333" />
-                                                    <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
-                                                </Trigger>
-                                                <DataTrigger Binding="{Binding Selected}" Value="True">
-                                                    <Setter Property="Background" Value="#2e2614" />
-                                                    <Setter Property="BorderBrush" Value="#E8B900" />
-                                                    <Setter Property="BorderThickness" Value="3,1,1,1" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="auto" />
-                                            <ColumnDefinition Width="3*" />
-                                            <ColumnDefinition Width="auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition />
-                                            <RowDefinition />
-                                        </Grid.RowDefinitions>
-                                        <Grid Grid.RowSpan="2"
-                                              Grid.Column="1"
-                                              Visibility="{Binding HasNoBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock Margin="19,0,8,0"
-                                                       HorizontalAlignment="Left"
+                    <Grid Margin="8,4,8,0">
+                        <Button cal:Message.Attach="[Event Click] = [Action Select($dataContext)]"
+                                Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="{x:Type Button}">
+                                    <Border CornerRadius="5" MinHeight="54">
+                                        <Border.Style>
+                                            <Style TargetType="{x:Type Border}">
+                                                <Setter Property="Background" Value="#1a1a1a" />
+                                                <Setter Property="BorderBrush" Value="#4d4d4d" />
+                                                <Setter Property="BorderThickness" Value="1" />
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#333333" />
+                                                        <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+                                                    </Trigger>
+                                                    <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                        <Setter Property="Background" Value="#2e2614" />
+                                                        <Setter Property="BorderBrush" Value="#E8B900" />
+                                                        <Setter Property="BorderThickness" Value="3,1,1,1" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto" />
+                                                <ColumnDefinition Width="3*" />
+                                                <ColumnDefinition Width="32" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.RowSpan="2"
+                                                  Grid.Column="1"
+                                                  Visibility="{Binding HasNoBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <TextBlock Margin="19,0,8,0"
+                                                           HorizontalAlignment="Left"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="22" FontWeight="Bold" Foreground="White"
+                                                           Text="{Binding DisplayName}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                            <Grid Grid.RowSpan="2"
+                                                  Grid.Column="1"
+                                                  Visibility="{Binding HasBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <StackPanel Margin="19,0,8,0" VerticalAlignment="Center">
+                                                    <TextBlock
+                                                           HorizontalAlignment="Left"
+                                                           VerticalAlignment="Center"
+                                                           FontSize="22" FontWeight="Bold" Foreground="White"
+                                                           Text="{Binding BuildName}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="Mobalytics" FontSize="12" FontWeight="SemiBold" Foreground="White"
+                                                           Visibility="{Binding IsMobalytics, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <StackPanel Grid.RowSpan="2"
+                                                        Grid.Column="0"
+                                                        Margin="19,0,0,0"
+                                                        MinWidth="50"
+                                                        Orientation="Horizontal">
+                                                <Image Height="50"
+                                                       HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
-                                                       FontSize="22" FontWeight="Bold" Foreground="White"
-                                                       Text="{Binding DisplayName}"
-                                                       TextTrimming="CharacterEllipsis" />
-                                        </Grid>
-                                        <Grid Grid.RowSpan="2"
-                                              Grid.Column="1"
-                                              Visibility="{Binding HasBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <StackPanel Margin="19,0,8,0" VerticalAlignment="Center">
-                                                <TextBlock
-                                                       HorizontalAlignment="Left"
+                                                       Opacity="0.6"
+                                                       Source="/Assets/LurkerIcon.png">
+                                                    <Image.Style>
+                                                        <Style TargetType="Image">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasUnknownAscendancy}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Image.Style>
+                                                </Image>
+                                                <Image Width="50"
+                                                       Height="50"
+                                                       HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
-                                                       FontSize="22" FontWeight="Bold" Foreground="White"
-                                                       Text="{Binding BuildName}"
-                                                       TextTrimming="CharacterEllipsis" />
-                                                <TextBlock Text="Mobalytics" FontSize="12" FontWeight="SemiBold" Foreground="White"
-                                                       Visibility="{Binding IsMobalytics, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                       Source="{Binding Build, Converter={Converters:AscendancyImageConverter}}"
+                                                       Stretch="UniformToFill">
+                                                    <Image.Clip>
+                                                        <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25" />
+                                                    </Image.Clip>
+                                                    <Image.Style>
+                                                        <Style TargetType="Image">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasUnknownAscendancy}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Image.Style>
+                                                </Image>
+                                                <ContentControl Height="40"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Bottom"
+                                                                cal:View.Model="{Binding Path=GemViewModel, Mode=OneWay}" />
                                             </StackPanel>
                                         </Grid>
-                                        <StackPanel Grid.RowSpan="2"
-                                                    Grid.Column="0"
-                                                    Margin="19,0,0,0"
-                                                    MinWidth="50"
-                                                    Orientation="Horizontal">
-                                            <Image Height="50"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center"
-                                                   Opacity="0.6"
-                                                   Source="/Assets/LurkerIcon.png">
-                                                <Image.Style>
-                                                    <Style TargetType="Image">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding HasUnknownAscendancy}" Value="True">
-                                                                <Setter Property="Visibility" Value="Visible" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Image.Style>
-                                            </Image>
-                                            <Image Width="50"
-                                                   Height="50"
-                                                   HorizontalAlignment="Center"
-                                                   VerticalAlignment="Center"
-                                                   Source="{Binding Build, Converter={Converters:AscendancyImageConverter}}"
-                                                   Stretch="UniformToFill">
-                                                <Image.Clip>
-                                                    <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25" />
-                                                </Image.Clip>
-                                                <Image.Style>
-                                                    <Style TargetType="Image">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding HasUnknownAscendancy}" Value="True">
-                                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Image.Style>
-                                            </Image>
-                                            <ContentControl Height="40"
-                                                            HorizontalAlignment="Center"
-                                                            VerticalAlignment="Bottom"
-                                                            cal:View.Model="{Binding Path=GemViewModel, Mode=OneWay}" />
-                                        </StackPanel>
-                                    </Grid>
-                                </Border>
-                            </ControlTemplate>
-                        </Button.Template>
-                    </Button>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Button HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Width="28" Height="32" Margin="0,0,4,0"
+                                AutomationProperties.Name="Delete build"
+                                ToolTip="Delete build"
+                                cal:Message.Attach="[Event Click] = [Action Remove($dataContext)]">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.IconButton}">
+                                    <Setter Property="Foreground" Value="#8C8075" />
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Grid}}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Foreground" Value="#D28A82" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <Path Width="12" Height="14" Stretch="Uniform"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.3" StrokeLineJoin="Round"
+                                  Data="M2,4 L14,4 M5,4 L5,2 11,2 11,4 M4,4 L5,16 11,16 12,4 M7,7 L7,13 M9,7 L9,13" />
+                        </Button>
+                    </Grid>
                 </ItemContainerTemplate>
             </ItemsControl.ItemTemplate>
             <ItemsControl.ItemsPanel>

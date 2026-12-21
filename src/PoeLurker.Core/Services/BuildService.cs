@@ -85,6 +85,19 @@ public class BuildService
     public Task<List<Build>> GetAsync(int skip = 0, int count = DefaultRecentCount, string searchText = null)
         => Task.Run(() => Get(skip, count, searchText));
 
+    public async Task DeleteAsync(Build build)
+    {
+        await _cacheLock.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            File.Delete(build.FilePath);
+        }
+        finally
+        {
+            _cacheLock.Release();
+        }
+    }
+
     public List<Build> Get(int skip = 0, int count = DefaultRecentCount, string searchText = null)
     {
         var query = searchText?.Trim();
@@ -129,7 +142,17 @@ public class BuildService
             return guide == null ? null : _pathOfBuildingService.CreateMobalyticsBuild(guide, buildPath);
         }
 
-        var build = _pathOfBuildingService.Decode(File.ReadAllText(buildPath));
+        string content;
+        try
+        {
+            content = File.ReadAllText(buildPath);
+        }
+        catch (IOException ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return null;
+        }
+
+        var build = _pathOfBuildingService.Decode(content);
         build.Name = Path.GetFileNameWithoutExtension(buildPath);
         build.FilePath = buildPath;
         return build;
