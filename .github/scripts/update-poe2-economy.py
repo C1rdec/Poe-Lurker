@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 API_URL = "https://poe.ninja/poe2/api/economy"
 USER_AGENT = "Poe Lurker (https://github.com/C1rdec/Poe-Lurker)"
 MINIMUM_DIVINES = 10
+DIVINE_QUOTE_FIELDS = ("divineRates", "currencyTypeName", "chaosEquivalent", "receiveSparkLine")
 
 STASH_CATEGORIES = (
     "UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks",
@@ -41,17 +42,39 @@ def fetch(path, parameters=None, etag=None):
         raise
 
 
+def divine_quote(data):
+    rates = data["core"]["rates"]
+    chaos_rate = rates.get("chaos", 0)
+    if chaos_rate <= 0:
+        chaos_value = next((line["primaryValue"] for line in data["lines"] if line["id"] == "chaos"), 0)
+        chaos_rate = 1 / chaos_value if chaos_value > 0 else None
+
+    # Match Poe2NinjaService.GetDivineRationAsync: the trend must be quoted in Chaos Orbs.
+    divine_line = next((line for line in data["lines"]
+                        if line["id"] == "divine" and line.get("maxVolumeCurrency") == "chaos"), None)
+    return {
+        "divineRates": rates,
+        "currencyTypeName": "Divine Orb",
+        "chaosEquivalent": chaos_rate,
+        "receiveSparkLine": divine_line.get("sparkline") if divine_line else None,
+    }
+
+
+def cached_divine_quote(previous):
+    return {field: previous[field] for field in DIVINE_QUOTE_FIELDS}
+
+
 def collect_category(league, category, exchange, previous):
     path = "exchange/current/overview" if exchange else "stash/current/item/overview"
     previous_etag = previous.get("etags", {}).get(category)
-    if category == "Currency" and "divineRates" not in previous:
+    if category == "Currency" and not all(field in previous for field in DIVINE_QUOTE_FIELDS):
         previous_etag = None
 
     data, etag = fetch(path, {"league": league, "type": category}, previous_etag)
     if data is None:
         items = [item for item in previous["items"] if item["category"] == category]
-        rates = previous["divineRates"] if category == "Currency" else None
-        return items, etag, rates
+        quote = cached_divine_quote(previous) if category == "Currency" else None
+        return items, etag, quote
 
     if data["core"]["primary"] != "divine":
         raise ValueError(f"Unexpected primary currency for {category}")
@@ -79,8 +102,8 @@ def collect_category(league, category, exchange, previous):
             })
         items.append(item)
 
-    rates = data["core"]["rates"] if category == "Currency" else None
-    return items, etag, rates
+    quote = divine_quote(data) if category == "Currency" else None
+    return items, etag, quote
 
 
 def select_league(configured_league):
@@ -100,13 +123,13 @@ def refresh(previous, configured_league=None):
 
     items = []
     etags = {}
-    divine_rates = None
+    quote = None
     for exchange, categories in ((False, STASH_CATEGORIES), (True, EXCHANGE_CATEGORIES)):
         for category in categories:
-            category_items, etag, rates = collect_category(league, category, exchange, previous)
+            category_items, etag, category_quote = collect_category(league, category, exchange, previous)
             items.extend(category_items)
             if category == "Currency":
-                divine_rates = rates
+                quote = category_quote
             if etag:
                 etags[category] = etag
             print(f"{category}: {len(category_items)} valuable items")
@@ -116,7 +139,7 @@ def refresh(previous, configured_league=None):
         "league": league,
         "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
         "minimumDivinesExclusive": MINIMUM_DIVINES,
-        "divineRates": divine_rates,
+        **quote,
         "items": items,
         "etags": etags,
     }
@@ -128,18 +151,18 @@ def refresh_rates(previous, configured_league=None):
         previous = {}
 
     data, etag = fetch("exchange/current/overview", {"league": league, "type": "Currency"},
-                       previous.get("etag") if "divineRates" in previous else None)
+                       previous.get("etag") if all(field in previous for field in DIVINE_QUOTE_FIELDS) else None)
     if data is None:
-        rates = previous["divineRates"]
+        quote = cached_divine_quote(previous)
     else:
         if data["core"]["primary"] != "divine":
             raise ValueError("Unexpected primary currency for Currency")
-        rates = data["core"]["rates"]
+        quote = divine_quote(data)
 
     return {
         "league": league,
         "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
-        "divineRates": rates,
+        **quote,
         "etag": etag,
     }
 
@@ -169,7 +192,7 @@ def main():
             write_snapshot(args.rates_output, {
                 "league": snapshot["league"],
                 "updatedAtUtc": snapshot["updatedAtUtc"],
-                "divineRates": snapshot["divineRates"],
+                **cached_divine_quote(snapshot),
                 "etag": snapshot["etags"].get("Currency"),
             })
     write_snapshot(args.output, snapshot)
