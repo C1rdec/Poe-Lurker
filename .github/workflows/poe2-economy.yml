@@ -1,4 +1,5 @@
 name: Update PoE 2 economy
+run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *' && 'Update PoE 2 Divine ratio' || 'Update PoE 2 poe.ninja data' }}
 
 on:
   schedule:
