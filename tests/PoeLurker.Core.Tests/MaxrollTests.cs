@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using Xunit;
 
@@ -86,6 +87,56 @@ public class MaxrollTests
     private static void AssertNoLevelIntervals(JsonObject build)
     {
         Assert.DoesNotContain("\"level_interval\"", build.ToJsonString());
+    }
+
+    [Theory]
+    [InlineData(true, "Two Hand Swords")]
+    [InlineData(false, null)]
+    public void InfersWeaponClassForNewSwordBaseMissingFromMaxrollMetadata(bool hasKnownSword, string expectedClass)
+    {
+        const string missingSword = "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword14Endgame";
+        const string knownSword = "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword5Endgame";
+        const string talisman = "Metadata/Items/Weapons/TwoHandWeapons/Talismans/Talisman5Endgame";
+        var metadata = new JsonObject
+        {
+            ["items"] = new JsonObject
+            {
+                [knownSword] = new JsonObject { ["name"] = "Crested Greatsword", ["item_class"] = "Two Hand Sword" },
+                [talisman] = new JsonObject { ["name"] = "Fungal Talisman", ["item_class"] = "Talisman" },
+            },
+            ["item_classes"] = new JsonObject
+            {
+                ["Two Hand Sword"] = new JsonObject { ["name"] = "Two Hand Swords" },
+                ["Talisman"] = new JsonObject { ["name"] = "Talismans" },
+            },
+        };
+        if (!hasKnownSword)
+        {
+            metadata["items"].AsObject().Remove(knownSword);
+        }
+        var profile = new JsonObject
+        {
+            ["equipment"] = new JsonObject
+            {
+                ["variants"] = new JsonArray(new JsonObject
+                {
+                    ["items"] = new JsonObject
+                    {
+                        ["Weapon"] = new JsonObject { ["base"] = missingSword, ["name"] = "Honour Scratch" },
+                        ["Weapon2"] = new JsonObject { ["base"] = talisman },
+                    },
+                }),
+            },
+        };
+
+        var converter = new MaxrollBuildConverter(metadata, new JsonObject(), new JsonObject(), new JsonObject());
+        var variant = Assert.Single(converter.Convert(profile, "endgame", "Endgame", false));
+        var guide = new ImportedGuide { Source = "Maxroll", Variants = [variant] };
+        Assert.Equal(!hasKnownSword, variant.HasUnresolvedPrimaryWeapon);
+        Assert.Equal(hasKnownSword ? ["Two Hand Swords", "Talismans"] : new[] { "Talismans" }, variant.Weapons.Select(weapon => weapon.ItemClassSlug));
+        Assert.Equal(expectedClass, guide.InferWeaponClass(value => value.Weapons.FirstOrDefault()?.ItemClassSlug));
+        var restored = JsonSerializer.Deserialize<ImportedGuide>(JsonSerializer.Serialize(guide));
+        Assert.Equal(expectedClass, restored.InferWeaponClass(value => value.Weapons.FirstOrDefault()?.ItemClassSlug));
     }
 
     [Fact]
@@ -184,7 +235,7 @@ public class MaxrollTests
                 ["profiles"] = new JsonArray(configuration, maps, endgame),
                 ["items"] = JsonNode.Parse("""{"1":{"base":"staff","rarity":"rare"},"2":{"base":"boots","rarity":"unique","unique":"FourUniqueBootsDex5"}}"""),
             };
-            return JsonSerializer.Serialize(new { id = "abc12345", game = "poe2", name = "Plant Build", user = new { username = "GuideAuthor" }, date = "2026-12-14 05:26:43", data = data.ToJsonString() });
+            return JsonSerializer.Serialize(new { id = "abc12345", game = "poe2", name = "Plant Build by GuideAuthor", user = new { username = "GuideAuthor" }, date = "2026-12-14 05:26:43", data = data.ToJsonString() });
         }
 
         private const string Configuration = """

@@ -30,6 +30,7 @@ public class MobalyticsTests
             Assert.True(imported.IsImportedGuide);
             Assert.Equal("Cyclone Build", imported.Name);
             Assert.Equal("Cyclone [1.0] Build", imported.ImportedGuide.Name);
+            Assert.Equal("Guide Author", imported.ImportedGuide.Author);
             Assert.Equal(Url + "?source=guide#equipment", imported.SourceUrl);
             Assert.Equal(Url, imported.ImportedGuide.CanonicalUrl);
             Assert.Equal(["late", "early", "missing"], imported.SkillTrees.Select(tree => tree.VariantId));
@@ -50,6 +51,7 @@ public class MobalyticsTests
             Assert.Equal(imported.SourceUrl, duplicate.SourceUrl);
             Assert.Equal("Cyclone Build", Assert.Single(builds.Get(searchText: "Cyclone Build")).Name);
             Assert.Single(builds.Get(searchText: "Cyclone [1.0]"));
+            Assert.Single(builds.Get(searchText: "Guide Author"));
             Assert.Empty(builds.Get(skip: 1, count: 1));
 
             handler.FailExport = true;
@@ -57,6 +59,7 @@ public class MobalyticsTests
             var restored = builds.Get(imported.FilePath);
             Assert.Equal(imported.SourceUrl, restored.SourceUrl);
             Assert.Equal("Cyclone Build", restored.Name);
+            Assert.Equal("Guide Author", restored.ImportedGuide.Author);
             Assert.Equal(3, restored.SkillTrees.Count);
             Assert.Single(root.GetFiles());
 
@@ -87,10 +90,30 @@ public class MobalyticsTests
         Assert.Equal(original, guide.Name);
     }
 
-    [Fact]
-    public async Task ProfileGuideUsesProfileQueryAndRejectsUnrelatedHosts()
+    [Theory]
+    [InlineData("[1.0] Chayula Chaos Dagger Master of Shades", "Chayula Chaos Dagger Master of Shades")]
+    [InlineData("CaptainLance9's Chayula Chaos Dagger", "Chayula Chaos Dagger")]
+    [InlineData("CAPTAINLANCE9: Chayula Chaos Dagger", "Chayula Chaos Dagger")]
+    [InlineData("Chayula Chaos Dagger by CaptainLance9", "Chayula Chaos Dagger")]
+    [InlineData("Chayula Chaos Dagger - CaptainLance9", "Chayula Chaos Dagger")]
+    [InlineData("Chayula Chaos Dagger (by CaptainLance9)", "Chayula Chaos Dagger")]
+    [InlineData("[CaptainLance9] Chayula Chaos Dagger", "Chayula Chaos Dagger")]
+    [InlineData("Chayula Chaos Dagger | CaptainLance9 | Endgame", "Chayula Chaos Dagger | Endgame")]
+    [InlineData("CaptainLance90 Chayula Chaos Dagger", "CaptainLance90 Chayula Chaos Dagger")]
+    [InlineData("Shade's Chaos Dagger", "Shade's Chaos Dagger")]
+    public void GuideUsesAuthorFromSite(string original, string expectedTitle)
     {
-        using var handler = new GuideHandler();
+        var guide = new ImportedGuide { Name = original, SourceAuthor = "CaptainLance9" };
+        Assert.Equal("CaptainLance9", guide.Author);
+        Assert.Equal(expectedTitle, guide.DisplayName);
+    }
+
+    [Theory]
+    [InlineData("Guide Author", "Guide Author")]
+    [InlineData(null, "author")]
+    public async Task ProfileGuideUsesProfileQueryAndRejectsUnrelatedHosts(string sourceAuthor, string expectedAuthor)
+    {
+        using var handler = new GuideHandler { AuthorName = sourceAuthor };
         using var client = new HttpClient(handler);
         var service = new MobalyticsService(client);
         var token = TestContext.Current.CancellationToken;
@@ -98,7 +121,7 @@ public class MobalyticsTests
         Assert.Empty(handler.Operations);
         var guide = await service.GetGuideAsync("https://mobalytics.gg/poe-2/profile/author/builds/cyclone", token);
         Assert.Equal(GuideId, guide.DocumentId);
-        Assert.Equal("author", guide.Author);
+        Assert.Equal(expectedAuthor, guide.Author);
         Assert.Contains("userGeneratedDocumentBySlugifiedName", handler.Operations);
     }
 
@@ -203,6 +226,7 @@ public class MobalyticsTests
     private sealed class GuideHandler : HttpMessageHandler
     {
         public bool FailExport { get; set; }
+        public string AuthorName { get; set; } = "Guide Author";
         public List<string> Operations { get; } = [];
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -225,10 +249,12 @@ public class MobalyticsTests
                 return Ok("userGeneratedDocumentById", new { exportToGame = native });
             }
 
-            var profile = input["query"]!.GetValue<string>().Contains("userGeneratedDocumentBySlugifiedName");
+            var query = input["query"]!.GetValue<string>();
+            Assert.Contains("author { name }", query);
+            var profile = query.Contains("userGeneratedDocumentBySlugifiedName");
             var field = profile ? "userGeneratedDocumentBySlugifiedName" : "userGeneratedDocumentBySlug";
             Operations.Add(field);
-            return Ok(field, JsonNode.Parse("""
+            var document = JsonNode.Parse("""
                 {
                   "id": "5e34fffe-0160-4b2d-bd17-dce56cacc467", "status": "PUBLISHED",
                   "data": { "name": "Cyclone [1.0] Build", "pobCode": null, "buildVariants": { "values": [
@@ -238,7 +264,9 @@ public class MobalyticsTests
                     { "id": "late", "title": "Late Endgame" }, { "id": "early", "title": "Leveling" }, { "id": "missing", "title": "Unavailable" }
                   ] }}]
                 }
-                """));
+                """);
+            document!["author"] = AuthorName == null ? null : new JsonObject { ["name"] = AuthorName };
+            return Ok(field, document);
         }
 
         private static HttpResponseMessage Ok(string field, object data) => new(HttpStatusCode.OK)

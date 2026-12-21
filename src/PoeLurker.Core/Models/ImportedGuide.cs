@@ -11,6 +11,7 @@ public sealed class ImportedGuide
     public string SourceUrl { get; set; }
     public string CanonicalUrl { get; set; }
     public string Name { get; set; }
+    public string SourceAuthor { get; set; }
     public string ClassName { get; set; }
     public string Ascendancy { get; set; }
     public DateTimeOffset? SourceUpdatedAt { get; set; }
@@ -22,6 +23,11 @@ public sealed class ImportedGuide
     {
         get
         {
+            if (!string.IsNullOrWhiteSpace(SourceAuthor))
+            {
+                return SourceAuthor;
+            }
+
             var match = MatchAuthor(TitleWithoutVersion);
             return match.Success ? match.Groups["author"].Value : NativeAuthor ?? ProfileAuthor;
         }
@@ -32,8 +38,16 @@ public sealed class ImportedGuide
         get
         {
             var title = TitleWithoutVersion;
-            var match = MatchAuthor(title);
-            return match.Success ? title[match.Length..] : title;
+            var author = Author;
+            if (string.IsNullOrWhiteSpace(title) || string.IsNullOrWhiteSpace(author))
+            {
+                return title;
+            }
+
+            var attribution = $@"(?:\bby\s+)?{Regex.Escape(author)}(?:['’]s\b|['’](?=\s))?";
+            var cleaned = Regex.Replace(title, $@"\[\s*{attribution}\s*\]|\(\s*{attribution}\s*\)|(?<!\w){attribution}(?!\w)",
+                string.Empty, RegexOptions.IgnoreCase);
+            return cleaned == title ? title : NormalizeTitle(cleaned);
         }
     }
 
@@ -49,8 +63,12 @@ public sealed class ImportedGuide
 
     private Match MatchAuthor(string title)
     {
-        var author = NativeAuthor ?? ProfileAuthor;
-        var pattern = string.IsNullOrWhiteSpace(author) ? @"\S+?" : $@"(?:{Regex.Escape(author)}|\S+?)";
+        var pattern = @"\S+?";
+        if ((NativeAuthor ?? ProfileAuthor) is { } author)
+        {
+            pattern = $@"(?:{Regex.Escape(author)}|\S+?)";
+        }
+
         return Regex.Match(title ?? string.Empty, $@"^(?<author>{pattern})['’]s\s+(?=\S)", RegexOptions.IgnoreCase);
     }
 
@@ -70,14 +88,19 @@ public sealed class ImportedGuide
                 return Name;
             }
 
-            title = Regex.Replace(title, @"\s+", " ");
-            title = Regex.Replace(title, @"([|:–—-])\s+[|:–—-]", "$1").Trim(' ', '|', ':', '–', '—', '-');
+            title = NormalizeTitle(title);
             return string.IsNullOrWhiteSpace(title) ? Name : title;
         }
     }
 
+    private static string NormalizeTitle(string title)
+    {
+        title = Regex.Replace(title, @"\s+", " ");
+        return Regex.Replace(title, @"([|:–—•,-])\s+[|:–—•,-]", "$1").Trim(' ', '|', ':', '–', '—', '•', ',', '-');
+    }
+
     public string InferWeaponClass(Func<ImportedGuideVariant, string> resolveVariantWeapon)
-        => GetMostAllocatedVariant() is { } variant ? resolveVariantWeapon(variant) : null;
+        => GetMostAllocatedVariant() is { HasUnresolvedPrimaryWeapon: false } variant ? resolveVariantWeapon(variant) : null;
 
     public IReadOnlyList<string> InferAttributes(Func<ImportedGuideVariant, IReadOnlyDictionary<string, decimal>> getArmourVotes)
     {
@@ -98,6 +121,8 @@ public sealed class ImportedGuideVariant
     public string Ascendancy { get; set; }
     public int? AllocatedPassiveCount { get; set; }
     public JsonObject NativeBuild { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool HasUnresolvedPrimaryWeapon { get; set; }
     public List<GuideItem> Weapons { get; set; } = [];
     public List<GuideItem> Armour { get; set; } = [];
     public List<string> UniqueItems { get; set; } = [];

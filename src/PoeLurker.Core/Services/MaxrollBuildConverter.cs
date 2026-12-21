@@ -264,9 +264,16 @@ internal sealed class MaxrollBuildConverter(JsonNode metadata, JsonNode tree, Js
         {
             var reference = equipped[slot];
             var item = reference is JsonObject ? reference : items?[Number(reference).ToString(System.Globalization.CultureInfo.InvariantCulture)];
-            if (item == null) continue;
-            var baseId = Text(item["base"]);
-            if (baseId == null) continue;
+            var baseId = Text(item?["base"]);
+            if (baseId == null)
+            {
+                if (finalStage && slot == "Weapon" && (reference is JsonObject || Number(reference) > 0))
+                {
+                    variant.HasUnresolvedPrimaryWeapon = true;
+                }
+
+                continue;
+            }
             var baseItem = metadata["items"]?[baseId];
             var baseName = Text(baseItem?["name"]);
             var classId = Text(baseItem?["item_class"]);
@@ -275,13 +282,24 @@ internal sealed class MaxrollBuildConverter(JsonNode metadata, JsonNode tree, Js
             var uniqueName = uniqueId == null ? null : Text(uniques[uniqueId]?["name"]);
             if (uniqueName != null) variant.UniqueItems.Add(uniqueName);
 
-            if (finalStage && baseName != null)
+            if (finalStage)
             {
-                var guideItem = new GuideItem(baseName, itemClass, uniqueName != null);
                 if (slot.StartsWith("Weapon", StringComparison.Ordinal) || slot.StartsWith("Offhand", StringComparison.Ordinal))
-                    variant.Weapons.Add(guideItem);
-                else if (slot is "Helm" or "BodyArmour" or "Gloves" or "Boots")
-                    variant.Armour.Add(guideItem);
+                {
+                    itemClass ??= InferItemClassFromDirectory(baseId);
+                    if (baseName != null || itemClass != null)
+                    {
+                        variant.Weapons.Add(new GuideItem(baseName ?? Text(item["name"]), itemClass, uniqueName != null));
+                    }
+                    else if (slot == "Weapon")
+                    {
+                        variant.HasUnresolvedPrimaryWeapon = true;
+                    }
+                }
+                else if (baseName != null && slot is "Helm" or "BodyArmour" or "Gloves" or "Boots")
+                {
+                    variant.Armour.Add(new GuideItem(baseName, itemClass, uniqueName != null));
+                }
             }
 
             if (baseName == null && uniqueName == null) continue;
@@ -296,6 +314,26 @@ internal sealed class MaxrollBuildConverter(JsonNode metadata, JsonNode tree, Js
                 LevelInterval = stage.Interval,
             };
         }
+    }
+
+    private string InferItemClassFromDirectory(string baseId)
+    {
+        var separator = baseId.LastIndexOf('/');
+        if (separator < 0 || metadata["items"] is not JsonObject itemMetadata)
+        {
+            return null;
+        }
+
+        // A newly added base may appear in a planner before Maxroll's item metadata includes it.
+        // Use the class of sibling bases only when they all agree.
+        var directory = baseId[..(separator + 1)];
+        var classes = itemMetadata.Where(item => item.Key.LastIndexOf('/') == separator
+                && item.Key.StartsWith(directory, StringComparison.Ordinal))
+            .Select(item => Text(item.Value?["item_class"]))
+            .Where(itemClass => !string.IsNullOrWhiteSpace(itemClass))
+            .Distinct(StringComparer.Ordinal)
+            .Take(2).ToArray();
+        return classes.Length == 1 ? Text(metadata["item_classes"]?[classes[0]]?["name"]) : null;
     }
 
     private string GetItemDescription(string baseName, JsonArray priorities)

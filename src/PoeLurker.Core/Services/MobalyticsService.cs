@@ -15,7 +15,7 @@ public class MobalyticsService : HttpServiceBase
 {
     private const string Endpoint = "https://mobalytics.gg/api/poe-2/v1/graphql/query";
     private const string GuideFields = """
-        id status updatedAt tags { data { groupSlug name } }
+        id status updatedAt author { name } tags { data { groupSlug name } }
         content { ... on NgfDocumentCmWidgetContentVariantsV1 { data { childrenVariants { id title } } } }
         data { name pobCode buildVariants { values { id
             passiveTree { attributeNodes { attribute nodeSlug } }
@@ -72,6 +72,7 @@ public class MobalyticsService : HttpServiceBase
             SourceUrl = link.Original,
             CanonicalUrl = link.Canonical.AbsoluteUri,
             Name = Text(data["name"]),
+            SourceAuthor = Text(document["author"]?["name"]),
             ClassName = Text(tags.FirstOrDefault(tag => Text(tag?["groupSlug"]) == "class")?["name"]),
             Ascendancy = Text(tags.FirstOrDefault(tag => Text(tag?["groupSlug"]) == "ascendancy")?["name"]),
             SourceUpdatedAt = DateTimeOffset.TryParse(Text(document["updatedAt"]), out var updated) ? updated : null,
