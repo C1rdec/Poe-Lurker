@@ -1,26 +1,33 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-21T03:27:32.836693+00:00",
+  "updatedAtUtc": "2026-12-21T04:26:25.272949+00:00",
   "minimumDivinesInclusive": 10,
   "divineRates": {
-    "exalted": 324.4,
-    "chaos": 24.39
+    "exalted": 323.5,
+    "chaos": 24.6
   },
   "currencyTypeName": "Divine Orb",
-  "chaosEquivalent": 24.39,
+  "chaosEquivalent": 24.6,
   "receiveSparkLine": {
-    "totalChange": 14.63,
+    "totalChange": 15.4,
     "data": [
-      19.84,
-      48.28,
-      38.1,
-      3.28,
-      -8.93,
-      3.48,
-      14.63
+      20.32,
+      49.24,
+      36.71,
+      2.44,
+      -8.94,
+      3.82,
+      15.4
     ]
   },
   "items": [
+    {
+      "category": "Currency",
+      "name": "Mirror of Kalandra",
+      "baseType": "Mirror of Kalandra",
+      "detailsId": "mirror-of-kalandra",
+      "divineValue": 1590
+    },
     {
       "category": "UniqueArmours",
       "name": "Temporalis",
@@ -30,13 +37,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 12
-    },
-    {
-      "category": "Currency",
-      "name": "Mirror of Kalandra",
-      "baseType": "Mirror of Kalandra",
-      "detailsId": "mirror-of-kalandra",
-      "divineValue": 1545
     },
     {
       "category": "UniqueSanctumRelics",
@@ -53,7 +53,7 @@
       "name": "Hinekora's Lock",
       "baseType": "Hinekora's Lock",
       "detailsId": "hinekoras-lock",
-      "divineValue": 443.2
+      "divineValue": 454.5
     },
     {
       "category": "UniqueAccessories",
@@ -151,7 +151,7 @@
       "name": "Raven-Touched Shard",
       "baseType": "Raven-Touched Shard",
       "detailsId": "raven-touched-shard",
-      "divineValue": 120.3
+      "divineValue": 119.2
     },
     {
       "category": "LineageSupportGems",
@@ -161,18 +161,18 @@
       "divineValue": 103.2
     },
     {
+      "category": "Runes",
+      "name": "Aldur's Legacy",
+      "baseType": "Aldur's Legacy",
+      "detailsId": "aldurs-legacy",
+      "divineValue": 87.29
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Dialla's Desire",
       "baseType": "Dialla's Desire",
       "detailsId": "diallas-desire",
       "divineValue": 87.08
-    },
-    {
-      "category": "Runes",
-      "name": "Aldur's Legacy",
-      "baseType": "Aldur's Legacy",
-      "detailsId": "aldurs-legacy",
-      "divineValue": 86.7
     },
     {
       "category": "LineageSupportGems",
@@ -186,7 +186,7 @@
       "name": "Jiquani's Thesis",
       "baseType": "Jiquani's Thesis",
       "detailsId": "jiquanis-thesis",
-      "divineValue": 70.34
+      "divineValue": 70.12
     },
     {
       "category": "UniqueAccessories",
@@ -272,7 +272,7 @@
       "name": "Omen of Chaotic Quantity",
       "baseType": "Omen of Chaotic Quantity",
       "detailsId": "omen-of-chaotic-quantity",
-      "divineValue": 30.5
+      "divineValue": 31.29
     },
     {
       "category": "LineageSupportGems",
@@ -286,7 +286,7 @@
       "name": "Guatelitzi's Thesis",
       "baseType": "Guatelitzi's Thesis",
       "detailsId": "guatelitzis-thesis",
-      "divineValue": 25.02
+      "divineValue": 25.06
     },
     {
       "category": "LineageSupportGems",
@@ -307,7 +307,7 @@
       "name": "Tecrod's Gaze",
       "baseType": "Tecrod's Gaze",
       "detailsId": "tecrods-gaze",
-      "divineValue": 20.7
+      "divineValue": 20.56
     },
     {
       "category": "LineageSupportGems",
@@ -348,14 +348,7 @@
       "name": "Emergent Vigour",
       "baseType": "Emergent Vigour",
       "detailsId": "emergent-vigour",
-      "divineValue": 17.29
-    },
-    {
-      "category": "Expedition",
-      "name": "Perfect Flux",
-      "baseType": "Perfect Flux",
-      "detailsId": "perfect-flux",
-      "divineValue": 16.54
+      "divineValue": 17.5
     },
     {
       "category": "LineageSupportGems",
@@ -363,6 +356,13 @@
       "baseType": "Tul's Stillness",
       "detailsId": "tuls-stillness",
       "divineValue": 16.47
+    },
+    {
+      "category": "Expedition",
+      "name": "Perfect Flux",
+      "baseType": "Perfect Flux",
+      "detailsId": "perfect-flux",
+      "divineValue": 16.34
     },
     {
       "category": "UniqueArmours",
@@ -385,6 +385,13 @@
       "listingCount": 10000
     },
     {
+      "category": "Ritual",
+      "name": "Omen of Light",
+      "baseType": "Omen of Light",
+      "detailsId": "omen-of-light",
+      "divineValue": 12.93
+    },
+    {
       "category": "UniqueArmours",
       "name": "Morior Invictus",
       "baseType": "Runemastered Grand Regalia",
@@ -393,13 +400,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 14
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of Light",
-      "baseType": "Omen of Light",
-      "detailsId": "omen-of-light",
-      "divineValue": 12.89
     },
     {
       "category": "Fragments",
@@ -413,7 +413,7 @@
       "name": "Omen of Chaotic Effectiveness",
       "baseType": "Omen of Chaotic Effectiveness",
       "detailsId": "omen-of-chaotic-effectiveness",
-      "divineValue": 12.14
+      "divineValue": 12
     },
     {
       "category": "UniqueArmours",
@@ -448,28 +448,28 @@
   ],
   "etags": {
     "UniqueWeapons": "W/fe48dddd52b4184c8baef09e0d68af2d",
-    "UniqueArmours": "W/8ab7c4aa0fcffd8d1b030a334e86763b",
+    "UniqueArmours": "W/38637ffe53cddd6ce2ef9adf6d753519",
     "UniqueAccessories": "W/440d55dc6c904a693ee9dc489f210e65",
     "UniqueFlasks": "W/799656f00af3792466a04f8e44a54a12",
     "UniqueCharms": "W/97f321ec79fd74005f3c5f8670fcf7f7",
     "UniqueJewels": "W/ce37525830dd069e4e1c04bc00e23e7b",
     "UniqueSanctumRelics": "W/61b19635e51e8e2872448ac9ee1842ac",
     "UniqueTablets": "W/3acbff2da9108d89a248a593a3fb78c5",
-    "PrecursorTablets": "W/32bf0be07cb85cb789272e1849733553",
-    "Currency": "W/abf53b54c14006ad3b88b2a45d2a4c66",
+    "PrecursorTablets": "W/a011ffd293464959622e37f7349e7acc",
+    "Currency": "W/93a4bc79dcc2be84179f02bf22b0d628",
     "Fragments": "W/9f59b34edc538665a768bf5399e2a49d",
-    "Abyss": "W/e597c6b6f1aa443529a513095d278b5e",
-    "UncutGems": "W/b5644213b9d34b76e3b800e4af12d9a2",
+    "Abyss": "W/6fd48ff85d2da14406f52438cc2c3c5c",
+    "UncutGems": "W/fca76175c7c6d5d9277fd5722465bb83",
     "LineageSupportGems": "W/ac71383bac4fb9c8202fd32a6b40d56d",
-    "Essences": "W/86f1d8e0eecae2ee18ab81527d069fc4",
-    "SoulCores": "W/5ebc0f79b2d6cdc29206b1b2b541f240",
-    "Idols": "W/d0e04af98bf7ef5eee14b1883ec8fc6d",
-    "Runes": "W/e68d85d33941932a6142ec5832147d97",
-    "Ritual": "W/3bb06ac5430be6d31543aaa459788dff",
-    "Expedition": "W/e564e5cdae3115d0d892993968b74cc9",
+    "Essences": "W/8c450a185748542053b32b36de46f262",
+    "SoulCores": "W/ab39d6d2da5e1298aa42cf513ca4a7ea",
+    "Idols": "W/f9a8ec73d2f8af07d1e9a9899512fe8f",
+    "Runes": "W/7bb51be6add2faeab163fa19f1594cac",
+    "Ritual": "W/1ed459ab9e15f3fd18ae918ec5ff0f55",
+    "Expedition": "W/6044be6d07094844e0e540a9d15a0cea",
     "Delirium": "W/fc76a7deb34b327f57714e5d2886104e",
     "Breach": "W/7af66f28e4074650925770178e719276",
-    "Verisium": "W/290f973b577b0ef1b63693d2be61de82",
+    "Verisium": "W/cb7c7a8feff32309d211fbb3fe3c0ada",
     "Forgemarks": "W/19c1ab2767438c4e47857750bdc6230b"
   }
 }
