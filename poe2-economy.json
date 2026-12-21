@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-21T22:23:23.903154+00:00",
+  "updatedAtUtc": "2026-12-21T23:23:39.388042+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -56,21 +56,21 @@
     "Forgemarks"
   ],
   "divineRates": {
-    "exalted": 303.9,
-    "chaos": 27.62
+    "exalted": 302.8,
+    "chaos": 27.66
   },
   "currencyTypeName": "Divine Orb",
-  "chaosEquivalent": 27.62,
+  "chaosEquivalent": 27.66,
   "receiveSparkLine": {
-    "totalChange": 5.03,
+    "totalChange": 2.78,
     "data": [
-      12.44,
-      18.74,
-      -10.59,
-      -26.48,
-      -19.8,
-      -6.88,
-      5.03
+      11.05,
+      16.04,
+      -15.02,
+      -27.98,
+      -20.69,
+      -8.42,
+      2.78
     ]
   },
   "items": [
@@ -90,7 +90,7 @@
       "name": "Mirror of Kalandra",
       "baseType": "Mirror of Kalandra",
       "detailsId": "mirror-of-kalandra",
-      "divineValue": 1937,
+      "divineValue": 1969,
       "tier": "Exceptional"
     },
     {
@@ -120,7 +120,7 @@
       "name": "Hinekora's Lock",
       "baseType": "Hinekora's Lock",
       "detailsId": "hinekoras-lock",
-      "divineValue": 501.6,
+      "divineValue": 514.8,
       "tier": "Exceptional"
     },
     {
@@ -191,7 +191,7 @@
       "name": "Azmeri Reliquary Key",
       "baseType": "Azmeri Reliquary Key",
       "detailsId": "azmeri-reliquary-key",
-      "divineValue": 189,
+      "divineValue": 186.7,
       "tier": "Exceptional"
     },
     {
@@ -304,7 +304,7 @@
       "name": "Tangmazu's Reliquary Key",
       "baseType": "Tangmazu's Reliquary Key",
       "detailsId": "tangmazus-reliquary-key",
-      "divineValue": 44.62,
+      "divineValue": 45.08,
       "tier": "Exceptional"
     },
     {
@@ -363,7 +363,7 @@
       "name": "Zarokh's Reliquary Key: Against the Darkness",
       "baseType": "Zarokh's Reliquary Key: Against the Darkness",
       "detailsId": "zarokhs-reliquary-key:-against-the-darkness",
-      "divineValue": 32.69,
+      "divineValue": 32,
       "tier": "Exceptional"
     },
     {
@@ -574,7 +574,7 @@
       "name": "The Arbiter's Reliquary Key",
       "baseType": "The Arbiter's Reliquary Key",
       "detailsId": "the-arbiters-reliquary-key",
-      "divineValue": 11.6,
+      "divineValue": 11.79,
       "tier": "Exceptional"
     },
     {
@@ -590,7 +590,7 @@
       "name": "The Trialmaster's Reliquary Key",
       "baseType": "The Trialmaster's Reliquary Key",
       "detailsId": "the-trialmasters-reliquary-key",
-      "divineValue": 10.52,
+      "divineValue": 10.91,
       "tier": "Exceptional"
     },
     {
@@ -625,7 +625,7 @@
       "name": "Simulacrum",
       "baseType": "Simulacrum",
       "detailsId": "simulacrum",
-      "divineValue": 9.24,
+      "divineValue": 9.11,
       "tier": "High"
     },
     {
@@ -725,7 +725,7 @@
       "name": "Xesht's Reliquary Key",
       "baseType": "Xesht's Reliquary Key",
       "detailsId": "xeshts-reliquary-key",
-      "divineValue": 6.02,
+      "divineValue": 6.19,
       "tier": "High"
     },
     {
@@ -779,7 +779,7 @@
       "name": "Breachlord Sac",
       "baseType": "Breachlord Sac",
       "detailsId": "breachlord-sac",
-      "divineValue": 5.09,
+      "divineValue": 5.16,
       "tier": "High"
     },
     {
@@ -810,6 +810,17 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1742,
+      "tier": "High"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Sandstorm Visage",
+      "baseType": "Chain Tiara",
+      "detailsId": "sandstorm-visage-chain-tiara",
+      "divineValue": 5.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 26,
       "tier": "High"
     },
     {
@@ -847,7 +858,7 @@
       "name": "Sovereign Iron",
       "baseType": "Sovereign Iron",
       "detailsId": "sovereign-iron",
-      "divineValue": 4.75,
+      "divineValue": 4.73,
       "tier": "High"
     },
     {
@@ -867,6 +878,14 @@
       "tier": "High"
     },
     {
+      "category": "Forgemarks",
+      "name": "Undying Hide",
+      "baseType": "Undying Hide",
+      "detailsId": "undying-hide",
+      "divineValue": 4.46,
+      "tier": "High"
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Dextral Annulment",
       "baseType": "Omen of Dextral Annulment",
@@ -876,18 +895,10 @@
     },
     {
       "category": "Forgemarks",
-      "name": "Undying Hide",
-      "baseType": "Undying Hide",
-      "detailsId": "undying-hide",
-      "divineValue": 4.4,
-      "tier": "High"
-    },
-    {
-      "category": "Forgemarks",
       "name": "Eternal Gold",
       "baseType": "Eternal Gold",
       "detailsId": "eternal-gold",
-      "divineValue": 4.35,
+      "divineValue": 4.4,
       "tier": "High"
     },
     {
@@ -996,17 +1007,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Sandstorm Visage",
-      "baseType": "Chain Tiara",
-      "detailsId": "sandstorm-visage-chain-tiara",
-      "divineValue": 3.8,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 29,
-      "tier": "High"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Wanderer",
       "baseType": "Leather Vest",
       "detailsId": "the-wanderer-leather-vest",
@@ -1103,14 +1103,6 @@
       "tier": "High"
     },
     {
-      "category": "Currency",
-      "name": "Perfect Chaos Orb",
-      "baseType": "Perfect Chaos Orb",
-      "detailsId": "perfect-chaos-orb",
-      "divineValue": 3.06,
-      "tier": "High"
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Benevolence",
       "baseType": "Commander Sword",
@@ -1166,6 +1158,14 @@
       "tier": "High"
     },
     {
+      "category": "Currency",
+      "name": "Perfect Chaos Orb",
+      "baseType": "Perfect Chaos Orb",
+      "detailsId": "perfect-chaos-orb",
+      "divineValue": 2.96,
+      "tier": "High"
+    },
+    {
       "category": "UniqueArmours",
       "name": "Loreweave",
       "baseType": "Runemastered Ornate Ringmail",
@@ -1189,18 +1189,18 @@
     },
     {
       "category": "Fragments",
-      "name": "Kulemak's Invitation",
-      "baseType": "Kulemak's Invitation",
-      "detailsId": "kulemaks-invitation",
-      "divineValue": 2.74,
+      "name": "Origin Core",
+      "baseType": "Origin Core",
+      "detailsId": "origin-core",
+      "divineValue": 2.75,
       "tier": "High"
     },
     {
       "category": "Fragments",
-      "name": "Origin Core",
-      "baseType": "Origin Core",
-      "detailsId": "origin-core",
-      "divineValue": 2.74,
+      "name": "Kulemak's Invitation",
+      "baseType": "Kulemak's Invitation",
+      "detailsId": "kulemaks-invitation",
+      "divineValue": 2.72,
       "tier": "High"
     },
     {
@@ -1251,7 +1251,7 @@
       "name": "Ancient Crisis Fragment",
       "baseType": "Ancient Crisis Fragment",
       "detailsId": "ancient-crisis-fragment",
-      "divineValue": 2.4,
+      "divineValue": 2.41,
       "tier": "High"
     },
     {
@@ -1270,7 +1270,15 @@
       "name": "Faded Crisis Fragment",
       "baseType": "Faded Crisis Fragment",
       "detailsId": "faded-crisis-fragment",
-      "divineValue": 2.28,
+      "divineValue": 2.34,
+      "tier": "High"
+    },
+    {
+      "category": "Fragments",
+      "name": "Sevira's Second Signet",
+      "baseType": "Sevira's Second Signet",
+      "detailsId": "seviras-second-signet",
+      "divineValue": 2.29,
       "tier": "High"
     },
     {
@@ -1290,19 +1298,11 @@
       "tier": "High"
     },
     {
-      "category": "Fragments",
-      "name": "Sevira's Second Signet",
-      "baseType": "Sevira's Second Signet",
-      "detailsId": "seviras-second-signet",
-      "divineValue": 2.24,
-      "tier": "High"
-    },
-    {
       "category": "Currency",
-      "name": "Perfect Exalted Orb",
-      "baseType": "Perfect Exalted Orb",
-      "detailsId": "perfect-exalted-orb",
-      "divineValue": 2.2,
+      "name": "Fracturing Orb",
+      "baseType": "Fracturing Orb",
+      "detailsId": "fracturing-orb",
+      "divineValue": 2.22,
       "tier": "High"
     },
     {
@@ -1318,10 +1318,18 @@
     },
     {
       "category": "Currency",
-      "name": "Fracturing Orb",
-      "baseType": "Fracturing Orb",
-      "detailsId": "fracturing-orb",
-      "divineValue": 2.12,
+      "name": "Perfect Exalted Orb",
+      "baseType": "Perfect Exalted Orb",
+      "detailsId": "perfect-exalted-orb",
+      "divineValue": 2.16,
+      "tier": "High"
+    },
+    {
+      "category": "Fragments",
+      "name": "Sevira's Third Signet",
+      "baseType": "Sevira's Third Signet",
+      "detailsId": "seviras-third-signet",
+      "divineValue": 2.15,
       "tier": "High"
     },
     {
@@ -1352,14 +1360,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2593,
-      "tier": "High"
-    },
-    {
-      "category": "Fragments",
-      "name": "Sevira's Third Signet",
-      "baseType": "Sevira's Third Signet",
-      "detailsId": "seviras-third-signet",
-      "divineValue": 2.0,
       "tier": "High"
     },
     {
@@ -1470,6 +1470,14 @@
       "tier": "High"
     },
     {
+      "category": "Forgemarks",
+      "name": "Auric Gold",
+      "baseType": "Auric Gold",
+      "detailsId": "auric-gold",
+      "divineValue": 1.97,
+      "tier": "High"
+    },
+    {
       "category": "SoulCores",
       "name": "Quipolatl's Thesis",
       "baseType": "Quipolatl's Thesis",
@@ -1483,6 +1491,14 @@
       "baseType": "Perfect Adept Rune",
       "detailsId": "perfect-adept-rune",
       "divineValue": 1.89,
+      "tier": "High"
+    },
+    {
+      "category": "Fragments",
+      "name": "Sevira's First Signet",
+      "baseType": "Sevira's First Signet",
+      "detailsId": "seviras-first-signet",
+      "divineValue": 1.87,
       "tier": "High"
     },
     {
@@ -1505,14 +1521,6 @@
       "tier": "High"
     },
     {
-      "category": "Forgemarks",
-      "name": "Auric Gold",
-      "baseType": "Auric Gold",
-      "detailsId": "auric-gold",
-      "divineValue": 1.84,
-      "tier": "High"
-    },
-    {
       "category": "Idols",
       "name": "Idol of Sirrius",
       "baseType": "Idol of Sirrius",
@@ -1521,11 +1529,11 @@
       "tier": "High"
     },
     {
-      "category": "Fragments",
-      "name": "Sevira's First Signet",
-      "baseType": "Sevira's First Signet",
-      "detailsId": "seviras-first-signet",
-      "divineValue": 1.82,
+      "category": "Currency",
+      "name": "Vaal Catalysing Infuser",
+      "baseType": "Vaal Catalysing Infuser",
+      "detailsId": "vaal-catalysing-infuser",
+      "divineValue": 1.8,
       "tier": "High"
     },
     {
@@ -1540,22 +1548,6 @@
       "tier": "High"
     },
     {
-      "category": "Fragments",
-      "name": "Olroth's Reliquary Key",
-      "baseType": "Olroth's Reliquary Key",
-      "detailsId": "olroths-reliquary-key",
-      "divineValue": 1.76,
-      "tier": "High"
-    },
-    {
-      "category": "Currency",
-      "name": "Vaal Catalysing Infuser",
-      "baseType": "Vaal Catalysing Infuser",
-      "detailsId": "vaal-catalysing-infuser",
-      "divineValue": 1.73,
-      "tier": "High"
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Doomfletch",
       "baseType": "Runeforged Composite Bow",
@@ -1567,11 +1559,11 @@
       "tier": "High"
     },
     {
-      "category": "Runes",
-      "name": "Perfect Robust Rune",
-      "baseType": "Perfect Robust Rune",
-      "detailsId": "perfect-robust-rune",
-      "divineValue": 1.65,
+      "category": "Fragments",
+      "name": "Ritualistic Reliquary Key",
+      "baseType": "Ritualistic Reliquary Key",
+      "detailsId": "ritualistic-reliquary-key",
+      "divineValue": 1.69,
       "tier": "High"
     },
     {
@@ -1579,7 +1571,23 @@
       "name": "Head of the King",
       "baseType": "Head of the King",
       "detailsId": "head-of-the-king",
-      "divineValue": 1.64,
+      "divineValue": 1.68,
+      "tier": "High"
+    },
+    {
+      "category": "Fragments",
+      "name": "Olroth's Reliquary Key",
+      "baseType": "Olroth's Reliquary Key",
+      "detailsId": "olroths-reliquary-key",
+      "divineValue": 1.67,
+      "tier": "High"
+    },
+    {
+      "category": "Runes",
+      "name": "Perfect Robust Rune",
+      "baseType": "Perfect Robust Rune",
+      "detailsId": "perfect-robust-rune",
+      "divineValue": 1.65,
       "tier": "High"
     },
     {
@@ -1689,19 +1697,19 @@
       "tier": "High"
     },
     {
-      "category": "Currency",
-      "name": "Orb of Extraction",
-      "baseType": "Orb of Extraction",
-      "detailsId": "orb-of-extraction",
-      "divineValue": 1.49,
-      "tier": "High"
-    },
-    {
       "category": "Runes",
       "name": "Emergent Protection",
       "baseType": "Emergent Protection",
       "detailsId": "emergent-protection",
       "divineValue": 1.49,
+      "tier": "High"
+    },
+    {
+      "category": "Currency",
+      "name": "Orb of Extraction",
+      "baseType": "Orb of Extraction",
+      "detailsId": "orb-of-extraction",
+      "divineValue": 1.48,
       "tier": "High"
     },
     {
@@ -1871,6 +1879,14 @@
       "tier": "High"
     },
     {
+      "category": "Currency",
+      "name": "Architect's Orb",
+      "baseType": "Architect's Orb",
+      "detailsId": "architects-orb",
+      "divineValue": 1.17,
+      "tier": "High"
+    },
+    {
       "category": "Runes",
       "name": "Perfect Body Rune",
       "baseType": "Perfect Body Rune",
@@ -1927,14 +1943,6 @@
       "baseType": "Perfect Stone Rune",
       "detailsId": "perfect-stone-rune",
       "divineValue": 1.11,
-      "tier": "High"
-    },
-    {
-      "category": "Currency",
-      "name": "Architect's Orb",
-      "baseType": "Architect's Orb",
-      "detailsId": "architects-orb",
-      "divineValue": 1.1,
       "tier": "High"
     },
     {
@@ -2325,14 +2333,6 @@
       "tier": "High"
     },
     {
-      "category": "Fragments",
-      "name": "Ritualistic Reliquary Key",
-      "baseType": "Ritualistic Reliquary Key",
-      "detailsId": "ritualistic-reliquary-key",
-      "divineValue": 0.9982,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueArmours",
       "name": "Apron of Emiran",
       "baseType": "Runemastered Hermit Garb",
@@ -2344,25 +2344,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Fragments",
-      "name": "An Audience with the King",
-      "baseType": "An Audience with the King",
-      "detailsId": "an-audience-with-the-king",
-      "divineValue": 0.9876,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Seven-League Step",
-      "baseType": "Featherweight Boots",
-      "detailsId": "seven-league-step-featherweight-boots",
-      "divineValue": 0.9756,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 237,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Trenchtimbre",
       "baseType": "Runeforged Spiked Club",
@@ -2371,6 +2352,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 35,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Fragments",
+      "name": "An Audience with the King",
+      "baseType": "An Audience with the King",
+      "detailsId": "an-audience-with-the-king",
+      "divineValue": 0.9699,
       "tier": "Valuable"
     },
     {
@@ -2475,6 +2464,17 @@
       "tier": "Valuable"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Seven-League Step",
+      "baseType": "Featherweight Boots",
+      "detailsId": "seven-league-step-featherweight-boots",
+      "divineValue": 0.8328,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 465,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Astramentis",
       "baseType": "Stellar Amulet",
@@ -2575,7 +2575,7 @@
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
       "detailsId": "sanguine-iron",
-      "divineValue": 0.7472,
+      "divineValue": 0.7528,
       "tier": "Valuable"
     },
     {
@@ -2590,14 +2590,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Vaal Cultivation Orb",
-      "baseType": "Vaal Cultivation Orb",
-      "detailsId": "vaal-cultivation-orb",
-      "divineValue": 0.7439,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueWeapons",
       "name": "The Flesh Poppet",
       "baseType": "Runeforged Vicious Talisman",
@@ -2606,6 +2598,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 14,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Vaal Cultivation Orb",
+      "baseType": "Vaal Cultivation Orb",
+      "detailsId": "vaal-cultivation-orb",
+      "divineValue": 0.7337,
       "tier": "Valuable"
     },
     {
@@ -2636,19 +2636,19 @@
       "tier": "Valuable"
     },
     {
-      "category": "Fragments",
-      "name": "Origin Cradle",
-      "baseType": "Origin Cradle",
-      "detailsId": "origin-cradle",
-      "divineValue": 0.7031,
-      "tier": "Valuable"
-    },
-    {
       "category": "Essences",
       "name": "Essence of Hysteria",
       "baseType": "Essence of Hysteria",
       "detailsId": "essence-of-hysteria",
       "divineValue": 0.7,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Fragments",
+      "name": "Origin Cradle",
+      "baseType": "Origin Cradle",
+      "detailsId": "origin-cradle",
+      "divineValue": 0.6948,
       "tier": "Valuable"
     },
     {
@@ -2962,6 +2962,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Komaki",
+      "baseType": "Bloodvial of Komaki",
+      "detailsId": "bloodvial-of-komaki",
+      "divineValue": 0.5509,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueJewels",
       "name": "Heart of the Well",
       "baseType": "Diamond",
@@ -2970,14 +2978,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Komaki",
-      "baseType": "Bloodvial of Komaki",
-      "detailsId": "bloodvial-of-komaki",
-      "divineValue": 0.5446,
       "tier": "Valuable"
     },
     {
@@ -3011,14 +3011,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Crystallised Corruption",
-      "baseType": "Crystallised Corruption",
-      "detailsId": "crystallised-corruption",
-      "divineValue": 0.5147,
-      "tier": "Valuable"
-    },
-    {
       "category": "PrecursorTablets",
       "name": "Delirium Tablet",
       "baseType": "Delirium Tablet",
@@ -3041,14 +3033,11 @@
       "tier": "Valuable"
     },
     {
-      "category": "UniqueArmours",
-      "name": "Horror's Flight",
-      "baseType": "Engraved Bracers",
-      "detailsId": "horrors-flight-engraved-bracers",
-      "divineValue": 0.4878,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1231,
+      "category": "Currency",
+      "name": "Crystallised Corruption",
+      "baseType": "Crystallised Corruption",
+      "detailsId": "crystallised-corruption",
+      "divineValue": 0.4981,
       "tier": "Valuable"
     },
     {
@@ -3142,14 +3131,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Perfect Jeweller's Orb",
-      "baseType": "Perfect Jeweller's Orb",
-      "detailsId": "perfect-jewellers-orb",
-      "divineValue": 0.4329,
-      "tier": "Valuable"
-    },
-    {
       "category": "Ritual",
       "name": "Uhtred's Saga",
       "baseType": "Uhtred's Saga",
@@ -3166,6 +3147,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 34,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Core Destabiliser",
+      "baseType": "Core Destabiliser",
+      "detailsId": "core-destabiliser",
+      "divineValue": 0.4263,
       "tier": "Valuable"
     },
     {
@@ -3207,14 +3196,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Core Destabiliser",
-      "baseType": "Core Destabiliser",
-      "detailsId": "core-destabiliser",
-      "divineValue": 0.4191,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Tyranny's Grip",
       "baseType": "Runemastered Ironhead Spear",
@@ -3234,6 +3215,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 43,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Perfect Jeweller's Orb",
+      "baseType": "Perfect Jeweller's Orb",
+      "detailsId": "perfect-jewellers-orb",
+      "divineValue": 0.4093,
       "tier": "Valuable"
     },
     {
@@ -3360,6 +3349,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Sevira",
+      "baseType": "Bloodvial of Sevira",
+      "detailsId": "bloodvial-of-sevira",
+      "divineValue": 0.3919,
+      "tier": "Valuable"
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Sanctification",
       "baseType": "Omen of Sanctification",
@@ -3420,22 +3417,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Orb of Annulment",
-      "baseType": "Orb of Annulment",
-      "detailsId": "orb-of-annulment",
-      "divineValue": 0.378,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Sevira",
-      "baseType": "Bloodvial of Sevira",
-      "detailsId": "bloodvial-of-sevira",
-      "divineValue": 0.3774,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueArmours",
       "name": "Voll's Protector",
       "baseType": "Runemastered Ironclad Vestments",
@@ -3444,6 +3425,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Orb of Annulment",
+      "baseType": "Orb of Annulment",
+      "detailsId": "orb-of-annulment",
+      "divineValue": 0.3728,
       "tier": "Valuable"
     },
     {
@@ -3500,17 +3489,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Tabula Rasa",
-      "baseType": "Garment",
-      "detailsId": "tabula-rasa-garment",
-      "divineValue": 0.3658,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 283,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Bushwhack",
       "baseType": "Runemastered Lizardscale Boots",
       "detailsId": "bushwhack-runemastered-lizardscale-boots",
@@ -3540,6 +3518,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Currency",
+      "name": "Vaal Blacksmith's Infuser",
+      "baseType": "Vaal Blacksmith's Infuser",
+      "detailsId": "vaal-blacksmiths-infuser",
+      "divineValue": 0.3448,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Death's Harp",
       "baseType": "Runeforged Dualstring Bow",
@@ -3548,14 +3534,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 18,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Currency",
-      "name": "Vaal Blacksmith's Infuser",
-      "baseType": "Vaal Blacksmith's Infuser",
-      "detailsId": "vaal-blacksmiths-infuser",
-      "divineValue": 0.3398,
       "tier": "Valuable"
     },
     {
@@ -3604,17 +3582,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Leopold's Applause",
-      "baseType": "Embroidered Gloves",
-      "detailsId": "leopolds-applause-embroidered-gloves",
-      "divineValue": 0.3252,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1894,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Sierran Inheritance",
       "baseType": "Runemastered Marabout Garb",
       "detailsId": "sierran-inheritance-runemastered-marabout-garb",
@@ -3622,17 +3589,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Svalinn",
-      "baseType": "Crucible Tower Shield",
-      "detailsId": "svalinn-crucible-tower-shield",
-      "divineValue": 0.3252,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4429,
       "tier": "Valuable"
     },
     {
@@ -3666,6 +3622,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 114,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Incurable Hide",
+      "baseType": "Incurable Hide",
+      "detailsId": "incurable-hide",
+      "divineValue": 0.3175,
       "tier": "Valuable"
     },
     {
@@ -3704,27 +3668,11 @@
       "tier": "Valuable"
     },
     {
-      "category": "Verisium",
-      "name": "Celestial Alloy",
-      "baseType": "Celestial Alloy",
-      "detailsId": "celestial-alloy",
-      "divineValue": 0.3107,
-      "tier": "Valuable"
-    },
-    {
       "category": "Breach",
       "name": "Reaver Catalyst",
       "baseType": "Reaver Catalyst",
       "detailsId": "reaver-catalyst",
       "divineValue": 0.3088,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Incurable Hide",
-      "baseType": "Incurable Hide",
-      "detailsId": "incurable-hide",
-      "divineValue": 0.3076,
       "tier": "Valuable"
     },
     {
@@ -3761,6 +3709,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Eldra",
+      "baseType": "Bloodvial of Eldra",
+      "detailsId": "bloodvial-of-eldra",
+      "divineValue": 0.2985,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Nazir's Judgement",
       "baseType": "Runeforged Steelpoint Quarterstaff",
@@ -3794,19 +3750,19 @@
       "tier": "Valuable"
     },
     {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Eldra",
-      "baseType": "Bloodvial of Eldra",
-      "detailsId": "bloodvial-of-eldra",
-      "divineValue": 0.2949,
-      "tier": "Valuable"
-    },
-    {
       "category": "Runes",
       "name": "Katla's Gloom",
       "baseType": "Katla's Gloom",
       "detailsId": "katlas-gloom",
       "divineValue": 0.2948,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Verisium",
+      "name": "Celestial Alloy",
+      "baseType": "Celestial Alloy",
+      "detailsId": "celestial-alloy",
+      "divineValue": 0.2944,
       "tier": "Valuable"
     },
     {
@@ -3818,6 +3774,28 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4067,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Kaom's Heart",
+      "baseType": "Conqueror Plate",
+      "detailsId": "kaoms-heart-conqueror-plate",
+      "divineValue": 0.2897,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 281,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Tabula Rasa",
+      "baseType": "Garment",
+      "detailsId": "tabula-rasa-garment",
+      "divineValue": 0.2897,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 283,
       "tier": "Valuable"
     },
     {
@@ -3863,17 +3841,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Chernobog's Pillar",
-      "baseType": "Blacksteel Tower Shield",
-      "detailsId": "chernobogs-pillar-blacksteel-tower-shield",
-      "divineValue": 0.2846,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4834,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Killjoy",
       "baseType": "Runemastered Buckled Wraps",
       "detailsId": "killjoy-runemastered-buckled-wraps",
@@ -3888,7 +3855,7 @@
       "name": "Deadly Fate",
       "baseType": "Deadly Fate",
       "detailsId": "deadly-fate",
-      "divineValue": 0.2832,
+      "divineValue": 0.2826,
       "tier": "Valuable"
     },
     {
@@ -3907,7 +3874,7 @@
       "name": "Victorious Fate",
       "baseType": "Victorious Fate",
       "detailsId": "victorious-fate",
-      "divineValue": 0.2746,
+      "divineValue": 0.2751,
       "tier": "Valuable"
     },
     {
@@ -3963,14 +3930,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 174,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Verisium",
-      "name": "Runic Alloy",
-      "baseType": "Runic Alloy",
-      "detailsId": "runic-alloy",
-      "divineValue": 0.264,
       "tier": "Valuable"
     },
     {
@@ -4059,6 +4018,28 @@
       "tier": "Valuable"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Chernobog's Pillar",
+      "baseType": "Blacksteel Tower Shield",
+      "detailsId": "chernobogs-pillar-blacksteel-tower-shield",
+      "divineValue": 0.2535,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5145,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Svalinn",
+      "baseType": "Crucible Tower Shield",
+      "detailsId": "svalinn-crucible-tower-shield",
+      "divineValue": 0.2535,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4696,
+      "tier": "Valuable"
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Greatwolf's Bane",
       "baseType": "Greatwolf's Bane",
@@ -4090,7 +4071,7 @@
       "name": "Cowardly Fate",
       "baseType": "Cowardly Fate",
       "detailsId": "cowardly-fate",
-      "divineValue": 0.2453,
+      "divineValue": 0.2456,
       "tier": "Valuable"
     },
     {
@@ -4105,6 +4086,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Verisium",
+      "name": "Sovereign Alloy",
+      "baseType": "Sovereign Alloy",
+      "detailsId": "sovereign-alloy",
+      "divineValue": 0.2396,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Quecholli",
       "baseType": "Runeforged Crumbling Maul",
@@ -4113,14 +4102,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 27,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Verisium",
-      "name": "Sovereign Alloy",
-      "baseType": "Sovereign Alloy",
-      "detailsId": "sovereign-alloy",
-      "divineValue": 0.233,
       "tier": "Valuable"
     },
     {
@@ -4140,6 +4121,17 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 41,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Greymake",
+      "baseType": "Brimmed Helm",
+      "detailsId": "greymake-brimmed-helm",
+      "divineValue": 0.2303,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1969,
       "tier": "Valuable"
     },
     {
@@ -4203,6 +4195,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Verisium",
+      "name": "Runic Alloy",
+      "baseType": "Runic Alloy",
+      "detailsId": "runic-alloy",
+      "divineValue": 0.2191,
+      "tier": "Valuable"
+    },
+    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Abundance",
       "baseType": "Jiquani's Soul Core of Abundance",
@@ -4227,6 +4227,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Kamasa's Orb of Sacrifice",
+      "baseType": "Kamasa's Orb of Sacrifice",
+      "detailsId": "kamasas-orb-of-sacrifice",
+      "divineValue": 0.2079,
       "tier": "Valuable"
     },
     {
@@ -4274,17 +4282,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Aegis Aurora",
-      "baseType": "Deified Crest Shield",
-      "detailsId": "aegis-aurora-deified-crest-shield",
-      "divineValue": 0.2032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 708,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Aurseize",
       "baseType": "Runemastered Layered Gauntlets",
       "detailsId": "aurseize-runemastered-layered-gauntlets",
@@ -4292,17 +4289,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 12,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Greymake",
-      "baseType": "Brimmed Helm",
-      "detailsId": "greymake-brimmed-helm",
-      "divineValue": 0.2032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1721,
       "tier": "Valuable"
     },
     {
@@ -4325,17 +4311,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 20,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Bringer of Rain",
-      "baseType": "Decorated Helm",
-      "detailsId": "the-bringer-of-rain-decorated-helm",
-      "divineValue": 0.2032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1612,
       "tier": "Valuable"
     },
     {
@@ -4439,18 +4414,21 @@
     },
     {
       "category": "Currency",
-      "name": "Kamasa's Orb of Sacrifice",
-      "baseType": "Kamasa's Orb of Sacrifice",
-      "detailsId": "kamasas-orb-of-sacrifice",
-      "divineValue": 0.2004,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Currency",
       "name": "Cryptic Key",
       "baseType": "Cryptic Key",
       "detailsId": "cryptic-key",
-      "divineValue": 0.1927,
+      "divineValue": 0.2001,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Leopold's Applause",
+      "baseType": "Embroidered Gloves",
+      "detailsId": "leopolds-applause-embroidered-gloves",
+      "divineValue": 0.1974,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1822,
       "tier": "Valuable"
     },
     {
@@ -4542,6 +4520,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Currency",
+      "name": "Perfect Orb of Augmentation",
+      "baseType": "Perfect Orb of Augmentation",
+      "detailsId": "perfect-orb-of-augmentation",
+      "divineValue": 0.1902,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Sacred Flame",
       "baseType": "Shrine Sceptre",
@@ -4550,14 +4536,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1332,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Currency",
-      "name": "Perfect Orb of Augmentation",
-      "baseType": "Perfect Orb of Augmentation",
-      "detailsId": "perfect-orb-of-augmentation",
-      "divineValue": 0.1884,
       "tier": "Valuable"
     },
     {
@@ -4668,6 +4646,17 @@
       "tier": "Valuable"
     },
     {
+      "category": "UniqueArmours",
+      "name": "The Bringer of Rain",
+      "baseType": "Decorated Helm",
+      "detailsId": "the-bringer-of-rain-decorated-helm",
+      "divineValue": 0.181,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1635,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Hoghunt",
       "baseType": "Runemastered Felled Greatclub",
@@ -4755,17 +4744,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Blood Price",
-      "baseType": "Fierce Greathelm",
-      "detailsId": "blood-price-fierce-greathelm",
-      "divineValue": 0.1626,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8365,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Edyrn's Tusks",
       "baseType": "Runemastered Iron Cuirass",
       "detailsId": "edyrns-tusks-runemastered-iron-cuirass",
@@ -4795,17 +4773,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 33,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Sunsplinter",
-      "baseType": "Array Buckler",
-      "detailsId": "sunsplinter-array-buckler",
-      "divineValue": 0.1626,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2147,
       "tier": "Valuable"
     },
     {
@@ -5044,6 +5011,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Forgemarks",
+      "name": "Raw Bloodstone",
+      "baseType": "Raw Bloodstone",
+      "detailsId": "raw-bloodstone",
+      "divineValue": 0.1523,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Mist Whisper",
       "baseType": "Runeforged Makeshift Crossbow",
@@ -5137,14 +5112,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Forgemarks",
-      "name": "Raw Bloodstone",
-      "baseType": "Raw Bloodstone",
-      "detailsId": "raw-bloodstone",
-      "divineValue": 0.1466,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueArmours",
       "name": "Lycosidae",
       "baseType": "Runemastered Rampart Tower Shield",
@@ -5164,6 +5131,39 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4685,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Aegis Aurora",
+      "baseType": "Deified Crest Shield",
+      "detailsId": "aegis-aurora-deified-crest-shield",
+      "divineValue": 0.1448,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1015,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Horror's Flight",
+      "baseType": "Engraved Bracers",
+      "detailsId": "horrors-flight-engraved-bracers",
+      "divineValue": 0.1448,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1639,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Sunsplinter",
+      "baseType": "Array Buckler",
+      "detailsId": "sunsplinter-array-buckler",
+      "divineValue": 0.1448,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2187,
       "tier": "Valuable"
     },
     {
@@ -5268,7 +5268,7 @@
       "name": "Transcendent Alloy",
       "baseType": "Transcendent Alloy",
       "detailsId": "transcendent-alloy",
-      "divineValue": 0.136,
+      "divineValue": 0.1364,
       "tier": "Valuable"
     },
     {
@@ -5391,17 +5391,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 15,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Essentia Sanguis",
-      "baseType": "Furtive Wraps",
-      "detailsId": "essentia-sanguis-furtive-wraps",
-      "divineValue": 0.122,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2413,
       "tier": "Valuable"
     },
     {
@@ -5572,6 +5561,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Fragments",
+      "name": "The Triskelion Reforged",
+      "baseType": "The Triskelion Reforged",
+      "detailsId": "the-triskelion-reforged",
+      "divineValue": 0.1166,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Collapsing Horizon",
       "baseType": "Aeonic Quarterstaff",
@@ -5651,14 +5648,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Verisium",
-      "name": "The Runefather's Alloy",
-      "baseType": "The Runefather's Alloy",
-      "detailsId": "the-runefathers-alloy",
-      "divineValue": 0.1129,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueAccessories",
       "name": "Ryslatha's Coil",
       "baseType": "Ornate Belt",
@@ -5727,6 +5716,28 @@
       "tier": "Valuable"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Blood Price",
+      "baseType": "Fierce Greathelm",
+      "detailsId": "blood-price-fierce-greathelm",
+      "divineValue": 0.1086,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9485,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Essentia Sanguis",
+      "baseType": "Furtive Wraps",
+      "detailsId": "essentia-sanguis-furtive-wraps",
+      "divineValue": 0.1086,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2640,
+      "tier": "Valuable"
+    },
+    {
       "category": "Essences",
       "name": "Essence of Opulence",
       "baseType": "Essence of Opulence",
@@ -5743,11 +5754,19 @@
       "tier": "Valuable"
     },
     {
+      "category": "Verisium",
+      "name": "The Runefather's Alloy",
+      "baseType": "The Runefather's Alloy",
+      "detailsId": "the-runefathers-alloy",
+      "divineValue": 0.105,
+      "tier": "Valuable"
+    },
+    {
       "category": "Currency",
       "name": "Greater Chaos Orb",
       "baseType": "Greater Chaos Orb",
       "detailsId": "greater-chaos-orb",
-      "divineValue": 0.1045,
+      "divineValue": 0.104,
       "tier": "Valuable"
     },
     {
@@ -5786,14 +5805,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Vaal Armourer's Infuser",
-      "baseType": "Vaal Armourer's Infuser",
-      "detailsId": "vaal-armourers-infuser",
-      "divineValue": 0.09897,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueArmours",
       "name": "Bramblejack",
       "baseType": "Runemastered Rusted Cuirass",
@@ -5802,6 +5813,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 35,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Vaal Armourer's Infuser",
+      "baseType": "Vaal Armourer's Infuser",
+      "detailsId": "vaal-armourers-infuser",
+      "divineValue": 0.0974,
       "tier": "Valuable"
     },
     {
@@ -5851,14 +5870,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Ancient Infuser",
-      "baseType": "Ancient Infuser",
-      "detailsId": "ancient-infuser",
-      "divineValue": 0.09245,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueArmours",
       "name": "Foxshade",
       "baseType": "Runemastered Quilted Vest",
@@ -5894,6 +5905,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Currency",
+      "name": "Ancient Infuser",
+      "baseType": "Ancient Infuser",
+      "detailsId": "ancient-infuser",
+      "divineValue": 0.09028,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueArmours",
       "name": "Trampletoe",
       "baseType": "Trimmed Greaves",
@@ -5910,6 +5929,14 @@
       "baseType": "Arbiter's Reach",
       "detailsId": "arbiters-reach",
       "divineValue": 0.08858,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Verisium",
+      "name": "The Runebinder's Alloy",
+      "baseType": "The Runebinder's Alloy",
+      "detailsId": "the-runebinders-alloy",
+      "divineValue": 0.08839,
       "tier": "Valuable"
     },
     {
@@ -5932,19 +5959,19 @@
       "tier": "Valuable"
     },
     {
+      "category": "Fragments",
+      "name": "Shattered Triskelion",
+      "baseType": "Shattered Triskelion",
+      "detailsId": "shattered-triskelion",
+      "divineValue": 0.08642,
+      "tier": "Valuable"
+    },
+    {
       "category": "Runes",
       "name": "Greater Rune of Tithing",
       "baseType": "Greater Rune of Tithing",
       "detailsId": "greater-rune-of-tithing",
       "divineValue": 0.08618,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Fragments",
-      "name": "The Triskelion Reforged",
-      "baseType": "The Triskelion Reforged",
-      "detailsId": "the-triskelion-reforged",
-      "divineValue": 0.08361,
       "tier": "Valuable"
     },
     {
@@ -5964,17 +5991,6 @@
       "baseType": "Atziri's Allure",
       "detailsId": "atziris-allure",
       "divineValue": 0.08258,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Blackbraid",
-      "baseType": "Fur Plate",
-      "detailsId": "blackbraid-fur-plate",
-      "divineValue": 0.0813,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2139,
       "tier": "Valuable"
     },
     {
@@ -6019,39 +6035,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 25,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Goldrim",
-      "baseType": "Felt Cap",
-      "detailsId": "goldrim-felt-cap",
-      "divineValue": 0.0813,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3188,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Kaom's Heart",
-      "baseType": "Conqueror Plate",
-      "detailsId": "kaoms-heart-conqueror-plate",
-      "divineValue": 0.0813,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 476,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Skin of the Loyal",
-      "baseType": "Garment",
-      "detailsId": "skin-of-the-loyal-garment",
-      "divineValue": 0.0813,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 278,
       "tier": "Valuable"
     },
     {
@@ -6191,6 +6174,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Currency",
+      "name": "Perfect Regal Orb",
+      "baseType": "Perfect Regal Orb",
+      "detailsId": "perfect-regal-orb",
+      "divineValue": 0.07667,
+      "tier": "Valuable"
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Chober Chaber",
       "baseType": "Runeforged Leaden Greathammer",
@@ -6232,14 +6223,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Forgemarks",
-      "name": "Sanguar Oil",
-      "baseType": "Sanguar Oil",
-      "detailsId": "sanguar-oil",
-      "divineValue": 0.0754,
-      "tier": "Valuable"
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Mjölner",
       "baseType": "Torment Club",
@@ -6270,11 +6253,11 @@
       "tier": "Valuable"
     },
     {
-      "category": "Verisium",
-      "name": "The Runebinder's Alloy",
-      "baseType": "The Runebinder's Alloy",
-      "detailsId": "the-runebinders-alloy",
-      "divineValue": 0.0747,
+      "category": "Forgemarks",
+      "name": "Sanguar Oil",
+      "baseType": "Sanguar Oil",
+      "detailsId": "sanguar-oil",
+      "divineValue": 0.07462,
       "tier": "Valuable"
     },
     {
@@ -6344,11 +6327,36 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Perfect Regal Orb",
-      "baseType": "Perfect Regal Orb",
-      "detailsId": "perfect-regal-orb",
-      "divineValue": 0.07209,
+      "category": "UniqueArmours",
+      "name": "Blackbraid",
+      "baseType": "Fur Plate",
+      "detailsId": "blackbraid-fur-plate",
+      "divineValue": 0.07242,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2778,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Maligaro's Virtuosity",
+      "baseType": "Fine Bracers",
+      "detailsId": "maligaros-virtuosity-fine-bracers",
+      "divineValue": 0.07242,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1488,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Skin of the Loyal",
+      "baseType": "Garment",
+      "detailsId": "skin-of-the-loyal-garment",
+      "divineValue": 0.07242,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 287,
       "tier": "Valuable"
     },
     {
@@ -6455,6 +6463,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Currency",
+      "name": "Perfect Orb of Transmutation",
+      "baseType": "Perfect Orb of Transmutation",
+      "detailsId": "perfect-orb-of-transmutation",
+      "divineValue": 0.06458,
+      "tier": "Valuable"
+    },
+    {
       "category": "Idols",
       "name": "Idol of Thruldana",
       "baseType": "Idol of Thruldana",
@@ -6471,14 +6487,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 12,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Currency",
-      "name": "Perfect Orb of Transmutation",
-      "baseType": "Perfect Orb of Transmutation",
-      "detailsId": "perfect-orb-of-transmutation",
-      "divineValue": 0.0637,
       "tier": "Valuable"
     },
     {
@@ -6510,26 +6518,18 @@
     },
     {
       "category": "Verisium",
-      "name": "Liquid Verisium",
-      "baseType": "Liquid Verisium",
-      "detailsId": "liquid-verisium",
-      "divineValue": 0.06179,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Fragments",
-      "name": "Shattered Triskelion",
-      "baseType": "Shattered Triskelion",
-      "detailsId": "shattered-triskelion",
-      "divineValue": 0.06118,
+      "name": "Warding Starlit Ore",
+      "baseType": "Warding Starlit Ore",
+      "detailsId": "warding-starlit-ore",
+      "divineValue": 0.06221,
       "tier": "Valuable"
     },
     {
       "category": "Verisium",
-      "name": "Warding Starlit Ore",
-      "baseType": "Warding Starlit Ore",
-      "detailsId": "warding-starlit-ore",
-      "divineValue": 0.06081,
+      "name": "Liquid Verisium",
+      "baseType": "Liquid Verisium",
+      "detailsId": "liquid-verisium",
+      "divineValue": 0.06084,
       "tier": "Valuable"
     },
     {
@@ -6546,14 +6546,6 @@
       "baseType": "Guatelitzi's Soul Core of Endurance",
       "detailsId": "guatelitzis-soul-core-of-endurance",
       "divineValue": 0.06013,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Currency",
-      "name": "Kopec's Orb of Sacrifice",
-      "baseType": "Kopec's Orb of Sacrifice",
-      "detailsId": "kopecs-orb-of-sacrifice",
-      "divineValue": 0.0599,
       "tier": "Valuable"
     },
     {
@@ -6578,6 +6570,17 @@
       "baseType": "Thaumaturgic Flux (Level 20)",
       "detailsId": "thaumaturgic-flux-level-20",
       "divineValue": 0.05895,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Goldrim",
+      "baseType": "Felt Cap",
+      "detailsId": "goldrim-felt-cap",
+      "divineValue": 0.05889,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3276,
       "tier": "Valuable"
     },
     {
@@ -6645,14 +6648,6 @@
       "tier": "Valuable"
     },
     {
-      "category": "Verisium",
-      "name": "Olroth's Crest of the Sun",
-      "baseType": "Olroth's Crest of the Sun",
-      "detailsId": "olroths-crest-of-the-sun",
-      "divineValue": 0.0573,
-      "tier": "Valuable"
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Uruk's Smelting",
       "baseType": "Uruk's Smelting",
@@ -6669,6 +6664,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 15,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Kopec's Orb of Sacrifice",
+      "baseType": "Kopec's Orb of Sacrifice",
+      "detailsId": "kopecs-orb-of-sacrifice",
+      "divineValue": 0.05662,
       "tier": "Valuable"
     },
     {
@@ -6724,7 +6727,7 @@
       "name": "Orb of Chance",
       "baseType": "Orb of Chance",
       "detailsId": "orb-of-chance",
-      "divineValue": 0.05458,
+      "divineValue": 0.05463,
       "tier": "Valuable"
     },
     {
@@ -6784,14 +6787,6 @@
       "baseType": "Esh's Catalyst",
       "detailsId": "eshs-catalyst",
       "divineValue": 0.05136,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Verisium",
-      "name": "Veridical Starlit Ore",
-      "baseType": "Veridical Starlit Ore",
-      "detailsId": "veridical-starlit-ore",
-      "divineValue": 0.05101,
       "tier": "Valuable"
     },
     {
@@ -6903,6 +6898,14 @@
       "tier": "Valuable"
     },
     {
+      "category": "Verisium",
+      "name": "Veridical Starlit Ore",
+      "baseType": "Veridical Starlit Ore",
+      "detailsId": "veridical-starlit-ore",
+      "divineValue": 0.04754,
+      "tier": "Valuable"
+    },
+    {
       "category": "Ritual",
       "name": "Omen of the Blackblooded",
       "baseType": "Omen of the Blackblooded",
@@ -6916,6 +6919,14 @@
       "baseType": "Kalisa's Crescendo",
       "detailsId": "kalisas-crescendo",
       "divineValue": 0.04701,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Verisium",
+      "name": "Olroth's Crest of the Sun",
+      "baseType": "Olroth's Crest of the Sun",
+      "detailsId": "olroths-crest-of-the-sun",
+      "divineValue": 0.04695,
       "tier": "Valuable"
     },
     {
@@ -6948,14 +6959,6 @@
       "baseType": "Primate Idol",
       "detailsId": "primate-idol",
       "divineValue": 0.046,
-      "tier": "Valuable"
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Rithva",
-      "baseType": "Bloodvial of Rithva",
-      "detailsId": "bloodvial-of-rithva",
-      "divineValue": 0.04485,
       "tier": "Valuable"
     },
     {
@@ -6999,6 +7002,14 @@
       "baseType": "Soul Core of Topotante",
       "detailsId": "soul-core-of-topotante",
       "divineValue": 0.04337,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Rithva",
+      "baseType": "Bloodvial of Rithva",
+      "detailsId": "bloodvial-of-rithva",
+      "divineValue": 0.04319,
       "tier": "Valuable"
     },
     {
@@ -7062,17 +7073,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Asphyxia's Wrath",
-      "baseType": "Broadhead Quiver",
-      "detailsId": "asphyxias-wrath-broadhead-quiver",
-      "divineValue": 0.04065,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3754,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Atziri's Acuity",
       "baseType": "Moulded Mitts",
       "detailsId": "atziris-acuity-moulded-mitts",
@@ -7091,17 +7091,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 39,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Cospri's Will",
-      "baseType": "Assassin Garb",
-      "detailsId": "cospris-will-assassin-garb",
-      "divineValue": 0.04065,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3267,
       "tier": "Valuable"
     },
     {
@@ -7135,17 +7124,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1916,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Maligaro's Virtuosity",
-      "baseType": "Fine Bracers",
-      "detailsId": "maligaros-virtuosity-fine-bracers",
-      "divineValue": 0.04065,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1690,
       "tier": "Valuable"
     },
     {
@@ -7216,17 +7194,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "The Brass Dome",
-      "baseType": "Champion Cuirass",
-      "detailsId": "the-brass-dome-champion-cuirass",
-      "divineValue": 0.04065,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5788,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Coming Calamity",
       "baseType": "Heroic Armour",
       "detailsId": "the-coming-calamity-heroic-armour",
@@ -7238,17 +7205,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "The Honoured Dead",
-      "baseType": "Closed Helm",
-      "detailsId": "the-honoured-dead-closed-helm",
-      "divineValue": 0.04065,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7026,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Sunken Vessel",
       "baseType": "Runemastered Knight Armour",
       "detailsId": "the-sunken-vessel-runemastered-knight-armour",
@@ -7256,17 +7212,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 28,
-      "tier": "Valuable"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Windscream",
-      "baseType": "Feathered Sandals",
-      "detailsId": "windscream-feathered-sandals",
-      "divineValue": 0.04065,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4828,
       "tier": "Valuable"
     },
     {
@@ -7435,7 +7380,7 @@
       "name": "Twilight Reliquary Key",
       "baseType": "Twilight Reliquary Key",
       "detailsId": "twilight-reliquary-key",
-      "divineValue": 0.03817,
+      "divineValue": 0.03825,
       "tier": "Valuable"
     },
     {
@@ -7587,11 +7532,14 @@
       "tier": "Valuable"
     },
     {
-      "category": "Currency",
-      "name": "Chaos Orb",
-      "baseType": "Chaos Orb",
-      "detailsId": "chaos-orb",
+      "category": "UniqueArmours",
+      "name": "Atziri's Step",
+      "baseType": "Cinched Boots",
+      "detailsId": "atziris-step-cinched-boots",
       "divineValue": 0.03621,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7143,
       "tier": "Valuable"
     },
     {
@@ -7614,6 +7562,25 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3302,
+      "tier": "Valuable"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Honoured Dead",
+      "baseType": "Closed Helm",
+      "detailsId": "the-honoured-dead-closed-helm",
+      "divineValue": 0.03621,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7187,
+      "tier": "Valuable"
+    },
+    {
+      "category": "Currency",
+      "name": "Chaos Orb",
+      "baseType": "Chaos Orb",
+      "detailsId": "chaos-orb",
+      "divineValue": 0.03615,
       "tier": "Valuable"
     },
     {
@@ -7762,7 +7729,7 @@
       "baseType": "Lesser Body Rune",
       "detailsId": "lesser-body-rune",
       "divineValue": 0.03299,
-      "tier": "Valuable"
+      "tier": "Regular"
     },
     {
       "category": "PrecursorTablets",
@@ -7773,7 +7740,7 @@
       "variant": "Magic",
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Valuable"
+      "tier": "Regular"
     },
     {
       "category": "PrecursorTablets",
@@ -7784,7 +7751,7 @@
       "variant": "Rare",
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Valuable"
+      "tier": "Regular"
     },
     {
       "category": "UniqueJewels",
@@ -7795,7 +7762,7 @@
       "variant": null,
       "corrupted": true,
       "listingCount": 6090,
-      "tier": "Valuable"
+      "tier": "Regular"
     },
     {
       "category": "Runes",
@@ -7895,6 +7862,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Currency",
+      "name": "Yaomac's Orb of Sacrifice",
+      "baseType": "Yaomac's Orb of Sacrifice",
+      "detailsId": "yaomacs-orb-of-sacrifice",
+      "divineValue": 0.02981,
+      "tier": "Regular"
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Bartering",
       "baseType": "Omen of Bartering",
@@ -7938,14 +7913,6 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Yaomac's Orb of Sacrifice",
-      "baseType": "Yaomac's Orb of Sacrifice",
-      "detailsId": "yaomacs-orb-of-sacrifice",
-      "divineValue": 0.02925,
-      "tier": "Regular"
-    },
-    {
       "category": "Essences",
       "name": "Lesser Essence of Ruin",
       "baseType": "Lesser Essence of Ruin",
@@ -7986,6 +7953,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Currency",
+      "name": "Yugul's Orb of Sacrifice",
+      "baseType": "Yugul's Orb of Sacrifice",
+      "detailsId": "yuguls-orb-of-sacrifice",
+      "divineValue": 0.02868,
+      "tier": "Regular"
+    },
+    {
       "category": "UniqueArmours",
       "name": "Facebreaker",
       "baseType": "Stocky Mitts",
@@ -8005,14 +7980,6 @@
       "tier": "Regular"
     },
     {
-      "category": "Fragments",
-      "name": "Simulacrum Splinter",
-      "baseType": "Simulacrum Splinter",
-      "detailsId": "simulacrum-splinter",
-      "divineValue": 0.02805,
-      "tier": "Regular"
-    },
-    {
       "category": "Runes",
       "name": "The Greatwolf's Rune of Willpower",
       "baseType": "The Greatwolf's Rune of Willpower",
@@ -8026,6 +7993,14 @@
       "baseType": "Uncut Spirit Gem (Level 11)",
       "detailsId": "uncut-spirit-gem-level-11",
       "divineValue": 0.02781,
+      "tier": "Regular"
+    },
+    {
+      "category": "Fragments",
+      "name": "Simulacrum Splinter",
+      "baseType": "Simulacrum Splinter",
+      "detailsId": "simulacrum-splinter",
+      "divineValue": 0.02762,
       "tier": "Regular"
     },
     {
@@ -8123,6 +8098,17 @@
       "tier": "Regular"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Asphyxia's Wrath",
+      "baseType": "Broadhead Quiver",
+      "detailsId": "asphyxias-wrath-broadhead-quiver",
+      "divineValue": 0.02632,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3578,
+      "tier": "Regular"
+    },
+    {
       "category": "Idols",
       "name": "Idol of the Pharisee",
       "baseType": "Idol of the Pharisee",
@@ -8187,6 +8173,22 @@
       "tier": "Regular"
     },
     {
+      "category": "Verisium",
+      "name": "Protective Alloy",
+      "baseType": "Protective Alloy",
+      "detailsId": "protective-alloy",
+      "divineValue": 0.02496,
+      "tier": "Regular"
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Vermilion Gold",
+      "baseType": "Vermilion Gold",
+      "detailsId": "vermilion-gold",
+      "divineValue": 0.02477,
+      "tier": "Regular"
+    },
+    {
       "category": "Idols",
       "name": "Idol of Grold",
       "baseType": "Idol of Grold",
@@ -8211,19 +8213,19 @@
       "tier": "Regular"
     },
     {
-      "category": "Forgemarks",
-      "name": "Vermilion Gold",
-      "baseType": "Vermilion Gold",
-      "detailsId": "vermilion-gold",
-      "divineValue": 0.0243,
-      "tier": "Regular"
-    },
-    {
       "category": "Runes",
       "name": "Robust Rune",
       "baseType": "Robust Rune",
       "detailsId": "robust-rune",
       "divineValue": 0.02424,
+      "tier": "Regular"
+    },
+    {
+      "category": "Currency",
+      "name": "Greater Exalted Orb",
+      "baseType": "Greater Exalted Orb",
+      "detailsId": "greater-exalted-orb",
+      "divineValue": 0.02402,
       "tier": "Regular"
     },
     {
@@ -8294,22 +8296,6 @@
       "baseType": "Adept Rune",
       "detailsId": "adept-rune",
       "divineValue": 0.02273,
-      "tier": "Regular"
-    },
-    {
-      "category": "Currency",
-      "name": "Greater Exalted Orb",
-      "baseType": "Greater Exalted Orb",
-      "detailsId": "greater-exalted-orb",
-      "divineValue": 0.02269,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Revered Starlit Ore",
-      "baseType": "Revered Starlit Ore",
-      "detailsId": "revered-starlit-ore",
-      "divineValue": 0.02256,
       "tier": "Regular"
     },
     {
@@ -8415,38 +8401,11 @@
       "tier": "Regular"
     },
     {
-      "category": "UniqueArmours",
-      "name": "Atziri's Step",
-      "baseType": "Cinched Boots",
-      "detailsId": "atziris-step-cinched-boots",
-      "divineValue": 0.02133,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6864,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Protective Alloy",
-      "baseType": "Protective Alloy",
-      "detailsId": "protective-alloy",
-      "divineValue": 0.02076,
-      "tier": "Regular"
-    },
-    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Thundering",
       "baseType": "Jiquani's Soul Core of Thundering",
       "detailsId": "jiquanis-soul-core-of-thundering",
       "divineValue": 0.02049,
-      "tier": "Regular"
-    },
-    {
-      "category": "Currency",
-      "name": "Yugul's Orb of Sacrifice",
-      "baseType": "Yugul's Orb of Sacrifice",
-      "detailsId": "yuguls-orb-of-sacrifice",
-      "divineValue": 0.02043,
       "tier": "Regular"
     },
     {
@@ -8474,6 +8433,14 @@
       "baseType": "Warding Rune of Disintegration",
       "detailsId": "warding-rune-of-disintegration",
       "divineValue": 0.01942,
+      "tier": "Regular"
+    },
+    {
+      "category": "Verisium",
+      "name": "Revered Starlit Ore",
+      "baseType": "Revered Starlit Ore",
+      "detailsId": "revered-starlit-ore",
+      "divineValue": 0.01937,
       "tier": "Regular"
     },
     {
@@ -8577,7 +8544,7 @@
       "name": "Sanguar Resin",
       "baseType": "Sanguar Resin",
       "detailsId": "sanguar-resin",
-      "divineValue": 0.01792,
+      "divineValue": 0.01807,
       "tier": "Regular"
     },
     {
@@ -8625,7 +8592,7 @@
       "name": "Call of the Shadows",
       "baseType": "Call of the Shadows",
       "detailsId": "call-of-the-shadows",
-      "divineValue": 0.01713,
+      "divineValue": 0.01755,
       "tier": "Regular"
     },
     {
@@ -8771,6 +8738,39 @@
       "tier": "Regular"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Cospri's Will",
+      "baseType": "Assassin Garb",
+      "detailsId": "cospris-will-assassin-garb",
+      "divineValue": 0.01645,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3584,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Mind of the Council",
+      "baseType": "Death Mask",
+      "detailsId": "mind-of-the-council-death-mask",
+      "divineValue": 0.01645,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 810,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Windscream",
+      "baseType": "Feathered Sandals",
+      "detailsId": "windscream-feathered-sandals",
+      "divineValue": 0.01645,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5165,
+      "tier": "Regular"
+    },
+    {
       "category": "Runes",
       "name": "Lesser Resolve Rune",
       "baseType": "Lesser Resolve Rune",
@@ -8783,6 +8783,14 @@
       "name": "Adaptive Catalyst",
       "baseType": "Adaptive Catalyst",
       "detailsId": "adaptive-catalyst",
+      "divineValue": 0.01625,
+      "tier": "Regular"
+    },
+    {
+      "category": "Verisium",
+      "name": "Expansive Alloy",
+      "baseType": "Expansive Alloy",
+      "detailsId": "expansive-alloy",
       "divineValue": 0.01625,
       "tier": "Regular"
     },
@@ -8847,6 +8855,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Verisium",
+      "name": "Mystic Alloy",
+      "baseType": "Mystic Alloy",
+      "detailsId": "mystic-alloy",
+      "divineValue": 0.016,
+      "tier": "Regular"
+    },
+    {
       "category": "Delirium",
       "name": "Ancient Liquid Despair",
       "baseType": "Ancient Liquid Despair",
@@ -8893,33 +8909,19 @@
       "tier": "Regular"
     },
     {
+      "category": "Verisium",
+      "name": "Prismatic Alloy",
+      "baseType": "Prismatic Alloy",
+      "detailsId": "prismatic-alloy",
+      "divineValue": 0.01572,
+      "tier": "Regular"
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Greater Exaltation",
       "baseType": "Omen of Greater Exaltation",
       "detailsId": "omen-of-greater-exaltation",
       "divineValue": 0.01558,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Assailum",
-      "baseType": "Closed Helm",
-      "detailsId": "assailum-closed-helm",
-      "divineValue": 0.01546,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1259,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Sacrosanctum",
-      "baseType": "Corvus Mantle",
-      "detailsId": "sacrosanctum-corvus-mantle",
-      "divineValue": 0.01546,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2944,
       "tier": "Regular"
     },
     {
@@ -8950,27 +8952,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Verisium",
-      "name": "Mystic Alloy",
-      "baseType": "Mystic Alloy",
-      "detailsId": "mystic-alloy",
-      "divineValue": 0.01526,
-      "tier": "Regular"
-    },
-    {
       "category": "Runes",
       "name": "Passion of Aldur",
       "baseType": "Passion of Aldur",
       "detailsId": "passion-of-aldur",
       "divineValue": 0.01524,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Prismatic Alloy",
-      "baseType": "Prismatic Alloy",
-      "detailsId": "prismatic-alloy",
-      "divineValue": 0.01481,
       "tier": "Regular"
     },
     {
@@ -9059,14 +9045,6 @@
       "baseType": "Ancient Potent Liquid Melancholy",
       "detailsId": "ancient-potent-liquid-melancholy",
       "divineValue": 0.01363,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Expansive Alloy",
-      "baseType": "Expansive Alloy",
-      "detailsId": "expansive-alloy",
-      "divineValue": 0.01362,
       "tier": "Regular"
     },
     {
@@ -9220,14 +9198,6 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Vaal Orb",
-      "baseType": "Vaal Orb",
-      "detailsId": "vaal-orb",
-      "divineValue": 0.01319,
-      "tier": "Regular"
-    },
-    {
       "category": "PrecursorTablets",
       "name": "Expedition Tablet",
       "baseType": "Expedition Tablet",
@@ -9273,6 +9243,28 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Assailum",
+      "baseType": "Closed Helm",
+      "detailsId": "assailum-closed-helm",
+      "divineValue": 0.01316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1364,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Belly of the Beast",
+      "baseType": "Explorer Armour",
+      "detailsId": "belly-of-the-beast-explorer-armour",
+      "divineValue": 0.01316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6208,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Decree of Acuity",
       "baseType": "Ancient Visor",
       "detailsId": "decree-of-acuity-ancient-visor",
@@ -9280,6 +9272,28 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7302,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Sacrosanctum",
+      "baseType": "Corvus Mantle",
+      "detailsId": "sacrosanctum-corvus-mantle",
+      "divineValue": 0.01316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3328,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Brass Dome",
+      "baseType": "Champion Cuirass",
+      "detailsId": "the-brass-dome-champion-cuirass",
+      "divineValue": 0.01316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6218,
       "tier": "Regular"
     },
     {
@@ -9320,6 +9334,14 @@
       "baseType": "Omen of Resurgence",
       "detailsId": "omen-of-resurgence",
       "divineValue": 0.01305,
+      "tier": "Regular"
+    },
+    {
+      "category": "Currency",
+      "name": "Vaal Orb",
+      "baseType": "Vaal Orb",
+      "detailsId": "vaal-orb",
+      "divineValue": 0.0129,
       "tier": "Regular"
     },
     {
@@ -9372,6 +9394,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Verisium",
+      "name": "Cyclonic Alloy",
+      "baseType": "Cyclonic Alloy",
+      "detailsId": "cyclonic-alloy",
+      "divineValue": 0.01251,
+      "tier": "Regular"
+    },
+    {
       "category": "Essences",
       "name": "Essence of Command",
       "baseType": "Essence of Command",
@@ -9419,17 +9449,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Mind of the Council",
-      "baseType": "Death Mask",
-      "detailsId": "mind-of-the-council-death-mask",
-      "divineValue": 0.01237,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 871,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Starkonja's Head",
       "baseType": "Leatherbound Hood",
       "detailsId": "starkonjas-head-leatherbound-hood",
@@ -9470,17 +9489,6 @@
       "tier": "Regular"
     },
     {
-      "category": "UniqueArmours",
-      "name": "Belly of the Beast",
-      "baseType": "Explorer Armour",
-      "detailsId": "belly-of-the-beast-explorer-armour",
-      "divineValue": 0.01206,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6383,
-      "tier": "Regular"
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 5)",
       "baseType": "Uncut Skill Gem (Level 5)",
@@ -9490,10 +9498,10 @@
     },
     {
       "category": "Verisium",
-      "name": "Cyclonic Alloy",
-      "baseType": "Cyclonic Alloy",
-      "detailsId": "cyclonic-alloy",
-      "divineValue": 0.01198,
+      "name": "Adaptive Alloy",
+      "baseType": "Adaptive Alloy",
+      "detailsId": "adaptive-alloy",
+      "divineValue": 0.012,
       "tier": "Regular"
     },
     {
@@ -9529,19 +9537,19 @@
       "tier": "Regular"
     },
     {
-      "category": "Verisium",
-      "name": "Uhtred's Crest of the Chalice",
-      "baseType": "Uhtred's Crest of the Chalice",
-      "detailsId": "uhtreds-crest-of-the-chalice",
-      "divineValue": 0.01177,
-      "tier": "Regular"
-    },
-    {
       "category": "Runes",
       "name": "Greater Body Rune",
       "baseType": "Greater Body Rune",
       "detailsId": "greater-body-rune",
       "divineValue": 0.01173,
+      "tier": "Regular"
+    },
+    {
+      "category": "Verisium",
+      "name": "Swift Alloy",
+      "baseType": "Swift Alloy",
+      "detailsId": "swift-alloy",
+      "divineValue": 0.01165,
       "tier": "Regular"
     },
     {
@@ -9569,6 +9577,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Verisium",
+      "name": "Uhtred's Crest of the Chalice",
+      "baseType": "Uhtred's Crest of the Chalice",
+      "detailsId": "uhtreds-crest-of-the-chalice",
+      "divineValue": 0.01145,
+      "tier": "Regular"
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Vilenta's Propulsion",
       "baseType": "Vilenta's Propulsion",
@@ -9577,27 +9593,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Verisium",
-      "name": "Swift Alloy",
-      "baseType": "Swift Alloy",
-      "detailsId": "swift-alloy",
-      "divineValue": 0.0113,
-      "tier": "Regular"
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 12)",
       "baseType": "Uncut Spirit Gem (Level 12)",
       "detailsId": "uncut-spirit-gem-level-12",
       "divineValue": 0.01106,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Adaptive Alloy",
-      "baseType": "Adaptive Alloy",
-      "detailsId": "adaptive-alloy",
-      "divineValue": 0.01095,
       "tier": "Regular"
     },
     {
@@ -9772,6 +9772,50 @@
       "tier": "Regular"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Deathblow",
+      "baseType": "Doubled Gauntlets",
+      "detailsId": "deathblow-doubled-gauntlets",
+      "divineValue": 0.00987,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3043,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Myris Uxor",
+      "baseType": "Covert Hood",
+      "detailsId": "myris-uxor-covert-hood",
+      "divineValue": 0.00987,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2156,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Silks of Veneration",
+      "baseType": "Arcane Raiment",
+      "detailsId": "silks-of-veneration-arcane-raiment",
+      "divineValue": 0.00987,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2105,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Celestial Brace",
+      "baseType": "Destroyer Mitts",
+      "detailsId": "the-celestial-brace-destroyer-mitts",
+      "divineValue": 0.00987,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 772,
+      "tier": "Regular"
+    },
+    {
       "category": "Breach",
       "name": "Neural Catalyst",
       "baseType": "Neural Catalyst",
@@ -9853,6 +9897,17 @@
       "tier": "Regular"
     },
     {
+      "category": "UniqueArmours",
+      "name": "Pledge of Absolution",
+      "baseType": "Burnished Gauntlets",
+      "detailsId": "pledge-of-absolution-burnished-gauntlets",
+      "divineValue": 0.00954,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 871,
+      "tier": "Regular"
+    },
+    {
       "category": "Breach",
       "name": "Carapace Catalyst",
       "baseType": "Carapace Catalyst",
@@ -9908,28 +9963,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Darkray Vectors",
-      "baseType": "Braced Sabatons",
-      "detailsId": "darkray-vectors-braced-sabatons",
-      "divineValue": 0.00928,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1465,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Deathblow",
-      "baseType": "Doubled Gauntlets",
-      "detailsId": "deathblow-doubled-gauntlets",
-      "divineValue": 0.00928,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2976,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Elevore",
       "baseType": "Hunter Hood",
       "detailsId": "elevore-hunter-hood",
@@ -9941,17 +9974,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Myris Uxor",
-      "baseType": "Covert Hood",
-      "detailsId": "myris-uxor-covert-hood",
-      "divineValue": 0.00928,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2143,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Scold's Bridle",
       "baseType": "Jade Tiara",
       "detailsId": "scolds-bridle-jade-tiara",
@@ -9959,28 +9981,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2936,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Silks of Veneration",
-      "baseType": "Arcane Raiment",
-      "detailsId": "silks-of-veneration-arcane-raiment",
-      "divineValue": 0.00928,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1981,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Sorrowshroud",
-      "baseType": "Ascetic Garb",
-      "detailsId": "sorrowshroud-ascetic-garb",
-      "divineValue": 0.00928,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3959,
       "tier": "Regular"
     },
     {
@@ -10091,6 +10091,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Currency",
+      "name": "Gemcutter's Prism",
+      "baseType": "Gemcutter's Prism",
+      "detailsId": "gemcutters-prism",
+      "divineValue": 0.008234,
+      "tier": "Regular"
+    },
+    {
       "category": "Delirium",
       "name": "Diluted Liquid Greed",
       "baseType": "Diluted Liquid Greed",
@@ -10163,14 +10171,6 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Gemcutter's Prism",
-      "baseType": "Gemcutter's Prism",
-      "detailsId": "gemcutters-prism",
-      "divineValue": 0.007916,
-      "tier": "Regular"
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Tawhoa's Tending",
       "baseType": "Tawhoa's Tending",
@@ -10200,6 +10200,14 @@
       "baseType": "Greater Essence of Insulation",
       "detailsId": "greater-essence-of-insulation",
       "divineValue": 0.007305,
+      "tier": "Regular"
+    },
+    {
+      "category": "Currency",
+      "name": "Greater Regal Orb",
+      "baseType": "Greater Regal Orb",
+      "detailsId": "greater-regal-orb",
+      "divineValue": 0.007265,
       "tier": "Regular"
     },
     {
@@ -10235,11 +10243,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Forgemarks",
-      "name": "Sanguar Thread",
-      "baseType": "Sanguar Thread",
-      "detailsId": "sanguar-thread",
-      "divineValue": 0.006997,
+      "category": "Currency",
+      "name": "Glassblower's Bauble",
+      "baseType": "Glassblower's Bauble",
+      "detailsId": "glassblowers-bauble",
+      "divineValue": 0.00708,
       "tier": "Regular"
     },
     {
@@ -10251,19 +10259,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Greater Regal Orb",
-      "baseType": "Greater Regal Orb",
-      "detailsId": "greater-regal-orb",
-      "divineValue": 0.006936,
-      "tier": "Regular"
-    },
-    {
-      "category": "Currency",
-      "name": "Armourer's Scrap",
-      "baseType": "Armourer's Scrap",
-      "detailsId": "armourers-scrap",
-      "divineValue": 0.006887,
+      "category": "Forgemarks",
+      "name": "Sanguar Thread",
+      "baseType": "Sanguar Thread",
+      "detailsId": "sanguar-thread",
+      "divineValue": 0.006912,
       "tier": "Regular"
     },
     {
@@ -10275,19 +10275,19 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Glassblower's Bauble",
-      "baseType": "Glassblower's Bauble",
-      "detailsId": "glassblowers-bauble",
-      "divineValue": 0.006814,
-      "tier": "Regular"
-    },
-    {
       "category": "Runes",
       "name": "Thane Leld's Rune of Spring",
       "baseType": "Thane Leld's Rune of Spring",
       "detailsId": "thane-lelds-rune-of-spring",
       "divineValue": 0.006753,
+      "tier": "Regular"
+    },
+    {
+      "category": "Currency",
+      "name": "Armourer's Scrap",
+      "baseType": "Armourer's Scrap",
+      "detailsId": "armourers-scrap",
+      "divineValue": 0.006752,
       "tier": "Regular"
     },
     {
@@ -10475,6 +10475,39 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 497,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Darkray Vectors",
+      "baseType": "Braced Sabatons",
+      "detailsId": "darkray-vectors-braced-sabatons",
+      "divineValue": 0.00658,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1562,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Sorrowshroud",
+      "baseType": "Ascetic Garb",
+      "detailsId": "sorrowshroud-ascetic-garb",
+      "divineValue": 0.00658,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4167,
+      "tier": "Regular"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Auspex",
+      "baseType": "Exquisite Vest",
+      "detailsId": "the-auspex-exquisite-vest",
+      "divineValue": 0.00658,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1357,
       "tier": "Regular"
     },
     {
@@ -10684,17 +10717,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Pledge of Absolution",
-      "baseType": "Burnished Gauntlets",
-      "detailsId": "pledge-of-absolution-burnished-gauntlets",
-      "divineValue": 0.00618,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 799,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Powertread",
       "baseType": "Hunting Shoes",
       "detailsId": "powertread-hunting-shoes",
@@ -10702,28 +10724,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2358,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Auspex",
-      "baseType": "Exquisite Vest",
-      "detailsId": "the-auspex-exquisite-vest",
-      "divineValue": 0.00618,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1293,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Celestial Brace",
-      "baseType": "Destroyer Mitts",
-      "detailsId": "the-celestial-brace-destroyer-mitts",
-      "divineValue": 0.00618,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 779,
       "tier": "Regular"
     },
     {
@@ -10832,6 +10832,22 @@
       "tier": "Regular"
     },
     {
+      "category": "Currency",
+      "name": "Greater Jeweller's Orb",
+      "baseType": "Greater Jeweller's Orb",
+      "detailsId": "greater-jewellers-orb",
+      "divineValue": 0.005295,
+      "tier": "Regular"
+    },
+    {
+      "category": "Currency",
+      "name": "Blacksmith's Whetstone",
+      "baseType": "Blacksmith's Whetstone",
+      "detailsId": "blacksmiths-whetstone",
+      "divineValue": 0.005291,
+      "tier": "Regular"
+    },
+    {
       "category": "Essences",
       "name": "Lesser Essence of Seeking",
       "baseType": "Lesser Essence of Seeking",
@@ -10864,14 +10880,6 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Blacksmith's Whetstone",
-      "baseType": "Blacksmith's Whetstone",
-      "detailsId": "blacksmiths-whetstone",
-      "divineValue": 0.004996,
-      "tier": "Regular"
-    },
-    {
       "category": "Runes",
       "name": "Ancient Rune of the Titan",
       "baseType": "Ancient Rune of the Titan",
@@ -10888,6 +10896,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Currency",
+      "name": "Vaal Siphoner",
+      "baseType": "Vaal Siphoner",
+      "detailsId": "vaal-siphoner",
+      "divineValue": 0.00485,
+      "tier": "Regular"
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 3)",
       "baseType": "Uncut Skill Gem (Level 3)",
@@ -10896,19 +10912,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Currency",
-      "name": "Greater Jeweller's Orb",
-      "baseType": "Greater Jeweller's Orb",
-      "detailsId": "greater-jewellers-orb",
-      "divineValue": 0.004829,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Venerable Starlit Ore",
-      "baseType": "Venerable Starlit Ore",
-      "detailsId": "venerable-starlit-ore",
-      "divineValue": 0.004686,
+      "category": "UncutGems",
+      "name": "Uncut Skill Gem (Level 9)",
+      "baseType": "Uncut Skill Gem (Level 9)",
+      "detailsId": "uncut-skill-gem-level-9",
+      "divineValue": 0.004478,
       "tier": "Regular"
     },
     {
@@ -10916,15 +10924,7 @@
       "name": "Chance Shard",
       "baseType": "Chance Shard",
       "detailsId": "chance-shard",
-      "divineValue": 0.004507,
-      "tier": "Regular"
-    },
-    {
-      "category": "UncutGems",
-      "name": "Uncut Skill Gem (Level 9)",
-      "baseType": "Uncut Skill Gem (Level 9)",
-      "detailsId": "uncut-skill-gem-level-9",
-      "divineValue": 0.004478,
+      "divineValue": 0.004431,
       "tier": "Regular"
     },
     {
@@ -10940,7 +10940,7 @@
       "name": "Arcanist's Etcher",
       "baseType": "Arcanist's Etcher",
       "detailsId": "arcanists-etcher",
-      "divineValue": 0.004348,
+      "divineValue": 0.004299,
       "tier": "Regular"
     },
     {
@@ -10968,6 +10968,14 @@
       "tier": "Regular"
     },
     {
+      "category": "Forgemarks",
+      "name": "Crimson Iron",
+      "baseType": "Crimson Iron",
+      "detailsId": "crimson-iron",
+      "divineValue": 0.004135,
+      "tier": "Regular"
+    },
+    {
       "category": "Essences",
       "name": "Perfect Essence of Ruin",
       "baseType": "Perfect Essence of Ruin",
@@ -10976,27 +10984,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Forgemarks",
-      "name": "Crimson Iron",
-      "baseType": "Crimson Iron",
-      "detailsId": "crimson-iron",
-      "divineValue": 0.004038,
-      "tier": "Regular"
-    },
-    {
-      "category": "Verisium",
-      "name": "Exceptional Verisium",
-      "baseType": "Exceptional Verisium",
-      "detailsId": "exceptional-verisium",
-      "divineValue": 0.004035,
-      "tier": "Regular"
-    },
-    {
       "category": "Currency",
       "name": "Transmutation Shard",
       "baseType": "Transmutation Shard",
       "detailsId": "transmutation-shard",
-      "divineValue": 0.004023,
+      "divineValue": 0.004017,
       "tier": "Regular"
     },
     {
@@ -11017,17 +11009,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Carrion Call",
-      "baseType": "Engraved Focus",
-      "detailsId": "carrion-call-engraved-focus",
-      "divineValue": 0.00381,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5463,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Spinehail",
       "baseType": "Penetrating Quiver",
       "detailsId": "spinehail-penetrating-quiver",
@@ -11035,17 +11016,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1970,
-      "tier": "Regular"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Visage of Ayah",
-      "baseType": "Beaded Circlet",
-      "detailsId": "visage-of-ayah-beaded-circlet",
-      "divineValue": 0.00381,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4852,
       "tier": "Regular"
     },
     {
@@ -11084,11 +11054,27 @@
       "tier": "Regular"
     },
     {
+      "category": "Verisium",
+      "name": "Exceptional Verisium",
+      "baseType": "Exceptional Verisium",
+      "detailsId": "exceptional-verisium",
+      "divineValue": 0.003687,
+      "tier": "Regular"
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Arjun's Medal",
       "baseType": "Arjun's Medal",
       "detailsId": "arjuns-medal",
       "divineValue": 0.003657,
+      "tier": "Regular"
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Scarlet Hide",
+      "baseType": "Scarlet Hide",
+      "detailsId": "scarlet-hide",
+      "divineValue": 0.003633,
       "tier": "Regular"
     },
     {
@@ -11156,19 +11142,11 @@
       "tier": "Regular"
     },
     {
-      "category": "Forgemarks",
-      "name": "Scarlet Hide",
-      "baseType": "Scarlet Hide",
-      "detailsId": "scarlet-hide",
-      "divineValue": 0.003385,
-      "tier": "Regular"
-    },
-    {
       "category": "Currency",
       "name": "Orb of Alchemy",
       "baseType": "Orb of Alchemy",
       "detailsId": "orb-of-alchemy",
-      "divineValue": 0.003342,
+      "divineValue": 0.003397,
       "tier": "Regular"
     },
     {
@@ -11444,6 +11422,22 @@
       "tier": "Regular"
     },
     {
+      "category": "Currency",
+      "name": "Exalted Orb",
+      "baseType": "Exalted Orb",
+      "detailsId": "exalted-orb",
+      "divineValue": 0.003302,
+      "tier": "Low"
+    },
+    {
+      "category": "Verisium",
+      "name": "Venerable Starlit Ore",
+      "baseType": "Venerable Starlit Ore",
+      "detailsId": "venerable-starlit-ore",
+      "divineValue": 0.003302,
+      "tier": "Low"
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Beacon of Azis",
       "baseType": "Solar Amulet",
@@ -11452,7 +11446,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7459,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11463,7 +11457,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3761,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11474,7 +11468,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8585,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11485,7 +11479,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2534,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11496,7 +11490,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11507,7 +11501,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5727,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11518,7 +11512,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3690,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11529,7 +11523,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8815,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11540,7 +11534,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1096,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11551,7 +11545,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9598,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11562,7 +11556,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5873,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11573,7 +11567,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9017,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11584,7 +11578,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11595,7 +11589,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4527,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11606,7 +11600,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5335,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11617,7 +11611,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2147,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11628,7 +11622,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11639,7 +11633,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11650,7 +11644,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11661,7 +11655,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7676,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11672,7 +11666,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1374,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11683,7 +11677,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11694,7 +11688,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2384,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11705,7 +11699,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3342,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11716,7 +11710,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5242,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11727,7 +11721,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1383,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11738,7 +11732,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 878,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11749,7 +11743,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5927,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11760,7 +11754,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4594,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueAccessories",
@@ -11771,7 +11765,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2404,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueCharms",
@@ -11782,7 +11776,7 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6610,
-      "tier": "Regular"
+      "tier": "Low"
     },
     {
       "category": "UniqueFlasks",
@@ -11793,14 +11787,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6123,
-      "tier": "Regular"
-    },
-    {
-      "category": "Currency",
-      "name": "Exalted Orb",
-      "baseType": "Exalted Orb",
-      "detailsId": "exalted-orb",
-      "divineValue": 0.00329,
       "tier": "Low"
     },
     {
@@ -11812,6 +11798,28 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3417,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Dreadfist",
+      "baseType": "Bolstered Mitts",
+      "detailsId": "dreadfist-bolstered-mitts",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4923,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Duskblight",
+      "baseType": "Bold Sabatons",
+      "detailsId": "duskblight-bold-sabatons",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000,
       "tier": "Low"
     },
     {
@@ -11834,6 +11842,94 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2714,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Mask of the Sanguimancer",
+      "baseType": "Face Mask",
+      "detailsId": "mask-of-the-sanguimancer-face-mask",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1780,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Mask of the Stitched Demon",
+      "baseType": "Feathered Tiara",
+      "detailsId": "mask-of-the-stitched-demon-feathered-tiara",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1001,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Nightwalker",
+      "baseType": "Frayed Shoes",
+      "detailsId": "nightwalker-frayed-shoes",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Saffell's Frame",
+      "baseType": "Emblem Crest Shield",
+      "detailsId": "saffells-frame-emblem-crest-shield",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1023,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Black Insignia",
+      "baseType": "Corsair Cap",
+      "detailsId": "the-black-insignia-corsair-cap",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1273,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Leviathan",
+      "baseType": "Chieftain Cuirass",
+      "detailsId": "the-leviathan-chieftain-cuirass",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2045,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Mutable Star",
+      "baseType": "Cleric Vestments",
+      "detailsId": "the-mutable-star-cleric-vestments",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3054,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Visage of Ayah",
+      "baseType": "Beaded Circlet",
+      "detailsId": "visage-of-ayah-beaded-circlet",
+      "divineValue": 0.00329,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5469,
       "tier": "Low"
     },
     {
@@ -12302,6 +12398,14 @@
       "tier": "Low"
     },
     {
+      "category": "Currency",
+      "name": "Artificer's Orb",
+      "baseType": "Artificer's Orb",
+      "detailsId": "artificers-orb",
+      "divineValue": 0.003101,
+      "tier": "Low"
+    },
+    {
       "category": "UniqueArmours",
       "name": "Ashrend",
       "baseType": "Pathfinder Coat",
@@ -12365,28 +12469,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1791,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dreadfist",
-      "baseType": "Bolstered Mitts",
-      "detailsId": "dreadfist-bolstered-mitts",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4686,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Duskblight",
-      "baseType": "Bold Sabatons",
-      "detailsId": "duskblight-bold-sabatons",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000,
       "tier": "Low"
     },
     {
@@ -12457,28 +12539,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Mask of the Sanguimancer",
-      "baseType": "Face Mask",
-      "detailsId": "mask-of-the-sanguimancer-face-mask",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1717,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Mask of the Stitched Demon",
-      "baseType": "Feathered Tiara",
-      "detailsId": "mask-of-the-stitched-demon-feathered-tiara",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 990,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Nightscale",
       "baseType": "Pauascale Gloves",
       "detailsId": "nightscale-pauascale-gloves",
@@ -12486,17 +12546,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7605,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Nightwalker",
-      "baseType": "Frayed Shoes",
-      "detailsId": "nightwalker-frayed-shoes",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000,
       "tier": "Low"
     },
     {
@@ -12512,17 +12561,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Saffell's Frame",
-      "baseType": "Emblem Crest Shield",
-      "detailsId": "saffells-frame-emblem-crest-shield",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1101,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Sierran Inheritance",
       "baseType": "Marabout Garb",
       "detailsId": "sierran-inheritance-marabout-garb",
@@ -12530,39 +12568,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1088,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Black Insignia",
-      "baseType": "Corsair Cap",
-      "detailsId": "the-black-insignia-corsair-cap",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1240,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Leviathan",
-      "baseType": "Chieftain Cuirass",
-      "detailsId": "the-leviathan-chieftain-cuirass",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1963,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Mutable Star",
-      "baseType": "Cleric Vestments",
-      "detailsId": "the-mutable-star-cleric-vestments",
-      "divineValue": 0.00309,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3064,
       "tier": "Low"
     },
     {
@@ -12609,14 +12614,6 @@
       "tier": "Low"
     },
     {
-      "category": "Currency",
-      "name": "Artificer's Orb",
-      "baseType": "Artificer's Orb",
-      "detailsId": "artificers-orb",
-      "divineValue": 0.003015,
-      "tier": "Low"
-    },
-    {
       "category": "Runes",
       "name": "Rune of Confrontation",
       "baseType": "Rune of Confrontation",
@@ -12638,28 +12635,6 @@
       "baseType": "Lesser Inspiration Rune",
       "detailsId": "lesser-inspiration-rune",
       "divineValue": 0.002911,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Bitterbloom",
-      "baseType": "Feathered Robe",
-      "detailsId": "bitterbloom-feathered-robe",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4290,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Blackgleam",
-      "baseType": "Fire Quiver",
-      "detailsId": "blackgleam-fire-quiver",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5088,
       "tier": "Low"
     },
     {
@@ -12719,17 +12694,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Coat of Red",
-      "baseType": "Chain Mail",
-      "detailsId": "coat-of-red-chain-mail",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6086,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Corpsewade",
       "baseType": "Iron Greaves",
       "detailsId": "corpsewade-iron-greaves",
@@ -12741,17 +12705,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Crown of the Pale King",
-      "baseType": "Cultist Crown",
-      "detailsId": "crown-of-the-pale-king-cultist-crown",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3610,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Daresso's Defiance",
       "baseType": "Gladiator Armour",
       "detailsId": "daressos-defiance-gladiator-armour",
@@ -12759,17 +12712,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9576,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Deidbell",
-      "baseType": "Elite Greathelm",
-      "detailsId": "deidbell-elite-greathelm",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3979,
       "tier": "Low"
     },
     {
@@ -12807,61 +12749,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Feathered Fortress",
-      "baseType": "Crescent Targe",
-      "detailsId": "feathered-fortress-crescent-targe",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4756,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Gamblesprint",
-      "baseType": "Embossed Boots",
-      "detailsId": "gamblesprint-embossed-boots",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4123,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Gloamgown",
-      "baseType": "Elementalist Robe",
-      "detailsId": "gloamgown-elementalist-robe",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4779,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Grip of Winter",
-      "baseType": "Firm Bracers",
-      "detailsId": "grip-of-winter-firm-bracers",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9031,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Killjoy",
-      "baseType": "Buckled Wraps",
-      "detailsId": "killjoy-buckled-wraps",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1569,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Kitoko's Current",
       "baseType": "Jewelled Gloves",
       "detailsId": "kitokos-current-jewelled-gloves",
@@ -12884,17 +12771,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Pariah's Embrace",
-      "baseType": "Cloaked Mail",
-      "detailsId": "pariahs-embrace-cloaked-mail",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6869,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Prayers for Rain",
       "baseType": "Keth Raiment",
       "detailsId": "prayers-for-rain-keth-raiment",
@@ -12902,28 +12778,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4143,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Rearguard",
-      "baseType": "Blunt Quiver",
-      "detailsId": "rearguard-blunt-quiver",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5006,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Shankgonne",
-      "baseType": "Covered Sabatons",
-      "detailsId": "shankgonne-covered-sabatons",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4382,
       "tier": "Low"
     },
     {
@@ -12950,17 +12804,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "The Biting Gale",
-      "baseType": "Full Plate",
-      "detailsId": "the-biting-gale-full-plate",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4928,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Black Doubt",
       "baseType": "Hexer's Robe",
       "detailsId": "the-black-doubt-hexers-robe",
@@ -12972,17 +12815,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "The Eternal Spark",
-      "baseType": "Crystal Focus",
-      "detailsId": "the-eternal-spark-crystal-focus",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3169,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Hollow Mask",
       "baseType": "Hewn Mask",
       "detailsId": "the-hollow-mask-hewn-mask",
@@ -12990,17 +12822,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3198,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Infinite Pursuit",
-      "baseType": "Bronze Greaves",
-      "detailsId": "the-infinite-pursuit-bronze-greaves",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5213,
       "tier": "Low"
     },
     {
@@ -13023,17 +12844,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4642,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Smiling Knight",
-      "baseType": "Cowled Helm",
-      "detailsId": "the-smiling-knight-cowled-helm",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4092,
       "tier": "Low"
     },
     {
@@ -13081,17 +12891,6 @@
       "tier": "Low"
     },
     {
-      "category": "UniqueArmours",
-      "name": "Window to Paradise",
-      "baseType": "Barricade Tower Shield",
-      "detailsId": "window-to-paradise-barricade-tower-shield",
-      "divineValue": 0.0029,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3290,
-      "tier": "Low"
-    },
-    {
       "category": "Essences",
       "name": "Perfect Essence of Thawing",
       "baseType": "Perfect Essence of Thawing",
@@ -13129,6 +12928,14 @@
       "baseType": "Lesser Essence of Enhancement",
       "detailsId": "lesser-essence-of-enhancement",
       "divineValue": 0.0027,
+      "tier": "Low"
+    },
+    {
+      "category": "Currency",
+      "name": "Vaal Arcanist's Infuser",
+      "baseType": "Vaal Arcanist's Infuser",
+      "detailsId": "vaal-arcanists-infuser",
+      "divineValue": 0.002698,
       "tier": "Low"
     },
     {
@@ -13945,6 +13752,14 @@
       "tier": "Low"
     },
     {
+      "category": "Currency",
+      "name": "Regal Orb",
+      "baseType": "Regal Orb",
+      "detailsId": "regal-orb",
+      "divineValue": 0.002483,
+      "tier": "Low"
+    },
+    {
       "category": "UniqueArmours",
       "name": "Rondel de Ezo",
       "baseType": "Plated Buckler",
@@ -13964,11 +13779,179 @@
       "tier": "Low"
     },
     {
-      "category": "Currency",
-      "name": "Regal Orb",
-      "baseType": "Regal Orb",
-      "detailsId": "regal-orb",
-      "divineValue": 0.002444,
+      "category": "UniqueArmours",
+      "name": "Alkem Eira",
+      "baseType": "Blazon Crest Shield",
+      "detailsId": "alkem-eira-blazon-crest-shield",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3408,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Bitterbloom",
+      "baseType": "Feathered Robe",
+      "detailsId": "bitterbloom-feathered-robe",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4593,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Blackgleam",
+      "baseType": "Fire Quiver",
+      "detailsId": "blackgleam-fire-quiver",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5301,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Carrion Call",
+      "baseType": "Engraved Focus",
+      "detailsId": "carrion-call-engraved-focus",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5576,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Coat of Red",
+      "baseType": "Chain Mail",
+      "detailsId": "coat-of-red-chain-mail",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6431,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of the Pale King",
+      "baseType": "Cultist Crown",
+      "detailsId": "crown-of-the-pale-king-cultist-crown",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3798,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Deidbell",
+      "baseType": "Elite Greathelm",
+      "detailsId": "deidbell-elite-greathelm",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4237,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Doomgate",
+      "baseType": "Braced Tower Shield",
+      "detailsId": "doomgate-braced-tower-shield",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5867,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Feathered Fortress",
+      "baseType": "Crescent Targe",
+      "detailsId": "feathered-fortress-crescent-targe",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5056,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Gamblesprint",
+      "baseType": "Embossed Boots",
+      "detailsId": "gamblesprint-embossed-boots",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4341,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Gloamgown",
+      "baseType": "Elementalist Robe",
+      "detailsId": "gloamgown-elementalist-robe",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4943,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Grip of Winter",
+      "baseType": "Firm Bracers",
+      "detailsId": "grip-of-winter-firm-bracers",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9376,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Killjoy",
+      "baseType": "Buckled Wraps",
+      "detailsId": "killjoy-buckled-wraps",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1678,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Necromantle",
+      "baseType": "Bone Raiment",
+      "detailsId": "necromantle-bone-raiment",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Pariah's Embrace",
+      "baseType": "Cloaked Mail",
+      "detailsId": "pariahs-embrace-cloaked-mail",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7162,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Rearguard",
+      "baseType": "Blunt Quiver",
+      "detailsId": "rearguard-blunt-quiver",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5334,
       "tier": "Low"
     },
     {
@@ -13980,6 +13963,80 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3279,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Shankgonne",
+      "baseType": "Covered Sabatons",
+      "detailsId": "shankgonne-covered-sabatons",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4680,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Biting Gale",
+      "baseType": "Full Plate",
+      "detailsId": "the-biting-gale-full-plate",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5081,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Eternal Spark",
+      "baseType": "Crystal Focus",
+      "detailsId": "the-eternal-spark-crystal-focus",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3359,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Infinite Pursuit",
+      "baseType": "Bronze Greaves",
+      "detailsId": "the-infinite-pursuit-bronze-greaves",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5459,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Smiling Knight",
+      "baseType": "Cowled Helm",
+      "detailsId": "the-smiling-knight-cowled-helm",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4253,
+      "tier": "Low"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Window to Paradise",
+      "baseType": "Barricade Tower Shield",
+      "detailsId": "window-to-paradise-barricade-tower-shield",
+      "divineValue": 0.00244,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3446,
+      "tier": "Low"
+    },
+    {
+      "category": "Verisium",
+      "name": "Vorana's Crest of the Scythe",
+      "baseType": "Vorana's Crest of the Scythe",
+      "detailsId": "voranas-crest-of-the-scythe",
+      "divineValue": 0.002419,
       "tier": "Low"
     },
     {
@@ -14021,6 +14078,22 @@
       "tier": "Low"
     },
     {
+      "category": "Currency",
+      "name": "Greater Orb of Transmutation",
+      "baseType": "Greater Orb of Transmutation",
+      "detailsId": "greater-orb-of-transmutation",
+      "divineValue": 0.00236,
+      "tier": "Low"
+    },
+    {
+      "category": "Currency",
+      "name": "Artificer's Shard",
+      "baseType": "Artificer's Shard",
+      "detailsId": "artificers-shard",
+      "divineValue": 0.002339,
+      "tier": "Low"
+    },
+    {
       "category": "Runes",
       "name": "Lesser Mind Rune",
       "baseType": "Lesser Mind Rune",
@@ -14034,22 +14107,6 @@
       "baseType": "Omen of Gambling",
       "detailsId": "omen-of-gambling",
       "divineValue": 0.002278,
-      "tier": "Low"
-    },
-    {
-      "category": "Currency",
-      "name": "Artificer's Shard",
-      "baseType": "Artificer's Shard",
-      "detailsId": "artificers-shard",
-      "divineValue": 0.002222,
-      "tier": "Low"
-    },
-    {
-      "category": "Currency",
-      "name": "Greater Orb of Transmutation",
-      "baseType": "Greater Orb of Transmutation",
-      "detailsId": "greater-orb-of-transmutation",
-      "divineValue": 0.002144,
       "tier": "Low"
     },
     {
@@ -14125,14 +14182,6 @@
       "tier": "Low"
     },
     {
-      "category": "Verisium",
-      "name": "Vorana's Crest of the Scythe",
-      "baseType": "Vorana's Crest of the Scythe",
-      "detailsId": "voranas-crest-of-the-scythe",
-      "divineValue": 0.001876,
-      "tier": "Low"
-    },
-    {
       "category": "Essences",
       "name": "Greater Essence of Ice",
       "baseType": "Greater Essence of Ice",
@@ -14145,7 +14194,7 @@
       "name": "Greater Orb of Augmentation",
       "baseType": "Greater Orb of Augmentation",
       "detailsId": "greater-orb-of-augmentation",
-      "divineValue": 0.00179,
+      "divineValue": 0.001837,
       "tier": "Low"
     },
     {
@@ -14170,28 +14219,6 @@
       "baseType": "Uncut Skill Gem (Level 14)",
       "detailsId": "uncut-skill-gem-level-14",
       "divineValue": 0.001691,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Alkem Eira",
-      "baseType": "Blazon Crest Shield",
-      "detailsId": "alkem-eira-blazon-crest-shield",
-      "divineValue": 0.00164,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3305,
-      "tier": "Low"
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Doomgate",
-      "baseType": "Braced Tower Shield",
-      "detailsId": "doomgate-braced-tower-shield",
-      "divineValue": 0.00164,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5561,
       "tier": "Low"
     },
     {
@@ -14254,14 +14281,6 @@
       "tier": "Low"
     },
     {
-      "category": "Currency",
-      "name": "Vaal Arcanist's Infuser",
-      "baseType": "Vaal Arcanist's Infuser",
-      "detailsId": "vaal-arcanists-infuser",
-      "divineValue": 0.0009433,
-      "tier": "Low"
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Support Gem (Level 1)",
       "baseType": "Uncut Support Gem (Level 1)",
@@ -14286,14 +14305,11 @@
       "tier": "Low"
     },
     {
-      "category": "UniqueArmours",
-      "name": "Necromantle",
-      "baseType": "Bone Raiment",
-      "detailsId": "necromantle-bone-raiment",
-      "divineValue": 0.00082,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9464,
+      "category": "Verisium",
+      "name": "Medved's Crest of the Circle",
+      "baseType": "Medved's Crest of the Circle",
+      "detailsId": "medveds-crest-of-the-circle",
+      "divineValue": 0.0008506,
       "tier": "Low"
     },
     {
@@ -14309,15 +14325,7 @@
       "name": "Orb of Augmentation",
       "baseType": "Orb of Augmentation",
       "detailsId": "orb-of-augmentation",
-      "divineValue": 0.000751,
-      "tier": "Low"
-    },
-    {
-      "category": "Verisium",
-      "name": "Medved's Crest of the Circle",
-      "baseType": "Medved's Crest of the Circle",
-      "detailsId": "medveds-crest-of-the-circle",
-      "divineValue": 0.0007355,
+      "divineValue": 0.0007348,
       "tier": "Low"
     },
     {
@@ -14330,18 +14338,10 @@
     },
     {
       "category": "Currency",
-      "name": "Vaal Siphoner",
-      "baseType": "Vaal Siphoner",
-      "detailsId": "vaal-siphoner",
-      "divineValue": 0.0006715,
-      "tier": "Low"
-    },
-    {
-      "category": "Currency",
       "name": "Orb of Transmutation",
       "baseType": "Orb of Transmutation",
       "detailsId": "orb-of-transmutation",
-      "divineValue": 0.0006639,
+      "divineValue": 0.0006684,
       "tier": "Low"
     },
     {
@@ -14349,7 +14349,7 @@
       "name": "Regal Shard",
       "baseType": "Regal Shard",
       "detailsId": "regal-shard",
-      "divineValue": 0.0004487,
+      "divineValue": 0.0004718,
       "tier": "Low"
     },
     {
@@ -14357,7 +14357,7 @@
       "name": "Lesser Jeweller's Orb",
       "baseType": "Lesser Jeweller's Orb",
       "detailsId": "lesser-jewellers-orb",
-      "divineValue": 0.0002315,
+      "divineValue": 0.0002239,
       "tier": "Low"
     },
     {
@@ -14365,7 +14365,7 @@
       "name": "Verisium",
       "baseType": "Verisium",
       "detailsId": "verisium",
-      "divineValue": 7.399e-05,
+      "divineValue": 7.435e-05,
       "tier": "Low"
     },
     {
@@ -14373,13 +14373,13 @@
       "name": "Scroll of Wisdom",
       "baseType": "Scroll of Wisdom",
       "detailsId": "scroll-of-wisdom",
-      "divineValue": 2.921e-05,
+      "divineValue": 2.902e-05,
       "tier": "Low"
     }
   ],
   "etags": {
     "UniqueWeapons": "W/96eab7135e3b39508228568a4094c118",
-    "UniqueArmours": "W/a0eda7d8c05fc07ae9b4b6d5441d5ed9",
+    "UniqueArmours": "W/9982214bd49433b46bde30c9bd1134a1",
     "UniqueAccessories": "W/a7a3fddd57551fb386b76af3d25e8f2a",
     "UniqueFlasks": "W/8a147286679939c185d8899eac43f414",
     "UniqueCharms": "W/67db207d7ec949fa89b1550daf6c9a66",
@@ -14387,8 +14387,8 @@
     "UniqueSanctumRelics": "W/5f0bb34d579227fa070a16a282193abc",
     "UniqueTablets": "W/1659894f00028f297066d691d9307c42",
     "PrecursorTablets": "W/ef6e6fb20c7187c4732fb8a35a5d4ba1",
-    "Currency": "W/ff9957255c1b5c5e0bfa80cb01824793",
-    "Fragments": "W/2d2901766a362584e91225dba14bc6be",
+    "Currency": "W/84abf8b82c1e28a6c9b58844745dbaad",
+    "Fragments": "W/a1c64e9f28a9b45bd8e59b3919db4036",
     "Abyss": "W/05993350b3a51661b3bccfb7edc77114",
     "UncutGems": "W/654177159066fa6bb4498b693d5dd807",
     "LineageSupportGems": "W/bea3540ebbca93452471182fb09c3f49",
@@ -14400,7 +14400,7 @@
     "Expedition": "W/9e82e9a2954624e166ac3ad32b899eb5",
     "Delirium": "W/aad14b2ef14773221e65cdcab6b4c95d",
     "Breach": "W/0994f36bffbe24012eb796aac371a92d",
-    "Verisium": "W/db2dc8744d1f41259a24b09f2e568d02",
-    "Forgemarks": "W/be0dd071d818b36e216981c2a09ec57c"
+    "Verisium": "W/d594cc33789b46409d9075f9b1508daa",
+    "Forgemarks": "W/4c533b4168d4d23842f703ab32ee81c4"
   }
 }
