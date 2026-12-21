@@ -59,7 +59,7 @@ internal sealed class MaxrollBuildConverter(JsonNode metadata, JsonNode tree, Js
             Id = id,
             Name = name,
             ClassName = Text(character?["name"]),
-            Ascendancy = Text(character?["ascendancies"]?[ascendancy ?? string.Empty]?["name"]),
+            Ascendancy = ResolveAscendancyName(ascendancy, Text(character?["ascendancies"]?[ascendancy ?? string.Empty]?["name"])),
         };
         var native = new OfficialBuild
         {
@@ -89,9 +89,28 @@ internal sealed class MaxrollBuildConverter(JsonNode metadata, JsonNode tree, Js
         if (native.Passives.Count + native.Skills.Count + native.InventorySlots.Count > 0)
         {
             variant.NativeBuild = JsonSerializer.SerializeToNode(native).AsObject();
+            RemoveLevelIntervals(variant.NativeBuild);
         }
 
         return variant;
+    }
+
+    internal static string ResolveAscendancyName(string id, string name)
+    {
+        if (!string.IsNullOrWhiteSpace(name) && !name.StartsWith("[DNT-UNUSED]", StringComparison.OrdinalIgnoreCase))
+        {
+            return name;
+        }
+
+        // Maxroll's raw 1.0 data still contains placeholder names for these official ascendancies.
+        return id switch
+        {
+            "Shadow1" => "Assassin",
+            "Shadow2" => "Infiltrator",
+            "Duelist1" => "Master at Arms",
+            "Duelist2" => "Knight",
+            _ => null,
+        };
     }
 
     private List<OfficialBuildPassive> ConvertPassives(Stage stage, ImportedGuideVariant variant, bool finalStage)
@@ -318,6 +337,20 @@ internal sealed class MaxrollBuildConverter(JsonNode metadata, JsonNode tree, Js
         var ordered = values.Where(value => value != null).GroupBy(value => Math.Clamp(Number(value["buildMetadata"]?["minLevel"]), 0, 100))
             .OrderBy(group => group.Key).Select(group => (Start: group.Key, Data: group.Last())).ToArray();
         return ordered.Select((entry, index) => new Stage(entry.Data, entry.Start, index + 1 < ordered.Length ? ordered[index + 1].Start - 1 : 100)).ToList();
+    }
+
+    internal static void RemoveLevelIntervals(JsonObject build)
+    {
+        if (build == null) return;
+
+        // Temporarily remove Maxroll's level restrictions from explicitly selected variants.
+        // We may restore level intervals once progression within each variant is reliable.
+        var skills = Array(build["skills"]).OfType<JsonObject>();
+        var recommendations = Array(build["passives"]).OfType<JsonObject>()
+            .Concat(skills)
+            .Concat(skills.SelectMany(skill => Array(skill["support_skills"]).OfType<JsonObject>()))
+            .Concat(Array(build["inventory_slots"]).OfType<JsonObject>());
+        foreach (var recommendation in recommendations) recommendation.Remove("level_interval");
     }
 
     private sealed record Stage(JsonNode Data, int Start, int End)

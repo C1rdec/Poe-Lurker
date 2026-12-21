@@ -202,6 +202,14 @@ public class BuildService
                 case "Maxroll" when MaxrollService.IsPlannerId(guide.DocumentId):
                     MaxrollService.ParseUrl(guide.SourceUrl);
                     MaxrollService.ParseUrl(guide.CanonicalUrl);
+                    foreach (var variant in guide.Variants)
+                    {
+                        MaxrollBuildConverter.RemoveLevelIntervals(variant.NativeBuild);
+                        variant.Ascendancy = MaxrollBuildConverter.ResolveAscendancyName(
+                            MaxrollService.Text(variant.NativeBuild?["ascendancy"]), variant.Ascendancy);
+                    }
+                    guide.Ascendancy = MaxrollBuildConverter.ResolveAscendancyName(null, guide.Ascendancy)
+                        ?? guide.Variants.Select(variant => variant.Ascendancy).FirstOrDefault(name => name != null);
                     break;
                 default:
                     return null;

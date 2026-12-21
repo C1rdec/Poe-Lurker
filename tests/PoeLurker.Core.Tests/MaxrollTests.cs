@@ -29,11 +29,12 @@ public class MaxrollTests
             Assert.Equal(GuideUrl + "#skills", build.SourceUrl);
             Assert.Equal("Sorceress", build.Class);
             Assert.Equal("Disciple of Varashta", build.Ascendancy);
-            Assert.Equal(["Campaign", "Maps"], build.SkillTrees.Select(configuration => configuration.Title));
+            Assert.Equal(["Campaign", "Maps", "Endgame"], build.SkillTrees.Select(configuration => configuration.Title));
             Assert.Equal("abc12345:campaign", build.SelectedVariant.Id);
             var native = build.SelectedVariant.NativeBuild;
             Assert.Equal("Sorceress3", native["ascendancy"].GetValue<string>());
             Assert.Equal(["attribute1", "spell_damage1"], native["passives"].AsArray().Select(node => node["id"].GetValue<string>()));
+            AssertNoLevelIntervals(native);
             Assert.Equal(2, native["passives"][1]["weapon_set"].GetValue<int>());
             Assert.Equal(["Int"], build.SelectedVariant.AttributeNodes);
             Assert.Equal("Staves", build.SelectedVariant.Weapons.Single().ItemClassSlug);
@@ -44,16 +45,74 @@ public class MaxrollTests
 
             pathOfBuilding.SelectGuideVariant(build, "abc12345:maps");
             Assert.Equal("Maps", build.SelectedVariant.Name);
+            var mapping = build.SelectedVariant.NativeBuild;
+            Assert.Equal(3, mapping["passives"].AsArray().Count);
+            Assert.Equal(2, mapping["skills"].AsArray().Count);
+            AssertNoLevelIntervals(mapping);
+            pathOfBuilding.SelectGuideVariant(build, "abc12345:endgame");
+            var endgame = build.SelectedVariant.NativeBuild;
+            AssertNoLevelIntervals(endgame);
             var repeated = await service.ImportGuideAsync(PlannerUrl, token);
             Assert.Equal(build.FilePath, repeated.FilePath);
             Assert.Equal(build.SourceUrl, repeated.SourceUrl);
+
+            // Simulate a cache written before Maxroll intervals were removed.
+            var cachedEndgame = repeated.ImportedGuide.Variants.Single(variant => variant.Name == "Endgame").NativeBuild;
+            cachedEndgame["passives"][0]["level_interval"] = new JsonArray(90, 100);
+            cachedEndgame["skills"][0]["level_interval"] = new JsonArray(90, 100);
+            cachedEndgame["skills"][0]["support_skills"][0]["level_interval"] = new JsonArray(90, 100);
+            cachedEndgame["inventory_slots"][0]["level_interval"] = new JsonArray(0, 100);
+            await File.WriteAllTextAsync(repeated.FilePath, JsonSerializer.Serialize(repeated.ImportedGuide), token);
             var restored = Assert.Single(service.Get());
             Assert.Equal("Maxroll", restored.ImportedGuide.Source);
-            Assert.Equal(2, restored.SkillTrees.Count);
+            Assert.Equal(3, restored.SkillTrees.Count);
+            pathOfBuilding.SelectGuideVariant(restored, "abc12345:endgame");
+            AssertNoLevelIntervals(restored.SelectedVariant.NativeBuild);
             using var export = JsonDocument.Parse(PathOfBuildingService.ConvertNativeBuild(restored.SelectedVariant.NativeBuild, "Poe Lurker", false, true, false));
             Assert.True(export.RootElement.TryGetProperty("passives", out _));
             Assert.False(export.RootElement.TryGetProperty("skills", out _));
             Assert.False(export.RootElement.TryGetProperty("inventory_slots", out _));
+        }
+        finally
+        {
+            root.Delete(recursive: true);
+        }
+    }
+
+    private static void AssertNoLevelIntervals(JsonObject build)
+    {
+        Assert.DoesNotContain("\"level_interval\"", build.ToJsonString());
+    }
+
+    [Fact]
+    public async Task ResolvesShadowAscendancyDespiteMaxrollPlaceholderName()
+    {
+        var root = Directory.CreateTempSubdirectory("LurkerMaxrollShadow-");
+        try
+        {
+            using var http = new HttpClient(new PlannerHandler(shadow: true));
+            var pathOfBuilding = new PathOfBuildingService();
+            var service = new BuildService(pathOfBuilding, new MobalyticsService(http), root.FullName,
+                Path.Combine(root.FullName, "pob"), new MaxrollService(http));
+            var token = TestContext.Current.CancellationToken;
+
+            var build = await service.ImportGuideAsync(PlannerUrl, token);
+            Assert.Equal("Shadow", build.Class);
+            Assert.Equal("Assassin", build.Ascendancy);
+            Assert.Equal("Assassin", build.ImportedGuide.Ascendancy);
+            Assert.All(build.ImportedGuide.Variants, variant =>
+            {
+                Assert.Equal("Assassin", variant.Ascendancy);
+                Assert.Equal("Shadow1", variant.NativeBuild["ascendancy"].GetValue<string>());
+                variant.Ascendancy = "[DNT-UNUSED] Ice Fisher";
+            });
+
+            build.ImportedGuide.Ascendancy = "[DNT-UNUSED] Ice Fisher";
+            await File.WriteAllTextAsync(build.FilePath, JsonSerializer.Serialize(build.ImportedGuide), token);
+            var restored = service.Get(build.FilePath);
+            pathOfBuilding.SelectGuideVariant(restored, "abc12345:endgame");
+            Assert.Equal("Assassin", restored.Ascendancy);
+            Assert.Equal("Assassin", restored.ImportedGuide.Ascendancy);
         }
         finally
         {
@@ -68,7 +127,7 @@ public class MaxrollTests
     [InlineData("http://maxroll.gg/poe2/planner/abc12345")]
     public void RejectsUnsupportedUrls(string url) => Assert.Throws<ArgumentException>(() => MaxrollService.ParseUrl(url));
 
-    private sealed class PlannerHandler : HttpMessageHandler
+    private sealed class PlannerHandler(bool shadow = false) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
@@ -85,15 +144,40 @@ public class MaxrollTests
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(payload) });
         }
 
-        private static string Profile()
+        private string Profile()
         {
             var configuration = JsonNode.Parse(Configuration)!;
+            if (shadow)
+            {
+                configuration["class"] = "DexIntFour";
+                configuration["ascendancy"] = "Shadow1";
+            }
+            configuration["buildMetadata"] = new JsonObject { ["minLevel"] = 0 };
+            configuration["passives"]["variants"][0]["buildMetadata"] = new JsonObject { ["minLevel"] = 1 };
+            configuration["skills"]["steps"][0]["buildMetadata"] = new JsonObject { ["minLevel"] = 1 };
             var maps = configuration.DeepClone();
             maps["id"] = "maps";
             maps["name"] = "Maps";
+            maps["buildMetadata"] = new JsonObject { ["minLevel"] = 65 };
+            var trees = maps["passives"]["variants"].AsArray();
+            trees[0]["buildMetadata"] = new JsonObject { ["minLevel"] = 90 };
+            trees.Add(JsonNode.Parse("""{"history":[11],"buildMetadata":{"minLevel":95}}"""));
+            var skillSteps = maps["skills"]["steps"].AsArray();
+            skillSteps[0]["buildMetadata"] = new JsonObject { ["minLevel"] = 90 };
+            skillSteps[0]["skills"][0]["gems"][1]["buildMetadata"] = new JsonObject { ["minLevel"] = 75 };
+            var laterSkills = skillSteps[0].DeepClone();
+            laterSkills["buildMetadata"]["minLevel"] = 95;
+            skillSteps.Add(laterSkills);
+            var endgame = configuration.DeepClone();
+            endgame["id"] = "endgame";
+            endgame["name"] = "Endgame";
+            endgame["buildMetadata"]["minLevel"] = 90;
+            endgame["equipment"]["variants"][0]["buildMetadata"] = new JsonObject { ["minLevel"] = 90 };
+            endgame["passives"]["variants"][0]["buildMetadata"]["minLevel"] = 90;
+            endgame["skills"]["steps"][0]["buildMetadata"]["minLevel"] = 90;
             var data = new JsonObject
             {
-                ["profiles"] = new JsonArray(configuration, maps),
+                ["profiles"] = new JsonArray(configuration, maps, endgame),
                 ["items"] = JsonNode.Parse("""{"1":{"base":"staff","rarity":"rare"},"2":{"base":"boots","rarity":"unique","unique":"FourUniqueBootsDex5"}}"""),
             };
             return JsonSerializer.Serialize(new { id = "abc12345", game = "poe2", name = "Plant Build", date = "2026-12-14 05:26:43", data = data.ToJsonString() });
@@ -106,7 +190,8 @@ public class MaxrollTests
              "passives":{"variants":[{"history":[10,11,{"remove":[11],"add":[{"id":12,"set":2}]}],"attributes":{"10":2}}]}}
             """;
         private const string Metadata = """
-            {"characters":{"IntFourb":{"name":"Sorceress","ascendancies":{"Sorceress3":{"name":"Disciple of Varashta"}}}},
+            {"characters":{"IntFourb":{"name":"Sorceress","ascendancies":{"Sorceress3":{"name":"Disciple of Varashta"}}},
+               "DexIntFour":{"name":"Shadow","ascendancies":{"Shadow1":{"name":"[DNT-UNUSED] Ice Fisher"}}}},
              "items":{"staff":{"name":"Voltaic Staff","item_class":"Staff"},"boots":{"name":"Lizardscale Boots","item_class":"Boots"},
                "SkillGemEntangle":{"name":"Entangle","skill_gem":{"type":0,"requirements":{"int":5}}},
                "SupportGemControlledDestruction":{"name":"Controlled Destruction","skill_gem":{"type":1}}},

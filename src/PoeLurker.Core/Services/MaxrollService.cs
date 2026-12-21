@@ -77,16 +77,14 @@ public class MaxrollService(HttpClient client) : HttpServiceBase(client)
                     trees.Add(version, tree);
                 }
 
-                var character = metadata["characters"]?[Text(configuration["class"]) ?? string.Empty];
-                var ascendancy = Text(configuration["ascendancy"]);
-                guide.ClassName ??= Text(character?["name"]);
-                guide.Ascendancy ??= Text(character?["ascendancies"]?[ascendancy ?? string.Empty]?["name"]);
                 var configurationId = legacy ? plannerId : Text(configuration["id"]);
                 if (string.IsNullOrWhiteSpace(configurationId)) throw new InvalidDataException("Maxroll returned a build without a configuration ID.");
                 var name = Text(configuration["name"]) ?? guide.Name;
                 var converter = new MaxrollBuildConverter(metadata, tree, uniques, data["items"]);
                 foreach (var variant in converter.Convert(configuration, plannerId + ":" + configurationId, name, legacy))
                 {
+                    guide.ClassName ??= variant.ClassName;
+                    guide.Ascendancy ??= variant.Ascendancy;
                     if (variant.NativeBuild != null)
                     {
                         variant.NativeBuild["link"] = guide.CanonicalUrl;
