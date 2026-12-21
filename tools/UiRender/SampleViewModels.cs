@@ -342,14 +342,19 @@ public sealed class PlayerSampleViewModel : PropertyChangedBase
 
     public ObservableCollection<PlayerViewModel.PlayerChoice> Players { get; } =
     [
-        new(Witch),
-        new(new Player { Name = "LurkerRanger", Levels = [78] }),
+        new(Witch, new Build { Ascendancy = "Infernalist", IsPoe2 = true }),
+        new(new Player { Name = "LurkerRanger", Levels = [78] }, new Build { Ascendancy = "Deadeye", IsPoe2 = true }),
         new(new Player { Name = "UndetectedCharacter" }),
+        new(new Player { Name = "LurkerWarrior", Levels = [45] }),
+        new(new Player { Name = "LurkerMonk", Levels = [16] }),
     ];
 
     public Player SelectedPlayer { get; set; } = Witch;
 
     public bool SelectionVisible { get; set; }
+
+    public bool HasMorePlayers => true;
+    public void LoadMore() { }
 }
 
 public sealed class LifeBulbSampleViewModel : PropertyChangedBase

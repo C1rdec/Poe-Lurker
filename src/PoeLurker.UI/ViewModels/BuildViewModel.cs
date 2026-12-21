@@ -122,7 +122,7 @@ public class BuildViewModel : PoeOverlayBase
 
         IsVisible = true;
 
-        ActivePlayer = new PlayerViewModel(playerService);
+        ActivePlayer = new PlayerViewModel(playerService, buildService);
 
         BuildSelector = new BuildSelectorViewModel(buildService, _activePlayer?.BuildPath, ImportMobalyticsAsync, DeleteBuildAsync);
         BuildSelector.BuildsReloaded += (_, _) =>

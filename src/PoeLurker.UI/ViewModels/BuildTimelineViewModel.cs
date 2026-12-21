@@ -43,7 +43,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="settingsService">The settings service.</param>
     /// <param name="playerService">The character service.</param>
-    public BuildTimelineViewModel(DockingHelper dockingHelper, ProcessService processLurker, SettingsService settingsService, PlayerService playerService, IEventAggregator eventAggregator)
+    public BuildTimelineViewModel(DockingHelper dockingHelper, ProcessService processLurker, SettingsService settingsService, PlayerService playerService, IEventAggregator eventAggregator, BuildService buildService)
         : base(dockingHelper, processLurker, settingsService)
     {
         _playerService = playerService;
@@ -72,7 +72,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
         _eventAggregator = eventAggregator;
         _skills = [];
         _items = [];
-        ActivePlayer = new PlayerViewModel(playerService);
+        ActivePlayer = new PlayerViewModel(playerService, buildService);
     }
 
     #endregion

@@ -20,6 +20,8 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     #region Fields
 
     private readonly PlayerService _service;
+    private readonly BuildService _buildService;
+    private const int PageSize = 5;
     private Player _activePlayer;
     private Player _selectedPlayer;
     private bool _selectionVisible;
@@ -32,11 +34,12 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     /// Initializes a new instance of the <see cref="PlayerViewModel"/> class.
     /// </summary>
     /// <param name="service">The service.</param>
-    public PlayerViewModel(PlayerService service)
+    public PlayerViewModel(PlayerService service, BuildService buildService)
     {
         _service = service;
+        _buildService = buildService;
         _activePlayer = service.FirstPlayer;
-        Players = [.. GetPlayerChoices(service.Players)];
+        Players = [];
 
         _service.PlayerChanged += Service_PlayerChanged;
         _service.PlayerListChanged += Service_PlayerListChanged;
@@ -67,6 +70,8 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     /// Gets the character dropdown entries.
     /// </summary>
     public ObservableCollection<PlayerChoice> Players { get; }
+
+    public bool HasMorePlayers => Players.Count < _service.Players.Count();
 
     /// <summary>
     /// Gets the name.
@@ -113,6 +118,11 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
             if (_selectionVisible != value)
             {
                 _selectionVisible = value;
+                if (value)
+                {
+                    RefreshPlayers(PageSize);
+                }
+
                 NotifyOfPropertyChange();
             }
         }
@@ -135,6 +145,11 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     public void ShowSelection()
     {
         SelectionVisible = true;
+    }
+
+    public void LoadMore()
+    {
+        AddPlayerChoices(Players.Count, PageSize);
     }
 
     /// <summary>
@@ -209,25 +224,50 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     {
         Caliburn.Micro.Execute.OnUIThread(() =>
         {
-            Players.Clear();
-
-            foreach (var player in GetPlayerChoices(e))
+            if (SelectionVisible)
             {
-                Players.Add(player);
+                RefreshPlayers(Math.Max(PageSize, Players.Count));
             }
         });
     }
 
-    private static IEnumerable<PlayerChoice> GetPlayerChoices(IEnumerable<Player> players)
+    private void RefreshPlayers(int count)
     {
-        return players.OrderByDescending(player => player.LastLevelUpAt).Select(player => new PlayerChoice(player));
+        SelectedPlayer = null;
+        Players.Clear();
+        AddPlayerChoices(0, count);
+    }
+
+    private void AddPlayerChoices(int skip, int count)
+    {
+        foreach (var player in _service.Players.OrderByDescending(player => player.LastLevelUpAt).Skip(skip).Take(count))
+        {
+            Build build = null;
+            if (!string.IsNullOrEmpty(player.BuildPath))
+            {
+                try
+                {
+                    build = _buildService.Get(player.BuildPath);
+                }
+                catch (Exception ex)
+                {
+                    NLog.LogManager.GetCurrentClassLogger().Warn(ex, "Could not load the character's build.");
+                }
+            }
+
+            Players.Add(new PlayerChoice(player, build));
+        }
+
+        NotifyOfPropertyChange(() => HasMorePlayers);
     }
 
     #endregion
 
-    public sealed class PlayerChoice(Player player)
+    public sealed class PlayerChoice(Player player, Build build = null)
     {
         public Player Player { get; } = player;
+        public Build Build { get; } = build;
+        public bool HasAvatar => Converters.AscendancyImageConverter.HasAvatar(Build);
 
         public int? Level
         {

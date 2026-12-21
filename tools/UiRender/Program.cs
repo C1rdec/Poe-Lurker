@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -93,6 +94,14 @@ public static class Program
 
         window.Show();
         Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
+        {
+            var selector = FindVisuals<ComboBox>(window).Single();
+            var popup = FindVisuals<Popup>(selector).Single();
+            popup.StaysOpen = true;
+            selector.IsDropDownOpen = true;
+            Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        }
         using var dialogCancellation = new CancellationTokenSource();
         Task<MessageDialogResult> dialog = null;
         if (options.Sample == "selector-delete" && viewModel is BuildSampleViewModel)
@@ -123,6 +132,17 @@ public static class Program
         {
             var bitmap = RenderWindow(window, scale);
             Save(bitmap, Path.Combine(options.OutputDirectory, $"{baseName}{ScaleSuffix(scale)}.png"));
+            if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
+            {
+                var popup = FindVisuals<Popup>(window).Single(p => p.IsOpen);
+                var content = (FrameworkElement)popup.Child;
+                var popupBitmap = new RenderTargetBitmap(
+                    (int)Math.Ceiling(content.ActualWidth * scale),
+                    (int)Math.Ceiling(content.ActualHeight * scale),
+                    96 * scale, 96 * scale, PixelFormats.Pbgra32);
+                popupBitmap.Render(content);
+                Save(popupBitmap, Path.Combine(options.OutputDirectory, $"{baseName}-dropdown{ScaleSuffix(scale)}.png"));
+            }
             if (scale > largestScale)
             {
                 largest = bitmap;
