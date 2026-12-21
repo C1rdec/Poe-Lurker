@@ -132,11 +132,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool HasBuild => Build != null;
 
-    public bool IsMobalytics => Build?.IsMobalytics == true;
+    public bool IsImportedGuide => Build?.IsImportedGuide == true;
 
-    public bool CanSelectConfiguration => IsMobalytics || IncludePassives;
+    public string GuideSource => Build?.ImportedGuide?.Source;
 
-    public bool CanRefreshGuide => IsMobalytics && _guideRefresh == null;
+    public bool CanSelectConfiguration => IsImportedGuide || IncludePassives;
+
+    public bool CanRefreshGuide => IsImportedGuide && _guideRefresh == null;
 
     public bool CanCancelGuideRefresh => _guideRefresh != null;
 
@@ -156,7 +158,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public void OpenGuide()
     {
-        if (IsMobalytics)
+        if (IsImportedGuide)
         {
             ProcessExtensions.OpenUrl(Build.SourceUrl);
         }
@@ -195,9 +197,9 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public IReadOnlyList<string> WeaponClasses { get; } = [NoWeaponClass, .. ItemBaseTypes.WeaponClasses];
 
-    public bool CanSearchWeaponClasses => !IsMobalytics;
+    public bool CanSearchWeaponClasses => !IsImportedGuide;
 
-    public IEnumerable<string> MatchingWeaponClasses => IsMobalytics
+    public IEnumerable<string> MatchingWeaponClasses => IsImportedGuide
         ? [SelectedWeaponClass]
         : WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
 
@@ -281,7 +283,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => (Build == null ? _itemFilterService.StandaloneWeaponClass : Build.SelectedWeaponClass) ?? NoWeaponClass;
         set
         {
-            if (IsMobalytics || _player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            if (IsImportedGuide || _player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
             {
                 return;
             }
@@ -321,7 +323,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
                 return;
             }
 
-            if (IsMobalytics)
+            if (IsImportedGuide)
             {
                 _selectVariant?.Invoke(value);
                 return;

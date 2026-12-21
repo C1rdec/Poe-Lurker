@@ -449,7 +449,7 @@
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding IsBuildSelectorVisible}" Value="True" />
                                     <Condition Binding="{Binding HasNoBuilds}" Value="True" />
-                                    <Condition Binding="{Binding BuildSelector.CanShowMobalyticsImport, FallbackValue=False}" Value="False" />
+                                    <Condition Binding="{Binding BuildSelector.CanShowGuideImport, FallbackValue=False}" Value="False" />
                                     <Condition Binding="{Binding BuildSelector.IsSearching, FallbackValue=False}" Value="False" />
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="Visibility" Value="Visible" />

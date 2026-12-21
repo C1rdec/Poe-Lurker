@@ -1,4 +1,4 @@
-﻿namespace PoeLurker.Core.Models;
+namespace PoeLurker.Core.Models;
 
 using System;
 using System.Collections.Generic;
@@ -33,13 +33,13 @@ public class Build
 
     public string FilePath { get; set; }
 
-    public MobalyticsGuide MobalyticsGuide { get; internal set; }
+    public ImportedGuide ImportedGuide { get; internal set; }
 
-    public bool IsMobalytics => MobalyticsGuide != null;
+    public bool IsImportedGuide => ImportedGuide != null;
 
-    public MobalyticsVariant SelectedVariant => MobalyticsGuide?.Variants.FirstOrDefault(variant => variant.Id == SelectedSkillTree?.VariantId);
+    public ImportedGuideVariant SelectedVariant => ImportedGuide?.Variants.FirstOrDefault(variant => variant.Id == SelectedSkillTree?.VariantId);
 
-    public string SourceUrl => MobalyticsGuide?.SourceUrl;
+    public string SourceUrl => ImportedGuide?.SourceUrl;
 
     public IReadOnlyList<string> InferredAttributes { get; set; } = [];
 
@@ -131,7 +131,7 @@ public class Build
     {
         get
         {
-            if (IsMobalytics)
+            if (IsImportedGuide)
             {
                 return InferredAttributes;
             }

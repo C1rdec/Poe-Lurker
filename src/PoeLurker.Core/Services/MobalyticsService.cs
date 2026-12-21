@@ -54,7 +54,7 @@ public class MobalyticsService : HttpServiceBase
         return string.IsNullOrWhiteSpace(code) ? null : code.Trim();
     }
 
-    public async Task<MobalyticsGuide> GetGuideAsync(string buildUrl, CancellationToken token = default)
+    public async Task<ImportedGuide> GetGuideAsync(string buildUrl, CancellationToken token = default)
     {
         var link = ParseUrl(buildUrl);
         var document = await ResolveDocumentAsync(link, GuideFields, ItemFragment, token).ConfigureAwait(false);
@@ -66,7 +66,7 @@ public class MobalyticsService : HttpServiceBase
         }
 
         var tags = Array(document["tags"]?["data"]);
-        var guide = new MobalyticsGuide
+        var guide = new ImportedGuide
         {
             DocumentId = id,
             SourceUrl = link.Original,
@@ -110,10 +110,10 @@ public class MobalyticsService : HttpServiceBase
         return guide;
     }
 
-    private async Task<MobalyticsVariant> ReadVariantAsync(GuideLink link, string documentId, JsonNode data, string name, CancellationToken token)
+    private async Task<ImportedGuideVariant> ReadVariantAsync(GuideLink link, string documentId, JsonNode data, string name, CancellationToken token)
     {
         var id = Text(data["id"]);
-        var variant = new MobalyticsVariant { Id = id, Name = string.IsNullOrWhiteSpace(name) ? id : name };
+        var variant = new ImportedGuideVariant { Id = id, Name = string.IsNullOrWhiteSpace(name) ? id : name };
         var result = await QueryAsync(link, "ExportBuild", ExportQuery, new { input = new { id = documentId }, variantId = id }, token).ConfigureAwait(false);
         var payload = result["userGeneratedDocumentById"];
         EnsureDocument(payload);
@@ -149,25 +149,25 @@ public class MobalyticsService : HttpServiceBase
 
         variant.AttributeNodes = Array(data["passiveTree"]?["attributeNodes"]).Select(node => Text(node?["attribute"])).ToList();
         var gems = data["skillGems"];
-        variant.GemRequirements = gems?["gemRequirements"]?.Deserialize<MobalyticsAttributes>(new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        variant.GemRequirements = gems?["gemRequirements"]?.Deserialize<GuideAttributes>(new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         var priorityGems = Array(gems?["priorityGems"]).ToList();
         foreach (var group in Array(gems?["gems"]))
         {
             var active = group?["activeSkill"];
             if (active != null)
             {
-                var supports = new List<MobalyticsSupport>();
+                var supports = new List<GuideSupport>();
                 foreach (var support in Array(group["subSkills"]))
                 {
                     var slug = Text(support?["gemSlug"]);
                     if (!string.IsNullOrWhiteSpace(slug))
                     {
                         var supportName = Text(priorityGems.FirstOrDefault(gem => Text(gem?["gemSlug"]) == slug)?["name"]);
-                        supports.Add(new MobalyticsSupport(supportName, slug, Text(support["iconURL"])));
+                        supports.Add(new GuideSupport(supportName, slug, Text(support["iconURL"])));
                     }
                 }
 
-                variant.Skills.Add(new MobalyticsSkill(Text(active["name"]), Text(active["gemSlug"]), active["level"]?.GetValue<int>() ?? 0,
+                variant.Skills.Add(new GuideSkill(Text(active["name"]), Text(active["gemSlug"]), active["level"]?.GetValue<int>() ?? 0,
                     Text(active["gemIconURL"]) ?? Text(active["iconURL"]), supports));
             }
         }
@@ -175,13 +175,13 @@ public class MobalyticsService : HttpServiceBase
         return variant;
     }
 
-    private static void AddItem(JsonNode item, List<MobalyticsItem> destination, List<string> uniqueItems)
+    private static void AddItem(JsonNode item, List<GuideItem> destination, List<string> uniqueItems)
     {
         if (item == null) return;
         var name = Text(item["name"]);
         if (string.IsNullOrWhiteSpace(name)) return;
         var isUnique = item["isUnique"]?.GetValue<bool>() == true;
-        destination?.Add(new MobalyticsItem(name, Text(item["itemClassSlug"]), isUnique));
+        destination?.Add(new GuideItem(name, Text(item["itemClassSlug"]), isUnique));
         if (isUnique && !uniqueItems.Contains(name)) uniqueItems.Add(name);
     }
 

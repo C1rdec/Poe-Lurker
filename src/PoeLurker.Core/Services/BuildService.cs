@@ -13,36 +13,55 @@ public class BuildService
 {
     private readonly PathOfBuildingService _pathOfBuildingService;
     private readonly MobalyticsService _mobalyticsService;
+    private readonly MaxrollService _maxrollService;
     private readonly string _cacheDirectory;
+    private readonly string _maxrollCacheDirectory;
     private readonly string _pobDirectory;
     private readonly SemaphoreSlim _cacheLock = new(1);
 
-    public BuildService(PathOfBuildingService pathOfBuildingService, MobalyticsService mobalyticsService)
+    public BuildService(PathOfBuildingService pathOfBuildingService, MobalyticsService mobalyticsService, MaxrollService maxrollService)
         : this(pathOfBuildingService, mobalyticsService,
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PoeLurker", "Builds", "Mobalytics"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Path of Building (PoE2)", "Builds"))
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Path of Building (PoE2)", "Builds"),
+            maxrollService,
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PoeLurker", "Builds", "Maxroll"))
     {
     }
 
-    internal BuildService(PathOfBuildingService pathOfBuildingService, MobalyticsService mobalyticsService, string cacheDirectory, string pobDirectory)
+    internal BuildService(PathOfBuildingService pathOfBuildingService, MobalyticsService mobalyticsService, string cacheDirectory, string pobDirectory,
+        MaxrollService maxrollService = null, string maxrollCacheDirectory = null)
     {
         _pathOfBuildingService = pathOfBuildingService;
         _mobalyticsService = mobalyticsService;
+        _maxrollService = maxrollService;
         _cacheDirectory = cacheDirectory;
+        _maxrollCacheDirectory = maxrollCacheDirectory ?? Path.Combine(cacheDirectory, "Maxroll");
         _pobDirectory = pobDirectory;
     }
 
     public const int DefaultRecentCount = 100;
 
-    public async Task<Build> ImportMobalyticsAsync(string url, CancellationToken token = default, string expectedDocumentId = null)
+    public async Task<Build> ImportGuideAsync(string url, CancellationToken token = default, string expectedDocumentId = null)
     {
-        var guide = await _mobalyticsService.GetGuideAsync(url, token).ConfigureAwait(false);
+        if (!Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri))
+        {
+            throw new ArgumentException("Enter a public Mobalytics or Maxroll PoE 2 build URL.");
+        }
+
+        var guide = uri.Host switch
+        {
+            "mobalytics.gg" or "www.mobalytics.gg" => await _mobalyticsService.GetGuideAsync(url, token).ConfigureAwait(false),
+            "maxroll.gg" or "www.maxroll.gg" => await _maxrollService.GetGuideAsync(url, token).ConfigureAwait(false),
+            _ => throw new ArgumentException("Enter a public Mobalytics or Maxroll PoE 2 build URL."),
+        };
         if (expectedDocumentId != null && !string.Equals(expectedDocumentId, guide.DocumentId, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidDataException("The guide URL now points to a different build. Import it as a new guide.");
         }
 
-        var path = Path.Combine(_cacheDirectory, Guid.Parse(guide.DocumentId).ToString("D") + ".json");
+        var directory = guide.Source == "Maxroll" ? _maxrollCacheDirectory : _cacheDirectory;
+        var id = guide.Source == "Maxroll" ? guide.DocumentId : Guid.Parse(guide.DocumentId).ToString("D");
+        var path = Path.Combine(directory, id + ".json");
         await _cacheLock.WaitAsync(token).ConfigureAwait(false);
         try
         {
@@ -52,12 +71,12 @@ public class BuildService
                 guide.SourceUrl = existing.SourceUrl;
                 if (existing.SourceUpdatedAt > guide.SourceUpdatedAt)
                 {
-                    return _pathOfBuildingService.CreateMobalyticsBuild(existing, path);
+                    return _pathOfBuildingService.CreateImportedBuild(existing, path);
                 }
             }
 
-            var build = _pathOfBuildingService.CreateMobalyticsBuild(guide, path);
-            Directory.CreateDirectory(_cacheDirectory);
+            var build = _pathOfBuildingService.CreateImportedBuild(guide, path);
+            Directory.CreateDirectory(directory);
             var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
@@ -101,17 +120,18 @@ public class BuildService
     public List<Build> Get(int skip = 0, int count = DefaultRecentCount, string searchText = null)
     {
         var query = searchText?.Trim();
-        var entries = new List<(FileInfo File, string Name, MobalyticsGuide Guide)>();
+        var entries = new List<(FileInfo File, string Name, ImportedGuide Guide)>();
         if (Directory.Exists(_pobDirectory))
         {
             entries.AddRange(new DirectoryInfo(_pobDirectory).EnumerateFiles("*.xml", SearchOption.AllDirectories)
                 .Where(file => !file.Name.StartsWith('.'))
-                .Select(file => (file, Path.GetFileNameWithoutExtension(file.Name), (MobalyticsGuide)null)));
+                .Select(file => (file, Path.GetFileNameWithoutExtension(file.Name), (ImportedGuide)null)));
         }
 
-        if (Directory.Exists(_cacheDirectory))
+        foreach (var directory in new[] { _cacheDirectory, _maxrollCacheDirectory })
         {
-            foreach (var file in new DirectoryInfo(_cacheDirectory).EnumerateFiles("*.json"))
+            if (!Directory.Exists(directory)) continue;
+            foreach (var file in new DirectoryInfo(directory).EnumerateFiles("*.json"))
             {
                 var guide = ReadGuide(file.FullName);
                 if (guide != null)
@@ -129,7 +149,7 @@ public class BuildService
         Parallel.For(0, page.Length, i =>
         {
             var entry = page[i];
-            results[i] = entry.Guide == null ? Get(entry.File.FullName) : _pathOfBuildingService.CreateMobalyticsBuild(entry.Guide, entry.File.FullName);
+            results[i] = entry.Guide == null ? Get(entry.File.FullName) : _pathOfBuildingService.CreateImportedBuild(entry.Guide, entry.File.FullName);
         });
         return results.Where(build => build != null).ToList();
     }
@@ -140,7 +160,7 @@ public class BuildService
         if (string.Equals(Path.GetExtension(buildPath), ".json", StringComparison.OrdinalIgnoreCase))
         {
             var guide = ReadGuide(buildPath);
-            return guide == null ? null : _pathOfBuildingService.CreateMobalyticsBuild(guide, buildPath);
+            return guide == null ? null : _pathOfBuildingService.CreateImportedBuild(guide, buildPath);
         }
 
         string content;
@@ -159,13 +179,13 @@ public class BuildService
         return build;
     }
 
-    private static MobalyticsGuide ReadGuide(string path)
+    private static ImportedGuide ReadGuide(string path)
     {
         if (!File.Exists(path)) return null;
         try
         {
-            var guide = JsonSerializer.Deserialize<MobalyticsGuide>(File.ReadAllText(path));
-            if (guide == null || string.IsNullOrWhiteSpace(guide.Name) || !Guid.TryParse(guide.DocumentId, out _)
+            var guide = JsonSerializer.Deserialize<ImportedGuide>(File.ReadAllText(path));
+            if (guide == null || string.IsNullOrWhiteSpace(guide.Name)
                 || guide.Variants?.Any(variant => variant?.NativeBuild != null) != true
                 || guide.Variants.Any(variant => variant == null || string.IsNullOrWhiteSpace(variant.Id))
                 || guide.Variants.Select(variant => variant.Id).Distinct().Count() != guide.Variants.Count)
@@ -173,8 +193,19 @@ public class BuildService
                 return null;
             }
 
-            MobalyticsService.ParseUrl(guide.SourceUrl);
-            MobalyticsService.ParseUrl(guide.CanonicalUrl);
+            switch (guide.Source)
+            {
+                case "Mobalytics" when Guid.TryParse(guide.DocumentId, out _):
+                    MobalyticsService.ParseUrl(guide.SourceUrl);
+                    MobalyticsService.ParseUrl(guide.CanonicalUrl);
+                    break;
+                case "Maxroll" when MaxrollService.IsPlannerId(guide.DocumentId):
+                    MaxrollService.ParseUrl(guide.SourceUrl);
+                    MaxrollService.ParseUrl(guide.CanonicalUrl);
+                    break;
+                default:
+                    return null;
+            }
             return guide;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or ArgumentException)

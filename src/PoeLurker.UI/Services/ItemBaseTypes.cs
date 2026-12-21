@@ -21,14 +21,14 @@ internal static class ItemBaseTypes
 
     internal static string GetSelectedWeaponClass(Build build, string weaponClassOverride)
     {
-        if (!build.IsMobalytics && weaponClassOverride != null)
+        if (!build.IsImportedGuide && weaponClassOverride != null)
         {
             return WeaponClasses.Contains(weaponClassOverride) ? weaponClassOverride : null;
         }
 
-        if (build.IsMobalytics)
+        if (build.IsImportedGuide)
         {
-            return build.MobalyticsGuide.InferWeaponClass(GetMobalyticsVariantWeaponClass);
+            return build.ImportedGuide.InferWeaponClass(GetGuideVariantWeaponClass);
         }
 
         foreach (var (name, isMagic) in build.EquippedWeapons)
@@ -49,7 +49,7 @@ internal static class ItemBaseTypes
         return null;
     }
 
-    private static string GetMobalyticsVariantWeaponClass(MobalyticsVariant variant)
+    private static string GetGuideVariantWeaponClass(ImportedGuideVariant variant)
     {
         foreach (var item in variant.Weapons)
         {
@@ -75,7 +75,7 @@ internal static class ItemBaseTypes
                 "wand" => "Wands",
                 _ => null,
             };
-            mapped ??= Weapons.FirstOrDefault(weapon => weapon.Name == item.Name)?.ItemClass;
+            mapped ??= WeaponClasses.Contains(item.ItemClassSlug) ? item.ItemClassSlug : Weapons.FirstOrDefault(weapon => weapon.Name == item.Name)?.ItemClass;
             if (mapped != null && WeaponClasses.Contains(mapped))
             {
                 return mapped;
@@ -85,10 +85,10 @@ internal static class ItemBaseTypes
         return null;
     }
 
-    internal static IReadOnlyList<string> InferMobalyticsAttributes(Build build)
-        => build.MobalyticsGuide?.InferAttributes(GetMobalyticsArmourVotes) ?? [];
+    internal static IReadOnlyList<string> InferGuideAttributes(Build build)
+        => build.ImportedGuide?.InferAttributes(GetGuideArmourVotes) ?? [];
 
-    private static IReadOnlyDictionary<string, decimal> GetMobalyticsArmourVotes(MobalyticsVariant variant)
+    private static IReadOnlyDictionary<string, decimal> GetGuideArmourVotes(ImportedGuideVariant variant)
     {
         var votes = new Dictionary<string, decimal> { ["Str"] = 0, ["Dex"] = 0, ["Int"] = 0 };
         foreach (var item in variant.Armour)

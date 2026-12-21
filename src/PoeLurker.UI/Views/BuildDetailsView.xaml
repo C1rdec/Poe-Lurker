@@ -269,8 +269,8 @@
                     Width="24" Height="24" Margin="44,0,0,0" Padding="0"
                     HorizontalAlignment="Left" VerticalAlignment="Bottom"
                     Style="{StaticResource BuildOverlay.IconButton}"
-                    AutomationProperties.Name="Open Mobalytics guide"
-                    Visibility="{Binding IsMobalytics, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    AutomationProperties.Name="Open build guide"
+                    Visibility="{Binding IsImportedGuide, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Border Width="22" Height="22" CornerRadius="11" BorderThickness="1">
                     <Border.Style>
                         <Style TargetType="Border">
@@ -288,14 +288,13 @@
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
-                    <Image Width="18" Height="18"
-                           Source="{StaticResource BuildOverlay.MobalyticsIcon}" />
+                    <ContentControl Content="{Binding GuideSource}" ContentTemplate="{StaticResource BuildOverlay.GuideSourceIcon}" />
                 </Border>
                 <Button.ToolTip>
                     <ToolTip Style="{StaticResource OverlayToolTip}"
                              DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                         <StackPanel MaxWidth="280">
-                            <TextBlock Text="Open Mobalytics guide" />
+                            <TextBlock Text="{Binding GuideSource, StringFormat='Open {0} guide'}" />
                             <TextBlock Text="Right-click for refresh options" FontSize="13" />
                             <TextBlock Text="{Binding SelectedSkillTree.DisplayName}" FontSize="13" TextWrapping="Wrap" />
                             <TextBlock Text="{Binding GuideStatus}" FontSize="13" TextWrapping="Wrap"

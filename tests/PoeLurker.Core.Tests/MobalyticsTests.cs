@@ -26,17 +26,17 @@ public class MobalyticsTests
             var builds = new BuildService(pathOfBuilding, mobalytics, root.FullName, Path.Combine(root.FullName, "missing-pob"));
             var token = TestContext.Current.CancellationToken;
 
-            var imported = await builds.ImportMobalyticsAsync(Url + "?source=guide#equipment", token);
-            Assert.True(imported.IsMobalytics);
+            var imported = await builds.ImportGuideAsync(Url + "?source=guide#equipment", token);
+            Assert.True(imported.IsImportedGuide);
             Assert.Equal("Cyclone Build", imported.Name);
-            Assert.Equal("Cyclone [1.0] Build", imported.MobalyticsGuide.Name);
+            Assert.Equal("Cyclone [1.0] Build", imported.ImportedGuide.Name);
             Assert.Equal(Url + "?source=guide#equipment", imported.SourceUrl);
-            Assert.Equal(Url, imported.MobalyticsGuide.CanonicalUrl);
+            Assert.Equal(Url, imported.ImportedGuide.CanonicalUrl);
             Assert.Equal(["late", "early", "missing"], imported.SkillTrees.Select(tree => tree.VariantId));
             Assert.Equal("late", imported.SelectedVariant.Id);
             Assert.False(imported.SkillTrees[2].IsAvailable);
 
-            pathOfBuilding.SelectMobalyticsVariant(imported, "early");
+            pathOfBuilding.SelectGuideVariant(imported, "early");
             Assert.Equal("early", imported.SelectedVariant.Id);
             using var planner = JsonDocument.Parse(PathOfBuildingService.ConvertNativeBuild(imported.SelectedVariant.NativeBuild, "Poe Lurker", false, true, false));
             Assert.Equal("Poe Lurker", planner.RootElement.GetProperty("name").GetString());
@@ -45,7 +45,7 @@ public class MobalyticsTests
             Assert.False(planner.RootElement.TryGetProperty("inventory_slots", out _));
             Assert.True(imported.SelectedVariant.NativeBuild.ContainsKey("skills"));
 
-            var duplicate = await builds.ImportMobalyticsAsync(Url + "?source=duplicate", token);
+            var duplicate = await builds.ImportGuideAsync(Url + "?source=duplicate", token);
             Assert.Equal(imported.FilePath, duplicate.FilePath);
             Assert.Equal(imported.SourceUrl, duplicate.SourceUrl);
             Assert.Equal("Cyclone Build", Assert.Single(builds.Get(searchText: "Cyclone Build")).Name);
@@ -53,7 +53,7 @@ public class MobalyticsTests
             Assert.Empty(builds.Get(skip: 1, count: 1));
 
             handler.FailExport = true;
-            await Assert.ThrowsAsync<HttpRequestException>(() => builds.ImportMobalyticsAsync(Url, token));
+            await Assert.ThrowsAsync<HttpRequestException>(() => builds.ImportGuideAsync(Url, token));
             var restored = builds.Get(imported.FilePath);
             Assert.Equal(imported.SourceUrl, restored.SourceUrl);
             Assert.Equal("Cyclone Build", restored.Name);
@@ -80,8 +80,8 @@ public class MobalyticsTests
     [InlineData("[1.0]", "[1.0]")]
     public void GuideDisplayTitleRemovesVersion(string original, string expected)
     {
-        var guide = new MobalyticsGuide { Name = original };
-        var build = new PathOfBuildingService().CreateMobalyticsBuild(guide, "guide.json");
+        var guide = new ImportedGuide { Name = original };
+        var build = new PathOfBuildingService().CreateImportedBuild(guide, "guide.json");
         Assert.Equal(expected, build.Name);
         Assert.Equal(original, guide.Name);
     }
@@ -103,7 +103,7 @@ public class MobalyticsTests
     [Fact]
     public void AttributeInferencePrioritizesArmourAndFallsBackToNodesOrGemRequirements()
     {
-        var variant = new MobalyticsVariant
+        var variant = new ImportedGuideVariant
         {
             AttributeNodes = [.. Enumerable.Repeat("str", 26), .. Enumerable.Repeat("dex", 7)],
             GemRequirements = new(80, 30, 10),
@@ -123,7 +123,7 @@ public class MobalyticsTests
     [Fact]
     public void ShadowArmourCombinationTakesPriorityOverUnrelatedStrengthAllocations()
     {
-        var variant = new MobalyticsVariant
+        var variant = new ImportedGuideVariant
         {
             AttributeNodes = [.. Enumerable.Repeat("str", 17), .. Enumerable.Repeat("dex", 8), .. Enumerable.Repeat("int", 2)],
             GemRequirements = new(30, 100, 35),
@@ -135,7 +135,7 @@ public class MobalyticsTests
     [Fact]
     public void EviscerateHybridArmourKeepsDexterityDespiteLowerGemRequirements()
     {
-        var variant = new MobalyticsVariant
+        var variant = new ImportedGuideVariant
         {
             AttributeNodes = [.. Enumerable.Repeat("any", 15), "dex"],
             GemRequirements = new(85, 45, 20),
@@ -148,7 +148,7 @@ public class MobalyticsTests
     [Fact]
     public void GuideFilterPreferencesUseMostAllocatedExportableVariantAndPublishedOrderForTies()
     {
-        var guide = new MobalyticsGuide
+        var guide = new ImportedGuide
         {
             Variants =
             [
@@ -160,10 +160,10 @@ public class MobalyticsTests
             ],
         };
         var service = new PathOfBuildingService();
-        var build = service.CreateMobalyticsBuild(guide, "guide.json");
+        var build = service.CreateImportedBuild(guide, "guide.json");
         foreach (var id in new[] { "leveling", "maps", "endgame" })
         {
-            service.SelectMobalyticsVariant(build, id);
+            service.SelectGuideVariant(build, id);
             Assert.Equal("wand", guide.InferWeaponClass(variant => variant.Weapons.FirstOrDefault()?.ItemClassSlug));
             Assert.Equal(["Int"], guide.InferAttributes(_ => new Dictionary<string, decimal>()));
         }

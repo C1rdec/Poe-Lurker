@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------
+//-----------------------------------------------------------------------
 // <copyright file="BuildSelectorViewModel.cs" company="Wohs Inc.">
 //     Copyright © Wohs Inc.
 // </copyright>
@@ -105,9 +105,9 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public bool IsSearching => !string.IsNullOrWhiteSpace(SearchText);
 
-    public bool CanShowMobalyticsImport => PoeApplicationContext.Poe2;
+    public bool CanShowGuideImport => PoeApplicationContext.Poe2;
 
-    public bool IsImportPanelVisible => CanShowMobalyticsImport && _isImportPanelOpen;
+    public bool IsImportPanelVisible => CanShowGuideImport && _isImportPanelOpen;
 
     public void ToggleImportPanel()
     {
@@ -117,7 +117,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
 
     public bool IsImporting => _importCancellation != null;
 
-    public bool CanImportMobalytics => CanShowMobalyticsImport && !IsImporting && !string.IsNullOrWhiteSpace(ImportUrl);
+    public bool CanImportGuide => CanShowGuideImport && !IsImporting && !string.IsNullOrWhiteSpace(ImportUrl);
 
     public string ImportUrl
     {
@@ -147,9 +147,9 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
 
     public bool HasImportStatus => !string.IsNullOrEmpty(ImportStatus);
 
-    public async Task ImportMobalytics()
+    public async Task ImportGuide()
     {
-        if (!CanImportMobalytics) return;
+        if (!CanImportGuide) return;
         using var cancellation = new CancellationTokenSource();
         _importCancellation = cancellation;
         NotifyImportState();
@@ -183,7 +183,7 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
 
     private void NotifyImportState()
     {
-        foreach (var name in new[] { nameof(ImportUrl), nameof(IsImporting), nameof(CanImportMobalytics) })
+        foreach (var name in new[] { nameof(ImportUrl), nameof(IsImporting), nameof(CanImportGuide) })
         {
             PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
         }
@@ -215,9 +215,9 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
     /// </summary>
     public void Refresh()
     {
-        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CanShowMobalyticsImport)));
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CanShowGuideImport)));
         PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(IsImportPanelVisible)));
-        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CanImportMobalytics)));
+        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(CanImportGuide)));
         _selectedPath = Builds.FirstOrDefault(b => b.Selected)?.Build.FilePath ?? _selectedPath;
         _ = LoadAsync(reset: true);
     }

@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------
+//-----------------------------------------------------------------------
 // <copyright file="PathOfBuildingService.cs" company="Wohs Inc.">
 //     Copyright © Wohs Inc.
 // </copyright>
@@ -316,11 +316,11 @@ public class PathOfBuildingService : HttpServiceBase
         return build;
     }
 
-    public Build CreateMobalyticsBuild(MobalyticsGuide guide, string path)
+    public Build CreateImportedBuild(ImportedGuide guide, string path)
     {
         var build = new Build
         {
-            MobalyticsGuide = guide,
+            ImportedGuide = guide,
             Name = guide.DisplayName,
             Class = guide.ClassName,
             Ascendancy = guide.Ascendancy,
@@ -336,13 +336,13 @@ public class PathOfBuildingService : HttpServiceBase
         };
 
         build.DefaultSkillTree = build.SkillTrees.FirstOrDefault(tree => tree.IsAvailable);
-        SelectMobalyticsVariant(build, build.DefaultSkillTree?.VariantId);
+        SelectGuideVariant(build, build.DefaultSkillTree?.VariantId);
         return build;
     }
 
-    public void SelectMobalyticsVariant(Build build, string variantId)
+    public void SelectGuideVariant(Build build, string variantId)
     {
-        if (!build.IsMobalytics)
+        if (!build.IsImportedGuide)
         {
             return;
         }
@@ -356,6 +356,9 @@ public class PathOfBuildingService : HttpServiceBase
         {
             return;
         }
+
+        build.Class = variant.ClassName ?? build.ImportedGuide.ClassName;
+        build.Ascendancy = variant.Ascendancy ?? build.ImportedGuide.Ascendancy;
 
         foreach (var group in variant.Skills)
         {
@@ -486,7 +489,7 @@ public class PathOfBuildingService : HttpServiceBase
             return;
         }
 
-        var json = build.IsMobalytics
+        var json = build.IsImportedGuide
             ? ConvertNativeBuild(build.SelectedVariant?.NativeBuild, PlannerBuildName, includeInventorySlots, includePassives, includeSkills)
             : ConvertToOfficialBuild(build.Value, PlannerBuildName, includeInventorySlots, includePassives, includeSkills, build.SelectedSkillTree?.Index);
         if (json == null)

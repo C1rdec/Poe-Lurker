@@ -3,9 +3,9 @@ namespace PoeLurker.Core.Models;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-public sealed class MobalyticsGuide
+public sealed class ImportedGuide
 {
-    public string Source => "Mobalytics";
+    public string Source { get; set; } = "Mobalytics";
     public string DocumentId { get; set; }
     public string SourceUrl { get; set; }
     public string CanonicalUrl { get; set; }
@@ -14,7 +14,7 @@ public sealed class MobalyticsGuide
     public string Ascendancy { get; set; }
     public DateTimeOffset? SourceUpdatedAt { get; set; }
     public DateTimeOffset ImportedAt { get; set; }
-    public List<MobalyticsVariant> Variants { get; set; } = [];
+    public List<ImportedGuideVariant> Variants { get; set; } = [];
 
     internal string DisplayName
     {
@@ -38,31 +38,34 @@ public sealed class MobalyticsGuide
         }
     }
 
-    public string InferWeaponClass(Func<MobalyticsVariant, string> resolveVariantWeapon)
+    public string InferWeaponClass(Func<ImportedGuideVariant, string> resolveVariantWeapon)
         => GetMostAllocatedVariant() is { } variant ? resolveVariantWeapon(variant) : null;
 
-    public IReadOnlyList<string> InferAttributes(Func<MobalyticsVariant, IReadOnlyDictionary<string, decimal>> getArmourVotes)
+    public IReadOnlyList<string> InferAttributes(Func<ImportedGuideVariant, IReadOnlyDictionary<string, decimal>> getArmourVotes)
     {
         return GetMostAllocatedVariant() is { } variant ? variant.InferAttributes(getArmourVotes(variant)) : [];
     }
 
-    private MobalyticsVariant GetMostAllocatedVariant()
+    private ImportedGuideVariant GetMostAllocatedVariant()
         => Variants.Where(variant => variant.NativeBuild != null)
-            .OrderByDescending(variant => (variant.NativeBuild["passives"] as JsonArray)?.Count ?? 0)
+            .OrderByDescending(variant => variant.AllocatedPassiveCount ?? (variant.NativeBuild["passives"] as JsonArray)?.Count ?? 0)
             .FirstOrDefault();
 }
 
-public sealed class MobalyticsVariant
+public sealed class ImportedGuideVariant
 {
     public string Id { get; set; }
     public string Name { get; set; }
+    public string ClassName { get; set; }
+    public string Ascendancy { get; set; }
+    public int? AllocatedPassiveCount { get; set; }
     public JsonObject NativeBuild { get; set; }
-    public List<MobalyticsItem> Weapons { get; set; } = [];
-    public List<MobalyticsItem> Armour { get; set; } = [];
+    public List<GuideItem> Weapons { get; set; } = [];
+    public List<GuideItem> Armour { get; set; } = [];
     public List<string> UniqueItems { get; set; } = [];
     public List<string> AttributeNodes { get; set; } = [];
-    public MobalyticsAttributes GemRequirements { get; set; }
-    public List<MobalyticsSkill> Skills { get; set; } = [];
+    public GuideAttributes GemRequirements { get; set; }
+    public List<GuideSkill> Skills { get; set; } = [];
 
     public IReadOnlyList<string> InferAttributes(IReadOnlyDictionary<string, decimal> armourVotes)
     {
@@ -114,10 +117,10 @@ public sealed class MobalyticsVariant
     }
 }
 
-public sealed record MobalyticsItem(string Name, string ItemClassSlug, bool IsUnique);
+public sealed record GuideItem(string Name, string ItemClassSlug, bool IsUnique);
 
-public sealed record MobalyticsAttributes(int Str, int Dex, int Int);
+public sealed record GuideAttributes(int Str, int Dex, int Int);
 
-public sealed record MobalyticsSkill(string Name, string Slug, int Level, string IconUrl, List<MobalyticsSupport> Supports);
+public sealed record GuideSkill(string Name, string Slug, int Level, string IconUrl, List<GuideSupport> Supports);
 
-public sealed record MobalyticsSupport(string Name, string Slug, string IconUrl);
+public sealed record GuideSupport(string Name, string Slug, string IconUrl);

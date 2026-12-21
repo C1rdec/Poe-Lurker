@@ -137,6 +137,30 @@
         </DrawingImage.Drawing>
     </DrawingImage>
 
+    <!-- Vector equivalent of Maxroll.svg. -->
+    <DrawingImage x:Key="BuildOverlay.MaxrollIcon">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H230.78 V252.4 H0 Z" />
+                <GeometryDrawing Brush="#057AF0" Geometry="M161.41,66.28 205.39,46.3 115.47,5.43 25.54,46.3 69.52,66.28 115.47,45.4 Z" />
+                <GeometryDrawing Brush="#057AF0" Geometry="M115.25,106.38 5.99,56.72 5.99,206.75 94.95,247.18 72.05,196.8 42.38,183.31 42.38,127.6 22.14,104.13 97.27,138.18 97.27,186.65 115.47,194.92 133.66,186.65 133.66,138.18 133.97,138.04 208.79,104.13 188.55,127.6 188.55,183.31 158.94,196.77 136.04,247.15 224.95,206.75 224.95,56.72 115.47,106.48 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DataTemplate x:Key="BuildOverlay.GuideSourceIcon">
+        <Grid Width="18" Height="18">
+            <Image x:Name="Mobalytics" Source="{StaticResource BuildOverlay.MobalyticsIcon}" />
+            <Image x:Name="Maxroll" Source="{StaticResource BuildOverlay.MaxrollIcon}" Visibility="Collapsed" />
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding}" Value="Maxroll">
+                <Setter TargetName="Mobalytics" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Maxroll" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
     <Style x:Key="BuildOverlay.Divider" TargetType="Rectangle">
         <Setter Property="Height" Value="1" />
         <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.CardBorder}" />

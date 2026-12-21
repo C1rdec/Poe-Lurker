@@ -88,12 +88,12 @@
                     </StackPanel>
                 </Button>
                 <StackPanel Grid.Column="1" Orientation="Horizontal"
-                            Visibility="{Binding CanShowMobalyticsImport, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            Visibility="{Binding CanShowGuideImport, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <Rectangle Width="1" Margin="7,0" Fill="{StaticResource BuildOverlay.Brushes.Gold}" />
                     <Button x:Name="ToggleImportPanel"
                             Style="{StaticResource SelectorAction}"
                             BorderBrush="{StaticResource BuildOverlay.Brushes.Gold}"
-                            ToolTip="Import a Mobalytics build">
+                            ToolTip="Import a Mobalytics or Maxroll build">
                         <Button.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                 <GradientStop Offset="0" Color="#4B3A1D" />
@@ -101,9 +101,9 @@
                             </LinearGradientBrush>
                         </Button.Background>
                         <StackPanel Orientation="Horizontal">
-                            <Image Width="24" Height="24" Margin="0,0,7,0"
-                                   Source="{StaticResource BuildOverlay.MobalyticsIcon}" />
-                            <TextBlock VerticalAlignment="Center" Text="Import Mobalytics" />
+                            <Image Width="20" Height="20" Margin="0,0,4,0" Source="{StaticResource BuildOverlay.MobalyticsIcon}" />
+                            <Image Width="20" Height="20" Margin="0,0,6,0" Source="{StaticResource BuildOverlay.MaxrollIcon}" />
+                            <TextBlock VerticalAlignment="Center" Text="Import build" />
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -112,14 +112,14 @@
         <StackPanel Grid.Row="2" Margin="8,4" Visibility="{Binding IsImportPanelVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
             <TextBox x:Name="ImportUrl"
                      Text="{Binding ImportUrl, UpdateSourceTrigger=PropertyChanged}"
-                     Controls:TextBoxHelper.Watermark="Mobalytics build URL"
-                     AutomationProperties.Name="Mobalytics build URL"
+                     Controls:TextBoxHelper.Watermark="Mobalytics or Maxroll build URL"
+                     AutomationProperties.Name="Build URL"
                      Style="{StaticResource BuildOverlay.TextBox}" />
             <DockPanel Margin="0,4,0,0">
                 <Button x:Name="CancelImport" DockPanel.Dock="Right" Content="Cancel"
                         Visibility="{Binding IsImporting, Converter={StaticResource BooleanToVisibilityConverter}}"
                         Style="{StaticResource BuildOverlay.Chip}" />
-                <Button x:Name="ImportMobalytics" Content="Import Mobalytics build"
+                <Button x:Name="ImportGuide" Content="Import build"
                         Style="{StaticResource BuildOverlay.BevelButton}" />
             </DockPanel>
             <TextBlock Text="{Binding ImportStatus}" TextWrapping="Wrap" FontSize="12" MaxHeight="60" ToolTip="{Binding ImportStatus}"
@@ -299,10 +299,9 @@
                                                     Background="{StaticResource BuildOverlay.Brushes.Popup}"
                                                     BorderBrush="{StaticResource BuildOverlay.Brushes.Gold}"
                                                     BorderThickness="1" CornerRadius="11"
-                                                    ToolTip="Mobalytics"
-                                                    Visibility="{Binding IsMobalytics, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                <Image Width="18" Height="18"
-                                                       Source="{StaticResource BuildOverlay.MobalyticsIcon}" />
+                                                    ToolTip="{Binding GuideSource}"
+                                                    Visibility="{Binding IsImportedGuide, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <ContentControl Content="{Binding GuideSource}" ContentTemplate="{StaticResource BuildOverlay.GuideSourceIcon}" />
                                             </Border>
                                         </Grid>
                                     </Border>

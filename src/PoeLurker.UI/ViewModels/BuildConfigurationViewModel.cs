@@ -1,4 +1,4 @@
-﻿//-----------------------------------------------------------------------
+//-----------------------------------------------------------------------
 // <copyright file="BuildConfigurationViewModel.cs" company="Wohs Inc.">
 //     Copyright © Wohs Inc.
 // </copyright>
@@ -42,7 +42,9 @@ public class BuildConfigurationViewModel : PropertyChangedBase
 
     public Build Build => _build;
 
-    public bool IsMobalytics => Build.IsMobalytics;
+    public bool IsImportedGuide => Build.IsImportedGuide;
+
+    public string GuideSource => Build.ImportedGuide?.Source;
 
     /// <summary>
     /// Gets or sets skill trees.
