@@ -157,8 +157,12 @@ public class BuildSelectorViewModel : Caliburn.Micro.ActivationProcessedEventArg
         try
         {
             await _importGuide(ImportUrl, cancellation.Token);
-            ImportStatus = "Guide imported.";
             ImportUrl = string.Empty;
+            ImportStatus = string.Empty;
+            if (_isImportPanelOpen)
+            {
+                ToggleImportPanel();
+            }
         }
         catch (OperationCanceledException)
         {

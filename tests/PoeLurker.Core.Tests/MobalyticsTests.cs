@@ -28,6 +28,8 @@ public class MobalyticsTests
 
             var imported = await builds.ImportMobalyticsAsync(Url + "?source=guide#equipment", token);
             Assert.True(imported.IsMobalytics);
+            Assert.Equal("Cyclone Build", imported.Name);
+            Assert.Equal("Cyclone [1.0] Build", imported.MobalyticsGuide.Name);
             Assert.Equal(Url + "?source=guide#equipment", imported.SourceUrl);
             Assert.Equal(Url, imported.MobalyticsGuide.CanonicalUrl);
             Assert.Equal(["late", "early", "missing"], imported.SkillTrees.Select(tree => tree.VariantId));
@@ -46,13 +48,15 @@ public class MobalyticsTests
             var duplicate = await builds.ImportMobalyticsAsync(Url + "?source=duplicate", token);
             Assert.Equal(imported.FilePath, duplicate.FilePath);
             Assert.Equal(imported.SourceUrl, duplicate.SourceUrl);
-            Assert.Single(builds.Get(searchText: "Cyclone"));
+            Assert.Equal("Cyclone Build", Assert.Single(builds.Get(searchText: "Cyclone Build")).Name);
+            Assert.Single(builds.Get(searchText: "Cyclone [1.0]"));
             Assert.Empty(builds.Get(skip: 1, count: 1));
 
             handler.FailExport = true;
             await Assert.ThrowsAsync<HttpRequestException>(() => builds.ImportMobalyticsAsync(Url, token));
             var restored = builds.Get(imported.FilePath);
             Assert.Equal(imported.SourceUrl, restored.SourceUrl);
+            Assert.Equal("Cyclone Build", restored.Name);
             Assert.Equal(3, restored.SkillTrees.Count);
             Assert.Single(root.GetFiles());
 
@@ -65,6 +69,21 @@ public class MobalyticsTests
         {
             root.Delete(recursive: true);
         }
+    }
+
+    [Theory]
+    [InlineData("[1.0] Radiant Grief Ritualist - Leveling & End Game", "Radiant Grief Ritualist - Leveling & End Game")]
+    [InlineData("Raxx's 1.0 Plant Oracle Druid", "Raxx's Plant Oracle Druid")]
+    [InlineData("Cyclone (v0.3.1b)", "Cyclone")]
+    [InlineData("Cyclone - Patch 0.4 - Endgame", "Cyclone - Endgame")]
+    [InlineData("Ky's Poison Blade Vortex Pathfinder Level 1 to Endgame", "Ky's Poison Blade Vortex Pathfinder Level 1 to Endgame")]
+    [InlineData("[1.0]", "[1.0]")]
+    public void GuideDisplayTitleRemovesVersion(string original, string expected)
+    {
+        var guide = new MobalyticsGuide { Name = original };
+        var build = new PathOfBuildingService().CreateMobalyticsBuild(guide, "guide.json");
+        Assert.Equal(expected, build.Name);
+        Assert.Equal(original, guide.Name);
     }
 
     [Fact]
@@ -210,7 +229,7 @@ public class MobalyticsTests
             return Ok(field, JsonNode.Parse("""
                 {
                   "id": "5e34fffe-0160-4b2d-bd17-dce56cacc467", "status": "PUBLISHED",
-                  "data": { "name": "Cyclone", "pobCode": null, "buildVariants": { "values": [
+                  "data": { "name": "Cyclone [1.0] Build", "pobCode": null, "buildVariants": { "values": [
                     { "id": "early" }, { "id": "late" }, { "id": "missing" }
                   ] }},
                   "content": [{ "data": { "childrenVariants": [

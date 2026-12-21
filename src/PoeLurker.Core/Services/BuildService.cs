@@ -116,12 +116,13 @@ public class BuildService
                 var guide = ReadGuide(file.FullName);
                 if (guide != null)
                 {
-                    entries.Add((file, guide.Name, guide));
+                    entries.Add((file, guide.DisplayName, guide));
                 }
             }
         }
 
-        var page = entries.Where(entry => string.IsNullOrEmpty(query) || entry.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+        var page = entries.Where(entry => string.IsNullOrEmpty(query) || entry.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+                || entry.Guide?.Name.Contains(query, StringComparison.OrdinalIgnoreCase) == true)
             .OrderByDescending(entry => entry.File.LastWriteTimeUtc).ThenBy(entry => entry.File.FullName, StringComparer.OrdinalIgnoreCase)
             .Skip(skip).Take(count).ToArray();
         var results = new Build[page.Length];

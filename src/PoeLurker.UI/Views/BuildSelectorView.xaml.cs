@@ -26,6 +26,7 @@ public partial class BuildSelectorView : UserControl
     public BuildSelectorView()
     {
         InitializeComponent();
+        ToggleImportPanel.Click += OnToggleImportPanelClick;
         IsVisibleChanged += OnIsVisibleChanged;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
@@ -43,6 +44,17 @@ public partial class BuildSelectorView : UserControl
             if (window.IsActive || (activateWindow && window.Activate()))
             {
                 SearchBox.Focus();
+            }
+        }, DispatcherPriority.Input);
+    }
+
+    private void OnToggleImportPanelClick(object sender, RoutedEventArgs e)
+    {
+        Dispatcher.InvokeAsync(() =>
+        {
+            if (ImportUrl.IsVisible && Window.GetWindow(this) is BuildView { IsActive: true, IsBuildFlyoutOpen: true, IsAnyDialogOpen: false })
+            {
+                ImportUrl.Focus();
             }
         }, DispatcherPriority.Input);
     }

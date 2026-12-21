@@ -1,6 +1,7 @@
 namespace PoeLurker.Core.Models;
 
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 
 public sealed class MobalyticsGuide
 {
@@ -14,6 +15,28 @@ public sealed class MobalyticsGuide
     public DateTimeOffset? SourceUpdatedAt { get; set; }
     public DateTimeOffset ImportedAt { get; set; }
     public List<MobalyticsVariant> Variants { get; set; } = [];
+
+    internal string DisplayName
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                return Name;
+            }
+
+            const string version = @"(?:(?i:v(?:ersion)?\.?|patch)\s*)?\d+(?:\.\d+)+[a-z]?";
+            var title = Regex.Replace(Name, $@"(?<![\w.])(?:\[\s*{version}\s*\]|\(\s*{version}\s*\)|{version})(?![\w.])", string.Empty);
+            if (title == Name)
+            {
+                return Name;
+            }
+
+            title = Regex.Replace(title, @"\s+", " ");
+            title = Regex.Replace(title, @"([|:–—-])\s+[|:–—-]", "$1").Trim(' ', '|', ':', '–', '—', '-');
+            return string.IsNullOrWhiteSpace(title) ? Name : title;
+        }
+    }
 
     public string InferWeaponClass(Func<MobalyticsVariant, string> resolveVariantWeapon)
         => GetMostAllocatedVariant() is { } variant ? resolveVariantWeapon(variant) : null;

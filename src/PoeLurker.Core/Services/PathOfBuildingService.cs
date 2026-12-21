@@ -321,7 +321,7 @@ public class PathOfBuildingService : HttpServiceBase
         var build = new Build
         {
             MobalyticsGuide = guide,
-            Name = guide.Name,
+            Name = guide.DisplayName,
             Class = guide.ClassName,
             Ascendancy = guide.Ascendancy,
             IsPoe2 = true,
