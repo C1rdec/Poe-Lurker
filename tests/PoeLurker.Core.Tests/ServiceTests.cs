@@ -8,6 +8,20 @@ namespace PoeLurker.Core.Tests;
 
 public class ServiceTests
 {
+    [Theory]
+    [InlineData("[LOADING SCREEN] (Felled Hideout) Duration = 0.726935 seconds", true)]
+    [InlineData("[LOADING SCREEN] (The Riverbank) Duration = 10.1 seconds", true)]
+    [InlineData("[LOADING SCREEN] (Felled Hideout) Duration = unknown seconds", false)]
+    [InlineData("[LOADING SCREEN] (Felled Hideout) Duration = seconds", false)]
+    [InlineData("[ENGINE] Loading state active: FALSE", false)]
+    [InlineData(": @Player: [LOADING SCREEN] (Felled Hideout) Duration = 0.726935 seconds", false)]
+    public void RecognizesCompletedLoadingScreen(string message, bool recognized)
+    {
+        var line = $"2026/12/21 12:00:00 12345678 2627f16d [INFO Client 1234] {message}";
+
+        Assert.Equal(recognized, ClientLurker.IsLoadingScreenCompleted(line));
+    }
+
     [Fact]
     public void LatestLevelUpSurvivesOutOfOrderEventsAndPersistence()
     {

@@ -13,6 +13,7 @@ using ProcessLurker;
 internal sealed class GameSession : IDisposable
 {
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+    private static readonly TimeSpan FilterRefreshInterval = TimeSpan.FromHours(1);
     private readonly SimpleContainer _container;
     private readonly int _processId;
     private readonly SettingsService _settingsService;
@@ -20,6 +21,10 @@ internal sealed class GameSession : IDisposable
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Poe2NinjaService _poe2Ninja;
     private Task _divineCurrencyLoad = Task.CompletedTask;
+    private DateTimeOffset _lastAutomaticFilterApply = DateTimeOffset.MinValue;
+    private bool _refreshingItemFilter;
+    private bool _awaitingAreaLoad;
+    private bool _areaLoaded;
     private string _leagueId;
     private CurrencyLine _divineCurrencyLine;
     private bool _inHideout;
@@ -42,6 +47,7 @@ internal sealed class GameSession : IDisposable
         {
             _poe2Ninja = PoeApplicationContext.Poe2 ? new Poe2NinjaService() : null;
             Client.GeneratingLevel += OnGeneratingLevel;
+            Client.LoadingScreenCompleted += OnLoadingScreenCompleted;
             Player = new PlayerService(Client);
             ItemFilter = new ItemFilterService(Player, filterFiles, settingsService, _lifetime.Token, _poe2Ninja);
             _container.RegisterInstance(typeof(PlayerService), null, Player);
@@ -52,6 +58,7 @@ internal sealed class GameSession : IDisposable
         {
             Client.PlayerJoined -= OnPlayerJoined;
             Client.GeneratingLevel -= OnGeneratingLevel;
+            Client.LoadingScreenCompleted -= OnLoadingScreenCompleted;
             _poe2Ninja?.Dispose();
             Player?.Dispose();
             Client.Dispose();
@@ -97,6 +104,8 @@ internal sealed class GameSession : IDisposable
         _container.RegisterInstance(typeof(KeyboardLurker), null, Keyboard);
         _container.RegisterInstance(typeof(MouseLurker), null, Mouse);
         _container.RegisterInstance(typeof(ClipboardLurker), null, Clipboard);
+
+        _ = RefreshItemFilterOnEntryAsync();
     }
 
     public void Dispose()
@@ -118,6 +127,7 @@ internal sealed class GameSession : IDisposable
 
         Client.PlayerJoined -= OnPlayerJoined;
         Client.GeneratingLevel -= OnGeneratingLevel;
+        Client.LoadingScreenCompleted -= OnLoadingScreenCompleted;
         _lifetime.Cancel();
         _poe2Ninja?.Dispose();
         ItemFilter.ApplyInGameAsync = null;
@@ -192,6 +202,21 @@ internal sealed class GameSession : IDisposable
         Execute.BeginOnUIThread(() => UpdateLocation(e.Area));
     }
 
+    private void OnLoadingScreenCompleted(object sender, EventArgs e)
+    {
+        Execute.BeginOnUIThread(() =>
+        {
+            if (_disposed || !_awaitingAreaLoad)
+            {
+                return;
+            }
+
+            _awaitingAreaLoad = false;
+            _areaLoaded = true;
+            _ = RefreshItemFilterOnEntryAsync();
+        });
+    }
+
     private void OnPlayerJoined(object sender, PlayerJoinedEvent e)
     {
         Execute.BeginOnUIThread(() =>
@@ -213,6 +238,9 @@ internal sealed class GameSession : IDisposable
         var wasInHideoutOrTown = IsInHideoutOrTown;
         _inHideout = area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
         _inTown = area?.EndsWith("_town", StringComparison.Ordinal) == true;
+        _areaLoaded = false;
+        _awaitingAreaLoad = IsInHideoutOrTown;
+
         if (IsInHideoutOrTown == wasInHideoutOrTown)
         {
             return;
@@ -222,6 +250,39 @@ internal sealed class GameSession : IDisposable
         if (IsInHideoutOrTown)
         {
             RefreshDivineCurrencyLine();
+        }
+    }
+
+    private bool CanApplyAutomaticFilter() => !_disposed && PoeApplicationContext.Poe2
+        && ItemFilter.ItemFilterEnabled && IsInHideoutOrTown && _areaLoaded && Docking?.IsWindowInForeground == true;
+
+    private async Task RefreshItemFilterOnEntryAsync()
+    {
+        if (!CanApplyAutomaticFilter() || _refreshingItemFilter
+            || DateTimeOffset.UtcNow - _lastAutomaticFilterApply < FilterRefreshInterval)
+        {
+            return;
+        }
+
+        _refreshingItemFilter = true;
+        try
+        {
+            if (await ItemFilter.RefreshFilterAsync(
+                    applyInGame: true, onlyIfNewer: false, canApplyInGame: CanApplyAutomaticFilter))
+            {
+                _lastAutomaticFilterApply = DateTimeOffset.UtcNow;
+            }
+        }
+        catch (OperationCanceledException) when (_disposed)
+        {
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn(ex, "Could not refresh the item filter on town or hideout entry.");
+        }
+        finally
+        {
+            _refreshingItemFilter = false;
         }
     }
 }

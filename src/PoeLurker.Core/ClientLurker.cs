@@ -9,6 +9,7 @@ namespace PoeLurker.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -95,6 +96,11 @@ public class ClientLurker : IDisposable
     /// Occurs when the player generate a level.
     /// </summary>
     public event EventHandler<GeneratingLevelEvent> GeneratingLevel;
+
+    /// <summary>
+    /// Occurs when the game reports that a loading screen has finished.
+    /// </summary>
+    public event EventHandler LoadingScreenCompleted;
 
     /// <summary>
     /// Occurs when a trade is accepted.
@@ -293,6 +299,8 @@ public class ClientLurker : IDisposable
                 }
 
                 _lastLine = lines.First();
+                // The file is read backwards, but loading events must be published in chronological order.
+                lines.Reverse();
                 foreach (var line in lines)
                 {
                     token.ThrowIfCancellationRequested();
@@ -307,6 +315,31 @@ public class ClientLurker : IDisposable
         {
             Logger.Error(ex, "Stopped watching the game log.");
         }
+    }
+
+    internal static bool IsLoadingScreenCompleted(string line)
+    {
+        var headerEnd = line?.IndexOf(']') ?? -1;
+        if (headerEnd < 0)
+        {
+            return false;
+        }
+
+        const string prefix = "[LOADING SCREEN] (";
+        const string durationMarker = ") Duration = ";
+        const string suffix = " seconds";
+        var message = line.AsSpan(headerEnd + 1).Trim();
+        var durationStart = message.LastIndexOf(durationMarker, StringComparison.Ordinal);
+        if (!message.StartsWith(prefix, StringComparison.Ordinal) || durationStart <= prefix.Length
+            || !message.EndsWith(suffix, StringComparison.Ordinal)
+            || durationStart + durationMarker.Length >= message.Length - suffix.Length)
+        {
+            return false;
+        }
+
+        var duration = message[(durationStart + durationMarker.Length)..^suffix.Length];
+        return double.TryParse(duration, NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds)
+            && double.IsFinite(seconds) && seconds >= 0;
     }
 
     /// <summary>
@@ -350,6 +383,12 @@ public class ClientLurker : IDisposable
             if (generatingLevelEvent != null)
             {                
                 GeneratingLevel?.Invoke(this, generatingLevelEvent);
+                return;
+            }
+
+            if (IsLoadingScreenCompleted(newline))
+            {
+                LoadingScreenCompleted?.Invoke(this, EventArgs.Empty);
                 return;
             }
 

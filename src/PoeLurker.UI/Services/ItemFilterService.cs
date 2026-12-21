@@ -458,7 +458,7 @@ public class ItemFilterService
         }
     }
 
-    public async Task SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null)
+    public async Task<bool> SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null, Func<bool> canApplyInGame = null)
     {
         var player = _playerService.ActivePlayer;
         if (player == null)
@@ -476,7 +476,7 @@ public class ItemFilterService
         var selection = GetFilterSelection(baseFilter, additionalFilter, style ?? SelectedFilterStyle);
         if (string.IsNullOrWhiteSpace(selection.BaseFilterUrl))
         {
-            return;
+            return false;
         }
 
         await _saveLock.WaitAsync(_lifetime);
@@ -485,7 +485,7 @@ public class ItemFilterService
             var downloadedBaseFilter = await GetBaseFilterContentAsync(selection.BaseFilterUrl);
             if (string.IsNullOrWhiteSpace(downloadedBaseFilter) || player != _playerService.ActivePlayer)
             {
-                return;
+                return false;
             }
 
             var valuableRules = string.Empty;
@@ -498,7 +498,7 @@ public class ItemFilterService
 
             if (player != _playerService.ActivePlayer || selection.HighlightValuableItems != HighlightValuableItems)
             {
-                return;
+                return false;
             }
 
             var rules = FilterText.Compose(selection.AdditionalRules, FilterText.Compose(valuableRules, selection.BuildRules));
@@ -507,16 +507,22 @@ public class ItemFilterService
 
             if (player != _playerService.ActivePlayer)
             {
-                return;
+                return false;
             }
 
             var apply = ApplyInGameAsync;
+            if (canApplyInGame != null && (apply == null || !canApplyInGame() || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle)))
+            {
+                return false;
+            }
+
             if (applyInGame && apply != null && !_lifetime.IsCancellationRequested)
             {
                 await apply(ItemFilterFiles.FilterName);
             }
 
             Volatile.Write(ref _lastSavedFilter, selection);
+            return true;
         }
         finally
         {
@@ -575,7 +581,7 @@ public class ItemFilterService
         }
     }
 
-    public async Task<bool> RefreshFilterAsync(bool applyInGame, bool onlyIfNewer = true)
+    public async Task<bool> RefreshFilterAsync(bool applyInGame, bool onlyIfNewer = true, Func<bool> canApplyInGame = null)
     {
         var url = SelectedBaseFilterUrl;
         if (string.IsNullOrWhiteSpace(url))
@@ -587,15 +593,19 @@ public class ItemFilterService
         {
             _files.Invalidate(url);
 
+            if (!onlyIfNewer)
+            {
+                return await SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, SelectedFilterStyle, canApplyInGame);
+            }
+
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
-            if (onlyIfNewer && !HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
+            if (!HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
             {
                 return false;
             }
 
-            await SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, SelectedFilterStyle);
-            return true;
+            return await SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, SelectedFilterStyle, canApplyInGame);
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException)
         {
