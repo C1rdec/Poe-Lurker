@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-21T20:23:41.107697+00:00",
+  "updatedAtUtc": "2026-12-21T21:22:50.344254+00:00",
   "minimumDivinesInclusive": 10,
   "divineRates": {
     "exalted": 303.6,
@@ -39,6 +39,16 @@
       "divineValue": 1911
     },
     {
+      "category": "UniqueSanctumRelics",
+      "name": "The Last Flame",
+      "baseType": "Incense Relic",
+      "detailsId": "the-last-flame-incense-relic",
+      "divineValue": 1911,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 17
+    },
+    {
       "category": "UniqueAccessories",
       "name": "The Gnashing Sash",
       "baseType": "Wide Belt",
@@ -47,16 +57,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4
-    },
-    {
-      "category": "UniqueSanctumRelics",
-      "name": "The Last Flame",
-      "baseType": "Incense Relic",
-      "detailsId": "the-last-flame-incense-relic",
-      "divineValue": 1545,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 14
     },
     {
       "category": "Currency",
@@ -80,10 +80,10 @@
       "name": "Voices",
       "baseType": "Sapphire",
       "detailsId": "voices-sapphire",
-      "divineValue": 365.2,
+      "divineValue": 388.7,
       "variant": null,
       "corrupted": true,
-      "listingCount": 23
+      "listingCount": 28
     },
     {
       "category": "UniqueAccessories",
@@ -154,18 +154,18 @@
       "divineValue": 124.4
     },
     {
+      "category": "Runes",
+      "name": "Aldur's Legacy",
+      "baseType": "Aldur's Legacy",
+      "detailsId": "aldurs-legacy",
+      "divineValue": 120.5
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Silas' Hunger",
       "baseType": "Silas' Hunger",
       "detailsId": "silas-hunger",
       "divineValue": 119.9
-    },
-    {
-      "category": "Runes",
-      "name": "Aldur's Legacy",
-      "baseType": "Aldur's Legacy",
-      "detailsId": "aldurs-legacy",
-      "divineValue": 119.1
     },
     {
       "category": "LineageSupportGems",
@@ -285,6 +285,13 @@
       "listingCount": 3
     },
     {
+      "category": "Ritual",
+      "name": "Omen of Chaotic Quantity",
+      "baseType": "Omen of Chaotic Quantity",
+      "detailsId": "omen-of-chaotic-quantity",
+      "divineValue": 27.83
+    },
+    {
       "category": "UniqueArmours",
       "name": "The Master's Reach",
       "baseType": "Tethering Bands",
@@ -293,13 +300,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 84
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of Chaotic Quantity",
-      "baseType": "Omen of Chaotic Quantity",
-      "detailsId": "omen-of-chaotic-quantity",
-      "divineValue": 26.6
     },
     {
       "category": "LineageSupportGems",
@@ -320,14 +320,7 @@
       "name": "Omen of Chaotic Rarity",
       "baseType": "Omen of Chaotic Rarity",
       "detailsId": "omen-of-chaotic-rarity",
-      "divineValue": 22.33
-    },
-    {
-      "category": "Abyss",
-      "name": "Tecrod's Gaze",
-      "baseType": "Tecrod's Gaze",
-      "detailsId": "tecrods-gaze",
-      "divineValue": 19.35
+      "divineValue": 21
     },
     {
       "category": "LineageSupportGems",
@@ -337,11 +330,25 @@
       "divineValue": 19.34
     },
     {
+      "category": "Abyss",
+      "name": "Tecrod's Gaze",
+      "baseType": "Tecrod's Gaze",
+      "detailsId": "tecrods-gaze",
+      "divineValue": 19.3
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Uhtred's Augury",
       "baseType": "Uhtred's Augury",
       "detailsId": "uhtreds-augury",
       "divineValue": 18.68
+    },
+    {
+      "category": "Runes",
+      "name": "Emergent Vigour",
+      "baseType": "Emergent Vigour",
+      "detailsId": "emergent-vigour",
+      "divineValue": 18.29
     },
     {
       "category": "Expedition",
@@ -351,18 +358,38 @@
       "divineValue": 18.14
     },
     {
-      "category": "Runes",
-      "name": "Emergent Vigour",
-      "baseType": "Emergent Vigour",
-      "detailsId": "emergent-vigour",
-      "divineValue": 18.14
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Esh's Radiance",
       "baseType": "Esh's Radiance",
       "detailsId": "eshs-radiance",
       "divineValue": 17.0
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Chaotic Effectiveness",
+      "baseType": "Omen of Chaotic Effectiveness",
+      "detailsId": "omen-of-chaotic-effectiveness",
+      "divineValue": 17
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Grand Spectrum",
+      "baseType": "Ruby",
+      "detailsId": "grand-spectrum-ruby",
+      "divineValue": 17.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 69
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Pale Sovereign's Demand",
+      "baseType": "Diamond",
+      "detailsId": "pale-sovereigns-demand-diamond",
+      "divineValue": 17.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "LineageSupportGems",
@@ -382,23 +409,6 @@
       "listingCount": 5
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Chaotic Effectiveness",
-      "baseType": "Omen of Chaotic Effectiveness",
-      "detailsId": "omen-of-chaotic-effectiveness",
-      "divineValue": 15.5
-    },
-    {
-      "category": "UniqueJewels",
-      "name": "Pale Sovereign's Demand",
-      "baseType": "Diamond",
-      "detailsId": "pale-sovereigns-demand-diamond",
-      "divineValue": 15.13,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Tetzlapokal's Desire",
       "baseType": "Runemastered Votive Raiment",
@@ -413,7 +423,7 @@
       "name": "Omen of Light",
       "baseType": "Omen of Light",
       "detailsId": "omen-of-light",
-      "divineValue": 14.78
+      "divineValue": 14.64
     },
     {
       "category": "UniqueArmours",
@@ -446,16 +456,6 @@
       "listingCount": 1
     },
     {
-      "category": "UniqueJewels",
-      "name": "Grand Spectrum",
-      "baseType": "Ruby",
-      "detailsId": "grand-spectrum-ruby",
-      "divineValue": 12.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 131
-    },
-    {
       "category": "Fragments",
       "name": "The Arbiter's Reliquary Key",
       "baseType": "The Arbiter's Reliquary Key",
@@ -484,7 +484,7 @@
       "divineValue": 10.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 40
+      "listingCount": 29
     }
   ],
   "etags": {
@@ -493,24 +493,24 @@
     "UniqueAccessories": "W/a7a3fddd57551fb386b76af3d25e8f2a",
     "UniqueFlasks": "W/8a147286679939c185d8899eac43f414",
     "UniqueCharms": "W/67db207d7ec949fa89b1550daf6c9a66",
-    "UniqueJewels": "W/ce37525830dd069e4e1c04bc00e23e7b",
-    "UniqueSanctumRelics": "W/61b19635e51e8e2872448ac9ee1842ac",
-    "UniqueTablets": "W/3acbff2da9108d89a248a593a3fb78c5",
+    "UniqueJewels": "W/37528760f878414d379785ff93d7addd",
+    "UniqueSanctumRelics": "W/5f0bb34d579227fa070a16a282193abc",
+    "UniqueTablets": "W/1659894f00028f297066d691d9307c42",
     "PrecursorTablets": "W/a011ffd293464959622e37f7349e7acc",
     "Currency": "W/bce6b09751cb697ee97fc7c71eca41fa",
     "Fragments": "W/b5572b6a24d722591c3321244c8e3334",
-    "Abyss": "W/3a1034c5a641dbc6e355ecd4c5a6e1a1",
+    "Abyss": "W/3106b38f2bbe19221df3700462544234",
     "UncutGems": "W/b68edfdaaf488bdf68965cde13b9f47d",
     "LineageSupportGems": "W/fb2990fbe4e52624b709500b7f60a468",
     "Essences": "W/24018c9b8372c3b45e9bb22dcf82c8f3",
     "SoulCores": "W/bf3a8eb369481dcc55f59462a027e517",
     "Idols": "W/2c585e03bd61e4832d7c204cc6a1f4f2",
-    "Runes": "W/7a3fcbe5abfee4ae7c794ba81892596d",
-    "Ritual": "W/a993acf16689ab038b93930fd0d8e5dd",
+    "Runes": "W/5b95aa35cbf2c7f817c1cf23fe9de213",
+    "Ritual": "W/9414e979869e5a089b52d8530f00de5b",
     "Expedition": "W/657011bd11c0687677079f1650a25faf",
     "Delirium": "W/d747b887160c8bef31b12e392cdc10f9",
     "Breach": "W/60b3d1460625af504e400c8b712759eb",
-    "Verisium": "W/d2e7ac2e3a9dbf10f8e0b872cd838f15",
-    "Forgemarks": "W/1ec23bd25dd61bbaa7af0afc72a047c4"
+    "Verisium": "W/db2dc8744d1f41259a24b09f2e568d02",
+    "Forgemarks": "W/f55d2d1dfbef499d57f161851743456f"
   }
 }
