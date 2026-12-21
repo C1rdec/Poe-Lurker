@@ -1,6 +1,8 @@
 import argparse
 import json
+import math
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -9,7 +11,15 @@ from urllib.request import Request, urlopen
 
 API_URL = "https://poe.ninja/poe2/api/economy"
 USER_AGENT = "Poe Lurker (https://github.com/C1rdec/Poe-Lurker)"
-MINIMUM_DIVINES = 10
+SNAPSHOT_SCHEMA_VERSION = 2
+ITEM_TIERS = (
+    {"name": "Exceptional", "minimumPrice": 10, "currency": "divine"},
+    {"name": "High", "minimumPrice": 1, "currency": "divine"},
+    {"name": "Valuable", "minimumPrice": 20, "currency": "exalted"},
+    {"name": "Useful", "minimumPrice": 5, "currency": "exalted"},
+    {"name": "Regular", "minimumPrice": 1, "currency": "exalted"},
+    {"name": "Low", "minimumPrice": 0, "currency": "exalted"},
+)
 DIVINE_QUOTE_FIELDS = ("divineRates", "currencyTypeName", "chaosEquivalent", "receiveSparkLine")
 
 STASH_CATEGORIES = (
@@ -43,7 +53,12 @@ def fetch(path, parameters=None, etag=None):
 
 
 def divine_quote(data):
-    rates = data["core"]["rates"]
+    rates = dict(data["core"]["rates"])
+    exalted_rate = rates.get("exalted", 0)
+    if exalted_rate is None or not math.isfinite(exalted_rate) or exalted_rate <= 0:
+        exalted_value = next((line["primaryValue"] for line in data["lines"] if line["id"] == "exalted"), 0)
+        if exalted_value is not None and math.isfinite(exalted_value) and exalted_value > 0:
+            rates["exalted"] = 1 / exalted_value
     chaos_rate = rates.get("chaos", 0)
     if chaos_rate <= 0:
         chaos_value = next((line["primaryValue"] for line in data["lines"] if line["id"] == "chaos"), 0)
@@ -64,6 +79,22 @@ def cached_divine_quote(previous):
     return {field: previous[field] for field in DIVINE_QUOTE_FIELDS}
 
 
+def assign_item_tiers(items, quote):
+    exalted_rate = quote["divineRates"].get("exalted")
+    if exalted_rate is None or not math.isfinite(exalted_rate) or exalted_rate <= 0:
+        raise ValueError("Missing or invalid Divine to Exalted Orb exchange rate")
+
+    rate = Decimal(str(exalted_rate))
+    for item in items:
+        divine_value = Decimal(str(item["divineValue"]))
+        exalted_value = divine_value * rate
+        for tier in ITEM_TIERS:
+            value = divine_value if tier["currency"] == "divine" else exalted_value
+            if value >= tier["minimumPrice"]:
+                item["tier"] = tier["name"]
+                break
+
+
 def collect_category(league, category, exchange, previous):
     path = "exchange/current/overview" if exchange else "stash/current/item/overview"
     previous_etag = previous.get("etags", {}).get(category)
@@ -72,7 +103,7 @@ def collect_category(league, category, exchange, previous):
 
     data, etag = fetch(path, {"league": league, "type": category}, previous_etag)
     if data is None:
-        items = [item for item in previous["items"] if item["category"] == category]
+        items = [item.copy() for item in previous["items"] if item["category"] == category]
         quote = cached_divine_quote(previous) if category == "Currency" else None
         return items, etag, quote
 
@@ -82,8 +113,8 @@ def collect_category(league, category, exchange, previous):
     metadata = {item["id"]: item for item in data.get("items", [])}
     items = []
     for line in data["lines"]:
-        price = line["primaryValue"]
-        if price < MINIMUM_DIVINES:
+        price = line.get("primaryValue")
+        if price is None or not math.isfinite(price) or price <= 0:
             continue
 
         details = metadata[line["id"]] if exchange else line
@@ -118,7 +149,7 @@ def select_league(configured_league):
 def refresh(previous, configured_league=None):
     league = select_league(configured_league)
     if (previous.get("league") != league
-            or previous.get("minimumDivinesInclusive") != MINIMUM_DIVINES):
+            or previous.get("schemaVersion") != SNAPSHOT_SCHEMA_VERSION):
         previous = {}
 
     items = []
@@ -132,13 +163,16 @@ def refresh(previous, configured_league=None):
                 quote = category_quote
             if etag:
                 etags[category] = etag
-            print(f"{category}: {len(category_items)} valuable items")
+            print(f"{category}: {len(category_items)} priced items")
 
+    assign_item_tiers(items, quote)
     items.sort(key=lambda item: (-item["divineValue"], item["category"], item["detailsId"]))
     return {
+        "schemaVersion": SNAPSHOT_SCHEMA_VERSION,
         "league": league,
         "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
-        "minimumDivinesInclusive": MINIMUM_DIVINES,
+        "tiers": ITEM_TIERS,
+        "coveredCategories": [*STASH_CATEGORIES, *EXCHANGE_CATEGORIES],
         **quote,
         "items": items,
         "etags": etags,
