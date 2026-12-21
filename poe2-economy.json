@@ -1,23 +1,23 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-21T13:23:19.301698+00:00",
+  "updatedAtUtc": "2026-12-21T14:24:02.068759+00:00",
   "minimumDivinesInclusive": 10,
   "divineRates": {
-    "exalted": 298.3,
-    "chaos": 24.8
+    "exalted": 297.2,
+    "chaos": 25.18
   },
   "currencyTypeName": "Divine Orb",
-  "chaosEquivalent": 24.8,
+  "chaosEquivalent": 25.18,
   "receiveSparkLine": {
-    "totalChange": 4.36,
+    "totalChange": 4.44,
     "data": [
-      16.26,
-      34.36,
-      12.58,
-      -15.29,
-      -14.49,
-      -1.47,
-      4.36
+      17.01,
+      30.07,
+      8.14,
+      -17.73,
+      -15.08,
+      -2.05,
+      4.44
     ]
   },
   "items": [
@@ -36,7 +36,7 @@
       "name": "Mirror of Kalandra",
       "baseType": "Mirror of Kalandra",
       "detailsId": "mirror-of-kalandra",
-      "divineValue": 1908
+      "divineValue": 1896
     },
     {
       "category": "UniqueSanctumRelics",
@@ -53,7 +53,7 @@
       "name": "Hinekora's Lock",
       "baseType": "Hinekora's Lock",
       "detailsId": "hinekoras-lock",
-      "divineValue": 505.9
+      "divineValue": 497.9
     },
     {
       "category": "UniqueAccessories",
@@ -107,24 +107,24 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Atziri's Communion",
-      "baseType": "Atziri's Communion",
-      "detailsId": "atziris-communion",
-      "divineValue": 187.8
-    },
-    {
-      "category": "LineageSupportGems",
       "name": "Uul-Netol's Embrace",
       "baseType": "Uul-Netol's Embrace",
       "detailsId": "uul-netols-embrace",
-      "divineValue": 177.4
+      "divineValue": 186.6
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Atziri's Communion",
+      "baseType": "Atziri's Communion",
+      "detailsId": "atziris-communion",
+      "divineValue": 184.7
     },
     {
       "category": "Fragments",
       "name": "Azmeri Reliquary Key",
       "baseType": "Azmeri Reliquary Key",
       "detailsId": "azmeri-reliquary-key",
-      "divineValue": 171
+      "divineValue": 176.5
     },
     {
       "category": "UniqueAccessories",
@@ -151,49 +151,49 @@
       "name": "Raven-Touched Shard",
       "baseType": "Raven-Touched Shard",
       "detailsId": "raven-touched-shard",
-      "divineValue": 140.3
+      "divineValue": 140.6
     },
     {
       "category": "LineageSupportGems",
       "name": "Silas' Hunger",
       "baseType": "Silas' Hunger",
       "detailsId": "silas-hunger",
-      "divineValue": 122.1
+      "divineValue": 124.2
     },
     {
       "category": "LineageSupportGems",
       "name": "Seraph's Heart",
       "baseType": "Seraph's Heart",
       "detailsId": "seraphs-heart",
-      "divineValue": 98.43
+      "divineValue": 102.7
     },
     {
       "category": "Runes",
       "name": "Aldur's Legacy",
       "baseType": "Aldur's Legacy",
       "detailsId": "aldurs-legacy",
-      "divineValue": 97.17
+      "divineValue": 98.14
     },
     {
       "category": "LineageSupportGems",
       "name": "Dialla's Desire",
       "baseType": "Dialla's Desire",
       "detailsId": "diallas-desire",
-      "divineValue": 94.79
+      "divineValue": 93.87
     },
     {
       "category": "SoulCores",
       "name": "Jiquani's Thesis",
       "baseType": "Jiquani's Thesis",
       "detailsId": "jiquanis-thesis",
-      "divineValue": 73.18
+      "divineValue": 74.57
     },
     {
       "category": "LineageSupportGems",
       "name": "Her Declaration",
       "baseType": "Her Declaration",
       "detailsId": "her-declaration",
-      "divineValue": 68.02
+      "divineValue": 67.26
     },
     {
       "category": "UniqueAccessories",
@@ -206,6 +206,13 @@
       "listingCount": 18
     },
     {
+      "category": "Fragments",
+      "name": "Tangmazu's Reliquary Key",
+      "baseType": "Tangmazu's Reliquary Key",
+      "detailsId": "tangmazus-reliquary-key",
+      "divineValue": 51.69
+    },
+    {
       "category": "UniqueArmours",
       "name": "Pragmatism",
       "baseType": "Runemastered Explorer Armour",
@@ -216,46 +223,39 @@
       "listingCount": 1
     },
     {
-      "category": "Fragments",
-      "name": "Tangmazu's Reliquary Key",
-      "baseType": "Tangmazu's Reliquary Key",
-      "detailsId": "tangmazus-reliquary-key",
-      "divineValue": 46.73
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Rigwald's Ferocity",
       "baseType": "Rigwald's Ferocity",
       "detailsId": "rigwalds-ferocity",
-      "divineValue": 41.79
+      "divineValue": 42.24
     },
     {
       "category": "LineageSupportGems",
       "name": "Atalui's Bloodletting",
       "baseType": "Atalui's Bloodletting",
       "detailsId": "ataluis-bloodletting",
-      "divineValue": 37.82
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Uhtred's Exodus",
-      "baseType": "Uhtred's Exodus",
-      "detailsId": "uhtreds-exodus",
-      "divineValue": 36.43
-    },
-    {
-      "category": "Fragments",
-      "name": "Zarokh's Reliquary Key: Against the Darkness",
-      "baseType": "Zarokh's Reliquary Key: Against the Darkness",
-      "detailsId": "zarokhs-reliquary-key:-against-the-darkness",
-      "divineValue": 36.14
+      "divineValue": 38.07
     },
     {
       "category": "SoulCores",
       "name": "Guatelitzi's Thesis",
       "baseType": "Guatelitzi's Thesis",
       "detailsId": "guatelitzis-thesis",
-      "divineValue": 35.37
+      "divineValue": 37.61
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Uhtred's Exodus",
+      "baseType": "Uhtred's Exodus",
+      "detailsId": "uhtreds-exodus",
+      "divineValue": 36.3
+    },
+    {
+      "category": "Fragments",
+      "name": "Zarokh's Reliquary Key: Against the Darkness",
+      "baseType": "Zarokh's Reliquary Key: Against the Darkness",
+      "detailsId": "zarokhs-reliquary-key:-against-the-darkness",
+      "divineValue": 33.94
     },
     {
       "category": "UniqueArmours",
@@ -272,7 +272,7 @@
       "name": "Vorana's Siege",
       "baseType": "Vorana's Siege",
       "detailsId": "voranas-siege",
-      "divineValue": 32.6
+      "divineValue": 32.32
     },
     {
       "category": "UniqueArmours",
@@ -283,13 +283,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Xoph's Pyre",
-      "baseType": "Xoph's Pyre",
-      "detailsId": "xophs-pyre",
-      "divineValue": 27.8
     },
     {
       "category": "UniqueArmours",
@@ -303,10 +296,17 @@
     },
     {
       "category": "LineageSupportGems",
+      "name": "Xoph's Pyre",
+      "baseType": "Xoph's Pyre",
+      "detailsId": "xophs-pyre",
+      "divineValue": 26.79
+    },
+    {
+      "category": "LineageSupportGems",
       "name": "Khatal's Rejuvenation",
       "baseType": "Khatal's Rejuvenation",
       "detailsId": "khatals-rejuvenation",
-      "divineValue": 25.87
+      "divineValue": 26.37
     },
     {
       "category": "Ritual",
@@ -316,67 +316,60 @@
       "divineValue": 25.2
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Rakiata's Flow",
-      "baseType": "Rakiata's Flow",
-      "detailsId": "rakiatas-flow",
-      "divineValue": 22.01
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Chaotic Rarity",
       "baseType": "Omen of Chaotic Rarity",
       "detailsId": "omen-of-chaotic-rarity",
-      "divineValue": 20.71
+      "divineValue": 23.29
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Rakiata's Flow",
+      "baseType": "Rakiata's Flow",
+      "detailsId": "rakiatas-flow",
+      "divineValue": 21.47
     },
     {
       "category": "Abyss",
       "name": "Tecrod's Gaze",
       "baseType": "Tecrod's Gaze",
       "detailsId": "tecrods-gaze",
-      "divineValue": 19.79
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of Chaotic Effectiveness",
-      "baseType": "Omen of Chaotic Effectiveness",
-      "detailsId": "omen-of-chaotic-effectiveness",
-      "divineValue": 19.2
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Uhtred's Augury",
-      "baseType": "Uhtred's Augury",
-      "detailsId": "uhtreds-augury",
-      "divineValue": 18.97
+      "divineValue": 19.62
     },
     {
       "category": "Runes",
       "name": "Emergent Vigour",
       "baseType": "Emergent Vigour",
       "detailsId": "emergent-vigour",
-      "divineValue": 18.88
+      "divineValue": 18.86
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Uhtred's Augury",
+      "baseType": "Uhtred's Augury",
+      "detailsId": "uhtreds-augury",
+      "divineValue": 18.4
     },
     {
       "category": "LineageSupportGems",
       "name": "Tul's Stillness",
       "baseType": "Tul's Stillness",
       "detailsId": "tuls-stillness",
-      "divineValue": 17.87
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Esh's Radiance",
-      "baseType": "Esh's Radiance",
-      "detailsId": "eshs-radiance",
-      "divineValue": 17.79
+      "divineValue": 18.02
     },
     {
       "category": "Expedition",
       "name": "Perfect Flux",
       "baseType": "Perfect Flux",
       "detailsId": "perfect-flux",
-      "divineValue": 17.58
+      "divineValue": 17.52
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Esh's Radiance",
+      "baseType": "Esh's Radiance",
+      "detailsId": "eshs-radiance",
+      "divineValue": 17.48
     },
     {
       "category": "UniqueArmours",
@@ -390,10 +383,17 @@
     },
     {
       "category": "Ritual",
+      "name": "Omen of Chaotic Effectiveness",
+      "baseType": "Omen of Chaotic Effectiveness",
+      "detailsId": "omen-of-chaotic-effectiveness",
+      "divineValue": 16.2
+    },
+    {
+      "category": "Ritual",
       "name": "Omen of Light",
       "baseType": "Omen of Light",
       "detailsId": "omen-of-light",
-      "divineValue": 15.28
+      "divineValue": 15.98
     },
     {
       "category": "UniqueJewels",
@@ -460,7 +460,7 @@
       "name": "The Arbiter's Reliquary Key",
       "baseType": "The Arbiter's Reliquary Key",
       "detailsId": "the-arbiters-reliquary-key",
-      "divineValue": 11.36
+      "divineValue": 11.53
     },
     {
       "category": "UniqueJewels",
@@ -483,20 +483,20 @@
     "UniqueSanctumRelics": "W/61b19635e51e8e2872448ac9ee1842ac",
     "UniqueTablets": "W/3acbff2da9108d89a248a593a3fb78c5",
     "PrecursorTablets": "W/a011ffd293464959622e37f7349e7acc",
-    "Currency": "W/7f7d4f537603d89beb5c0eb21d9d223d",
-    "Fragments": "W/53b18d0f71584d4f97e1e214dc3ea796",
-    "Abyss": "W/1e9e230773c0a59bc15e1883de652dec",
-    "UncutGems": "W/c8ccf2ff737cc43771eb31c467d4f06a",
-    "LineageSupportGems": "W/787934afd368c80dcb3a4e3e48498ce8",
-    "Essences": "W/04a702837262452612e0a11a97511d42",
-    "SoulCores": "W/d9953772f44914878da9716b6f7f6d33",
-    "Idols": "W/bee489f6da14ffeb4ecf75427554d652",
-    "Runes": "W/b67eb15fcd8e4d82fc125898df392883",
-    "Ritual": "W/10793bd9d9bc1897773c7cd126377325",
-    "Expedition": "W/f81b5e27c98c829fd1486b546e43886b",
-    "Delirium": "W/e0f5be59fad765b5fb683095c8cecb50",
-    "Breach": "W/a074f74d329b55592e44c977071802d9",
-    "Verisium": "W/ce1021b7fb68bfd4cc169676e5a491f1",
-    "Forgemarks": "W/2bac586fcc426761982a7e972e140777"
+    "Currency": "W/19a5988e513108e6a74724ca0ebfa436",
+    "Fragments": "W/68457f16edf1e87cf5ea38c3d55c6e14",
+    "Abyss": "W/6a64491ea34de76b88f82d4cd03c9c13",
+    "UncutGems": "W/599d32a2c394890a56fb37c949ed5ab6",
+    "LineageSupportGems": "W/04e182747d0c686cc318789bb63b7760",
+    "Essences": "W/e2690c7f38a5de305c7b9cdd5e7f052f",
+    "SoulCores": "W/7c3fcbfa36602351dc17bd4d97a2188d",
+    "Idols": "W/a2602b4b74898eee2f25cdd98355444a",
+    "Runes": "W/85f60eba9f5ae44a253e142f9ab599d8",
+    "Ritual": "W/ad94fc9fe5da6841957238587cb79823",
+    "Expedition": "W/7dff28ac6733181c76cc0021377ab7e2",
+    "Delirium": "W/c9423f3b98853358f5ea847bbdda2301",
+    "Breach": "W/9d52f4a92b71aa4509dd9e37b7d57cad",
+    "Verisium": "W/ec7a097f03f216fd44f0e37399b42be0",
+    "Forgemarks": "W/370aa1191408b87725ba6f73762d53ba"
   }
 }
