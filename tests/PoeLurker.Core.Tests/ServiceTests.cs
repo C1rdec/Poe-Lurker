@@ -65,6 +65,46 @@ public class ServiceTests
     }
 
     [Fact]
+    public async Task Poe2DivineRateUsesPublishedSnapshotAndRetriesFailedRequests()
+    {
+        var requests = 0;
+        using var client = new HttpClient(new StubHandler(request =>
+        {
+            Assert.Equal("https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-economy-data/poe2-divine-rates.json", request.RequestUri!.AbsoluteUri);
+            return ++requests == 1
+                ? new(HttpStatusCode.ServiceUnavailable)
+                : new(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("""
+                        {"league":"Conquerors of Wraeclast","currencyTypeName":"Divine Orb","chaosEquivalent":24.32,
+                         "receiveSparkLine":{"totalChange":14.92,"data":[null,3.48,14.92]}}
+                        """),
+                };
+        }));
+        var service = new GithubService(client);
+        var token = TestContext.Current.CancellationToken;
+        await Assert.ThrowsAsync<HttpRequestException>(() => service.GetPoe2DivineCurrencyLineAsync(token));
+        var quote = await service.GetPoe2DivineCurrencyLineAsync(token);
+        Assert.Equal("Divine Orb", quote.CurrencyTypeName);
+        Assert.Equal(24.32, quote.ChaosEquivalent);
+        Assert.Equal(14.92f, quote.BuyLine.TotalChange);
+        Assert.Equal(new float?[] { null, 3.48f, 14.92f }, quote.BuyLine.Data);
+        Assert.Same(quote, await service.GetPoe2DivineCurrencyLineAsync(token));
+        Assert.Equal(2, requests);
+    }
+
+    [Fact]
+    public async Task Poe2DivineRateHandlesUnavailableQuote()
+    {
+        using var client = new HttpClient(new StubHandler(_ => new(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""{"currencyTypeName":"Divine Orb","chaosEquivalent":null,"receiveSparkLine":null}"""),
+        }));
+        var service = new GithubService(client);
+        Assert.Null(await service.GetPoe2DivineCurrencyLineAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public async Task FilterFileReplacesPreviousOutputAndPreservesDownloadedText()
     {
         var directory = Directory.CreateTempSubdirectory("PoeLurkerTests-");

@@ -7,14 +7,12 @@
 namespace PoeLurker.UI.ViewModels;
 
 using System;
-using System.ComponentModel;
 using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.UI.Models;
-using PoeLurker.UI.Services;
 using ProcessLurker;
 
 /// <summary>
@@ -25,9 +23,6 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     #region Fields
 
     private readonly IEventAggregator _eventAggregator;
-    private readonly ItemFilterService _itemFilterService;
-    private GameSession _session;
-    private System.Action _openAdvancedItemFilter;
     private bool _updateRequired;
 
     #endregion
@@ -42,21 +37,16 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     /// <param name="clientLurker">The client lurker.</param>
     /// <param name="processLurker">The process lurker.</param>
     /// <param name="settingsService">The settings service.</param>
-    /// <param name="itemFilterService">The current game's item filter service.</param>
     public ManaBulbViewModel(
         IEventAggregator eventAggregator,
         DockingHelper dockingHelper,
         ClientLurker clientLurker,
         ProcessService processLurker,
-        SettingsService settingsService,
-        ItemFilterService itemFilterService)
+        SettingsService settingsService)
         : base(dockingHelper, processLurker, settingsService, clientLurker)
     {
         _eventAggregator = eventAggregator;
         _eventAggregator.SubscribeOnPublishedThread(this);
-        _itemFilterService = itemFilterService;
-        _itemFilterService.BuildAttributeFilterChanged += ItemFilterService_BuildAttributeFilterChanged;
-        PropertyChanged += ManaBulb_PropertyChanged;
 
         ClientLurker.LocationChanged += Lurker_LocationChanged;
         SettingsService.OnSave += SettingsService_OnSave;
@@ -65,17 +55,6 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     #endregion
 
     #region Properties
-
-    public bool ShowBuildAttributeStatus => PoeApplicationContext.Poe2
-        && _session?.IsInHideoutOrTown == true
-        && _itemFilterService.ItemFilterEnabled && _itemFilterService.HighlightBuildAttribute
-        && _itemFilterService.HasAttributeSelection;
-
-    public string BuildAttributeItemClass => _itemFilterService.BuildAttributeItemClass;
-
-    public bool HasBuildAttributeItemClass => !string.IsNullOrWhiteSpace(BuildAttributeItemClass);
-
-    public LeagueViewModel LeagueAction => ActionView as LeagueViewModel;
 
     /// <summary>
     /// Gets the default action.
@@ -96,40 +75,6 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     #endregion
 
     #region Methods
-
-    internal void Initialize(GameSession session, System.Action openAdvancedItemFilter)
-    {
-        _session = session;
-        _openAdvancedItemFilter = openAdvancedItemFilter;
-        _session.HideoutOrTownChanged += Session_HideoutOrTownChanged;
-        NotifyOfPropertyChange(nameof(ShowBuildAttributeStatus));
-    }
-
-    public void OpenAdvancedItemFilter()
-    {
-        if (ShowBuildAttributeStatus)
-        {
-            _openAdvancedItemFilter?.Invoke();
-        }
-    }
-
-    private void ItemFilterService_BuildAttributeFilterChanged(object sender, EventArgs e)
-    {
-        NotifyOfPropertyChange(nameof(ShowBuildAttributeStatus));
-        NotifyOfPropertyChange(nameof(BuildAttributeItemClass));
-        NotifyOfPropertyChange(nameof(HasBuildAttributeItemClass));
-    }
-
-    private void Session_HideoutOrTownChanged(object sender, EventArgs e)
-        => NotifyOfPropertyChange(nameof(ShowBuildAttributeStatus));
-
-    private void ManaBulb_PropertyChanged(object sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(ActionView))
-        {
-            NotifyOfPropertyChange(nameof(LeagueAction));
-        }
-    }
 
     /// <summary>
     /// Handles the message.
@@ -180,15 +125,6 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     {
         if (close)
         {
-            if (_session != null)
-            {
-                _session.HideoutOrTownChanged -= Session_HideoutOrTownChanged;
-                _session = null;
-            }
-
-            _itemFilterService.BuildAttributeFilterChanged -= ItemFilterService_BuildAttributeFilterChanged;
-            PropertyChanged -= ManaBulb_PropertyChanged;
-            _openAdvancedItemFilter = null;
             ClientLurker.LocationChanged -= Lurker_LocationChanged;
             SettingsService.OnSave -= SettingsService_OnSave;
             _eventAggregator.Unsubscribe(this);

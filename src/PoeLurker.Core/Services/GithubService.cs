@@ -13,6 +13,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using PoeLurker.Core.Models;
+using PoeLurker.Patreon.Models.Ninja;
 
 /// <summary>
 /// Represents the Github Service.
@@ -21,6 +22,8 @@ using PoeLurker.Core.Models;
 public class GithubService : HttpServiceBase
 {
     private const string DataUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/main/assets/Data/";
+    private const string DivineRatesUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-economy-data/poe2-divine-rates.json";
+    private static readonly TimeSpan DivineRatesRefreshInterval = TimeSpan.FromMinutes(5);
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNameCaseInsensitive = true,
@@ -30,6 +33,8 @@ public class GithubService : HttpServiceBase
     private readonly object _cacheLock = new();
     private Task<List<Gem>> _gemsTask;
     private Task<List<UniqueItem>> _itemsTask;
+    private Task<CurrencyLine> _divineRatesTask;
+    private DateTimeOffset _divineRatesFreshUntil;
     private IReadOnlyList<WikiItem> _searchIndex = [];
 
     public GithubService(HttpClient client) : base(client)
@@ -69,6 +74,41 @@ public class GithubService : HttpServiceBase
         await Task.WhenAll(gems, uniques).WaitAsync(token);
         _searchIndex = (await gems).Concat<WikiItem>(await uniques).ToArray();
     }
+
+    /// <summary>Gets the Divine Orb price in Chaos Orbs from the published PoE 2 challenge league snapshot.</summary>
+    public Task<CurrencyLine> GetPoe2DivineCurrencyLineAsync(CancellationToken token = default)
+    {
+        lock (_cacheLock)
+        {
+            if (_divineRatesTask == null || _divineRatesTask.IsFaulted || _divineRatesTask.IsCanceled
+                || (_divineRatesTask.IsCompleted && DateTimeOffset.UtcNow >= _divineRatesFreshUntil))
+            {
+                _divineRatesFreshUntil = DateTimeOffset.UtcNow + DivineRatesRefreshInterval;
+                _divineRatesTask = LoadDivineRatesAsync();
+            }
+
+            return _divineRatesTask.WaitAsync(token);
+        }
+    }
+
+    private async Task<CurrencyLine> LoadDivineRatesAsync()
+    {
+        var json = await GetText(DivineRatesUrl).ConfigureAwait(false);
+        var snapshot = JsonSerializer.Deserialize<DivineRatesSnapshot>(json, Options);
+        if (snapshot?.ChaosEquivalent is not double rate || rate <= 0 || !double.IsFinite(rate))
+        {
+            return null;
+        }
+
+        return new CurrencyLine
+        {
+            CurrencyTypeName = snapshot.CurrencyTypeName,
+            ChaosEquivalent = rate,
+            BuyLine = snapshot.ReceiveSparkLine,
+        };
+    }
+
+    private sealed record DivineRatesSnapshot(string CurrencyTypeName, double? ChaosEquivalent, SparkLine ReceiveSparkLine);
 
     public IEnumerable<WikiItem> Search(string value)
         => string.IsNullOrEmpty(value)

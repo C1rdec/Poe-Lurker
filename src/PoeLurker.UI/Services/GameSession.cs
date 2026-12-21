@@ -20,12 +20,12 @@ internal sealed class GameSession : IDisposable
     private readonly SoundService _soundService;
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Poe2NinjaService _poe2Ninja;
+    private readonly GithubService _githubService;
     private Task _divineCurrencyLoad = Task.CompletedTask;
     private DateTimeOffset _lastAutomaticFilterApply = DateTimeOffset.MinValue;
     private bool _refreshingItemFilter;
     private bool _awaitingAreaLoad;
     private bool _areaLoaded;
-    private string _leagueId;
     private CurrencyLine _divineCurrencyLine;
     private bool _inHideout;
     private bool _inTown;
@@ -46,6 +46,7 @@ internal sealed class GameSession : IDisposable
         try
         {
             _poe2Ninja = PoeApplicationContext.Poe2 ? new Poe2NinjaService() : null;
+            _githubService = PoeApplicationContext.Poe2 ? _container.GetInstance<GithubService>() : null;
             Client.GeneratingLevel += OnGeneratingLevel;
             Client.LoadingScreenCompleted += OnLoadingScreenCompleted;
             Player = new PlayerService(Client);
@@ -72,8 +73,6 @@ internal sealed class GameSession : IDisposable
     public ClientLurker Client { get; }
     public PlayerService Player { get; }
     public ItemFilterService ItemFilter { get; }
-
-    public string LeagueId => _leagueId;
 
     /// <summary>Gets the latest PoE 2 Divine Orb quote cached for this session.</summary>
     public CurrencyLine DivineCurrencyLine => _divineCurrencyLine;
@@ -116,7 +115,6 @@ internal sealed class GameSession : IDisposable
         }
 
         _disposed = true;
-        _leagueId = null;
         _divineCurrencyLine = null;
         if (IsInHideoutOrTown)
         {
@@ -153,7 +151,7 @@ internal sealed class GameSession : IDisposable
     // This runs on the shell's UI thread, which also disposes the session.
     public void RefreshDivineCurrencyLine()
     {
-        if (!_disposed && _settingsService.DivineRatioEnabled && _poe2Ninja != null && _divineCurrencyLoad.IsCompleted)
+        if (!_disposed && _settingsService.DivineRatioEnabled && _githubService != null && _divineCurrencyLoad.IsCompleted)
         {
             _divineCurrencyLoad = LoadDivineCurrencyLineAsync(_lifetime.Token);
         }
@@ -163,25 +161,7 @@ internal sealed class GameSession : IDisposable
     {
         try
         {
-            var leagueId = LeagueId;
-            if (string.IsNullOrWhiteSpace(leagueId))
-            {
-                var leagues = await _poe2Ninja.GetLeaguesAsync(token);
-                if (_disposed)
-                {
-                    return;
-                }
-
-                leagueId = leagues.FirstOrDefault()?.Id;
-                if (string.IsNullOrWhiteSpace(leagueId))
-                {
-                    return;
-                }
-
-                _leagueId = leagueId;
-            }
-
-            var line = await _poe2Ninja.GetDivineRationAsync(leagueId, token);
+            var line = await _githubService.GetPoe2DivineCurrencyLineAsync(token);
             if (!_disposed && line != null)
             {
                 _divineCurrencyLine = line;

@@ -878,21 +878,6 @@ public class BuildViewModel : PoeOverlayBase
         NotifyOfPropertyChange(() => IsBuildSelectorVisible);
     }
 
-    internal void OpenAdvancedItemFilter()
-    {
-        if (!IsActive)
-        {
-            return;
-        }
-
-        IsPlannerSettingsOpen = false;
-        IsSkillTreeOpen = false;
-        ShowBuildDetails();
-        BuildDetails.OpenAdditionalFilterEditor();
-        IsOpen = true;
-        SetInForeground();
-    }
-
     private async Task ApplyFilterIfChanged(bool force = false)
     {
         if (!_itemFilterService.ItemFilterEnabled || (!force && _itemFilterService.IsSelectedFilterCurrent))

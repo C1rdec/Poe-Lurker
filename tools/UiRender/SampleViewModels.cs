@@ -372,14 +372,6 @@ public sealed class ManaBulbSampleViewModel : PropertyChangedBase
     public bool HasAction => false;
     public bool DebugEnabled => false;
     public object ActionView { get; set; }
-    public LeagueViewModel LeagueAction => ActionView as LeagueViewModel;
-    public bool ShowBuildAttributeStatus { get; set; } = true;
-    public string BuildAttributeItemClass { get; set; } = "Helmets";
-    public bool HasBuildAttributeItemClass => !string.IsNullOrEmpty(BuildAttributeItemClass);
-
-    public void OpenAdvancedItemFilter()
-    {
-    }
 }
 
 /// <summary>

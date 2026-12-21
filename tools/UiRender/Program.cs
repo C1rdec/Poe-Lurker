@@ -259,7 +259,7 @@ public static class Program
             }
 
             DrawLayer(window);
-            if (window is PoeLurker.UI.Views.ManaBulbView or PoeLurker.UI.Views.LifeBulbView)
+            if (window is PoeLurker.UI.Views.LifeBulbView)
             {
                 foreach (var layer in window.OwnedWindows.OfType<Window>().Where(layer => layer.IsVisible))
                 {
