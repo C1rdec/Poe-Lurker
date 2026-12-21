@@ -1,0 +1,66 @@
+name: Update PoE 2 economy
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'League ID (leave blank to use the repository variable or current challenge league)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: poe2-economy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATA_BRANCH: poe2-economy-data
+      DATA_FILE: poe2-economy.json
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Load previous snapshot
+        id: previous
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin "refs/heads/$DATA_BRANCH"; then
+            git fetch --depth=1 origin "$DATA_BRANCH"
+            git show "FETCH_HEAD:$DATA_FILE" > "$RUNNER_TEMP/previous-economy.json"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch and filter poe.ninja prices
+        env:
+          ECONOMY_LEAGUE: ${{ inputs.league || vars.POE2_ECONOMY_LEAGUE }}
+        run: |
+          python3 .github/scripts/update-poe2-economy.py "$RUNNER_TEMP/$DATA_FILE" \
+            --previous "$RUNNER_TEMP/previous-economy.json" --league "$ECONOMY_LEAGUE"
+
+      - name: Publish snapshot
+        env:
+          DATA_BRANCH_EXISTS: ${{ steps.previous.outputs.exists }}
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "$DATA_BRANCH_EXISTS" = 'true' ]; then
+            git switch --create "$DATA_BRANCH" FETCH_HEAD
+          else
+            git switch --orphan "$DATA_BRANCH"
+          fi
+          cp "$RUNNER_TEMP/$DATA_FILE" "$DATA_FILE"
+          git add -- "$DATA_FILE"
+          git diff --cached --quiet || git commit -m 'Update PoE 2 economy snapshot'
+          git push origin "HEAD:refs/heads/$DATA_BRANCH"
