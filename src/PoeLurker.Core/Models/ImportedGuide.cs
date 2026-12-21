@@ -1,6 +1,7 @@
 namespace PoeLurker.Core.Models;
 
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
 public sealed class ImportedGuide
@@ -16,7 +17,44 @@ public sealed class ImportedGuide
     public DateTimeOffset ImportedAt { get; set; }
     public List<ImportedGuideVariant> Variants { get; set; } = [];
 
+    [JsonIgnore]
+    public string Author
+    {
+        get
+        {
+            var match = MatchAuthor(TitleWithoutVersion);
+            return match.Success ? match.Groups["author"].Value : NativeAuthor ?? ProfileAuthor;
+        }
+    }
+
     internal string DisplayName
+    {
+        get
+        {
+            var title = TitleWithoutVersion;
+            var match = MatchAuthor(title);
+            return match.Success ? title[match.Length..] : title;
+        }
+    }
+
+    private string NativeAuthor => Variants.Select(variant => variant.NativeBuild?["author"])
+        .OfType<JsonValue>()
+        .Select(value => value.TryGetValue<string>(out var author) ? author : null)
+        .FirstOrDefault(author => !string.IsNullOrWhiteSpace(author));
+
+    private string ProfileAuthor => Source == "Mobalytics"
+        && Uri.TryCreate(CanonicalUrl, UriKind.Absolute, out var uri)
+        && uri.AbsolutePath.Trim('/').Split('/') is ["poe-2", "profile", var profile, "builds", _]
+            ? profile : null;
+
+    private Match MatchAuthor(string title)
+    {
+        var author = NativeAuthor ?? ProfileAuthor;
+        var pattern = string.IsNullOrWhiteSpace(author) ? @"\S+?" : $@"(?:{Regex.Escape(author)}|\S+?)";
+        return Regex.Match(title ?? string.Empty, $@"^(?<author>{pattern})['’]s\s+(?=\S)", RegexOptions.IgnoreCase);
+    }
+
+    private string TitleWithoutVersion
     {
         get
         {

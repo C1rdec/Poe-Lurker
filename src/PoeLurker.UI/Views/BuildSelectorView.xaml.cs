@@ -59,6 +59,17 @@ public partial class BuildSelectorView : UserControl
         }, DispatcherPriority.Input);
     }
 
+    private void OnBuildTitleToolTipOpening(object sender, ToolTipEventArgs e)
+    {
+        var title = (TextBlock)sender;
+        var typeface = new Typeface(title.FontFamily, title.FontStyle, title.FontWeight, title.FontStretch);
+        var text = new FormattedText(title.Text, title.Language.GetSpecificCulture(), title.FlowDirection,
+            typeface, title.FontSize, title.Foreground, null, TextOptions.GetTextFormattingMode(title),
+            VisualTreeHelper.GetDpi(title).PixelsPerDip);
+
+        e.Handled = text.Width <= title.ActualWidth - title.Padding.Left - title.Padding.Right;
+    }
+
     private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         if (IsVisible)

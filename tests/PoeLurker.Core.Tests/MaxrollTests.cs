@@ -26,6 +26,8 @@ public class MaxrollTests
 
             var build = await service.ImportGuideAsync(GuideUrl + "#skills", token);
             Assert.Equal("Maxroll", build.ImportedGuide.Source);
+            Assert.Equal("Plant Build", build.Name);
+            Assert.Equal("GuideAuthor", build.ImportedGuide.Author);
             Assert.Equal(GuideUrl + "#skills", build.SourceUrl);
             Assert.Equal("Sorceress", build.Class);
             Assert.Equal("Disciple of Varashta", build.Ascendancy);
@@ -65,6 +67,8 @@ public class MaxrollTests
             await File.WriteAllTextAsync(repeated.FilePath, JsonSerializer.Serialize(repeated.ImportedGuide), token);
             var restored = Assert.Single(service.Get());
             Assert.Equal("Maxroll", restored.ImportedGuide.Source);
+            Assert.Equal("GuideAuthor", restored.ImportedGuide.Author);
+            Assert.Single(service.Get(searchText: "GuideAuthor"));
             Assert.Equal(3, restored.SkillTrees.Count);
             pathOfBuilding.SelectGuideVariant(restored, "abc12345:endgame");
             AssertNoLevelIntervals(restored.SelectedVariant.NativeBuild);
@@ -180,7 +184,7 @@ public class MaxrollTests
                 ["profiles"] = new JsonArray(configuration, maps, endgame),
                 ["items"] = JsonNode.Parse("""{"1":{"base":"staff","rarity":"rare"},"2":{"base":"boots","rarity":"unique","unique":"FourUniqueBootsDex5"}}"""),
             };
-            return JsonSerializer.Serialize(new { id = "abc12345", game = "poe2", name = "Plant Build", date = "2026-12-14 05:26:43", data = data.ToJsonString() });
+            return JsonSerializer.Serialize(new { id = "abc12345", game = "poe2", name = "Plant Build", user = new { username = "GuideAuthor" }, date = "2026-12-14 05:26:43", data = data.ToJsonString() });
         }
 
         private const string Configuration = """

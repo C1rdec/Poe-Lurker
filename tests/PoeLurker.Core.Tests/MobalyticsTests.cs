@@ -72,17 +72,18 @@ public class MobalyticsTests
     }
 
     [Theory]
-    [InlineData("[1.0] Radiant Grief Ritualist - Leveling & End Game", "Radiant Grief Ritualist - Leveling & End Game")]
-    [InlineData("Raxx's 1.0 Plant Oracle Druid", "Raxx's Plant Oracle Druid")]
-    [InlineData("Cyclone (v0.3.1b)", "Cyclone")]
-    [InlineData("Cyclone - Patch 0.4 - Endgame", "Cyclone - Endgame")]
-    [InlineData("Ky's Poison Blade Vortex Pathfinder Level 1 to Endgame", "Ky's Poison Blade Vortex Pathfinder Level 1 to Endgame")]
-    [InlineData("[1.0]", "[1.0]")]
-    public void GuideDisplayTitleRemovesVersion(string original, string expected)
+    [InlineData("[1.0] Radiant Grief Ritualist - Leveling & End Game", "Radiant Grief Ritualist - Leveling & End Game", null)]
+    [InlineData("Raxx's 1.0 Plant Oracle Druid", "Plant Oracle Druid", "Raxx")]
+    [InlineData("Cyclone (v0.3.1b)", "Cyclone", null)]
+    [InlineData("Cyclone - Patch 0.4 - Endgame", "Cyclone - Endgame", null)]
+    [InlineData("Ky's Poison Blade Vortex Pathfinder Level 1 to Endgame", "Poison Blade Vortex Pathfinder Level 1 to Endgame", "Ky")]
+    [InlineData("[1.0]", "[1.0]", null)]
+    public void GuideDisplayTitleRemovesVersionAndAuthor(string original, string expected, string author)
     {
         var guide = new ImportedGuide { Name = original };
         var build = new PathOfBuildingService().CreateImportedBuild(guide, "guide.json");
         Assert.Equal(expected, build.Name);
+        Assert.Equal(author, guide.Author);
         Assert.Equal(original, guide.Name);
     }
 
@@ -97,6 +98,7 @@ public class MobalyticsTests
         Assert.Empty(handler.Operations);
         var guide = await service.GetGuideAsync("https://mobalytics.gg/poe-2/profile/author/builds/cyclone", token);
         Assert.Equal(GuideId, guide.DocumentId);
+        Assert.Equal("author", guide.Author);
         Assert.Contains("userGeneratedDocumentBySlugifiedName", handler.Operations);
     }
 

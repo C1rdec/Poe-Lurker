@@ -125,6 +125,29 @@ public static class Program
         }
 
         window.UpdateLayout();
+        ToolTip titleToolTip = null;
+        if (options.Sample == "selector-tooltip" && viewModel is BuildSampleViewModel)
+        {
+            var titles = FindVisuals<TextBlock>(window).Where(text => text.ToolTip is ToolTip && text.IsVisible).ToArray();
+            var longTitle = titles.First(text => text.Text == "Spark Comet Stormweaver");
+            var shortTitle = titles.First(text => text.Text == "Master");
+            foreach (var title in new[] { longTitle, shortTitle })
+            {
+                var args = (ToolTipEventArgs)Activator.CreateInstance(typeof(ToolTipEventArgs),
+                    BindingFlags.Instance | BindingFlags.NonPublic, null, [true], CultureInfo.InvariantCulture);
+                title.RaiseEvent(args);
+                if (args.Handled != (title == shortTitle))
+                {
+                    throw new InvalidOperationException($"Unexpected tooltip visibility for '{title.Text}'.");
+                }
+            }
+
+            titleToolTip = (ToolTip)longTitle.ToolTip;
+            titleToolTip.PlacementTarget = longTitle;
+            titleToolTip.IsOpen = true;
+            Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        }
+
         Directory.CreateDirectory(options.OutputDirectory);
         BitmapSource largest = null;
         var largestScale = 0d;
@@ -132,6 +155,15 @@ public static class Program
         {
             var bitmap = RenderWindow(window, scale);
             Save(bitmap, Path.Combine(options.OutputDirectory, $"{baseName}{ScaleSuffix(scale)}.png"));
+            if (titleToolTip != null)
+            {
+                var tooltipBitmap = new RenderTargetBitmap(
+                    (int)Math.Ceiling(titleToolTip.ActualWidth * scale),
+                    (int)Math.Ceiling(titleToolTip.ActualHeight * scale),
+                    96 * scale, 96 * scale, PixelFormats.Pbgra32);
+                tooltipBitmap.Render(titleToolTip);
+                Save(tooltipBitmap, Path.Combine(options.OutputDirectory, $"{baseName}-tooltip{ScaleSuffix(scale)}.png"));
+            }
             if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
             {
                 var popup = FindVisuals<Popup>(window).Single(p => p.IsOpen);
@@ -166,6 +198,11 @@ public static class Program
             }
 
             dialog.GetAwaiter().GetResult();
+        }
+
+        if (titleToolTip != null)
+        {
+            titleToolTip.IsOpen = false;
         }
 
         window.Close();

@@ -15,6 +15,26 @@
     <SolidColorBrush x:Key="BuildOverlay.Brushes.Inset" Color="#121211" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.Popup" Color="#1A1918" />
 
+    <Style x:Key="OverlayToolTip" TargetType="ToolTip">
+        <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Text}" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Padding="{TemplateBinding Padding}"
+                            Background="{StaticResource BuildOverlay.Brushes.Popup}"
+                            BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                            BorderThickness="1"
+                            CornerRadius="4">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <LinearGradientBrush x:Key="BuildOverlay.Brushes.Panel" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#1E1C19" />
         <GradientStop Offset="1" Color="#141413" />

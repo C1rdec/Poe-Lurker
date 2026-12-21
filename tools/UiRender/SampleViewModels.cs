@@ -245,7 +245,7 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
             BuildDetails.SkillTrees.Add(new SkillTreeInformation { Title = "Late Endgame", VariantId = "endgame" });
             BuildDetails.SelectedSkillTree = BuildDetails.SkillTrees[1];
         }
-        IsBuildSelectorVisible = sample is "selector" or "selector-empty" or "selector-import" or "selector-delete";
+        IsBuildSelectorVisible = sample is "selector" or "selector-empty" or "selector-import" or "selector-delete" or "selector-tooltip";
         BuildSelector.IsImportPanelVisible = sample == "selector-import";
         if (sample == "selector-empty")
         {
@@ -301,11 +301,11 @@ public sealed class BuildSelectorSampleViewModel : PropertyChangedBase
     [
         new(new PathOfBuildingService().CreateImportedBuild(new ImportedGuide
         {
-            Name = "[1.0] Spark Comet Stormweaver", ClassName = "Sorceress", Ascendancy = "Stormweaver",
+            Name = "[1.0] Raxx's Spark Comet Stormweaver", ClassName = "Sorceress", Ascendancy = "Stormweaver",
         }, "sample.json")),
         new(new PathOfBuildingService().CreateImportedBuild(new ImportedGuide
         {
-            Source = "Maxroll", Name = "[1.0] Behemoth - Armour Stacker", ClassName = "Warrior", Ascendancy = "Titan",
+            Source = "Maxroll", Name = "[1.0] ZIGGYD's Behemoth - Armour Stacker", ClassName = "Warrior", Ascendancy = "Titan",
         }, "sample2.json")),
         new(new Build { Name = "Master", Class = "Mercenary", Ascendancy = "Witchhunter", IsPoe2 = true }),
         new(new Build { Name = "Perma Eclipse", Class = "Monk", Ascendancy = "Acolyte of Chayula", IsPoe2 = true }) { Selected = true },

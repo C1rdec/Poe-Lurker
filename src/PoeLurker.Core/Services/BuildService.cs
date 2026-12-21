@@ -142,7 +142,8 @@ public class BuildService
         }
 
         var page = entries.Where(entry => string.IsNullOrEmpty(query) || entry.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
-                || entry.Guide?.Name.Contains(query, StringComparison.OrdinalIgnoreCase) == true)
+                || entry.Guide?.Name.Contains(query, StringComparison.OrdinalIgnoreCase) == true
+                || entry.Guide?.Author?.Contains(query, StringComparison.OrdinalIgnoreCase) == true)
             .OrderByDescending(entry => entry.File.LastWriteTimeUtc).ThenBy(entry => entry.File.FullName, StringComparer.OrdinalIgnoreCase)
             .Skip(skip).Take(count).ToArray();
         var results = new Build[page.Length];

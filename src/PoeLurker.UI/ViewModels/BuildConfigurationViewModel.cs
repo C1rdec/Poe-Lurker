@@ -46,6 +46,10 @@ public class BuildConfigurationViewModel : PropertyChangedBase
 
     public string GuideSource => Build.ImportedGuide?.Source;
 
+    public string GuideAuthor => Build.ImportedGuide?.Author;
+
+    public bool HasGuideAuthor => !string.IsNullOrWhiteSpace(GuideAuthor);
+
     /// <summary>
     /// Gets or sets skill trees.
     /// </summary>

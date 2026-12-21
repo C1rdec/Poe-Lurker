@@ -15,6 +15,16 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SelectorTitleToolTip" TargetType="ToolTip" BasedOn="{StaticResource OverlayToolTip}">
+                <Setter Property="Content" Value="{Binding PlacementTarget.Text, RelativeSource={RelativeSource Self}}" />
+                <Setter Property="ContentTemplate">
+                    <Setter.Value>
+                        <DataTemplate>
+                            <TextBlock MaxWidth="320" Text="{Binding}" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <Style x:Key="SelectorAction" TargetType="Button">
                 <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
                 <Setter Property="FontSize" Value="16" />
@@ -235,17 +245,30 @@
                                                            VerticalAlignment="Center"
                                                            FontSize="18" FontWeight="Bold" Foreground="White"
                                                            Text="{Binding DisplayName}"
-                                                           TextTrimming="CharacterEllipsis" />
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTipOpening="OnBuildTitleToolTipOpening">
+                                                    <TextBlock.ToolTip>
+                                                        <ToolTip Style="{StaticResource SelectorTitleToolTip}" />
+                                                    </TextBlock.ToolTip>
+                                                </TextBlock>
                                             </Grid>
                                             <Grid Grid.RowSpan="2"
                                                   Grid.Column="1"
                                                   Visibility="{Binding HasBuildName, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                <TextBlock Margin="19,0,8,0"
-                                                           HorizontalAlignment="Left"
-                                                           VerticalAlignment="Center"
-                                                           FontSize="18" FontWeight="Bold" Foreground="White"
-                                                           Text="{Binding BuildName}"
-                                                           TextTrimming="CharacterEllipsis" />
+                                                <StackPanel Margin="19,0,8,0" VerticalAlignment="Center">
+                                                    <TextBlock FontSize="18" FontWeight="Bold" Foreground="White"
+                                                               Text="{Binding BuildName}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               ToolTipOpening="OnBuildTitleToolTipOpening">
+                                                        <TextBlock.ToolTip>
+                                                            <ToolTip Style="{StaticResource SelectorTitleToolTip}" />
+                                                        </TextBlock.ToolTip>
+                                                    </TextBlock>
+                                                    <TextBlock FontSize="12" Foreground="{StaticResource BuildOverlay.Brushes.Text}"
+                                                               Text="{Binding GuideAuthor}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Visibility="{Binding HasGuideAuthor, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                </StackPanel>
                                             </Grid>
                                             <StackPanel Grid.RowSpan="2"
                                                         Grid.Column="0"
