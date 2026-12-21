@@ -198,6 +198,8 @@ public class ItemFilterService
         }
     }
 
+    public bool HasCustomNinjaSound => AssetService.Exists(SoundService.NinjaFilterSoundFileName);
+
     public bool HighlightValuableItems
     {
         get => _playerService.ActivePlayer?.HighlightValuableItems ?? _pendingHighlightValuableItems;
@@ -484,10 +486,11 @@ public class ItemFilterService
             {
                 var items = await _poe2Ninja.GetValuableItemsAsync(_lifetime);
                 var validBaseTypes = ItemBaseTypes.All.Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
-                valuableRules = FilterText.GetValuableItemRules(items.Where(item => validBaseTypes.Contains(item.BaseType)));
+                valuableRules = FilterText.GetValuableItemRules(items.Where(item => validBaseTypes.Contains(item.BaseType)), selection.CustomSoundPath);
             }
 
-            if (player != _playerService.ActivePlayer || selection.HighlightValuableItems != HighlightValuableItems)
+            if (player != _playerService.ActivePlayer || selection.HighlightValuableItems != HighlightValuableItems
+                || selection.CustomSoundPath != GetCustomNinjaSoundPath())
             {
                 return false;
             }
@@ -524,8 +527,12 @@ public class ItemFilterService
     private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
     {
         return new FilterSelection(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
-            BuildFilterRule, HighlightValuableItems);
+            BuildFilterRule, HighlightValuableItems, GetCustomNinjaSoundPath());
     }
+
+    private string GetCustomNinjaSoundPath() => HighlightValuableItems && HasCustomNinjaSound
+        ? AssetService.GetFilePath(SoundService.NinjaFilterSoundFileName)
+        : null;
 
     public string GetBaseFilterUrl(string baseFilter, string style = null)
     {
@@ -604,5 +611,5 @@ public class ItemFilterService
         }
     }
 
-    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules, bool HighlightValuableItems);
+    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules, bool HighlightValuableItems, string CustomSoundPath);
 }

@@ -27,6 +27,8 @@ public class SoundService
     /// </summary>
     public static readonly string ItemAlertFileName = "ItemAlert.mp3";
 
+    public const string NinjaFilterSoundFileName = "NinjaFilter.mp3";
+
     private WaveOutEvent _currentSound;
 
     #endregion

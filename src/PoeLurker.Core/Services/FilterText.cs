@@ -20,8 +20,11 @@ public static class FilterText
             ? baseFilter
             : $"{additionalRules.TrimEnd()}\n\n{baseFilter}";
 
-    public static string GetValuableItemRules(IEnumerable<Poe2ValuableItem> items)
+    public static string GetValuableItemRules(IEnumerable<Poe2ValuableItem> items, string customSoundPath = null)
     {
+        var sound = customSoundPath == null
+            ? "PlayAlertSound 15 300"
+            : $"PlayAlertSound 15 300\n    CustomAlertSoundOptional \"{customSoundPath}\" 300";
         var blocks = items.GroupBy(item => item.Category?.StartsWith("Unique", StringComparison.Ordinal) == true)
             .OrderBy(group => group.Key)
             .Select(group =>
@@ -37,7 +40,7 @@ public static class FilterText
                         SetBackgroundColor 30 0 65 255
                         SetBorderColor 185 100 255
                         SetTextColor 230 195 255
-                        PlayAlertSound 15 300
+                        {sound}
                         PlayEffect Purple
                         MinimapIcon 0 Purple Star
                     """;

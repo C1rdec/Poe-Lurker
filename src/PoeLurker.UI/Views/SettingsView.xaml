@@ -182,16 +182,8 @@
                                            Text="{Binding ItemAlertVolume, StringFormat={}{0}%}" />
                                 <ToggleButton x:Name="SelectItemSound"
                                               Grid.Column="3"
-                                              HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
-                                              IsChecked="{Binding HasCustomItemSound}"
-                                              Style="{StaticResource BuildOverlay.IconToggle}"
-                                              ToolTip="Custom Sound">
-                                    <local:IconPack Width="18"
-                                                    Height="18"
-                                                    Data="{x:Static local:IconPackData.CustomSound}"
-                                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                </ToggleButton>
+                                              IsChecked="{Binding HasCustomItemSound, Mode=OneWay}"
+                                              Style="{StaticResource BuildOverlay.CustomSoundToggle}" />
                             </Grid>
                         </Grid>
                     </Border>

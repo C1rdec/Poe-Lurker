@@ -19,7 +19,6 @@ using System.Windows.Media;
 using Caliburn.Micro;
 using MahApps.Metro.Controls;
 using MahApps.Metro.Controls.Dialogs;
-using Microsoft.Win32;
 using PoeLurker.Core.Extensions;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
@@ -57,7 +56,6 @@ public class SettingsViewModel : Screen
     private readonly SoundService _soundService;
     private readonly SoundPreview _soundPreview = new();
     private readonly PoeLurkerUpdateManager _updateManager;
-    private bool _hasCustomItemSound;
     private bool _isPushBulletOpen;
     private PushProviderViewModel _selectedPushprovider;
     private CancellationTokenSource _hotkeyCapture;
@@ -201,19 +199,7 @@ public class SettingsViewModel : Screen
     /// <summary>
     /// Gets or sets a value indicating whether HasCustom sound for Item.
     /// </summary>
-    public bool HasCustomItemSound
-    {
-        get
-        {
-            return _hasCustomItemSound;
-        }
-
-        set
-        {
-            _hasCustomItemSound = value;
-            NotifyOfPropertyChange();
-        }
-    }
+    public bool HasCustomItemSound => _soundService.HasCustomItemAlert();
 
     /// <summary>
     /// Gets or sets the selected tab.
@@ -861,43 +847,8 @@ public class SettingsViewModel : Screen
     /// </summary>
     public void SelectItemSound()
     {
-        if (!HasCustomItemSound)
-        {
-            try
-            {
-                _soundPreview.Stop();
-
-                AssetService.Delete(SoundService.ItemAlertFileName);
-            }
-            catch
-            {
-                // Sound was playing.
-                HasCustomItemSound = true;
-            }
-
-            return;
-        }
-
-        var openFileDialog = new OpenFileDialog
-        {
-            Filter = "MP3 files (*.mp3)|*.mp3",
-        };
-
-        if (openFileDialog.ShowDialog() == true)
-        {
-            var fileName = openFileDialog.FileName;
-            if (!File.Exists(fileName))
-            {
-                return;
-            }
-
-            var content = File.ReadAllBytes(fileName);
-            AssetService.Create(SoundService.ItemAlertFileName, content);
-        }
-        else
-        {
-            HasCustomItemSound = false;
-        }
+        CustomSoundPicker.Toggle(SoundService.ItemAlertFileName, _soundPreview.Stop);
+        NotifyOfPropertyChange(nameof(HasCustomItemSound));
     }
 
     /// <summary>
@@ -1054,7 +1005,7 @@ public class SettingsViewModel : Screen
     /// </summary>
     protected override async Task OnActivatedAsync(CancellationToken token)
     {
-        HasCustomItemSound = _soundService.HasCustomItemAlert();
+        NotifyOfPropertyChange(nameof(HasCustomItemSound));
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
         NotifyOfPropertyChange(nameof(IsItemAlertDisabled));

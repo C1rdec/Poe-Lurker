@@ -53,6 +53,22 @@ public class FormatTests
     }
 
     [Fact]
+    public void ValuableItemRulesUseCustomSoundWithBuiltInFallback()
+    {
+        const string soundPath = @"C:\Users\Player\AppData\Roaming\PoeLurker\NinjaFilter.mp3";
+        var rules = FilterText.GetValuableItemRules([
+            new() { BaseType = "Heavy Belt", Category = "UniqueAccessories" },
+            new() { BaseType = "Mirror of Kalandra", Category = "Currency" },
+        ], soundPath);
+
+        Assert.All(rules.Split("\n\n"), block =>
+        {
+            Assert.Contains("PlayAlertSound 15 300", block);
+            Assert.Contains($"CustomAlertSoundOptional \"{soundPath}\" 300", block);
+        });
+    }
+
+    [Fact]
     public void ValuableItemHighlightDefaultsOffAndPersistsPerPlayer()
     {
         var player = JsonSerializer.Deserialize<Player>("{\"Name\":\"Resuma\"}");

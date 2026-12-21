@@ -477,6 +477,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool HighlightWeapon { get; set; }
 
     public bool HighlightValuableItems { get; set; }
+    public bool HasCustomNinjaSound { get; set; }
 
     public bool IncludeInventorySlots { get; set; } = true;
 

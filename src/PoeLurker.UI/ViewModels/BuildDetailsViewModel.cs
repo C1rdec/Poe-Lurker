@@ -237,6 +237,24 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
+    public bool HasCustomNinjaSound => _itemFilterService.HasCustomNinjaSound;
+
+    public async Task SelectNinjaSound()
+    {
+        if (_player != _playerService.ActivePlayer)
+        {
+            return;
+        }
+
+        var hadCustomSound = HasCustomNinjaSound;
+        CustomSoundPicker.Toggle(SoundService.NinjaFilterSoundFileName);
+        NotifyOfPropertyChange(nameof(HasCustomNinjaSound));
+        if (hadCustomSound != HasCustomNinjaSound && HighlightValuableItems && ItemFilterEnabled)
+        {
+            await ApplyFilter();
+        }
+    }
+
     public bool HighlightValuableItems
     {
         get => _itemFilterService.HighlightValuableItems;
