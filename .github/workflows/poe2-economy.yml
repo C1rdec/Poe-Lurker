@@ -3,6 +3,7 @@ name: Update PoE 2 economy
 on:
   schedule:
     - cron: '17 * * * *'
+    - cron: '2,32,47 * * * *'
   workflow_dispatch:
     inputs:
       league:
@@ -23,7 +24,8 @@ jobs:
     timeout-minutes: 20
     env:
       DATA_BRANCH: poe2-economy-data
-      DATA_FILE: poe2-economy.json
+      RATES_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *' }}
+      DATA_FILE: ${{ github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *' && 'poe2-divine-rates.json' || 'poe2-economy.json' }}
     steps:
       - uses: actions/checkout@v6
 
@@ -33,7 +35,9 @@ jobs:
         run: |
           if git ls-remote --exit-code --heads origin "refs/heads/$DATA_BRANCH"; then
             git fetch --depth=1 origin "$DATA_BRANCH"
-            git show "FETCH_HEAD:$DATA_FILE" > "$RUNNER_TEMP/previous-economy.json"
+            if git cat-file -e "FETCH_HEAD:$DATA_FILE" 2>/dev/null; then
+              git show "FETCH_HEAD:$DATA_FILE" > "$RUNNER_TEMP/previous-economy.json"
+            fi
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             status=$?
@@ -45,8 +49,14 @@ jobs:
         env:
           ECONOMY_LEAGUE: ${{ inputs.league || vars.POE2_ECONOMY_LEAGUE }}
         run: |
-          python3 .github/scripts/update-poe2-economy.py "$RUNNER_TEMP/$DATA_FILE" \
-            --previous "$RUNNER_TEMP/previous-economy.json" --league "$ECONOMY_LEAGUE"
+          if [ "$RATES_ONLY" = 'true' ]; then
+            python3 .github/scripts/update-poe2-economy.py "$RUNNER_TEMP/$DATA_FILE" \
+              --previous "$RUNNER_TEMP/previous-economy.json" --league "$ECONOMY_LEAGUE" --rates-only
+          else
+            python3 .github/scripts/update-poe2-economy.py "$RUNNER_TEMP/$DATA_FILE" \
+              --previous "$RUNNER_TEMP/previous-economy.json" --league "$ECONOMY_LEAGUE" \
+              --rates-output "$RUNNER_TEMP/poe2-divine-rates.json"
+          fi
 
       - name: Publish snapshot
         env:
@@ -62,5 +72,9 @@ jobs:
           fi
           cp "$RUNNER_TEMP/$DATA_FILE" "$DATA_FILE"
           git add -- "$DATA_FILE"
+          if [ "$RATES_ONLY" != 'true' ]; then
+            cp "$RUNNER_TEMP/poe2-divine-rates.json" poe2-divine-rates.json
+            git add -- poe2-divine-rates.json
+          fi
           git diff --cached --quiet || git commit -m 'Update PoE 2 economy snapshot'
           git push origin "HEAD:refs/heads/$DATA_BRANCH"

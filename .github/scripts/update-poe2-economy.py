@@ -43,10 +43,15 @@ def fetch(path, parameters=None, etag=None):
 
 def collect_category(league, category, exchange, previous):
     path = "exchange/current/overview" if exchange else "stash/current/item/overview"
-    data, etag = fetch(path, {"league": league, "type": category},
-                       previous.get("etags", {}).get(category))
+    previous_etag = previous.get("etags", {}).get(category)
+    if category == "Currency" and "divineRates" not in previous:
+        previous_etag = None
+
+    data, etag = fetch(path, {"league": league, "type": category}, previous_etag)
     if data is None:
-        return [item for item in previous["items"] if item["category"] == category], etag
+        items = [item for item in previous["items"] if item["category"] == category]
+        rates = previous["divineRates"] if category == "Currency" else None
+        return items, etag, rates
 
     if data["core"]["primary"] != "divine":
         raise ValueError(f"Unexpected primary currency for {category}")
@@ -74,25 +79,34 @@ def collect_category(league, category, exchange, previous):
             })
         items.append(item)
 
-    return items, etag
+    rates = data["core"]["rates"] if category == "Currency" else None
+    return items, etag, rates
 
 
-def refresh(previous, configured_league=None):
+def select_league(configured_league):
     leagues, _ = fetch("leagues")
     league = configured_league or leagues[0]["id"]
     if league not in {entry["id"] for entry in leagues}:
         available = ", ".join(entry["id"] for entry in leagues)
         raise ValueError(f"Unknown league {league!r}. Available leagues: {available}")
+    return league
+
+
+def refresh(previous, configured_league=None):
+    league = select_league(configured_league)
     if (previous.get("league") != league
             or previous.get("minimumDivinesExclusive") != MINIMUM_DIVINES):
         previous = {}
 
     items = []
     etags = {}
+    divine_rates = None
     for exchange, categories in ((False, STASH_CATEGORIES), (True, EXCHANGE_CATEGORIES)):
         for category in categories:
-            category_items, etag = collect_category(league, category, exchange, previous)
+            category_items, etag, rates = collect_category(league, category, exchange, previous)
             items.extend(category_items)
+            if category == "Currency":
+                divine_rates = rates
             if etag:
                 etags[category] = etag
             print(f"{category}: {len(category_items)} valuable items")
@@ -102,9 +116,36 @@ def refresh(previous, configured_league=None):
         "league": league,
         "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
         "minimumDivinesExclusive": MINIMUM_DIVINES,
+        "divineRates": divine_rates,
         "items": items,
         "etags": etags,
     }
+
+
+def refresh_rates(previous, configured_league=None):
+    league = select_league(configured_league)
+    if previous.get("league") != league:
+        previous = {}
+
+    data, etag = fetch("exchange/current/overview", {"league": league, "type": "Currency"},
+                       previous.get("etag") if "divineRates" in previous else None)
+    if data is None:
+        rates = previous["divineRates"]
+    else:
+        if data["core"]["primary"] != "divine":
+            raise ValueError("Unexpected primary currency for Currency")
+        rates = data["core"]["rates"]
+
+    return {
+        "league": league,
+        "updatedAtUtc": datetime.now(timezone.utc).isoformat(),
+        "divineRates": rates,
+        "etag": etag,
+    }
+
+
+def write_snapshot(path, snapshot):
+    path.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main():
@@ -112,14 +153,26 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--league", help="League ID (defaults to the current challenge league)")
+    parser.add_argument("--rates-only", action="store_true")
+    parser.add_argument("--rates-output", type=Path)
     args = parser.parse_args()
 
     previous = {}
     if args.previous and args.previous.exists():
         previous = json.loads(args.previous.read_text(encoding="utf-8"))
-    snapshot = refresh(previous, args.league)
-    args.output.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Published snapshot contains {len(snapshot['items'])} items for {snapshot['league']}")
+    if args.rates_only:
+        snapshot = refresh_rates(previous, args.league)
+    else:
+        snapshot = refresh(previous, args.league)
+        print(f"Published snapshot contains {len(snapshot['items'])} items for {snapshot['league']}")
+        if args.rates_output:
+            write_snapshot(args.rates_output, {
+                "league": snapshot["league"],
+                "updatedAtUtc": snapshot["updatedAtUtc"],
+                "divineRates": snapshot["divineRates"],
+                "etag": snapshot["etags"].get("Currency"),
+            })
+    write_snapshot(args.output, snapshot)
 
 
 if __name__ == "__main__":
