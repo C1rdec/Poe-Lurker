@@ -31,9 +31,10 @@ public static class SampleViewModels
                 IsImportedGuide = sample == "maxroll",
                 GuideSource = sample == "maxroll" ? "Maxroll" : "Mobalytics",
                 AdditionalFilterEditorOpen = sample is not ("neversink-card" or "custom-affixes"),
+                CustomFilterEditorOpen = sample is "custom-filter" or "advanced-empty",
                 WaystoneIconEditorOpen = sample == "custom-affixes",
                 SelectedBaseFilter = "1 - Regular",
-                AdditionalFilterDraft = sample == "advanced-empty" ? "" : "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
+                AdditionalFilterDraft = sample is "advanced-empty" or "advanced-no-custom" ? "" : "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
                 SelectedAttributeItemClass = "Body Armours",
                 HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
@@ -535,9 +536,15 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool AdditionalFilterEditorOpen { get; set; }
 
+    public bool CustomFilterEditorOpen { get; set; }
+
+    public bool AdvancedFilterOptionsVisible => AdditionalFilterEditorOpen && !CustomFilterEditorOpen;
+
     public bool MainFilterViewVisible => !AdditionalFilterEditorOpen && !WaystoneIconEditorOpen;
 
     public string AdditionalFilterDraft { get; set; } = string.Empty;
+
+    public bool HasCustomFilter => !string.IsNullOrWhiteSpace(AdditionalFilterDraft);
 
     private bool _highlightBuildAttributeDraft = true;
 
@@ -668,9 +675,22 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public void ApplyAdditionalFilter() { }
 
+    public void OpenCustomFilterEditor()
+    {
+        CustomFilterEditorOpen = true;
+        RefreshEditor();
+    }
+
     public void CloseAdditionalFilterEditor()
     {
-        AdditionalFilterEditorOpen = false;
+        if (CustomFilterEditorOpen)
+        {
+            CustomFilterEditorOpen = false;
+        }
+        else
+        {
+            AdditionalFilterEditorOpen = false;
+        }
         RefreshEditor();
     }
 
@@ -678,6 +698,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     {
         NotifyOfPropertyChange(nameof(MainFilterViewVisible));
         NotifyOfPropertyChange(nameof(AdditionalFilterEditorOpen));
+        NotifyOfPropertyChange(nameof(AdvancedFilterOptionsVisible));
+        NotifyOfPropertyChange(nameof(CustomFilterEditorOpen));
         NotifyOfPropertyChange(nameof(WaystoneIconEditorOpen));
         NotifyOfPropertyChange(nameof(CanOpenWaystoneIconEditor));
     }

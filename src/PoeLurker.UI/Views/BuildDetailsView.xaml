@@ -803,6 +803,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
@@ -819,11 +820,21 @@
                                   VerticalAlignment="Center"
                                   Data="{StaticResource BuildOverlay.Icons.Filter}"
                                   Style="{StaticResource BuildOverlay.Icon}" />
-                            <TextBlock VerticalAlignment="Center"
-                                       FontSize="19"
-                                       Text="Advanced" />
+                            <TextBlock VerticalAlignment="Center" FontSize="19">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="Advanced" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CustomFilterEditorOpen}" Value="True">
+                                                <Setter Property="Text" Value="Custom" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                    Visibility="{Binding AdvancedFilterOptionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <ToggleButton x:Name="HighlightValuableItems"
                                           Margin="0,0,2,0"
                                           cal:Message.Attach="[Event ToolTipOpening] = [Action RefreshNinjaEconomyStatus]"
@@ -877,21 +888,22 @@
                         </StackPanel>
                     </Grid>
 
-                    <StackPanel Grid.Row="1" Margin="2,0,0,4">
-                        <TextBlock Margin="0,0,0,4" Text="{Binding FilterStatus}" TextWrapping="Wrap">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding FilterStatus}" Value="{x:Null}">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding FilterStatus}" Value="">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                    <TextBlock Grid.Row="1" Margin="2,0,0,4" Text="{Binding FilterStatus}" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FilterStatus}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding FilterStatus}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <StackPanel Grid.Row="2" Margin="2,0,0,4"
+                                Visibility="{Binding AdvancedFilterOptionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <Grid Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
@@ -1137,9 +1149,22 @@
                                 </Controls:ToggleSwitch.ToolTip>
                             </Controls:ToggleSwitch>
                         </Grid>
+                        <Button x:Name="OpenCustomFilterEditor"
+                                Margin="0,6,0,0"
+                                AutomationProperties.Name="Custom"
+                                Style="{StaticResource BuildOverlay.BevelButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Custom" VerticalAlignment="Center" />
+                                <Ellipse Width="7" Height="7" Margin="7,0,0,0"
+                                         VerticalAlignment="Center"
+                                         Fill="{StaticResource BuildOverlay.Brushes.Gold}"
+                                         Visibility="{Binding HasCustomFilter, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
 
-                    <Border Grid.Row="2"
+                    <Border Grid.Row="3"
+                            Visibility="{Binding CustomFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}"
                             Background="{StaticResource BuildOverlay.Brushes.Inset}"
                             BorderBrush="#2E2924"
                             BorderThickness="1"
@@ -1234,7 +1259,7 @@
                         </Grid>
                     </Border>
 
-                    <Grid Grid.Row="3" Margin="0,6,0,0">
+                    <Grid Grid.Row="4" Margin="0,6,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
@@ -1246,12 +1271,22 @@
                                 Height="28"
                                 MinHeight="28"
                                 MinWidth="82"
-                                Margin="0,0,4,0"
                                 Padding="8,2"
                                 Content="Back"
                                 FontSize="15"
-                                ToolTip="Apply pending changes and return"
-                                Style="{StaticResource BuildOverlay.BevelButton}" />
+                                ToolTip="Apply pending changes and return">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.BevelButton}">
+                                    <Setter Property="Margin" Value="0,0,4,0" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding AdvancedFilterOptionsVisible}" Value="True">
+                                            <Setter Property="Grid.ColumnSpan" Value="3" />
+                                            <Setter Property="Margin" Value="0" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
 
                         <Button x:Name="ApplyAdditionalFilter"
                                 Grid.Column="1"
@@ -1263,6 +1298,7 @@
                                 FontSize="15"
                                 Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
                                 ToolTip="Apply and continue editing (Ctrl+S)"
+                                Visibility="{Binding CustomFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}"
                                 Style="{StaticResource BuildOverlay.BevelButton}" />
 
                         <Button Grid.Column="2"
@@ -1275,6 +1311,7 @@
                                 FontSize="16"
                                 Foreground="{StaticResource BuildOverlay.Brushes.Muted}"
                                 Style="{StaticResource BuildOverlay.IconButton}"
+                                Visibility="{Binding CustomFilterEditorOpen, Converter={StaticResource BooleanToVisibilityConverter}}"
                                 ToolTip="Clear the additional filter" />
                     </Grid>
                 </Grid>

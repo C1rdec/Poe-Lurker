@@ -628,7 +628,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    public bool AdditionalFilterEditorOpen => _editor == DetailsEditor.AdditionalFilter;
+    public bool AdditionalFilterEditorOpen => AdvancedFilterOptionsVisible || CustomFilterEditorOpen;
+
+    public bool AdvancedFilterOptionsVisible => _editor == DetailsEditor.AdditionalFilter;
+
+    public bool CustomFilterEditorOpen => _editor == DetailsEditor.CustomFilter;
+
+    public bool HasCustomFilter => !string.IsNullOrWhiteSpace(AdditionalFilterDraft);
 
     public bool WaystoneIconEditorOpen => _editor == DetailsEditor.WaystoneIcons;
 
@@ -652,6 +658,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _additionalFilterDraft = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(HasCustomFilter));
         }
     }
 
@@ -958,6 +965,16 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool CanCloseAdditionalFilterEditor => CanApplyAdditionalFilter;
 
+    public bool CanOpenCustomFilterEditor => AdvancedFilterOptionsVisible && CanApplyAdditionalFilter;
+
+    public void OpenCustomFilterEditor()
+    {
+        if (CanOpenCustomFilterEditor)
+        {
+            SetEditor(DetailsEditor.CustomFilter);
+        }
+    }
+
     public Task ApplyAdditionalFilter() => SaveAdditionalFilterAsync(closeEditor: false);
 
     public Task CloseAdditionalFilterEditor() => SaveAdditionalFilterAsync(closeEditor: true);
@@ -972,6 +989,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _isApplyingAdditionalFilter = true;
         NotifyOfPropertyChange(nameof(CanApplyAdditionalFilter));
         NotifyOfPropertyChange(nameof(CanCloseAdditionalFilterEditor));
+        NotifyOfPropertyChange(nameof(CanOpenCustomFilterEditor));
         try
         {
             var draft = AdditionalFilterDraft;
@@ -983,7 +1001,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
                 && AdditionalFilterEditorOpen && draft == AdditionalFilterDraft)
             {
                 FilterStatus = string.Empty;
-                SetEditor(DetailsEditor.None);
+                SetEditor(CustomFilterEditorOpen ? DetailsEditor.AdditionalFilter : DetailsEditor.None);
             }
         }
         finally
@@ -991,6 +1009,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             _isApplyingAdditionalFilter = false;
             NotifyOfPropertyChange(nameof(CanApplyAdditionalFilter));
             NotifyOfPropertyChange(nameof(CanCloseAdditionalFilterEditor));
+            NotifyOfPropertyChange(nameof(CanOpenCustomFilterEditor));
         }
     }
 
@@ -1042,6 +1061,9 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
         NotifyOfPropertyChange(nameof(MainFilterViewVisible));
         NotifyOfPropertyChange(nameof(AdditionalFilterEditorOpen));
+        NotifyOfPropertyChange(nameof(AdvancedFilterOptionsVisible));
+        NotifyOfPropertyChange(nameof(CustomFilterEditorOpen));
+        NotifyOfPropertyChange(nameof(CanOpenCustomFilterEditor));
         NotifyOfPropertyChange(nameof(WaystoneIconEditorOpen));
         NotifyOfPropertyChange(nameof(CanOpenWaystoneIconEditor));
     }
@@ -1050,6 +1072,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     {
         None,
         AdditionalFilter,
+        CustomFilter,
         WaystoneIcons,
     }
 }
