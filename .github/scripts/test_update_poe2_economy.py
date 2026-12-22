@@ -10,11 +10,12 @@ SPEC.loader.exec_module(economy)
 
 
 class EconomyTests(unittest.TestCase):
-    def test_cached_six_tier_prices_are_reclassified(self):
-        items = [{"divineValue": price, "tier": "Useful"} for price in (10, 1, .1, .05, .01, .001)]
-        economy.assign_item_tiers(items, {"divineRates": {"exalted": 100}})
-        self.assertEqual([item["tier"] for item in items],
-                         ["Exceptional", "High", "Valuable", "Regular", "Regular", "Low"])
+    def test_cached_prices_keep_only_exceptional_tier(self):
+        prices = (10, 9.99, 1, .1, .05, .01, .001)
+        items = [{"divineValue": price, "tier": "Useful"} for price in prices]
+        economy.assign_item_tiers(items)
+        self.assertEqual([item.get("tier") for item in items], ["Exceptional", *([None] * 6)])
+        self.assertEqual([item["divineValue"] for item in items], list(prices))
 
     def test_category_304_reuses_previous_prices(self):
         item = {"category": "Currency", "baseType": "Exalted Orb", "divineValue": .01}
@@ -44,7 +45,8 @@ class EconomyTests(unittest.TestCase):
             snapshot = economy.refresh(previous)
         self.assertEqual(snapshot["league"], "New")
         self.assertEqual(set(snapshot["coveredCategories"]), set(economy.STASH_CATEGORIES + economy.EXCHANGE_CATEGORIES))
-        self.assertTrue(all(item["tier"] == "Regular" for item in snapshot["items"]))
+        self.assertEqual([tier["name"] for tier in snapshot["tiers"]], ["Exceptional"])
+        self.assertTrue(all("tier" not in item for item in snapshot["items"]))
         self.assertEqual(economy.cached_divine_quote(snapshot), quote)
 
     def test_malformed_category_does_not_publish(self):

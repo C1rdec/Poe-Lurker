@@ -2,7 +2,6 @@ import argparse
 import json
 import math
 from datetime import datetime, timezone
-from decimal import Decimal
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -14,10 +13,6 @@ USER_AGENT = "Poe Lurker (https://github.com/C1rdec/Poe-Lurker)"
 SNAPSHOT_SCHEMA_VERSION = 2
 ITEM_TIERS = (
     {"name": "Exceptional", "minimumPrice": 10, "currency": "divine"},
-    {"name": "High", "minimumPrice": 1, "currency": "divine"},
-    {"name": "Valuable", "minimumPrice": 10, "currency": "exalted"},
-    {"name": "Regular", "minimumPrice": 1, "currency": "exalted"},
-    {"name": "Low", "minimumPrice": 0, "currency": "exalted"},
 )
 DIVINE_QUOTE_FIELDS = ("divineRates", "currencyTypeName", "chaosEquivalent", "receiveSparkLine")
 
@@ -78,20 +73,13 @@ def cached_divine_quote(previous):
     return {field: previous[field] for field in DIVINE_QUOTE_FIELDS}
 
 
-def assign_item_tiers(items, quote):
-    exalted_rate = quote["divineRates"].get("exalted")
-    if exalted_rate is None or not math.isfinite(exalted_rate) or exalted_rate <= 0:
-        raise ValueError("Missing or invalid Divine to Exalted Orb exchange rate")
-
-    rate = Decimal(str(exalted_rate))
+def assign_item_tiers(items):
+    exceptional = ITEM_TIERS[0]
     for item in items:
-        divine_value = Decimal(str(item["divineValue"]))
-        exalted_value = divine_value * rate
-        for tier in ITEM_TIERS:
-            value = divine_value if tier["currency"] == "divine" else exalted_value
-            if value >= tier["minimumPrice"]:
-                item["tier"] = tier["name"]
-                break
+        if item["divineValue"] >= exceptional["minimumPrice"]:
+            item["tier"] = exceptional["name"]
+        else:
+            item.pop("tier", None)
 
 
 def collect_category(league, category, exchange, previous):
@@ -170,7 +158,11 @@ def refresh(previous, configured_league=None):
                 etags[category] = etag
             print(f"{category}: {len(category_items)} priced items")
 
-    assign_item_tiers(items, quote)
+    exalted_rate = quote["divineRates"].get("exalted")
+    if exalted_rate is None or not math.isfinite(exalted_rate) or exalted_rate <= 0:
+        raise ValueError("Missing or invalid Divine to Exalted Orb exchange rate")
+
+    assign_item_tiers(items)
     items.sort(key=lambda item: (-item["divineValue"], item["category"], item["detailsId"]))
     return {
         "schemaVersion": SNAPSHOT_SCHEMA_VERSION,
