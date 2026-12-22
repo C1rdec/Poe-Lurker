@@ -43,7 +43,7 @@ public sealed class Settings
         MapEnabled = false;
         ItemAlertEnabled = true;
         ItemFilterEnabled = false;
-        JoinHideoutEnabled = false;
+        JoinHideoutEnabled = true;
         OutgoingDelayToClose = 100;
         JoinHideoutVolume = 0.5f;
         AlertVolume = 1;
