@@ -47,7 +47,7 @@ public class BuildTimelineViewModel : PoeOverlayBase, IHandle<SkillMessage>, IHa
         : base(dockingHelper, processLurker, settingsService)
     {
         _playerService = playerService;
-        var firstPlayer = _playerService.FirstPlayer;
+        var firstPlayer = _playerService.ActivePlayer;
 
         var progress = 0;
         if (firstPlayer != null)

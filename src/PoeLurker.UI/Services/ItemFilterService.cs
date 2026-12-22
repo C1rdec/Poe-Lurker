@@ -49,16 +49,6 @@ public class ItemFilterService
     private string _defaultEconomyLeague;
     private string _lastWrittenContent;
     private bool _lastApplied;
-    private string _pendingBaseFilter;
-    private string _pendingFilterStyle;
-    private string _pendingAdditionalFilter;
-    private bool _pendingHighlightWeapon;
-    private bool _pendingHighlightValuableItems;
-    private string _pendingStandaloneWeaponClass;
-    private bool _pendingHighlightBuildAttribute;
-    private string _pendingBuildAttributeItemClass;
-    private string[] _pendingStandaloneAttributes;
-    private string[] _pendingBuildAttributeSelection;
     private Build _build;
     private FilterSelection _lastSavedFilter;
     private Func<string, Task> _applyInGameAsync;
@@ -236,20 +226,14 @@ public class ItemFilterService
     {
         get
         {
-            var player = _playerService.ActivePlayer;
-            var style = player == null ? _pendingFilterStyle : player.SelectedFilterStyle;
+            var player = _playerService.SettingsPlayer;
+            var style = player.SelectedFilterStyle;
             return style != null && StyleFolders.ContainsKey(style) ? style : DefaultStyle;
         }
 
         set
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingFilterStyle = value;
-                return;
-            }
-
+            var player = _playerService.SettingsPlayer;
             player.SelectedFilterStyle = value;
             _playerService.Save();
         }
@@ -278,20 +262,14 @@ public class ItemFilterService
     {
         get
         {
-            var player = _playerService.ActivePlayer;
-            var selectedFilter = player == null ? _pendingBaseFilter : player.SelectedBaseFilter;
+            var player = _playerService.SettingsPlayer;
+            var selectedFilter = player.SelectedBaseFilter;
             return BaseFilters.Contains(selectedFilter) ? selectedFilter : BaseFilters[1];
         }
 
         set
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingBaseFilter = value;
-                return;
-            }
-
+            var player = _playerService.SettingsPlayer;
             player.SelectedBaseFilter = value;
             _playerService.Save();
         }
@@ -301,19 +279,13 @@ public class ItemFilterService
     {
         get
         {
-            var player = _playerService.ActivePlayer;
-            return player == null ? _pendingAdditionalFilter : player.AdditionalFilter;
+            var player = _playerService.SettingsPlayer;
+            return player.AdditionalFilter;
         }
 
         set
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingAdditionalFilter = value;
-                return;
-            }
-
+            var player = _playerService.SettingsPlayer;
             player.AdditionalFilter = value;
             _playerService.Save();
         }
@@ -321,15 +293,11 @@ public class ItemFilterService
 
     public bool HighlightWeapon
     {
-        get => _playerService.ActivePlayer?.HighlightWeapon ?? _pendingHighlightWeapon;
+        get => _playerService.SettingsPlayer.HighlightWeapon;
         set
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingHighlightWeapon = value;
-            }
-            else if (player.HighlightWeapon != value)
+            var player = _playerService.SettingsPlayer;
+            if (player.HighlightWeapon != value)
             {
                 player.HighlightWeapon = value;
                 _playerService.Save();
@@ -341,15 +309,11 @@ public class ItemFilterService
 
     public bool HighlightValuableItems
     {
-        get => _playerService.ActivePlayer?.HighlightValuableItems ?? _pendingHighlightValuableItems;
+        get => _playerService.SettingsPlayer.HighlightValuableItems;
         set
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingHighlightValuableItems = value;
-            }
-            else if (player.HighlightValuableItems != value)
+            var player = _playerService.SettingsPlayer;
+            if (player.HighlightValuableItems != value)
             {
                 player.HighlightValuableItems = value;
                 _playerService.Save();
@@ -361,20 +325,14 @@ public class ItemFilterService
     {
         get
         {
-            var weaponClass = _playerService.ActivePlayer is { } player
-                ? player.StandaloneWeaponClass
-                : _pendingStandaloneWeaponClass;
+            var weaponClass = _playerService.SettingsPlayer.StandaloneWeaponClass;
             return weaponClass != null && ItemBaseTypes.WeaponClasses.Contains(weaponClass) ? weaponClass : null;
         }
 
         set
         {
-            var player = _playerService.ActivePlayer;
-            if (player == null)
-            {
-                _pendingStandaloneWeaponClass = value;
-            }
-            else if (player.StandaloneWeaponClass != value)
+            var player = _playerService.SettingsPlayer;
+            if (player.StandaloneWeaponClass != value)
             {
                 player.StandaloneWeaponClass = value;
                 _playerService.Save();
@@ -382,31 +340,23 @@ public class ItemFilterService
         }
     }
 
-    public bool HighlightBuildAttribute => _playerService.ActivePlayer?.HighlightBuildAttribute ?? _pendingHighlightBuildAttribute;
+    public bool HighlightBuildAttribute => _playerService.SettingsPlayer.HighlightBuildAttribute;
 
-    internal IReadOnlyList<string> CustomAttributes => NormalizeAttributes(_playerService.ActivePlayer is { } player
-        ? (_build == null ? player.StandaloneAttributes : player.BuildAttributeSelection)
-        : (_build == null ? _pendingStandaloneAttributes : _pendingBuildAttributeSelection));
+    internal IReadOnlyList<string> CustomAttributes => NormalizeAttributes(_build == null
+        ? _playerService.SettingsPlayer.StandaloneAttributes
+        : _playerService.SettingsPlayer.BuildAttributeSelection);
 
     public void SetPreferredAttributes(IEnumerable<string> attributes)
     {
         var selection = NormalizeAttributes(attributes);
-        var player = _playerService.ActivePlayer;
+        var player = _playerService.SettingsPlayer;
         if (_build != null)
         {
-            if (player == null)
-            {
-                _pendingBuildAttributeSelection = selection.Length > 0 ? selection : null;
-            }
-            else if (!NormalizeAttributes(player.BuildAttributeSelection).SequenceEqual(selection))
+            if (!NormalizeAttributes(player.BuildAttributeSelection).SequenceEqual(selection))
             {
                 player.BuildAttributeSelection = selection.Length > 0 ? selection : null;
                 _playerService.Save();
             }
-        }
-        else if (player == null)
-        {
-            _pendingStandaloneAttributes = selection;
         }
         else if (player.StandaloneAttributes == null || !player.StandaloneAttributes.SequenceEqual(selection))
         {
@@ -425,22 +375,15 @@ public class ItemFilterService
     {
         get
         {
-            var itemClass = _playerService.ActivePlayer is { } player
-                ? player.BuildAttributeItemClass
-                : _pendingBuildAttributeItemClass;
+            var itemClass = _playerService.SettingsPlayer.BuildAttributeItemClass;
             return ItemBaseTypes.AttributeItemClasses.Contains(itemClass) ? itemClass : null;
         }
     }
 
     public void SetBuildAttributeFilter(bool enabled, string itemClass)
     {
-        var player = _playerService.ActivePlayer;
-        if (player == null)
-        {
-            _pendingHighlightBuildAttribute = enabled;
-            _pendingBuildAttributeItemClass = itemClass;
-        }
-        else if (player.HighlightBuildAttribute != enabled || player.BuildAttributeItemClass != itemClass)
+        var player = _playerService.SettingsPlayer;
+        if (player.HighlightBuildAttribute != enabled || player.BuildAttributeItemClass != itemClass)
         {
             player.HighlightBuildAttribute = enabled;
             player.BuildAttributeItemClass = itemClass;
@@ -489,11 +432,6 @@ public class ItemFilterService
 
     internal void SetBuild(Build build)
     {
-        if (!string.Equals(_build?.FilePath, build?.FilePath, StringComparison.OrdinalIgnoreCase))
-        {
-            _pendingBuildAttributeSelection = null;
-        }
-
         _build = build;
     }
 
@@ -511,98 +449,6 @@ public class ItemFilterService
         _settingsService.Save(raiseEvent: false);
     }
 
-    public void ClearPending()
-    {
-        _pendingBaseFilter = null;
-        _pendingFilterStyle = null;
-        _pendingAdditionalFilter = null;
-        _pendingHighlightWeapon = false;
-        _pendingHighlightValuableItems = false;
-        _pendingStandaloneWeaponClass = null;
-        _pendingHighlightBuildAttribute = false;
-        _pendingBuildAttributeItemClass = null;
-        _pendingStandaloneAttributes = null;
-        _pendingBuildAttributeSelection = null;
-    }
-
-    public void ApplyPendingTo(Core.Models.Player player)
-    {
-        if (player == null)
-        {
-            return;
-        }
-
-        var changed = false;
-        if (!string.IsNullOrWhiteSpace(_pendingBaseFilter) && string.IsNullOrWhiteSpace(player.SelectedBaseFilter))
-        {
-            player.SelectedBaseFilter = _pendingBaseFilter;
-            changed = true;
-        }
-
-        if (!string.IsNullOrWhiteSpace(_pendingFilterStyle) && string.IsNullOrWhiteSpace(player.SelectedFilterStyle))
-        {
-            player.SelectedFilterStyle = _pendingFilterStyle;
-            changed = true;
-        }
-
-        if (!string.IsNullOrWhiteSpace(_pendingAdditionalFilter) && string.IsNullOrWhiteSpace(player.AdditionalFilter))
-        {
-            player.AdditionalFilter = _pendingAdditionalFilter;
-            changed = true;
-        }
-
-        if (_pendingHighlightWeapon && !player.HighlightWeapon)
-        {
-            player.HighlightWeapon = true;
-            changed = true;
-        }
-
-        if (_pendingHighlightValuableItems && !player.HighlightValuableItems)
-        {
-            player.HighlightValuableItems = true;
-            changed = true;
-        }
-
-        if (_pendingStandaloneWeaponClass != null && player.StandaloneWeaponClass == null)
-        {
-            player.StandaloneWeaponClass = _pendingStandaloneWeaponClass;
-            changed = true;
-        }
-
-        if (_pendingHighlightBuildAttribute && !player.HighlightBuildAttribute)
-        {
-            player.HighlightBuildAttribute = true;
-            changed = true;
-        }
-
-        if (_pendingBuildAttributeItemClass != null && player.BuildAttributeItemClass == null)
-        {
-            player.BuildAttributeItemClass = _pendingBuildAttributeItemClass;
-            changed = true;
-        }
-
-        if (_pendingStandaloneAttributes is { Length: > 0 } && NormalizeAttributes(player.StandaloneAttributes).Length == 0)
-        {
-            player.StandaloneAttributes = _pendingStandaloneAttributes;
-            changed = true;
-        }
-
-        if (_pendingBuildAttributeSelection is { Length: > 0 }
-            && _build != null && string.Equals(_build.FilePath, player.BuildPath, StringComparison.OrdinalIgnoreCase)
-            && NormalizeAttributes(player.BuildAttributeSelection).Length == 0)
-        {
-            player.BuildAttributeSelection = _pendingBuildAttributeSelection;
-            changed = true;
-        }
-
-        ClearPending();
-
-        if (changed)
-        {
-            _playerService.Save();
-        }
-    }
-
     public async Task<bool> SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null, Func<bool> canApplyInGame = null)
     {
         if (!BaseFilters.Contains(baseFilter))
@@ -610,20 +456,14 @@ public class ItemFilterService
             return false;
         }
 
-        var player = _playerService.ActivePlayer;
+        var player = _playerService.SettingsPlayer;
         var selectedStyle = style ?? SelectedFilterStyle;
         if (!GetAvailableStyles(baseFilter).Contains(selectedStyle))
         {
             return false;
         }
 
-        if (player == null)
-        {
-            _pendingBaseFilter = baseFilter;
-            _pendingFilterStyle = selectedStyle;
-            _pendingAdditionalFilter = additionalFilter;
-        }
-        else if (player.SelectedBaseFilter != baseFilter || player.SelectedFilterStyle != selectedStyle
+        if (player.SelectedBaseFilter != baseFilter || player.SelectedFilterStyle != selectedStyle
             || player.AdditionalFilter != additionalFilter)
         {
             player.SelectedBaseFilter = baseFilter;
@@ -637,10 +477,10 @@ public class ItemFilterService
 
     private async Task<bool> SaveSelectedFilterAsync(bool applyInGame, Func<bool> canApplyInGame)
     {
-        var player = _playerService.ActivePlayer;
+        var player = _playerService.SettingsPlayer;
         var build = _build;
         var selection = GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
-        bool Current() => !_lifetime.IsCancellationRequested && player == _playerService.ActivePlayer && build == _build
+        bool Current() => !_lifetime.IsCancellationRequested && player == _playerService.SettingsPlayer && build == _build
             && selection == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
 
         try
@@ -807,7 +647,7 @@ public class ItemFilterService
 
     public async Task<bool> RefreshFilterAsync(bool applyInGame, bool onlyIfNewer = true, Func<bool> canApplyInGame = null)
     {
-        var player = _playerService.ActivePlayer;
+        var player = _playerService.SettingsPlayer;
         var selection = GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
         var url = selection.BaseFilterUrl;
         if (string.IsNullOrWhiteSpace(url))
@@ -830,7 +670,7 @@ public class ItemFilterService
 
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
-            if (player != _playerService.ActivePlayer
+            if (player != _playerService.SettingsPlayer
                 || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle)
                 || (!HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion)))
             {

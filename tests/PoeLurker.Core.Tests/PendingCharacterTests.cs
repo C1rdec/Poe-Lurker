@@ -1,0 +1,83 @@
+using PoeLurker.Core.Models;
+using PoeLurker.Core.Services;
+using PoeLurker.Patreon.Events;
+using Xunit;
+
+namespace PoeLurker.Core.Tests;
+
+public class PendingCharacterTests
+{
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NewCharacterPreferencesSurviveRestartAndAreConsumedOnSelection(bool manualSelection)
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        var bank = new TemporaryPlayerBank(folder.FullName);
+        try
+        {
+            Assert.Equal(Path.Combine(folder.FullName, "Players.json"), bank.Path);
+            using (var service = new PlayerService(null, bank))
+            {
+                service.Add(new Player { Name = "Existing", BuildPath = "existing.xml" });
+                service.ClearPlayer();
+                Assert.Null(service.ActivePlayer);
+                service.SettingsPlayer.BuildPath = "pending.xml";
+                service.SettingsPlayer.SkillTreeIndex = 2;
+                service.SettingsPlayer.BuildWeaponClass = "Bow";
+                service.SettingsPlayer.AdditionalFilter = "Show";
+                service.SettingsPlayer.BuildAttributeSelection = ["Dex"];
+                service.Save();
+            }
+
+            using (var service = new PlayerService(null, new TemporaryPlayerBank(folder.FullName)))
+            {
+                Assert.True(service.IsCleared);
+                Assert.Null(service.ActivePlayer);
+                Assert.Single(service.Players);
+                Assert.Equal("pending.xml", service.SettingsPlayer.BuildPath);
+                Assert.Equal(2, service.SettingsPlayer.SkillTreeIndex);
+                Assert.Equal("Show", service.SettingsPlayer.AdditionalFilter);
+                if (manualSelection)
+                {
+                    service.ChangePlayer(service.FirstPlayer);
+                    Assert.Equal("existing.xml", service.ActivePlayer.BuildPath);
+                    Assert.Null(service.ActivePlayer.AdditionalFilter);
+                }
+                else
+                {
+                    var levelUp = PlayerLevelUpEvent.TryParse("2026/12/22 12:00:00 123 456 [INFO Client 1234] : NewCharacter (Ranger) is now level 2");
+                    Assert.NotNull(levelUp);
+                    service.Lurker_PlayerLevelUp(null, levelUp);
+                    Assert.Equal("NewCharacter", service.ActivePlayer.Name);
+                    Assert.Equal(2, service.ActivePlayer.GetCurrentLevel());
+                    Assert.Equal("pending.xml", service.ActivePlayer.BuildPath);
+                    Assert.Equal(2, service.ActivePlayer.SkillTreeIndex);
+                    Assert.Equal("Bow", service.ActivePlayer.BuildWeaponClass);
+                    Assert.Equal("Show", service.ActivePlayer.AdditionalFilter);
+                    Assert.Equal("Dex", Assert.Single(service.ActivePlayer.BuildAttributeSelection));
+                    Assert.Equal("existing.xml", service.Players.Last().BuildPath);
+                }
+
+                Assert.False(service.IsCleared);
+            }
+
+            var restoredBank = new TemporaryPlayerBank(folder.FullName);
+            restoredBank.Initialize();
+            Assert.Null(restoredBank.Entity.PendingPlayer);
+            Assert.Equal(manualSelection ? "Existing" : "NewCharacter", restoredBank.Entity.Players[0].Name);
+        }
+        finally
+        {
+            File.Delete(System.IO.Path.Combine(folder.FullName, "Players.json"));
+            folder.Delete();
+        }
+    }
+
+    private sealed class TemporaryPlayerBank(string directory) : PlayerBankFile
+    {
+        protected override string FolderName => directory;
+
+        public string Path => FilePath;
+    }
+}

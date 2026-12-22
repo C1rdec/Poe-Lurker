@@ -87,8 +87,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _settingsService = settingsService;
         _soundService = soundService;
         _playerService = playerService;
-        _player = playerService.ActivePlayer;
-        if (_player != null)
+        _player = playerService.SettingsPlayer;
+        if (playerService.ActivePlayer != null)
         {
             WaystoneIcons = new WaystoneIconsViewModel(_player, playerService.Save);
         }
@@ -213,7 +213,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => _itemFilterService.HighlightWeapon;
         set
         {
-            if (_player != _playerService.ActivePlayer || HighlightWeapon == value)
+            if (_player != _playerService.SettingsPlayer || HighlightWeapon == value)
             {
                 return;
             }
@@ -231,7 +231,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public async Task SelectNinjaSound()
     {
-        if (_player != _playerService.ActivePlayer)
+        if (_player != _playerService.SettingsPlayer)
         {
             return;
         }
@@ -256,7 +256,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => _itemFilterService.HighlightValuableItems;
         set
         {
-            if (_player != _playerService.ActivePlayer || HighlightValuableItems == value)
+            if (_player != _playerService.SettingsPlayer || HighlightValuableItems == value)
             {
                 return;
             }
@@ -277,7 +277,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => (Build == null ? _itemFilterService.StandaloneWeaponClass : Build.SelectedWeaponClass) ?? NoWeaponClass;
         set
         {
-            if (_player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            if (_player != _playerService.SettingsPlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
             {
                 return;
             }
@@ -421,7 +421,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public async Task CheckFilterUpdate()
     {
-        if (IsCheckingFilterUpdate || _player != _playerService.ActivePlayer)
+        if (IsCheckingFilterUpdate || _player != _playerService.SettingsPlayer)
         {
             return;
         }
@@ -431,7 +431,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         try
         {
             var refreshed = await _itemFilterService.RefreshFilterAsync(applyInGame: true, onlyIfNewer: false);
-            if (_player == _playerService.ActivePlayer && operation == _filterOperationVersion)
+            if (_player == _playerService.SettingsPlayer && operation == _filterOperationVersion)
             {
                 FilterStatus = refreshed ? string.Empty : "Filter refresh failed";
                 NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
@@ -446,13 +446,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private async Task RefreshFilterVersion()
     {
-        if (_player != _playerService.ActivePlayer)
+        if (_player != _playerService.SettingsPlayer)
         {
             return;
         }
 
         await _itemFilterService.RefreshFilterVersionAsync();
-        if (_player == _playerService.ActivePlayer)
+        if (_player == _playerService.SettingsPlayer)
         {
             NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
             NotifyOfPropertyChange(nameof(FilterVersion));
@@ -475,7 +475,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (_player != _playerService.ActivePlayer || !FilterStyles.Contains(value) || _itemFilterService.SelectedFilterStyle == value)
+            if (_player != _playerService.SettingsPlayer || !FilterStyles.Contains(value) || _itemFilterService.SelectedFilterStyle == value)
             {
                 return;
             }
@@ -594,7 +594,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (_player != _playerService.ActivePlayer || !BaseFilters.Contains(value) || _itemFilterService.SelectedBaseFilter == value)
+            if (_player != _playerService.SettingsPlayer || !BaseFilters.Contains(value) || _itemFilterService.SelectedBaseFilter == value)
             {
                 return;
             }
@@ -618,7 +618,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (_player != _playerService.ActivePlayer || _itemFilterService.AdditionalFilter == value)
+            if (_player != _playerService.SettingsPlayer || _itemFilterService.AdditionalFilter == value)
             {
                 return;
             }
@@ -697,7 +697,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool ShowArmourControls => PreferredAttributes.Count > 0 && !IsAttributePickerOpen;
 
-    public bool CanOpenAttributePicker => _player == _playerService.ActivePlayer;
+    public bool CanOpenAttributePicker => _player == _playerService.SettingsPlayer;
 
     public IReadOnlyList<AttributeOption> DominantAttributeOptions { get; } = [NoAttribute, .. AttributeOptions];
 
@@ -849,14 +849,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private async Task<bool> SaveFilter(bool applyInGame = true)
     {
-        if (_player != _playerService.ActivePlayer)
+        if (_player != _playerService.SettingsPlayer)
         {
             return false;
         }
 
         var operation = ++_filterOperationVersion;
         var saved = await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, style: SelectedFilterStyle);
-        if (_player == _playerService.ActivePlayer && operation == _filterOperationVersion)
+        if (_player == _playerService.SettingsPlayer && operation == _filterOperationVersion)
         {
             FilterStatus = saved ? string.Empty : "Filter could not be saved. Retry Apply.";
             NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
@@ -921,7 +921,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     }
 
     public bool CanOpenWaystoneIconEditor =>
-        MapLurkerEnabled && MainFilterViewVisible && _player != null && _player == _playerService.ActivePlayer;
+        MapLurkerEnabled && MainFilterViewVisible && _player == _playerService.ActivePlayer;
 
     public void OpenWaystoneIconEditor()
     {
@@ -964,7 +964,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private async Task SaveAdditionalFilterAsync(bool closeEditor)
     {
-        if (!CanApplyAdditionalFilter || !AdditionalFilterEditorOpen || _player != _playerService.ActivePlayer)
+        if (!CanApplyAdditionalFilter || !AdditionalFilterEditorOpen || _player != _playerService.SettingsPlayer)
         {
             return;
         }
@@ -979,7 +979,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             UpdateBuildAttributeFilter();
 
             var saved = closeEditor && !CanSaveFilter || await SaveFilter(applyInGame: ItemFilterEnabled);
-            if (closeEditor && saved && _player == _playerService.ActivePlayer
+            if (closeEditor && saved && _player == _playerService.SettingsPlayer
                 && AdditionalFilterEditorOpen && draft == AdditionalFilterDraft)
             {
                 FilterStatus = string.Empty;
@@ -996,7 +996,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private void ApplyBuildAttributeFilter()
     {
-        if (!AdditionalFilterEditorOpen || _player != _playerService.ActivePlayer)
+        if (!AdditionalFilterEditorOpen || _player != _playerService.SettingsPlayer)
         {
             return;
         }

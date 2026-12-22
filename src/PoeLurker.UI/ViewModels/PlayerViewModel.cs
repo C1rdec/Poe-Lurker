@@ -38,7 +38,7 @@ public class PlayerViewModel : Caliburn.Micro.PropertyChangedBase, IDisposable
     {
         _service = service;
         _buildService = buildService;
-        _activePlayer = service.FirstPlayer;
+        _activePlayer = service.ActivePlayer;
         Players = [];
 
         _service.PlayerChanged += Service_PlayerChanged;

@@ -21,7 +21,7 @@ public class PlayerService : IDisposable
 
     private readonly ClientLurker _clientLurker;
     private readonly PlayerBankFile _playerBank;
-    private bool _isCleared;
+    private Player _pendingPlayer;
 
     #endregion
 
@@ -40,7 +40,16 @@ public class PlayerService : IDisposable
     /// </summary>
     /// <param name="clientLurker">The lurker.</param>
     public PlayerService(ClientLurker clientLurker)
+        : this(clientLurker, new PlayerBankFile())
     {
+    }
+
+    internal PlayerService(ClientLurker clientLurker, PlayerBankFile playerBank)
+    {
+        _playerBank = playerBank;
+        _playerBank.Initialize();
+        _pendingPlayer = _playerBank.Entity.PendingPlayer ?? new Player();
+
         if (clientLurker != null)
         {
             _clientLurker = clientLurker;
@@ -48,9 +57,6 @@ public class PlayerService : IDisposable
             _clientLurker.PlayerJoined += AddExternalPlayer;
             _clientLurker.PlayerLeft += AddExternalPlayer;
         }
-
-        _playerBank = new PlayerBankFile();
-        _playerBank.Initialize();
     }
 
     #endregion
@@ -65,12 +71,17 @@ public class PlayerService : IDisposable
     /// <summary>
     /// Gets the active player, or null when cleared until a new character is detected.
     /// </summary>
-    public Player ActivePlayer => _isCleared ? null : FirstPlayer;
+    public Player ActivePlayer => IsCleared ? null : FirstPlayer;
 
     /// <summary>
     /// Gets a value indicating whether the active player was cleared (New Character option).
     /// </summary>
-    public bool IsCleared => _isCleared;
+    public bool IsCleared => _playerBank.Entity.PendingPlayer != null;
+
+    /// <summary>
+    /// Gets the character whose build and filter preferences are being edited.
+    /// </summary>
+    public Player SettingsPlayer => ActivePlayer ?? _pendingPlayer;
 
     /// <summary>
     /// Gets a value indicating whether the current player change was a manual selection of an existing player.
@@ -107,9 +118,9 @@ public class PlayerService : IDisposable
     public void ChangePlayer(Player player)
     {
         MoveFirst(player);
+        ClearPending();
         Save();
 
-        _isCleared = false;
         IsManualSelection = true;
         try
         {
@@ -126,7 +137,9 @@ public class PlayerService : IDisposable
     /// </summary>
     public void ClearPlayer()
     {
-        _isCleared = true;
+        _pendingPlayer = new Player();
+        _playerBank.Entity.PendingPlayer = _pendingPlayer;
+        Save();
         PlayerChanged?.Invoke(this, null);
     }
 
@@ -191,7 +204,7 @@ public class PlayerService : IDisposable
     /// <param name="isDisposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool isDisposing)
     {
-        if (isDisposing)
+        if (isDisposing && _clientLurker != null)
         {
             _clientLurker.PlayerLevelUp -= Lurker_PlayerLevelUp;
             _clientLurker.PlayerJoined -= AddExternalPlayer;
@@ -231,9 +244,8 @@ public class PlayerService : IDisposable
         if (knownPlayer != null)
         {
             RemovePlayer(knownPlayer);
-            if (FirstPlayer != null)
+            if (FirstPlayer != null && !IsCleared)
             {
-                _isCleared = false;
                 PlayerChanged?.Invoke(this, FirstPlayer);
             }
 
@@ -246,7 +258,7 @@ public class PlayerService : IDisposable
     /// </summary>
     /// <param name="sender">The sender.</param>
     /// <param name="e">The event.</param>
-    private void Lurker_PlayerLevelUp(object sender, PlayerLevelUpEvent e)
+    internal void Lurker_PlayerLevelUp(object sender, PlayerLevelUpEvent e)
     {
         if (PoeApplicationContext.Location.Contains("The Rogue Harbour"))
         {
@@ -261,7 +273,7 @@ public class PlayerService : IDisposable
                 knownPlayer.AddLevel(e.Level, e.Date);
                 _playerBank.Entity.Players.Remove(knownPlayer);
                 _playerBank.Entity.Players.Insert(0, knownPlayer);
-                _isCleared = false;
+                ApplyPendingTo(knownPlayer);
                 PlayerListChanged?.Invoke(this, _playerBank.Entity.Players);
                 PlayerChanged?.Invoke(this, knownPlayer);
                 return;
@@ -278,13 +290,63 @@ public class PlayerService : IDisposable
             var newPlayer = new Player() { Name = e.PlayerName };
             newPlayer.AddLevel(e.Level, e.Date);
             InsertPlayer(newPlayer);
-            _isCleared = false;
             PlayerChanged?.Invoke(this, newPlayer);
         }
         finally
         {
             Save();
         }
+    }
+
+    private void ClearPending()
+    {
+        _playerBank.Entity.PendingPlayer = null;
+        _pendingPlayer = new Player();
+    }
+
+    private void ApplyPendingTo(Player player)
+    {
+        var pending = _pendingPlayer;
+        if (string.IsNullOrEmpty(player.BuildPath) && !string.IsNullOrEmpty(pending.BuildPath))
+        {
+            player.BuildPath = pending.BuildPath;
+            player.SkillTreeIndex = pending.SkillTreeIndex;
+            player.BuildWeaponClass = pending.BuildWeaponClass;
+            player.MobalyticsVariantId = pending.MobalyticsVariantId;
+        }
+
+        if (!string.IsNullOrWhiteSpace(pending.SelectedBaseFilter) && string.IsNullOrWhiteSpace(player.SelectedBaseFilter))
+        {
+            player.SelectedBaseFilter = pending.SelectedBaseFilter;
+        }
+
+        if (!string.IsNullOrWhiteSpace(pending.SelectedFilterStyle) && string.IsNullOrWhiteSpace(player.SelectedFilterStyle))
+        {
+            player.SelectedFilterStyle = pending.SelectedFilterStyle;
+        }
+
+        if (!string.IsNullOrWhiteSpace(pending.AdditionalFilter) && string.IsNullOrWhiteSpace(player.AdditionalFilter))
+        {
+            player.AdditionalFilter = pending.AdditionalFilter;
+        }
+
+        player.HighlightWeapon |= pending.HighlightWeapon;
+        player.HighlightValuableItems |= pending.HighlightValuableItems;
+        player.HighlightBuildAttribute |= pending.HighlightBuildAttribute;
+        player.StandaloneWeaponClass ??= pending.StandaloneWeaponClass;
+        player.BuildAttributeItemClass ??= pending.BuildAttributeItemClass;
+        if (pending.StandaloneAttributes is { Length: > 0 } && player.StandaloneAttributes is not { Length: > 0 })
+        {
+            player.StandaloneAttributes = pending.StandaloneAttributes;
+        }
+
+        if (pending.BuildAttributeSelection is { Length: > 0 } && player.BuildAttributeSelection is not { Length: > 0 }
+            && string.Equals(player.BuildPath, pending.BuildPath, StringComparison.OrdinalIgnoreCase))
+        {
+            player.BuildAttributeSelection = pending.BuildAttributeSelection;
+        }
+
+        ClearPending();
     }
 
     /// <summary>
@@ -304,6 +366,7 @@ public class PlayerService : IDisposable
     private void InsertPlayer(Player player)
     {
         _playerBank.Entity.Players.Insert(0, player);
+        ApplyPendingTo(player);
         PlayerListChanged?.Invoke(this, _playerBank.Entity.Players);
     }
 

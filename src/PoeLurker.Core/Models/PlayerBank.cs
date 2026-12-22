@@ -31,5 +31,10 @@ public sealed class PlayerBank
     /// </summary>
     public List<Player> ExternalPlayers { get; set; }
 
+    /// <summary>
+    /// Gets or sets the settings for an explicitly selected New Character.
+    /// </summary>
+    public Player PendingPlayer { get; set; }
+
     #endregion
 }
