@@ -38,6 +38,7 @@ public static class SampleViewModels
                 SelectedAttributeItemClass = "Body Armours",
                 HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
+                HideLowValueUniques = sample == "unique-filter-on",
             },
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
@@ -545,6 +546,10 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public string AdditionalFilterDraft { get; set; } = string.Empty;
 
     public bool HasCustomFilter => !string.IsNullOrWhiteSpace(AdditionalFilterDraft);
+
+    public bool HideLowValueUniques { get; set; }
+
+    public int MinimumUniqueExaltedValue { get; set; } = 5;
 
     private bool _highlightBuildAttributeDraft = true;
 

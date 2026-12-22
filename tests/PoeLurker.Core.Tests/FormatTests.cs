@@ -66,6 +66,30 @@ public class FormatTests
     }
 
     [Fact]
+    public void LowValueUniqueRuleHidesBasesWhenAllPricesAreStrictlyBelowThreshold()
+    {
+        FilterEconomyItem[] items =
+        [
+            new("UniqueWeapons", "Cheap", "Shortbow", 0.01, 50),
+            new("UniqueWeapons", "Cheap", "Shortbow", 0.02, 50, "Variant"),
+            new("UniqueWeapons", "At threshold", "Crude Bow", 0.05, 50),
+            new("UniqueAccessories", "Shared one", "Heavy Belt", 0.01, 50),
+            new("UniqueAccessories", "Shared two", "Heavy Belt", 0.02, 50),
+            new("UniqueJewels", "Mixed variants", "Diamond", 0.01, 50),
+            new("UniqueJewels", "Mixed variants", "Diamond", 1, 50, "Variant"),
+            new("UniqueAccessories", "Mixed one", "Gold Ring", 0.01, 50),
+            new("UniqueAccessories", "Mixed two", "Gold Ring", 1, 50),
+            new("Currency", "Orb of Chance", "Orb of Chance", 0.01, 50),
+            new("UniqueArmours", "Cheap armour", "Silk Robe", 0.03, 50),
+        ];
+
+        var rule = FilterText.GetLowValueUniqueRule(items, 100, 5);
+
+        Assert.Equal("# Unique - 3 base types below 5 Exalted Orbs (poe2.ninja)\nHide\n    Rarity == Unique\n    BaseType == \"Heavy Belt\" \"Shortbow\" \"Silk Robe\"", rule);
+        Assert.Empty(FilterText.GetLowValueUniqueRule(items, 100, 1));
+    }
+
+    [Fact]
     public void NeverSinkExceptionalTabletUsesItsQuotedRarity()
     {
         var rules = FilterText.GetValuableItemRules([

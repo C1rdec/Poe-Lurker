@@ -307,6 +307,26 @@ public class ItemFilterService
 
     public bool HasCustomNinjaSound => AssetService.Exists(SoundService.NinjaFilterSoundFileName);
 
+    public bool HideLowValueUniques
+    {
+        get => _playerService.SettingsPlayer.HideLowValueUniques;
+        set
+        {
+            _playerService.SettingsPlayer.HideLowValueUniques = value;
+            _playerService.Save();
+        }
+    }
+
+    public int MinimumUniqueExaltedValue
+    {
+        get => Math.Clamp(_playerService.SettingsPlayer.MinimumUniqueExaltedValue ?? 5, 1, 25);
+        set
+        {
+            _playerService.SettingsPlayer.MinimumUniqueExaltedValue = Math.Clamp(value, 1, 25);
+            _playerService.Save();
+        }
+    }
+
     public bool HighlightValuableItems
     {
         get => _playerService.SettingsPlayer.HighlightValuableItems;
@@ -511,16 +531,26 @@ public class ItemFilterService
             }
 
             var valuableRules = string.Empty;
-            if (selection.HighlightValuableItems)
+            var lowValueUniqueRule = string.Empty;
+            if (selection.UsesEconomy)
             {
                 await UpdateEconomyAsync();
                 var economy = _economy;
                 if (economy?.IsUsable(_defaultEconomyLeague, DateTimeOffset.UtcNow) == true)
                 {
                     var validBaseTypes = ItemBaseTypes.All.Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
-                    valuableRules = FilterText.GetValuableItemRules(economy.Items.Where(item => item != null
-                        && economy.CoveredCategories.Contains(item.Category) && validBaseTypes.Contains(item.BaseType)),
-                        economy.SchemaVersion == 2, selection.CustomSoundPath);
+                    var items = economy.Items.Where(item => item != null
+                        && economy.CoveredCategories.Contains(item.Category) && validBaseTypes.Contains(item.BaseType));
+                    if (selection.HighlightValuableItems)
+                    {
+                        valuableRules = FilterText.GetValuableItemRules(items,
+                            economy.SchemaVersion == 2, selection.CustomSoundPath);
+                    }
+
+                    if (selection.MinimumUniqueExaltedValue is int minimum && economy.SchemaVersion == 2)
+                    {
+                        lowValueUniqueRule = FilterText.GetLowValueUniqueRule(items, economy.DivineRates["exalted"], minimum);
+                    }
                 }
             }
 
@@ -529,7 +559,8 @@ public class ItemFilterService
                 valuableRules = "# Exceptional - 10+ Divine Orbs\n" + valuableRules;
             }
 
-            var rules = FilterText.Compose(selection.AdditionalRules, FilterText.Compose(valuableRules, selection.BuildRules));
+            var rules = FilterText.Compose(selection.AdditionalRules,
+                FilterText.Compose(lowValueUniqueRule, FilterText.Compose(valuableRules, selection.BuildRules)));
             var content = FilterText.Compose(rules, downloadedBaseFilter);
 
             if (!Current())
@@ -593,7 +624,8 @@ public class ItemFilterService
 
     private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
         => new(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
-            BuildFilterRule, HighlightValuableItems, GetCustomNinjaSoundPath());
+            BuildFilterRule, HighlightValuableItems, GetCustomNinjaSoundPath(),
+            HideLowValueUniques ? MinimumUniqueExaltedValue : null);
 
     private string GetCustomNinjaSoundPath() => HighlightValuableItems && HasCustomNinjaSound
         ? AssetService.GetFilePath(SoundService.NinjaFilterSoundFileName)
@@ -658,7 +690,7 @@ public class ItemFilterService
         try
         {
             _files.Invalidate(url);
-            if (selection.HighlightValuableItems)
+            if (selection.UsesEconomy)
             {
                 _files.Invalidate(EconomyUrl);
             }
@@ -672,7 +704,7 @@ public class ItemFilterService
             await GetBaseFilterContentAsync(url);
             if (player != _playerService.SettingsPlayer
                 || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle)
-                || (!HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion)))
+                || (!selection.UsesEconomy && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion)))
             {
                 return false;
             }
@@ -687,5 +719,8 @@ public class ItemFilterService
     }
 
     private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules,
-        bool HighlightValuableItems, string CustomSoundPath);
+        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue)
+    {
+        public bool UsesEconomy => HighlightValuableItems || MinimumUniqueExaltedValue.HasValue;
+    }
 }

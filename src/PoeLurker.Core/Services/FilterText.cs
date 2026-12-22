@@ -69,6 +69,22 @@ public static class FilterText
         return category == "PrecursorTablets" && (variant is "Normal" or "Magic" or "Rare") ? variant : null;
     }
 
+    public static string GetLowValueUniqueRule(IEnumerable<FilterEconomyItem> items, double exaltedRate, int minimumExaltedValue)
+    {
+        var names = items
+            .Where(item => GetMarketRarity(item.Category, item.Variant) == "Unique")
+            .GroupBy(item => item.BaseType, StringComparer.Ordinal)
+            // Unidentified uniques sharing a base can only be hidden if every variant is below the threshold.
+            .Where(group => group.All(item => double.IsFinite(item.DivineValue)
+                && item.DivineValue > 0 && item.DivineValue * exaltedRate < minimumExaltedValue))
+            .Select(group => group.Key)
+            .Order(StringComparer.Ordinal)
+            .Select(name => $"\"{name}\"")
+            .ToArray();
+        return names.Length == 0 ? string.Empty
+            : $"# Unique - {names.Length} base types below {minimumExaltedValue} Exalted Orbs (poe2.ninja)\nHide\n    Rarity == Unique\n    BaseType == {string.Join(' ', names)}";
+    }
+
     public static string GetValuableItemRules(IEnumerable<FilterEconomyItem> items, bool completePrices, string customSoundPath = null)
     {
         var presentation = customSoundPath == null

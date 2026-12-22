@@ -332,6 +332,8 @@ public class PlayerService : IDisposable
 
         player.HighlightWeapon |= pending.HighlightWeapon;
         player.HighlightValuableItems |= pending.HighlightValuableItems;
+        player.HideLowValueUniques |= pending.HideLowValueUniques;
+        player.MinimumUniqueExaltedValue ??= pending.MinimumUniqueExaltedValue;
         player.HighlightBuildAttribute |= pending.HighlightBuildAttribute;
         player.StandaloneWeaponClass ??= pending.StandaloneWeaponClass;
         player.BuildAttributeItemClass ??= pending.BuildAttributeItemClass;

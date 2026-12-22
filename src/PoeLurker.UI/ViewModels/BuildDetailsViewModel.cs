@@ -46,6 +46,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private readonly Player _player;
     private readonly SoundPreview _soundPreview = new();
     private CancellationTokenSource _pendingVolumeSave;
+    private CancellationTokenSource _pendingUniqueFilterApply;
     private bool _includeInventorySlots;
     private bool _includePassives;
     private bool _includeSkills;
@@ -228,6 +229,70 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     }
 
     public bool HasCustomNinjaSound => _itemFilterService.HasCustomNinjaSound;
+
+    public bool HideLowValueUniques
+    {
+        get => _itemFilterService.HideLowValueUniques;
+        set
+        {
+            if (_player != _playerService.SettingsPlayer || HideLowValueUniques == value)
+            {
+                return;
+            }
+
+            _pendingUniqueFilterApply?.Cancel();
+            _itemFilterService.HideLowValueUniques = value;
+            NotifyOfPropertyChange();
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
+
+    public int MinimumUniqueExaltedValue
+    {
+        get => _itemFilterService.MinimumUniqueExaltedValue;
+        set
+        {
+            if (_player != _playerService.SettingsPlayer || MinimumUniqueExaltedValue == value)
+            {
+                return;
+            }
+
+            _itemFilterService.MinimumUniqueExaltedValue = value;
+            NotifyOfPropertyChange();
+            if (ItemFilterEnabled && HideLowValueUniques)
+            {
+                _ = ApplyUniqueThresholdAsync();
+            }
+        }
+    }
+
+    private async Task ApplyUniqueThresholdAsync()
+    {
+        _pendingUniqueFilterApply?.Cancel();
+        using var pending = new CancellationTokenSource();
+        _pendingUniqueFilterApply = pending;
+        try
+        {
+            await Task.Delay(500, pending.Token);
+            if (_player == _playerService.SettingsPlayer && ItemFilterEnabled && HideLowValueUniques && CanSaveFilter)
+            {
+                await ApplyFilter();
+            }
+        }
+        catch (OperationCanceledException) when (pending.IsCancellationRequested)
+        {
+        }
+        finally
+        {
+            if (_pendingUniqueFilterApply == pending)
+            {
+                _pendingUniqueFilterApply = null;
+            }
+        }
+    }
 
     public async Task SelectNinjaSound()
     {
@@ -993,6 +1058,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         try
         {
             var draft = AdditionalFilterDraft;
+            _pendingUniqueFilterApply?.Cancel();
             AdditionalFilter = draft;
             UpdateBuildAttributeFilter();
 

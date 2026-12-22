@@ -1149,6 +1149,50 @@
                                 </Controls:ToggleSwitch.ToolTip>
                             </Controls:ToggleSwitch>
                         </Grid>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock VerticalAlignment="Center" FontSize="15" Text="Unique" />
+                                <TextBlock Style="{StaticResource FilterInfoIcon}" Visibility="Visible">
+                                    <TextBlock.ToolTip>
+                                        <ToolTip Style="{StaticResource OverlayToolTip}">
+                                            <TextBlock MaxWidth="260" TextWrapping="Wrap"
+                                                       Text="Hides a unique base when every known unique and variant of that base is worth less than the selected price on poe2.ninja." />
+                                        </ToolTip>
+                                    </TextBlock.ToolTip>
+                                </TextBlock>
+                            </StackPanel>
+                            <Controls:ToggleSwitch Grid.Column="2"
+                                                   AutomationProperties.Name="Unique"
+                                                   IsOn="{Binding HideLowValueUniques, Mode=TwoWay}"
+                                                   OffContent="Off"
+                                                   OnContent="On"
+                                                   Style="{StaticResource BuildOverlay.Switch}" />
+                        </Grid>
+                        <Grid Margin="0,0,0,6"
+                              Visibility="{Binding HideLowValueUniques, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Slider x:Name="MinimumUniqueExaltedValue"
+                                    Margin="0,0,10,0"
+                                    AutomationProperties.Name="Minimum unique value in Exalted Orbs"
+                                    VerticalAlignment="Center"
+                                    Minimum="1"
+                                    Maximum="25"
+                                    SmallChange="1"
+                                    LargeChange="5"
+                                    TickFrequency="1"
+                                    IsSnapToTickEnabled="True"
+                                    Style="{StaticResource BuildOverlay.Slider}" />
+                            <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                                       Text="{Binding MinimumUniqueExaltedValue, StringFormat='{}{0} Exalted Orbs'}" />
+                        </Grid>
                         <Button x:Name="OpenCustomFilterEditor"
                                 Margin="0,6,0,0"
                                 AutomationProperties.Name="Custom"

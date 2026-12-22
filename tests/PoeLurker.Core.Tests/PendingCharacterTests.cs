@@ -26,6 +26,8 @@ public class PendingCharacterTests
                 service.SettingsPlayer.SkillTreeIndex = 2;
                 service.SettingsPlayer.BuildWeaponClass = "Bow";
                 service.SettingsPlayer.AdditionalFilter = "Show";
+                service.SettingsPlayer.HideLowValueUniques = true;
+                service.SettingsPlayer.MinimumUniqueExaltedValue = 12;
                 service.SettingsPlayer.BuildAttributeSelection = ["Dex"];
                 service.Save();
             }
@@ -38,11 +40,15 @@ public class PendingCharacterTests
                 Assert.Equal("pending.xml", service.SettingsPlayer.BuildPath);
                 Assert.Equal(2, service.SettingsPlayer.SkillTreeIndex);
                 Assert.Equal("Show", service.SettingsPlayer.AdditionalFilter);
+                Assert.True(service.SettingsPlayer.HideLowValueUniques);
+                Assert.Equal(12, service.SettingsPlayer.MinimumUniqueExaltedValue);
                 if (manualSelection)
                 {
                     service.ChangePlayer(service.FirstPlayer);
                     Assert.Equal("existing.xml", service.ActivePlayer.BuildPath);
                     Assert.Null(service.ActivePlayer.AdditionalFilter);
+                    Assert.False(service.ActivePlayer.HideLowValueUniques);
+                    Assert.Null(service.ActivePlayer.MinimumUniqueExaltedValue);
                 }
                 else
                 {
@@ -55,6 +61,8 @@ public class PendingCharacterTests
                     Assert.Equal(2, service.ActivePlayer.SkillTreeIndex);
                     Assert.Equal("Bow", service.ActivePlayer.BuildWeaponClass);
                     Assert.Equal("Show", service.ActivePlayer.AdditionalFilter);
+                    Assert.True(service.ActivePlayer.HideLowValueUniques);
+                    Assert.Equal(12, service.ActivePlayer.MinimumUniqueExaltedValue);
                     Assert.Equal("Dex", Assert.Single(service.ActivePlayer.BuildAttributeSelection));
                     Assert.Equal("existing.xml", service.Players.Last().BuildPath);
                 }

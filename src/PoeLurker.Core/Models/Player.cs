@@ -49,6 +49,10 @@ public sealed class Player
 
     public bool HighlightValuableItems { get; set; }
 
+    public bool HideLowValueUniques { get; set; }
+
+    public int? MinimumUniqueExaltedValue { get; set; }
+
     /// <summary>
     /// Gets or sets the selected base filter strictness.
     /// </summary>
