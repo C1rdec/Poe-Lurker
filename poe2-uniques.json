@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-22T18:42:05.530210+00:00",
+  "updatedAtUtc": "2026-12-22T19:23:27.401028+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -18482,91 +18482,6 @@
           ]
         },
         {
-          "id": 706,
-          "itemId": "Trampletoe Runemastered Trimmed Greaves",
-          "detailsId": "trampletoe-runemastered-trimmed-greaves",
-          "name": "Trampletoe",
-          "baseType": "Runemastered Trimmed Greaves",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1RyYW1wbGV0b2UiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eed7a02130/Trampletoe.png",
-          "flavourText": "The truly mighty are never outnumbered.",
-          "levelRequired": 40,
-          "category": "Boots",
-          "primaryValue": 22.7,
-          "listingCount": 2,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 467.5,
-            "data": [
-              0,
-              -50,
-              -50,
-              -50,
-              -75,
-              467.5,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "5% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "20% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            },
-            {
-              "text": "(51-100)% increased [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_reduction_rating_+%"
-              ]
-            },
-            {
-              "text": "50% increased [Attributes|Attribute] Requirements",
-              "optional": false,
-              "statIds": [
-                "local_attribute_requirements_+%"
-              ]
-            },
-            {
-              "text": "Deal 30% of [Overkill] damage to enemies within 2 metres of the enemy killed",
-              "optional": false,
-              "statIds": [
-                "overkill_damage_%_to_nearby_enemies"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (119-158)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: (71-96)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (40-50)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 81",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 804,
           "itemId": "Pragmatism Maji Platemail",
           "detailsId": "pragmatism-maji-platemail",
@@ -18692,96 +18607,6 @@
           ]
         },
         {
-          "id": 643,
-          "itemId": "The Vertex Runemastered Tribal Mask",
-          "detailsId": "the-vertex-runemastered-tribal-mask",
-          "name": "The Vertex",
-          "baseType": "Runemastered Tribal Mask",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvVGhlVmVydGV4IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/baf0218c37/TheVertex.png",
-          "flavourText": "\"A queen should be seen, admired, but never touched.\"\r\n- Atziri, Queen of the Vaal",
-          "levelRequired": 52,
-          "category": "Helmet",
-          "primaryValue": 14.0,
-          "listingCount": 15,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -6.67,
-            "data": [
-              0,
-              0,
-              -40,
-              -46.67,
-              6.67,
-              -6.67,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Has no [Attributes|Attribute] Requirements",
-              "optional": false,
-              "statIds": [
-                "local_no_attribute_requirements"
-              ]
-            },
-            {
-              "text": "(106-147)% increased [Evasion] and [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_evasion_and_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "+(13-17)% to [Resistances|Chaos Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_chaos_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "[Equipment] has no [Attributes|Attribute] Requirements",
-              "optional": true,
-              "statIds": [
-                "global_equipment_no_attribute_requirements"
-              ]
-            },
-            {
-              "text": "Skill Gems have no [Attributes|Attribute] Requirements",
-              "optional": true,
-              "statIds": [
-                "global_skill_gems_no_attribute_requirements"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (216-262)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (68-83)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 47",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 52",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 598,
           "itemId": "Morior Invictus Runemastered Grand Regalia",
           "detailsId": "morior-invictus-runemastered-grand-regalia",
@@ -18885,6 +18710,96 @@
             },
             {
               "text": "[Intelligence|Int]: 41",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 643,
+          "itemId": "The Vertex Runemastered Tribal Mask",
+          "detailsId": "the-vertex-runemastered-tribal-mask",
+          "name": "The Vertex",
+          "baseType": "Runemastered Tribal Mask",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvVGhlVmVydGV4IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/baf0218c37/TheVertex.png",
+          "flavourText": "\"A queen should be seen, admired, but never touched.\"\r\n- Atziri, Queen of the Vaal",
+          "levelRequired": 52,
+          "category": "Helmet",
+          "primaryValue": 11.0,
+          "listingCount": 11,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -26.67,
+            "data": [
+              0,
+              0,
+              -40,
+              -46.67,
+              6.67,
+              -6.67,
+              -26.67
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Has no [Attributes|Attribute] Requirements",
+              "optional": false,
+              "statIds": [
+                "local_no_attribute_requirements"
+              ]
+            },
+            {
+              "text": "(106-147)% increased [Evasion] and [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_evasion_and_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "+(13-17)% to [Resistances|Chaos Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_chaos_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "[Equipment] has no [Attributes|Attribute] Requirements",
+              "optional": true,
+              "statIds": [
+                "global_equipment_no_attribute_requirements"
+              ]
+            },
+            {
+              "text": "Skill Gems have no [Attributes|Attribute] Requirements",
+              "optional": true,
+              "statIds": [
+                "global_skill_gems_no_attribute_requirements"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (216-262)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (68-83)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 47",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 52",
               "optional": false
             }
           ]
@@ -20742,6 +20657,117 @@
           ]
         },
         {
+          "id": 851,
+          "itemId": "Zerphi's Serape Runemastered Torment Jacket",
+          "detailsId": "zerphis-serape-runemastered-torment-jacket",
+          "name": "Zerphi's Serape",
+          "baseType": "Runemastered Torment Jacket",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1plcnBoaXNTZXJhcGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa8daac03a/ZerphisSerape.png",
+          "flavourText": "Mortality is a curse.\r\nThe cure is simple.",
+          "levelRequired": 65,
+          "category": "Body Armour",
+          "primaryValue": 2.81,
+          "listingCount": 8,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 40.48,
+            "data": [
+              0,
+              160,
+              0,
+              10,
+              0,
+              30,
+              40.48
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Gain 1 [Tailwind] when you enter [Stealth]",
+              "optional": false,
+              "statIds": [
+                "gain_X_tailwind_stacks_when_entering_stealth"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(213-268)% increased [Evasion] and [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_evasion_and_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "Lose 1% of maximum Life per second while you have a [SoulEater|Soul]",
+              "optional": false,
+              "statIds": [
+                "life_loss_%_per_minute_while_you_have_soul_eater"
+              ]
+            },
+            {
+              "text": "Life Regeneration can [Overflow|Overflow] Maximum Life",
+              "optional": false,
+              "statIds": [
+                "life_regeneration_can_overcap_life"
+              ]
+            },
+            {
+              "text": "(1-50)% less Life Regeneration Rate",
+              "optional": true,
+              "statIds": [
+                "life_regeneration_rate_+%_final_from_zerips_serape"
+              ]
+            },
+            {
+              "text": "(2-4)% increased Life Regeneration rate per [SoulEater|Soul]",
+              "optional": false,
+              "statIds": [
+                "life_regeneration_rate_+%_per_soul_eater_stack"
+              ]
+            },
+            {
+              "text": "[SoulEater|Soul Eater]",
+              "optional": false,
+              "statIds": [
+                "unique_gain_soul_eater"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: 35",
+              "optional": true
+            },
+            {
+              "text": "[Evasion|Evasion Rating]: (698-974)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (213-300)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 150",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 67",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 67",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 610,
           "itemId": "Perfidy Runemastered Knight Armour",
           "detailsId": "perfidy-runemastered-knight-armour",
@@ -20847,117 +20873,6 @@
           ]
         },
         {
-          "id": 851,
-          "itemId": "Zerphi's Serape Runemastered Torment Jacket",
-          "detailsId": "zerphis-serape-runemastered-torment-jacket",
-          "name": "Zerphi's Serape",
-          "baseType": "Runemastered Torment Jacket",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1plcnBoaXNTZXJhcGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa8daac03a/ZerphisSerape.png",
-          "flavourText": "Mortality is a curse.\r\nThe cure is simple.",
-          "levelRequired": 65,
-          "category": "Body Armour",
-          "primaryValue": 2.6,
-          "listingCount": 7,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 30,
-            "data": [
-              0,
-              160,
-              0,
-              10,
-              0,
-              30,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Gain 1 [Tailwind] when you enter [Stealth]",
-              "optional": false,
-              "statIds": [
-                "gain_X_tailwind_stacks_when_entering_stealth"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(213-268)% increased [Evasion] and [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_evasion_and_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "Lose 1% of maximum Life per second while you have a [SoulEater|Soul]",
-              "optional": false,
-              "statIds": [
-                "life_loss_%_per_minute_while_you_have_soul_eater"
-              ]
-            },
-            {
-              "text": "Life Regeneration can [Overflow|Overflow] Maximum Life",
-              "optional": false,
-              "statIds": [
-                "life_regeneration_can_overcap_life"
-              ]
-            },
-            {
-              "text": "(1-50)% less Life Regeneration Rate",
-              "optional": true,
-              "statIds": [
-                "life_regeneration_rate_+%_final_from_zerips_serape"
-              ]
-            },
-            {
-              "text": "(2-4)% increased Life Regeneration rate per [SoulEater|Soul]",
-              "optional": false,
-              "statIds": [
-                "life_regeneration_rate_+%_per_soul_eater_stack"
-              ]
-            },
-            {
-              "text": "[SoulEater|Soul Eater]",
-              "optional": false,
-              "statIds": [
-                "unique_gain_soul_eater"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: 35",
-              "optional": true
-            },
-            {
-              "text": "[Evasion|Evasion Rating]: (698-974)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (213-300)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 150",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 67",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 67",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 671,
           "itemId": "Forgotten Warden Runemastered Primal Markings",
           "detailsId": "forgotten-warden-runemastered-primal-markings",
@@ -21050,6 +20965,91 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (17-20) Spirit Vessel",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 706,
+          "itemId": "Trampletoe Runemastered Trimmed Greaves",
+          "detailsId": "trampletoe-runemastered-trimmed-greaves",
+          "name": "Trampletoe",
+          "baseType": "Runemastered Trimmed Greaves",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1RyYW1wbGV0b2UiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eed7a02130/Trampletoe.png",
+          "flavourText": "The truly mighty are never outnumbered.",
+          "levelRequired": 40,
+          "category": "Boots",
+          "primaryValue": 2.4,
+          "listingCount": 18,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -40,
+            "data": [
+              0,
+              -50,
+              -50,
+              -50,
+              -75,
+              467.5,
+              -40
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "5% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "20% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            },
+            {
+              "text": "(51-100)% increased [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_reduction_rating_+%"
+              ]
+            },
+            {
+              "text": "50% increased [Attributes|Attribute] Requirements",
+              "optional": false,
+              "statIds": [
+                "local_attribute_requirements_+%"
+              ]
+            },
+            {
+              "text": "Deal 30% of [Overkill] damage to enemies within 2 metres of the enemy killed",
+              "optional": false,
+              "statIds": [
+                "overkill_damage_%_to_nearby_enemies"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (119-173)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: (71-96)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (40-50)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 81",
               "optional": false
             }
           ]
@@ -21315,82 +21315,6 @@
             },
             {
               "text": "[Dexterity|Dex]: 78",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 672,
-          "itemId": "Serpent's Lesson Runemastered Tonal Focus",
-          "detailsId": "serpents-lesson-runemastered-tonal-focus",
-          "name": "Serpent's Lesson",
-          "baseType": "Runemastered Tonal Focus",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9Gb2NpL1VuaXF1ZXMvVG9uZXNPZkZhdGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/99973e1794/TonesOfFate.png",
-          "flavourText": "Sinuous, entwined... inextricable.",
-          "levelRequired": 38,
-          "category": "[Focus]",
-          "primaryValue": 2.0,
-          "listingCount": 12,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 0,
-            "data": [
-              null,
-              null,
-              null,
-              null,
-              null,
-              0,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(71-100) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(60-100) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "You count as on [LowLife|Low Life] while at 35% of maximum Mana or below",
-              "optional": false,
-              "statIds": [
-                "unique_you_count_as_on_low_life_while_at_%_of_maximum_mana_or_below"
-              ]
-            },
-            {
-              "text": "You count as on [LowMana|Low Mana] while at 35% of maximum Life or below",
-              "optional": false,
-              "statIds": [
-                "unique_you_count_as_on_low_mana_while_at_%_of_maximum_health_or_below"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: 19",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 57",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 38",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 54",
               "optional": false
             }
           ]
@@ -22255,111 +22179,6 @@
             },
             {
               "text": "[Intelligence|Int]: (38-64)",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 726,
-          "itemId": "Glimpse of Chaos Runemastered Tribal Mask",
-          "detailsId": "glimpse-of-chaos-runemastered-tribal-mask",
-          "name": "Glimpse of Chaos",
-          "baseType": "Runemastered Tribal Mask",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvR2xpbXBzZU9mQ2hhb3MiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/680ff239e6/GlimpseOfChaos.png",
-          "flavourText": "Man retains sanity and strives toward civilisation\r\nonly under the blessed veil of ignorance.",
-          "levelRequired": 52,
-          "category": "Helmet",
-          "primaryValue": 1.6,
-          "listingCount": 7,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 1275,
-            "data": [
-              0,
-              6.98,
-              -19.49,
-              -21.71,
-              40.25,
-              1275,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Can be modified while Corrupted",
-              "optional": false,
-              "statIds": [
-                "local_item_allow_modification_while_corrupted"
-              ]
-            },
-            {
-              "text": "+(51-142) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(66-144) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "+(-28-30)% to [Resistances|Fire Resistance]",
-              "optional": true,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(-26-28)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(-14-25)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "[Resistances|Chaos Resistance] is zero",
-              "optional": false,
-              "statIds": [
-                "zero_chaos_resistance"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: 105",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: 33",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 47",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 52",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 41",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 41",
               "optional": false
             }
           ]
@@ -23889,6 +23708,111 @@
           ]
         },
         {
+          "id": 726,
+          "itemId": "Glimpse of Chaos Runemastered Tribal Mask",
+          "detailsId": "glimpse-of-chaos-runemastered-tribal-mask",
+          "name": "Glimpse of Chaos",
+          "baseType": "Runemastered Tribal Mask",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvR2xpbXBzZU9mQ2hhb3MiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/680ff239e6/GlimpseOfChaos.png",
+          "flavourText": "Man retains sanity and strives toward civilisation\r\nonly under the blessed veil of ignorance.",
+          "levelRequired": 52,
+          "category": "Helmet",
+          "primaryValue": 1.0,
+          "listingCount": 11,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 759.2,
+            "data": [
+              0,
+              6.98,
+              -19.49,
+              -21.71,
+              40.25,
+              1275,
+              759.2
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Can be modified while Corrupted",
+              "optional": false,
+              "statIds": [
+                "local_item_allow_modification_while_corrupted"
+              ]
+            },
+            {
+              "text": "+(51-142) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(66-144) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "+(-28-30)% to [Resistances|Fire Resistance]",
+              "optional": true,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(-26-28)% to [Resistances|Cold Resistance]",
+              "optional": true,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(-14-25)% to [Resistances|Lightning Resistance]",
+              "optional": true,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "[Resistances|Chaos Resistance] is zero",
+              "optional": false,
+              "statIds": [
+                "zero_chaos_resistance"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: 105",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: 33",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 47",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 52",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 41",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 41",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 802,
           "itemId": "The Hallowed Monarch Lavish Crown",
           "detailsId": "the-hallowed-monarch-lavish-crown",
@@ -24087,6 +24011,95 @@
           ]
         },
         {
+          "id": 855,
+          "itemId": "Thunderstep Runemastered Studded Boots",
+          "detailsId": "thunderstep-runemastered-studded-boots",
+          "name": "Thunderstep",
+          "baseType": "Runemastered Studded Boots",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1RodW5kZXJvdXNTaWxlbmNlIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3b1b1d732d/ThunderousSilence.png",
+          "flavourText": "Radya descended upon them, a raging tempest. The impact was heard\r\nacross the Vastiri. The thieves' bodies splayed across a crater of\r\nsand, her storm clouds dispersing as fast as they'd formed.",
+          "levelRequired": 48,
+          "category": "Boots",
+          "primaryValue": 1.0,
+          "listingCount": 38,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -50,
+            "data": [
+              null,
+              0,
+              -23.6,
+              -50,
+              -50,
+              -55.08,
+              -50
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(15-25)% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            },
+            {
+              "text": "(80-100)% increased [Evasion|Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_evasion_rating_+%"
+              ]
+            },
+            {
+              "text": "+(10-15) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "+(30-50)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "Skills which leap into the air [Trigger] Thunderous Impact when you land",
+              "optional": false,
+              "statIds": [
+                "unique_trigger_thunderous_impact_on_landing"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (239-288)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 33",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (48-50)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 65",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (11-20) Thunderous Impact",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 613,
           "itemId": "Bones of Ullr Runemastered Lattice Sandals",
           "detailsId": "bones-of-ullr-runemastered-lattice-sandals",
@@ -24250,75 +24263,6 @@
             },
             {
               "text": "[Dexterity|Dex]: 78",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 639,
-          "itemId": "Ghostwrithe Runemastered Tattered Robe",
-          "detailsId": "ghostwrithe-runemastered-tattered-robe",
-          "name": "Ghostwrithe",
-          "baseType": "Runemastered Tattered Robe",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0dob3N0d3JpdGhlIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b30945f896/Ghostwrithe.png",
-          "flavourText": "Faith springs abundant at the edge of death.",
-          "levelRequired": 38,
-          "category": "Body Armour",
-          "primaryValue": 0.9476,
-          "listingCount": 7,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -68.41,
-            "data": [
-              null,
-              0,
-              -85.88,
-              -66.67,
-              -82.02,
-              -68.41,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+100 to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "+(29-37)% to [Resistances|Chaos Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_chaos_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "35% of Maximum Life [StatConversion|Converted] to [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "maximum_life_%_to_convert_to_maximum_energy_shield"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: 109",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 138",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 38",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 61",
               "optional": false
             }
           ]
@@ -24679,95 +24623,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (8-19) Rite of Restoration",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 855,
-          "itemId": "Thunderstep Runemastered Studded Boots",
-          "detailsId": "thunderstep-runemastered-studded-boots",
-          "name": "Thunderstep",
-          "baseType": "Runemastered Studded Boots",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1RodW5kZXJvdXNTaWxlbmNlIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3b1b1d732d/ThunderousSilence.png",
-          "flavourText": "Radya descended upon them, a raging tempest. The impact was heard\r\nacross the Vastiri. The thieves' bodies splayed across a crater of\r\nsand, her storm clouds dispersing as fast as they'd formed.",
-          "levelRequired": 48,
-          "category": "Boots",
-          "primaryValue": 0.8983,
-          "listingCount": 26,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -55.08,
-            "data": [
-              null,
-              0,
-              -23.6,
-              -50,
-              -50,
-              -55.08,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(15-25)% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            },
-            {
-              "text": "(80-100)% increased [Evasion|Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_evasion_rating_+%"
-              ]
-            },
-            {
-              "text": "+(10-15) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "+(30-50)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "Skills which leap into the air [Trigger] Thunderous Impact when you land",
-              "optional": false,
-              "statIds": [
-                "unique_trigger_thunderous_impact_on_landing"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (239-288)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 33",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (48-50)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 65",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (11-20) Thunderous Impact",
               "optional": false
             }
           ]
@@ -25159,6 +25014,162 @@
           ]
         },
         {
+          "id": 672,
+          "itemId": "Serpent's Lesson Runemastered Tonal Focus",
+          "detailsId": "serpents-lesson-runemastered-tonal-focus",
+          "name": "Serpent's Lesson",
+          "baseType": "Runemastered Tonal Focus",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9Gb2NpL1VuaXF1ZXMvVG9uZXNPZkZhdGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/99973e1794/TonesOfFate.png",
+          "flavourText": "Sinuous, entwined... inextricable.",
+          "levelRequired": 38,
+          "category": "[Focus]",
+          "primaryValue": 0.7729,
+          "listingCount": 16,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -61.35,
+            "data": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0,
+              -61.35
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(67-100) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(60-100) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "You count as on [LowLife|Low Life] while at 35% of maximum Mana or below",
+              "optional": false,
+              "statIds": [
+                "unique_you_count_as_on_low_life_while_at_%_of_maximum_mana_or_below"
+              ]
+            },
+            {
+              "text": "You count as on [LowMana|Low Mana] while at 35% of maximum Life or below",
+              "optional": false,
+              "statIds": [
+                "unique_you_count_as_on_low_mana_while_at_%_of_maximum_health_or_below"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: 19",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 57",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 38",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 54",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 711,
+          "itemId": "The Surrender Runemastered Vaal Tower Shield",
+          "detailsId": "the-surrender-runemastered-vaal-tower-shield",
+          "name": "The Surrender",
+          "baseType": "Runemastered Vaal Tower Shield",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1VuaXF1ZXMvVGhlU3VycmVuZGVyIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/364055985d/TheSurrender.png",
+          "flavourText": "Our hearts cry out\r\nbut are silenced by our flesh\r\nand so we give up our flesh.",
+          "levelRequired": 75,
+          "category": "[TowerShield|Tower Shield]",
+          "primaryValue": 0.7569,
+          "listingCount": 9,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 888.3,
+            "data": [
+              0,
+              1224,
+              1206,
+              12957,
+              1206,
+              798.3,
+              888.3
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(42-60)% increased [Block] chance",
+              "optional": false,
+              "statIds": [
+                "local_block_chance_+%"
+              ]
+            },
+            {
+              "text": "(150-200)% increased [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_reduction_rating_+%"
+              ]
+            },
+            {
+              "text": "+(150-199) to [StunThreshold|Stun Threshold]",
+              "optional": false,
+              "statIds": [
+                "stun_threshold_+"
+              ]
+            },
+            {
+              "text": "Recover 4% of maximum Life when you [Block]",
+              "optional": false,
+              "statIds": [
+                "recover_%_of_maximum_life_on_block"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Block] chance: (36-44)%",
+              "optional": false
+            },
+            {
+              "text": "[Armour]: (508-609)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 70",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 75",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 107",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 600,
           "itemId": "Apron of Emiran Runemastered Hermit Garb",
           "detailsId": "apron-of-emiran-runemastered-hermit-garb",
@@ -25244,6 +25255,75 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (2-19) Guillotine",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 639,
+          "itemId": "Ghostwrithe Runemastered Tattered Robe",
+          "detailsId": "ghostwrithe-runemastered-tattered-robe",
+          "name": "Ghostwrithe",
+          "baseType": "Runemastered Tattered Robe",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0dob3N0d3JpdGhlIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b30945f896/Ghostwrithe.png",
+          "flavourText": "Faith springs abundant at the edge of death.",
+          "levelRequired": 38,
+          "category": "Body Armour",
+          "primaryValue": 0.7278,
+          "listingCount": 12,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -75.74,
+            "data": [
+              null,
+              0,
+              -85.88,
+              -66.67,
+              -82.02,
+              -68.41,
+              -75.74
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+100 to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "+(29-37)% to [Resistances|Chaos Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_chaos_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "35% of Maximum Life [StatConversion|Converted] to [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "maximum_life_%_to_convert_to_maximum_energy_shield"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: 109",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 138",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 38",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 61",
               "optional": false
             }
           ]
@@ -25356,86 +25436,6 @@
               "statIds": [
                 "base_movement_velocity_+%"
               ]
-            }
-          ]
-        },
-        {
-          "id": 711,
-          "itemId": "The Surrender Runemastered Vaal Tower Shield",
-          "detailsId": "the-surrender-runemastered-vaal-tower-shield",
-          "name": "The Surrender",
-          "baseType": "Runemastered Vaal Tower Shield",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1VuaXF1ZXMvVGhlU3VycmVuZGVyIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/364055985d/TheSurrender.png",
-          "flavourText": "Our hearts cry out\r\nbut are silenced by our flesh\r\nand so we give up our flesh.",
-          "levelRequired": 75,
-          "category": "[TowerShield|Tower Shield]",
-          "primaryValue": 0.688,
-          "listingCount": 10,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 798.3,
-            "data": [
-              0,
-              1224,
-              1206,
-              12957,
-              1206,
-              798.3,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(42-60)% increased [Block] chance",
-              "optional": false,
-              "statIds": [
-                "local_block_chance_+%"
-              ]
-            },
-            {
-              "text": "(150-200)% increased [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_reduction_rating_+%"
-              ]
-            },
-            {
-              "text": "+(150-199) to [StunThreshold|Stun Threshold]",
-              "optional": false,
-              "statIds": [
-                "stun_threshold_+"
-              ]
-            },
-            {
-              "text": "Recover 4% of maximum Life when you [Block]",
-              "optional": false,
-              "statIds": [
-                "recover_%_of_maximum_life_on_block"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Block] chance: (36-44)%",
-              "optional": false
-            },
-            {
-              "text": "[Armour]: (508-609)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 70",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 75",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 107",
-              "optional": false
             }
           ]
         },
@@ -26329,97 +26329,6 @@
           ]
         },
         {
-          "id": 640,
-          "itemId": "Vestige of Darkness Runemastered Tenebrous Crown",
-          "detailsId": "vestige-of-darkness-runemastered-tenebrous-crown",
-          "name": "Vestige of Darkness",
-          "baseType": "Runemastered Tenebrous Crown",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvQ3Jvd25PZlRoZVdlbmRpZ28iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b86ea1e0ec/CrownOfTheWendigo.png",
-          "flavourText": "\"Your covetous hands bring the Unlight\r\never closer to consuming your realm.\"",
-          "levelRequired": 65,
-          "category": "Helmet",
-          "primaryValue": 0.6083,
-          "listingCount": 53,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -39.17,
-            "data": [
-              0,
-              100,
-              -23.66,
-              -28.78,
-              -27.09,
-              -39.17,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(150-200)% increased [Armour|Armour] and [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_armour_and_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "+(20-30) to [Strength|Strength] and [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_strength_and_intelligence"
-              ]
-            },
-            {
-              "text": "[Physical] damage from [Hit|Hits] [Contributes|Contributes] to [Chill] [BuffMagnitude|Magnitude] and [Freeze|Freeze Buildup]",
-              "optional": false,
-              "statIds": [
-                "physical_damage_from_hits_also_contributes_to_chill_and_freeze"
-              ]
-            },
-            {
-              "text": "Enemies in your [Presence|Presence] are [Blind|Blinded]",
-              "optional": false,
-              "statIds": [
-                "enemies_in_presence_are_blinded_by_the_wendigo"
-              ]
-            },
-            {
-              "text": "The Bodach haunts your [Presence]",
-              "optional": false,
-              "statIds": [
-                "the_wendigo_manifests_every_x_seconds"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (358-453)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (100-127)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 56",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 59",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 59",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 650,
           "itemId": "Crown of Eyes Runemastered Vermeil Circlet",
           "detailsId": "crown-of-eyes-runemastered-vermeil-circlet",
@@ -27019,6 +26928,97 @@
           ]
         },
         {
+          "id": 640,
+          "itemId": "Vestige of Darkness Runemastered Tenebrous Crown",
+          "detailsId": "vestige-of-darkness-runemastered-tenebrous-crown",
+          "name": "Vestige of Darkness",
+          "baseType": "Runemastered Tenebrous Crown",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvQ3Jvd25PZlRoZVdlbmRpZ28iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b86ea1e0ec/CrownOfTheWendigo.png",
+          "flavourText": "\"Your covetous hands bring the Unlight\r\never closer to consuming your realm.\"",
+          "levelRequired": 65,
+          "category": "Helmet",
+          "primaryValue": 0.5422,
+          "listingCount": 51,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -45.78,
+            "data": [
+              0,
+              100,
+              -23.66,
+              -28.78,
+              -27.09,
+              -39.17,
+              -45.78
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(150-200)% increased [Armour|Armour] and [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_armour_and_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Strength|Strength] and [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_strength_and_intelligence"
+              ]
+            },
+            {
+              "text": "[Physical] damage from [Hit|Hits] [Contributes|Contributes] to [Chill] [BuffMagnitude|Magnitude] and [Freeze|Freeze Buildup]",
+              "optional": false,
+              "statIds": [
+                "physical_damage_from_hits_also_contributes_to_chill_and_freeze"
+              ]
+            },
+            {
+              "text": "Enemies in your [Presence|Presence] are [Blind|Blinded]",
+              "optional": false,
+              "statIds": [
+                "enemies_in_presence_are_blinded_by_the_wendigo"
+              ]
+            },
+            {
+              "text": "The Bodach haunts your [Presence]",
+              "optional": false,
+              "statIds": [
+                "the_wendigo_manifests_every_x_seconds"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (358-453)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (100-127)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 56",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 59",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 59",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 710,
           "itemId": "Candlemaker Runemastered Sombre Gloves",
           "detailsId": "candlemaker-runemastered-sombre-gloves",
@@ -27287,89 +27287,6 @@
             },
             {
               "text": "[Intelligence|Int]: 87",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 696,
-          "itemId": "Empire's Grasp Runemastered Titan Mitts",
-          "detailsId": "empires-grasp-runemastered-titan-mitts",
-          "name": "Empire's Grasp",
-          "baseType": "Runemastered Titan Mitts",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9FbXBpcmVzR3Jhc3AiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2a69a7e055/EmpiresGrasp.png",
-          "flavourText": "\"I like my vassals at sword point,\r\nbut my enemies as close as the hilt.\"\r\n- Emperor Chitus",
-          "levelRequired": 65,
-          "category": "Gloves",
-          "primaryValue": 0.5142,
-          "listingCount": 7,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -60.45,
-            "data": [
-              0,
-              7.69,
-              -82.67,
-              -84.83,
-              -90.38,
-              -60.45,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(150-200)% increased [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_reduction_rating_+%"
-              ]
-            },
-            {
-              "text": "+(21-30) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "Gain (30-50) Life per enemy killed",
-              "optional": false,
-              "statIds": [
-                "base_life_gained_on_enemy_death"
-              ]
-            },
-            {
-              "text": "[Knockback] direction is reversed",
-              "optional": false,
-              "statIds": [
-                "enemy_knockback_direction_is_reversed"
-              ]
-            },
-            {
-              "text": "Inflict [SunderedArmour|Sundered Armour] on [Knockback|Knocking back] enemies with\n[ArmourBreak|Fully Broken Armour]",
-              "optional": false,
-              "statIds": [
-                "inflict_sundered_armour_on_knock_back"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (285-342)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 49",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 80",
               "optional": false
             }
           ]
@@ -27653,6 +27570,89 @@
           ]
         },
         {
+          "id": 696,
+          "itemId": "Empire's Grasp Runemastered Titan Mitts",
+          "detailsId": "empires-grasp-runemastered-titan-mitts",
+          "name": "Empire's Grasp",
+          "baseType": "Runemastered Titan Mitts",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9FbXBpcmVzR3Jhc3AiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2a69a7e055/EmpiresGrasp.png",
+          "flavourText": "\"I like my vassals at sword point,\r\nbut my enemies as close as the hilt.\"\r\n- Emperor Chitus",
+          "levelRequired": 65,
+          "category": "Gloves",
+          "primaryValue": 0.4367,
+          "listingCount": 11,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -66.41,
+            "data": [
+              0,
+              7.69,
+              -82.67,
+              -84.83,
+              -90.38,
+              -60.45,
+              -66.41
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(150-200)% increased [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_reduction_rating_+%"
+              ]
+            },
+            {
+              "text": "+(21-30) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "Gain (30-50) Life per enemy killed",
+              "optional": false,
+              "statIds": [
+                "base_life_gained_on_enemy_death"
+              ]
+            },
+            {
+              "text": "[Knockback] direction is reversed",
+              "optional": false,
+              "statIds": [
+                "enemy_knockback_direction_is_reversed"
+              ]
+            },
+            {
+              "text": "Inflict [SunderedArmour|Sundered Armour] on [Knockback|Knocking back] enemies with\n[ArmourBreak|Fully Broken Armour]",
+              "optional": false,
+              "statIds": [
+                "inflict_sundered_armour_on_knock_back"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (285-342)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 49",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 80",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 655,
           "itemId": "Threaded Light Runemastered Woven Focus",
           "detailsId": "threaded-light-runemastered-woven-focus",
@@ -27919,6 +27919,89 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (6-19) Bonespear Field",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 697,
+          "itemId": "Greed's Embrace Runemastered Vaal Cuirass",
+          "detailsId": "greeds-embrace-runemastered-vaal-cuirass",
+          "name": "Greed's Embrace",
+          "baseType": "Runemastered Vaal Cuirass",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0dyZWVkc0VtYnJhY2UiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/05ecc071b0/GreedsEmbrace.png",
+          "flavourText": "Some would question if the risk was worth it.\r\nThe rest were already dead.",
+          "levelRequired": 55,
+          "category": "Body Armour",
+          "primaryValue": 0.3857,
+          "listingCount": 9,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -61.43,
+            "data": [
+              0,
+              -12.37,
+              -23.66,
+              -51.67,
+              -55.04,
+              -79.72,
+              -61.43
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "50% increased [Strength] Requirement",
+              "optional": false,
+              "statIds": [
+                "local_strength_requirement_+%"
+              ]
+            },
+            {
+              "text": "20% reduced Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            },
+            {
+              "text": "(101-149)% increased [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_reduction_rating_+%"
+              ]
+            },
+            {
+              "text": "(30-50)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            },
+            {
+              "text": "+(21-30)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (683-898)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 93",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 55",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 130",
               "optional": false
             }
           ]
@@ -28995,113 +29078,6 @@
           ]
         },
         {
-          "id": 812,
-          "itemId": "Beetlebite Runemastered Threaded Shoes",
-          "detailsId": "beetlebite-runemastered-threaded-shoes",
-          "name": "Beetlebite",
-          "baseType": "Runemastered Threaded Shoes",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL0NoYWluc09mRGVzaHJldCIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e698c477b2/ChainsOfDeshret.png",
-          "flavourText": "They crawl and chitter and swarm\r\nin the shadow of his presence.",
-          "levelRequired": 38,
-          "category": "Boots",
-          "primaryValue": 0.3549,
-          "listingCount": 39,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -26.41,
-            "data": [
-              0,
-              -13.09,
-              -16.82,
-              58.23,
-              2.55,
-              -26.41,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "5% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(15-20)% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            },
-            {
-              "text": "(61-120)% increased [Evasion] and [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_evasion_and_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "Adds (5-7) to (10-14) [Physical|Physical] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_physical_damage",
-                "attack_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "[Aggravate] [Bleeding|Bleeding] on Enemies when they Enter your [Presence|Presence]",
-              "optional": false,
-              "statIds": [
-                "aggravate_bleeding_on_enemies_when_they_enter_your_presence"
-              ]
-            },
-            {
-              "text": "50% chance to [Knockback|Knock Back] [Bleeding] Enemies with [Hit|Hits]",
-              "optional": false,
-              "statIds": [
-                "knockback_chance_%_against_bleeding_enemies_with_hits"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (89-121)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (30-42)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 34",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (38-50)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 29",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 29",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (6-19) Beetle Swarm",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 576,
           "itemId": "Decree of Loyalty Runemastered Ancient Mail",
           "detailsId": "decree-of-loyalty-runemastered-ancient-mail",
@@ -29988,6 +29964,211 @@
           ]
         },
         {
+          "id": 642,
+          "itemId": "Waveshaper Runemastered Tideseer Mantle",
+          "detailsId": "waveshaper-runemastered-tideseer-mantle",
+          "name": "Waveshaper",
+          "baseType": "Runemastered Tideseer Mantle",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1dhdmVzaGFwZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/73f7dcf704/Waveshaper.png",
+          "flavourText": "\"Move in ways your enemy does not expect.\r\nConfuse them with elegance and grace.\r\nThey'll never see the axe coming.\"\r\n- Rakiata, Chieftain of the Tasalio Tribe",
+          "levelRequired": 65,
+          "category": "Body Armour",
+          "primaryValue": 0.2911,
+          "listingCount": 80,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -55.93,
+            "data": [
+              0,
+              -14.06,
+              -22.96,
+              -38.4,
+              -65.97,
+              -57.79,
+              -55.93
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(100-200) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "+(20-40) to [Spirit|Spirit]",
+              "optional": false,
+              "statIds": [
+                "base_spirit_from_equipment"
+              ]
+            },
+            {
+              "text": "+(25-35)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(25-35)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "Increases and Reductions to Mana Regeneration Rate also\napply to [ESRechargeRate|Energy Shield Recharge Rate]",
+              "optional": false,
+              "statIds": [
+                "additive_modifiers_to_mana_regeneration_also_apply_to_energy_shield_recharge_rate"
+              ]
+            },
+            {
+              "text": "[StatGain|Gain] (30-50)% of Maximum Mana as [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "mana_%_to_gain_as_armour"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (55-75)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (115-258)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: (129-159)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 57",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 57",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 812,
+          "itemId": "Beetlebite Runemastered Threaded Shoes",
+          "detailsId": "beetlebite-runemastered-threaded-shoes",
+          "name": "Beetlebite",
+          "baseType": "Runemastered Threaded Shoes",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL0NoYWluc09mRGVzaHJldCIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e698c477b2/ChainsOfDeshret.png",
+          "flavourText": "They crawl and chitter and swarm\r\nin the shadow of his presence.",
+          "levelRequired": 38,
+          "category": "Boots",
+          "primaryValue": 0.2911,
+          "listingCount": 47,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -39.63,
+            "data": [
+              0,
+              -13.09,
+              -16.82,
+              58.23,
+              2.55,
+              -26.41,
+              -39.63
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "5% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(15-20)% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            },
+            {
+              "text": "(61-120)% increased [Evasion] and [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_evasion_and_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "Adds (5-7) to (10-14) [Physical|Physical] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_physical_damage",
+                "attack_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "[Aggravate] [Bleeding|Bleeding] on Enemies when they Enter your [Presence|Presence]",
+              "optional": false,
+              "statIds": [
+                "aggravate_bleeding_on_enemies_when_they_enter_your_presence"
+              ]
+            },
+            {
+              "text": "50% chance to [Knockback|Knock Back] [Bleeding] Enemies with [Hit|Hits]",
+              "optional": false,
+              "statIds": [
+                "knockback_chance_%_against_bleeding_enemies_with_hits"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (89-121)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (30-42)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 34",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (38-50)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 29",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 29",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (6-19) Beetle Swarm",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 513,
           "itemId": "Atsak's Sight Runemastered Veiled Mask",
           "detailsId": "atsaks-sight-runemastered-veiled-mask",
@@ -30228,11 +30409,11 @@
           "flavourText": "The cursed ones march forever,\r\nOn their hopeless, last endeavour.\r\n",
           "levelRequired": 38,
           "category": "Boots",
-          "primaryValue": 0.2861,
-          "listingCount": 10,
+          "primaryValue": 0.2656,
+          "listingCount": 14,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 112.6,
+            "totalChange": 97.41,
             "data": [
               0,
               324.7,
@@ -30240,7 +30421,7 @@
               650.9,
               394.5,
               112.6,
-              null
+              97.41
             ]
           },
           "implicitModifiers": [
@@ -30314,104 +30495,6 @@
             },
             {
               "text": "[Intelligence|Int]: 29",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 642,
-          "itemId": "Waveshaper Runemastered Tideseer Mantle",
-          "detailsId": "waveshaper-runemastered-tideseer-mantle",
-          "name": "Waveshaper",
-          "baseType": "Runemastered Tideseer Mantle",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1dhdmVzaGFwZXIiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/73f7dcf704/Waveshaper.png",
-          "flavourText": "\"Move in ways your enemy does not expect.\r\nConfuse them with elegance and grace.\r\nThey'll never see the axe coming.\"\r\n- Rakiata, Chieftain of the Tasalio Tribe",
-          "levelRequired": 65,
-          "category": "Body Armour",
-          "primaryValue": 0.2788,
-          "listingCount": 82,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -57.79,
-            "data": [
-              0,
-              -14.06,
-              -22.96,
-              -38.4,
-              -65.97,
-              -57.79,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(100-200) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "+(20-40) to [Spirit|Spirit]",
-              "optional": false,
-              "statIds": [
-                "base_spirit_from_equipment"
-              ]
-            },
-            {
-              "text": "+(25-35)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(25-35)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "Increases and Reductions to Mana Regeneration Rate also\napply to [ESRechargeRate|Energy Shield Recharge Rate]",
-              "optional": false,
-              "statIds": [
-                "additive_modifiers_to_mana_regeneration_also_apply_to_energy_shield_recharge_rate"
-              ]
-            },
-            {
-              "text": "[StatGain|Gain] (30-50)% of Maximum Mana as [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "mana_%_to_gain_as_armour"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (55-75)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (115-258)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: (129-159)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 57",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 57",
               "optional": false
             }
           ]
@@ -30826,6 +30909,82 @@
           ]
         },
         {
+          "id": 512,
+          "itemId": "Deathrattle Runemastered Twig Focus",
+          "detailsId": "deathrattle-runemastered-twig-focus",
+          "name": "Deathrattle",
+          "baseType": "Runemastered Twig Focus",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9Gb2NpL1VuaXF1ZXMvRGVhdGhSYXR0bGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/07d9e9bf4b/DeathRattle.png",
+          "flavourText": "The cry of death whispers in the wind.",
+          "levelRequired": 38,
+          "category": "[Focus]",
+          "primaryValue": 0.2256,
+          "listingCount": 5,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -2.42,
+            "data": [
+              0,
+              15.35,
+              54.07,
+              56.21,
+              37.78,
+              -57.15,
+              -2.42
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(10-20) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "(13-16)% more [Spell] Damage",
+              "optional": false,
+              "statIds": [
+                "foci_mod_all_spell_damage_+%_final"
+              ]
+            },
+            {
+              "text": "+(5-10) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "20% chance for [ESRecharge|Energy Shield Recharge] to start when you Kill an Enemy",
+              "optional": false,
+              "statIds": [
+                "energy_shield_recharges_on_kill_%"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (48-58)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 23",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 38",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 54",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 606,
           "itemId": "Corpsewade Runemastered Iron Greaves",
           "detailsId": "corpsewade-runemastered-iron-greaves",
@@ -31167,89 +31326,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (14-19) Cast on Block",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 697,
-          "itemId": "Greed's Embrace Runemastered Vaal Cuirass",
-          "detailsId": "greeds-embrace-runemastered-vaal-cuirass",
-          "name": "Greed's Embrace",
-          "baseType": "Runemastered Vaal Cuirass",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0dyZWVkc0VtYnJhY2UiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/05ecc071b0/GreedsEmbrace.png",
-          "flavourText": "Some would question if the risk was worth it.\r\nThe rest were already dead.",
-          "levelRequired": 55,
-          "category": "Body Armour",
-          "primaryValue": 0.2028,
-          "listingCount": 13,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -79.72,
-            "data": [
-              0,
-              -12.37,
-              -23.66,
-              -51.67,
-              -55.04,
-              -79.72,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "50% increased [Strength] Requirement",
-              "optional": false,
-              "statIds": [
-                "local_strength_requirement_+%"
-              ]
-            },
-            {
-              "text": "20% reduced Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            },
-            {
-              "text": "(101-147)% increased [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_reduction_rating_+%"
-              ]
-            },
-            {
-              "text": "(30-50)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            },
-            {
-              "text": "+(21-30)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (683-898)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 93",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 55",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 130",
               "optional": false
             }
           ]
@@ -32065,6 +32141,96 @@
             },
             {
               "text": "[Ward|Runic Ward]: (23-48)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (38-50)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 48",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 511,
+          "itemId": "Painter's Servant Runemastered Torn Gloves",
+          "detailsId": "painters-servant-runemastered-torn-gloves",
+          "name": "Painter's Servant",
+          "baseType": "Runemastered Torn Gloves",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9QYWludGVyc1NlcnZhbnQiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0ab8bb2b3/PaintersServant.png",
+          "flavourText": "Bloodshed on the crimson shores,\r\nlonging for the endless sea.\r\nTreasures, life, I'd give it all\r\njust to capture thee.",
+          "levelRequired": 38,
+          "category": "Gloves",
+          "primaryValue": 0.182,
+          "listingCount": 64,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -20.17,
+            "data": [
+              0,
+              -1.37,
+              9.41,
+              11.6,
+              -3.34,
+              -37.03,
+              -20.17
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "[Gain] (5-10)% of [ElementalDamage|Elemental Damage] as Extra [Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_elemental_damage_%_to_gain_as_fire"
+              ]
+            },
+            {
+              "text": "[Gain] (5-10)% of [ElementalDamage|Elemental Damage] as Extra [Lightning] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_elemental_damage_%_to_gain_as_lightning"
+              ]
+            },
+            {
+              "text": "[Gain] (5-10)% of [ElementalDamage|Elemental Damage] as Extra [Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_elemental_damage_%_to_gain_as_cold"
+              ]
+            },
+            {
+              "text": "33% of [ElementalDamage|Elemental Damage] [Conversion|Converted] to [Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_elemental_damage_%_to_convert_to_fire"
+              ]
+            },
+            {
+              "text": "33% of [ElementalDamage|Elemental Damage] [Conversion|Converted] to [Lightning] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_elemental_damage_%_to_convert_to_lightning"
+              ]
+            },
+            {
+              "text": "33% of [ElementalDamage|Elemental Damage] [Conversion|Converted] to [Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_elemental_damage_%_to_convert_to_cold"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (18-21)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 36",
               "optional": false
             }
           ],
@@ -33976,6 +34142,103 @@
           ]
         },
         {
+          "id": 508,
+          "itemId": "Dustbloom Runemastered Studded Vest",
+          "detailsId": "dustbloom-runemastered-studded-vest",
+          "name": "Dustbloom",
+          "baseType": "Runemastered Studded Vest",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0R1c3RibG9vbSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/293dfc4810/Dustbloom.png",
+          "flavourText": "Wraeclast has suffered many great disasters,\r\nbut life always springs back anew.",
+          "levelRequired": 40,
+          "category": "Body Armour",
+          "primaryValue": 0.1481,
+          "listingCount": 16,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -69.29,
+            "data": [
+              0,
+              -44.7,
+              -39.52,
+              -58.86,
+              -57.41,
+              -70.51,
+              -69.29
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(100-150)% increased [Evasion|Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_evasion_rating_+%"
+              ]
+            },
+            {
+              "text": "+(20-30)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(12-50)% increased [ESRechargeRate|Energy Shield Recharge Rate]",
+              "optional": false,
+              "statIds": [
+                "energy_shield_recharge_rate_+%"
+              ]
+            },
+            {
+              "text": "(10-50)% increased Life and Mana Recovery from [Flask|Flasks]",
+              "optional": false,
+              "statIds": [
+                "flask_life_and_mana_to_recover_+%"
+              ]
+            },
+            {
+              "text": "Gain 1 [FragileRegrowth|Fragile Regrowth] each second",
+              "optional": false,
+              "statIds": [
+                "gain_x_fragile_regrowth_per_second"
+              ]
+            },
+            {
+              "text": "(10-50)% increased Life and Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "life_and_mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "(10-50)% increased speed of [Recoup] Effects",
+              "optional": false,
+              "statIds": [
+                "recoup_speed_+%"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (602-822)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 29",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (40-50)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 65",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 482,
           "itemId": "The Knight-errant Runemastered Mail Sabatons",
           "detailsId": "the-knight-errant-runemastered-mail-sabatons",
@@ -34172,6 +34435,166 @@
           ]
         },
         {
+          "id": 509,
+          "itemId": "Northpaw Runemastered Suede Bracers",
+          "detailsId": "northpaw-runemastered-suede-bracers",
+          "name": "Northpaw",
+          "baseType": "Runemastered Suede Bracers",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9Ob3J0aHBhdyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14ac29a0a2/Northpaw.png",
+          "flavourText": "Fight with the ferocity of the First Ones.",
+          "levelRequired": 38,
+          "category": "Gloves",
+          "primaryValue": 0.1456,
+          "listingCount": 54,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -61.8,
+            "data": [
+              null,
+              0,
+              -78.47,
+              -86.65,
+              1975,
+              -71.49,
+              -61.8
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(15-25) to [Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_base_evasion_rating"
+              ]
+            },
+            {
+              "text": "Adds (3-5) to (8-10) [Physical|Physical] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_physical_damage",
+                "attack_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "(10-15)% increased [CriticalDamageBonus|Critical Damage Bonus]",
+              "optional": false,
+              "statIds": [
+                "base_critical_strike_multiplier_+"
+              ]
+            },
+            {
+              "text": "Base [Critical|Critical Hit] Chance for [Attack|Attacks] with [MartialWeapon|Weapons] is 7%",
+              "optional": false,
+              "statIds": [
+                "override_weapon_base_critical_strike_chance"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (78-88)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 20",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (38-50)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 48",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 510,
+          "itemId": "Lochtonial Caress Runemastered Tempered Mitts",
+          "detailsId": "lochtonial-caress-runemastered-tempered-mitts",
+          "name": "Lochtonial Caress",
+          "baseType": "Runemastered Tempered Mitts",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9Mb2NodG9uaWFsQ2FyZXNzIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3136a23eaa/LochtonialCaress.png",
+          "flavourText": "Why cling to your sanity? It offers you nothing.\r\nSurrender to me, and I will grant you everything.",
+          "levelRequired": 38,
+          "category": "Gloves",
+          "primaryValue": 0.1456,
+          "listingCount": 61,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 85.29,
+            "data": [
+              0,
+              -9.42,
+              47.86,
+              119.0,
+              123.2,
+              79.76,
+              85.29
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(10-15)% increased [SkillSpeed|Skill Speed]",
+              "optional": false,
+              "statIds": [
+                "skill_speed_+%"
+              ]
+            },
+            {
+              "text": "+(15-25) to [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "local_base_physical_damage_reduction_rating"
+              ]
+            },
+            {
+              "text": "+(40-60) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "(10-15)% reduced maximum Mana",
+              "optional": false,
+              "statIds": [
+                "maximum_mana_+%"
+              ]
+            },
+            {
+              "text": "Share [Charges] with [Allies] in your [Presence]",
+              "optional": false,
+              "statIds": [
+                "share_charges_with_allies_in_your_presence"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (110-142)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 23",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (38-50)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 48",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 653,
           "itemId": "Corona of the Red Sun Runemastered Warrior Greathelm",
           "detailsId": "corona-of-the-red-sun-runemastered-warrior-greathelm",
@@ -34343,276 +34766,6 @@
             },
             {
               "text": "[Intelligence|Int]: 64",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 511,
-          "itemId": "Painter's Servant Runemastered Torn Gloves",
-          "detailsId": "painters-servant-runemastered-torn-gloves",
-          "name": "Painter's Servant",
-          "baseType": "Runemastered Torn Gloves",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9QYWludGVyc1NlcnZhbnQiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b0ab8bb2b3/PaintersServant.png",
-          "flavourText": "Bloodshed on the crimson shores,\r\nlonging for the endless sea.\r\nTreasures, life, I'd give it all\r\njust to capture thee.",
-          "levelRequired": 38,
-          "category": "Gloves",
-          "primaryValue": 0.1435,
-          "listingCount": 79,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -37.03,
-            "data": [
-              0,
-              -1.37,
-              9.41,
-              11.6,
-              -3.34,
-              -37.03,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "[Gain] (5-10)% of [ElementalDamage|Elemental Damage] as Extra [Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_elemental_damage_%_to_gain_as_fire"
-              ]
-            },
-            {
-              "text": "[Gain] (5-10)% of [ElementalDamage|Elemental Damage] as Extra [Lightning] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_elemental_damage_%_to_gain_as_lightning"
-              ]
-            },
-            {
-              "text": "[Gain] (5-10)% of [ElementalDamage|Elemental Damage] as Extra [Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_elemental_damage_%_to_gain_as_cold"
-              ]
-            },
-            {
-              "text": "33% of [ElementalDamage|Elemental Damage] [Conversion|Converted] to [Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_elemental_damage_%_to_convert_to_fire"
-              ]
-            },
-            {
-              "text": "33% of [ElementalDamage|Elemental Damage] [Conversion|Converted] to [Lightning] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_elemental_damage_%_to_convert_to_lightning"
-              ]
-            },
-            {
-              "text": "33% of [ElementalDamage|Elemental Damage] [Conversion|Converted] to [Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_elemental_damage_%_to_convert_to_cold"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (18-21)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 36",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (38-50)",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 48",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 508,
-          "itemId": "Dustbloom Runemastered Studded Vest",
-          "detailsId": "dustbloom-runemastered-studded-vest",
-          "name": "Dustbloom",
-          "baseType": "Runemastered Studded Vest",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0R1c3RibG9vbSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/293dfc4810/Dustbloom.png",
-          "flavourText": "Wraeclast has suffered many great disasters,\r\nbut life always springs back anew.",
-          "levelRequired": 40,
-          "category": "Body Armour",
-          "primaryValue": 0.1422,
-          "listingCount": 19,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -70.51,
-            "data": [
-              0,
-              -44.7,
-              -39.52,
-              -58.86,
-              -57.41,
-              -70.51,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(100-150)% increased [Evasion|Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_evasion_rating_+%"
-              ]
-            },
-            {
-              "text": "+(20-30)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(12-50)% increased [ESRechargeRate|Energy Shield Recharge Rate]",
-              "optional": false,
-              "statIds": [
-                "energy_shield_recharge_rate_+%"
-              ]
-            },
-            {
-              "text": "(10-50)% increased Life and Mana Recovery from [Flask|Flasks]",
-              "optional": false,
-              "statIds": [
-                "flask_life_and_mana_to_recover_+%"
-              ]
-            },
-            {
-              "text": "Gain 1 [FragileRegrowth|Fragile Regrowth] each second",
-              "optional": false,
-              "statIds": [
-                "gain_x_fragile_regrowth_per_second"
-              ]
-            },
-            {
-              "text": "(10-50)% increased Life and Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "life_and_mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "(10-50)% increased speed of [Recoup] Effects",
-              "optional": false,
-              "statIds": [
-                "recoup_speed_+%"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (602-822)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 29",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (40-50)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 65",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 510,
-          "itemId": "Lochtonial Caress Runemastered Tempered Mitts",
-          "detailsId": "lochtonial-caress-runemastered-tempered-mitts",
-          "name": "Lochtonial Caress",
-          "baseType": "Runemastered Tempered Mitts",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9Mb2NodG9uaWFsQ2FyZXNzIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3136a23eaa/LochtonialCaress.png",
-          "flavourText": "Why cling to your sanity? It offers you nothing.\r\nSurrender to me, and I will grant you everything.",
-          "levelRequired": 38,
-          "category": "Gloves",
-          "primaryValue": 0.1412,
-          "listingCount": 60,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 79.76,
-            "data": [
-              0,
-              -9.42,
-              47.86,
-              119.0,
-              123.2,
-              79.76,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(10-15)% increased [SkillSpeed|Skill Speed]",
-              "optional": false,
-              "statIds": [
-                "skill_speed_+%"
-              ]
-            },
-            {
-              "text": "+(15-25) to [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "local_base_physical_damage_reduction_rating"
-              ]
-            },
-            {
-              "text": "+(40-60) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "(10-15)% reduced maximum Mana",
-              "optional": false,
-              "statIds": [
-                "maximum_mana_+%"
-              ]
-            },
-            {
-              "text": "Share [Charges] with [Allies] in your [Presence]",
-              "optional": false,
-              "statIds": [
-                "share_charges_with_allies_in_your_presence"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (110-142)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 23",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (38-50)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 48",
               "optional": false
             }
           ]
@@ -35629,83 +35782,6 @@
           ]
         },
         {
-          "id": 509,
-          "itemId": "Northpaw Runemastered Suede Bracers",
-          "detailsId": "northpaw-runemastered-suede-bracers",
-          "name": "Northpaw",
-          "baseType": "Runemastered Suede Bracers",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9Ob3J0aHBhdyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/14ac29a0a2/Northpaw.png",
-          "flavourText": "Fight with the ferocity of the First Ones.",
-          "levelRequired": 38,
-          "category": "Gloves",
-          "primaryValue": 0.1086,
-          "listingCount": 60,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -71.49,
-            "data": [
-              null,
-              0,
-              -78.47,
-              -86.65,
-              1975,
-              -71.49,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(15-25) to [Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_base_evasion_rating"
-              ]
-            },
-            {
-              "text": "Adds (3-5) to (8-10) [Physical|Physical] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_physical_damage",
-                "attack_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "(10-15)% increased [CriticalDamageBonus|Critical Damage Bonus]",
-              "optional": false,
-              "statIds": [
-                "base_critical_strike_multiplier_+"
-              ]
-            },
-            {
-              "text": "Base [Critical|Critical Hit] Chance for [Attack|Attacks] with [MartialWeapon|Weapons] is 7%",
-              "optional": false,
-              "statIds": [
-                "override_weapon_base_critical_strike_chance"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (78-88)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 20",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (38-50)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 48",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 514,
           "itemId": "The Prisoner's Manacles Runemastered Verisium Cuffs",
           "detailsId": "the-prisoners-manacles-runemastered-verisium-cuffs",
@@ -36063,82 +36139,6 @@
             },
             {
               "text": "[Ward|Runic Ward]: 72",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 38",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 54",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 512,
-          "itemId": "Deathrattle Runemastered Twig Focus",
-          "detailsId": "deathrattle-runemastered-twig-focus",
-          "name": "Deathrattle",
-          "baseType": "Runemastered Twig Focus",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9Gb2NpL1VuaXF1ZXMvRGVhdGhSYXR0bGUiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/07d9e9bf4b/DeathRattle.png",
-          "flavourText": "The cry of death whispers in the wind.",
-          "levelRequired": 38,
-          "category": "[Focus]",
-          "primaryValue": 0.09908,
-          "listingCount": 10,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -57.15,
-            "data": [
-              0,
-              15.35,
-              54.07,
-              56.21,
-              37.78,
-              -57.15,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(10-20) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "(13-16)% more [Spell] Damage",
-              "optional": false,
-              "statIds": [
-                "foci_mod_all_spell_damage_+%_final"
-              ]
-            },
-            {
-              "text": "+(5-10) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "20% chance for [ESRecharge|Energy Shield Recharge] to start when you Kill an Enemy",
-              "optional": false,
-              "statIds": [
-                "energy_shield_recharges_on_kill_%"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (48-58)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 23",
               "optional": false
             }
           ],
@@ -41361,83 +41361,6 @@
           ]
         },
         {
-          "id": 644,
-          "itemId": "Crown of Thorns Runemastered Twig Circlet",
-          "detailsId": "crown-of-thorns-runemastered-twig-circlet",
-          "name": "Crown of Thorns",
-          "baseType": "Runemastered Twig Circlet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvQ3Jvd25PZlRob3JucyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9fa4aff8d2/CrownOfThorns.png",
-          "flavourText": "Lift it lightly, don it slow.\r\nThe spikes point out and in, you know.",
-          "levelRequired": 38,
-          "category": "Helmet",
-          "primaryValue": 0.03621,
-          "listingCount": 22,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -45.19,
-            "data": [
-              0,
-              15.35,
-              54.07,
-              54.01,
-              36.12,
-              -45.19,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(102-150) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "Lose 5 Life when you use a Skill",
-              "optional": false,
-              "statIds": [
-                "lose_x_life_when_you_use_skill"
-              ]
-            },
-            {
-              "text": "(3-5) to (6-10) [Physical|Physical] [Thorns|Thorns] damage",
-              "optional": false,
-              "statIds": [
-                "thorns_minimum_base_physical_damage",
-                "thorns_maximum_base_physical_damage"
-              ]
-            },
-            {
-              "text": "[PainAttunement|Pain Attunement]",
-              "optional": false,
-              "statIds": [
-                "keystone_pain_attunement"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (150-234)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 36",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 38",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 54",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 159,
           "itemId": "Elevore Hunter Hood",
           "detailsId": "elevore-hunter-hood",
@@ -42006,6 +41929,83 @@
           "requirementModifiers": [
             {
               "text": "Level: (5-30)",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 644,
+          "itemId": "Crown of Thorns Runemastered Twig Circlet",
+          "detailsId": "crown-of-thorns-runemastered-twig-circlet",
+          "name": "Crown of Thorns",
+          "baseType": "Runemastered Twig Circlet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvQ3Jvd25PZlRob3JucyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9fa4aff8d2/CrownOfThorns.png",
+          "flavourText": "Lift it lightly, don it slow.\r\nThe spikes point out and in, you know.",
+          "levelRequired": 38,
+          "category": "Helmet",
+          "primaryValue": 0.03366,
+          "listingCount": 27,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -49.05,
+            "data": [
+              0,
+              15.35,
+              54.07,
+              54.01,
+              36.12,
+              -45.19,
+              -49.05
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(102-150) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "Lose 5 Life when you use a Skill",
+              "optional": false,
+              "statIds": [
+                "lose_x_life_when_you_use_skill"
+              ]
+            },
+            {
+              "text": "(3-5) to (6-10) [Physical|Physical] [Thorns|Thorns] damage",
+              "optional": false,
+              "statIds": [
+                "thorns_minimum_base_physical_damage",
+                "thorns_maximum_base_physical_damage"
+              ]
+            },
+            {
+              "text": "[PainAttunement|Pain Attunement]",
+              "optional": false,
+              "statIds": [
+                "keystone_pain_attunement"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (150-234)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 36",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 38",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 54",
               "optional": false
             }
           ]

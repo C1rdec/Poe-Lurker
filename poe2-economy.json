@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-22T18:42:05.530210+00:00",
+  "updatedAtUtc": "2026-12-22T19:23:27.401028+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -371,17 +371,6 @@
       "tier": "Exceptional"
     },
     {
-      "category": "UniqueArmours",
-      "name": "Trampletoe",
-      "baseType": "Runemastered Trimmed Greaves",
-      "detailsId": "trampletoe-runemastered-trimmed-greaves",
-      "divineValue": 22.7,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2,
-      "tier": "Exceptional"
-    },
-    {
       "category": "Abyss",
       "name": "Tecrod's Gaze",
       "baseType": "Tecrod's Gaze",
@@ -493,17 +482,6 @@
       "tier": "Exceptional"
     },
     {
-      "category": "UniqueArmours",
-      "name": "The Vertex",
-      "baseType": "Runemastered Tribal Mask",
-      "detailsId": "the-vertex-runemastered-tribal-mask",
-      "divineValue": 14.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 15,
-      "tier": "Exceptional"
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Esh's Radiance",
       "baseType": "Esh's Radiance",
@@ -560,6 +538,17 @@
       "baseType": "The Trialmaster's Reliquary Key",
       "detailsId": "the-trialmasters-reliquary-key",
       "divineValue": 11.19,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Vertex",
+      "baseType": "Runemastered Tribal Mask",
+      "detailsId": "the-vertex-runemastered-tribal-mask",
+      "divineValue": 11.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11,
       "tier": "Exceptional"
     },
     {
@@ -1103,6 +1092,16 @@
       "divineValue": 2.83
     },
     {
+      "category": "UniqueArmours",
+      "name": "Zerphi's Serape",
+      "baseType": "Runemastered Torment Jacket",
+      "detailsId": "zerphis-serape-runemastered-torment-jacket",
+      "divineValue": 2.81,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8
+    },
+    {
       "category": "Fragments",
       "name": "Kulemak's Invitation",
       "baseType": "Kulemak's Invitation",
@@ -1128,16 +1127,6 @@
       "name": "Perfidy",
       "baseType": "Runemastered Knight Armour",
       "detailsId": "perfidy-runemastered-knight-armour",
-      "divineValue": 2.6,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Zerphi's Serape",
-      "baseType": "Runemastered Torment Jacket",
-      "detailsId": "zerphis-serape-runemastered-torment-jacket",
       "divineValue": 2.6,
       "variant": null,
       "corrupted": false,
@@ -1197,6 +1186,16 @@
       "baseType": "Fracturing Orb",
       "detailsId": "fracturing-orb",
       "divineValue": 2.4
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Trampletoe",
+      "baseType": "Runemastered Trimmed Greaves",
+      "detailsId": "trampletoe-runemastered-trimmed-greaves",
+      "divineValue": 2.4,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 18
     },
     {
       "category": "Fragments",
@@ -1316,16 +1315,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 63
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Serpent's Lesson",
-      "baseType": "Runemastered Tonal Focus",
-      "detailsId": "serpents-lesson-runemastered-tonal-focus",
-      "divineValue": 2.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
     },
     {
       "category": "UniqueArmours",
@@ -1480,16 +1469,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 19
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Glimpse of Chaos",
-      "baseType": "Runemastered Tribal Mask",
-      "detailsId": "glimpse-of-chaos-runemastered-tribal-mask",
-      "divineValue": 1.6,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7
     },
     {
       "category": "UniqueArmours",
@@ -1840,6 +1819,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Glimpse of Chaos",
+      "baseType": "Runemastered Tribal Mask",
+      "detailsId": "glimpse-of-chaos-runemastered-tribal-mask",
+      "divineValue": 1.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Gloomform",
       "baseType": "Runemastered Waxed Jacket",
       "detailsId": "gloomform-runemastered-waxed-jacket",
@@ -1887,6 +1876,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1263
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Thunderstep",
+      "baseType": "Runemastered Studded Boots",
+      "detailsId": "thunderstep-runemastered-studded-boots",
+      "divineValue": 1.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 38
     },
     {
       "category": "UniqueArmours",
@@ -1993,16 +1992,6 @@
       "divineValue": 0.9487
     },
     {
-      "category": "UniqueArmours",
-      "name": "Ghostwrithe",
-      "baseType": "Runemastered Tattered Robe",
-      "detailsId": "ghostwrithe-runemastered-tattered-robe",
-      "divineValue": 0.9476,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7
-    },
-    {
       "category": "Currency",
       "name": "Core Destabiliser",
       "baseType": "Core Destabiliser",
@@ -2074,16 +2063,6 @@
       "listingCount": 49
     },
     {
-      "category": "UniqueArmours",
-      "name": "Thunderstep",
-      "baseType": "Runemastered Studded Boots",
-      "detailsId": "thunderstep-runemastered-studded-boots",
-      "divineValue": 0.8983,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 26
-    },
-    {
       "category": "Forgemarks",
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
@@ -2148,11 +2127,31 @@
       "listingCount": 14
     },
     {
+      "category": "UniqueArmours",
+      "name": "Serpent's Lesson",
+      "baseType": "Runemastered Tonal Focus",
+      "detailsId": "serpents-lesson-runemastered-tonal-focus",
+      "divineValue": 0.7729,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 16
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 8)",
       "baseType": "Uncut Spirit Gem (Level 8)",
       "detailsId": "uncut-spirit-gem-level-8",
       "divineValue": 0.7665
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Surrender",
+      "baseType": "Runemastered Vaal Tower Shield",
+      "detailsId": "the-surrender-runemastered-vaal-tower-shield",
+      "divineValue": 0.7569,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9
     },
     {
       "category": "Essences",
@@ -2177,6 +2176,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 47
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Ghostwrithe",
+      "baseType": "Runemastered Tattered Robe",
+      "detailsId": "ghostwrithe-runemastered-tattered-robe",
+      "divineValue": 0.7278,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 12
     },
     {
       "category": "UniqueWeapons",
@@ -2261,16 +2270,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 496
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Surrender",
-      "baseType": "Runemastered Vaal Tower Shield",
-      "detailsId": "the-surrender-runemastered-vaal-tower-shield",
-      "divineValue": 0.688,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "UniqueAccessories",
@@ -2478,16 +2477,6 @@
       "listingCount": 2174
     },
     {
-      "category": "UniqueArmours",
-      "name": "Vestige of Darkness",
-      "baseType": "Runemastered Tenebrous Crown",
-      "detailsId": "vestige-of-darkness-runemastered-tenebrous-crown",
-      "divineValue": 0.6083,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 53
-    },
-    {
       "category": "SoulCores",
       "name": "Citaqualotl's Thesis",
       "baseType": "Citaqualotl's Thesis",
@@ -2592,6 +2581,16 @@
       "listingCount": 11
     },
     {
+      "category": "UniqueArmours",
+      "name": "Vestige of Darkness",
+      "baseType": "Runemastered Tenebrous Crown",
+      "detailsId": "vestige-of-darkness-runemastered-tenebrous-crown",
+      "divineValue": 0.5422,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 51
+    },
+    {
       "category": "Currency",
       "name": "Vaal Blacksmith's Infuser",
       "baseType": "Vaal Blacksmith's Infuser",
@@ -2634,16 +2633,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 34
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Empire's Grasp",
-      "baseType": "Runemastered Titan Mitts",
-      "detailsId": "empires-grasp-runemastered-titan-mitts",
-      "divineValue": 0.5142,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7
     },
     {
       "category": "UniqueArmours",
@@ -2786,6 +2775,16 @@
       "baseType": "Omen of Sanctification",
       "detailsId": "omen-of-sanctification",
       "divineValue": 0.4398
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Empire's Grasp",
+      "baseType": "Runemastered Titan Mitts",
+      "detailsId": "empires-grasp-runemastered-titan-mitts",
+      "divineValue": 0.4367,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
     },
     {
       "category": "UniqueWeapons",
@@ -2951,6 +2950,16 @@
       "listingCount": 28
     },
     {
+      "category": "UniqueArmours",
+      "name": "Greed's Embrace",
+      "baseType": "Runemastered Vaal Cuirass",
+      "detailsId": "greeds-embrace-runemastered-vaal-cuirass",
+      "divineValue": 0.3857,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9
+    },
+    {
       "category": "Currency",
       "name": "Orb of Annulment",
       "baseType": "Orb of Annulment",
@@ -3106,16 +3115,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 220
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Beetlebite",
-      "baseType": "Runemastered Threaded Shoes",
-      "detailsId": "beetlebite-runemastered-threaded-shoes",
-      "divineValue": 0.3549,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 39
     },
     {
       "category": "UniqueArmours",
@@ -3306,6 +3305,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Beetlebite",
+      "baseType": "Runemastered Threaded Shoes",
+      "detailsId": "beetlebite-runemastered-threaded-shoes",
+      "divineValue": 0.2911,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 47
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Facebreaker",
       "baseType": "Runemastered Stocky Mitts",
       "detailsId": "facebreaker-runemastered-stocky-mitts",
@@ -3313,6 +3322,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 23
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Waveshaper",
+      "baseType": "Runemastered Tideseer Mantle",
+      "detailsId": "waveshaper-runemastered-tideseer-mantle",
+      "divineValue": 0.2911,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 80
     },
     {
       "category": "UniqueWeapons",
@@ -3389,16 +3408,6 @@
       "listingCount": 30
     },
     {
-      "category": "UniqueArmours",
-      "name": "Ghostmarch",
-      "baseType": "Runemastered Threaded Shoes",
-      "detailsId": "ghostmarch-runemastered-threaded-shoes",
-      "divineValue": 0.2861,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Death's Harp",
       "baseType": "Runeforged Dualstring Bow",
@@ -3419,16 +3428,6 @@
       "listingCount": 634
     },
     {
-      "category": "UniqueArmours",
-      "name": "Waveshaper",
-      "baseType": "Runemastered Tideseer Mantle",
-      "detailsId": "waveshaper-runemastered-tideseer-mantle",
-      "divineValue": 0.2788,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 82
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Quecholli",
       "baseType": "Runeforged Crumbling Maul",
@@ -3447,6 +3446,16 @@
       "variant": "Normal",
       "corrupted": false,
       "listingCount": 2832
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Ghostmarch",
+      "baseType": "Runemastered Threaded Shoes",
+      "detailsId": "ghostmarch-runemastered-threaded-shoes",
+      "divineValue": 0.2656,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
     },
     {
       "category": "UniqueArmours",
@@ -3625,6 +3634,16 @@
       "divineValue": 0.23
     },
     {
+      "category": "UniqueArmours",
+      "name": "Deathrattle",
+      "baseType": "Runemastered Twig Focus",
+      "detailsId": "deathrattle-runemastered-twig-focus",
+      "divineValue": 0.2256,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Doedre's Undoing",
       "baseType": "Doedre's Undoing",
@@ -3748,16 +3767,6 @@
       "baseType": "Kamasa's Orb of Sacrifice",
       "detailsId": "kamasas-orb-of-sacrifice",
       "divineValue": 0.2057
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Greed's Embrace",
-      "baseType": "Runemastered Vaal Cuirass",
-      "detailsId": "greeds-embrace-runemastered-vaal-cuirass",
-      "divineValue": 0.2028,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 13
     },
     {
       "category": "UniqueArmours",
@@ -3947,6 +3956,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 18
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Painter's Servant",
+      "baseType": "Runemastered Torn Gloves",
+      "detailsId": "painters-servant-runemastered-torn-gloves",
+      "divineValue": 0.182,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 64
     },
     {
       "category": "UniqueArmours",
@@ -4402,11 +4421,41 @@
       "divineValue": 0.1493
     },
     {
+      "category": "UniqueArmours",
+      "name": "Dustbloom",
+      "baseType": "Runemastered Studded Vest",
+      "detailsId": "dustbloom-runemastered-studded-vest",
+      "divineValue": 0.1481,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 16
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Sinistral Crystallisation",
       "baseType": "Omen of Sinistral Crystallisation",
       "detailsId": "omen-of-sinistral-crystallisation",
       "divineValue": 0.1457
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Lochtonial Caress",
+      "baseType": "Runemastered Tempered Mitts",
+      "detailsId": "lochtonial-caress-runemastered-tempered-mitts",
+      "divineValue": 0.1456,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 61
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Northpaw",
+      "baseType": "Runemastered Suede Bracers",
+      "detailsId": "northpaw-runemastered-suede-bracers",
+      "divineValue": 0.1456,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 54
     },
     {
       "category": "UniqueArmours",
@@ -4527,36 +4576,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1554
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Painter's Servant",
-      "baseType": "Runemastered Torn Gloves",
-      "detailsId": "painters-servant-runemastered-torn-gloves",
-      "divineValue": 0.1435,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 79
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dustbloom",
-      "baseType": "Runemastered Studded Vest",
-      "detailsId": "dustbloom-runemastered-studded-vest",
-      "divineValue": 0.1422,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 19
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Lochtonial Caress",
-      "baseType": "Runemastered Tempered Mitts",
-      "detailsId": "lochtonial-caress-runemastered-tempered-mitts",
-      "divineValue": 0.1412,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 60
     },
     {
       "category": "Idols",
@@ -5009,16 +5028,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Northpaw",
-      "baseType": "Runemastered Suede Bracers",
-      "detailsId": "northpaw-runemastered-suede-bracers",
-      "divineValue": 0.1086,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 60
-    },
-    {
-      "category": "UniqueArmours",
       "name": "The Prisoner's Manacles",
       "baseType": "Runemastered Verisium Cuffs",
       "detailsId": "the-prisoners-manacles-runemastered-verisium-cuffs",
@@ -5087,16 +5096,6 @@
       "baseType": "Countess Seske's Rune of Archery",
       "detailsId": "countess-seskes-rune-of-archery",
       "divineValue": 0.09984
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Deathrattle",
-      "baseType": "Runemastered Twig Focus",
-      "detailsId": "deathrattle-runemastered-twig-focus",
-      "divineValue": 0.09908,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "Verisium",
@@ -6774,16 +6773,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Crown of Thorns",
-      "baseType": "Runemastered Twig Circlet",
-      "detailsId": "crown-of-thorns-runemastered-twig-circlet",
-      "divineValue": 0.03621,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 22
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Reverie",
       "baseType": "Shaman Mantle",
       "detailsId": "reverie-shaman-mantle",
@@ -6928,6 +6917,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1536
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of Thorns",
+      "baseType": "Runemastered Twig Circlet",
+      "detailsId": "crown-of-thorns-runemastered-twig-circlet",
+      "divineValue": 0.03366,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 27
     },
     {
       "category": "UniqueArmours",
@@ -12943,7 +12942,7 @@
   ],
   "etags": {
     "UniqueWeapons": "W/6158c8a903300d7ad5ce9ad393e43f7c",
-    "UniqueArmours": "W/61587d1785b4107a88b6260a2826293a",
+    "UniqueArmours": "W/4413e3037853dddcd490791cccfb2bdf",
     "UniqueAccessories": "W/c8ba886675ea45e6ef4bb05f190fb57a",
     "UniqueFlasks": "W/870839fe8fd11e69e9c7616884ffb456",
     "UniqueCharms": "W/efbfa36b68c9f4b882dbd9ef16332197",
