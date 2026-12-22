@@ -1,6 +1,7 @@
-using System.ComponentModel;
 using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using ColorPicker;
@@ -40,10 +41,13 @@ public class ColorSwatchGenerator : VisualLineElementGenerator
             return null;
         }
 
+        var textView = CurrentContext.TextView;
+        var lineHeight = textView.DefaultLineHeight;
+        var swatchSize = Math.Min(14, lineHeight * 0.8);
         var picker = new PortableColorPicker
         {
-            Width = 14,
-            Height = 14,
+            Width = swatchSize,
+            Height = swatchSize,
             Margin = new Thickness(0, 0, 6, 0),
             Cursor = Cursors.Hand,
             IsTabStop = false,
@@ -51,6 +55,8 @@ public class ColorSwatchGenerator : VisualLineElementGenerator
             ShowFractionalPart = false,
             SelectedColor = Color.FromRgb(ToByte(match.Groups["r"].Value), ToByte(match.Groups["g"].Value), ToByte(match.Groups["b"].Value)),
         };
+        // Center the swatch within the normal text line so it does not increase line height.
+        TextBlock.SetBaselineOffset(picker, textView.DefaultBaseline - (lineHeight - swatchSize) / 2);
         KeyboardNavigation.SetTabNavigation(picker, KeyboardNavigationMode.None);
 
         if (Application.Current.TryFindResource("DefaultColorPickerStyle") is Style style)
@@ -59,8 +65,39 @@ public class ColorSwatchGenerator : VisualLineElementGenerator
         }
 
         var lineOffset = line.Offset;
-        var descriptor = DependencyPropertyDescriptor.FromProperty(PortableColorPicker.SelectedColorProperty, typeof(PortableColorPicker));
-        descriptor.AddValueChanged(picker, (_, _) => ApplyColor(document, lineOffset, picker.SelectedColor));
+        var committedColor = picker.SelectedColor;
+
+        void CommitColor()
+        {
+            if (picker.SelectedColor != committedColor)
+            {
+                committedColor = picker.SelectedColor;
+                ApplyColor(document, lineOffset, committedColor);
+            }
+        }
+
+        // Replacing the document text rebuilds the inline swatch and closes its popup.
+        // Keep the picker alive while the user drags, and commit on release.
+        picker.ColorChanged += (_, _) =>
+        {
+            if (Mouse.LeftButton == MouseButtonState.Released)
+            {
+                CommitColor();
+            }
+        };
+
+        if (picker.FindName("popup") is Popup { Child: UIElement popupContent })
+        {
+            // The popup's mouse events also bubble to the editor, which would
+            // otherwise capture the mouse for text selection and close the popup.
+            popupContent.MouseDown += (_, e) => e.Handled = true;
+            popupContent.AddHandler(UIElement.MouseLeftButtonUpEvent,
+                new MouseButtonEventHandler((_, e) =>
+                {
+                    e.Handled = true;
+                    CommitColor();
+                }), true);
+        }
 
         return new InlineObjectElement(0, picker);
     }

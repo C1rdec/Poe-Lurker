@@ -313,6 +313,11 @@ public class BindableTextEditor : TextEditor
         }
 
         var textView = TextArea.TextView;
+        if (e.OriginalSource is Visual source && PresentationSource.FromVisual(source) != PresentationSource.FromVisual(textView))
+        {
+            return;
+        }
+
         var point = e.GetPosition(textView);
         if (!new Rect(textView.RenderSize).Contains(point) || !textView.VisualLinesValid)
         {
