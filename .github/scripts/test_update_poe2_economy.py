@@ -31,11 +31,36 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(etag, "etag")
         self.assertEqual(quote["divineRates"]["exalted"], 100)
 
+    def test_unique_data_includes_unpriced_items_and_reuses_cached_metadata(self):
+        category = "UniqueWeapons"
+        priced = {"name": "Weapon", "baseType": "Sword", "detailsId": "weapon",
+                  "primaryValue": 10, "explicitModifiers": [{"text": "Damage"}],
+                  "icon": "https://example.com/weapon.png"}
+        unpriced = {"name": "Unpriced Weapon", "baseType": "Sword", "detailsId": "unpriced",
+                    "primaryValue": None, "flavourText": "Lore"}
+        response = {"core": {"primary": "divine"}, "lines": [priced, unpriced]}
+        previous = {"coveredCategories": [category], "etags": {category: "old"}}
+        unique_categories = {}
+        with patch.object(economy, "fetch", return_value=(response, "new")) as fetch:
+            items, etag, _ = economy.collect_category("Test", category, False, previous, unique_categories)
+        self.assertIsNone(fetch.call_args.args[-1])
+        self.assertEqual(unique_categories, {category: response})
+        self.assertEqual(len(items), 1)
+        economy.assign_item_tiers(items)
+        self.assertEqual(items[0]["tier"], "Exceptional")
+
+        previous = {"coveredCategories": [category], "etags": {category: etag}, "items": items}
+        with patch.object(economy, "fetch", return_value=(None, etag)) as fetch:
+            cached, _, _ = economy.collect_category("Test", category, False, previous, unique_categories)
+        self.assertEqual(fetch.call_args.args[-1], etag)
+        self.assertEqual(cached, items)
+        self.assertEqual(unique_categories, {category: response})
+
     def test_complete_refresh_changes_league_and_preserves_rate_contract(self):
         previous = {"league": "Old", "schemaVersion": 2, "etags": {"Currency": "old"}}
         quote = {"divineRates": {"exalted": 100}, "currencyTypeName": "Divine Orb",
                  "chaosEquivalent": 20, "receiveSparkLine": None}
-        def collect(league, category, exchange, cached):
+        def collect(league, category, exchange, cached, unique_categories):
             self.assertEqual(league, "New")
             self.assertEqual(cached, {})
             item = {"category": category, "name": category, "baseType": category,

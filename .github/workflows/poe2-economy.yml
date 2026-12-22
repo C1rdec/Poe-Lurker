@@ -44,6 +44,9 @@ jobs:
             if git cat-file -e "FETCH_HEAD:$DATA_FILE" 2>/dev/null; then
               git show "FETCH_HEAD:$DATA_FILE" > "$RUNNER_TEMP/previous-economy.json"
             fi
+            if [ "$RATES_ONLY" != 'true' ] && git cat-file -e "FETCH_HEAD:poe2-uniques.json" 2>/dev/null; then
+              git show "FETCH_HEAD:poe2-uniques.json" > "$RUNNER_TEMP/previous-uniques.json"
+            fi
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             status=$?
@@ -61,6 +64,8 @@ jobs:
           else
             python3 .github/scripts/update-poe2-economy.py "$RUNNER_TEMP/$DATA_FILE" \
               --previous "$RUNNER_TEMP/previous-economy.json" --league "$ECONOMY_LEAGUE" \
+              --previous-uniques "$RUNNER_TEMP/previous-uniques.json" \
+              --uniques-output "$RUNNER_TEMP/poe2-uniques.json" \
               --rates-output "$RUNNER_TEMP/poe2-divine-rates.json"
           fi
 
@@ -80,7 +85,8 @@ jobs:
           git add -- "$DATA_FILE"
           if [ "$RATES_ONLY" != 'true' ]; then
             cp "$RUNNER_TEMP/poe2-divine-rates.json" poe2-divine-rates.json
-            git add -- poe2-divine-rates.json
+            cp "$RUNNER_TEMP/poe2-uniques.json" poe2-uniques.json
+            git add -- poe2-divine-rates.json poe2-uniques.json
           fi
           git diff --cached --quiet || git commit -m 'Update PoE 2 economy snapshot'
           git push origin "HEAD:refs/heads/$DATA_BRANCH"

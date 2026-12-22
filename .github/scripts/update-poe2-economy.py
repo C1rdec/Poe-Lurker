@@ -82,12 +82,14 @@ def assign_item_tiers(items):
             item.pop("tier", None)
 
 
-def collect_category(league, category, exchange, previous):
+def collect_category(league, category, exchange, previous, unique_categories=None):
     path = "exchange/current/overview" if exchange else "stash/current/item/overview"
     previous_etag = previous.get("etags", {}).get(category)
     if category not in previous.get("coveredCategories", []):
         previous_etag = None
     if category == "Currency" and not all(field in previous for field in DIVINE_QUOTE_FIELDS):
+        previous_etag = None
+    if not exchange and unique_categories is not None and category not in unique_categories:
         previous_etag = None
 
     data, etag = fetch(path, {"league": league, "type": category}, previous_etag)
@@ -101,6 +103,8 @@ def collect_category(league, category, exchange, previous):
 
     if not isinstance(data.get("lines"), list):
         raise ValueError(f"Missing or malformed category {category}")
+    if not exchange and unique_categories is not None:
+        unique_categories[category] = data
     metadata = {item["id"]: item for item in data.get("items", [])}
     items = []
     for line in data["lines"]:
@@ -139,18 +143,21 @@ def select_league(configured_league):
     return league
 
 
-def refresh(previous, configured_league=None):
+def refresh(previous, configured_league=None, unique_categories=None):
     league = select_league(configured_league)
     if (previous.get("league") != league
             or previous.get("schemaVersion") != SNAPSHOT_SCHEMA_VERSION):
         previous = {}
+        if unique_categories is not None:
+            unique_categories.clear()
 
     items = []
     etags = {}
     quote = None
     for exchange, categories in ((False, STASH_CATEGORIES), (True, EXCHANGE_CATEGORIES)):
         for category in categories:
-            category_items, etag, category_quote = collect_category(league, category, exchange, previous)
+            category_items, etag, category_quote = collect_category(
+                league, category, exchange, previous, unique_categories)
             items.extend(category_items)
             if category == "Currency":
                 quote = category_quote
@@ -209,6 +216,8 @@ def main():
     parser.add_argument("--league", help="League ID (defaults to the current challenge league)")
     parser.add_argument("--rates-only", action="store_true")
     parser.add_argument("--rates-output", type=Path)
+    parser.add_argument("--uniques-output", type=Path)
+    parser.add_argument("--previous-uniques", type=Path)
     args = parser.parse_args()
 
     previous = {}
@@ -217,8 +226,22 @@ def main():
     if args.rates_only:
         snapshot = refresh_rates(previous, args.league)
     else:
-        snapshot = refresh(previous, args.league)
+        unique_categories = None
+        if args.uniques_output:
+            unique_categories = {}
+            if args.previous_uniques and args.previous_uniques.exists():
+                previous_uniques = json.loads(args.previous_uniques.read_text(encoding="utf-8"))
+                if (previous_uniques.get("league") == previous.get("league")
+                        and previous_uniques.get("updatedAtUtc") == previous.get("updatedAtUtc")):
+                    unique_categories = previous_uniques["categories"]
+        snapshot = refresh(previous, args.league, unique_categories)
         print(f"Published snapshot contains {len(snapshot['items'])} items for {snapshot['league']}")
+        if args.uniques_output:
+            write_snapshot(args.uniques_output, {
+                "league": snapshot["league"],
+                "updatedAtUtc": snapshot["updatedAtUtc"],
+                "categories": unique_categories,
+            })
         if args.rates_output:
             write_snapshot(args.rates_output, {
                 "league": snapshot["league"],
