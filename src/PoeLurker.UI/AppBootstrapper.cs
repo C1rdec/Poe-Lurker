@@ -166,6 +166,15 @@ public class AppBootstrapper : BootstrapperBase
 
         try
         {
+            _container.GetInstance<ItemFilterFiles>().EnsureFilterFileExists();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Warn(ex, "Could not create the item filter file at startup.");
+        }
+
+        try
+        {
             _container.GetInstance<PathOfBuildingService>().EnsurePlannerFileExists();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

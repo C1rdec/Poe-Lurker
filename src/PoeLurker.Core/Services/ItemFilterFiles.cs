@@ -44,6 +44,17 @@ public sealed class ItemFilterFiles
 
     private string FilterPath => Path.Combine(_directory, FilterName + ".filter");
 
+    public void EnsureFilterFileExists()
+    {
+        if (Exists)
+        {
+            return;
+        }
+
+        Directory.CreateDirectory(_directory);
+        using var file = File.Open(FilterPath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read);
+    }
+
     public async Task<bool> MatchesContentAsync(string content, CancellationToken token = default)
     {
         try

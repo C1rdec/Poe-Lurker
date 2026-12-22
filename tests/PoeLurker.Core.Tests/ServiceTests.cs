@@ -114,13 +114,19 @@ public class ServiceTests
             {
                 Content = new StringContent("# VERSION: v1\r\nHide\r\n"),
             }));
-            var files = new ItemFilterFiles(client, TimeProvider.System, directory.FullName);
+            var filterDirectory = Path.Combine(directory.FullName, "Path of Exile 2");
+            var files = new ItemFilterFiles(client, TimeProvider.System, filterDirectory);
+            files.EnsureFilterFileExists();
+            var placeholder = Assert.Single(Directory.GetFiles(filterDirectory));
+            Assert.Equal("Poe-Lurker.filter", Path.GetFileName(placeholder));
+            Assert.Equal(0L, new FileInfo(placeholder).Length);
             var original = await files.GetBaseAsync("https://example.test/base.filter", TestContext.Current.CancellationToken);
             await files.WriteAsync("Show", original, TestContext.Current.CancellationToken);
             await files.WriteAsync(null, original, TestContext.Current.CancellationToken);
             await Assert.ThrowsAsync<OperationCanceledException>(() => files.WriteAsync(null, "Hide",
                 TestContext.Current.CancellationToken, canCommit: () => false));
-            var path = Assert.Single(directory.GetFiles());
+            files.EnsureFilterFileExists();
+            var path = Assert.Single(new DirectoryInfo(filterDirectory).GetFiles());
             Assert.Equal("Poe-Lurker.filter", path.Name);
             Assert.Equal(original, await File.ReadAllTextAsync(path.FullName, TestContext.Current.CancellationToken));
             Assert.True(files.Exists);
