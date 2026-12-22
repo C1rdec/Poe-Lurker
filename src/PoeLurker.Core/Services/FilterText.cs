@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 public static class FilterText
 {
     public const string DefaultShowBorderColor = "255 105 247 255";
+    public const int CampaignEndAreaLevel = 65;
     internal const string ExceptionalPresentation = "SetFontSize 45\n    SetTextColor 231 0 0 255\n    SetBackgroundColor 30 0 65 255\n    SetBorderColor 30 0 65 255\n    PlayAlertSound 6 300\n    PlayEffect Purple\n    MinimapIcon 0 Purple Diamond";
 
     private static readonly Regex VersionPattern = new(@"^#\s*VERSION:\s*(\S+)", RegexOptions.Multiline);
@@ -22,7 +23,6 @@ public static class FilterText
 
     public static string GetWeaponRule(IEnumerable<(string Name, int? RequiredLevel)> weapons)
     {
-        const int campaignEnd = 67;
         const int endgameBaseLevel = 65;
         const int upgradeGrace = 2;
         var bases = weapons.ToArray();
@@ -39,15 +39,15 @@ public static class FilterText
         for (var i = 0; i < tiers.Length - 1; i++)
         {
             var hideFrom = tiers[i + 1].Key + upgradeGrace;
-            if (hideFrom < campaignEnd)
+            if (hideFrom < CampaignEndAreaLevel)
             {
-                rules.Add($"Hide\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}");
+                rules.Add($"Hide\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}\n    AreaLevel < {CampaignEndAreaLevel}");
             }
         }
 
         if (tiers.Length > 0)
         {
-            rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    {decoration}");
+            rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {CampaignEndAreaLevel}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    {decoration}");
         }
 
         var endgameNames = QuoteNames(bases.Where(item => item.RequiredLevel >= endgameBaseLevel));

@@ -111,9 +111,9 @@ public class FormatTests
         var result = FilterText.Compose(customRule, FilterText.Compose(economyRules, FilterText.Compose(weaponRules, baseFilter)));
 
         Assert.StartsWith(customRule + "\n\n" + economyRules, result);
-        Assert.Contains("Hide\n    BaseType == \"Crude Bow\"\n    Rarity < Unique\n    AreaLevel >= 12", result);
-        Assert.Contains("AreaLevel < 67\n    BaseType == \"Crude Bow\" \"Shortbow\"", result);
-        Assert.Contains("BaseType == \"Expert Bow\"\n    SetFontSize 45\n    SetBorderColor 255 105 247 255\n    Continue", result);
+        Assert.Contains("Hide\n    BaseType == \"Crude Bow\"\n    Rarity < Unique\n    AreaLevel >= 12\n    AreaLevel < 65", result);
+        Assert.Contains("AreaLevel < 65\n    BaseType == \"Crude Bow\" \"Shortbow\"", result);
+        Assert.Contains("# End Game\nShow\n    Rarity < Unique\n    BaseType == \"Expert Bow\"\n    SetFontSize 45\n    SetBorderColor 255 105 247 255\n    Continue", result);
         Assert.EndsWith(baseFilter, result);
     }
 

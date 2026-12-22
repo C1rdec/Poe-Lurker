@@ -116,7 +116,6 @@ internal static class ItemBaseTypes
 
     internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes, string itemClass)
     {
-        const int campaignEnd = 67;
         if (preferredAttributes == null || preferredAttributes.Count == 0)
         {
             return null;
@@ -132,7 +131,7 @@ internal static class ItemBaseTypes
             return null;
         }
 
-        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    AreaLevel <= {campaignEnd}\n    SetBorderColor 80 235 210\n    Continue";
+        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor 80 235 210\n    Continue";
         if (itemClass == null)
         {
             return attributeRule;
@@ -144,7 +143,7 @@ internal static class ItemBaseTypes
             return attributeRule;
         }
 
-        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    AreaLevel <= {campaignEnd}\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue";
+        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue";
         return FilterText.Compose(attributeRule, classRule);
     }
 
