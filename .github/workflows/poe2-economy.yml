@@ -1,5 +1,5 @@
 name: Update PoE 2 economy
-run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *' && 'Update PoE 2 Divine ratio' || 'Update PoE 2 poe.ninja data' }}
+run-name: ${{ ((github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *') || inputs.rates_only == true) && 'Divine Ratio (PoE 2)' || 'poe.ninja (PoE2)' }}
 
 on:
   schedule:
@@ -11,6 +11,11 @@ on:
         description: 'League ID (leave blank to use the repository variable or current challenge league)'
         required: false
         type: string
+      rates_only:
+        description: 'Update only the Divine Ratio'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,8 +30,8 @@ jobs:
     timeout-minutes: 20
     env:
       DATA_BRANCH: poe2-economy-data
-      RATES_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *' }}
-      DATA_FILE: ${{ github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *' && 'poe2-divine-rates.json' || 'poe2-economy.json' }}
+      RATES_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *') || inputs.rates_only == true }}
+      DATA_FILE: ${{ ((github.event_name == 'schedule' && github.event.schedule == '2,32,47 * * * *') || inputs.rates_only == true) && 'poe2-divine-rates.json' || 'poe2-economy.json' }}
     steps:
       - uses: actions/checkout@v6
 
