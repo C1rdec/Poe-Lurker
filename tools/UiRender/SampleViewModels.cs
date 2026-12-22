@@ -520,7 +520,6 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public string AdditionalFilter => string.Empty;
 
-    public bool HasAdditionalFilter => false;
 
     public bool AdditionalFilterEditorOpen { get; set; }
 
@@ -594,7 +593,6 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public ICompletionProvider CompletionProvider { get; } = new ItemFilterCompletionProvider();
 
-    public bool CanSaveFilter => false;
 
     public bool ShowBuildPlannerGuide { get; set; } = true;
 

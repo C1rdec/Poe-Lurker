@@ -220,8 +220,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.HighlightWeapon = value;
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (ItemFilterEnabled)
             {
                 _ = ApplyFilter();
@@ -267,8 +265,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(nameof(ShowNinjaCustomSound));
             NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
-            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (ItemFilterEnabled)
             {
                 _ = ApplyFilter();
@@ -298,8 +294,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             }
 
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (ItemFilterEnabled && HighlightWeapon)
             {
                 _ = ApplyFilter();
@@ -442,7 +436,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
                 FilterStatus = refreshed ? string.Empty : "Filter refresh failed";
                 NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
                 NotifyOfPropertyChange(nameof(FilterVersion));
-                NotifyOfPropertyChange(nameof(CanSaveFilter));
             }
         }
         finally
@@ -463,7 +456,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         {
             NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
             NotifyOfPropertyChange(nameof(FilterVersion));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
         }
     }
 
@@ -491,7 +483,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             _itemFilterService.SelectedFilterStyle = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(nameof(IsDefaultFilterStyleSelected));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
             _ = ApplyFilter();
         }
     }
@@ -512,7 +503,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.UpdateItemFilterEnabled(value);
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (value)
             {
                 _ = ApplyFilter();
@@ -615,7 +605,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             NotifyOfPropertyChange(nameof(HasMultipleFilterStyles));
             NotifyOfPropertyChange(nameof(SelectedFilterStyle));
             NotifyOfPropertyChange(nameof(IsDefaultFilterStyleSelected));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
             _ = ApplyFilter();
         }
     }
@@ -636,13 +625,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.AdditionalFilter = value;
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
         }
     }
-
-    public bool HasAdditionalFilter => !string.IsNullOrWhiteSpace(AdditionalFilter)
-        || _itemFilterService.BuildFilterRule != null || HighlightValuableItems;
 
     public bool AdditionalFilterEditorOpen => _editor == DetailsEditor.AdditionalFilter;
 
@@ -800,8 +784,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         NotifyOfPropertyChange(nameof(PrimaryAttributeColor));
         NotifyOfPropertyChange(nameof(SecondaryAttributeColor));
         NotifyOfPropertyChange(nameof(HasCustomAttributes));
-        NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-        NotifyOfPropertyChange(nameof(CanSaveFilter));
         CancelAttributePicker();
 
         if (ItemFilterEnabled && previousRule != _itemFilterService.BuildAttributeRule)
@@ -878,7 +860,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         {
             FilterStatus = saved ? string.Empty : "Filter could not be saved. Retry Apply.";
             NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
-            NotifyOfPropertyChange(nameof(CanSaveFilter));
         }
 
         return saved;
@@ -1029,8 +1010,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     {
         _itemFilterService.SetBuildAttributeFilter(HighlightBuildAttributeDraft,
             SelectedAttributeItemClass == AllItemClasses ? null : SelectedAttributeItemClass);
-        NotifyOfPropertyChange(nameof(HasAdditionalFilter));
-        NotifyOfPropertyChange(nameof(CanSaveFilter));
     }
 
     public async Task SaveAdditionalFilterOnShortcut(System.Windows.Input.KeyEventArgs e)

@@ -579,35 +579,17 @@
                                 Visibility="{Binding ItemFilterEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
                                 HorizontalContentAlignment="Stretch"
                                 Style="{StaticResource BuildOverlay.Chip}">
-                            <Grid>
-                                <StackPanel Margin="0,0,9,0" HorizontalAlignment="Center" Orientation="Horizontal">
-                                    <Path Width="13"
-                                          Height="13"
-                                          Margin="0,0,5,0"
-                                          VerticalAlignment="Center"
-                                          Data="{StaticResource BuildOverlay.Icons.Filter}"
-                                          Style="{StaticResource BuildOverlay.Icon}" />
-                                    <TextBlock VerticalAlignment="Center"
-                                               FontSize="14"
-                                               Text="Advanced" />
-                                </StackPanel>
-                                <Ellipse Width="8"
-                                         Height="8"
-                                         HorizontalAlignment="Right"
-                                         VerticalAlignment="Center"
-                                         Visibility="{Binding HasAdditionalFilter, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <Ellipse.Style>
-                                        <Style TargetType="Ellipse">
-                                            <Setter Property="Fill" Value="#808080" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding CanSaveFilter}" Value="True">
-                                                    <Setter Property="Fill" Value="#7ecb7e" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Ellipse.Style>
-                                </Ellipse>
-                            </Grid>
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                <Path Width="13"
+                                      Height="13"
+                                      Margin="0,0,5,0"
+                                      VerticalAlignment="Center"
+                                      Data="{StaticResource BuildOverlay.Icons.Filter}"
+                                      Style="{StaticResource BuildOverlay.Icon}" />
+                                <TextBlock VerticalAlignment="Center"
+                                           FontSize="14"
+                                           Text="Advanced" />
+                            </StackPanel>
                         </Button>
                         <Rectangle Margin="-12,4,-12,1" Style="{StaticResource BuildOverlay.Divider}" />
                         <DockPanel Margin="2,3,0,0">
