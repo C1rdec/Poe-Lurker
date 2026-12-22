@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-22T14:43:41.730776+00:00",
+  "updatedAtUtc": "2026-12-22T15:24:18.750016+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -1803,7 +1803,7 @@
       "divineValue": 1.0,
       "variant": "Normal",
       "corrupted": false,
-      "listingCount": 5
+      "listingCount": 6
     },
     {
       "category": "UniqueArmours",
@@ -2387,6 +2387,26 @@
       "listingCount": 129
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "detailsId": "delirium-tablet-delirium-tablet-normal",
+      "divineValue": 0.635,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 1209
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "detailsId": "delirium-tablet-delirium-tablet-magic",
+      "divineValue": 0.6317,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 6715
+    },
+    {
       "category": "UniqueArmours",
       "name": "Wake of Destruction",
       "baseType": "Runemastered Secured Leggings",
@@ -2395,6 +2415,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 34
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "detailsId": "delirium-tablet-delirium-tablet-rare",
+      "divineValue": 0.6186,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueTablets",
@@ -2603,16 +2633,6 @@
       "listingCount": 57
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Delirium Tablet",
-      "baseType": "Delirium Tablet",
-      "detailsId": "delirium-tablet-delirium-tablet-normal",
-      "divineValue": 0.5238,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 1810
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Matsya",
       "baseType": "Runeforged Crescent Quarterstaff",
@@ -2648,26 +2668,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Delirium Tablet",
-      "baseType": "Delirium Tablet",
-      "detailsId": "delirium-tablet-delirium-tablet-rare",
-      "divineValue": 0.5141,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Delirium Tablet",
-      "baseType": "Delirium Tablet",
-      "detailsId": "delirium-tablet-delirium-tablet-magic",
-      "divineValue": 0.5137,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 7003
     },
     {
       "category": "UniqueWeapons",
@@ -3488,6 +3488,16 @@
       "listingCount": 34
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Ritual Tablet",
+      "baseType": "Ritual Tablet",
+      "detailsId": "ritual-tablet-ritual-tablet-normal",
+      "divineValue": 0.2661,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 2832
+    },
+    {
       "category": "UniqueArmours",
       "name": "Ironride",
       "baseType": "Runemastered Visored Helm",
@@ -3503,16 +3513,6 @@
       "baseType": "Victorious Fate",
       "detailsId": "victorious-fate",
       "divineValue": 0.2642
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Ritual Tablet",
-      "baseType": "Ritual Tablet",
-      "detailsId": "ritual-tablet-ritual-tablet-normal",
-      "divineValue": 0.2635,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 2726
     },
     {
       "category": "Abyss",
@@ -3729,6 +3729,16 @@
       "listingCount": 42
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Abyss Tablet",
+      "baseType": "Abyss Tablet",
+      "detailsId": "abyss-tablet-abyss-tablet-normal",
+      "divineValue": 0.2183,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 3087
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Defiance of Destiny",
       "baseType": "Jade Amulet",
@@ -3895,6 +3905,16 @@
       "divineValue": 0.1855
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Ritual Tablet",
+      "baseType": "Ritual Tablet",
+      "detailsId": "ritual-tablet-ritual-tablet-magic",
+      "divineValue": 0.1848,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 14)",
       "baseType": "Uncut Spirit Gem (Level 14)",
@@ -3907,16 +3927,6 @@
       "baseType": "Essence of the Breach",
       "detailsId": "essence-of-the-breach",
       "divineValue": 0.1839
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Abyss Tablet",
-      "baseType": "Abyss Tablet",
-      "detailsId": "abyss-tablet-abyss-tablet-normal",
-      "divineValue": 0.1836,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 3552
     },
     {
       "category": "LineageSupportGems",
@@ -4214,6 +4224,16 @@
       "listingCount": 19
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Irradiated Tablet",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "irradiated-tablet-irradiated-tablet-normal",
+      "divineValue": 0.174,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 4068
+    },
+    {
       "category": "Forgemarks",
       "name": "Raw Bloodstone",
       "baseType": "Raw Bloodstone",
@@ -4273,10 +4293,10 @@
     },
     {
       "category": "PrecursorTablets",
-      "name": "Ritual Tablet",
-      "baseType": "Ritual Tablet",
-      "detailsId": "ritual-tablet-ritual-tablet-magic",
-      "divineValue": 0.1647,
+      "name": "Abyss Tablet",
+      "baseType": "Abyss Tablet",
+      "detailsId": "abyss-tablet-abyss-tablet-magic",
+      "divineValue": 0.1646,
       "variant": "Magic",
       "corrupted": false,
       "listingCount": 10000
@@ -4331,16 +4351,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 103
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Irradiated Tablet",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "irradiated-tablet-irradiated-tablet-normal",
-      "divineValue": 0.1611,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 4691
     },
     {
       "category": "LineageSupportGems",
@@ -4437,16 +4447,6 @@
       "baseType": "Sione's Temper",
       "detailsId": "siones-temper",
       "divineValue": 0.1499
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Abyss Tablet",
-      "baseType": "Abyss Tablet",
-      "detailsId": "abyss-tablet-abyss-tablet-magic",
-      "divineValue": 0.1469,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UncutGems",
@@ -4886,16 +4886,6 @@
       "listingCount": 12
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Abyss Tablet",
-      "baseType": "Abyss Tablet",
-      "detailsId": "abyss-tablet-abyss-tablet-rare",
-      "divineValue": 0.1102,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Mist Whisper",
       "baseType": "Runeforged Makeshift Crossbow",
@@ -4911,6 +4901,26 @@
       "baseType": "The Runefather's Alloy",
       "detailsId": "the-runefathers-alloy",
       "divineValue": 0.1095
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Abyss Tablet",
+      "baseType": "Abyss Tablet",
+      "detailsId": "abyss-tablet-abyss-tablet-rare",
+      "divineValue": 0.1092,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Irradiated Tablet",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "irradiated-tablet-irradiated-tablet-magic",
+      "divineValue": 0.1092,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueCharms",
@@ -5234,16 +5244,6 @@
       "divineValue": 0.09634
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Breach Tablet",
-      "baseType": "Breach Tablet",
-      "detailsId": "breach-tablet-breach-tablet-normal",
-      "divineValue": 0.0952,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 3480
-    },
-    {
       "category": "Verisium",
       "name": "Runic Alloy",
       "baseType": "Runic Alloy",
@@ -5305,16 +5305,6 @@
       "baseType": "Warding Starlit Ore",
       "detailsId": "warding-starlit-ore",
       "divineValue": 0.08806
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Irradiated Tablet",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "irradiated-tablet-irradiated-tablet-magic",
-      "divineValue": 0.08739,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -5393,6 +5383,16 @@
       "divineValue": 0.08032
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Breach Tablet",
+      "baseType": "Breach Tablet",
+      "detailsId": "breach-tablet-breach-tablet-normal",
+      "divineValue": 0.0803,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 3593
+    },
+    {
       "category": "Breach",
       "name": "Xoph's Catalyst",
       "baseType": "Xoph's Catalyst",
@@ -5465,26 +5465,6 @@
       "listingCount": 12
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Irradiated Tablet",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "irradiated-tablet-irradiated-tablet-rare",
-      "divineValue": 0.07344,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Ritual Tablet",
-      "baseType": "Ritual Tablet",
-      "detailsId": "ritual-tablet-ritual-tablet-rare",
-      "divineValue": 0.07344,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Demon Stitcher",
       "baseType": "Runemastered Intricate Gloves",
@@ -5493,6 +5473,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 22
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Expedition Tablet",
+      "baseType": "Expedition Tablet",
+      "detailsId": "expedition-tablet-expedition-tablet-normal",
+      "divineValue": 0.07278,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 3353
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Ritual Tablet",
+      "baseType": "Ritual Tablet",
+      "detailsId": "ritual-tablet-ritual-tablet-rare",
+      "divineValue": 0.07278,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueAccessories",
@@ -5782,6 +5782,16 @@
       "listingCount": 6
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Irradiated Tablet",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "irradiated-tablet-irradiated-tablet-rare",
+      "divineValue": 0.07222,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Byrnabas",
       "baseType": "Wide Belt",
@@ -5888,16 +5898,6 @@
       "divineValue": 0.06653
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Breach Tablet",
-      "baseType": "Breach Tablet",
-      "detailsId": "breach-tablet-breach-tablet-magic",
-      "divineValue": 0.06588,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "Verisium",
       "name": "Olroth's Crest of the Sun",
       "baseType": "Olroth's Crest of the Sun",
@@ -5954,6 +5954,26 @@
       "baseType": "Jiquani's Soul Core of Rallying",
       "detailsId": "jiquanis-soul-core-of-rallying",
       "divineValue": 0.06396
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Temple Tablet",
+      "baseType": "Temple Tablet",
+      "detailsId": "temple-tablet-temple-tablet-normal",
+      "divineValue": 0.06395,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 2967
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Breach Tablet",
+      "baseType": "Breach Tablet",
+      "detailsId": "breach-tablet-breach-tablet-magic",
+      "divineValue": 0.06384,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "Delirium",
@@ -6223,16 +6243,6 @@
       "divineValue": 0.04969
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Temple Tablet",
-      "baseType": "Temple Tablet",
-      "detailsId": "temple-tablet-temple-tablet-normal",
-      "divineValue": 0.04941,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 3279
-    },
-    {
       "category": "SoulCores",
       "name": "Soul Core of Opiloti",
       "baseType": "Soul Core of Opiloti",
@@ -6245,16 +6255,6 @@
       "baseType": "Tul's Catalyst",
       "detailsId": "tuls-catalyst",
       "divineValue": 0.04835
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Expedition Tablet",
-      "baseType": "Expedition Tablet",
-      "detailsId": "expedition-tablet-expedition-tablet-normal",
-      "divineValue": 0.04814,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 5844
     },
     {
       "category": "UniqueArmours",
@@ -6468,36 +6468,6 @@
       "divineValue": 0.03682
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Breach Tablet",
-      "baseType": "Breach Tablet",
-      "detailsId": "breach-tablet-breach-tablet-rare",
-      "divineValue": 0.03672,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Temple Tablet",
-      "baseType": "Temple Tablet",
-      "detailsId": "temple-tablet-temple-tablet-magic",
-      "divineValue": 0.03672,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Temple Tablet",
-      "baseType": "Temple Tablet",
-      "detailsId": "temple-tablet-temple-tablet-rare",
-      "divineValue": 0.03672,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "Breach",
       "name": "Chayula's Catalyst",
       "baseType": "Chayula's Catalyst",
@@ -6517,6 +6487,46 @@
       "baseType": "Essence of Battle",
       "detailsId": "essence-of-battle",
       "divineValue": 0.03639
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Breach Tablet",
+      "baseType": "Breach Tablet",
+      "detailsId": "breach-tablet-breach-tablet-rare",
+      "divineValue": 0.03639,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Overseer Tablet",
+      "baseType": "Overseer Tablet",
+      "detailsId": "overseer-tablet-overseer-tablet-rare",
+      "divineValue": 0.03639,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Temple Tablet",
+      "baseType": "Temple Tablet",
+      "detailsId": "temple-tablet-temple-tablet-magic",
+      "divineValue": 0.03639,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Temple Tablet",
+      "baseType": "Temple Tablet",
+      "detailsId": "temple-tablet-temple-tablet-rare",
+      "divineValue": 0.03639,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueFlasks",
@@ -6970,26 +6980,6 @@
       "divineValue": 0.033
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Overseer Tablet",
-      "baseType": "Overseer Tablet",
-      "detailsId": "overseer-tablet-overseer-tablet-magic",
-      "divineValue": 0.03294,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Overseer Tablet",
-      "baseType": "Overseer Tablet",
-      "detailsId": "overseer-tablet-overseer-tablet-rare",
-      "divineValue": 0.03294,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Splinter of Lorrata",
       "baseType": "Hardwood Spear",
@@ -7115,6 +7105,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6920
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Overseer Tablet",
+      "baseType": "Overseer Tablet",
+      "detailsId": "overseer-tablet-overseer-tablet-magic",
+      "divineValue": 0.03,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "Runes",
@@ -7285,6 +7285,16 @@
       "baseType": "Paquate's Pact",
       "detailsId": "paquates-pact",
       "divineValue": 0.02658
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Expedition Tablet",
+      "baseType": "Expedition Tablet",
+      "detailsId": "expedition-tablet-expedition-tablet-magic",
+      "divineValue": 0.02654,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "Verisium",
@@ -8345,16 +8355,6 @@
       "divineValue": 0.01324
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Expedition Tablet",
-      "baseType": "Expedition Tablet",
-      "detailsId": "expedition-tablet-expedition-tablet-magic",
-      "divineValue": 0.01318,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Arvil's Wheel",
       "baseType": "Hardwood Targe",
@@ -8895,16 +8895,6 @@
       "listingCount": 2506
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Expedition Tablet",
-      "baseType": "Expedition Tablet",
-      "detailsId": "expedition-tablet-expedition-tablet-rare",
-      "divineValue": 0.00988,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Blueflame Bracers",
       "baseType": "Goldcast Cuffs",
@@ -9285,6 +9275,16 @@
       "baseType": "Viridi's Lead",
       "detailsId": "viridis-lead",
       "divineValue": 0.006732
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Expedition Tablet",
+      "baseType": "Expedition Tablet",
+      "detailsId": "expedition-tablet-expedition-tablet-rare",
+      "divineValue": 0.00672,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueSanctumRelics",
@@ -12933,7 +12933,7 @@
     "UniqueJewels": "W/1877e0d8c26c78bc2be072c6cc083d8e",
     "UniqueSanctumRelics": "W/7917881931eddcd338651dba2497c5b9",
     "UniqueTablets": "W/d72261a9b8e243f3ae8304ef1f9feba4",
-    "PrecursorTablets": "W/ef6e6fb20c7187c4732fb8a35a5d4ba1",
+    "PrecursorTablets": "W/fc36020dd9cf06dd66afa998398e4937",
     "Currency": "W/c52b7e556418a1e3335930f61a1b3fc4",
     "Fragments": "W/94587917ba6ba478512c0dfbf697a76a",
     "Abyss": "W/6acd87ae7b79f662602e0a9fef453b1a",
