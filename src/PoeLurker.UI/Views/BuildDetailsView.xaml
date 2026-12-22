@@ -113,7 +113,17 @@
         </Grid.RowDefinitions>
 
         <!--  Build row: portrait overlapping the build card  -->
-        <Grid Grid.Row="0" Height="66" Visibility="{Binding HasBuild, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <Grid Grid.Row="0" Height="66">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="{Binding HasBuild, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding AdditionalFilterEditorOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <Border Height="46"
                     Margin="30,0,0,0"
                     VerticalAlignment="Center"
@@ -347,6 +357,9 @@
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasBuild}" Value="False">
                             <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding AdditionalFilterEditorOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
@@ -807,7 +820,7 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <Grid Grid.Row="0" Margin="2,8,0,6">
+                    <Grid Grid.Row="0" Margin="2,4,0,4">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
@@ -826,6 +839,7 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <ToggleButton x:Name="HighlightValuableItems"
                                           Margin="0,0,2,0"
+                                          cal:Message.Attach="[Event ToolTipOpening] = [Action RefreshNinjaEconomyStatus]"
                                           AutomationProperties.Name="poe.ninja valuable items">
                                 <ToggleButton.Style>
                                     <Style TargetType="ToggleButton" BasedOn="{StaticResource BuildOverlay.IconToggle}">
@@ -839,8 +853,11 @@
                                 </ToggleButton.Style>
                                 <ToggleButton.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
-                                        <TextBlock MaxWidth="240" TextWrapping="Wrap"
-                                                   Text="{Binding NinjaEconomyToolTip}" />
+                                        <TextBlock MaxWidth="240" TextWrapping="Wrap">
+                                            <Run Text="Adds an " /><Run Text="Exceptional" Foreground="#FFE70000" Background="#FF1E0041" FontWeight="Bold" /><Run Text=" tier based on poe.ninja data (items worth 10 or more Divine Orbs)." />
+                                            <LineBreak />
+                                            <Run Text="{Binding NinjaEconomyStatus, Mode=OneWay}" />
+                                        </TextBlock>
                                     </ToolTip>
                                 </ToggleButton.ToolTip>
                                 <Image Width="20"
@@ -873,9 +890,22 @@
                         </StackPanel>
                     </Grid>
 
-                    <StackPanel Grid.Row="1" Margin="2,0,0,8">
-                        <TextBlock Text="{Binding FilterStatus}" TextWrapping="Wrap" />
-                        <Grid Margin="0,0,0,8">
+                    <StackPanel Grid.Row="1" Margin="2,0,0,4">
+                        <TextBlock Margin="0,0,0,4" Text="{Binding FilterStatus}" TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding FilterStatus}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding FilterStatus}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Grid Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
                                 <ColumnDefinition Width="*" />
@@ -1130,7 +1160,7 @@
                             CornerRadius="3">
                         <Grid>
                             <local:BindableTextEditor x:Name="AdditionalFilterEditor"
-                                                      Padding="10"
+                                                      Padding="10,6"
                                                       AddBlockCard="{Binding ElementName=FilterEmptyStateCard}"
                                                       AddBlockHoverAnchor="{Binding ElementName=FilterDocumentationLink}"
                                                       cal:Message.Attach="[Event PreviewKeyDown] = [Action SaveAdditionalFilterOnShortcut($eventArgs)]"
@@ -1138,7 +1168,7 @@
                                                       BoundText="{Binding AdditionalFilterDraft, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                       CompletionProvider="{Binding CompletionProvider}"
                                                       FontFamily="Consolas"
-                                                      FontSize="12"
+                                                      FontSize="10"
                                                       Foreground="White"
                                                       HorizontalScrollBarVisibility="Auto"
                                                       LineNumbersForeground="#808080"
@@ -1218,32 +1248,35 @@
                         </Grid>
                     </Border>
 
-                    <Grid Grid.Row="3" Margin="0,10,0,0">
+                    <Grid Grid.Row="3" Margin="0,6,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <Button x:Name="ApplyAdditionalFilter"
+                        <Button x:Name="CloseAdditionalFilterEditor"
                                 Grid.Column="0"
                                 Height="28"
                                 MinHeight="28"
+                                MinWidth="82"
                                 Margin="0,0,4,0"
                                 Padding="8,2"
-                                Content="Apply"
+                                Content="Back"
                                 FontSize="15"
-                                Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                ToolTip="Apply pending changes and return"
                                 Style="{StaticResource BuildOverlay.BevelButton}" />
 
-                        <Button x:Name="CloseAdditionalFilterEditor"
+                        <Button x:Name="ApplyAdditionalFilter"
                                 Grid.Column="1"
                                 Height="28"
                                 MinHeight="28"
                                 Margin="4,0,0,0"
                                 Padding="8,2"
-                                Content="Back"
+                                Content="Apply"
                                 FontSize="15"
+                                Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                ToolTip="Apply and continue editing (Ctrl+S)"
                                 Style="{StaticResource BuildOverlay.BevelButton}" />
 
                         <Button Grid.Column="2"

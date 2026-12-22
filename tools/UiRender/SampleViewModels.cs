@@ -485,7 +485,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool HighlightValuableItems { get; set; }
     public bool HasCustomNinjaSound { get; set; }
     public bool ShowNinjaCustomSound => HighlightValuableItems;
-    public string NinjaEconomyToolTip => "poe.ninja — highlight items worth 10 or more Divine Orbs.";
+    public string NinjaEconomyStatus => HighlightValuableItems ? "Conquerors of Wraeclast\n5 minutes ago" : "Economy disabled";
+    public void RefreshNinjaEconomyStatus() => NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
 
     public bool IncludeInventorySlots { get; set; } = true;
 

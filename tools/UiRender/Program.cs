@@ -148,6 +148,15 @@ public static class Program
             Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
         }
 
+        if (options.Sample == "valuable-items-on" && viewModel is BuildDetailsSampleViewModel)
+        {
+            var toggle = (ToggleButton)view.FindName("HighlightValuableItems");
+            titleToolTip = (ToolTip)toggle.ToolTip;
+            titleToolTip.PlacementTarget = toggle;
+            titleToolTip.IsOpen = true;
+            Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        }
+
         Directory.CreateDirectory(options.OutputDirectory);
         BitmapSource largest = null;
         var largestScale = 0d;

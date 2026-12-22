@@ -59,6 +59,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private string _weaponSearchText = string.Empty;
     private string _filterStatus;
     private int _filterOperationVersion;
+    private bool _isApplyingAdditionalFilter;
     private bool? _plannerBuildSelected;
 
     public BuildDetailsViewModel(
@@ -251,7 +252,9 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool ShowNinjaCustomSound => HighlightValuableItems;
 
-    public string NinjaEconomyToolTip => $"poe.ninja — highlight items worth 10 or more Divine Orbs.\n{_itemFilterService.EconomyStatus}";
+    public string NinjaEconomyStatus => _itemFilterService.EconomyStatus;
+
+    public void RefreshNinjaEconomyStatus() => NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
 
     public bool HighlightValuableItems
     {
@@ -266,7 +269,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             _itemFilterService.HighlightValuableItems = value;
             NotifyOfPropertyChange();
             NotifyOfPropertyChange(nameof(ShowNinjaCustomSound));
-            NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+            NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
             NotifyOfPropertyChange(nameof(HasAdditionalFilter));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (ItemFilterEnabled)
@@ -439,8 +442,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             var refreshed = await _itemFilterService.RefreshFilterAsync(applyInGame: true, onlyIfNewer: false);
             if (_player == _playerService.ActivePlayer && operation == _filterOperationVersion)
             {
-                FilterStatus = refreshed ? "Filter saved" : "Filter refresh failed";
-                NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+                FilterStatus = refreshed ? string.Empty : "Filter refresh failed";
+                NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
                 NotifyOfPropertyChange(nameof(FilterVersion));
                 NotifyOfPropertyChange(nameof(CanSaveFilter));
             }
@@ -461,7 +464,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         await _itemFilterService.RefreshFilterVersionAsync();
         if (_player == _playerService.ActivePlayer)
         {
-            NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+            NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
             NotifyOfPropertyChange(nameof(FilterVersion));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
         }
@@ -865,21 +868,23 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool CanSaveFilter => !_itemFilterService.IsSelectedFilterCurrent;
 
-    public async Task SaveFilter()
+    private async Task<bool> SaveFilter(bool applyInGame = true)
     {
         if (_player != _playerService.ActivePlayer)
         {
-            return;
+            return false;
         }
 
         var operation = ++_filterOperationVersion;
-        var saved = await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, style: SelectedFilterStyle);
+        var saved = await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, style: SelectedFilterStyle);
         if (_player == _playerService.ActivePlayer && operation == _filterOperationVersion)
         {
-            FilterStatus = saved ? "Filter saved" : "Filter could not be saved. Retry Apply.";
-            NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+            FilterStatus = saved ? string.Empty : "Filter could not be saved. Retry Apply.";
+            NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
         }
+
+        return saved;
     }
 
     internal bool? PlannerBuildSelected
@@ -969,19 +974,45 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         SetEditor(DetailsEditor.AdditionalFilter);
     }
 
-    public async Task ApplyAdditionalFilter()
+    public bool CanApplyAdditionalFilter => !_isApplyingAdditionalFilter;
+
+    public bool CanCloseAdditionalFilterEditor => CanApplyAdditionalFilter;
+
+    public Task ApplyAdditionalFilter() => SaveAdditionalFilterAsync(closeEditor: false);
+
+    public Task CloseAdditionalFilterEditor() => SaveAdditionalFilterAsync(closeEditor: true);
+
+    private async Task SaveAdditionalFilterAsync(bool closeEditor)
     {
-        if (_player != _playerService.ActivePlayer)
+        if (!CanApplyAdditionalFilter || !AdditionalFilterEditorOpen || _player != _playerService.ActivePlayer)
         {
             return;
         }
 
-        AdditionalFilter = AdditionalFilterDraft;
-        UpdateBuildAttributeFilter();
-        await SaveFilter();
-    }
+        _isApplyingAdditionalFilter = true;
+        NotifyOfPropertyChange(nameof(CanApplyAdditionalFilter));
+        NotifyOfPropertyChange(nameof(CanCloseAdditionalFilterEditor));
+        try
+        {
+            var draft = AdditionalFilterDraft;
+            AdditionalFilter = draft;
+            UpdateBuildAttributeFilter();
 
-    public void CloseAdditionalFilterEditor() => SetEditor(DetailsEditor.None);
+            var saved = closeEditor && !CanSaveFilter || await SaveFilter(applyInGame: ItemFilterEnabled);
+            if (closeEditor && saved && _player == _playerService.ActivePlayer
+                && AdditionalFilterEditorOpen && draft == AdditionalFilterDraft)
+            {
+                FilterStatus = string.Empty;
+                SetEditor(DetailsEditor.None);
+            }
+        }
+        finally
+        {
+            _isApplyingAdditionalFilter = false;
+            NotifyOfPropertyChange(nameof(CanApplyAdditionalFilter));
+            NotifyOfPropertyChange(nameof(CanCloseAdditionalFilterEditor));
+        }
+    }
 
     private void ApplyBuildAttributeFilter()
     {

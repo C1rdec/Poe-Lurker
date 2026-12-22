@@ -105,11 +105,47 @@ public class ItemFilterService
         _poe2Ninja = poe2Ninja;
     }
 
-    public string EconomyStatus => !HighlightValuableItems ? "Economy disabled"
-        : _economy == null ? "Economy unavailable"
-        : $"{_economy.League} · {_economy.UpdatedAtUtc:yyyy-MM-dd HH:mm} UTC"
-            + (!_economy.IsUsable(_defaultEconomyLeague, DateTimeOffset.UtcNow) ? " (inactive)"
-                : _economy.SchemaVersion == 0 ? " (legacy high-value snapshot)" : "");
+    public string EconomyStatus
+    {
+        get
+        {
+            if (!HighlightValuableItems)
+            {
+                return "Economy disabled";
+            }
+
+            var economy = _economy;
+            if (economy == null)
+            {
+                return "Economy unavailable";
+            }
+
+            var now = DateTimeOffset.UtcNow;
+            return $"{economy.League}\n{FormatEconomyAge(now - economy.UpdatedAtUtc)}"
+                + (!economy.IsUsable(_defaultEconomyLeague, now) ? " (inactive)"
+                    : economy.SchemaVersion == 0 ? " (legacy high-value snapshot)" : "");
+        }
+    }
+
+    private static string FormatEconomyAge(TimeSpan age)
+    {
+        if (age.TotalMinutes < 1)
+        {
+            return "just now";
+        }
+
+        if (age.TotalDays >= 1)
+        {
+            return age.Days == 1 ? "1 day ago" : $"{age.Days} days ago";
+        }
+
+        if (age.TotalHours >= 1)
+        {
+            return age.Hours == 1 ? "1 hour ago" : $"{age.Hours} hours ago";
+        }
+
+        return age.Minutes == 1 ? "1 minute ago" : $"{age.Minutes} minutes ago";
+    }
 
     private async Task LoadEconomyAsync(bool force = false)
     {
