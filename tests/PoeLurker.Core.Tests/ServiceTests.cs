@@ -163,6 +163,25 @@ public class ServiceTests
     }
 
     [Theory]
+    [InlineData("""{"UserId":"saved-id"}""", 1.2, 1.0)]
+    [InlineData("""{"UserId":"saved-id","TradebarScaling":1}""", 1.2, 1.0)]
+    [InlineData("""{"UserId":"saved-id","TradebarScaling":1.2}""", 1.2, 1.0)]
+    [InlineData("""{"UserId":"saved-id","TradebarScaling":1.5}""", 1.5, 1.25)]
+    public void UiScalingUsesNewBaselineAndPreservesLargerSavedSizes(string json, double effectiveScale, double uiScale)
+    {
+        var settings = JsonSerializer.Deserialize<Settings>(json)!;
+        var service = new SettingsService(settings, () => { });
+
+        Assert.Equal(effectiveScale, service.TradebarScaling);
+        Assert.Equal(uiScale, service.UiScaling);
+
+        service.UiScaling = 1.5;
+
+        Assert.Equal(1.8, settings.TradebarScaling, 10);
+        Assert.Equal(1.5, service.UiScaling, 10);
+    }
+
+    [Theory]
     [InlineData("""{"UserId":"saved-id"}""", false)]
     [InlineData("""{"UserId":"saved-id","MapEnabled":true}""", true)]
     public void MapLurkerDefaultsToOffAndHonorsSavedOptIn(string json, bool expected)

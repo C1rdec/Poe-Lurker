@@ -14,6 +14,8 @@ using PoeLurker.Patreon.Models;
 /// </summary>
 public sealed class Settings
 {
+    internal const double DefaultTradebarScaling = 1.2;
+
     private static readonly string DefaultStillInterestedMessage = $"Are you still interested in my {TokenHelper.ItemName} listed for {TokenHelper.Price}?";
     private static readonly string DefaultSoldMessage = $"I'm sorry, my {TokenHelper.ItemName} has already been sold.";
     private static readonly string DefaultBusyMessage = "I'm busy right now I'll send you a party invite.";
@@ -48,7 +50,7 @@ public sealed class Settings
         ItemAlertVolume = 0.5f;
         ItemAlertResistanceThreshold = ItemScoreOptions.DefaultResistanceThreshold;
         ItemAlertLifeThreshold = ItemScoreOptions.DefaultLifeThreshold;
-        TradebarScaling = 1;
+        TradebarScaling = DefaultTradebarScaling;
         DivineRatioEnabled = true;
         LifeForeground = "#FFFFFFFF";
         ToolTipDelay = 1000;

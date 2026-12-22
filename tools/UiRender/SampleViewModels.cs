@@ -132,7 +132,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool KingsmarchEnabled { get; set; }
 
-    public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(1.5);
+    public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(1.2);
 
     public HotkeySampleViewModel HideoutHotkey { get; set; } = new("Hideout", Modifiers.None, KeyCode.F5);
 
@@ -142,7 +142,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public Color LifebarColor { get; set; } = Color.FromRgb(0xC1, 0x1B, 0x17);
 
-    public double TradebarScaling { get; set; } = 1.2;
+    public double TradebarScaling { get; set; } = 1;
 
     public bool ShowReleaseNote { get; set; } = true;
 

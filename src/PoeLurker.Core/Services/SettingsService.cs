@@ -605,13 +605,22 @@ public class SettingsService
     {
         get
         {
-            return _settings.TradebarScaling;
+            return Math.Max(Settings.DefaultTradebarScaling, _settings.TradebarScaling);
         }
 
         set
         {
-            _settings.TradebarScaling = value;
+            _settings.TradebarScaling = Math.Max(Settings.DefaultTradebarScaling, value);
         }
+    }
+
+    /// <summary>
+    /// Gets or sets the UI scaling relative to the default overlay size.
+    /// </summary>
+    public double UiScaling
+    {
+        get => TradebarScaling / Settings.DefaultTradebarScaling;
+        set => TradebarScaling = value * Settings.DefaultTradebarScaling;
     }
 
     public bool ConnectedToPatreon

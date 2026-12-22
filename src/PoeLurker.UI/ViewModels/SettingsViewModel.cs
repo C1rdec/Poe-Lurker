@@ -295,13 +295,13 @@ public class SettingsViewModel : Screen
     {
         get
         {
-            return _settingService.TradebarScaling;
+            return _settingService.UiScaling;
         }
 
         set
         {
-            _settingService.TradebarScaling = value;
-            WaystoneTutorial.Preview.ContentScale = value;
+            _settingService.UiScaling = value;
+            WaystoneTutorial.Preview.ContentScale = _settingService.TradebarScaling;
             NotifyOfPropertyChange();
         }
     }
