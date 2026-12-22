@@ -955,7 +955,6 @@
                                              Controls:TextBoxHelper.Watermark="Search weapons"
                                              PreviewKeyDown="OnWeaponSearchKeyDown"
                                              Style="{StaticResource BuildOverlay.TextBox}"
-                                             Visibility="{Binding CanSearchWeaponClasses, Converter={StaticResource BooleanToVisibilityConverter}}"
                                              TextChanged="OnWeaponSearchTextChanged"
                                              Text="{Binding WeaponSearchText, UpdateSourceTrigger=PropertyChanged}" />
                                 </ComboBox.Tag>

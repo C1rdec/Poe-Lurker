@@ -443,11 +443,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public string[] WeaponClasses { get; } = ["None", "Bows", "Claws", "Crossbows", "Daggers", "Fishing Rods", "Flails", "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Sceptres", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces", "Two Hand Swords", "Wands"];
 
-    public bool CanSearchWeaponClasses => !IsImportedGuide;
-
-    public IEnumerable<string> MatchingWeaponClasses => IsImportedGuide
-        ? [SelectedWeaponClass]
-        : WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
+    public IEnumerable<string> MatchingWeaponClasses =>
+        WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
 
     private string _weaponSearchText = string.Empty;
 

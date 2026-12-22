@@ -21,7 +21,7 @@ internal static class ItemBaseTypes
 
     internal static string GetSelectedWeaponClass(Build build, string weaponClassOverride)
     {
-        if (!build.IsImportedGuide && weaponClassOverride != null)
+        if (weaponClassOverride != null)
         {
             return WeaponClasses.Contains(weaponClassOverride) ? weaponClassOverride : null;
         }

@@ -190,11 +190,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public IReadOnlyList<string> WeaponClasses { get; } = [NoWeaponClass, .. ItemBaseTypes.WeaponClasses];
 
-    public bool CanSearchWeaponClasses => !IsImportedGuide;
-
-    public IEnumerable<string> MatchingWeaponClasses => IsImportedGuide
-        ? [SelectedWeaponClass]
-        : WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
+    public IEnumerable<string> MatchingWeaponClasses =>
+        WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
 
     public string WeaponSearchText
     {
@@ -284,7 +281,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         get => (Build == null ? _itemFilterService.StandaloneWeaponClass : Build.SelectedWeaponClass) ?? NoWeaponClass;
         set
         {
-            if (IsImportedGuide || _player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            if (_player != _playerService.ActivePlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
             {
                 return;
             }

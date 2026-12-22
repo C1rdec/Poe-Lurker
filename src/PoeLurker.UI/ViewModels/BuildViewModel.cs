@@ -507,7 +507,6 @@ public class BuildViewModel : PoeOverlayBase
             _activePlayer.BuildPath = build.FilePath;
             if (build.IsImportedGuide)
             {
-                _activePlayer.BuildWeaponClass = null;
                 _activePlayer.MobalyticsVariantId = build.SelectedSkillTree?.VariantId;
             }
         }
@@ -523,7 +522,6 @@ public class BuildViewModel : PoeOverlayBase
             ApplyBuildPreferences(build, _pendingWeaponClass, _pendingVariantId);
             if (build.IsImportedGuide)
             {
-                _pendingWeaponClass = null;
                 _pendingVariantId = build.SelectedSkillTree?.VariantId;
             }
         }
@@ -650,7 +648,8 @@ public class BuildViewModel : PoeOverlayBase
         }
 
         _selectionVersion++;
-        ApplyBuildPreferences(build, null, configuration.VariantId);
+        var weaponOverride = _activePlayer == null ? _pendingWeaponClass : _activePlayer.BuildWeaponClass;
+        ApplyBuildPreferences(build, weaponOverride, configuration.VariantId);
         UpdatePlannerBuild(_includeInventorySlots, _includePassives, _includeSkills);
         UpdateBuildDetailsAndFilter(build);
     }
@@ -1019,12 +1018,12 @@ public class BuildViewModel : PoeOverlayBase
 
         if (_activePlayer != null && IsSamePath(_activePlayer.BuildPath, build.FilePath))
         {
-            _activePlayer.BuildWeaponClass = build.IsImportedGuide ? null : build.SelectedWeaponClass ?? string.Empty;
+            _activePlayer.BuildWeaponClass = build.SelectedWeaponClass ?? string.Empty;
             QueueBackgroundWork(_playerService.Save);
         }
         else if (_activePlayer == null && IsSamePath(_pendingBuildPath, build.FilePath))
         {
-            _pendingWeaponClass = build.IsImportedGuide ? null : build.SelectedWeaponClass ?? string.Empty;
+            _pendingWeaponClass = build.SelectedWeaponClass ?? string.Empty;
         }
     }
 
