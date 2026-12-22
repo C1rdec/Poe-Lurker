@@ -247,7 +247,7 @@
                         </Grid.Style>
                         <ToggleButton x:Name="PlannerSettingsButton"
                                       IsChecked="{Binding IsPlannerSettingsOpen, Mode=TwoWay}"
-                                      ToolTip="Build Planner sync">
+                                      ToolTip="Build planner">
                             <Path Width="17"
                                   Height="17"
                                   Data="{StaticResource BuildOverlay.Icons.Cog}"
@@ -273,6 +273,9 @@
                                Placement="Bottom"
                                PlacementTarget="{Binding ElementName=PlannerSettingsButton}">
                             <Grid Width="184" Margin="6,2,6,10">
+                                <Grid.Resources>
+                                    <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
+                                </Grid.Resources>
                                 <Grid.Effect>
                                     <DropShadowEffect BlurRadius="10"
                                                       Opacity="0.6"
@@ -292,7 +295,7 @@
                                                FontFamily="pack://application:,,,/Assets/#Fontin"
                                                FontSize="18"
                                                Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
-                                               Text="Build Planner sync" />
+                                               Text="Build planner" />
                                     <Grid Margin="0,5,0,6" IsHitTestVisible="False">
                                         <Rectangle Height="1"
                                                    VerticalAlignment="Center"
@@ -344,6 +347,24 @@
                                                                OnContent=""
                                                                Style="{StaticResource BuildOverlay.Switch}" />
                                     </Grid>
+                                    <Rectangle Margin="0,9,0,8" Style="{StaticResource BuildOverlay.Divider}" />
+                                    <Button cal:Message.Attach="OpenApplicationSettings"
+                                            cal:Action.TargetWithoutContext="{Binding}"
+                                            AutomationProperties.Name="Application Settings"
+                                            FontFamily="pack://application:,,,/Assets/#Fontin"
+                                            FontSize="14"
+                                            MinHeight="32"
+                                            Padding="4,4"
+                                            Style="{StaticResource BuildOverlay.BevelButton}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Width="14"
+                                                  Height="14"
+                                                  Margin="0,0,6,0"
+                                                  Data="{StaticResource BuildOverlay.Icons.Cog}"
+                                                  Style="{StaticResource BuildOverlay.Icon}" />
+                                            <TextBlock VerticalAlignment="Center" Text="Application Settings" />
+                                        </StackPanel>
+                                    </Button>
                                 </StackPanel>
                             </Grid>
                         </Popup>

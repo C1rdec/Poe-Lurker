@@ -900,6 +900,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public WaystoneIconsViewModel WaystoneIcons { get; }
 
+    public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(0.6, isCompact: true);
+
     public bool MapLurkerEnabled
     {
         get => _settingsService.MapEnabled;

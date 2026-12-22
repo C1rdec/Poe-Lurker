@@ -841,6 +841,13 @@ public class BuildViewModel : PoeOverlayBase
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
+    public void OpenApplicationSettings()
+    {
+        IsPlannerSettingsOpen = false;
+        _settings.SelectedTab = SettingsTab.Audio;
+        _eventAggregator.PublishOnUIThreadAsync(_settings);
+    }
+
     /// <summary>
     /// Opens the settings window on the Lurker Pro tab.
     /// </summary>

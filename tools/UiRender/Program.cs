@@ -173,7 +173,8 @@ public static class Program
                 tooltipBitmap.Render(titleToolTip);
                 Save(tooltipBitmap, Path.Combine(options.OutputDirectory, $"{baseName}-tooltip{ScaleSuffix(scale)}.png"));
             }
-            if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
+            if ((options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
+                || (options.Sample == "planner-settings" && viewModel is BuildSampleViewModel))
             {
                 var popup = FindVisuals<Popup>(window).Single(p => p.IsOpen);
                 var content = (FrameworkElement)popup.Child;
@@ -212,6 +213,19 @@ public static class Program
         if (titleToolTip != null)
         {
             titleToolTip.IsOpen = false;
+        }
+
+        if (options.Sample == "planner-settings" && viewModel is BuildSampleViewModel plannerSample)
+        {
+            var popup = FindVisuals<Popup>(window).Single(p => p.IsOpen);
+            var settingsButton = FindVisuals<Button>(popup.Child).Single(button =>
+                System.Windows.Automation.AutomationProperties.GetName(button) == "Application Settings");
+            settingsButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+            if (plannerSample.IsPlannerSettingsOpen || popup.IsOpen)
+            {
+                throw new InvalidOperationException("The Application Settings action did not close the planner popup.");
+            }
         }
 
         window.Close();

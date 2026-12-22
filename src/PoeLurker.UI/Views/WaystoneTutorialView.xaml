@@ -9,18 +9,51 @@
             <Button x:Name="GenerateNewScenario"
                     Margin="12,0,0,0"
                     DockPanel.Dock="Right"
-                    Content="Generate New Scenario"
                     Focusable="True"
-                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                    Style="{StaticResource BuildOverlay.Chip}" />
-            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Waystone tutorial" />
+                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource BuildOverlay.Chip}">
+                        <Setter Property="Content" Value="Generate New Scenario" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompact}" Value="True">
+                                <Setter Property="Content" Value="New scenario" />
+                                <Setter Property="FontSize" Value="12" />
+                                <Setter Property="MinHeight" Value="22" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <TextBlock Text="Waystone tutorial">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource BuildOverlay.RowLabel}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompact}" Value="True">
+                                <Setter Property="FontSize" Value="15" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </DockPanel>
-        <TextBlock Margin="0,4,0,12"
-                   Style="{StaticResource BuildOverlay.Hint}"
-                   Text="In Path of Exile, Shift-click a Waystone to see its warnings." />
+        <TextBlock>
+            <TextBlock.Style>
+                <Style TargetType="TextBlock" BasedOn="{StaticResource BuildOverlay.Hint}">
+                    <Setter Property="Margin" Value="0,4,0,12" />
+                    <Setter Property="Text" Value="In Path of Exile, Shift-click a Waystone to see its warnings." />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsCompact}" Value="True">
+                            <Setter Property="Margin" Value="0,2,0,4" />
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="Text" Value="Shift-click a Waystone to see warnings and custom icons." />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="248" />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
@@ -32,45 +65,87 @@
                        Style="{StaticResource BuildOverlay.Hint}"
                        Text="Overlay preview" />
             <Border Grid.Row="1"
-                    MinHeight="154"
-                    Padding="8"
                     Background="{StaticResource BuildOverlay.Brushes.Inset}"
                     BorderBrush="{StaticResource BuildOverlay.Brushes.CardBorder}"
                     BorderThickness="1"
                     CornerRadius="3">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Width" Value="248" />
+                        <Setter Property="MinHeight" Value="154" />
+                        <Setter Property="Padding" Value="8" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompact}" Value="True">
+                            <Setter Property="Width" Value="104" />
+                            <Setter Property="MinHeight" Value="56" />
+                                <Setter Property="Padding" Value="4" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
                 <ContentControl x:Name="Preview"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Focusable="False" />
             </Border>
             <TextBlock Grid.Column="1"
-                       Margin="18,0,0,6"
+                       Margin="10,0,0,6"
                        Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
                        Style="{StaticResource BuildOverlay.Hint}"
                        Text="Affected modifiers" />
             <ItemsControl x:Name="AffectedModifiers"
                           Grid.Row="1"
                           Grid.Column="1"
-                          Margin="18,0,0,0">
+                          Margin="10,0,0,0">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <DockPanel Margin="0,2,0,5">
+                        <DockPanel>
+                            <DockPanel.Style>
+                                <Style TargetType="DockPanel">
+                                    <Setter Property="Margin" Value="0,2,0,5" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DataContext.IsCompact, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                                            <Setter Property="Margin" Value="0,0,0,2" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DockPanel.Style>
                             <Ellipse Width="4"
                                      Height="4"
                                      Margin="0,7,8,0"
                                      VerticalAlignment="Top"
                                      DockPanel.Dock="Left"
                                      Fill="{StaticResource BuildOverlay.Brushes.Bronze}" />
-                            <TextBlock Foreground="{StaticResource BuildOverlay.Brushes.Text}"
-                                       Style="{StaticResource BuildOverlay.Hint}"
-                                       Text="{Binding}" />
+                            <TextBlock Foreground="{StaticResource BuildOverlay.Brushes.Text}" Text="{Binding}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource BuildOverlay.Hint}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DataContext.IsCompact, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                                                <Setter Property="FontSize" Value="12" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </DockPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </Grid>
-        <TextBlock Margin="0,8,0,0"
-                   Style="{StaticResource BuildOverlay.Hint}"
-                   Text="Red bars mark increased damage. Purple bars mark critical modifiers." />
+        <TextBlock>
+            <TextBlock.Style>
+                <Style TargetType="TextBlock" BasedOn="{StaticResource BuildOverlay.Hint}">
+                    <Setter Property="Margin" Value="0,8,0,0" />
+                    <Setter Property="Text" Value="Red bars mark increased damage. Purple bars mark critical modifiers." />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsCompact}" Value="True">
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="Margin" Value="0,2,0,0" />
+                            <Setter Property="Text" Value="Red bars show increased damage, purple show crit." />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
     </StackPanel>
 </UserControl>

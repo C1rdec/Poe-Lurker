@@ -30,7 +30,8 @@ public static class SampleViewModels
             {
                 IsImportedGuide = sample == "maxroll",
                 GuideSource = sample == "maxroll" ? "Maxroll" : "Mobalytics",
-                AdditionalFilterEditorOpen = sample != "neversink-card",
+                AdditionalFilterEditorOpen = sample is not ("neversink-card" or "custom-affixes"),
+                WaystoneIconEditorOpen = sample == "custom-affixes",
                 SelectedBaseFilter = "1 - Regular",
                 AdditionalFilterDraft = sample == "advanced-empty" ? "" : "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
                 SelectedAttributeItemClass = "Body Armours",
@@ -247,6 +248,11 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
             BuildDetails.SelectedSkillTree = BuildDetails.SkillTrees[1];
         }
         IsBuildSelectorVisible = sample is "selector" or "selector-empty" or "selector-import" or "selector-delete" or "selector-tooltip";
+        if (sample == "planner-settings")
+        {
+            IsPlannerSettingsOpen = true;
+            BuildDetails.IncludeInventorySlots = false;
+        }
         BuildSelector.IsImportPanelVisible = sample == "selector-import";
         if (sample == "selector-empty")
         {
@@ -285,6 +291,12 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
 
     public void TogglePin()
     {
+    }
+
+    public void OpenApplicationSettings()
+    {
+        IsPlannerSettingsOpen = false;
+        NotifyOfPropertyChange(nameof(IsPlannerSettingsOpen));
     }
 
     public void TogglePlayerHideoutAlert()
@@ -600,6 +612,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public WaystoneIconsViewModel WaystoneIcons { get; }
 
+    public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(0.6, isCompact: true);
+
     private bool _mapLurkerEnabled = true;
 
     public bool MapLurkerEnabled
@@ -616,7 +630,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool CanOpenWaystoneIconEditor => MapLurkerEnabled && MainFilterViewVisible;
 
-    public bool WaystoneIconEditorOpen { get; private set; }
+    public bool WaystoneIconEditorOpen { get; set; }
 
     public void OpenWaystoneIconEditor()
     {
