@@ -1,0 +1,71 @@
+import importlib.util
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+SPEC = importlib.util.spec_from_file_location(
+    "economy", Path(__file__).with_name("update-poe2-economy.py"))
+economy = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(economy)
+
+
+class EconomyTests(unittest.TestCase):
+    def test_cached_six_tier_prices_are_reclassified(self):
+        items = [{"divineValue": price, "tier": "Useful"} for price in (10, 1, .1, .05, .01, .001)]
+        economy.assign_item_tiers(items, {"divineRates": {"exalted": 100}})
+        self.assertEqual([item["tier"] for item in items],
+                         ["Exceptional", "High", "Valuable", "Regular", "Regular", "Low"])
+
+    def test_category_304_reuses_previous_prices(self):
+        item = {"category": "Currency", "baseType": "Exalted Orb", "divineValue": .01}
+        previous = {
+            "items": [item], "coveredCategories": ["Currency"], "etags": {"Currency": "etag"},
+            "divineRates": {"exalted": 100}, "currencyTypeName": "Divine Orb",
+            "chaosEquivalent": 20, "receiveSparkLine": None,
+        }
+        with patch.object(economy, "fetch", return_value=(None, "etag")):
+            items, etag, quote = economy.collect_category("Test", "Currency", True, previous)
+        self.assertEqual(items, [item])
+        self.assertIsNot(items[0], item)
+        self.assertEqual(etag, "etag")
+        self.assertEqual(quote["divineRates"]["exalted"], 100)
+
+    def test_complete_refresh_changes_league_and_preserves_rate_contract(self):
+        previous = {"league": "Old", "schemaVersion": 2, "etags": {"Currency": "old"}}
+        quote = {"divineRates": {"exalted": 100}, "currencyTypeName": "Divine Orb",
+                 "chaosEquivalent": 20, "receiveSparkLine": None}
+        def collect(league, category, exchange, cached):
+            self.assertEqual(league, "New")
+            self.assertEqual(cached, {})
+            item = {"category": category, "name": category, "baseType": category,
+                    "detailsId": category, "divineValue": .05}
+            return [item], "new-etag", quote if category == "Currency" else None
+        with patch.object(economy, "select_league", return_value="New"), patch.object(economy, "collect_category", side_effect=collect):
+            snapshot = economy.refresh(previous)
+        self.assertEqual(snapshot["league"], "New")
+        self.assertEqual(set(snapshot["coveredCategories"]), set(economy.STASH_CATEGORIES + economy.EXCHANGE_CATEGORIES))
+        self.assertTrue(all(item["tier"] == "Regular" for item in snapshot["items"]))
+        self.assertEqual(economy.cached_divine_quote(snapshot), quote)
+
+    def test_malformed_category_does_not_publish(self):
+        with patch.object(economy, "fetch", return_value=({"core": {"primary": "divine"}}, None)):
+            with self.assertRaises(ValueError):
+                economy.collect_category("Test", "Currency", True, {})
+
+    def test_successful_empty_category_keeps_its_coverage(self):
+        response = {"core": {"primary": "divine"}, "lines": [], "items": []}
+        with patch.object(economy, "fetch", return_value=(response, "empty-etag")):
+            items, etag, quote = economy.collect_category("Test", "Essences", True, {})
+        self.assertEqual(items, [])
+        self.assertEqual(etag, "empty-etag")
+        self.assertIsNone(quote)
+
+    def test_missing_cached_category_requires_fresh_request(self):
+        with patch.object(economy, "fetch", return_value=({"core": {"primary": "divine"}}, None)) as fetch:
+            with self.assertRaises(ValueError):
+                economy.collect_category("Test", "Essences", True, {"etags": {"Essences": "old"}})
+            self.assertIsNone(fetch.call_args.args[-1])
+
+
+if __name__ == "__main__":
+    unittest.main()

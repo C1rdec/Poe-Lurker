@@ -111,39 +111,8 @@ internal static class ItemBaseTypes
     }
 
     internal static string GetWeaponRule(string weaponClass)
-    {
-        const int campaignEnd = 67;
-        const int endgameBaseLevel = 65;
-        const int upgradeGrace = 2;
-        var weapons = Weapons.Where(item => item.ItemClass == weaponClass).ToArray();
-        var tiers = weapons.Where(item => item.RequiredLevel < endgameBaseLevel)
-            .GroupBy(item => item.RequiredLevel.Value)
-            .OrderBy(tier => tier.Key)
-            .ToArray();
-
-        var rules = new List<string>();
-        for (var i = 0; i < tiers.Length - 1; i++)
-        {
-            var hideFrom = tiers[i + 1].Key + upgradeGrace;
-            if (hideFrom < campaignEnd)
-            {
-                rules.Add($"Hide\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}");
-            }
-        }
-
-        if (tiers.Length > 0)
-        {
-            rules.Add($"Show\n    Rarity < Unique\n    AreaLevel < {campaignEnd}\n    BaseType == {QuoteNames(tiers.SelectMany(tier => tier))}\n    SetFontSize 45\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
-        }
-
-        var endgameNames = QuoteNames(weapons.Where(item => item.RequiredLevel >= endgameBaseLevel));
-        if (endgameNames.Length > 0)
-        {
-            rules.Add($"# End Game\nShow\n    Rarity < Unique\n    BaseType == {endgameNames}\n    SetFontSize 45\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue");
-        }
-
-        return rules.Count == 0 ? null : string.Join("\n\n", rules);
-    }
+        => FilterText.GetWeaponRule(Weapons.Where(item => item.ItemClass == weaponClass)
+            .Select(item => (item.Name, item.RequiredLevel)));
 
     internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes, string itemClass)
     {

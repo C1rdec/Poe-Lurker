@@ -40,14 +40,36 @@ public sealed class ItemFilterFiles
     public void Invalidate(string url)
         => _cache.TryRemove(url, out _);
 
-    public async Task WriteAsync(string additionalRules, string baseFilter, CancellationToken token = default)
+    public bool Exists => File.Exists(FilterPath);
+
+    private string FilterPath => Path.Combine(_directory, FilterName + ".filter");
+
+    public async Task<bool> MatchesContentAsync(string content, CancellationToken token = default)
+    {
+        try
+        {
+            var existing = await File.ReadAllTextAsync(FilterPath, token).ConfigureAwait(false);
+            return string.Equals(content, existing, StringComparison.Ordinal);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
+    public async Task WriteAsync(string additionalRules, string baseFilter, CancellationToken token = default, Func<bool> canCommit = null)
     {
         Directory.CreateDirectory(_directory);
-        var path = Path.Combine(_directory, FilterName + ".filter");
+        var path = FilterPath;
         var temporaryPath = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
-            await File.WriteAllTextAsync(temporaryPath, FilterText.Compose(additionalRules, baseFilter), Encoding.UTF8, token).ConfigureAwait(false);
+            await File.WriteAllTextAsync(temporaryPath, FilterText.Compose(additionalRules, baseFilter), Encoding.UTF8, token);
+            token.ThrowIfCancellationRequested();
+            if (canCommit != null && !canCommit())
+            {
+                throw new OperationCanceledException(token);
+            }
             File.Move(temporaryPath, path, overwrite: true);
         }
         finally

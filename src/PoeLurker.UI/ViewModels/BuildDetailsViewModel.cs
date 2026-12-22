@@ -57,11 +57,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private string _selectedAttributeItemClass = AllItemClasses;
     private string _itemClassSearchText = string.Empty;
     private string _weaponSearchText = string.Empty;
-    private string _lastAppliedBaseFilter;
-    private string _lastAppliedFilterStyle;
-    private string _lastAppliedAdditionalFilter;
-    private string _lastAppliedBuildFilterRule;
-    private bool _lastAppliedHighlightValuableItems;
+    private string _filterStatus;
+    private int _filterOperationVersion;
     private bool? _plannerBuildSelected;
 
     public BuildDetailsViewModel(
@@ -100,11 +97,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _highlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
         var itemClass = _itemFilterService.BuildAttributeItemClass;
         _selectedAttributeItemClass = _highlightBuildAttributeDraft && AttributeItemClasses.Contains(itemClass) ? itemClass : AllItemClasses;
-        _lastAppliedBaseFilter = _itemFilterService.SelectedBaseFilter;
-        _lastAppliedFilterStyle = SelectedFilterStyle;
-        _lastAppliedAdditionalFilter = _itemFilterService.AdditionalFilter;
-        _lastAppliedBuildFilterRule = _itemFilterService.BuildFilterRule;
-        _lastAppliedHighlightValuableItems = _itemFilterService.HighlightValuableItems;
         _ = RefreshFilterVersion();
     }
 
@@ -257,6 +249,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
+    public bool ShowNinjaCustomSound => HighlightValuableItems;
+
+    public string NinjaEconomyToolTip => $"poe.ninja — highlight items worth 10 or more Divine Orbs.\n{_itemFilterService.EconomyStatus}";
+
     public bool HighlightValuableItems
     {
         get => _itemFilterService.HighlightValuableItems;
@@ -269,6 +265,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.HighlightValuableItems = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(ShowNinjaCustomSound));
+            NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
             NotifyOfPropertyChange(nameof(HasAdditionalFilter));
             NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (ItemFilterEnabled)
@@ -402,6 +400,12 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool HasPlannerSyncExclusions => !(IncludePassives && IncludeInventorySlots && IncludeSkills);
 
+    public string FilterStatus
+    {
+        get => _filterStatus;
+        private set => Set(ref _filterStatus, value);
+    }
+
     public string[] BaseFilters => _itemFilterService.BaseFilters;
 
     public string FilterVersion => string.IsNullOrEmpty(_itemFilterService.FilterVersion) ? string.Empty : $"v{_itemFilterService.FilterVersion}";
@@ -423,16 +427,23 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public async Task CheckFilterUpdate()
     {
-        if (IsCheckingFilterUpdate)
+        if (IsCheckingFilterUpdate || _player != _playerService.ActivePlayer)
         {
             return;
         }
 
+        var operation = ++_filterOperationVersion;
         IsCheckingFilterUpdate = true;
         try
         {
-            await _itemFilterService.RefreshFilterAsync(applyInGame: true, onlyIfNewer: false);
-            NotifyOfPropertyChange(nameof(FilterVersion));
+            var refreshed = await _itemFilterService.RefreshFilterAsync(applyInGame: true, onlyIfNewer: false);
+            if (_player == _playerService.ActivePlayer && operation == _filterOperationVersion)
+            {
+                FilterStatus = refreshed ? "Filter saved" : "Filter refresh failed";
+                NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+                NotifyOfPropertyChange(nameof(FilterVersion));
+                NotifyOfPropertyChange(nameof(CanSaveFilter));
+            }
         }
         finally
         {
@@ -442,8 +453,18 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private async Task RefreshFilterVersion()
     {
+        if (_player != _playerService.ActivePlayer)
+        {
+            return;
+        }
+
         await _itemFilterService.RefreshFilterVersionAsync();
-        NotifyOfPropertyChange(nameof(FilterVersion));
+        if (_player == _playerService.ActivePlayer)
+        {
+            NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+            NotifyOfPropertyChange(nameof(FilterVersion));
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
+        }
     }
 
     public string[] FilterStyles => _itemFilterService.GetAvailableStyles(SelectedBaseFilter);
@@ -462,7 +483,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (value == null || _itemFilterService.SelectedFilterStyle == value)
+            if (_player != _playerService.ActivePlayer || !FilterStyles.Contains(value) || _itemFilterService.SelectedFilterStyle == value)
             {
                 return;
             }
@@ -491,6 +512,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.UpdateItemFilterEnabled(value);
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
             if (value)
             {
                 _ = ApplyFilter();
@@ -582,7 +604,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (_itemFilterService.SelectedBaseFilter == value)
+            if (_player != _playerService.ActivePlayer || !BaseFilters.Contains(value) || _itemFilterService.SelectedBaseFilter == value)
             {
                 return;
             }
@@ -607,7 +629,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         set
         {
-            if (_itemFilterService.AdditionalFilter == value)
+            if (_player != _playerService.ActivePlayer || _itemFilterService.AdditionalFilter == value)
             {
                 return;
             }
@@ -841,26 +863,23 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public void ClearItemClassSearch() => ItemClassSearchText = string.Empty;
 
-    public bool CanSaveFilter => !string.Equals(SelectedBaseFilter, _lastAppliedBaseFilter, StringComparison.Ordinal)
-        || !string.Equals(SelectedFilterStyle, _lastAppliedFilterStyle, StringComparison.Ordinal)
-        || !string.Equals(AdditionalFilter ?? string.Empty, _lastAppliedAdditionalFilter ?? string.Empty, StringComparison.Ordinal)
-        || !string.Equals(_itemFilterService.BuildFilterRule, _lastAppliedBuildFilterRule, StringComparison.Ordinal)
-        || HighlightValuableItems != _lastAppliedHighlightValuableItems;
+    public bool CanSaveFilter => !_itemFilterService.IsSelectedFilterCurrent;
 
     public async Task SaveFilter()
     {
-        var baseFilter = SelectedBaseFilter;
-        var style = SelectedFilterStyle;
-        var additionalFilter = AdditionalFilter;
-        var buildRule = _itemFilterService.BuildFilterRule;
-        var highlightValuableItems = HighlightValuableItems;
-        await _itemFilterService.SaveFilter(baseFilter, additionalFilter, style: style);
-        _lastAppliedBaseFilter = baseFilter;
-        _lastAppliedFilterStyle = style;
-        _lastAppliedAdditionalFilter = additionalFilter;
-        _lastAppliedBuildFilterRule = buildRule;
-        _lastAppliedHighlightValuableItems = highlightValuableItems;
-        NotifyOfPropertyChange(nameof(CanSaveFilter));
+        if (_player != _playerService.ActivePlayer)
+        {
+            return;
+        }
+
+        var operation = ++_filterOperationVersion;
+        var saved = await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, style: SelectedFilterStyle);
+        if (_player == _playerService.ActivePlayer && operation == _filterOperationVersion)
+        {
+            FilterStatus = saved ? "Filter saved" : "Filter could not be saved. Retry Apply.";
+            NotifyOfPropertyChange(nameof(NinjaEconomyToolTip));
+            NotifyOfPropertyChange(nameof(CanSaveFilter));
+        }
     }
 
     internal bool? PlannerBuildSelected
@@ -934,16 +953,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         NotifyOfPropertyChange(nameof(ShowSupportCard));
     }
 
-    private async Task ApplyFilter()
-    {
-        try
-        {
-            await SaveFilter();
-        }
-        catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or System.IO.IOException)
-        {
-        }
-    }
+    private Task ApplyFilter() => SaveFilter();
 
     public void OpenAdditionalFilterEditor()
     {
@@ -961,6 +971,11 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public async Task ApplyAdditionalFilter()
     {
+        if (_player != _playerService.ActivePlayer)
+        {
+            return;
+        }
+
         AdditionalFilter = AdditionalFilterDraft;
         UpdateBuildAttributeFilter();
         await SaveFilter();

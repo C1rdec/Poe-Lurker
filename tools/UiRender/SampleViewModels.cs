@@ -30,10 +30,11 @@ public static class SampleViewModels
             {
                 IsImportedGuide = sample == "maxroll",
                 GuideSource = sample == "maxroll" ? "Maxroll" : "Mobalytics",
-                AdditionalFilterEditorOpen = true,
-                AdditionalFilterDraft = "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
+                AdditionalFilterEditorOpen = sample != "neversink-card",
+                SelectedBaseFilter = "1 - Regular",
+                AdditionalFilterDraft = sample == "advanced-empty" ? "" : "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
                 SelectedAttributeItemClass = "Body Armours",
-                HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound",
+                HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
             },
             "WaystoneView" => new WaystoneSampleViewModel(),
@@ -483,6 +484,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool HighlightValuableItems { get; set; }
     public bool HasCustomNinjaSound { get; set; }
+    public bool ShowNinjaCustomSound => HighlightValuableItems;
+    public string NinjaEconomyToolTip => "poe.ninja — highlight items worth 10 or more Divine Orbs.";
 
     public bool IncludeInventorySlots { get; set; } = true;
 
@@ -492,7 +495,8 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool HasPlannerSyncExclusions => false;
 
-    public string[] BaseFilters { get; } = ["0 - Soft", "1 - Regular", "2 - Semi-Strict", "3 - Strict", "4 - Very Strict", "5 - Uber Strict", "6 - Uber Plus Strict"];
+    public string FilterStatus => "";
+    public string[] BaseFilters => ["0 - Soft", "1 - Regular", "2 - Semi-Strict", "3 - Strict", "4 - Very Strict", "5 - Uber Strict", "6 - Uber Plus Strict"];
 
     public string SelectedBaseFilter { get; set; } = "1 - Regular";
 
@@ -502,9 +506,9 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool CanCheckFilterUpdate => true;
 
-    public string[] FilterStyles { get; } = ["Default", "Dark Mode", "Vaal"];
+    public string[] FilterStyles => ["Default", "Dark Mode", "Vaal"];
 
-    public bool HasMultipleFilterStyles => true;
+    public bool HasMultipleFilterStyles => FilterStyles.Length > 1;
 
     public string SelectedFilterStyle { get; set; } = "Default";
 

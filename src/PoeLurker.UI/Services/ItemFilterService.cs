@@ -12,6 +12,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using NLog;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Services;
@@ -22,6 +23,9 @@ using PoeLurker.Patreon.Services;
 public class ItemFilterService
 {
     public const string DefaultStyle = "Default";
+
+    private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+    private const string EconomyUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-economy-data/poe2-economy.json";
     private const string RepositoryRawUrl = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/";
     private static readonly string[] StyleFileTags = ["0-SOFT", "1-REGULAR", "2-SEMI-STRICT", "3-STRICT", "4-VERY-STRICT", "5-UBER-STRICT", "6-UBER-PLUS-STRICT"];
     private static readonly Dictionary<string, string> StyleFolders = new()
@@ -37,9 +41,14 @@ public class ItemFilterService
     private readonly CancellationToken _lifetime;
     private readonly Poe2NinjaService _poe2Ninja;
     private readonly SemaphoreSlim _saveLock = new(1, 1);
+    private readonly FilterEconomyCache _economyCache = new();
 
     private readonly PlayerService _playerService;
     private readonly SettingsService _settingsService;
+    private FilterEconomySnapshot _economy;
+    private string _defaultEconomyLeague;
+    private string _lastWrittenContent;
+    private bool _lastApplied;
     private string _pendingBaseFilter;
     private string _pendingFilterStyle;
     private string _pendingAdditionalFilter;
@@ -52,7 +61,19 @@ public class ItemFilterService
     private string[] _pendingBuildAttributeSelection;
     private Build _build;
     private FilterSelection _lastSavedFilter;
-    public Func<string, Task> ApplyInGameAsync { get; set; }
+    private Func<string, Task> _applyInGameAsync;
+    public Func<string, Task> ApplyInGameAsync
+    {
+        get => _applyInGameAsync;
+        set
+        {
+            if (_applyInGameAsync != value)
+            {
+                _lastApplied = false;
+            }
+            _applyInGameAsync = value;
+        }
+    }
     private readonly Dictionary<string, string> _baseFilterUrls = new()
     {
         ["0 - Soft"] = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/NeverSink%27s%20filter%202%20-%200-SOFT.filter",
@@ -84,13 +105,104 @@ public class ItemFilterService
         _poe2Ninja = poe2Ninja;
     }
 
+    public string EconomyStatus => !HighlightValuableItems ? "Economy disabled"
+        : _economy == null ? "Economy unavailable"
+        : $"{_economy.League} · {_economy.UpdatedAtUtc:yyyy-MM-dd HH:mm} UTC"
+            + (!_economy.IsUsable(_defaultEconomyLeague, DateTimeOffset.UtcNow) ? " (inactive)"
+                : _economy.SchemaVersion == 0 ? " (legacy high-value snapshot)" : "");
+
+    private async Task LoadEconomyAsync(bool force = false)
+    {
+        var league = _defaultEconomyLeague;
+        if (!force && !string.IsNullOrWhiteSpace(league) && _economy?.IsUsable(league, DateTimeOffset.UtcNow) == true)
+        {
+            return;
+        }
+
+        var saved = await _economyCache.ReadAsync(league, _lifetime);
+        if (saved == null)
+        {
+            return;
+        }
+
+        _defaultEconomyLeague ??= saved.League;
+        if (string.Equals(saved.League, _defaultEconomyLeague, StringComparison.OrdinalIgnoreCase))
+        {
+            _economy = saved;
+        }
+    }
+
+    private async Task UpdateEconomyAsync()
+    {
+        try
+        {
+            string challengeLeague = null;
+            if (_poe2Ninja != null)
+            {
+                try
+                {
+                    var leagues = await _poe2Ninja.GetLeaguesAsync(_lifetime);
+                    challengeLeague = leagues.FirstOrDefault()?.Id;
+                    _defaultEconomyLeague = challengeLeague ?? _defaultEconomyLeague;
+                }
+                catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or OperationCanceledException)
+                {
+                    Logger.Debug(ex, "Could not discover the default filter economy league.");
+                }
+            }
+
+            await LoadEconomyAsync();
+            var json = await _files.GetBaseAsync(EconomyUrl, _lifetime);
+            var snapshot = FilterEconomySnapshot.Parse(json);
+            if (!FilterEconomyCache.CanReplace(_economy, snapshot))
+            {
+                return;
+            }
+
+            try
+            {
+                if (!await _economyCache.SaveAsync(json, snapshot, _lifetime))
+                {
+                    await LoadEconomyAsync(force: true);
+                    return;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Logger.Warn(ex, "Could not cache the filter economy. Using the downloaded snapshot in memory.");
+            }
+
+            if (string.IsNullOrWhiteSpace(challengeLeague))
+            {
+                _defaultEconomyLeague = snapshot.League;
+            }
+
+            var league = _defaultEconomyLeague;
+            if (_economy != null && _economy.League == snapshot.League
+                && _economy.UpdatedAtUtc == snapshot.UpdatedAtUtc && _economy.SchemaVersion == snapshot.SchemaVersion)
+            {
+                return;
+            }
+
+            if (_economy == null || !_economy.IsUsable(league, DateTimeOffset.UtcNow)
+                || string.Equals(snapshot.League, league, StringComparison.OrdinalIgnoreCase))
+            {
+                _economy = snapshot;
+            }
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or OperationCanceledException)
+        {
+            Logger.Debug(ex, "Could not update the filter economy. The previous snapshot remains available.");
+        }
+    }
+
     public string SelectedFilterStyle
     {
         get
         {
             var player = _playerService.ActivePlayer;
             var style = player == null ? _pendingFilterStyle : player.SelectedFilterStyle;
-            return string.IsNullOrWhiteSpace(style) ? DefaultStyle : style;
+            return style != null && StyleFolders.ContainsKey(style) ? style : DefaultStyle;
         }
 
         set
@@ -131,17 +243,8 @@ public class ItemFilterService
         get
         {
             var player = _playerService.ActivePlayer;
-            if (player == null || string.IsNullOrWhiteSpace(player.SelectedBaseFilter))
-            {
-                if (player == null && !string.IsNullOrWhiteSpace(_pendingBaseFilter))
-                {
-                    return _pendingBaseFilter;
-                }
-
-                return BaseFilters[1];
-            }
-
-            return player.SelectedBaseFilter;
+            var selectedFilter = player == null ? _pendingBaseFilter : player.SelectedBaseFilter;
+            return BaseFilters.Contains(selectedFilter) ? selectedFilter : BaseFilters[1];
         }
 
         set
@@ -329,11 +432,23 @@ public class ItemFilterService
             var weaponClass = _build == null ? StandaloneWeaponClass : _build.SelectedWeaponClass;
             var weaponRule = HighlightWeapon ? ItemBaseTypes.GetWeaponRule(weaponClass) : null;
             var attributeRule = BuildAttributeRule;
+            if (weaponRule != null)
+            {
+                weaponRule = "# Build - weapon progression\n" + weaponRule;
+            }
+
+            if (attributeRule != null)
+            {
+                attributeRule = "# Build - related armour\n" + attributeRule;
+            }
+
             return attributeRule == null ? weaponRule : FilterText.Compose(weaponRule, attributeRule);
         }
     }
 
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
+        && _files.Exists
+        && (ApplyInGameAsync == null || _lastApplied)
         && Volatile.Read(ref _lastSavedFilter) == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
 
     internal void SetBuild(Build build)
@@ -356,6 +471,7 @@ public class ItemFilterService
         }
 
         _settingsService.ItemFilterEnabled = isEnabled;
+        _lastApplied = false;
         _settingsService.Save(raiseEvent: false);
     }
 
@@ -453,70 +569,145 @@ public class ItemFilterService
 
     public async Task<bool> SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null, Func<bool> canApplyInGame = null)
     {
-        var player = _playerService.ActivePlayer;
-        if (player == null)
-        {
-            _pendingBaseFilter = baseFilter;
-            _pendingAdditionalFilter = additionalFilter;
-        }
-        else
-        {
-            player.SelectedBaseFilter = baseFilter;
-            player.AdditionalFilter = additionalFilter;
-            _playerService.Save();
-        }
-
-        var selection = GetFilterSelection(baseFilter, additionalFilter, style ?? SelectedFilterStyle);
-        if (string.IsNullOrWhiteSpace(selection.BaseFilterUrl))
+        if (!BaseFilters.Contains(baseFilter))
         {
             return false;
         }
 
-        await _saveLock.WaitAsync(_lifetime);
+        var player = _playerService.ActivePlayer;
+        var selectedStyle = style ?? SelectedFilterStyle;
+        if (!GetAvailableStyles(baseFilter).Contains(selectedStyle))
+        {
+            return false;
+        }
+
+        if (player == null)
+        {
+            _pendingBaseFilter = baseFilter;
+            _pendingFilterStyle = selectedStyle;
+            _pendingAdditionalFilter = additionalFilter;
+        }
+        else if (player.SelectedBaseFilter != baseFilter || player.SelectedFilterStyle != selectedStyle
+            || player.AdditionalFilter != additionalFilter)
+        {
+            player.SelectedBaseFilter = baseFilter;
+            player.SelectedFilterStyle = selectedStyle;
+            player.AdditionalFilter = additionalFilter;
+            _playerService.Save();
+        }
+
+        return await SaveSelectedFilterAsync(applyInGame, canApplyInGame);
+    }
+
+    private async Task<bool> SaveSelectedFilterAsync(bool applyInGame, Func<bool> canApplyInGame)
+    {
+        var player = _playerService.ActivePlayer;
+        var build = _build;
+        var selection = GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+        bool Current() => !_lifetime.IsCancellationRequested && player == _playerService.ActivePlayer && build == _build
+            && selection == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+
         try
         {
+            await _saveLock.WaitAsync(_lifetime);
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+
+        try
+        {
+            if (!Current())
+            {
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(selection.BaseFilterUrl))
+            {
+                return false;
+            }
+
             var downloadedBaseFilter = await GetBaseFilterContentAsync(selection.BaseFilterUrl);
-            if (string.IsNullOrWhiteSpace(downloadedBaseFilter) || player != _playerService.ActivePlayer)
+            if (string.IsNullOrWhiteSpace(downloadedBaseFilter) || !Current())
             {
                 return false;
             }
 
             var valuableRules = string.Empty;
-            if (selection.HighlightValuableItems && _poe2Ninja != null)
+            if (selection.HighlightValuableItems)
             {
-                var items = await _poe2Ninja.GetValuableItemsAsync(_lifetime);
-                var validBaseTypes = ItemBaseTypes.All.Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
-                valuableRules = FilterText.GetValuableItemRules(items.Where(item => validBaseTypes.Contains(item.BaseType)), selection.CustomSoundPath);
+                await UpdateEconomyAsync();
+                var economy = _economy;
+                if (economy?.IsUsable(_defaultEconomyLeague, DateTimeOffset.UtcNow) == true)
+                {
+                    var validBaseTypes = ItemBaseTypes.All.Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
+                    valuableRules = FilterText.GetValuableItemRules(economy.Items.Where(item => item != null
+                        && economy.CoveredCategories.Contains(item.Category) && validBaseTypes.Contains(item.BaseType)),
+                        economy.SchemaVersion == 2, selection.CustomSoundPath);
+                }
             }
 
-            if (player != _playerService.ActivePlayer || selection.HighlightValuableItems != HighlightValuableItems
-                || selection.CustomSoundPath != GetCustomNinjaSoundPath())
+            if (!string.IsNullOrWhiteSpace(valuableRules))
             {
-                return false;
+                valuableRules = "# Exceptional - 10+ Divine Orbs\n" + valuableRules;
             }
 
             var rules = FilterText.Compose(selection.AdditionalRules, FilterText.Compose(valuableRules, selection.BuildRules));
-            Volatile.Write(ref _lastSavedFilter, null);
-            await _files.WriteAsync(rules, downloadedBaseFilter, _lifetime);
+            var content = FilterText.Compose(rules, downloadedBaseFilter);
 
-            if (player != _playerService.ActivePlayer)
+            if (!Current())
             {
                 return false;
             }
 
-            var apply = ApplyInGameAsync;
-            if (canApplyInGame != null && (apply == null || !canApplyInGame() || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle)))
+            var matchesPrevious = _lastWrittenContent != null && await _files.MatchesContentAsync(_lastWrittenContent, _lifetime);
+            if (!Current())
             {
                 return false;
             }
 
-            if (applyInGame && apply != null && !_lifetime.IsCancellationRequested)
+            if (!matchesPrevious || content != _lastWrittenContent)
             {
-                await apply(ItemFilterFiles.FilterName);
+                await _files.WriteAsync(null, content, _lifetime, Current);
+                _lastWrittenContent = content;
+                _lastApplied = false;
+            }
+
+            if (!Current())
+            {
+                return false;
             }
 
             Volatile.Write(ref _lastSavedFilter, selection);
+            var apply = ApplyInGameAsync;
+            if ((applyInGame && !ItemFilterEnabled) || (canApplyInGame != null && (apply == null || !canApplyInGame())))
+            {
+                return false;
+            }
+
+            if (applyInGame && apply != null)
+            {
+                _lastApplied = false;
+                await apply(ItemFilterFiles.FilterName);
+                if (!Current() || apply != ApplyInGameAsync)
+                {
+                    return false;
+                }
+
+                _lastApplied = true;
+            }
+
             return true;
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn(ex, "Could not save or apply the item filter.");
+            return false;
         }
         finally
         {
@@ -525,10 +716,8 @@ public class ItemFilterService
     }
 
     private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
-    {
-        return new FilterSelection(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
+        => new(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
             BuildFilterRule, HighlightValuableItems, GetCustomNinjaSoundPath());
-    }
 
     private string GetCustomNinjaSoundPath() => HighlightValuableItems && HasCustomNinjaSound
         ? AssetService.GetFilePath(SoundService.NinjaFilterSoundFileName)
@@ -574,14 +763,17 @@ public class ItemFilterService
         {
             await GetBaseFilterContentAsync(url);
         }
-        catch (HttpRequestException)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
         {
+            Logger.Debug(ex, "Could not refresh the NeverSink filter version.");
         }
     }
 
     public async Task<bool> RefreshFilterAsync(bool applyInGame, bool onlyIfNewer = true, Func<bool> canApplyInGame = null)
     {
-        var url = SelectedBaseFilterUrl;
+        var player = _playerService.ActivePlayer;
+        var selection = GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+        var url = selection.BaseFilterUrl;
         if (string.IsNullOrWhiteSpace(url))
         {
             return false;
@@ -590,26 +782,34 @@ public class ItemFilterService
         try
         {
             _files.Invalidate(url);
+            if (selection.HighlightValuableItems)
+            {
+                _files.Invalidate(EconomyUrl);
+            }
 
             if (!onlyIfNewer)
             {
-                return await SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, SelectedFilterStyle, canApplyInGame);
+                return await SaveSelectedFilterAsync(applyInGame, canApplyInGame);
             }
 
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
-            if (!HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion))
+            if (player != _playerService.ActivePlayer
+                || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle)
+                || (!HighlightValuableItems && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion)))
             {
                 return false;
             }
 
-            return await SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, SelectedFilterStyle, canApplyInGame);
+            return await SaveSelectedFilterAsync(applyInGame, canApplyInGame);
         }
-        catch (Exception ex) when (ex is HttpRequestException or IOException)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException)
         {
+            Logger.Debug(ex, "Could not refresh the NeverSink filter.");
             return false;
         }
     }
 
-    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules, bool HighlightValuableItems, string CustomSoundPath);
+    private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules,
+        bool HighlightValuableItems, string CustomSoundPath);
 }

@@ -118,9 +118,16 @@ public class ServiceTests
             var original = await files.GetBaseAsync("https://example.test/base.filter", TestContext.Current.CancellationToken);
             await files.WriteAsync("Show", original, TestContext.Current.CancellationToken);
             await files.WriteAsync(null, original, TestContext.Current.CancellationToken);
+            await Assert.ThrowsAsync<OperationCanceledException>(() => files.WriteAsync(null, "Hide",
+                TestContext.Current.CancellationToken, canCommit: () => false));
             var path = Assert.Single(directory.GetFiles());
             Assert.Equal("Poe-Lurker.filter", path.Name);
             Assert.Equal(original, await File.ReadAllTextAsync(path.FullName, TestContext.Current.CancellationToken));
+            Assert.True(files.Exists);
+            Assert.True(await files.MatchesContentAsync(original, TestContext.Current.CancellationToken));
+            File.Delete(path.FullName);
+            Assert.False(files.Exists);
+            Assert.False(await files.MatchesContentAsync(original, TestContext.Current.CancellationToken));
         }
         finally
         {

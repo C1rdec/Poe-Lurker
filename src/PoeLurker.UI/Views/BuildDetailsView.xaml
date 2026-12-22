@@ -17,6 +17,36 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <ControlTemplate x:Key="FilterSelectorTemplate" TargetType="{x:Type ComboBox}">
+                <Grid>
+                    <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource BuildOverlay.ComboToggle}">
+                        <Grid>
+                            <TextBlock HorizontalAlignment="Left"
+                                       VerticalAlignment="Center"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                       Text="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=ComboBox}}" />
+                            <Path HorizontalAlignment="Right"
+                                  VerticalAlignment="Center"
+                                  Style="{StaticResource BuildOverlay.Caret}" />
+                        </Grid>
+                    </ToggleButton>
+                    <Popup AllowsTransparency="True"
+                           IsOpen="{TemplateBinding IsDropDownOpen}"
+                           Placement="Bottom"
+                           StaysOpen="False">
+                        <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                Background="{StaticResource BuildOverlay.Brushes.Popup}"
+                                BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorderHover}"
+                                BorderThickness="1,0,1,1"
+                                CornerRadius="0,0,4,4">
+                            <ScrollViewer MaxHeight="300" Margin="6">
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </ControlTemplate>
             <Style x:Key="ToggleLabel" TargetType="TextBlock">
                 <Setter Property="Margin" Value="0,0,18,0" />
                 <Setter Property="VerticalAlignment" Value="Center" />
@@ -457,43 +487,11 @@
                             </Grid.ColumnDefinitions>
 
                             <ComboBox Grid.Column="0"
-                                      FontSize="18"
+                                      FontSize="19"
+                                      Template="{StaticResource FilterSelectorTemplate}"
                                       ItemContainerStyle="{StaticResource BuildOverlay.ComboItem}"
                                       ItemsSource="{Binding BaseFilters}"
-                                      SelectedItem="{Binding SelectedBaseFilter, Mode=TwoWay}">
-                                <ComboBox.Template>
-                                    <ControlTemplate TargetType="{x:Type ComboBox}">
-                                        <Grid>
-                                            <ToggleButton IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource BuildOverlay.ComboToggle}">
-                                                <Grid>
-                                                    <TextBlock HorizontalAlignment="Left"
-                                                               VerticalAlignment="Center"
-                                                               FontSize="19"
-                                                               Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
-                                                               Text="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=ComboBox}}" />
-                                                    <Path HorizontalAlignment="Right"
-                                                          VerticalAlignment="Center"
-                                                          Style="{StaticResource BuildOverlay.Caret}" />
-                                                </Grid>
-                                            </ToggleButton>
-                                            <Popup AllowsTransparency="True"
-                                                   IsOpen="{TemplateBinding IsDropDownOpen}"
-                                                   Placement="Bottom"
-                                                   StaysOpen="False">
-                                                <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ComboBox}}"
-                                                        Background="{StaticResource BuildOverlay.Brushes.Popup}"
-                                                        BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorderHover}"
-                                                        BorderThickness="1,0,1,1"
-                                                        CornerRadius="0,0,4,4">
-                                                    <ScrollViewer MaxHeight="300" Margin="6">
-                                                        <ItemsPresenter />
-                                                    </ScrollViewer>
-                                                </Border>
-                                            </Popup>
-                                        </Grid>
-                                    </ControlTemplate>
-                                </ComboBox.Template>
-                            </ComboBox>
+                                      SelectedItem="{Binding SelectedBaseFilter, Mode=TwoWay}" />
 
                             <ComboBox Grid.Column="1"
                                       Width="38"
@@ -548,6 +546,20 @@
 
                     <StackPanel Grid.Row="1"
                                 Margin="0,6,0,0">
+                        <TextBlock Margin="0,0,0,4" Text="{Binding FilterStatus}" TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding FilterStatus}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding FilterStatus}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         <Button x:Name="OpenAdditionalFilterEditor"
                                 Margin="0,0,0,5"
                                 Padding="6,2"
@@ -828,7 +840,7 @@
                                 <ToggleButton.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
                                         <TextBlock MaxWidth="240" TextWrapping="Wrap"
-                                                   Text="poe.ninja — highlight items worth 10 or more Divine Orbs." />
+                                                   Text="{Binding NinjaEconomyToolTip}" />
                                     </ToolTip>
                                 </ToggleButton.ToolTip>
                                 <Image Width="20"
@@ -857,11 +869,12 @@
                                           Margin="6,0,2,0"
                                           IsChecked="{Binding HasCustomNinjaSound, Mode=OneWay}"
                                           Style="{StaticResource BuildOverlay.CustomSoundToggle}"
-                                          Visibility="{Binding HighlightValuableItems, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                          Visibility="{Binding ShowNinjaCustomSound, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         </StackPanel>
                     </Grid>
 
                     <StackPanel Grid.Row="1" Margin="2,0,0,8">
+                        <TextBlock Text="{Binding FilterStatus}" TextWrapping="Wrap" />
                         <Grid Margin="0,0,0,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />

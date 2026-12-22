@@ -97,6 +97,8 @@ def assign_item_tiers(items, quote):
 def collect_category(league, category, exchange, previous):
     path = "exchange/current/overview" if exchange else "stash/current/item/overview"
     previous_etag = previous.get("etags", {}).get(category)
+    if category not in previous.get("coveredCategories", []):
+        previous_etag = None
     if category == "Currency" and not all(field in previous for field in DIVINE_QUOTE_FIELDS):
         previous_etag = None
 
@@ -109,6 +111,8 @@ def collect_category(league, category, exchange, previous):
     if data["core"]["primary"] != "divine":
         raise ValueError(f"Unexpected primary currency for {category}")
 
+    if not isinstance(data.get("lines"), list):
+        raise ValueError(f"Missing or malformed category {category}")
     metadata = {item["id"]: item for item in data.get("items", [])}
     items = []
     for line in data["lines"]:
@@ -124,6 +128,8 @@ def collect_category(league, category, exchange, previous):
             "detailsId": details["detailsId"],
             "divineValue": price,
         }
+        if exchange and line.get("listingCount") is not None:
+            item["listingCount"] = line["listingCount"]
         if not exchange:
             item.update({
                 "variant": line.get("variant"),

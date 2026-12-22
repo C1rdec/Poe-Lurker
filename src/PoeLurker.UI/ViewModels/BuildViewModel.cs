@@ -85,13 +85,13 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="mouseLurker">The mouse lurker.</param>
     /// <param name="pathOfBuildingService">The path of building service.</param>
     public BuildViewModel(
-        DockingHelper dockingHelper, 
-        ProcessService processLurker, 
-        SettingsService settingsService, 
-        BuildService buildService, 
-        PlayerService playerService, 
-        SettingsViewModel settingsViewModel, 
-        MouseLurker mouseLurker, 
+        DockingHelper dockingHelper,
+        ProcessService processLurker,
+        SettingsService settingsService,
+        BuildService buildService,
+        PlayerService playerService,
+        SettingsViewModel settingsViewModel,
+        MouseLurker mouseLurker,
         PathOfBuildingService pathOfBuildingService,
         ItemFilterService itemFilterService,
         SoundService soundService,

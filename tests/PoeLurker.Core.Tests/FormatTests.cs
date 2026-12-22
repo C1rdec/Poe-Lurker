@@ -1,7 +1,6 @@
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
-using PoeLurker.Patreon.Models.Ninja;
 using System.Text.Json;
 using Xunit;
 
@@ -31,11 +30,11 @@ public class FormatTests
     public void HighlightsValuableItemsWithoutHighlightingOrdinaryUniqueBases()
     {
         var rules = FilterText.GetValuableItemRules([
-            new() { BaseType = "Heavy Belt", Category = "UniqueAccessories" },
-            new() { BaseType = "Heavy Belt", Category = "UniqueAccessories" },
-            new() { BaseType = "Mirror of Kalandra", Category = "Currency" },
-            new() { BaseType = "Omen of Light", Category = "Ritual" },
-        ]);
+            new("UniqueAccessories", "Heavy Belt", "Heavy Belt", 12, 50),
+            new("UniqueAccessories", "Heavy Belt", "Heavy Belt", 12, 50),
+            new("Currency", "Mirror of Kalandra", "Mirror of Kalandra", 12, 50),
+            new("Ritual", "Omen of Light", "Omen of Light", 12, 50),
+        ], completePrices: true);
 
         var blocks = rules.Split("\n\n");
         Assert.Equal(2, blocks.Length);
@@ -44,12 +43,39 @@ public class FormatTests
         Assert.Contains("BaseType == \"Heavy Belt\"\n    Rarity == Unique", blocks[1]);
         Assert.All(blocks, block =>
         {
-            Assert.Contains("SetBackgroundColor 30 0 65 255", block);
-            Assert.Contains("PlayAlertSound 15 300", block);
-            Assert.Contains("PlayEffect Purple", block);
-            Assert.Contains("MinimapIcon 0 Purple Star", block);
+            Assert.Contains(FilterText.ExceptionalPresentation, block);
         });
-        Assert.Equal(string.Empty, FilterText.GetValuableItemRules([]));
+        Assert.Equal(string.Empty, FilterText.GetValuableItemRules([], completePrices: true));
+    }
+
+    [Fact]
+    public void NeverSinkExceptionalRulesExcludeMixedValueUniqueDiamonds()
+    {
+        FilterEconomyItem[] items =
+        [
+            new("UniqueJewels", "Pale Sovereign's Demand", "Diamond", 17, 10000),
+            new("UniqueJewels", "Heart of the Well", "Diamond", 0.55, 10000),
+            new("UniqueJewels", "Expensive Unique", "Ruby", 12, 50),
+            new("Currency", "Mirror of Kalandra", "Mirror of Kalandra", 30, 50),
+        ];
+        var rules = FilterText.GetValuableItemRules(items, completePrices: true);
+        Assert.DoesNotContain("BaseType == \"Diamond\"", rules);
+        Assert.Contains("BaseType == \"Ruby\"\n    Rarity == Unique", rules);
+        Assert.Contains("BaseType == \"Mirror of Kalandra\"", rules);
+        Assert.DoesNotContain("Ruby", FilterText.GetValuableItemRules(items, completePrices: false));
+    }
+
+    [Fact]
+    public void NeverSinkExceptionalTabletUsesItsQuotedRarity()
+    {
+        var rules = FilterText.GetValuableItemRules([
+            new("PrecursorTablets", "Overseer Tablet", "Overseer Tablet", 12, 50, "Normal"),
+            new("PrecursorTablets", "Unknown Tablet", "Unknown Tablet", 12, 50),
+        ], completePrices: true);
+
+        Assert.Contains("BaseType == \"Overseer Tablet\"\n    Rarity == Normal", rules);
+        Assert.DoesNotContain("Unknown Tablet", rules);
+        Assert.DoesNotContain("Rarity == Magic", rules);
     }
 
     [Fact]
@@ -57,15 +83,38 @@ public class FormatTests
     {
         const string soundPath = @"C:\Users\Player\AppData\Roaming\PoeLurker\NinjaFilter.mp3";
         var rules = FilterText.GetValuableItemRules([
-            new() { BaseType = "Heavy Belt", Category = "UniqueAccessories" },
-            new() { BaseType = "Mirror of Kalandra", Category = "Currency" },
-        ], soundPath);
+            new("UniqueAccessories", "Heavy Belt", "Heavy Belt", 12, 50),
+            new("Currency", "Mirror of Kalandra", "Mirror of Kalandra", 12, 50),
+        ], completePrices: true, soundPath);
 
         Assert.All(rules.Split("\n\n"), block =>
         {
-            Assert.Contains("PlayAlertSound 15 300", block);
+            Assert.Contains("PlayAlertSound 6 300", block);
             Assert.Contains($"CustomAlertSoundOptional \"{soundPath}\" 300", block);
         });
+    }
+
+    [Fact]
+    public void NeverSinkCompositionRetainsWeaponProgressionAndEconomyOverrides()
+    {
+        (string Name, int? RequiredLevel)[] weapons =
+        [
+            ("Crude Bow", 1),
+            ("Shortbow", 10),
+            ("Expert Bow", 65),
+        ];
+        const string baseFilter = "# VERSION: 1.0.1a\nHide";
+        const string customRule = "Show\n    BaseType == \"Scroll of Wisdom\"";
+        var weaponRules = FilterText.GetWeaponRule(weapons);
+        var economyRules = FilterText.GetValuableItemRules(
+            [new("Currency", "Mirror of Kalandra", "Mirror of Kalandra", 30, 50)], completePrices: true);
+        var result = FilterText.Compose(customRule, FilterText.Compose(economyRules, FilterText.Compose(weaponRules, baseFilter)));
+
+        Assert.StartsWith(customRule + "\n\n" + economyRules, result);
+        Assert.Contains("Hide\n    BaseType == \"Crude Bow\"\n    Rarity < Unique\n    AreaLevel >= 12", result);
+        Assert.Contains("AreaLevel < 67\n    BaseType == \"Crude Bow\" \"Shortbow\"", result);
+        Assert.Contains("BaseType == \"Expert Bow\"\n    SetFontSize 45\n    SetBorderColor 255 105 247 255\n    Continue", result);
+        Assert.EndsWith(baseFilter, result);
     }
 
     [Fact]
