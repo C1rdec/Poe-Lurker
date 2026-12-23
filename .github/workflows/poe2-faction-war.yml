@@ -1,0 +1,61 @@
+name: Update PoE 2 faction war
+
+on:
+  schedule:
+    - cron: '4-59/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: poe2-faction-war
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DATA_BRANCH: poe2-faction-war-data
+      DATA_FILE: poe2-faction-war.json
+      API_URL: https://web.poecdn.com/api/endgame-castles/Conquerors%20of%20Wraeclast
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Fetch castle snapshot
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            --user-agent 'Poe Lurker (https://github.com/C1rdec/Poe-Lurker)' \
+            --header 'Accept: application/json' \
+            --output "$RUNNER_TEMP/castles.json" "$API_URL"
+
+          jq -e -cS '
+            select(type == "object"
+              and (.data | type == "array" and length > 0)
+              and all(.data[]; type == "object" and (.index | type == "number"))
+              and (.meta.last_update | type == "string" and length > 0))
+          ' "$RUNNER_TEMP/castles.json" > "$RUNNER_TEMP/$DATA_FILE"
+
+      - name: Publish snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          if git ls-remote --exit-code --heads origin "refs/heads/$DATA_BRANCH"; then
+            git fetch --depth=1 origin "$DATA_BRANCH"
+            git switch --create "$DATA_BRANCH" FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git switch --orphan "$DATA_BRANCH"
+          fi
+
+          cp "$RUNNER_TEMP/$DATA_FILE" "$DATA_FILE"
+          git add -- "$DATA_FILE"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git commit -m 'Update PoE 2 faction war snapshot'
+          git push origin "HEAD:refs/heads/$DATA_BRANCH"
