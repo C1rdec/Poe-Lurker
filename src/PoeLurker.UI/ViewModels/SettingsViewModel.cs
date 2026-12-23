@@ -271,6 +271,16 @@ public class SettingsViewModel : Screen
         }
     }
 
+    public bool FactionWarEnabled
+    {
+        get => _settingService.FactionWarEnabled;
+        set
+        {
+            _settingService.FactionWarEnabled = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
     /// <summary>
     /// Gets or sets the color of the lifebar.
     /// </summary>

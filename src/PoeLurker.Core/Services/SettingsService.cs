@@ -582,6 +582,12 @@ public class SettingsService
         set => _settings.DivineRatioEnabled = value;
     }
 
+    public bool FactionWarEnabled
+    {
+        get => _settings.FactionWarEnabled;
+        set => _settings.FactionWarEnabled = value;
+    }
+
     /// <summary>
     /// Gets or sets the life foreground.
     /// </summary>

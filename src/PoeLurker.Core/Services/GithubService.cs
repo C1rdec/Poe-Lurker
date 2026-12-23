@@ -23,6 +23,7 @@ public class GithubService : HttpServiceBase
 {
     private const string DataUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/main/assets/Data/";
     private const string DivineRatesUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-economy-data/poe2-divine-rates.json";
+    private const string FactionWarUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-faction-war-data/poe2-faction-war.json";
     private static readonly TimeSpan DivineRatesRefreshInterval = TimeSpan.FromMinutes(5);
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -109,6 +110,28 @@ public class GithubService : HttpServiceBase
     }
 
     private sealed record DivineRatesSnapshot(string CurrencyTypeName, double? ChaosEquivalent, SparkLine ReceiveSparkLine);
+
+    /// <summary>Gets the castle ownership counts from the published PoE 2 faction war snapshot.</summary>
+    public async Task<FactionWarStandings> GetPoe2FactionWarStandingsAsync(CancellationToken token = default)
+    {
+        var json = await GetText(FactionWarUrl, token).ConfigureAwait(false);
+        var snapshot = JsonSerializer.Deserialize<FactionWarSnapshot>(json, Options);
+        if (snapshot?.Data is not { Length: > 0 } castles)
+        {
+            return null;
+        }
+
+        var standings = new FactionWarStandings(
+            castles.Count(castle => castle?.Faction == "Ezomyte"),
+            castles.Count(castle => castle?.Faction == "Maraketh"),
+            castles.Count(castle => castle?.Faction == "Karui"));
+
+        return standings.Total == castles.Length ? standings : null;
+    }
+
+    private sealed record FactionWarSnapshot(FactionWarCastle[] Data);
+
+    private sealed record FactionWarCastle(string Faction);
 
     public IEnumerable<WikiItem> Search(string value)
         => string.IsNullOrEmpty(value)

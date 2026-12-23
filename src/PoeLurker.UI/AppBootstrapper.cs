@@ -106,6 +106,7 @@ public class AppBootstrapper : BootstrapperBase
         _container.PerRequest<BuildViewModel, BuildViewModel>();
         _container.PerRequest<OutgoingbarViewModel, OutgoingbarViewModel>();
         _container.PerRequest<LifeBulbViewModel, LifeBulbViewModel>();
+        _container.PerRequest<FactionWarViewModel, FactionWarViewModel>();
         _container.PerRequest<ManaBulbViewModel, ManaBulbViewModel>();
         _container.PerRequest<HideoutViewModel, HideoutViewModel>();
         _container.PerRequest<HelpViewModel, HelpViewModel>();

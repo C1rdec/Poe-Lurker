@@ -105,6 +105,34 @@ public class ServiceTests
     }
 
     [Fact]
+    public async Task Poe2FactionWarCountsCastleOwnersFromPublishedSnapshot()
+    {
+        using var client = new HttpClient(new StubHandler(request =>
+        {
+            Assert.Equal("https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-faction-war-data/poe2-faction-war.json", request.RequestUri!.AbsoluteUri);
+            return new(HttpStatusCode.OK)
+            {
+                Content = new StringContent("""
+                    {"data":[{"index":0,"faction":"Ezomyte"},{"index":1,"faction":"Maraketh"},
+                             {"index":2,"faction":"Maraketh"},{"index":3,"faction":"Karui"}],
+                     "meta":{"last_update":"2026-12-23T05:56:15Z"}}
+                    """),
+            };
+        }));
+        var service = new GithubService(client);
+        Assert.Equal(new FactionWarStandings(1, 2, 1), await service.GetPoe2FactionWarStandingsAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Theory]
+    [InlineData("{\"data\":[]}")]
+    [InlineData("{\"data\":[{\"index\":0}]}")]
+    public async Task Poe2FactionWarIgnoresUnavailableSnapshots(string json)
+    {
+        using var client = new HttpClient(new StubHandler(_ => new(HttpStatusCode.OK) { Content = new StringContent(json) }));
+        Assert.Null(await new GithubService(client).GetPoe2FactionWarStandingsAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public async Task FilterFileReplacesPreviousOutputAndPreservesDownloadedText()
     {
         var directory = Directory.CreateTempSubdirectory("PoeLurkerTests-");
@@ -153,6 +181,7 @@ public class ServiceTests
         Assert.Equal(0.25, service.AlertVolume);
         Assert.True(service.IncomingTradeEnabled);
         Assert.True(service.DivineRatioEnabled);
+        Assert.True(service.FactionWarEnabled);
         service.Save();
         service.Save(raiseEvent: false);
         Assert.Equal(new[] { "persist", "notify", "persist" }, calls);

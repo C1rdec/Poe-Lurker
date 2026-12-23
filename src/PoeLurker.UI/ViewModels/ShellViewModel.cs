@@ -483,6 +483,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
                 var lifeBulbOverlay = _container.GetInstance<LifeBulbViewModel>();
                 lifeBulbOverlay.AttachSession(_session);
                 ShowViewModel(lifeBulbOverlay);
+
+                var factionWarOverlay = _container.GetInstance<FactionWarViewModel>();
+                factionWarOverlay.AttachSession(_session, _manaBulbOverlay);
+                ShowViewModel(factionWarOverlay);
             }
 
             ShowViewModel(_manaBulbOverlay);

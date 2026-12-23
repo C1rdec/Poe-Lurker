@@ -25,6 +25,7 @@ public static class SampleViewModels
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
             "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
+            "FactionWarView" => new FactionWarSampleViewModel(),
             "ManaBulbView" => new ManaBulbSampleViewModel(),
             "BuildDetailsView" => new BuildDetailsSampleViewModel
             {
@@ -142,6 +143,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public HotkeySampleViewModel KingsmarchHotkey { get; set; } = new("Kingsmarch", Modifiers.None, KeyCode.None);
 
     public bool DivineRatioEnabled { get; set; } = true;
+    public bool FactionWarEnabled { get; set; } = true;
 
     public Color LifebarColor { get; set; } = Color.FromRgb(0xC1, 0x1B, 0x17);
 
@@ -396,6 +398,15 @@ public sealed class ManaBulbSampleViewModel : PropertyChangedBase
     public bool HasAction => false;
     public bool DebugEnabled => false;
     public object ActionView { get; set; }
+}
+
+public sealed class FactionWarSampleViewModel : PropertyChangedBase
+{
+    public FactionWarStandings Standings { get; } = new(31, 45, 23);
+
+    public System.Windows.GridLength EzomyteWidth => new(Standings.Ezomyte, System.Windows.GridUnitType.Star);
+    public System.Windows.GridLength MarakethWidth => new(Standings.Maraketh, System.Windows.GridUnitType.Star);
+    public System.Windows.GridLength KaruiWidth => new(Standings.Karui, System.Windows.GridUnitType.Star);
 }
 
 /// <summary>

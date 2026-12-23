@@ -14,6 +14,7 @@ internal sealed class GameSession : IDisposable
 {
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly TimeSpan FilterRefreshInterval = TimeSpan.FromHours(1);
+    private static readonly TimeSpan FactionWarRefreshInterval = TimeSpan.FromMinutes(5);
     private readonly SimpleContainer _container;
     private readonly int _processId;
     private readonly SettingsService _settingsService;
@@ -22,6 +23,8 @@ internal sealed class GameSession : IDisposable
     private readonly Poe2NinjaService _poe2Ninja;
     private readonly GithubService _githubService;
     private Task _divineCurrencyLoad = Task.CompletedTask;
+    private Task _factionWarLoad = Task.CompletedTask;
+    private DateTimeOffset _lastFactionWarRefresh = DateTimeOffset.MinValue;
     private DateTimeOffset _lastAutomaticFilterApply = DateTimeOffset.MinValue;
     private bool _refreshingItemFilter;
     private bool _awaitingAreaLoad;
@@ -77,10 +80,13 @@ internal sealed class GameSession : IDisposable
     /// <summary>Gets the latest PoE 2 Divine Orb quote cached for this session.</summary>
     public CurrencyLine DivineCurrencyLine => _divineCurrencyLine;
 
+    public FactionWarStandings FactionWarStandings { get; private set; }
+
     public bool IsInHideoutOrTown => _inHideout || _inTown;
 
     public event EventHandler HideoutOrTownChanged;
     public event EventHandler DivineCurrencyLineChanged;
+    public event EventHandler FactionWarStandingsChanged;
 
     public DockingHelper Docking { get; private set; }
     public KeyboardLurker Keyboard { get; private set; }
@@ -115,6 +121,7 @@ internal sealed class GameSession : IDisposable
         }
 
         _disposed = true;
+        FactionWarStandings = null;
         _divineCurrencyLine = null;
         if (IsInHideoutOrTown)
         {
@@ -177,6 +184,36 @@ internal sealed class GameSession : IDisposable
         }
     }
 
+    private void RefreshFactionWarStandings()
+    {
+        if (!_disposed && _settingsService.FactionWarEnabled && IsInHideoutOrTown && _githubService != null && _factionWarLoad.IsCompleted
+            && DateTimeOffset.UtcNow - _lastFactionWarRefresh >= FactionWarRefreshInterval)
+        {
+            _lastFactionWarRefresh = DateTimeOffset.UtcNow;
+            _factionWarLoad = LoadFactionWarStandingsAsync(_lifetime.Token);
+        }
+    }
+
+    private async Task LoadFactionWarStandingsAsync(CancellationToken token)
+    {
+        try
+        {
+            var standings = await _githubService.GetPoe2FactionWarStandingsAsync(token);
+            if (!_disposed && standings != null)
+            {
+                FactionWarStandings = standings;
+                FactionWarStandingsChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn(ex, "Could not load the PoE 2 faction war standings.");
+        }
+    }
+
     private void OnGeneratingLevel(object sender, GeneratingLevelEvent e)
     {
         Execute.BeginOnUIThread(() => UpdateLocation(e.Area));
@@ -220,6 +257,11 @@ internal sealed class GameSession : IDisposable
         _inTown = area?.EndsWith("_town", StringComparison.Ordinal) == true;
         _areaLoaded = false;
         _awaitingAreaLoad = IsInHideoutOrTown;
+
+        if (IsInHideoutOrTown)
+        {
+            RefreshFactionWarStandings();
+        }
 
         if (IsInHideoutOrTown == wasInHideoutOrTown)
         {

@@ -391,6 +391,7 @@
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
+                                    <RowDefinition Height="42" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="160" />
@@ -436,6 +437,12 @@
                                            Grid.Column="2"
                                            Style="{StaticResource BuildOverlay.Value}"
                                            Text="{Binding TradebarScaling, StringFormat={}{0:0.0}x}" />
+                                <Rectangle Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+                                <TextBlock Grid.Row="3" Style="{StaticResource BuildOverlay.RowLabel}" Text="Faction War (PoE 2)" />
+                                <Controls:ToggleSwitch Grid.Row="3" Grid.Column="1"
+                                                       AutomationProperties.Name="Faction War (PoE 2)"
+                                                       IsOn="{Binding FactionWarEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
                             </Grid>
                         </Border>
 

@@ -52,6 +52,7 @@ public sealed class Settings
         ItemAlertLifeThreshold = ItemScoreOptions.DefaultLifeThreshold;
         TradebarScaling = DefaultTradebarScaling;
         DivineRatioEnabled = true;
+        FactionWarEnabled = true;
         LifeForeground = "#FFFFFFFF";
         ToolTipDelay = 1000;
     }
@@ -218,6 +219,8 @@ public sealed class Settings
     /// Gets or sets a value indicating whether the PoE 2 Divine ratio overlay is enabled.
     /// </summary>
     public bool DivineRatioEnabled { get; set; }
+
+    public bool FactionWarEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets the life foreground.
