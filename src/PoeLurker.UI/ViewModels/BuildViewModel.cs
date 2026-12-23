@@ -1049,12 +1049,15 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
     private void MouseLurker_MouseLeftButtonUp(object sender, EventArgs e)
     {
-        if (IsPinned)
+        Execute.OnUIThread(() =>
         {
-            return;
-        }
+            if (IsPinned || View?.IsMouseOver == true)
+            {
+                return;
+            }
 
-        IsOpen = false;
+            IsOpen = false;
+        });
     }
 
     /// <summary>

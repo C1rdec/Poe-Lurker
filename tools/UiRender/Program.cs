@@ -173,17 +173,24 @@ public static class Program
                 tooltipBitmap.Render(titleToolTip);
                 Save(tooltipBitmap, Path.Combine(options.OutputDirectory, $"{baseName}-tooltip{ScaleSuffix(scale)}.png"));
             }
-            if ((options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
-                || (options.Sample == "planner-settings" && viewModel is BuildSampleViewModel))
+            if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
             {
-                var popup = FindVisuals<Popup>(window).Single(p => p.IsOpen);
-                var content = (FrameworkElement)popup.Child;
+                var content = (FrameworkElement)FindVisuals<Popup>(window).Single(p => p.IsOpen).Child;
                 var popupBitmap = new RenderTargetBitmap(
                     (int)Math.Ceiling(content.ActualWidth * scale),
                     (int)Math.Ceiling(content.ActualHeight * scale),
                     96 * scale, 96 * scale, PixelFormats.Pbgra32);
                 popupBitmap.Render(content);
                 Save(popupBitmap, Path.Combine(options.OutputDirectory, $"{baseName}-dropdown{ScaleSuffix(scale)}.png"));
+            }
+            if (options.Sample == "planner-settings" && viewModel is BuildSampleViewModel)
+            {
+                var panel = FindVisuals<FrameworkElement>(window).Single(e => e.Name == "PlannerSettingsPanel");
+                var origin = panel.TranslatePoint(new Point(0, 0), window);
+                var bounds = new Int32Rect(
+                    (int)Math.Floor(origin.X * scale), (int)Math.Floor(origin.Y * scale),
+                    (int)Math.Ceiling(panel.ActualWidth * scale), (int)Math.Ceiling(panel.ActualHeight * scale));
+                Save(new CroppedBitmap(bitmap, bounds), Path.Combine(options.OutputDirectory, $"{baseName}-dropdown{ScaleSuffix(scale)}.png"));
             }
             if (scale > largestScale)
             {
@@ -217,14 +224,14 @@ public static class Program
 
         if (options.Sample == "planner-settings" && viewModel is BuildSampleViewModel plannerSample)
         {
-            var popup = FindVisuals<Popup>(window).Single(p => p.IsOpen);
-            var settingsButton = FindVisuals<Button>(popup.Child).Single(button =>
+            var panel = FindVisuals<FrameworkElement>(window).Single(e => e.Name == "PlannerSettingsPanel" && e.IsVisible);
+            var settingsButton = FindVisuals<Button>(panel).Single(button =>
                 System.Windows.Automation.AutomationProperties.GetName(button) == "Application Settings");
             settingsButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
-            if (plannerSample.IsPlannerSettingsOpen || popup.IsOpen)
+            if (plannerSample.IsPlannerSettingsOpen || panel.IsVisible)
             {
-                throw new InvalidOperationException("The Application Settings action did not close the planner popup.");
+                throw new InvalidOperationException("The Application Settings action did not close the planner panel.");
             }
         }
 

@@ -63,6 +63,11 @@ public partial class BuildView : MetroWindow
         {
             e.Handled = true;
         }
+        else if (e.Key == Key.Escape && PlannerSettingsPanel.IsVisible)
+        {
+            PlannerSettingsButton.SetCurrentValue(ToggleButton.IsCheckedProperty, false);
+            e.Handled = true;
+        }
         else if (e.Key == Key.Escape && !IsAnyDialogOpen && BuildContent.Content is BuildSelectorView && DataContext is BuildViewModel viewModel)
         {
             viewModel.DismissBuildSelector();
@@ -113,15 +118,15 @@ public partial class BuildView : MetroWindow
     }
 
     /// <summary>
-    /// Dismisses the planner settings when the user presses outside the popup and its toggle.
+    /// Dismisses the planner settings when the user presses outside the panel and its toggle.
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The mouse event data.</param>
     private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
-        if (PlannerSettingsPopup.IsOpen && !PlannerSettingsButton.IsMouseOver && !PlannerSettingsPopup.Child.IsMouseOver)
+        if (PlannerSettingsPanel.IsVisible && !PlannerSettingsButton.IsMouseOver && !PlannerSettingsPanel.IsMouseOver)
         {
-            PlannerSettingsPopup.SetCurrentValue(Popup.IsOpenProperty, false);
+            PlannerSettingsButton.SetCurrentValue(ToggleButton.IsCheckedProperty, false);
         }
     }
 
