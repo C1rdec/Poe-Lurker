@@ -39,6 +39,7 @@ public class BuildViewModel : PoeOverlayBase
     private readonly HttpClient _httpClient;
     private double _contentScale = 1;
     private bool _isOpen;
+    private DateTime _lastClosed = DateTime.UtcNow;
     private bool _isPinned;
     private DateTime _lastBuildRefresh = DateTime.UtcNow;
     private bool _isVisible;
@@ -240,12 +241,20 @@ public class BuildViewModel : PoeOverlayBase
             if (_isOpen != value)
             {
                 _isOpen = value;
-                NotifyOfPropertyChange();
 
                 if (!_isOpen)
                 {
+                    _lastClosed = DateTime.UtcNow;
                     IsPlannerSettingsOpen = false;
                 }
+                else if (DateTime.UtcNow - _lastClosed >= TimeSpan.FromMinutes(2))
+                {
+                    ShowBuildDetails();
+                    BuildDetails.ResetNavigation();
+                    IsSkillTreeOpen = false;
+                }
+
+                NotifyOfPropertyChange();
 
                 if (_isOpen && DateTime.UtcNow - _lastBuildRefresh >= TimeSpan.FromSeconds(20))
                 {

@@ -48,6 +48,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private bool _includePassives;
     private bool _includeSkills;
     private DetailsEditor _editor;
+    private bool _resumeAdditionalFilterDraft;
     private string _additionalFilterDraft;
     private bool _highlightBuildAttributeDraft;
     private AttributeOption _selectedDominantAttribute = NoAttribute;
@@ -939,7 +940,12 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             return;
         }
 
-        AdditionalFilterDraft = AdditionalFilter;
+        if (!_resumeAdditionalFilterDraft)
+        {
+            AdditionalFilterDraft = AdditionalFilter;
+        }
+
+        _resumeAdditionalFilterDraft = false;
         HighlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
         var itemClass = _itemFilterService.BuildAttributeItemClass;
         SelectedAttributeItemClass = HighlightBuildAttributeDraft && AttributeItemClasses.Contains(itemClass) ? itemClass : AllItemClasses;
@@ -1031,6 +1037,21 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     public void BackToBuildSelector()
     {
         _showBuildSelector?.Invoke();
+    }
+
+    internal void ResetNavigation()
+    {
+        if (AdditionalFilterEditorOpen)
+        {
+            _resumeAdditionalFilterDraft = AdditionalFilterDraft != AdditionalFilter;
+        }
+
+        if (IsAttributePickerOpen)
+        {
+            CancelAttributePicker();
+        }
+
+        SetEditor(DetailsEditor.None);
     }
 
     private void SetEditor(DetailsEditor editor)
