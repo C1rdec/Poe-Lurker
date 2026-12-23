@@ -9,12 +9,13 @@ using PoeLurker.Patreon.Events;
 using PoeLurker.Patreon.Models.Ninja;
 using PoeLurker.Patreon.Services;
 using ProcessLurker;
+using System.Windows.Threading;
 
 internal sealed class GameSession : IDisposable
 {
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly TimeSpan FilterRefreshInterval = TimeSpan.FromHours(1);
-    private static readonly TimeSpan FactionWarRefreshInterval = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan OverlayRefreshInterval = TimeSpan.FromMinutes(5);
     private readonly SimpleContainer _container;
     private readonly int _processId;
     private readonly SettingsService _settingsService;
@@ -22,6 +23,7 @@ internal sealed class GameSession : IDisposable
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Poe2NinjaService _poe2Ninja;
     private readonly GithubService _githubService;
+    private readonly DispatcherTimer _overlayRefreshTimer = new() { Interval = OverlayRefreshInterval };
     private Task _divineCurrencyLoad = Task.CompletedTask;
     private Task _factionWarLoad = Task.CompletedTask;
     private DateTimeOffset _lastFactionWarRefresh = DateTimeOffset.MinValue;
@@ -70,6 +72,7 @@ internal sealed class GameSession : IDisposable
             throw;
         }
 
+        _overlayRefreshTimer.Tick += OnOverlayRefreshTick;
         RefreshDivineCurrencyLine();
     }
 
@@ -121,6 +124,8 @@ internal sealed class GameSession : IDisposable
         }
 
         _disposed = true;
+        _overlayRefreshTimer.Stop();
+        _overlayRefreshTimer.Tick -= OnOverlayRefreshTick;
         FactionWarStandings = null;
         _divineCurrencyLine = null;
         if (IsInHideoutOrTown)
@@ -187,7 +192,7 @@ internal sealed class GameSession : IDisposable
     private void RefreshFactionWarStandings()
     {
         if (!_disposed && _settingsService.FactionWarEnabled && IsInHideoutOrTown && _githubService != null && _factionWarLoad.IsCompleted
-            && DateTimeOffset.UtcNow - _lastFactionWarRefresh >= FactionWarRefreshInterval)
+            && DateTimeOffset.UtcNow - _lastFactionWarRefresh >= OverlayRefreshInterval)
         {
             _lastFactionWarRefresh = DateTimeOffset.UtcNow;
             _factionWarLoad = LoadFactionWarStandingsAsync(_lifetime.Token);
@@ -217,6 +222,15 @@ internal sealed class GameSession : IDisposable
     private void OnGeneratingLevel(object sender, GeneratingLevelEvent e)
     {
         Execute.BeginOnUIThread(() => UpdateLocation(e.Area));
+    }
+
+    private void OnOverlayRefreshTick(object sender, EventArgs e)
+    {
+        if (!_disposed && _inHideout)
+        {
+            RefreshDivineCurrencyLine();
+            RefreshFactionWarStandings();
+        }
     }
 
     private void OnLoadingScreenCompleted(object sender, EventArgs e)
@@ -252,6 +266,7 @@ internal sealed class GameSession : IDisposable
             return;
         }
 
+        _overlayRefreshTimer.Stop();
         var wasInHideoutOrTown = IsInHideoutOrTown;
         _inHideout = area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
         _inTown = area?.EndsWith("_town", StringComparison.Ordinal) == true;
@@ -263,15 +278,18 @@ internal sealed class GameSession : IDisposable
             RefreshFactionWarStandings();
         }
 
-        if (IsInHideoutOrTown == wasInHideoutOrTown)
+        if (IsInHideoutOrTown != wasInHideoutOrTown)
         {
-            return;
+            HideoutOrTownChanged?.Invoke(this, EventArgs.Empty);
+            if (IsInHideoutOrTown)
+            {
+                RefreshDivineCurrencyLine();
+            }
         }
 
-        HideoutOrTownChanged?.Invoke(this, EventArgs.Empty);
-        if (IsInHideoutOrTown)
+        if (_inHideout && _githubService != null)
         {
-            RefreshDivineCurrencyLine();
+            _overlayRefreshTimer.Start();
         }
     }
 
