@@ -56,7 +56,6 @@ public class BuildViewModel : PoeOverlayBase
     private readonly SettingsViewModel _settings;
     private readonly PathOfBuildingService _pathOfBuildingService;
     private readonly ItemFilterService _itemFilterService;
-    private readonly SoundService _soundService;
     private readonly MouseLurker _mouseLurker;
     private bool _isSkillTreeOpen;
     private bool _isPlannerSettingsOpen;
@@ -91,14 +90,12 @@ public class BuildViewModel : PoeOverlayBase
         MouseLurker mouseLurker,
         PathOfBuildingService pathOfBuildingService,
         ItemFilterService itemFilterService,
-        SoundService soundService,
         IEventAggregator eventAggregator,
         HttpClient httpClient)
         : base(dockingHelper, processLurker, settingsService)
     {
         _pathOfBuildingService = pathOfBuildingService;
         _itemFilterService = itemFilterService;
-        _soundService = soundService;
         _settings = settingsViewModel;
         _playerService = playerService;
         _buildService = buildService;
@@ -193,11 +190,6 @@ public class BuildViewModel : PoeOverlayBase
 
         private set
         {
-            if (_buildDetails != value)
-            {
-                StopSoundPreview(_buildDetails);
-            }
-
             _buildDetails = value;
             _isSelectorOpen = false;
             NotifyOfPropertyChange();
@@ -253,11 +245,6 @@ public class BuildViewModel : PoeOverlayBase
                 if (!_isOpen)
                 {
                     IsPlannerSettingsOpen = false;
-                    StopSoundPreview(BuildDetails);
-                }
-                else
-                {
-                    BuildDetails?.RefreshItemAlert();
                 }
 
                 if (_isOpen && DateTime.UtcNow - _lastBuildRefresh >= TimeSpan.FromSeconds(20))
@@ -802,15 +789,6 @@ public class BuildViewModel : PoeOverlayBase
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
-    /// <summary>
-    /// Opens the settings window on the Item Alerts tab.
-    /// </summary>
-    public void OpenSettings()
-    {
-        _settings.SelectedTab = SettingsTab.ItemAlerts;
-        _eventAggregator.PublishOnUIThreadAsync(_settings);
-    }
-
     public void OpenApplicationSettings()
     {
         IsPlannerSettingsOpen = false;
@@ -884,15 +862,6 @@ public class BuildViewModel : PoeOverlayBase
     private readonly object _backgroundWorkLock = new();
     private Task _backgroundWork = Task.CompletedTask;
 
-    // IsOpen can be set from the mouse hook's background thread; SoundPreview is not thread-safe.
-    private static void StopSoundPreview(BuildDetailsViewModel buildDetails)
-    {
-        if (buildDetails != null)
-        {
-            Execute.OnUIThread(buildDetails.StopSoundPreview);
-        }
-    }
-
     private BuildDetailsViewModel CreateBuildDetails(Build build)
     {
         _itemFilterService.SetBuild(build);
@@ -903,7 +872,6 @@ public class BuildViewModel : PoeOverlayBase
             SaveWeaponClass,
             _itemFilterService,
             SettingsService,
-            _soundService,
             _playerService,
             _includeInventorySlots,
             _includePassives,
@@ -1116,7 +1084,6 @@ public class BuildViewModel : PoeOverlayBase
         _settings.PropertyChanged -= Settings_PropertyChanged;
         _buildWatcher.Dispose();
         _plannerConfigWatcher.Dispose();
-        StopSoundPreview(BuildDetails);
 
         if (View != null)
         {

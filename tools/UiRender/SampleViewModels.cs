@@ -539,10 +539,6 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
 
     public bool ItemFilterEnabled { get; set; } = true;
 
-    public bool ItemAlertEnabled { get; set; } = true;
-
-    public int ItemAlertVolume { get; set; } = 60;
-
     public string AdditionalFilter => string.Empty;
 
 

@@ -41,11 +41,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private string _guideStatus;
     private readonly ItemFilterService _itemFilterService;
     private readonly SettingsService _settingsService;
-    private readonly SoundService _soundService;
     private readonly PlayerService _playerService;
     private readonly Player _player;
-    private readonly SoundPreview _soundPreview = new();
-    private CancellationTokenSource _pendingVolumeSave;
     private CancellationTokenSource _pendingUniqueFilterApply;
     private bool _includeInventorySlots;
     private bool _includePassives;
@@ -70,7 +67,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         Action<Build> saveWeaponClass,
         ItemFilterService itemFilterService,
         SettingsService settingsService,
-        SoundService soundService,
         PlayerService playerService,
         bool includeInventorySlots,
         bool includePassives,
@@ -86,7 +82,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _refreshGuide = refreshGuide;
         _itemFilterService = itemFilterService;
         _settingsService = settingsService;
-        _soundService = soundService;
         _playerService = playerService;
         _player = playerService.SettingsPlayer;
         if (playerService.ActivePlayer != null)
@@ -571,81 +566,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             if (value)
             {
                 _ = ApplyFilter();
-            }
-        }
-    }
-
-    public bool ItemAlertEnabled
-    {
-        get
-        {
-            return _settingsService.ItemAlertEnabled;
-        }
-
-        set
-        {
-            if (_settingsService.ItemAlertEnabled == value)
-            {
-                return;
-            }
-
-            _settingsService.ItemAlertEnabled = value;
-            NotifyOfPropertyChange();
-            _settingsService.Save(false);
-        }
-    }
-
-    public int ItemAlertVolume
-    {
-        get
-        {
-            return (int)Math.Round(_settingsService.ItemAlertVolume * 100);
-        }
-
-        set
-        {
-            value = Math.Clamp(value, 0, 100);
-            if (ItemAlertVolume == value)
-            {
-                return;
-            }
-
-            _settingsService.ItemAlertVolume = value / 100f;
-            NotifyOfPropertyChange();
-            _ = _soundPreview.PlayAsync(() => _soundService.PlayItemAlert(_settingsService.ItemAlertVolume));
-            _ = SaveVolumeAsync();
-        }
-    }
-
-    public void RefreshItemAlert()
-    {
-        NotifyOfPropertyChange(nameof(ItemAlertEnabled));
-        NotifyOfPropertyChange(nameof(ItemAlertVolume));
-    }
-
-    public void StopSoundPreview()
-    {
-        _soundPreview.Stop();
-    }
-
-    private async Task SaveVolumeAsync()
-    {
-        _pendingVolumeSave?.Cancel();
-        using var pending = new CancellationTokenSource();
-        _pendingVolumeSave = pending;
-        try
-        {
-            await Task.Delay(500, pending.Token);
-            _settingsService.Save(false);
-        }
-        catch (OperationCanceledException) when (pending.IsCancellationRequested)
-        {
-        }
-        finally
-        {
-            if (_pendingVolumeSave == pending)
-            {
-                _pendingVolumeSave = null;
             }
         }
     }
