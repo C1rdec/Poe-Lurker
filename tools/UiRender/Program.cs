@@ -148,7 +148,7 @@ public static class Program
             Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
         }
 
-        if (options.Sample == "valuable-items-on" && viewModel is BuildDetailsSampleViewModel)
+        if (options.Sample is "valuable-items-on" or "valuable-items-off" && viewModel is BuildDetailsSampleViewModel)
         {
             var toggle = (ToggleButton)view.FindName("HighlightValuableItems");
             titleToolTip = (ToolTip)toggle.ToolTip;

@@ -61,7 +61,6 @@
                 <Setter Property="Cursor" Value="Hand" />
                 <Setter Property="ToolTipService.InitialShowDelay" Value="100" />
                 <Setter Property="Text" Value="ⓘ" />
-                <Setter Property="Visibility" Value="Collapsed" />
             </Style>
             <Style x:Key="BuildAttributeIndicator" TargetType="Ellipse">
                 <Setter Property="Width" Value="10" />
@@ -791,7 +790,8 @@
                                     Visibility="{Binding AdvancedFilterOptionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <ToggleButton x:Name="HighlightValuableItems"
                                           Margin="0,0,2,0"
-                                          cal:Message.Attach="[Event ToolTipOpening] = [Action RefreshNinjaEconomyStatus]"
+                                          Padding="4"
+                                          cal:Message.Attach="[Event ToolTipOpening] = [Action LoadNinjaEconomyStatus]"
                                           AutomationProperties.Name="poe.ninja valuable items">
                                 <ToggleButton.Style>
                                     <Style TargetType="ToggleButton" BasedOn="{StaticResource BuildOverlay.IconToggle}">
@@ -799,40 +799,65 @@
                                         <Style.Triggers>
                                             <Trigger Property="IsChecked" Value="True">
                                                 <Setter Property="Opacity" Value="1" />
+                                                <Setter Property="Background" Value="#1E0041" />
+                                                <Setter Property="BorderBrush" Value="#AA7CD8" />
                                             </Trigger>
                                         </Style.Triggers>
                                     </Style>
                                 </ToggleButton.Style>
                                 <ToggleButton.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
-                                        <TextBlock MaxWidth="240" TextWrapping="Wrap">
-                                            <Run Text="Adds an " /><Run Text="Exceptional" Foreground="#FFE70000" Background="#FF1E0041" FontWeight="Bold" /><Run Text=" tier based on poe.ninja data (items worth 10 or more Divine Orbs)." />
-                                            <LineBreak />
-                                            <Run Text="{Binding NinjaEconomyStatus, Mode=OneWay}" />
-                                        </TextBlock>
+                                        <StackPanel MaxWidth="240">
+                                            <TextBlock TextWrapping="Wrap">
+                                                <Run Text="Adds an " /><Run Text="Exceptional" Foreground="#FFE70000" Background="#FF1E0041" FontWeight="Bold" /><Run Text=" tier using data from poe.ninja." />
+                                                <LineBreak /><Run Text="Items worth 10+" /><InlineUIContainer BaselineAlignment="Center">
+                                                    <Image Source="/Assets/Poe2/Divine.png" Width="18" Height="18" AutomationProperties.Name="Divine Orbs" />
+                                                </InlineUIContainer>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding NinjaEconomyStatus}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding NinjaEconomyUpdatedAgo}" TextWrapping="Wrap"
+                                                       Foreground="{StaticResource BuildOverlay.Brushes.Muted}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding NinjaEconomyUpdatedAgo}" Value="">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
                                     </ToolTip>
                                 </ToggleButton.ToolTip>
-                                <Image Width="20"
-                                       Height="20"
-                                       Stretch="Uniform">
-                                    <Image.Source>
-                                        <DrawingImage>
-                                            <DrawingImage.Drawing>
-                                                <DrawingGroup>
-                                                    <GeometryDrawing Brush="{StaticResource BuildOverlay.Brushes.ControlBorder}">
-                                                        <GeometryDrawing.Geometry>
-                                                            <EllipseGeometry Center="12,12" RadiusX="11" RadiusY="11" />
-                                                        </GeometryDrawing.Geometry>
-                                                    </GeometryDrawing>
-                                                    <GeometryDrawing Brush="{StaticResource BuildOverlay.Brushes.Gold}"
-                                                                     Geometry="M1.4,13.5 L22.8,10.1 Q23.1,12.5 22.1,15.1 L3.3,17.8 Q1.9,15.6 1.4,13.5 Z" />
-                                                    <GeometryDrawing Brush="{StaticResource BuildOverlay.Brushes.Inset}"
-                                                                     Geometry="M7,14.1 L11,13.7 Q10.7,15.8 8.9,15.9 Q7.3,15.9 7,14.1 Z M15.1,13.3 L18.8,11.5 Q19.2,13.5 17.6,14.3 Q15.9,14.9 15.1,13.3 Z" />
-                                                </DrawingGroup>
-                                            </DrawingImage.Drawing>
-                                        </DrawingImage>
-                                    </Image.Source>
-                                </Image>
+                                <Viewbox Width="20" Height="20">
+                                    <Canvas Width="36" Height="36">
+                                        <Path Data="M3,14 L10,7 H26 L33,14 18,30 Z">
+                                            <Path.Style>
+                                                <Style TargetType="Path">
+                                                    <Setter Property="Fill" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
+                                                            <Setter Property="Fill" Value="#D6B4F8" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Path.Style>
+                                        </Path>
+                                        <Path Data="M3,14 H33 M10,7 L18,30 26,7" StrokeThickness="1.5" StrokeLineJoin="Round">
+                                            <Path.Style>
+                                                <Style TargetType="Path">
+                                                    <Setter Property="Stroke" Value="{StaticResource BuildOverlay.Brushes.Inset}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=ToggleButton}}" Value="True">
+                                                            <Setter Property="Stroke" Value="#8052AE" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Path.Style>
+                                        </Path>
+                                    </Canvas>
+                                </Viewbox>
                             </ToggleButton>
                             <ToggleButton x:Name="SelectNinjaSound"
                                           Margin="6,0,2,0"
@@ -866,16 +891,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Weapon" />
-                            <TextBlock Grid.Column="1" HorizontalAlignment="Center">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding HighlightWeapon}" Value="False">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
+                            <TextBlock Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource FilterInfoIcon}">
                                 <TextBlock.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
                                         <TextBlock MaxWidth="260" TextWrapping="Wrap"
@@ -1033,16 +1049,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Armour" />
-                            <TextBlock Grid.Column="1" HorizontalAlignment="Center">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding HighlightBuildAttributeDraft}" Value="False">
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
+                            <TextBlock Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource FilterInfoIcon}">
                                 <TextBlock.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
                                         <TextBlock MaxWidth="260" TextWrapping="Wrap"
@@ -1050,16 +1057,6 @@
                                     </ToolTip>
                                 </TextBlock.ToolTip>
                             </TextBlock>
-                            <Button Grid.Column="1" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                    cal:Message.Attach="OpenAttributePicker"
-                                    Focusable="True"
-                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                                    Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                    AutomationProperties.Name="{Binding BuildAttributeClass}"
-                                    ToolTip="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}"
-                                    Style="{StaticResource BuildOverlay.IconButton}">
-                                <Ellipse Width="16" Height="16" Style="{StaticResource BuildAttributeIndicator}" />
-                            </Button>
                             <Controls:ToggleSwitch Grid.Column="2"
                                                    Margin="8,0,0,0"
                                                    VerticalAlignment="Center"
@@ -1074,6 +1071,22 @@
                                                TextWrapping="Wrap" />
                                 </Controls:ToggleSwitch.ToolTip>
                             </Controls:ToggleSwitch>
+                            <Button Grid.Column="3" Padding="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                    cal:Message.Attach="OpenAttributePicker"
+                                    Focusable="True"
+                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                    Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    AutomationProperties.Name="{Binding BuildAttributeClass}"
+                                    ToolTip="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}"
+                                    Style="{StaticResource BuildOverlay.IconButton}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="16" Height="16" VerticalAlignment="Center"
+                                             Style="{StaticResource BuildAttributeIndicator}" />
+                                    <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="14"
+                                               Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                               Text="{Binding BuildAttributeClass}" />
+                                </StackPanel>
+                            </Button>
                         </Grid>
                         <Grid MinHeight="30" Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
@@ -1083,7 +1096,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Unique" />
-                            <TextBlock Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource FilterInfoIcon}" Visibility="Visible">
+                            <TextBlock Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource FilterInfoIcon}">
                                 <TextBlock.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
                                         <TextBlock MaxWidth="260" TextWrapping="Wrap"
@@ -1099,26 +1112,30 @@
                                                    OffContent=""
                                                    OnContent=""
                                                    Style="{StaticResource BuildOverlay.Switch}" />
-                        </Grid>
-                        <Grid Margin="0,0,0,6"
-                              Visibility="{Binding HideLowValueUniques, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Slider x:Name="MinimumUniqueExaltedValue"
-                                    Margin="0,0,10,0"
-                                    AutomationProperties.Name="Minimum unique value in Exalted Orbs"
-                                    VerticalAlignment="Center"
-                                    Minimum="1"
-                                    Maximum="25"
-                                    SmallChange="1"
-                                    LargeChange="5"
-                                    TickFrequency="1"
-                                    IsSnapToTickEnabled="True"
-                                    Style="{StaticResource BuildOverlay.Slider}" />
-                            <TextBlock Grid.Column="1" VerticalAlignment="Center"
-                                       Text="{Binding MinimumUniqueExaltedValue, StringFormat='{}{0} Exalted Orbs'}" />
+                            <Grid Grid.Column="3"
+                                  Visibility="{Binding HideLowValueUniques, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Slider x:Name="MinimumUniqueExaltedValue"
+                                        Margin="0,0,6,0"
+                                        AutomationProperties.Name="Minimum unique value in Exalted Orbs"
+                                        VerticalAlignment="Center"
+                                        Minimum="1"
+                                        Maximum="25"
+                                        SmallChange="1"
+                                        LargeChange="5"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        Style="{StaticResource BuildOverlay.Slider}" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
+                                            ToolTip="{Binding MinimumUniqueExaltedValue, StringFormat='{}{0} Exalted Orbs'}">
+                                    <TextBlock MinWidth="16" TextAlignment="Right" VerticalAlignment="Center"
+                                               Text="{Binding MinimumUniqueExaltedValue}" />
+                                    <Image Source="/Assets/Poe2/Exalted.png" Width="22" Height="22" Margin="3,0,0,0" />
+                                </StackPanel>
+                            </Grid>
                         </Grid>
                         <Button x:Name="OpenCustomFilterEditor"
                                 Margin="0,6,0,0"

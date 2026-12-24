@@ -781,13 +781,15 @@
         <Setter Property="Width" Value="30" />
         <Setter Property="Height" Value="30" />
         <Setter Property="Padding" Value="5" />
+        <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.Bevel}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorder}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
                     <Border x:Name="Root"
                             Padding="{TemplateBinding Padding}"
-                            Background="{StaticResource BuildOverlay.Brushes.Bevel}"
-                            BorderBrush="{StaticResource BuildOverlay.Brushes.ControlBorder}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="1"
                             CornerRadius="3">
                         <ContentPresenter x:Name="Content"
@@ -797,18 +799,24 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="{StaticResource BuildOverlay.Brushes.BevelHover}" />
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
                             <Setter TargetName="Content" Property="Opacity" Value="1" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
                             <Setter TargetName="Content" Property="Opacity" Value="1" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.BevelHover}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.ControlBorderHover}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="BuildOverlay.CustomSoundToggle" TargetType="ToggleButton" BasedOn="{StaticResource BuildOverlay.IconToggle}">

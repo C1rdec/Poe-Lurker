@@ -506,8 +506,13 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool HighlightValuableItems { get; set; }
     public bool HasCustomNinjaSound { get; set; }
     public bool ShowNinjaCustomSound => HighlightValuableItems;
-    public string NinjaEconomyStatus => HighlightValuableItems ? "Conquerors of Wraeclast\n5 minutes ago" : "Economy disabled";
-    public void RefreshNinjaEconomyStatus() => NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
+    public string NinjaEconomyStatus => "Conquerors of Wraeclast";
+    public string NinjaEconomyUpdatedAgo => "5 minutes ago";
+    public void LoadNinjaEconomyStatus()
+    {
+        NotifyOfPropertyChange(nameof(NinjaEconomyStatus));
+        NotifyOfPropertyChange(nameof(NinjaEconomyUpdatedAgo));
+    }
 
     public bool IncludeInventorySlots { get; set; } = true;
 

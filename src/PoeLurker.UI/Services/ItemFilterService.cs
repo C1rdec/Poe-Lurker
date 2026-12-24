@@ -99,19 +99,34 @@ public class ItemFilterService
     {
         get
         {
+            var economy = _economy;
             if (!HighlightValuableItems)
             {
-                return "Economy disabled";
+                return _defaultEconomyLeague ?? economy?.League ?? "League unavailable";
             }
 
-            var economy = _economy;
             if (economy == null)
             {
-                return "Economy unavailable";
+                return _defaultEconomyLeague ?? "Economy unavailable";
+            }
+
+            return economy.League;
+        }
+    }
+
+    public string EconomyUpdatedAgo
+    {
+        get
+        {
+            var economy = _economy;
+            if (economy == null || (!HighlightValuableItems
+                && !string.Equals(economy.League, EconomyStatus, StringComparison.OrdinalIgnoreCase)))
+            {
+                return string.Empty;
             }
 
             var now = DateTimeOffset.UtcNow;
-            return $"{economy.League}\n{FormatEconomyAge(now - economy.UpdatedAtUtc)}"
+            return FormatEconomyAge(now - economy.UpdatedAtUtc)
                 + (!economy.IsUsable(_defaultEconomyLeague, now) ? " (inactive)"
                     : economy.SchemaVersion == 0 ? " (legacy high-value snapshot)" : "");
         }
@@ -162,20 +177,8 @@ public class ItemFilterService
     {
         try
         {
-            string challengeLeague = null;
-            if (_poe2Ninja != null)
-            {
-                try
-                {
-                    var leagues = await _poe2Ninja.GetLeaguesAsync(_lifetime);
-                    challengeLeague = leagues.FirstOrDefault()?.Id;
-                    _defaultEconomyLeague = challengeLeague ?? _defaultEconomyLeague;
-                }
-                catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or OperationCanceledException)
-                {
-                    Logger.Debug(ex, "Could not discover the default filter economy league.");
-                }
-            }
+            var challengeLeague = await GetChallengeLeagueAsync();
+            _defaultEconomyLeague = challengeLeague ?? _defaultEconomyLeague;
 
             await LoadEconomyAsync();
             var json = await _files.GetBaseAsync(EconomyUrl, _lifetime);
@@ -219,6 +222,34 @@ public class ItemFilterService
         catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or OperationCanceledException)
         {
             Logger.Debug(ex, "Could not update the filter economy. The previous snapshot remains available.");
+        }
+    }
+
+    public async Task RefreshEconomyLeagueAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_defaultEconomyLeague))
+        {
+            var league = await GetChallengeLeagueAsync();
+            _defaultEconomyLeague ??= league;
+        }
+    }
+
+    private async Task<string> GetChallengeLeagueAsync()
+    {
+        if (_poe2Ninja == null)
+        {
+            return null;
+        }
+
+        try
+        {
+            var leagues = await _poe2Ninja.GetLeaguesAsync(_lifetime);
+            return leagues.FirstOrDefault()?.Id;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException or OperationCanceledException)
+        {
+            Logger.Debug(ex, "Could not discover the default filter economy league.");
+            return null;
         }
     }
 
