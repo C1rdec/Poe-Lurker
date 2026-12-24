@@ -30,6 +30,7 @@ public class AppBootstrapper : BootstrapperBase
     #region Fields
 
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+    private readonly CancellationTokenSource _shutdown = new();
     private SimpleContainer _container;
     private Mutex _instance;
 
@@ -68,6 +69,7 @@ public class AppBootstrapper : BootstrapperBase
         _container.Instance<ILoggerFactory>(loggerFactory);
         System.Windows.Application.Current.Exit += (_, _) =>
         {
+            _shutdown.Cancel();
             loggerFactory.Dispose();
             httpClient.Dispose();
         };
@@ -164,6 +166,27 @@ public class AppBootstrapper : BootstrapperBase
         }
 
         System.Windows.Application.Current.Exit += (_, _) => _instance.Dispose();
+
+        _ = ItemDataLoader.Default.Current;
+        var client = _container.GetInstance<HttpClient>();
+        var shutdown = _shutdown.Token;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                if (!shutdown.IsCancellationRequested)
+                {
+                    await ItemDataLoader.Default.RefreshAsync(client, shutdown);
+                }
+            }
+            catch (Exception ex) when (shutdown.IsCancellationRequested && ex is ObjectDisposedException)
+            {
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Could not refresh the PoE 2 item catalog.");
+            }
+        });
 
         try
         {

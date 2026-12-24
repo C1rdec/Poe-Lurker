@@ -10,6 +10,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Media;
+using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Core.Extensions;
@@ -32,7 +33,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private readonly Action _showBuildSelector;
     private readonly Action<bool, bool, bool> _updatePlannerBuild;
-    private readonly Action<Build> _saveWeaponClass;
+    private readonly Action<Build, string> _saveWeaponClass;
     private readonly Action<SkillTreeInformation> _selectVariant;
     private readonly Func<CancellationToken, Task> _refreshGuide;
     private readonly Func<IDisposable> _beginOverlayFilterApply;
@@ -59,12 +60,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private int _filterOperationVersion;
     private bool _isApplyingAdditionalFilter;
     private bool? _plannerBuildSelected;
+    private bool _refreshingWeaponPicker;
+    private string _guidePatch = ItemDataLoader.Default.Current.GamePatch;
 
     public BuildDetailsViewModel(
         Build build,
         Action showBuildSelector,
         Action<bool, bool, bool> updatePlannerBuild,
-        Action<Build> saveWeaponClass,
+        Action<Build, string> saveWeaponClass,
         ItemFilterService itemFilterService,
         SettingsService settingsService,
         PlayerService playerService,
@@ -127,7 +130,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool CanSelectConfiguration => IsImportedGuide || IncludePassives;
 
-    public bool ShowGuideUpdate => IsImportedGuide && _refreshGuide != null;
+    public bool ShowGuideUpdate => IsImportedGuide && _refreshGuide != null
+        && PoeGameVersion.IsNewerRelease(ItemDataLoader.Default.Current.GameVersion, Build.GameVersion);
     public bool CanRefreshGuide => ShowGuideUpdate && _guideRefresh == null;
 
     public bool CanCancelGuideRefresh => _guideRefresh != null;
@@ -164,12 +168,51 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         GuideStatus = HasGuideVersionWarning && !showNotice ? "Latest guide targets an older game version." : status;
         if (HasGuideVersionWarning)
         {
-            _ = ShowGuideNoticeAsync($"Latest guide is for PoE {Build.GameVersion}. Current patch is {ItemBaseTypes.GamePatch}.");
+            ShowGuideVersionNotice(ItemDataLoader.Default.Current.GamePatch);
         }
         else if (showNotice)
         {
             _ = ShowGuideNoticeAsync(status);
         }
+    }
+
+    private void ShowGuideVersionNotice(string patch)
+        => _ = ShowGuideNoticeAsync($"Latest guide is for PoE {Build.GameVersion}. Current patch is {patch}.");
+
+    internal void RefreshCatalog()
+    {
+        _refreshingWeaponPicker = true;
+        try
+        {
+            NotifyOfPropertyChange(nameof(WeaponClasses));
+            NotifyOfPropertyChange(nameof(MatchingWeaponClasses));
+            NotifyOfPropertyChange(nameof(SelectedWeaponClass));
+        }
+        finally
+        {
+            _refreshingWeaponPicker = false;
+        }
+
+        NotifyArmourSelection();
+        NotifyOfPropertyChange(nameof(ShowAttributePrompt));
+        NotifyOfPropertyChange(nameof(ShowArmourControls));
+        NotifyOfPropertyChange(nameof(CanSaveFilter));
+        NotifyOfPropertyChange(nameof(ShowGuideUpdate));
+        NotifyOfPropertyChange(nameof(CanRefreshGuide));
+
+        var patch = ItemDataLoader.Default.Current.GamePatch;
+        if (_guidePatch != patch && ShowGuideUpdate && _guideRefresh == null)
+        {
+            HasGuideVersionWarning = true;
+            ShowGuideVersionNotice(patch);
+        }
+        else if (HasGuideVersionWarning && !ShowGuideUpdate)
+        {
+            HasGuideVersionWarning = false;
+            GuideNotice = null;
+        }
+
+        _guidePatch = patch;
     }
 
     public void OpenGuide()
@@ -216,7 +259,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private async Task ShowGuideNoticeAsync(string message)
     {
-        var version = _guideCheckVersion;
+        var version = ++_guideCheckVersion;
         GuideNotice = message;
         await Task.Delay(TimeSpan.FromSeconds(6));
         if (version == _guideCheckVersion)
@@ -225,7 +268,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
-    public IReadOnlyList<string> WeaponClasses { get; } = [NoWeaponClass, .. ItemBaseTypes.WeaponClasses];
+    public IReadOnlyList<string> WeaponClasses => [NoWeaponClass, .. ItemDataLoader.Default.Current.WeaponClasses];
 
     public IEnumerable<string> MatchingWeaponClasses =>
         WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
@@ -362,10 +405,11 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public string SelectedWeaponClass
     {
-        get => (Build == null ? _itemFilterService.StandaloneWeaponClass : Build.SelectedWeaponClass) ?? NoWeaponClass;
+        get => _itemFilterService.GetWeaponClass(Build, ItemDataLoader.Default.Current) ?? NoWeaponClass;
         set
         {
-            if (_player != _playerService.SettingsPlayer || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
+            if (_refreshingWeaponPicker || _player != _playerService.SettingsPlayer
+                || value == null || !WeaponClasses.Contains(value) || SelectedWeaponClass == value)
             {
                 return;
             }
@@ -377,8 +421,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             }
             else
             {
-                Build.SelectedWeaponClass = weaponClass;
-                _saveWeaponClass?.Invoke(Build);
+                _saveWeaponClass?.Invoke(Build, weaponClass);
             }
 
             NotifyOfPropertyChange();
@@ -793,10 +836,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     {
         var previousRule = _itemFilterService.BuildAttributeRule;
         _itemFilterService.SetPreferredAttributes(attributes);
-        NotifyOfPropertyChange(nameof(BuildAttributeClass));
-        NotifyOfPropertyChange(nameof(HasHybridAttributeClass));
-        NotifyOfPropertyChange(nameof(PrimaryAttributeColor));
-        NotifyOfPropertyChange(nameof(SecondaryAttributeColor));
+        NotifyArmourSelection();
         NotifyOfPropertyChange(nameof(HasCustomAttributes));
         CancelAttributePicker();
 
@@ -804,6 +844,14 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         {
             _ = ApplyFilter();
         }
+    }
+
+    private void NotifyArmourSelection()
+    {
+        NotifyOfPropertyChange(nameof(BuildAttributeClass));
+        NotifyOfPropertyChange(nameof(HasHybridAttributeClass));
+        NotifyOfPropertyChange(nameof(PrimaryAttributeColor));
+        NotifyOfPropertyChange(nameof(SecondaryAttributeColor));
     }
 
     private void NotifyAttributePickerState()

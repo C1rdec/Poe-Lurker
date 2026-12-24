@@ -488,7 +488,10 @@ public class BuildViewModel : PoeOverlayBase
             player.BuildWeaponClass = null;
             player.BuildAttributeSelection = null;
             player.MobalyticsVariantId = null;
-            ApplyBuildPreferences(build, null, null);
+            if (build.IsImportedGuide)
+            {
+                _pathOfBuildingService.SelectGuideVariant(build, null);
+            }
         }
 
         player.BuildPath = build.FilePath;
@@ -622,21 +625,9 @@ public class BuildViewModel : PoeOverlayBase
 
         BuildDetails?.CancelGuideRefresh();
         _selectionVersion++;
-        var weaponOverride = _playerService.SettingsPlayer.BuildWeaponClass;
-        ApplyBuildPreferences(build, weaponOverride, configuration.VariantId);
+        _pathOfBuildingService.SelectGuideVariant(build, configuration.VariantId);
         UpdatePlannerBuild(_includeInventorySlots, _includePassives, _includeSkills);
         UpdateBuildDetailsAndFilter(build, initiatedFromOverlay: true);
-    }
-
-    private void ApplyBuildPreferences(Build build, string weaponOverride, string variantId)
-    {
-        if (build.IsImportedGuide)
-        {
-            _pathOfBuildingService.SelectGuideVariant(build, variantId);
-            build.InferredAttributes = ItemBaseTypes.InferGuideAttributes(build);
-        }
-
-        build.SelectedWeaponClass = ItemBaseTypes.GetSelectedWeaponClass(build, weaponOverride);
     }
 
     private void QueueBackgroundWork(System.Action work)
@@ -896,8 +887,6 @@ public class BuildViewModel : PoeOverlayBase
     private BuildDetailsViewModel CreateBuildDetails(Build build)
     {
         _itemFilterService.SetBuild(build);
-        var showGuideUpdate = build?.IsImportedGuide == true
-            && PoeGameVersion.IsNewerRelease(ItemBaseTypes.GameVersion, build.GameVersion);
         return new BuildDetailsViewModel(
             build,
             ShowBuildSelector,
@@ -910,7 +899,7 @@ public class BuildViewModel : PoeOverlayBase
             _includePassives,
             _includeSkills,
             SelectGuideVariant,
-            showGuideUpdate ? token => RefreshGuideAsync(build, token) : null,
+            build?.IsImportedGuide == true ? token => RefreshGuideAsync(build, token) : null,
             BeginOverlayFilterApply)
         {
             IsBuildPlannerGuideDismissed = BuildDetails?.IsBuildPlannerGuideDismissed ?? false,
@@ -985,7 +974,7 @@ public class BuildViewModel : PoeOverlayBase
         });
     }
 
-    private void SaveWeaponClass(Build build)
+    private void SaveWeaponClass(Build build, string weaponClass)
     {
         if (!ReferenceEquals(build, _currentBuild))
         {
@@ -995,7 +984,7 @@ public class BuildViewModel : PoeOverlayBase
         var player = _playerService.SettingsPlayer;
         if (IsSamePath(player.BuildPath, build.FilePath))
         {
-            player.BuildWeaponClass = build.SelectedWeaponClass ?? string.Empty;
+            player.BuildWeaponClass = weaponClass ?? string.Empty;
             _playerService.Save();
         }
     }
@@ -1008,9 +997,9 @@ public class BuildViewModel : PoeOverlayBase
             return;
         }
 
-        ApplyBuildPreferences(build, player.BuildWeaponClass, player.MobalyticsVariantId);
         if (build.IsImportedGuide)
         {
+            _pathOfBuildingService.SelectGuideVariant(build, player.MobalyticsVariantId);
             return;
         }
         var index = player.SkillTreeIndex;
@@ -1055,6 +1044,8 @@ public class BuildViewModel : PoeOverlayBase
         _playerService.PlayerChanged += PlayerService_PlayerChanged;
         SettingsService.OnSave += SettingsService_OnSave;
         _settings.PropertyChanged += Settings_PropertyChanged;
+        ItemDataLoader.Default.CatalogChanged += OnCatalogChanged;
+        BuildDetails?.RefreshCatalog();
         BuildDetails?.RefreshSupportCard();
         _buildWatcher.Watch(_currentBuild?.IsImportedGuide == true ? null : _playerService.SettingsPlayer.BuildPath);
         _plannerConfigWatcher.Watch(_pathOfBuildingService.PlannerConfigPath, watchForCreation: true);
@@ -1065,6 +1056,17 @@ public class BuildViewModel : PoeOverlayBase
         }
 
         return base.OnActivatedAsync(token);
+    }
+
+    private void OnCatalogChanged()
+    {
+        Execute.BeginOnUIThread(() =>
+        {
+            if (IsActive)
+            {
+                BuildDetails?.RefreshCatalog();
+            }
+        });
     }
 
     /// <summary>
@@ -1131,6 +1133,7 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="close">Inidicates whether this instance will be closed.</param>
     protected override Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        ItemDataLoader.Default.CatalogChanged -= OnCatalogChanged;
         _selectionVersion++;
         BuildSelector.CancelImport();
         BuildDetails?.CancelGuideRefresh();

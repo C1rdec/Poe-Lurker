@@ -98,9 +98,10 @@ public class ItemFilterCompletionProvider : ICompletionProvider
         FilterCompletionData CompleteValue(string name)
             => new(name, insideQuote ? name : $"\"{name}\"", closingQuote, 0);
 
+        var catalog = ItemDataLoader.Default.Current;
         return string.Equals(condition.Groups["key"].Value, "Class", StringComparison.OrdinalIgnoreCase)
-            ? ItemBaseTypes.ItemClasses.Select(name => (ICompletionData)CompleteValue(name)).ToList()
-            : ItemBaseTypes.All.Select(item => (ICompletionData)CompleteValue(item.Name)).ToList();
+            ? catalog.ItemClasses.Select(name => (ICompletionData)CompleteValue(name)).ToList()
+            : catalog.All.Select(item => (ICompletionData)CompleteValue(item.Name)).ToList();
     }
 
     private class FilterCompletionData : ICompletionData

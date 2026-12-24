@@ -5,7 +5,7 @@ description: Update or audit Poe Lurker's ItemData.json against ExileData after 
 
 # Update Poe Lurker Item Data
 
-`src/PoeLurker.UI/Assets/Filter/ItemData.json` is the embedded catalog used by `ItemBaseTypes`, item-filter completion, build-related armour and weapon rules, and economy-rule base-type validation. A renamed item can invalidate a whole generated filter. Update the catalog using the current game files and preserve its existing format and semantics.
+The app checks the root `ItemData.json` on the `poe2-item-data` branch at launch. The catalog drives item-filter completion, build-related armour and weapon rules, and economy-rule base-type validation. A renamed item can invalidate a generated filter. Preserve the catalog format and review changes against the target game export. The file at `src/PoeLurker.UI/Assets/Filter/ItemData.json` is the bundled fallback. Bring it up to date with the latest reviewed catalog when preparing a normal app release.
 
 ## Get the patch data
 
@@ -20,7 +20,7 @@ description: Update or audit Poe Lurker's ItemData.json against ExileData after 
 
 ## Compare and update
 
-1. Read the catalog, full export, and patch changes as JSON. The full normalized export is a list of records with `id`, `name`, `itemClass`, `version`, and `ext`. The change file has `added`, `removed`, and `changed`; use the stable record ID (`key`) to identify renames and distinguish variants that share a name.
+1. Start with the branch catalog for a patch update or the bundled fallback for the initial seed. Read the catalog, full export, and patch changes as JSON. The full normalized export is a list of records with `id`, `name`, `itemClass`, `version`, and `ext`. The change file has `added`, `removed`, and `changed`. Use the stable record ID (`key`) to identify renames and distinguish variants that share a name.
 2. Compare every existing base name with the current export. Investigate missing names and confirmed renames using the stable ID and changes. A catalog entry should only be removed or renamed when the target game data confirms the change. Check patch removals even when a second record shares the same display name.
 3. Add distinct released item bases from the patch additions. Join the added IDs to the full normalized export for metadata. Preserve one catalog entry per display name, handling variants together. Skip internal placeholders such as `[DNT]` and hidden random item tokens. Investigate other public filterable gaps discovered in the full comparison; the raw game export also includes internal skills, placeholders and non-filterable records.
 4. Review changed item names, item classes, attribute tags/requirements and required levels against existing entries. Keep the `itemClasses` and `weaponClasses` filter-facing names and handedness mapping unless the patch introduces a verified change to them.
@@ -38,6 +38,31 @@ ExileData class names are internal/singular while Poe Lurker uses game filter cl
 
 - Parse the edited JSON and verify its `gameVersion` matches the full target export. Check for duplicate names and compare all existing and newly added catalog names against the full target export. Account for differences in capitalization when auditing a game-valid filter, while retaining the exact game-data names in the catalog.
 - Check all relevant added and changed patch records. Verify every generated armour selection (three single attributes and six ordered hybrid combinations) and every selectable weapon class emits only valid names from the current export. The generation entry points are `ItemBaseTypes.GetAttributeRule` and `GetWeaponRule`.
-- Build the UI project with `dotnet build src/PoeLurker.UI/PoeLurker.UI.csproj -c Release -m:1`. Review `git diff --check` and the data diff.
+- Review `git diff --check` and the data diff in the publishing worktree. For the bundled fallback, also build the UI project with `dotnet build src/PoeLurker.UI/PoeLurker.UI.csproj -c Release -m:1`.
 - If diagnosing a live filter, read `Poe-Lurker.filter` under the user's Documents `My Games/Path of Exile 2` directory and inspect the reported line. Compare the NeverSink version with [its latest release](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases). Use the existing save/apply path for regeneration; if the user asks to repair the live file, preserve custom rules and the downloaded base filter.
-- Report the resolved game-data version, additions, renames, changed equipment metadata, validation counts, and anything still unverified. A successful build verifies embedding and compilation; it does not prove that the game has loaded the filter.
+- Record the resolved game-data version, additions, renames, changed equipment metadata, and validation counts. Verify filter loading separately in the target PoE 2 client.
+
+## Publish the reviewed catalog manually
+
+Use a separate Git worktree on `poe2-item-data`. For the first seed, run these commands from the source worktree and copy the reviewed bundled catalog into the new worktree as `ItemData.json`.
+
+```powershell
+git worktree add --detach --no-checkout ../Poe-Lurker-item-data HEAD
+git -C ../Poe-Lurker-item-data switch --orphan poe2-item-data
+```
+
+For later updates, open the existing publishing worktree and run `git pull --ff-only origin poe2-item-data` before editing. To create a publishing worktree on another checkout, fetch `origin` and use `git worktree add --track -b poe2-item-data ../Poe-Lurker-item-data origin/poe2-item-data`.
+
+Put the reviewed file at the root of that worktree as `ItemData.json`. From the publishing worktree, review the staged diff and push the branch directly to `C1rdec/Poe-Lurker`.
+
+```powershell
+git add -- ItemData.json
+git diff --cached --check
+git diff --cached -- ItemData.json
+git commit -m "Update PoE 2 item data to <gameVersion>"
+git push origin HEAD:refs/heads/poe2-item-data
+```
+
+Wait for GitHub to serve the reviewed bytes at the [raw branch URL](https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-item-data/ItemData.json). Compare the served file with the committed file, then relaunch a loader-enabled build and verify a changed name or other reviewed catalog behavior. Use normal Apply to check generated rules in the game. The next launch can use the validated cache at `%LOCALAPPDATA%\PoeLurker\poe2-item-data.json` when offline.
+
+Seed and check the branch before shipping the one-time loader release. After that release, a compatible catalog update only needs the reviewed branch push. The loader accepts corrections at the active version and ignores a catalog with an older numeric version.

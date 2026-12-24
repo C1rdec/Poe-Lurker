@@ -1,25 +1,53 @@
 namespace PoeLurker.UI.Services;
 
+using System.Collections.Frozen;
+using System.Collections.Immutable;
+using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 
-internal static class ItemBaseTypes
+internal sealed class ItemBaseTypes
 {
-    private static readonly Lazy<ItemData> Data = new(Load);
-    internal static string GameVersion => Data.Value.GameVersion;
-    internal static string GamePatch => GameVersion?.Split('.', 4) is { Length: 4 } parts
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters =
+        {
+            new JsonStringEnumConverter<WeaponHandedness>(allowIntegerValues: false),
+            new JsonStringEnumConverter<ItemAttribute>(allowIntegerValues: false),
+        },
+    };
+
+    private readonly JsonElement _content;
+    private readonly ImmutableArray<BaseType> _weapons;
+    private readonly ImmutableArray<BaseType> _attributeBases;
+
+    private ItemBaseTypes(ItemData data, Version version, ImmutableArray<BaseType> bases, JsonElement content)
+    {
+        _content = content;
+        GameVersion = data.GameVersion;
+        Version = version;
+        All = bases;
+        BaseNames = bases.Select(item => item.Name).ToFrozenSet(StringComparer.Ordinal);
+        ItemClasses = [.. data.ItemClasses];
+        WeaponClasses = [.. data.WeaponClasses.Keys.Order(StringComparer.Ordinal)];
+        _weapons = [.. bases.Where(item => item.IsWeapon)];
+        _attributeBases = [.. bases.Where(item => item.ItemClass is "Body Armours" or "Boots" or "Gloves" or "Helmets")];
+    }
+
+    internal string GameVersion { get; }
+    internal Version Version { get; }
+    internal string GamePatch => GameVersion.Split('.', 4) is { Length: 4 } parts
         ? string.Join(".", parts, 0, 3)
         : GameVersion;
-    internal static IReadOnlyList<BaseType> All => Data.Value.BaseTypes;
-    internal static IReadOnlyList<string> ItemClasses => Data.Value.ItemClasses;
-    internal static IEnumerable<string> WeaponClasses => Data.Value.WeaponClasses.Keys.Order(StringComparer.Ordinal);
-    internal static IEnumerable<BaseType> Weapons => All.Where(item => item.IsWeapon);
-    private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass is
-        "Body Armours" or "Boots" or "Gloves" or "Helmets");
+    internal ImmutableArray<BaseType> All { get; }
+    internal FrozenSet<string> BaseNames { get; }
+    internal ImmutableArray<string> ItemClasses { get; }
+    internal ImmutableArray<string> WeaponClasses { get; }
 
-    internal static string GetSelectedWeaponClass(Build build, string weaponClassOverride)
+    internal string GetSelectedWeaponClass(Build build, string weaponClassOverride)
     {
         if (weaponClassOverride != null)
         {
@@ -33,10 +61,10 @@ internal static class ItemBaseTypes
 
         foreach (var (name, isMagic) in build.EquippedWeapons)
         {
-            var weapon = Weapons.FirstOrDefault(item => item.Name == name);
+            var weapon = _weapons.FirstOrDefault(item => item.Name == name);
             if (weapon == null && isMagic)
             {
-                weapon = Weapons.Where(item => $" {name} ".Contains($" {item.Name} ", StringComparison.Ordinal))
+                weapon = _weapons.Where(item => $" {name} ".Contains($" {item.Name} ", StringComparison.Ordinal))
                     .OrderByDescending(item => item.Name.Length).FirstOrDefault();
             }
 
@@ -49,7 +77,7 @@ internal static class ItemBaseTypes
         return null;
     }
 
-    private static string GetGuideVariantWeaponClass(ImportedGuideVariant variant)
+    private string GetGuideVariantWeaponClass(ImportedGuideVariant variant)
     {
         foreach (var item in variant.Weapons)
         {
@@ -75,7 +103,7 @@ internal static class ItemBaseTypes
                 "wand" => "Wands",
                 _ => null,
             };
-            mapped ??= WeaponClasses.Contains(item.ItemClassSlug) ? item.ItemClassSlug : Weapons.FirstOrDefault(weapon => weapon.Name == item.Name)?.ItemClass;
+            mapped ??= WeaponClasses.Contains(item.ItemClassSlug) ? item.ItemClassSlug : _weapons.FirstOrDefault(weapon => weapon.Name == item.Name)?.ItemClass;
             if (mapped != null && WeaponClasses.Contains(mapped))
             {
                 return mapped;
@@ -85,22 +113,22 @@ internal static class ItemBaseTypes
         return null;
     }
 
-    internal static IReadOnlyList<string> InferGuideAttributes(Build build)
+    internal IReadOnlyList<string> InferGuideAttributes(Build build)
         => build.ImportedGuide?.InferAttributes(GetGuideArmourVotes) ?? [];
 
-    private static IReadOnlyDictionary<string, decimal> GetGuideArmourVotes(ImportedGuideVariant variant)
+    private IReadOnlyDictionary<string, decimal> GetGuideArmourVotes(ImportedGuideVariant variant)
     {
         var votes = new Dictionary<string, decimal> { ["Str"] = 0, ["Dex"] = 0, ["Int"] = 0 };
         foreach (var item in variant.Armour)
         {
-            var requirements = AttributeBases.FirstOrDefault(baseType => baseType.Name == item.Name)?.AttributeRequirements;
-            if (requirements is not { Length: 1 })
+            var baseType = _attributeBases.FirstOrDefault(baseType => baseType.Name == item.Name);
+            if (baseType == null || baseType.AttributeRequirements.Length != 1)
             {
                 continue;
             }
 
             var matching = new[] { ItemAttribute.Str, ItemAttribute.Dex, ItemAttribute.Int }
-                .Where(attribute => requirements[0].HasFlag(attribute)).ToArray();
+                .Where(attribute => baseType.AttributeRequirements[0].HasFlag(attribute)).ToArray();
             foreach (var attribute in matching)
             {
                 votes[attribute.ToString()] += 1m / matching.Length;
@@ -110,11 +138,11 @@ internal static class ItemBaseTypes
         return votes;
     }
 
-    internal static string GetWeaponRule(string weaponClass)
-        => FilterText.GetWeaponRule(Weapons.Where(item => item.ItemClass == weaponClass)
+    internal string GetWeaponRule(string weaponClass)
+        => FilterText.GetWeaponRule(_weapons.Where(item => item.ItemClass == weaponClass)
             .Select(item => (item.Name, item.RequiredLevel)));
 
-    internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes)
+    internal string GetAttributeRule(IReadOnlyList<string> preferredAttributes)
     {
         if (preferredAttributes == null || preferredAttributes.Count == 0)
         {
@@ -123,8 +151,8 @@ internal static class ItemBaseTypes
 
         var dominantAttribute = Enum.Parse<ItemAttribute>(preferredAttributes[0]);
         var preferredCombination = Enum.Parse<ItemAttribute>(string.Join(", ", preferredAttributes));
-        var matches = AttributeBases.Where(item => item.AttributeRequirements?.Any(attributes =>
-            attributes == dominantAttribute || attributes == preferredCombination) == true).ToArray();
+        var matches = _attributeBases.Where(item => item.AttributeRequirements.Any(attributes =>
+            attributes == dominantAttribute || attributes == preferredCombination));
         var names = QuoteNames(matches);
         if (names.Length == 0)
         {
@@ -136,18 +164,64 @@ internal static class ItemBaseTypes
 
     private static string QuoteNames(IEnumerable<BaseType> items) => string.Join(' ', items.Select(item => $"\"{item.Name}\""));
 
-    private static ItemData Load()
+    internal bool HasSameContent(ItemBaseTypes other) => JsonElement.DeepEquals(_content, other._content);
+
+    internal static ItemBaseTypes LoadBundled()
     {
-        using var stream = typeof(ItemBaseTypes).Assembly.GetManifestResourceStream("PoeLurker.UI.Assets.Filter.ItemData.json");
-        return JsonSerializer.Deserialize<ItemData>(stream, new JsonSerializerOptions
-        {
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        });
+        using var stream = typeof(ItemBaseTypes).Assembly.GetManifestResourceStream("PoeLurker.UI.Assets.Filter.ItemData.json")
+            ?? throw new FileNotFoundException("The bundled PoE 2 item catalog is missing.");
+        using var reader = new StreamReader(stream);
+        return Parse(reader.ReadToEnd());
     }
 
-    private sealed record ItemData(string GameVersion, string[] ItemClasses, Dictionary<string, WeaponHandedness> WeaponClasses, BaseType[] BaseTypes);
+    internal static ItemBaseTypes Parse(string json)
+    {
+        using var document = JsonDocument.Parse(json, new JsonDocumentOptions { AllowDuplicateProperties = false });
+        var data = document.RootElement.Deserialize<ItemData>(JsonOptions);
+        if (data == null || !Version.TryParse(data.GameVersion, out var version)
+            || data.ItemClasses is not { Length: > 0 } || data.WeaponClasses is not { Count: > 0 }
+            || data.BaseTypes is not { Length: > 0 })
+        {
+            throw new JsonException("The item catalog requires a numeric game version and populated collections.");
+        }
 
-    [JsonConverter(typeof(JsonStringEnumConverter<WeaponHandedness>))]
+        var classes = new HashSet<string>(StringComparer.Ordinal);
+        if (data.ItemClasses.Any(name => string.IsNullOrWhiteSpace(name) || !classes.Add(name))
+            || data.WeaponClasses.Any(weapon => !classes.Contains(weapon.Key)
+                || weapon.Value is not (WeaponHandedness.OneHanded or WeaponHandedness.TwoHanded)))
+        {
+            throw new JsonException("The item catalog contains invalid item or weapon classes.");
+        }
+
+        const ItemAttribute allAttributes = ItemAttribute.Str | ItemAttribute.Dex | ItemAttribute.Int;
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        var bases = ImmutableArray.CreateBuilder<BaseType>(data.BaseTypes.Length);
+        foreach (var item in data.BaseTypes)
+        {
+            if (string.IsNullOrWhiteSpace(item?.Name) || !names.Add(item.Name))
+            {
+                throw new JsonException("The item catalog contains a blank or duplicate base type name.");
+            }
+
+            var handedness = item.ItemClass == null ? WeaponHandedness.None : data.WeaponClasses.GetValueOrDefault(item.ItemClass);
+            if ((item.ItemClass != null && !classes.Contains(item.ItemClass))
+                || (item.RequiredLevel.HasValue && (item.RequiredLevel < 1 || handedness == WeaponHandedness.None))
+                || (item.AttributeRequirements != null && (item.AttributeRequirements.Length == 0
+                    || item.AttributeRequirements.Any(attributes => (attributes & ~allAttributes) != 0))))
+            {
+                throw new JsonException($"Invalid equipment metadata for '{item.Name}'.");
+            }
+
+            bases.Add(new BaseType(item.Name, item.ItemClass, [.. item.AttributeRequirements ?? []], item.RequiredLevel, handedness));
+        }
+
+        return new ItemBaseTypes(data, version, bases.MoveToImmutable(), document.RootElement.Clone());
+    }
+
+    private sealed record ItemData(string GameVersion, string[] ItemClasses, Dictionary<string, WeaponHandedness> WeaponClasses, BaseTypeData[] BaseTypes);
+
+    private sealed record BaseTypeData(string Name, string ItemClass, ItemAttribute[] AttributeRequirements, int? RequiredLevel);
+
     internal enum WeaponHandedness
     {
         None = 0,
@@ -156,7 +230,6 @@ internal static class ItemBaseTypes
     }
 
     [Flags]
-    [JsonConverter(typeof(JsonStringEnumConverter<ItemAttribute>))]
     internal enum ItemAttribute
     {
         None = 0,
@@ -165,10 +238,9 @@ internal static class ItemBaseTypes
         Int = 4,
     }
 
-    internal sealed record BaseType(string Name, string ItemClass, ItemAttribute[] AttributeRequirements, int? RequiredLevel)
+    internal sealed record BaseType(string Name, string ItemClass, ImmutableArray<ItemAttribute> AttributeRequirements,
+        int? RequiredLevel, WeaponHandedness Handedness)
     {
-        internal WeaponHandedness Handedness => ItemClass == null ? WeaponHandedness.None : Data.Value.WeaponClasses.GetValueOrDefault(ItemClass);
-
         internal bool IsWeapon => Handedness != WeaponHandedness.None;
     }
 }

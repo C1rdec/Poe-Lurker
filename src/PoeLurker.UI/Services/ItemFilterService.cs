@@ -377,11 +377,7 @@ public class ItemFilterService
 
     public string StandaloneWeaponClass
     {
-        get
-        {
-            var weaponClass = _playerService.SettingsPlayer.StandaloneWeaponClass;
-            return weaponClass != null && ItemBaseTypes.WeaponClasses.Contains(weaponClass) ? weaponClass : null;
-        }
+        get => GetWeaponClass(null, ItemDataLoader.Default.Current);
 
         set
         {
@@ -435,38 +431,46 @@ public class ItemFilterService
         }
     }
 
-    internal IReadOnlyList<string> PreferredAttributes
+    internal string GetWeaponClass(Build build, ItemBaseTypes catalog)
     {
-        get
-        {
-            var selection = CustomAttributes;
-            return selection.Count > 0 ? selection : _build?.PreferredAttributes ?? [];
-        }
+        var player = _playerService.SettingsPlayer;
+        return build != null ? catalog.GetSelectedWeaponClass(build, player.BuildWeaponClass)
+            : catalog.WeaponClasses.Contains(player.StandaloneWeaponClass) ? player.StandaloneWeaponClass : null;
     }
 
-    internal string BuildAttributeRule => HighlightBuildAttribute
-        ? ItemBaseTypes.GetAttributeRule(PreferredAttributes)
+    internal IReadOnlyList<string> PreferredAttributes => GetPreferredAttributes(ItemDataLoader.Default.Current);
+
+    private IReadOnlyList<string> GetPreferredAttributes(ItemBaseTypes catalog)
+    {
+        var selection = CustomAttributes;
+        return selection.Count > 0 ? selection : _build?.IsImportedGuide == true
+            ? catalog.InferGuideAttributes(_build)
+            : _build?.PreferredAttributes ?? [];
+    }
+
+    internal string BuildAttributeRule => GetBuildAttributeRule(ItemDataLoader.Default.Current);
+
+    private string GetBuildAttributeRule(ItemBaseTypes catalog) => HighlightBuildAttribute
+        ? catalog.GetAttributeRule(GetPreferredAttributes(catalog))
         : null;
 
-    internal string BuildFilterRule
+    internal string BuildFilterRule => GetBuildFilterRule(ItemDataLoader.Default.Current);
+
+    private string GetBuildFilterRule(ItemBaseTypes catalog)
     {
-        get
+        var weaponRule = HighlightWeapon ? catalog.GetWeaponRule(GetWeaponClass(_build, catalog)) : null;
+        var attributeRule = GetBuildAttributeRule(catalog);
+        if (weaponRule != null)
         {
-            var weaponClass = _build == null ? StandaloneWeaponClass : _build.SelectedWeaponClass;
-            var weaponRule = HighlightWeapon ? ItemBaseTypes.GetWeaponRule(weaponClass) : null;
-            var attributeRule = BuildAttributeRule;
-            if (weaponRule != null)
-            {
-                weaponRule = "# Build - weapon progression\n" + weaponRule;
-            }
-
-            if (attributeRule != null)
-            {
-                attributeRule = "# Build - related armour\n" + attributeRule;
-            }
-
-            return attributeRule == null ? weaponRule : FilterText.Compose(weaponRule, attributeRule);
+            weaponRule = "# Build - weapon progression\n" + weaponRule;
         }
+
+        if (attributeRule != null)
+        {
+            attributeRule = "# Build - related armour\n" + attributeRule;
+        }
+
+        return attributeRule == null ? weaponRule : FilterText.Compose(weaponRule, attributeRule);
     }
 
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
@@ -581,7 +585,7 @@ public class ItemFilterService
             var pending = _pendingFilterApply;
             return !_lifetime.IsCancellationRequested && player == _playerService.SettingsPlayer && build == _build
                 && (scheduled != null ? pending == scheduled : pending == null || pending.Player != player)
-                && selection == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+                && selection == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle, selection.Catalog);
         }
 
         try
@@ -619,9 +623,8 @@ public class ItemFilterService
                 var economy = _economy;
                 if (economy?.IsUsable(_defaultEconomyLeague, DateTimeOffset.UtcNow) == true)
                 {
-                    var validBaseTypes = ItemBaseTypes.All.Select(item => item.Name).ToHashSet(StringComparer.Ordinal);
                     var items = economy.Items.Where(item => item != null
-                        && economy.CoveredCategories.Contains(item.Category) && validBaseTypes.Contains(item.BaseType));
+                        && economy.CoveredCategories.Contains(item.Category) && selection.Catalog.BaseNames.Contains(item.BaseType));
                     if (selection.HighlightValuableItems)
                     {
                         valuableRules = FilterText.GetValuableItemRules(items,
@@ -703,10 +706,13 @@ public class ItemFilterService
         }
     }
 
-    private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style)
-        => new(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
-            BuildFilterRule, HighlightValuableItems, GetCustomNinjaSoundPath(),
-            HideLowValueUniques ? MinimumUniqueExaltedValue : null);
+    private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style, ItemBaseTypes catalog = null)
+    {
+        catalog ??= ItemDataLoader.Default.Current;
+        return new(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
+            GetBuildFilterRule(catalog), HighlightValuableItems, GetCustomNinjaSoundPath(),
+            HideLowValueUniques ? MinimumUniqueExaltedValue : null, catalog);
+    }
 
     private string GetCustomNinjaSoundPath() => HighlightValuableItems && HasCustomNinjaSound
         ? AssetService.GetFilePath(SoundService.NinjaFilterSoundFileName)
@@ -784,7 +790,7 @@ public class ItemFilterService
             var previousVersion = FilterVersion;
             await GetBaseFilterContentAsync(url);
             if (player != _playerService.SettingsPlayer
-                || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle)
+                || selection != GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle, selection.Catalog)
                 || (!selection.UsesEconomy && previousVersion == FilterVersion && !string.IsNullOrEmpty(previousVersion)))
             {
                 return false;
@@ -810,7 +816,7 @@ public class ItemFilterService
     }
 
     private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules,
-        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue)
+        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue, ItemBaseTypes Catalog)
     {
         public bool UsesEconomy => HighlightValuableItems || MinimumUniqueExaltedValue.HasValue;
     }
