@@ -21,7 +21,7 @@ public class MaxrollTests
             using var handler = new PlannerHandler();
             using var http = new HttpClient(handler);
             var pathOfBuilding = new PathOfBuildingService();
-            var service = new BuildService(pathOfBuilding, new MobalyticsService(http), root.FullName,
+            var service = new BuildService(pathOfBuilding, new MobalyticsService(http, pathOfBuilding), root.FullName,
                 Path.Combine(root.FullName, "pob"), new MaxrollService(http));
             var token = TestContext.Current.CancellationToken;
 
@@ -147,7 +147,7 @@ public class MaxrollTests
         {
             using var http = new HttpClient(new PlannerHandler(shadow: true));
             var pathOfBuilding = new PathOfBuildingService();
-            var service = new BuildService(pathOfBuilding, new MobalyticsService(http), root.FullName,
+            var service = new BuildService(pathOfBuilding, new MobalyticsService(http, pathOfBuilding), root.FullName,
                 Path.Combine(root.FullName, "pob"), new MaxrollService(http));
             var token = TestContext.Current.CancellationToken;
 

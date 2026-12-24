@@ -22,7 +22,7 @@ public class MobalyticsTests
             using var handler = new GuideHandler();
             using var client = new HttpClient(handler);
             var pathOfBuilding = new PathOfBuildingService();
-            var mobalytics = new MobalyticsService(client);
+            var mobalytics = new MobalyticsService(client, pathOfBuilding);
             var builds = new BuildService(pathOfBuilding, mobalytics, root.FullName, Path.Combine(root.FullName, "missing-pob"));
             var token = TestContext.Current.CancellationToken;
 
@@ -115,7 +115,7 @@ public class MobalyticsTests
     {
         using var handler = new GuideHandler { AuthorName = sourceAuthor };
         using var client = new HttpClient(handler);
-        var service = new MobalyticsService(client);
+        var service = new MobalyticsService(client, new PathOfBuildingService());
         var token = TestContext.Current.CancellationToken;
         await Assert.ThrowsAsync<ArgumentException>(() => service.GetGuideAsync("https://mobalytics.gg.example.com/poe-2/builds/guide", token));
         Assert.Empty(handler.Operations);
@@ -123,6 +123,24 @@ public class MobalyticsTests
         Assert.Equal(GuideId, guide.DocumentId);
         Assert.Equal(expectedAuthor, guide.Author);
         Assert.Contains("userGeneratedDocumentBySlugifiedName", handler.Operations);
+    }
+
+    [Fact]
+    public async Task GuideDropsUnallocatedAttributeMetadataFromPlannerPassives()
+    {
+        using var handler = new GuideHandler { IncludeAttributeMetadata = true };
+        using var client = new HttpClient(handler);
+        var pathOfBuilding = new PathOfBuildingService(client);
+        var service = new MobalyticsService(client, pathOfBuilding);
+
+        var guide = await service.GetGuideAsync(Url, TestContext.Current.CancellationToken);
+        var variant = Assert.Single(guide.Variants, variant => variant.Id == "early");
+        var build = PathOfBuildingService.ConvertNativeBuild(variant.NativeBuild, "Poe Lurker", false, true, false);
+        var passives = JsonNode.Parse(build)!["passives"]!.AsArray();
+
+        Assert.Equal(["spells18", "intelligence15", "attributes57", "export-only"], passives.Select(node => node!["id"]!.GetValue<string>()));
+        Assert.Equal(2, passives[2]!["weapon_set"]!.GetValue<int>());
+        Assert.Equal("Int", passives[2]!["additional_text"]!.GetValue<string>());
     }
 
     [Fact]
@@ -226,11 +244,30 @@ public class MobalyticsTests
     private sealed class GuideHandler : HttpMessageHandler
     {
         public bool FailExport { get; set; }
+        public bool IncludeAttributeMetadata { get; set; }
         public string AuthorName { get; set; } = "Guide Author";
         public List<string> Operations { get; } = [];
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            if (request.Method == HttpMethod.Get)
+            {
+                Assert.True(IncludeAttributeMetadata);
+                Assert.Equal("https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/main/data.json", request.RequestUri!.AbsoluteUri);
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("""
+                        {"nodes":{
+                            "4739":{"id":"spells18"},
+                            "56935":{"id":"intelligence15"},
+                            "14543":{"id":"attributes57"},
+                            "34058":{"id":"intelligence35_"},
+                            "61042":{"id":"attributes62"}
+                        }}
+                        """),
+                };
+            }
+
             Assert.Equal(HttpMethod.Post, request.Method);
             Assert.Equal("https://mobalytics.gg/api/poe-2/v1/graphql/query", request.RequestUri!.AbsoluteUri);
             var input = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!;
@@ -246,6 +283,18 @@ public class MobalyticsTests
                     inventory_slots = Array.Empty<object>(),
                     futureField = id,
                 });
+                if (IncludeAttributeMetadata && id == "early")
+                {
+                    native = """
+                        {"name":"early","passives":[
+                            {"id":"spells18"},{"id":"intelligence15"},
+                            {"id":"attributes57","weapon_set":2,"additional_text":"Int"},
+                            {"id":"export-only"},
+                            {"id":"intelligence15"},{"id":"intelligence35_"},{"id":"attributes62"}
+                        ]}
+                        """;
+                }
+
                 return Ok("userGeneratedDocumentById", new { exportToGame = native });
             }
 
@@ -266,6 +315,24 @@ public class MobalyticsTests
                 }
                 """);
             document!["author"] = AuthorName == null ? null : new JsonObject { ["name"] = AuthorName };
+            if (IncludeAttributeMetadata)
+            {
+                Assert.Contains("mainTree { selectedSlugs }", query);
+                Assert.Contains("set2Tree { selectedSlugs }", query);
+                document["data"]!["buildVariants"]!["values"]![0]!["passiveTree"] = JsonNode.Parse("""
+                    {
+                        "mainTree":{"selectedSlugs":["node-4739","node-56935"]},
+                        "set2Tree":{"selectedSlugs":["node-14543"]},
+                        "attributeNodes":[
+                            {"nodeSlug":"node-56935","attribute":"any"},
+                            {"nodeSlug":"node-14543","attribute":"int"},
+                            {"nodeSlug":"node-34058","attribute":"any"},
+                            {"nodeSlug":"node-61042","attribute":"any"}
+                        ]
+                    }
+                    """);
+            }
+
             return Ok(field, document);
         }
 

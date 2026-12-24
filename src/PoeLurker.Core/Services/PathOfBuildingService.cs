@@ -47,7 +47,11 @@ public class PathOfBuildingService : HttpServiceBase
     /// <summary>
     /// Initializes a new instance of the <see cref="PathOfBuildingService"/> class.
     /// </summary>
-    public PathOfBuildingService()
+    public PathOfBuildingService() : this(null)
+    {
+    }
+
+    internal PathOfBuildingService(System.Net.Http.HttpClient client) : base(client)
     {
     }
 
@@ -165,6 +169,12 @@ public class PathOfBuildingService : HttpServiceBase
         {
             return _initializeTask ??= LoadAsync();
         }
+    }
+
+    internal async Task<IReadOnlyDictionary<string, string>> GetPassiveNodeIdsAsync(CancellationToken token)
+    {
+        await InitializeAsync().WaitAsync(token).ConfigureAwait(false);
+        return _nodeIdMap;
     }
 
     private async Task LoadAsync()

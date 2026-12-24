@@ -18,7 +18,12 @@ public class MobalyticsService : HttpServiceBase
         id status updatedAt author { name } tags { data { groupSlug name } }
         content { ... on NgfDocumentCmWidgetContentVariantsV1 { data { childrenVariants { id title } } } }
         data { name pobCode buildVariants { values { id
-            passiveTree { attributeNodes { attribute nodeSlug } }
+            passiveTree {
+                mainTree { selectedSlugs }
+                set1Tree { selectedSlugs } set2Tree { selectedSlugs } set3Tree { selectedSlugs }
+                ascendancyTree { selectedSlugs }
+                attributeNodes { attribute nodeSlug }
+            }
             skillGems {
                 gemRequirements { str dex int }
                 gems { activeSkill { name gemSlug level gemIconURL iconURL } subSkills { gemSlug iconURL } }
@@ -44,7 +49,12 @@ public class MobalyticsService : HttpServiceBase
         }
         """;
 
-    public MobalyticsService(HttpClient client) : base(client) { }
+    private readonly PathOfBuildingService _pathOfBuildingService;
+
+    public MobalyticsService(HttpClient client, PathOfBuildingService pathOfBuildingService) : base(client)
+    {
+        _pathOfBuildingService = pathOfBuildingService;
+    }
 
     public async Task<string> GetPobCodeAsync(string buildUrl, CancellationToken token = default)
     {
@@ -128,6 +138,7 @@ public class MobalyticsService : HttpServiceBase
                 throw new InvalidDataException("Mobalytics returned an invalid Build Planner export.");
             }
 
+            await ReconcileAttributePassivesAsync(native["passives"] as JsonArray, data["passiveTree"], token).ConfigureAwait(false);
             if (new[] { "passives", "skills", "inventory_slots" }.Any(field => native[field] is JsonArray { Count: > 0 }))
             {
                 variant.NativeBuild = native;
@@ -174,6 +185,50 @@ public class MobalyticsService : HttpServiceBase
         }
 
         return variant;
+    }
+
+    private async Task ReconcileAttributePassivesAsync(JsonArray passives, JsonNode tree, CancellationToken token)
+    {
+        if (passives is not { Count: > 0 } || tree?["attributeNodes"] is not JsonArray { Count: > 0 } attributeNodes)
+        {
+            return;
+        }
+
+        var allocated = new[] { "mainTree", "set1Tree", "set2Tree", "set3Tree", "ascendancyTree" }
+            .SelectMany(branch => Array(tree[branch]?["selectedSlugs"]))
+            .Select(Text)
+            .ToHashSet(StringComparer.Ordinal);
+        if (allocated.Count == 0)
+        {
+            return;
+        }
+
+        var nodeIds = await _pathOfBuildingService.GetPassiveNodeIdsAsync(token).ConfigureAwait(false);
+        string PlannerId(string slug)
+        {
+            const string prefix = "node-";
+            return slug?.StartsWith(prefix, StringComparison.Ordinal) == true
+                && nodeIds.TryGetValue(slug[prefix.Length..], out var id) ? id : null;
+        }
+
+        var allocatedIds = allocated.Select(PlannerId).ToHashSet(StringComparer.Ordinal);
+        if (allocatedIds.Contains(null))
+        {
+            return;
+        }
+
+        var attributeIds = attributeNodes.Select(node => PlannerId(Text(node?["nodeSlug"]))).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        var seenPlainAttributes = new HashSet<string>(StringComparer.Ordinal);
+
+        // The native export can append attribute metadata as passive allocations, even for deselected nodes.
+        foreach (var passive in passives.OfType<JsonObject>().ToArray())
+        {
+            if (passive["id"] is JsonValue value && value.TryGetValue<string>(out var id) && attributeIds.Contains(id)
+                && (!allocatedIds.Contains(id) || (passive.Count == 1 && !seenPlainAttributes.Add(id))))
+            {
+                passives.Remove(passive);
+            }
+        }
     }
 
     private static void AddItem(JsonNode item, List<GuideItem> destination, List<string> uniqueItems)
