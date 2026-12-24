@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-24T11:23:12.375785+00:00",
+  "updatedAtUtc": "2026-12-24T12:28:46.315934+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -69339,8 +69339,8 @@
           }
         ],
         "rates": {
-          "exalted": 303.4,
-          "chaos": 25.42
+          "exalted": 291.4,
+          "chaos": 23.63
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -69357,19 +69357,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 430.0,
-          "listingCount": 39,
+          "primaryValue": 394.2,
+          "listingCount": 43,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": 120.6,
+            "totalChange": 7.06,
             "data": [
               0,
-              88.92,
-              58.75,
-              71.16,
-              99.44,
-              125.0,
-              120.6
+              -15.97,
+              -9.4,
+              5.57,
+              19.12,
+              16.78,
+              7.06
             ]
           },
           "explicitModifiers": [
@@ -69393,19 +69393,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 28.0,
-          "listingCount": 44,
+          "primaryValue": 32.0,
+          "listingCount": 22,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 64.71,
+            "totalChange": 113.3,
             "data": [
               0,
-              -11.76,
-              11.76,
-              5.88,
-              0,
-              5.88,
-              64.71
+              26.67,
+              20,
+              13.33,
+              20,
+              86.67,
+              113.3
             ]
           },
           "explicitModifiers": [
@@ -69429,19 +69429,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 24.0,
+          "primaryValue": 25.0,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 126.0,
+            "totalChange": 113.6,
             "data": [
               0,
-              10.2,
-              36.98,
-              43.51,
-              60.06,
-              78.89,
-              126.0
+              24.31,
+              30.22,
+              45.24,
+              62.33,
+              105.0,
+              113.6
             ]
           },
           "explicitModifiers": [
@@ -69762,19 +69762,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 13.0,
-          "listingCount": 98,
+          "primaryValue": 15.0,
+          "listingCount": 41,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 62.5,
+            "totalChange": 114.3,
             "data": [
               0,
-              -12.5,
-              0,
-              12.5,
-              25,
-              150,
-              62.5
+              14.29,
+              28.57,
+              42.86,
+              185.7,
+              85.71,
+              114.3
             ]
           },
           "explicitModifiers": [
@@ -69799,19 +69799,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 4.13,
-          "listingCount": 2861,
+          "primaryValue": 4.06,
+          "listingCount": 2715,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 137.3,
+            "totalChange": 70.18,
             "data": [
               0,
-              37.07,
-              44.07,
-              15.86,
-              129.7,
-              187.2,
-              137.3
+              5.1,
+              -15.48,
+              67.59,
+              109.5,
+              73.11,
+              70.18
             ]
           },
           "explicitModifiers": [
@@ -69908,19 +69908,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 1.3,
-          "listingCount": 87,
+          "primaryValue": 3.0,
+          "listingCount": 28,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -0.56,
+            "totalChange": 145.6,
             "data": [
               0,
-              -6.47,
-              -12.68,
-              -3.88,
-              -4.68,
-              11.46,
-              -0.56
+              -6.64,
+              2.77,
+              1.92,
+              19.18,
+              6.32,
+              145.6
             ]
           },
           "explicitModifiers": [
@@ -69930,6 +69930,76 @@
               "statIds": [
                 "spirit_+%_per_stackable_unique_jewel"
               ]
+            }
+          ]
+        },
+        {
+          "id": 377,
+          "itemId": "Controlled Metamorphosis Diamond",
+          "detailsId": "controlled-metamorphosis-diamond",
+          "name": "Controlled Metamorphosis",
+          "baseType": "Diamond",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0JyZWFjaEpld2VsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c17747ff2/BreachJewel.png",
+          "flavourText": "Our world was dying, but we chose to survive.\r\nWe broke free from the chains within.",
+          "levelRequired": 0,
+          "category": "[Jewel]",
+          "limitedTo": 1,
+          "radius": "Variable",
+          "primaryValue": 2.0,
+          "listingCount": 1111,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 391.3,
+            "data": [
+              0,
+              -21.58,
+              -33.93,
+              -54.9,
+              -37.43,
+              145.6,
+              391.3
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Only affects Passives in Medium-Large Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Large Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Massive Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Medium Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Very Large Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Very Small Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Medium-Small Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Small Ring",
+              "optional": true
+            },
+            {
+              "text": "Passives in Radius can be Allocated without being connected to your tree",
+              "optional": false
+            },
+            {
+              "text": "-(20-5)% to all [ElementalDamage|Elemental] [Resistances]",
+              "optional": false
             }
           ]
         },
@@ -69944,19 +70014,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "radius": "Very Large",
-          "primaryValue": 1.3,
-          "listingCount": 4412,
+          "primaryValue": 1.35,
+          "listingCount": 4475,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 65.73,
+            "totalChange": 77.37,
             "data": [
               0,
-              -2.58,
-              37.96,
-              20.15,
-              63.56,
-              27.63,
-              65.73
+              41.61,
+              23.33,
+              67.88,
+              31.0,
+              70.11,
+              77.37
             ]
           },
           "explicitModifiers": [
@@ -69969,11 +70039,11 @@
               "optional": true
             },
             {
-              "text": "Glorifying the defilement of (405-30143) souls in tribute to Tecrod\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "text": "Glorifying the defilement of (163-30805) souls in tribute to Ulaman\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
               "optional": true
             },
             {
-              "text": "Glorifying the defilement of (163-30805) souls in tribute to Ulaman\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "text": "Glorifying the defilement of (222-30522) souls in tribute to Tecrod\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
               "optional": true
             },
             {
@@ -70023,76 +70093,6 @@
           ]
         },
         {
-          "id": 377,
-          "itemId": "Controlled Metamorphosis Diamond",
-          "detailsId": "controlled-metamorphosis-diamond",
-          "name": "Controlled Metamorphosis",
-          "baseType": "Diamond",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0JyZWFjaEpld2VsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c17747ff2/BreachJewel.png",
-          "flavourText": "Our world was dying, but we chose to survive.\r\nWe broke free from the chains within.",
-          "levelRequired": 0,
-          "category": "[Jewel]",
-          "limitedTo": 1,
-          "radius": "Variable",
-          "primaryValue": 1.0,
-          "listingCount": 1404,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 155.2,
-            "data": [
-              0,
-              3.92,
-              -18.51,
-              -31.34,
-              -53.14,
-              -34.98,
-              155.2
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Only affects Passives in Medium-Large Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Large Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Massive Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Medium Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Very Large Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Very Small Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Medium-Small Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Small Ring",
-              "optional": true
-            },
-            {
-              "text": "Passives in Radius can be Allocated without being connected to your tree",
-              "optional": false
-            },
-            {
-              "text": "-(20-5)% to all [ElementalDamage|Elemental] [Resistances]",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 402,
           "itemId": "Megalomaniac Diamond",
           "detailsId": "megalomaniac-diamond",
@@ -70104,18 +70104,18 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "primaryValue": 1.0,
-          "listingCount": 9508,
+          "listingCount": 9609,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -47.37,
+            "totalChange": -50,
             "data": [
               0,
-              5.26,
-              5.26,
-              5.26,
-              -47.37,
-              -47.37,
-              -47.37
+              0,
+              0,
+              -50,
+              -50,
+              -50,
+              -50
             ]
           }
         },
@@ -70130,19 +70130,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.5082,
+          "primaryValue": 0.843,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -49.18,
+            "totalChange": 4.18,
             "data": [
               0,
-              -19.08,
-              -36.15,
-              -32.76,
-              -44.92,
-              -32.8,
-              -49.18
+              -21.09,
+              -16.89,
+              -31.93,
+              -16.95,
+              -37.19,
+              4.18
             ]
           },
           "explicitModifiers": [
@@ -70235,10 +70235,6 @@
               "optional": true
             },
             {
-              "text": "+(30-48)% [Surpassing] chance to [Pierce|Pierce] a target",
-              "optional": true
-            },
-            {
               "text": "(15-25)% increased [Exposure] Effect",
               "optional": true
             },
@@ -70252,6 +70248,10 @@
             },
             {
               "text": "(5-10)% increased [StunThreshold|Stun Threshold]",
+              "optional": true
+            },
+            {
+              "text": "+(30-50)% [Surpassing] chance to [Pierce|Pierce] a target",
               "optional": true
             },
             {
@@ -70413,6 +70413,54 @@
           ]
         },
         {
+          "id": 383,
+          "itemId": "Heroic Tragedy Timeless Jewel",
+          "detailsId": "heroic-tragedy-timeless-jewel",
+          "name": "Heroic Tragedy",
+          "baseType": "Timeless Jewel",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0V4cGVkaXRpb25KZXdlbCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8356e82d27/ExpeditionJewel.png",
+          "flavourText": "They believed themselves courageous and selfless,\r\nbut that bravery became the doom at their door.",
+          "levelRequired": 0,
+          "category": "[Jewel]",
+          "radius": "Very Large",
+          "primaryValue": 0.4654,
+          "listingCount": 7282,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 14.32,
+            "data": [
+              0,
+              -21.58,
+              -22.92,
+              -36.86,
+              -37.43,
+              -32.34,
+              14.32
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Remembrancing (112-7959) songworthy deeds by the line of Medved\nPassives in radius are Conquered by the Kalguur",
+              "optional": true
+            },
+            {
+              "text": "Remembrancing (1680-4004) songworthy deeds by the line of Vorana\nPassives in radius are Conquered by the Kalguur",
+              "optional": true
+            },
+            {
+              "text": "Remembrancing (113-7980) songworthy deeds by the line of Olroth\nPassives in radius are Conquered by the Kalguur",
+              "optional": true
+            },
+            {
+              "text": "[Historic]",
+              "optional": false,
+              "statIds": [
+                "local_is_alternate_tree_jewel"
+              ]
+            }
+          ]
+        },
+        {
           "id": 404,
           "itemId": "The Adorned Diamond",
           "detailsId": "the-adorned-diamond",
@@ -70423,19 +70471,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.3935,
-          "listingCount": 656,
+          "primaryValue": 0.4612,
+          "listingCount": 789,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -23.39,
+            "totalChange": -51.73,
             "data": [
               0,
-              86.0,
-              5.67,
-              -12.72,
-              -28.51,
-              -45.45,
-              -23.39
+              -43.19,
+              -53.08,
+              -61.57,
+              -70.67,
+              -58.81,
+              -51.73
             ]
           },
           "explicitModifiers": [
@@ -70518,54 +70566,6 @@
           ]
         },
         {
-          "id": 383,
-          "itemId": "Heroic Tragedy Timeless Jewel",
-          "detailsId": "heroic-tragedy-timeless-jewel",
-          "name": "Heroic Tragedy",
-          "baseType": "Timeless Jewel",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0V4cGVkaXRpb25KZXdlbCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8356e82d27/ExpeditionJewel.png",
-          "flavourText": "They believed themselves courageous and selfless,\r\nbut that bravery became the doom at their door.",
-          "levelRequired": 0,
-          "category": "[Jewel]",
-          "radius": "Very Large",
-          "primaryValue": 0.2754,
-          "listingCount": 7029,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -29.69,
-            "data": [
-              0,
-              3.92,
-              -18.51,
-              -19.9,
-              -34.39,
-              -34.98,
-              -29.69
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Remembrancing (112-7959) songworthy deeds by the line of Medved\nPassives in radius are Conquered by the Kalguur",
-              "optional": true
-            },
-            {
-              "text": "Remembrancing (1680-4004) songworthy deeds by the line of Vorana\nPassives in radius are Conquered by the Kalguur",
-              "optional": true
-            },
-            {
-              "text": "Remembrancing (113-7980) songworthy deeds by the line of Olroth\nPassives in radius are Conquered by the Kalguur",
-              "optional": true
-            },
-            {
-              "text": "[Historic]",
-              "optional": false,
-              "statIds": [
-                "local_is_alternate_tree_jewel"
-              ]
-            }
-          ]
-        },
-        {
           "id": 400,
           "itemId": "Flesh Crucible Diamond",
           "detailsId": "flesh-crucible-diamond",
@@ -70576,19 +70576,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.118,
-          "listingCount": 3412,
+          "primaryValue": 0.1686,
+          "listingCount": 3653,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -44.66,
+            "totalChange": -31.04,
             "data": [
               0,
-              14.62,
-              6.92,
-              2.99,
-              -13.92,
-              -48.82,
-              -44.66
+              -6.72,
+              -10.15,
+              -24.9,
+              -55.35,
+              -51.72,
+              -31.04
             ]
           },
           "explicitModifiers": [
@@ -70734,19 +70734,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 0.03935,
-          "listingCount": 7685,
+          "primaryValue": 0.04215,
+          "listingCount": 7577,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -9.6,
+            "totalChange": -17.17,
             "data": [
               0,
-              16.91,
-              4.78,
-              2.99,
-              -24.33,
-              -16.4,
-              -9.6
+              -10.38,
+              -11.91,
+              -35.27,
+              -28.49,
+              -22.68,
+              -17.17
             ]
           },
           "explicitModifiers": [
@@ -70871,19 +70871,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.0033,
+          "primaryValue": 0.00343,
           "listingCount": 10000,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -40.11,
+            "totalChange": -43.49,
             "data": [
               0,
-              10.16,
-              -41.02,
-              -30.31,
-              -40.29,
-              -39.02,
-              -40.11
+              -46.46,
+              -36.74,
+              -45.8,
+              -44.65,
+              -45.63,
+              -43.49
             ]
           },
           "explicitModifiers": [
@@ -70937,10 +70937,6 @@
             },
             {
               "text": "+1 to Level of all Comet Skills",
-              "optional": true
-            },
-            {
-              "text": "+1 to Level of all Elemental Invocation Skills",
               "optional": true
             },
             {
@@ -71212,6 +71208,26 @@
               "optional": true
             },
             {
+              "text": "+(1-2) to Level of all Elemental Invocation Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Bone Offering Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Frost Bomb Skills",
+              "optional": true
+            },
+            {
+              "text": "+2 to Level of all Herald of Plague Skills",
+              "optional": true
+            },
+            {
+              "text": "+(1-2) to Level of all Scrap Collector Skills",
+              "optional": true
+            },
+            {
               "text": "+(1-2) to Level of all Shadow Extraction Skills",
               "optional": true
             },
@@ -71344,7 +71360,7 @@
               "optional": true
             },
             {
-              "text": "+1 to Level of all Cloak of Darkness Skills",
+              "text": "+(1-2) to Level of all Cloak of Darkness Skills",
               "optional": true
             },
             {
@@ -71645,8 +71661,8 @@
           }
         ],
         "rates": {
-          "exalted": 303.4,
-          "chaos": 25.42
+          "exalted": 291.4,
+          "chaos": 23.63
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -71662,19 +71678,19 @@
           "flavourText": "In the coldest depths of the Winter of the World, overrun by darkness and fighting to the last, life itself clung to existence by the barest remaining thread.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 3994,
-          "listingCount": 8,
+          "primaryValue": 2545,
+          "listingCount": 20,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 284.4,
+            "totalChange": 108.6,
             "data": [
               0,
-              17.42,
-              32.34,
-              24.35,
-              83.93,
-              123.8,
-              284.4
+              12.7,
+              5.9,
+              56.64,
+              90.57,
+              227.4,
+              108.6
             ]
           },
           "explicitModifiers": [
@@ -71725,19 +71741,19 @@
           "flavourText": "By fire and ice, perhaps the end of the world.\r\nThey did not fall on their knees and lament.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 3.42,
-          "listingCount": 636,
+          "primaryValue": 3.38,
+          "listingCount": 852,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 313.4,
+            "totalChange": 269.5,
             "data": [
               0,
-              10.75,
-              10.29,
-              89.71,
-              87.19,
-              287.2,
-              313.4
+              -0.42,
+              71.29,
+              69.01,
+              249.6,
+              273.3,
+              269.5
             ]
           },
           "explicitModifiers": [
@@ -71781,19 +71797,19 @@
           "flavourText": "Centuries of peace brought immense wealth to Keth,\r\nbut many worried that it had also left the people soft.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00659,
-          "listingCount": 544,
+          "primaryValue": 0.00686,
+          "listingCount": 563,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -22.56,
+            "totalChange": 77.26,
             "data": [
               0,
-              -54.52,
-              -61.81,
-              -54.88,
-              -61.34,
-              -21.03,
-              -22.56
+              -16.02,
+              -0.78,
+              -14.99,
+              73.64,
+              70.28,
+              77.26
             ]
           },
           "explicitModifiers": [
@@ -71830,19 +71846,19 @@
           "flavourText": "All rejoiced when Solerai and Lundara shattered the grey sky,\r\nbut with the cold banished, sandier climes began to creep in...",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00659,
-          "listingCount": 153,
+          "primaryValue": 0.00686,
+          "listingCount": 159,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -68.41,
+            "totalChange": -55.71,
             "data": [
               0,
-              -25.74,
-              -84.42,
-              -83.84,
-              -22.63,
-              -51.68,
-              -68.41
+              -79.02,
+              -78.24,
+              4.2,
+              -34.93,
+              -57.46,
+              -55.71
             ]
           },
           "explicitModifiers": [
@@ -71879,19 +71895,19 @@
           "flavourText": "The path forward is unknown,\r\nbut someone must lead.\r\nLet it be the best of us.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00659,
-          "listingCount": 528,
+          "primaryValue": 0.00686,
+          "listingCount": 551,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -22.56,
+            "totalChange": 77.26,
             "data": [
               0,
-              -54.52,
-              -61.81,
-              -60.4,
-              -22.56,
-              -25.03,
-              -22.56
+              -16.02,
+              -12.92,
+              70.28,
+              64.86,
+              70.28,
+              77.26
             ]
           },
           "explicitModifiers": [
@@ -71946,13 +71962,98 @@
           }
         ],
         "rates": {
-          "exalted": 303.4,
-          "chaos": 25.42
+          "exalted": 291.4,
+          "chaos": 23.63
         },
         "primary": "divine",
         "secondary": "chaos"
       },
       "lines": [
+        {
+          "id": 870,
+          "itemId": "Anoint in Blood Irradiated Tablet",
+          "detailsId": "anoint-in-blood-irradiated-tablet",
+          "name": "Anoint in Blood",
+          "baseType": "Irradiated Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRWYW1waXJlVW5pcXVlMSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e67db15b71/PrecursorTabletVampireUnique1.png",
+          "flavourText": "An offering of blood to whet their sanguine appetite.\r\nInvoke the pact, and slake their violent thirst.",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 9.2,
+          "listingCount": 13,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 0,
+            "data": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              0
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n(2-3) uses remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_irradiated_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Cannot be applied to Hunting Grounds",
+              "optional": false
+            },
+            {
+              "text": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+              "optional": true
+            },
+            {
+              "text": "Contains 2 additional [Shrine|Shrines] to Romira",
+              "optional": true
+            },
+            {
+              "text": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+              "optional": true
+            },
+            {
+              "text": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+              "optional": true
+            },
+            {
+              "text": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+              "optional": true
+            },
+            {
+              "text": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+              "optional": true
+            },
+            {
+              "text": "Map contains The Black Crow and many packs of bramble beasts",
+              "optional": true
+            },
+            {
+              "text": "Map contains The Sandstrider and many packs aquatic mutations",
+              "optional": true
+            },
+            {
+              "text": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+              "optional": true
+            },
+            {
+              "text": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+              "optional": true
+            },
+            {
+              "text": "Map contains an additional [Strongbox]",
+              "optional": true
+            }
+          ]
+        },
         {
           "id": 411,
           "itemId": "The Grand Project Irradiated Tablet",
@@ -71963,19 +72064,19 @@
           "flavourText": "\"I see a pattern in these towers. Whoever the Precursors were, they sought to master\r\nthis world, to shape it as they saw fit. My people had the same ambition...\"",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 8.18,
-          "listingCount": 1163,
+          "primaryValue": 8.24,
+          "listingCount": 1205,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 44.64,
+            "totalChange": 38.34,
             "data": [
               0,
-              5.22,
-              8.81,
-              18.83,
-              39.7,
-              60.59,
-              44.64
+              3.41,
+              12.94,
+              32.78,
+              52.63,
+              37.46,
+              38.34
             ]
           },
           "implicitModifiers": [
@@ -72007,19 +72108,19 @@
           "flavourText": "\"If they had ever completed the tower network,\r\nit could have changed the face of the world...\"",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 2.0,
-          "listingCount": 1033,
+          "primaryValue": 2.57,
+          "listingCount": 618,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 24.51,
+            "totalChange": 32.92,
             "data": [
               0,
-              20.39,
-              -14.81,
-              28.11,
-              24.51,
-              56.89,
-              24.51
+              -29.24,
+              6.41,
+              3.42,
+              30.31,
+              3.42,
+              32.92
             ]
           },
           "implicitModifiers": [
@@ -72051,19 +72152,19 @@
           "flavourText": "The Well was naught.\r\nThe Precursors dug too deep.\r\nThe Well always had been.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.5863,
-          "listingCount": 2447,
+          "primaryValue": 0.5923,
+          "listingCount": 2352,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -60.27,
+            "totalChange": -66.65,
             "data": [
               0,
-              20.36,
-              -28.91,
-              -39.24,
-              -42.77,
-              -58.08,
-              -60.27
+              -40.93,
+              -49.52,
+              -52.45,
+              -65.17,
+              -66.99,
+              -66.65
             ]
           },
           "implicitModifiers": [
@@ -72102,19 +72203,19 @@
           "flavourText": "When darkness comes, we pray for light.\r\nWhen darkness is all that there is,\r\nwe pray for death.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1574,
-          "listingCount": 7937,
+          "primaryValue": 0.2116,
+          "listingCount": 7832,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -38.71,
+            "totalChange": -16.86,
             "data": [
               0,
-              -0.93,
-              -11.21,
-              -12.72,
-              -14.22,
-              -0.82,
-              -38.71
+              -10.38,
+              -11.91,
+              -13.41,
+              0.11,
+              -38.14,
+              -16.86
             ]
           },
           "implicitModifiers": [
@@ -72144,6 +72245,50 @@
           ]
         },
         {
+          "id": 414,
+          "itemId": "Season of the Hunt Overseer Tablet",
+          "detailsId": "season-of-the-hunt-overseer-tablet",
+          "name": "Season of the Hunt",
+          "baseType": "Overseer Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRPdmVyc2VlclVuaXF1ZTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e9a1b34d86/PrecursorTabletOverseerUnique1.png",
+          "flavourText": "Darkness and light, naught but forest between.\r\nAs the forest fades, the twilight hunt begins.",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.2076,
+          "listingCount": 612,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 327.9,
+            "data": [
+              0,
+              -66.48,
+              -7.59,
+              -45.68,
+              -30.74,
+              -18.88,
+              327.9
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(4-5) uses remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_map_bosses_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "[MapBoss|Map Bosses] are Hunted by [AzmeriSpirit|Azmeri Spirits]",
+              "optional": false,
+              "statIds": [
+                "map_boss_is_possessed"
+              ]
+            }
+          ]
+        },
+        {
           "id": 410,
           "itemId": "Clear Skies Delirium Tablet",
           "detailsId": "clear-skies-delirium-tablet",
@@ -72153,19 +72298,19 @@
           "flavourText": "A simple instruction that will purify an entire region,\r\nmaking it safe and kind for weary travellers.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.03935,
-          "listingCount": 5833,
+          "primaryValue": 0.04231,
+          "listingCount": 5737,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -9.6,
+            "totalChange": -16.86,
             "data": [
               0,
-              16.91,
-              -62.65,
-              2.99,
-              -15.64,
-              35.54,
-              -9.6
+              -68.05,
+              -11.91,
+              -27.84,
+              15.94,
+              -22.68,
+              -16.86
             ]
           },
           "implicitModifiers": [
@@ -72202,50 +72347,6 @@
           ]
         },
         {
-          "id": 414,
-          "itemId": "Season of the Hunt Overseer Tablet",
-          "detailsId": "season-of-the-hunt-overseer-tablet",
-          "name": "Season of the Hunt",
-          "baseType": "Overseer Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRPdmVyc2VlclVuaXF1ZTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/e9a1b34d86/PrecursorTabletOverseerUnique1.png",
-          "flavourText": "Darkness and light, naught but forest between.\r\nAs the forest fades, the twilight hunt begins.",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.03935,
-          "listingCount": 3417,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 131.1,
-            "data": [
-              0,
-              184.8,
-              -4.52,
-              163.2,
-              54.73,
-              97.3,
-              131.1
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(4-5) uses remaining",
-              "optional": false,
-              "statIds": [
-                "tower_add_map_bosses_to_X_maps"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "[MapBoss|Map Bosses] are Hunted by [AzmeriSpirit|Azmeri Spirits]",
-              "optional": false,
-              "statIds": [
-                "map_boss_is_possessed"
-              ]
-            }
-          ]
-        },
-        {
           "id": 409,
           "itemId": "Wraeclast Besieged Breach Tablet",
           "detailsId": "wraeclast-besieged-breach-tablet",
@@ -72255,19 +72356,19 @@
           "flavourText": "In his broken madness, Xesht spills forth the hordes,\r\nreaching out to wreak pain and ruination.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00989,
+          "primaryValue": 0.01373,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -53.52,
+            "totalChange": -11.36,
             "data": [
               0,
-              -27.21,
-              114.3,
-              110.7,
-              -22.6,
-              -52.63,
-              -53.52
+              194.4,
+              189.4,
+              6.33,
+              -34.93,
+              -36.15,
+              -11.36
             ]
           },
           "implicitModifiers": [
@@ -72318,50 +72419,6 @@
           ]
         },
         {
-          "id": 413,
-          "itemId": "Cruel Hegemony Overseer Tablet",
-          "detailsId": "cruel-hegemony-overseer-tablet",
-          "name": "Cruel Hegemony",
-          "baseType": "Overseer Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRPdmVyc2VlclVuaXF1ZTIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b80eae0441/PrecursorTabletOverseerUnique2.png",
-          "flavourText": "The lash of the whip,\r\nthe ire of the tithe...\r\nthe press of the boot.",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.00989,
-          "listingCount": 5013,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -41.93,
-            "data": [
-              0,
-              13.68,
-              -23.66,
-              38.46,
-              -41.98,
-              -40.81,
-              -41.93
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(2-5) uses remaining",
-              "optional": false,
-              "statIds": [
-                "tower_add_map_bosses_to_X_maps"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "[MapBoss|Map Bosses] have 1 additional [MonsterModifiers|Modifier]",
-              "optional": false,
-              "statIds": [
-                "map_unique_boss_num_additional_modifiers"
-              ]
-            }
-          ]
-        },
-        {
           "id": 530,
           "itemId": "Mastered Domain Irradiated Tablet",
           "detailsId": "mastered-domain-irradiated-tablet",
@@ -72371,19 +72428,19 @@
           "flavourText": "For a brief shining time, the Precursors\r\ncould resculpt the world as they saw fit.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00989,
-          "listingCount": 10000,
+          "primaryValue": 0.00995,
+          "listingCount": 9988,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -53.52,
+            "totalChange": -34.11,
             "data": [
               0,
-              -29.04,
-              -54.18,
-              -20.86,
-              -53.57,
-              -36.84,
-              -53.52
+              -35.43,
+              11.52,
+              -34.57,
+              -10.99,
+              -34.5,
+              -34.11
             ]
           },
           "implicitModifiers": [
@@ -72419,6 +72476,50 @@
             {
               "text": "Map also counts as a [Biome|Swamp] Map",
               "optional": true
+            }
+          ]
+        },
+        {
+          "id": 413,
+          "itemId": "Cruel Hegemony Overseer Tablet",
+          "detailsId": "cruel-hegemony-overseer-tablet",
+          "name": "Cruel Hegemony",
+          "baseType": "Overseer Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRPdmVyc2VlclVuaXF1ZTIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b80eae0441/PrecursorTabletOverseerUnique2.png",
+          "flavourText": "The lash of the whip,\r\nthe ire of the tithe...\r\nthe press of the boot.",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.00686,
+          "listingCount": 4839,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -64.57,
+            "data": [
+              0,
+              -32.85,
+              21.8,
+              -48.97,
+              -47.93,
+              -48.92,
+              -64.57
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(2-5) uses remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_map_bosses_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "[MapBoss|Map Bosses] have 1 additional [MonsterModifiers|Modifier]",
+              "optional": false,
+              "statIds": [
+                "map_unique_boss_num_additional_modifiers"
+              ]
             }
           ]
         }
