@@ -16,7 +16,7 @@ description: Update or audit Poe Lurker's ItemData.json against ExileData after 
   - `https://data.exiledata.dev/changes/poe2/{version}/files/base_items.json`
   - `https://data.exiledata.dev/changes/poe2/{version}/changes.json` identifies the previous version used for the diff.
 - Use a temporary directory or an ignored workspace folder for the downloads. If sandboxed network access fails, request network escalation for the specific public URLs. Keep downloaded datasets outside the Git diff.
-- Inspect the export's `version.gameVersion` fields and confirm the requested version. If several patches were skipped, inspect the intervening change files as well as the full target export.
+- Confirm that the full export's records agree on `version.gameVersion` and that it matches the requested internal version. Use this value for the catalog's top-level `gameVersion` when writing the refreshed catalog. If several patches were skipped, inspect the intervening change files as well as the full target export.
 
 ## Compare and update
 
@@ -36,7 +36,7 @@ ExileData class names are internal/singular while Poe Lurker uses game filter cl
 
 ## Verify the update
 
-- Parse the edited JSON. Check for duplicate names and compare all existing and newly added catalog names against the full target export. Account for differences in capitalization when auditing a game-valid filter, while retaining the exact game-data names in the catalog.
+- Parse the edited JSON and verify its `gameVersion` matches the full target export. Check for duplicate names and compare all existing and newly added catalog names against the full target export. Account for differences in capitalization when auditing a game-valid filter, while retaining the exact game-data names in the catalog.
 - Check all relevant added and changed patch records. Verify every generated armour selection (three single attributes and six ordered hybrid combinations) and every selectable weapon class emits only valid names from the current export. The generation entry points are `ItemBaseTypes.GetAttributeRule` and `GetWeaponRule`.
 - Build the UI project with `dotnet build src/PoeLurker.UI/PoeLurker.UI.csproj -c Release -m:1`. Review `git diff --check` and the data diff.
 - If diagnosing a live filter, read `Poe-Lurker.filter` under the user's Documents `My Games/Path of Exile 2` directory and inspect the reported line. Compare the NeverSink version with [its latest release](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases). Use the existing save/apply path for regeneration; if the user asks to repair the live file, preserve custom rules and the downloaded base filter.
