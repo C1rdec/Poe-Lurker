@@ -35,13 +35,13 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private readonly Action<Build> _saveWeaponClass;
     private readonly Action<SkillTreeInformation> _selectVariant;
     private readonly Func<CancellationToken, Task> _refreshGuide;
+    private readonly Func<IDisposable> _beginOverlayFilterApply;
     private CancellationTokenSource _guideRefresh;
     private string _guideStatus;
     private readonly ItemFilterService _itemFilterService;
     private readonly SettingsService _settingsService;
     private readonly PlayerService _playerService;
     private readonly Player _player;
-    private CancellationTokenSource _pendingUniqueFilterApply;
     private bool _includeInventorySlots;
     private bool _includePassives;
     private bool _includeSkills;
@@ -69,7 +69,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         bool includePassives,
         bool includeSkills,
         Action<SkillTreeInformation> selectVariant = null,
-        Func<CancellationToken, Task> refreshGuide = null)
+        Func<CancellationToken, Task> refreshGuide = null,
+        Func<IDisposable> beginOverlayFilterApply = null)
     {
         Build = build;
         _showBuildSelector = showBuildSelector;
@@ -77,6 +78,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _saveWeaponClass = saveWeaponClass;
         _selectVariant = selectVariant;
         _refreshGuide = refreshGuide;
+        _beginOverlayFilterApply = beginOverlayFilterApply;
         _itemFilterService = itemFilterService;
         _settingsService = settingsService;
         _playerService = playerService;
@@ -230,7 +232,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
                 return;
             }
 
-            _pendingUniqueFilterApply?.Cancel();
             _itemFilterService.HideLowValueUniques = value;
             NotifyOfPropertyChange();
             if (ItemFilterEnabled)
@@ -254,32 +255,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             NotifyOfPropertyChange();
             if (ItemFilterEnabled && HideLowValueUniques)
             {
-                _ = ApplyUniqueThresholdAsync();
-            }
-        }
-    }
-
-    private async Task ApplyUniqueThresholdAsync()
-    {
-        _pendingUniqueFilterApply?.Cancel();
-        using var pending = new CancellationTokenSource();
-        _pendingUniqueFilterApply = pending;
-        try
-        {
-            await Task.Delay(1000, pending.Token);
-            if (_player == _playerService.SettingsPlayer && ItemFilterEnabled && HideLowValueUniques && CanSaveFilter)
-            {
-                await ApplyFilter();
-            }
-        }
-        catch (OperationCanceledException) when (pending.IsCancellationRequested)
-        {
-        }
-        finally
-        {
-            if (_pendingUniqueFilterApply == pending)
-            {
-                _pendingUniqueFilterApply = null;
+                _ = ApplyFilter();
             }
         }
     }
@@ -813,7 +789,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
 
         var operation = ++_filterOperationVersion;
-        var saved = await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame, style: SelectedFilterStyle);
+        var saved = await _itemFilterService.SaveFilter(SelectedBaseFilter, AdditionalFilter, applyInGame,
+            style: SelectedFilterStyle, debounce: true);
         if (_player == _playerService.SettingsPlayer && operation == _filterOperationVersion)
         {
             FilterStatus = saved ? string.Empty : "Filter could not be saved. Retry Apply.";
@@ -896,7 +873,16 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         NotifyOfPropertyChange(nameof(ShowSupportCard));
     }
 
-    private Task ApplyFilter() => SaveFilter();
+    private async Task ApplyFilter()
+    {
+        if (_player != _playerService.SettingsPlayer)
+        {
+            return;
+        }
+
+        using var apply = _beginOverlayFilterApply?.Invoke();
+        await SaveFilter();
+    }
 
     public void OpenAdditionalFilterEditor()
     {
@@ -947,11 +933,12 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         try
         {
             var draft = AdditionalFilterDraft;
-            _pendingUniqueFilterApply?.Cancel();
             AdditionalFilter = draft;
             UpdateBuildAttributeFilter();
 
-            var saved = closeEditor && !CanSaveFilter || await SaveFilter(applyInGame: ItemFilterEnabled);
+            var shouldSave = !closeEditor || CanSaveFilter;
+            using var apply = shouldSave ? _beginOverlayFilterApply?.Invoke() : null;
+            var saved = !shouldSave || await SaveFilter(applyInGame: ItemFilterEnabled);
             if (closeEditor && saved && _player == _playerService.SettingsPlayer
                 && AdditionalFilterEditorOpen && draft == AdditionalFilterDraft)
             {

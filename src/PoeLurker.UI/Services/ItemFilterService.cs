@@ -8,6 +8,7 @@ namespace PoeLurker.UI.Services;
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -25,6 +26,7 @@ public class ItemFilterService
     public const string DefaultStyle = "Default";
 
     private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
+    private static readonly TimeSpan FilterApplyDelay = TimeSpan.FromMilliseconds(250);
     private const string EconomyUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-economy-data/poe2-economy.json";
     private const string RepositoryRawUrl = "https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/main/";
     private static readonly string[] StyleFileTags = ["0-SOFT", "1-REGULAR", "2-SEMI-STRICT", "3-STRICT", "4-VERY-STRICT", "5-UBER-STRICT", "6-UBER-PLUS-STRICT"];
@@ -51,6 +53,7 @@ public class ItemFilterService
     private bool _lastApplied;
     private Build _build;
     private FilterSelection _lastSavedFilter;
+    private volatile PendingFilterApply _pendingFilterApply;
     private Func<string, Task> _applyInGameAsync;
     public Func<string, Task> ApplyInGameAsync
     {
@@ -490,7 +493,8 @@ public class ItemFilterService
         _settingsService.Save(raiseEvent: false);
     }
 
-    public async Task<bool> SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true, string style = null, Func<bool> canApplyInGame = null)
+    public async Task<bool> SaveFilter(string baseFilter, string additionalFilter, bool applyInGame = true,
+        string style = null, Func<bool> canApplyInGame = null, bool debounce = false)
     {
         if (!BaseFilters.Contains(baseFilter))
         {
@@ -513,16 +517,72 @@ public class ItemFilterService
             _playerService.Save();
         }
 
-        return await SaveSelectedFilterAsync(applyInGame, canApplyInGame);
+        return debounce
+            ? await DebounceFilterApplyAsync(player, applyInGame, canApplyInGame)
+            : await SaveSelectedFilterAsync(applyInGame, canApplyInGame);
     }
 
-    private async Task<bool> SaveSelectedFilterAsync(bool applyInGame, Func<bool> canApplyInGame)
+    private Task<bool> DebounceFilterApplyAsync(Player player, bool applyInGame, Func<bool> canApplyInGame)
+    {
+        // Overlay requests run on the dispatcher and share the result of the final save.
+        var pending = _pendingFilterApply;
+        if (pending == null || pending.Player != player || pending.HasStarted)
+        {
+            pending = new PendingFilterApply(player);
+            _pendingFilterApply = pending;
+        }
+
+        pending.LastRequestTimestamp = Stopwatch.GetTimestamp();
+        pending.ApplyInGame = applyInGame;
+        pending.CanApplyInGame = canApplyInGame;
+        return pending.Completion ??= RunPendingFilterApplyAsync(pending);
+    }
+
+    private async Task<bool> RunPendingFilterApplyAsync(PendingFilterApply pending)
+    {
+        try
+        {
+            var remaining = FilterApplyDelay;
+            do
+            {
+                await Task.Delay(remaining, _lifetime);
+                if (_pendingFilterApply != pending || pending.Player != _playerService.SettingsPlayer)
+                {
+                    return false;
+                }
+
+                remaining = FilterApplyDelay - Stopwatch.GetElapsedTime(pending.LastRequestTimestamp);
+            }
+            while (remaining > TimeSpan.Zero);
+
+            pending.HasStarted = true;
+            return await SaveSelectedFilterAsync(pending.ApplyInGame && ItemFilterEnabled, pending.CanApplyInGame, pending);
+        }
+        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested)
+        {
+            return false;
+        }
+        finally
+        {
+            if (_pendingFilterApply == pending)
+            {
+                _pendingFilterApply = null;
+            }
+        }
+    }
+
+    private async Task<bool> SaveSelectedFilterAsync(bool applyInGame, Func<bool> canApplyInGame, PendingFilterApply scheduled = null)
     {
         var player = _playerService.SettingsPlayer;
         var build = _build;
         var selection = GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
-        bool Current() => !_lifetime.IsCancellationRequested && player == _playerService.SettingsPlayer && build == _build
-            && selection == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+        bool Current()
+        {
+            var pending = _pendingFilterApply;
+            return !_lifetime.IsCancellationRequested && player == _playerService.SettingsPlayer && build == _build
+                && (scheduled != null ? pending == scheduled : pending == null || pending.Player != player)
+                && selection == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
+        }
 
         try
         {
@@ -737,6 +797,16 @@ public class ItemFilterService
             Logger.Debug(ex, "Could not refresh the NeverSink filter.");
             return false;
         }
+    }
+
+    private sealed class PendingFilterApply(Player player)
+    {
+        public Player Player { get; } = player;
+        public long LastRequestTimestamp { get; set; }
+        public bool ApplyInGame { get; set; }
+        public Func<bool> CanApplyInGame { get; set; }
+        public bool HasStarted { get; set; }
+        public Task<bool> Completion { get; set; }
     }
 
     private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules,

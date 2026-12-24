@@ -61,6 +61,7 @@ public class BuildViewModel : PoeOverlayBase
     private bool _isSkillTreeOpen;
     private bool _isPlannerSettingsOpen;
     private bool _isSelectorOpen;
+    private int _pendingOverlayFilterApplies;
     private int _selectionVersion;
     private readonly BuildFileWatcher _buildWatcher;
     private readonly BuildFileWatcher _plannerConfigWatcher;
@@ -473,7 +474,7 @@ public class BuildViewModel : PoeOverlayBase
             BuildSelector.SetSelected(null);
             _buildWatcher.Watch(null);
             IsPlannerSettingsOpen = false;
-            UpdateBuildDetailsAndFilter(null, forceApply: true);
+            UpdateBuildDetailsAndFilter(null, initiatedFromOverlay: true, forceApply: true);
             return;
         }
 
@@ -511,7 +512,7 @@ public class BuildViewModel : PoeOverlayBase
         });
 
         _buildWatcher.Watch(build.IsImportedGuide ? null : build.FilePath);
-        UpdateBuildDetailsAndFilter(build, forceApply: true);
+        UpdateBuildDetailsAndFilter(build, initiatedFromOverlay: true, forceApply: true);
     }
 
     private async Task DeleteBuildAsync(Build build)
@@ -617,7 +618,7 @@ public class BuildViewModel : PoeOverlayBase
         var weaponOverride = _playerService.SettingsPlayer.BuildWeaponClass;
         ApplyBuildPreferences(build, weaponOverride, configuration.VariantId);
         UpdatePlannerBuild(_includeInventorySlots, _includePassives, _includeSkills);
-        UpdateBuildDetailsAndFilter(build);
+        UpdateBuildDetailsAndFilter(build, initiatedFromOverlay: true);
     }
 
     private void ApplyBuildPreferences(Build build, string weaponOverride, string variantId)
@@ -841,16 +842,30 @@ public class BuildViewModel : PoeOverlayBase
         NotifyOfPropertyChange(() => IsBuildSelectorVisible);
     }
 
-    private async Task ApplyFilterIfChanged(bool force = false)
+    private IDisposable BeginOverlayFilterApply()
+    {
+        if (!IsActive || !IsOpen)
+        {
+            return null;
+        }
+
+        var scope = new OverlayFilterApplyScope(this);
+        Interlocked.Increment(ref _pendingOverlayFilterApplies);
+        return scope;
+    }
+
+    private async Task ApplyFilterIfChanged(bool force = false, bool initiatedFromOverlay = false)
     {
         if (!_itemFilterService.ItemFilterEnabled || (!force && _itemFilterService.IsSelectedFilterCurrent))
         {
             return;
         }
 
+        using var apply = initiatedFromOverlay ? BeginOverlayFilterApply() : null;
         try
         {
-            await _itemFilterService.SaveFilter(_itemFilterService.SelectedBaseFilter, _itemFilterService.AdditionalFilter);
+            await _itemFilterService.SaveFilter(_itemFilterService.SelectedBaseFilter, _itemFilterService.AdditionalFilter,
+                debounce: initiatedFromOverlay);
         }
         catch (Exception ex) when (ex is HttpRequestException or System.IO.IOException)
         {
@@ -886,7 +901,8 @@ public class BuildViewModel : PoeOverlayBase
             _includePassives,
             _includeSkills,
             SelectGuideVariant,
-            token => RefreshGuideAsync(build, token))
+            token => RefreshGuideAsync(build, token),
+            BeginOverlayFilterApply)
         {
             IsBuildPlannerGuideDismissed = BuildDetails?.IsBuildPlannerGuideDismissed ?? false,
             PlannerBuildSelected = BuildDetails?.PlannerBuildSelected,
@@ -894,13 +910,13 @@ public class BuildViewModel : PoeOverlayBase
         };
     }
 
-    private void UpdateBuildDetailsAndFilter(Build build, bool forceApply = false)
+    private void UpdateBuildDetailsAndFilter(Build build, bool initiatedFromOverlay = false, bool forceApply = false)
     {
         var previousRule = _itemFilterService.BuildFilterRule;
         BuildDetails = CreateBuildDetails(build);
         if (forceApply || !string.Equals(previousRule, _itemFilterService.BuildFilterRule, StringComparison.Ordinal))
         {
-            _ = ApplyFilterIfChanged(force: true);
+            _ = ApplyFilterIfChanged(force: true, initiatedFromOverlay: initiatedFromOverlay);
         }
     }
 
@@ -1049,15 +1065,35 @@ public class BuildViewModel : PoeOverlayBase
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
     private void MouseLurker_MouseLeftButtonUp(object sender, EventArgs e)
     {
+        // Drop releases received during an apply, even if it finishes before dispatch.
+        if (Volatile.Read(ref _pendingOverlayFilterApplies) > 0)
+        {
+            return;
+        }
+
         Execute.OnUIThread(() =>
         {
-            if (IsPinned || View?.IsMouseOver == true)
+            if (Volatile.Read(ref _pendingOverlayFilterApplies) > 0 || IsPinned || View?.IsMouseOver == true)
             {
                 return;
             }
 
             IsOpen = false;
         });
+    }
+
+    private sealed class OverlayFilterApplyScope(BuildViewModel owner) : IDisposable
+    {
+        private BuildViewModel _owner = owner;
+
+        public void Dispose()
+        {
+            var owner = Interlocked.Exchange(ref _owner, null);
+            if (owner != null)
+            {
+                Interlocked.Decrement(ref owner._pendingOverlayFilterApplies);
+            }
+        }
     }
 
     /// <summary>
