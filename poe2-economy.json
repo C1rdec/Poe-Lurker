@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-24T08:27:07.367145+00:00",
+  "updatedAtUtc": "2026-12-24T09:23:48.102718+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -827,14 +827,14 @@
       "divineValue": 5.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 309
+      "listingCount": 344
     },
     {
       "category": "Forgemarks",
       "name": "Sovereign Iron",
       "baseType": "Sovereign Iron",
       "detailsId": "sovereign-iron",
-      "divineValue": 4.98
+      "divineValue": 4.97
     },
     {
       "category": "SoulCores",
@@ -862,7 +862,7 @@
       "name": "Eternal Gold",
       "baseType": "Eternal Gold",
       "detailsId": "eternal-gold",
-      "divineValue": 4.73
+      "divineValue": 4.7
     },
     {
       "category": "Fragments",
@@ -879,18 +879,18 @@
       "divineValue": 4.62
     },
     {
+      "category": "Forgemarks",
+      "name": "Undying Hide",
+      "baseType": "Undying Hide",
+      "detailsId": "undying-hide",
+      "divineValue": 4.35
+    },
+    {
       "category": "Runes",
       "name": "Greater Rune of Alacrity",
       "baseType": "Greater Rune of Alacrity",
       "detailsId": "greater-rune-of-alacrity",
       "divineValue": 4.35
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Undying Hide",
-      "baseType": "Undying Hide",
-      "detailsId": "undying-hide",
-      "divineValue": 4.32
     },
     {
       "category": "UniqueJewels",
@@ -1180,16 +1180,6 @@
       "divineValue": 2.44
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Doomfletch",
-      "baseType": "Runeforged Composite Bow",
-      "detailsId": "doomfletch-runeforged-composite-bow",
-      "divineValue": 2.4,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 25
-    },
-    {
       "category": "Fragments",
       "name": "Ancient Crisis Fragment",
       "baseType": "Ancient Crisis Fragment",
@@ -1229,16 +1219,6 @@
       "baseType": "Carved Tenacity",
       "detailsId": "carved-tenacity",
       "divineValue": 2.2
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Benevolence",
-      "baseType": "Commander Sword",
-      "detailsId": "benevolence-commander-sword",
-      "divineValue": 2.16,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4149
     },
     {
       "category": "Idols",
@@ -1376,6 +1356,16 @@
     },
     {
       "category": "UniqueWeapons",
+      "name": "Benevolence",
+      "baseType": "Commander Sword",
+      "detailsId": "benevolence-commander-sword",
+      "divineValue": 2.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4738
+    },
+    {
+      "category": "UniqueWeapons",
       "name": "Mjölner",
       "baseType": "Runemastered Torment Club",
       "detailsId": "mjolner-runemastered-torment-club",
@@ -1383,6 +1373,46 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 100
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tidebreaker",
+      "baseType": "Runeforged Pointed Maul",
+      "detailsId": "tidebreaker-runeforged-pointed-maul",
+      "divineValue": 2.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 254
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Winter's Bite",
+      "baseType": "Runeforged Glass Shank",
+      "detailsId": "winters-bite-runeforged-glass-shank",
+      "divineValue": 2.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 28
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Zalatl's Ire",
+      "baseType": "Condemned Talisman",
+      "detailsId": "zalatls-ire-condemned-talisman",
+      "divineValue": 2.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 820
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Doomfletch",
+      "baseType": "Runeforged Composite Bow",
+      "detailsId": "doomfletch-runeforged-composite-bow",
+      "divineValue": 1.98,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 26
     },
     {
       "category": "UniqueFlasks",
@@ -1400,16 +1430,6 @@
       "baseType": "Soul Core of Azcapa",
       "detailsId": "soul-core-of-azcapa",
       "divineValue": 1.9
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Tidebreaker",
-      "baseType": "Runeforged Pointed Maul",
-      "detailsId": "tidebreaker-runeforged-pointed-maul",
-      "divineValue": 1.85,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 250
     },
     {
       "category": "Runes",
@@ -1494,6 +1514,16 @@
       "divineValue": 1.7
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Ancestral Arbalest",
+      "baseType": "Runeforged Piercing Crossbow",
+      "detailsId": "ancestral-arbalest-runeforged-piercing-crossbow",
+      "divineValue": 1.7,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8
+    },
+    {
       "category": "Runes",
       "name": "Perfect Robust Rune",
       "baseType": "Perfect Robust Rune",
@@ -1501,18 +1531,18 @@
       "divineValue": 1.69
     },
     {
-      "category": "Forgemarks",
-      "name": "Auric Gold",
-      "baseType": "Auric Gold",
-      "detailsId": "auric-gold",
-      "divineValue": 1.68
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Amanamu's Tithe",
       "baseType": "Amanamu's Tithe",
       "detailsId": "amanamus-tithe",
       "divineValue": 1.68
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Auric Gold",
+      "baseType": "Auric Gold",
+      "detailsId": "auric-gold",
+      "divineValue": 1.66
     },
     {
       "category": "Runes",
@@ -1690,6 +1720,16 @@
       "listingCount": 1189
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Brutus' Lead Sprinkler",
+      "baseType": "Runeforged Morning Star",
+      "detailsId": "brutus-lead-sprinkler-runeforged-morning-star",
+      "divineValue": 1.35,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 134
+    },
+    {
       "category": "UniqueJewels",
       "name": "Grand Spectrum",
       "baseType": "Emerald",
@@ -1708,6 +1748,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4412
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Splinter of Lorrata",
+      "baseType": "Runeforged Hardwood Spear",
+      "detailsId": "splinter-of-lorrata-runeforged-hardwood-spear",
+      "divineValue": 1.3,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4
     },
     {
       "category": "UniqueArmours",
@@ -1808,6 +1858,13 @@
       "divineValue": 1.1
     },
     {
+      "category": "Breach",
+      "name": "Refined Necrotic Catalyst",
+      "baseType": "Refined Necrotic Catalyst",
+      "detailsId": "refined-necrotic-catalyst",
+      "divineValue": 1.08
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Lundara's Gale",
       "baseType": "Lundara's Gale",
@@ -1820,6 +1877,13 @@
       "baseType": "Origin Spark",
       "detailsId": "origin-spark",
       "divineValue": 1.03
+    },
+    {
+      "category": "Breach",
+      "name": "Breachstone",
+      "baseType": "Breachstone",
+      "detailsId": "breachstone",
+      "divineValue": 1.02
     },
     {
       "category": "UniqueArmours",
@@ -1840,13 +1904,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1190
-    },
-    {
-      "category": "Breach",
-      "name": "Breachstone",
-      "baseType": "Breachstone",
-      "detailsId": "breachstone",
-      "divineValue": 1.01
     },
     {
       "category": "Fragments",
@@ -1991,33 +2048,13 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Brain Rattler",
-      "baseType": "Runeforged Studded Greatclub",
-      "detailsId": "brain-rattler-runeforged-studded-greatclub",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Brutus' Lead Sprinkler",
-      "baseType": "Runeforged Morning Star",
-      "detailsId": "brutus-lead-sprinkler-runeforged-morning-star",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 140
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Quill Rain",
       "baseType": "Runeforged Shortbow",
       "detailsId": "quill-rain-runeforged-shortbow",
       "divineValue": 1.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 36
+      "listingCount": 38
     },
     {
       "category": "UniqueWeapons",
@@ -2027,17 +2064,17 @@
       "divineValue": 1.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 25
+      "listingCount": 29
     },
     {
       "category": "UniqueWeapons",
-      "name": "Splinter of Lorrata",
-      "baseType": "Runeforged Hardwood Spear",
-      "detailsId": "splinter-of-lorrata-runeforged-hardwood-spear",
+      "name": "Seske's Spoon",
+      "baseType": "Runeforged Crone Knife",
+      "detailsId": "seskes-spoon-runeforged-crone-knife",
       "divineValue": 1.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 5
+      "listingCount": 16
     },
     {
       "category": "UniqueWeapons",
@@ -2048,6 +2085,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 168
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Viper's Pledge",
+      "baseType": "Runeforged Bloodletting Dagger",
+      "detailsId": "vipers-pledge-runeforged-bloodletting-dagger",
+      "divineValue": 1.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 28
     },
     {
       "category": "UniqueArmours",
@@ -2070,6 +2117,16 @@
       "listingCount": 123
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Matsya",
+      "baseType": "Runeforged Crescent Quarterstaff",
+      "detailsId": "matsya-runeforged-crescent-quarterstaff",
+      "divineValue": 0.984,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
+    },
+    {
       "category": "UniqueArmours",
       "name": "Essentia Sanguis",
       "baseType": "Runemastered Furtive Wraps",
@@ -2088,6 +2145,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 19
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Brain Rattler",
+      "baseType": "Runeforged Studded Greatclub",
+      "detailsId": "brain-rattler-runeforged-studded-greatclub",
+      "divineValue": 0.9568,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8
     },
     {
       "category": "Idols",
@@ -2117,16 +2184,6 @@
       "listingCount": 10
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Trenchtimbre",
-      "baseType": "Runeforged Spiked Club",
-      "detailsId": "trenchtimbre-runeforged-spiked-club",
-      "divineValue": 0.9383,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 68
-    },
-    {
       "category": "UniqueArmours",
       "name": "Bones of Ullr",
       "baseType": "Runemastered Lattice Sandals",
@@ -2147,11 +2204,14 @@
       "listingCount": 38
     },
     {
-      "category": "Forgemarks",
-      "name": "Sanguine Iron",
-      "baseType": "Sanguine Iron",
-      "detailsId": "sanguine-iron",
-      "divineValue": 0.8746
+      "category": "UniqueWeapons",
+      "name": "The Flesh Poppet",
+      "baseType": "Runeforged Vicious Talisman",
+      "detailsId": "the-flesh-poppet-runeforged-vicious-talisman",
+      "divineValue": 0.8798,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9
     },
     {
       "category": "Essences",
@@ -2159,16 +2219,6 @@
       "baseType": "Essence of Horror",
       "detailsId": "essence-of-horror",
       "divineValue": 0.8745
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Matsya",
-      "baseType": "Runeforged Crescent Quarterstaff",
-      "detailsId": "matsya-runeforged-crescent-quarterstaff",
-      "divineValue": 0.8716,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
     },
     {
       "category": "UniqueArmours",
@@ -2189,6 +2239,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 218
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Sanguine Iron",
+      "baseType": "Sanguine Iron",
+      "detailsId": "sanguine-iron",
+      "divineValue": 0.8622
     },
     {
       "category": "Idols",
@@ -2246,16 +2303,6 @@
       "divineValue": 0.7927
     },
     {
-      "category": "UniqueWeapons",
-      "name": "The Flesh Poppet",
-      "baseType": "Runeforged Vicious Talisman",
-      "detailsId": "the-flesh-poppet-runeforged-vicious-talisman",
-      "divineValue": 0.7852,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
-    },
-    {
       "category": "UniqueArmours",
       "name": "Hateforge",
       "baseType": "Moulded Mitts",
@@ -2264,6 +2311,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 538
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Trenchtimbre",
+      "baseType": "Runeforged Spiked Club",
+      "detailsId": "trenchtimbre-runeforged-spiked-club",
+      "divineValue": 0.7719,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 60
     },
     {
       "category": "Abyss",
@@ -2290,16 +2347,6 @@
       "divineValue": 0.7596
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Periphery",
-      "baseType": "Heartwood Shortbow",
-      "detailsId": "periphery-heartwood-shortbow",
-      "divineValue": 0.742,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2165
-    },
-    {
       "category": "PrecursorTablets",
       "name": "Delirium Tablet",
       "baseType": "Delirium Tablet",
@@ -2310,11 +2357,14 @@
       "listingCount": 10000
     },
     {
-      "category": "Breach",
-      "name": "Refined Necrotic Catalyst",
-      "baseType": "Refined Necrotic Catalyst",
-      "detailsId": "refined-necrotic-catalyst",
-      "divineValue": 0.7321
+      "category": "UniqueWeapons",
+      "name": "Twisted Empyrean",
+      "baseType": "Aberrant Sledge",
+      "detailsId": "twisted-empyrean-aberrant-sledge",
+      "divineValue": 0.738,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 879
     },
     {
       "category": "Currency",
@@ -2332,6 +2382,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Edge of Confluence",
+      "baseType": "Runeforged Arced Blade",
+      "detailsId": "edge-of-confluence-runeforged-arced-blade",
+      "divineValue": 0.7304,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 13
     },
     {
       "category": "UniqueAccessories",
@@ -2425,6 +2485,23 @@
       "listingCount": 27
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Brutus' Lead Sprinkler",
+      "baseType": "Morning Star",
+      "detailsId": "brutus-lead-sprinkler-morning-star",
+      "divineValue": 0.6519,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3393
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Eldra",
+      "baseType": "Bloodvial of Eldra",
+      "detailsId": "bloodvial-of-eldra",
+      "divineValue": 0.6483
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Garukhan's Resolve",
       "baseType": "Garukhan's Resolve",
@@ -2450,10 +2527,30 @@
     },
     {
       "category": "Forgemarks",
-      "name": "Bloodvial of Eldra",
-      "baseType": "Bloodvial of Eldra",
-      "detailsId": "bloodvial-of-eldra",
-      "divineValue": 0.6187
+      "name": "Bloodvial of Komaki",
+      "baseType": "Bloodvial of Komaki",
+      "detailsId": "bloodvial-of-komaki",
+      "divineValue": 0.6172
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Death's Harp",
+      "baseType": "Runeforged Dualstring Bow",
+      "detailsId": "deaths-harp-runeforged-dualstring-bow",
+      "divineValue": 0.6109,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Pillar of the Caged God",
+      "baseType": "Runeforged Long Quarterstaff",
+      "detailsId": "pillar-of-the-caged-god-runeforged-long-quarterstaff",
+      "divineValue": 0.6109,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 58
     },
     {
       "category": "Ritual",
@@ -2463,18 +2560,21 @@
       "divineValue": 0.61
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Hrimnor's Hymn",
+      "baseType": "Runeforged Oak Greathammer",
+      "detailsId": "hrimnors-hymn-runeforged-oak-greathammer",
+      "divineValue": 0.61,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 53
+    },
+    {
       "category": "Verisium",
       "name": "Celestial Alloy",
       "baseType": "Celestial Alloy",
       "detailsId": "celestial-alloy",
-      "divineValue": 0.6039
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Komaki",
-      "baseType": "Bloodvial of Komaki",
-      "detailsId": "bloodvial-of-komaki",
-      "divineValue": 0.5992
+      "divineValue": 0.6083
     },
     {
       "category": "UniqueArmours",
@@ -2545,23 +2645,13 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Tangletongue",
-      "baseType": "Runeforged Forked Spear",
-      "detailsId": "tangletongue-runeforged-forked-spear",
-      "divineValue": 0.5496,
+      "name": "Skysliver",
+      "baseType": "Runeforged Winged Spear",
+      "detailsId": "skysliver-runeforged-winged-spear",
+      "divineValue": 0.5644,
       "variant": null,
       "corrupted": false,
-      "listingCount": 41
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Brutus' Lead Sprinkler",
-      "baseType": "Morning Star",
-      "detailsId": "brutus-lead-sprinkler-morning-star",
-      "divineValue": 0.5457,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3198
+      "listingCount": 29
     },
     {
       "category": "UniqueArmours",
@@ -2722,16 +2812,6 @@
       "listingCount": 58
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Ironbound",
-      "baseType": "Runeforged Warden Bow",
-      "detailsId": "ironbound-runeforged-warden-bow",
-      "divineValue": 0.493,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Sanctification",
       "baseType": "Omen of Sanctification",
@@ -2744,26 +2824,6 @@
       "baseType": "Idol of Eeshta",
       "detailsId": "idol-of-eeshta",
       "divineValue": 0.4727
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Shyaba",
-      "baseType": "Runeforged Temple Maul",
-      "detailsId": "shyaba-runeforged-temple-maul",
-      "divineValue": 0.4719,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 45
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Skysliver",
-      "baseType": "Runeforged Winged Spear",
-      "detailsId": "skysliver-runeforged-winged-spear",
-      "divineValue": 0.4711,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 25
     },
     {
       "category": "UniqueArmours",
@@ -2794,6 +2854,26 @@
       "variant": "Normal",
       "corrupted": false,
       "listingCount": 2
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Frostbreath",
+      "baseType": "Runeforged Slim Mace",
+      "detailsId": "frostbreath-runeforged-slim-mace",
+      "divineValue": 0.4565,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sculpted Suffering",
+      "baseType": "Runeforged Warpick",
+      "detailsId": "sculpted-suffering-runeforged-warpick",
+      "divineValue": 0.4565,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 65
     },
     {
       "category": "SoulCores",
@@ -2834,13 +2914,13 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Hrimnor's Hymn",
-      "baseType": "Runeforged Oak Greathammer",
-      "detailsId": "hrimnors-hymn-runeforged-oak-greathammer",
-      "divineValue": 0.4319,
+      "name": "Shyaba",
+      "baseType": "Runeforged Temple Maul",
+      "detailsId": "shyaba-runeforged-temple-maul",
+      "divineValue": 0.4358,
       "variant": null,
       "corrupted": false,
-      "listingCount": 56
+      "listingCount": 46
     },
     {
       "category": "UniqueWeapons",
@@ -2851,26 +2931,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 195
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Sable Edge",
-      "baseType": "Covetous Blade",
-      "detailsId": "sable-edge-covetous-blade",
-      "divineValue": 0.4319,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4459
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Sculpted Suffering",
-      "baseType": "Runeforged Warpick",
-      "detailsId": "sculpted-suffering-runeforged-warpick",
-      "divineValue": 0.4279,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 71
     },
     {
       "category": "Runes",
@@ -2897,6 +2957,46 @@
       "listingCount": 5
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Rampart Raptor",
+      "baseType": "Runeforged Tense Crossbow",
+      "detailsId": "rampart-raptor-runeforged-tense-crossbow",
+      "divineValue": 0.415,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 156
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hiltless",
+      "baseType": "Runeforged Arced Blade",
+      "detailsId": "hiltless-runeforged-arced-blade",
+      "divineValue": 0.41,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 205
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sable Edge",
+      "baseType": "Covetous Blade",
+      "detailsId": "sable-edge-covetous-blade",
+      "divineValue": 0.41,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4733
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tangletongue",
+      "baseType": "Runeforged Forked Spear",
+      "detailsId": "tangletongue-runeforged-forked-spear",
+      "divineValue": 0.41,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 36
+    },
+    {
       "category": "UniqueArmours",
       "name": "Atziri's Disdain",
       "baseType": "Runemastered Gold Circlet",
@@ -2921,6 +3021,16 @@
       "divineValue": 0.3954
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Double Vision",
+      "baseType": "Runeforged Dyad Crossbow",
+      "detailsId": "double-vision-runeforged-dyad-crossbow",
+      "divineValue": 0.3936,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 19
+    },
+    {
       "category": "UniqueJewels",
       "name": "The Adorned",
       "baseType": "Diamond",
@@ -2936,46 +3046,6 @@
       "baseType": "Origin Cradle",
       "detailsId": "origin-cradle",
       "divineValue": 0.3931
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Death's Harp",
-      "baseType": "Runeforged Dualstring Bow",
-      "detailsId": "deaths-harp-runeforged-dualstring-bow",
-      "divineValue": 0.3926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 11
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hiltless",
-      "baseType": "Runeforged Arced Blade",
-      "detailsId": "hiltless-runeforged-arced-blade",
-      "divineValue": 0.3926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 204
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Hammer of Faith",
-      "baseType": "Giant Maul",
-      "detailsId": "the-hammer-of-faith-giant-maul",
-      "divineValue": 0.3926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2381
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Twisted Empyrean",
-      "baseType": "Aberrant Sledge",
-      "detailsId": "twisted-empyrean-aberrant-sledge",
-      "divineValue": 0.3926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 871
     },
     {
       "category": "UniqueWeapons",
@@ -3155,6 +3225,43 @@
       "listingCount": 19
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Greentusk",
+      "baseType": "Runeforged Sanctuary Sword",
+      "detailsId": "greentusk-runeforged-sanctuary-sword",
+      "divineValue": 0.3694,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 133
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Periphery",
+      "baseType": "Heartwood Shortbow",
+      "detailsId": "periphery-heartwood-shortbow",
+      "divineValue": 0.369,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2469
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Hammer of Faith",
+      "baseType": "Giant Maul",
+      "detailsId": "the-hammer-of-faith-giant-maul",
+      "divineValue": 0.369,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2478
+    },
+    {
+      "category": "Breach",
+      "name": "Reaver Catalyst",
+      "baseType": "Reaver Catalyst",
+      "detailsId": "reaver-catalyst",
+      "divineValue": 0.3672
+    },
+    {
       "category": "Currency",
       "name": "Kamasa's Orb of Sacrifice",
       "baseType": "Kamasa's Orb of Sacrifice",
@@ -3162,11 +3269,11 @@
       "divineValue": 0.3586
     },
     {
-      "category": "Breach",
-      "name": "Reaver Catalyst",
-      "baseType": "Reaver Catalyst",
-      "detailsId": "reaver-catalyst",
-      "divineValue": 0.3576
+      "category": "Forgemarks",
+      "name": "Incurable Hide",
+      "baseType": "Incurable Hide",
+      "detailsId": "incurable-hide",
+      "divineValue": 0.3577
     },
     {
       "category": "UniqueArmours",
@@ -3179,13 +3286,6 @@
       "listingCount": 13
     },
     {
-      "category": "Forgemarks",
-      "name": "Incurable Hide",
-      "baseType": "Incurable Hide",
-      "detailsId": "incurable-hide",
-      "divineValue": 0.3572
-    },
-    {
       "category": "UniqueAccessories",
       "name": "Original Sin",
       "baseType": "Amethyst Ring",
@@ -3194,26 +3294,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 783
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Pillar of the Caged God",
-      "baseType": "Runeforged Long Quarterstaff",
-      "detailsId": "pillar-of-the-caged-god-runeforged-long-quarterstaff",
-      "divineValue": 0.3533,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 28
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Rampart Raptor",
-      "baseType": "Runeforged Tense Crossbow",
-      "detailsId": "rampart-raptor-runeforged-tense-crossbow",
-      "divineValue": 0.3533,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 219
     },
     {
       "category": "Idols",
@@ -3287,16 +3367,6 @@
       "listingCount": 38
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Doomfletch",
-      "baseType": "Composite Bow",
-      "detailsId": "doomfletch-composite-bow",
-      "divineValue": 0.3361,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 461
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Doedre's Undoing",
       "baseType": "Doedre's Undoing",
@@ -3304,11 +3374,41 @@
       "divineValue": 0.335
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Hysseg's Claw",
+      "baseType": "Runeforged Familial Talisman",
+      "detailsId": "hyssegs-claw-runeforged-familial-talisman",
+      "divineValue": 0.328,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 59
+    },
+    {
       "category": "SoulCores",
       "name": "Quipolatl's Soul Core of Flow",
       "baseType": "Quipolatl's Soul Core of Flow",
       "detailsId": "quipolatls-soul-core-of-flow",
       "divineValue": 0.3194
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Ironbound",
+      "baseType": "Runeforged Warden Bow",
+      "detailsId": "ironbound-runeforged-warden-bow",
+      "divineValue": 0.3154,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 13
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Widowhail",
+      "baseType": "Runeforged Crude Bow",
+      "detailsId": "widowhail-runeforged-crude-bow",
+      "divineValue": 0.315,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 37
     },
     {
       "category": "UniqueArmours",
@@ -3421,6 +3521,16 @@
       "listingCount": 60
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Bluetongue",
+      "baseType": "Runeforged Shortsword",
+      "detailsId": "bluetongue-runeforged-shortsword",
+      "divineValue": 0.303,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 34
+    },
+    {
       "category": "Runes",
       "name": "Vorana's Carnage",
       "baseType": "Vorana's Carnage",
@@ -3428,14 +3538,11 @@
       "divineValue": 0.3019
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Widowhail",
-      "baseType": "Runeforged Crude Bow",
-      "detailsId": "widowhail-runeforged-crude-bow",
-      "divineValue": 0.2944,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 36
+      "category": "Forgemarks",
+      "name": "Bloodvial of Sevira",
+      "baseType": "Bloodvial of Sevira",
+      "detailsId": "bloodvial-of-sevira",
+      "divineValue": 0.3005
     },
     {
       "category": "SoulCores",
@@ -3452,11 +3559,14 @@
       "divineValue": 0.2927
     },
     {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Sevira",
-      "baseType": "Bloodvial of Sevira",
-      "detailsId": "bloodvial-of-sevira",
-      "divineValue": 0.2914
+      "category": "UniqueWeapons",
+      "name": "Nazir's Judgement",
+      "baseType": "Runeforged Steelpoint Quarterstaff",
+      "detailsId": "nazirs-judgement-runeforged-steelpoint-quarterstaff",
+      "divineValue": 0.2905,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 54
     },
     {
       "category": "Delirium",
@@ -3490,16 +3600,6 @@
       "listingCount": 23
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Quecholli",
-      "baseType": "Runeforged Crumbling Maul",
-      "detailsId": "quecholli-runeforged-crumbling-maul",
-      "divineValue": 0.2788,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 22
-    },
-    {
       "category": "UniqueJewels",
       "name": "Heroic Tragedy",
       "baseType": "Timeless Jewel",
@@ -3515,16 +3615,6 @@
       "baseType": "Ixchel's Torment",
       "detailsId": "ixchels-torment",
       "divineValue": 0.2751
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Nazir's Judgement",
-      "baseType": "Runeforged Steelpoint Quarterstaff",
-      "detailsId": "nazirs-judgement-runeforged-steelpoint-quarterstaff",
-      "divineValue": 0.2748,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 53
     },
     {
       "category": "SoulCores",
@@ -3576,16 +3666,6 @@
       "baseType": "Victorious Fate",
       "detailsId": "victorious-fate",
       "divineValue": 0.2694
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Double Vision",
-      "baseType": "Runeforged Dyad Crossbow",
-      "detailsId": "double-vision-runeforged-dyad-crossbow",
-      "divineValue": 0.2689,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 21
     },
     {
       "category": "Ritual",
@@ -3647,7 +3727,7 @@
       "name": "Transcendent Alloy",
       "baseType": "Transcendent Alloy",
       "detailsId": "transcendent-alloy",
-      "divineValue": 0.254
+      "divineValue": 0.2527
     },
     {
       "category": "Runes",
@@ -3662,6 +3742,16 @@
       "baseType": "Atziri's Allure",
       "detailsId": "atziris-allure",
       "divineValue": 0.2496
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Splinterheart",
+      "baseType": "Runeforged Recurve Bow",
+      "detailsId": "splinterheart-runeforged-recurve-bow",
+      "divineValue": 0.249,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 280
     },
     {
       "category": "UniqueArmours",
@@ -3689,6 +3779,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Doomfletch",
+      "baseType": "Composite Bow",
+      "detailsId": "doomfletch-composite-bow",
+      "divineValue": 0.246,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 691
     },
     {
       "category": "Fragments",
@@ -3732,6 +3832,16 @@
       "listingCount": 6492
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Quecholli",
+      "baseType": "Runeforged Crumbling Maul",
+      "detailsId": "quecholli-runeforged-crumbling-maul",
+      "divineValue": 0.2378,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 25
+    },
+    {
       "category": "UniqueArmours",
       "name": "Briarpatch",
       "baseType": "Runemastered Laced Boots",
@@ -3742,6 +3852,13 @@
       "listingCount": 25
     },
     {
+      "category": "Forgemarks",
+      "name": "Raw Bloodstone",
+      "baseType": "Raw Bloodstone",
+      "detailsId": "raw-bloodstone",
+      "divineValue": 0.2371
+    },
+    {
       "category": "UniqueArmours",
       "name": "Greymake",
       "baseType": "Brimmed Helm",
@@ -3750,16 +3867,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2397
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Amor Mandragora",
-      "baseType": "Runeforged Changeling Talisman",
-      "detailsId": "amor-mandragora-runeforged-changeling-talisman",
-      "divineValue": 0.2356,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 41
     },
     {
       "category": "Ritual",
@@ -3813,7 +3920,7 @@
       "name": "Refined Reaver Catalyst",
       "baseType": "Refined Reaver Catalyst",
       "detailsId": "refined-reaver-catalyst",
-      "divineValue": 0.2305
+      "divineValue": 0.2324
     },
     {
       "category": "UniqueArmours",
@@ -3824,13 +3931,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 67
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Raw Bloodstone",
-      "baseType": "Raw Bloodstone",
-      "detailsId": "raw-bloodstone",
-      "divineValue": 0.2277
     },
     {
       "category": "Ritual",
@@ -3871,16 +3971,6 @@
       "divineValue": 0.2167
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Hysseg's Claw",
-      "baseType": "Runeforged Familial Talisman",
-      "detailsId": "hyssegs-claw-runeforged-familial-talisman",
-      "divineValue": 0.2132,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 63
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Sione's Temper",
       "baseType": "Sione's Temper",
@@ -3919,6 +4009,16 @@
       "listingCount": 1565
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Redbeak",
+      "baseType": "Runeforged Shortsword",
+      "detailsId": "redbeak-runeforged-shortsword",
+      "divineValue": 0.2075,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 36
+    },
+    {
       "category": "PrecursorTablets",
       "name": "Abyss Tablet",
       "baseType": "Abyss Tablet",
@@ -3940,13 +4040,33 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Daevata's Wind",
-      "baseType": "Runeforged War Spear",
-      "detailsId": "daevatas-wind-runeforged-war-spear",
-      "divineValue": 0.2042,
+      "name": "Amor Mandragora",
+      "baseType": "Runeforged Changeling Talisman",
+      "detailsId": "amor-mandragora-runeforged-changeling-talisman",
+      "divineValue": 0.205,
       "variant": null,
       "corrupted": false,
-      "listingCount": 23
+      "listingCount": 43
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Shiversting",
+      "baseType": "Runeforged Bastard Sword",
+      "detailsId": "shiversting-runeforged-bastard-sword",
+      "divineValue": 0.205,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 164
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Empty Roar",
+      "baseType": "Runeforged Cultist Greathammer",
+      "detailsId": "the-empty-roar-runeforged-cultist-greathammer",
+      "divineValue": 0.205,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 26
     },
     {
       "category": "Abyss",
@@ -3954,6 +4074,26 @@
       "baseType": "Preserved Cranium",
       "detailsId": "preserved-cranium",
       "divineValue": 0.2037
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Spiteful Floret",
+      "baseType": "Runeforged Nettle Talisman",
+      "detailsId": "spiteful-floret-runeforged-nettle-talisman",
+      "divineValue": 0.2009,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 58
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tyranny's Grip",
+      "baseType": "Runeforged Ironhead Spear",
+      "detailsId": "tyrannys-grip-runeforged-ironhead-spear",
+      "divineValue": 0.2009,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 142
     },
     {
       "category": "Runes",
@@ -4035,16 +4175,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Frostbreath",
-      "baseType": "Runeforged Slim Mace",
-      "detailsId": "frostbreath-runeforged-slim-mace",
-      "divineValue": 0.1963,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Hoghunt",
       "baseType": "Runemastered Felled Greatclub",
       "detailsId": "hoghunt-runemastered-felled-greatclub",
@@ -4072,26 +4202,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 82
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Splinterheart",
-      "baseType": "Runeforged Recurve Bow",
-      "detailsId": "splinterheart-runeforged-recurve-bow",
-      "divineValue": 0.1963,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 317
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Trephina",
-      "baseType": "Runeforged Forge Maul",
-      "detailsId": "trephina-runeforged-forge-maul",
-      "divineValue": 0.1963,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 23
     },
     {
       "category": "LineageSupportGems",
@@ -4226,13 +4336,13 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "The Empty Roar",
-      "baseType": "Runeforged Cultist Greathammer",
-      "detailsId": "the-empty-roar-runeforged-cultist-greathammer",
-      "divineValue": 0.1767,
+      "name": "Chainsting",
+      "baseType": "Runeforged Hunting Spear",
+      "detailsId": "chainsting-runeforged-hunting-spear",
+      "divineValue": 0.1763,
       "variant": null,
       "corrupted": false,
-      "listingCount": 26
+      "listingCount": 14
     },
     {
       "category": "PrecursorTablets",
@@ -4289,28 +4399,11 @@
       "listingCount": 25
     },
     {
-      "category": "Verisium",
-      "name": "Olroth's Crest of the Sun",
-      "baseType": "Olroth's Crest of the Sun",
-      "detailsId": "olroths-crest-of-the-sun",
-      "divineValue": 0.1708
-    },
-    {
       "category": "SoulCores",
       "name": "Atziri's Soul Core of Alacrity",
       "baseType": "Atziri's Soul Core of Alacrity",
       "detailsId": "atziris-soul-core-of-alacrity",
       "divineValue": 0.1679
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Spiteful Floret",
-      "baseType": "Runeforged Nettle Talisman",
-      "detailsId": "spiteful-floret-runeforged-nettle-talisman",
-      "divineValue": 0.167,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 59
     },
     {
       "category": "UniqueArmours",
@@ -4335,6 +4428,16 @@
       "baseType": "Essence of the Breach",
       "detailsId": "essence-of-the-breach",
       "divineValue": 0.1642
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Winter's Bite",
+      "baseType": "Glass Shank",
+      "detailsId": "winters-bite-glass-shank",
+      "divineValue": 0.164,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3880
     },
     {
       "category": "Expedition",
@@ -4364,6 +4467,16 @@
       "listingCount": 23
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Serle's Grit",
+      "baseType": "Runeforged Kalguuran Forgehammer",
+      "detailsId": "serles-grit-runeforged-kalguuran-forgehammer",
+      "divineValue": 0.1599,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 85
+    },
+    {
       "category": "PrecursorTablets",
       "name": "Irradiated Tablet",
       "baseType": "Irradiated Tablet",
@@ -4372,13 +4485,6 @@
       "variant": "Normal",
       "corrupted": false,
       "listingCount": 6050
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Xoph's Catalyst",
-      "baseType": "Refined Xoph's Catalyst",
-      "detailsId": "refined-xophs-catalyst",
-      "divineValue": 0.1593
     },
     {
       "category": "Runes",
@@ -4428,6 +4534,13 @@
       "listingCount": 10000
     },
     {
+      "category": "Breach",
+      "name": "Refined Xoph's Catalyst",
+      "baseType": "Refined Xoph's Catalyst",
+      "detailsId": "refined-xophs-catalyst",
+      "divineValue": 0.1583
+    },
+    {
       "category": "UniqueArmours",
       "name": "The Unleashed",
       "baseType": "Runemastered Revered Vestments",
@@ -4436,6 +4549,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 37
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Daevata's Wind",
+      "baseType": "Runeforged War Spear",
+      "detailsId": "daevatas-wind-runeforged-war-spear",
+      "divineValue": 0.1577,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 29
     },
     {
       "category": "UniqueFlasks",
@@ -4469,16 +4592,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Chainsting",
-      "baseType": "Runeforged Hunting Spear",
-      "detailsId": "chainsting-runeforged-hunting-spear",
-      "divineValue": 0.157,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Sacred Flame",
       "baseType": "Shrine Sceptre",
       "detailsId": "sacred-flame-shrine-sceptre",
@@ -4486,56 +4599,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1402
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Serle's Grit",
-      "baseType": "Runeforged Kalguuran Forgehammer",
-      "detailsId": "serles-grit-runeforged-kalguuran-forgehammer",
-      "divineValue": 0.157,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 72
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Shiversting",
-      "baseType": "Runeforged Bastard Sword",
-      "detailsId": "shiversting-runeforged-bastard-sword",
-      "divineValue": 0.157,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 180
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Sentry",
-      "baseType": "Runeforged Gothic Quarterstaff",
-      "detailsId": "the-sentry-runeforged-gothic-quarterstaff",
-      "divineValue": 0.157,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 41
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Tyranny's Grip",
-      "baseType": "Runeforged Ironhead Spear",
-      "detailsId": "tyrannys-grip-runeforged-ironhead-spear",
-      "divineValue": 0.157,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 140
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Winter's Bite",
-      "baseType": "Glass Shank",
-      "detailsId": "winters-bite-glass-shank",
-      "divineValue": 0.157,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4325
     },
     {
       "category": "PrecursorTablets",
@@ -4638,6 +4701,13 @@
       "listingCount": 31
     },
     {
+      "category": "Breach",
+      "name": "Refined Tul's Catalyst",
+      "baseType": "Refined Tul's Catalyst",
+      "detailsId": "refined-tuls-catalyst",
+      "divineValue": 0.1508
+    },
+    {
       "category": "Idols",
       "name": "Carved Mischief",
       "baseType": "Carved Mischief",
@@ -4656,7 +4726,14 @@
       "name": "Sovereign Alloy",
       "baseType": "Sovereign Alloy",
       "detailsId": "sovereign-alloy",
-      "divineValue": 0.147
+      "divineValue": 0.146
+    },
+    {
+      "category": "Verisium",
+      "name": "Olroth's Crest of the Sun",
+      "baseType": "Olroth's Crest of the Sun",
+      "detailsId": "olroths-crest-of-the-sun",
+      "divineValue": 0.1457
     },
     {
       "category": "UncutGems",
@@ -4731,6 +4808,13 @@
       "divineValue": 0.1359
     },
     {
+      "category": "Verisium",
+      "name": "Warding Starlit Ore",
+      "baseType": "Warding Starlit Ore",
+      "detailsId": "warding-starlit-ore",
+      "divineValue": 0.1339
+    },
+    {
       "category": "UniqueArmours",
       "name": "Carrion Call",
       "baseType": "Runemastered Engraved Focus",
@@ -4739,13 +4823,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 13
-    },
-    {
-      "category": "Verisium",
-      "name": "Warding Starlit Ore",
-      "baseType": "Warding Starlit Ore",
-      "detailsId": "warding-starlit-ore",
-      "divineValue": 0.132
     },
     {
       "category": "UncutGems",
@@ -4776,13 +4853,6 @@
       "divineValue": 0.1289
     },
     {
-      "category": "Breach",
-      "name": "Refined Tul's Catalyst",
-      "baseType": "Refined Tul's Catalyst",
-      "detailsId": "refined-tuls-catalyst",
-      "divineValue": 0.1281
-    },
-    {
       "category": "UniqueArmours",
       "name": "Grip of Winter",
       "baseType": "Runemastered Firm Bracers",
@@ -4794,10 +4864,17 @@
     },
     {
       "category": "Breach",
+      "name": "Sibilant Catalyst",
+      "baseType": "Sibilant Catalyst",
+      "detailsId": "sibilant-catalyst",
+      "divineValue": 0.1269
+    },
+    {
+      "category": "Breach",
       "name": "Refined Chayula's Catalyst",
       "baseType": "Refined Chayula's Catalyst",
       "detailsId": "refined-chayulas-catalyst",
-      "divineValue": 0.1266
+      "divineValue": 0.1258
     },
     {
       "category": "UniqueArmours",
@@ -4810,11 +4887,44 @@
       "listingCount": 22
     },
     {
-      "category": "Breach",
-      "name": "Sibilant Catalyst",
-      "baseType": "Sibilant Catalyst",
-      "detailsId": "sibilant-catalyst",
-      "divineValue": 0.1222
+      "category": "UniqueWeapons",
+      "name": "Collapsing Horizon",
+      "baseType": "Aeonic Quarterstaff",
+      "detailsId": "collapsing-horizon-aeonic-quarterstaff",
+      "divineValue": 0.123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 777
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Searing Touch",
+      "baseType": "Pyrophyte Staff",
+      "detailsId": "the-searing-touch-pyrophyte-staff",
+      "divineValue": 0.123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5851
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Sentry",
+      "baseType": "Runeforged Gothic Quarterstaff",
+      "detailsId": "the-sentry-runeforged-gothic-quarterstaff",
+      "divineValue": 0.123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 48
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Trephina",
+      "baseType": "Runeforged Forge Maul",
+      "detailsId": "trephina-runeforged-forge-maul",
+      "divineValue": 0.123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 27
     },
     {
       "category": "LineageSupportGems",
@@ -4865,6 +4975,13 @@
       "divineValue": 0.1191
     },
     {
+      "category": "Breach",
+      "name": "Refined Esh's Catalyst",
+      "baseType": "Refined Esh's Catalyst",
+      "detailsId": "refined-eshs-catalyst",
+      "divineValue": 0.1188
+    },
+    {
       "category": "Runes",
       "name": "Greater Rune of Tithing",
       "baseType": "Greater Rune of Tithing",
@@ -4883,26 +5000,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Collapsing Horizon",
-      "baseType": "Aeonic Quarterstaff",
-      "detailsId": "collapsing-horizon-aeonic-quarterstaff",
-      "divineValue": 0.1178,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 849
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Seeing Stars",
-      "baseType": "Runeforged Marching Mace",
-      "detailsId": "seeing-stars-runeforged-marching-mace",
-      "divineValue": 0.1178,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 11
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Flame of Hope",
       "baseType": "Tribal Bow",
       "detailsId": "the-flame-of-hope-tribal-bow",
@@ -4910,16 +5007,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Searing Touch",
-      "baseType": "Pyrophyte Staff",
-      "detailsId": "the-searing-touch-pyrophyte-staff",
-      "divineValue": 0.1178,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5817
     },
     {
       "category": "Currency",
@@ -5076,13 +5163,6 @@
       "listingCount": 9
     },
     {
-      "category": "Breach",
-      "name": "Refined Esh's Catalyst",
-      "baseType": "Refined Esh's Catalyst",
-      "detailsId": "refined-eshs-catalyst",
-      "divineValue": 0.1135
-    },
-    {
       "category": "Essences",
       "name": "Essence of Insanity",
       "baseType": "Essence of Insanity",
@@ -5151,20 +5231,6 @@
       "listingCount": 17
     },
     {
-      "category": "Verisium",
-      "name": "The Runebinder's Alloy",
-      "baseType": "The Runebinder's Alloy",
-      "detailsId": "the-runebinders-alloy",
-      "divineValue": 0.108
-    },
-    {
-      "category": "Verisium",
-      "name": "Adaptive Alloy",
-      "baseType": "Adaptive Alloy",
-      "detailsId": "adaptive-alloy",
-      "divineValue": 0.1072
-    },
-    {
       "category": "Runes",
       "name": "Countess Seske's Rune of Archery",
       "baseType": "Countess Seske's Rune of Archery",
@@ -5186,6 +5252,13 @@
       "divineValue": 0.1049
     },
     {
+      "category": "Verisium",
+      "name": "The Runebinder's Alloy",
+      "baseType": "The Runebinder's Alloy",
+      "detailsId": "the-runebinders-alloy",
+      "divineValue": 0.1041
+    },
+    {
       "category": "Expedition",
       "name": "Chilling Flux",
       "baseType": "Chilling Flux",
@@ -5200,14 +5273,11 @@
       "divineValue": 0.1037
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Mist Whisper",
-      "baseType": "Runeforged Makeshift Crossbow",
-      "detailsId": "mist-whisper-runeforged-makeshift-crossbow",
-      "divineValue": 0.1035,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 35
+      "category": "Verisium",
+      "name": "Revered Starlit Ore",
+      "baseType": "Revered Starlit Ore",
+      "detailsId": "revered-starlit-ore",
+      "divineValue": 0.1014
     },
     {
       "category": "UniqueWeapons",
@@ -5262,7 +5332,7 @@
       "name": "Sanguar Oil",
       "baseType": "Sanguar Oil",
       "detailsId": "sanguar-oil",
-      "divineValue": 0.09677
+      "divineValue": 0.09824
     },
     {
       "category": "UniqueArmours",
@@ -5310,6 +5380,13 @@
       "divineValue": 0.09009
     },
     {
+      "category": "Breach",
+      "name": "Refined Sibilant Catalyst",
+      "baseType": "Refined Sibilant Catalyst",
+      "detailsId": "refined-sibilant-catalyst",
+      "divineValue": 0.08968
+    },
+    {
       "category": "Currency",
       "name": "Vaal Armourer's Infuser",
       "baseType": "Vaal Armourer's Infuser",
@@ -5325,10 +5402,10 @@
     },
     {
       "category": "Breach",
-      "name": "Refined Sibilant Catalyst",
-      "baseType": "Refined Sibilant Catalyst",
-      "detailsId": "refined-sibilant-catalyst",
-      "divineValue": 0.08778
+      "name": "Xoph's Catalyst",
+      "baseType": "Xoph's Catalyst",
+      "detailsId": "xophs-catalyst",
+      "divineValue": 0.08825
     },
     {
       "category": "Idols",
@@ -5338,25 +5415,11 @@
       "divineValue": 0.08686
     },
     {
-      "category": "Breach",
-      "name": "Xoph's Catalyst",
-      "baseType": "Xoph's Catalyst",
-      "detailsId": "xophs-catalyst",
-      "divineValue": 0.08573
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Answered Prayers",
       "baseType": "Omen of Answered Prayers",
       "detailsId": "omen-of-answered-prayers",
       "divineValue": 0.08561
-    },
-    {
-      "category": "Verisium",
-      "name": "Revered Starlit Ore",
-      "baseType": "Revered Starlit Ore",
-      "detailsId": "revered-starlit-ore",
-      "divineValue": 0.08485
     },
     {
       "category": "Runes",
@@ -5388,6 +5451,36 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1141
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Fury of the King",
+      "baseType": "Ashbark Talisman",
+      "detailsId": "fury-of-the-king-ashbark-talisman",
+      "divineValue": 0.082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3265
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Raven's Flock",
+      "baseType": "Perching Staff",
+      "detailsId": "the-ravens-flock-perching-staff",
+      "divineValue": 0.082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1295
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Sands of Time",
+      "baseType": "Chronal Sceptre",
+      "detailsId": "the-sands-of-time-chronal-sceptre",
+      "divineValue": 0.082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 366
     },
     {
       "category": "Delirium",
@@ -5539,16 +5632,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Fury of the King",
-      "baseType": "Ashbark Talisman",
-      "detailsId": "fury-of-the-king-ashbark-talisman",
-      "divineValue": 0.07852,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3262
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Oro's Sacrifice",
       "baseType": "Twilight Longsword",
       "detailsId": "oros-sacrifice-twilight-longsword",
@@ -5576,16 +5659,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8640
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Raven's Flock",
-      "baseType": "Perching Staff",
-      "detailsId": "the-ravens-flock-perching-staff",
-      "divineValue": 0.07852,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1197
     },
     {
       "category": "Expedition",
@@ -5820,6 +5893,13 @@
       "listingCount": 251
     },
     {
+      "category": "Breach",
+      "name": "Refined Skittering Catalyst",
+      "baseType": "Refined Skittering Catalyst",
+      "detailsId": "refined-skittering-catalyst",
+      "divineValue": 0.07394
+    },
+    {
       "category": "UniqueArmours",
       "name": "Feathered Fortress",
       "baseType": "Runemastered Crescent Targe",
@@ -5840,6 +5920,16 @@
       "listingCount": 10
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Seeing Stars",
+      "baseType": "Runeforged Marching Mace",
+      "detailsId": "seeing-stars-runeforged-marching-mace",
+      "divineValue": 0.07366,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 15
+    },
+    {
       "category": "UniqueArmours",
       "name": "Mask of the Sanguimancer",
       "baseType": "Runemastered Face Mask",
@@ -5848,13 +5938,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Skittering Catalyst",
-      "baseType": "Refined Skittering Catalyst",
-      "detailsId": "refined-skittering-catalyst",
-      "divineValue": 0.07107
     },
     {
       "category": "PrecursorTablets",
@@ -5888,7 +5971,17 @@
       "name": "Liquid Verisium",
       "baseType": "Liquid Verisium",
       "detailsId": "liquid-verisium",
-      "divineValue": 0.06937
+      "divineValue": 0.06908
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Mist Whisper",
+      "baseType": "Runeforged Makeshift Crossbow",
+      "detailsId": "mist-whisper-runeforged-makeshift-crossbow",
+      "divineValue": 0.06878,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 42
     },
     {
       "category": "Runes",
@@ -5920,13 +6013,6 @@
       "baseType": "Idol of the Sycophant",
       "detailsId": "idol-of-the-sycophant",
       "divineValue": 0.068
-    },
-    {
-      "category": "Verisium",
-      "name": "Runic Alloy",
-      "baseType": "Runic Alloy",
-      "detailsId": "runic-alloy",
-      "divineValue": 0.06733
     },
     {
       "category": "UniqueAccessories",
@@ -5973,6 +6059,16 @@
       "divineValue": 0.06638
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Gatecrasher",
+      "baseType": "Runeforged Sturdy Crossbow",
+      "detailsId": "gatecrasher-runeforged-sturdy-crossbow",
+      "divineValue": 0.06578,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 163
+    },
+    {
       "category": "UniqueArmours",
       "name": "Wings of Caelyn",
       "baseType": "Runemastered Rusted Greathelm",
@@ -5981,6 +6077,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 16
+    },
+    {
+      "category": "Verisium",
+      "name": "Runic Alloy",
+      "baseType": "Runic Alloy",
+      "detailsId": "runic-alloy",
+      "divineValue": 0.06524
     },
     {
       "category": "Delirium",
@@ -6148,6 +6251,13 @@
       "listingCount": 27
     },
     {
+      "category": "Breach",
+      "name": "Refined Carapace Catalyst",
+      "baseType": "Refined Carapace Catalyst",
+      "detailsId": "refined-carapace-catalyst",
+      "divineValue": 0.05493
+    },
+    {
       "category": "Currency",
       "name": "Orb of Chance",
       "baseType": "Orb of Chance",
@@ -6173,13 +6283,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4028
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Carapace Catalyst",
-      "baseType": "Refined Carapace Catalyst",
-      "detailsId": "refined-carapace-catalyst",
-      "divineValue": 0.05338
     },
     {
       "category": "Idols",
@@ -6359,21 +6462,18 @@
       "listingCount": 13
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Hoghunt",
-      "baseType": "Runeforged Felled Greatclub",
-      "detailsId": "hoghunt-runeforged-felled-greatclub",
-      "divineValue": 0.04638,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 37
-    },
-    {
       "category": "SoulCores",
       "name": "Soul Core of Xopec",
       "baseType": "Soul Core of Xopec",
       "detailsId": "soul-core-of-xopec",
       "divineValue": 0.04603
+    },
+    {
+      "category": "Breach",
+      "name": "Esh's Catalyst",
+      "baseType": "Esh's Catalyst",
+      "detailsId": "eshs-catalyst",
+      "divineValue": 0.04558
     },
     {
       "category": "UniqueArmours",
@@ -6384,13 +6484,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7
-    },
-    {
-      "category": "Breach",
-      "name": "Esh's Catalyst",
-      "baseType": "Esh's Catalyst",
-      "detailsId": "eshs-catalyst",
-      "divineValue": 0.04485
     },
     {
       "category": "Runes",
@@ -6421,7 +6514,7 @@
       "name": "Bloodvial of Rithva",
       "baseType": "Bloodvial of Rithva",
       "detailsId": "bloodvial-of-rithva",
-      "divineValue": 0.043
+      "divineValue": 0.04311
     },
     {
       "category": "SoulCores",
@@ -6441,6 +6534,13 @@
       "listingCount": 22
     },
     {
+      "category": "Breach",
+      "name": "Tul's Catalyst",
+      "baseType": "Tul's Catalyst",
+      "detailsId": "tuls-catalyst",
+      "divineValue": 0.04259
+    },
+    {
       "category": "Idols",
       "name": "Idol of Kraityn",
       "baseType": "Idol of Kraityn",
@@ -6448,18 +6548,18 @@
       "divineValue": 0.04213
     },
     {
-      "category": "Breach",
-      "name": "Chayula's Catalyst",
-      "baseType": "Chayula's Catalyst",
-      "detailsId": "chayulas-catalyst",
-      "divineValue": 0.04205
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Uruk's Smelting",
       "baseType": "Uruk's Smelting",
       "detailsId": "uruks-smelting",
       "divineValue": 0.04198
+    },
+    {
+      "category": "Verisium",
+      "name": "Veridical Starlit Ore",
+      "baseType": "Veridical Starlit Ore",
+      "detailsId": "veridical-starlit-ore",
+      "divineValue": 0.0419
     },
     {
       "category": "LineageSupportGems",
@@ -6494,10 +6594,70 @@
     },
     {
       "category": "Breach",
-      "name": "Tul's Catalyst",
-      "baseType": "Tul's Catalyst",
-      "detailsId": "tuls-catalyst",
-      "divineValue": 0.04095
+      "name": "Chayula's Catalyst",
+      "baseType": "Chayula's Catalyst",
+      "detailsId": "chayulas-catalyst",
+      "divineValue": 0.04121
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Atziri's Contempt",
+      "baseType": "Pronged Spear",
+      "detailsId": "atziris-contempt-pronged-spear",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5905
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Chober Chaber",
+      "baseType": "Runeforged Leaden Greathammer",
+      "detailsId": "chober-chaber-runeforged-leaden-greathammer",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 111
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hoghunt",
+      "baseType": "Runeforged Felled Greatclub",
+      "detailsId": "hoghunt-runeforged-felled-greatclub",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 37
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Ordained",
+      "baseType": "Grand Spear",
+      "detailsId": "the-ordained-grand-spear",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2064
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Whispering Ice",
+      "baseType": "Permafrost Staff",
+      "detailsId": "the-whispering-ice-permafrost-staff",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2205
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Windripper",
+      "baseType": "Greatbow",
+      "detailsId": "windripper-greatbow",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5032
     },
     {
       "category": "Runes",
@@ -6591,24 +6751,11 @@
       "listingCount": 3417
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Atziri's Contempt",
-      "baseType": "Pronged Spear",
-      "detailsId": "atziris-contempt-pronged-spear",
-      "divineValue": 0.03926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5971
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Chober Chaber",
-      "baseType": "Runeforged Leaden Greathammer",
-      "detailsId": "chober-chaber-runeforged-leaden-greathammer",
-      "divineValue": 0.03926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 108
+      "category": "Verisium",
+      "name": "Venerable Starlit Ore",
+      "baseType": "Venerable Starlit Ore",
+      "detailsId": "venerable-starlit-ore",
+      "divineValue": 0.03928
     },
     {
       "category": "UniqueWeapons",
@@ -6632,16 +6779,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Pillar of the Caged God",
-      "baseType": "Long Quarterstaff",
-      "detailsId": "pillar-of-the-caged-god-long-quarterstaff",
-      "divineValue": 0.03926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1559
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Blood Thorn",
       "baseType": "Runeforged Wrapped Quarterstaff",
       "detailsId": "the-blood-thorn-runeforged-wrapped-quarterstaff",
@@ -6649,36 +6786,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 19
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Ordained",
-      "baseType": "Grand Spear",
-      "detailsId": "the-ordained-grand-spear",
-      "divineValue": 0.03926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1985
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Whispering Ice",
-      "baseType": "Permafrost Staff",
-      "detailsId": "the-whispering-ice-permafrost-staff",
-      "divineValue": 0.03926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2365
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Windripper",
-      "baseType": "Greatbow",
-      "detailsId": "windripper-greatbow",
-      "divineValue": 0.03926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5050
     },
     {
       "category": "SoulCores",
@@ -7089,6 +7196,13 @@
       "divineValue": 0.03583
     },
     {
+      "category": "Breach",
+      "name": "Adaptive Catalyst",
+      "baseType": "Adaptive Catalyst",
+      "detailsId": "adaptive-catalyst",
+      "divineValue": 0.03571
+    },
+    {
       "category": "Ritual",
       "name": "Omen of the Ancients",
       "baseType": "Omen of the Ancients",
@@ -7104,6 +7218,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6
+    },
+    {
+      "category": "Verisium",
+      "name": "Adaptive Alloy",
+      "baseType": "Adaptive Alloy",
+      "detailsId": "adaptive-alloy",
+      "divineValue": 0.03491
     },
     {
       "category": "UncutGems",
@@ -7135,6 +7256,16 @@
     },
     {
       "category": "UniqueWeapons",
+      "name": "Penance",
+      "baseType": "Conscripted Instrument",
+      "detailsId": "penance-conscripted-instrument",
+      "divineValue": 0.03371,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1733
+    },
+    {
+      "category": "UniqueWeapons",
       "name": "Liminal Coil",
       "baseType": "Twisted Wand",
       "detailsId": "liminal-coil-twisted-wand",
@@ -7142,16 +7273,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1448
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Saitha's Spear",
-      "baseType": "Barbed Spear",
-      "detailsId": "saithas-spear-barbed-spear",
-      "divineValue": 0.03361,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2064
     },
     {
       "category": "UniqueAccessories",
@@ -7220,13 +7341,6 @@
       "baseType": "Perfect Essence of Grounding",
       "detailsId": "perfect-essence-of-grounding",
       "divineValue": 0.03254
-    },
-    {
-      "category": "Verisium",
-      "name": "Mystic Alloy",
-      "baseType": "Mystic Alloy",
-      "detailsId": "mystic-alloy",
-      "divineValue": 0.03244
     },
     {
       "category": "Runes",
@@ -7310,6 +7424,13 @@
       "divineValue": 0.03195
     },
     {
+      "category": "Verisium",
+      "name": "Mystic Alloy",
+      "baseType": "Mystic Alloy",
+      "detailsId": "mystic-alloy",
+      "divineValue": 0.03168
+    },
+    {
       "category": "Runes",
       "name": "Resolve Rune",
       "baseType": "Resolve Rune",
@@ -7334,11 +7455,11 @@
       "divineValue": 0.03101
     },
     {
-      "category": "Breach",
-      "name": "Adaptive Catalyst",
-      "baseType": "Adaptive Catalyst",
-      "detailsId": "adaptive-catalyst",
-      "divineValue": 0.03096
+      "category": "Verisium",
+      "name": "Protective Alloy",
+      "baseType": "Protective Alloy",
+      "detailsId": "protective-alloy",
+      "divineValue": 0.03094
     },
     {
       "category": "Ritual",
@@ -7372,21 +7493,21 @@
       "divineValue": 0.03064
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Splinter of Lorrata",
+      "baseType": "Hardwood Spear",
+      "detailsId": "splinter-of-lorrata-hardwood-spear",
+      "divineValue": 0.03064,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 353
+    },
+    {
       "category": "Essences",
       "name": "Greater Essence of Haste",
       "baseType": "Greater Essence of Haste",
       "detailsId": "greater-essence-of-haste",
       "divineValue": 0.03062
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Penance",
-      "baseType": "Conscripted Instrument",
-      "detailsId": "penance-conscripted-instrument",
-      "divineValue": 0.03025,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1704
     },
     {
       "category": "UniqueAccessories",
@@ -7430,11 +7551,11 @@
       "divineValue": 0.0297
     },
     {
-      "category": "Verisium",
-      "name": "Protective Alloy",
-      "baseType": "Protective Alloy",
-      "detailsId": "protective-alloy",
-      "divineValue": 0.02947
+      "category": "Breach",
+      "name": "Necrotic Catalyst",
+      "baseType": "Necrotic Catalyst",
+      "detailsId": "necrotic-catalyst",
+      "divineValue": 0.02966
     },
     {
       "category": "UniqueArmours",
@@ -7469,10 +7590,10 @@
     },
     {
       "category": "Breach",
-      "name": "Necrotic Catalyst",
-      "baseType": "Necrotic Catalyst",
-      "detailsId": "necrotic-catalyst",
-      "divineValue": 0.02851
+      "name": "Flesh Catalyst",
+      "baseType": "Flesh Catalyst",
+      "detailsId": "flesh-catalyst",
+      "divineValue": 0.02853
     },
     {
       "category": "SoulCores",
@@ -7480,13 +7601,6 @@
       "baseType": "Citaqualotl's Soul Core of Foulness",
       "detailsId": "citaqualotls-soul-core-of-foulness",
       "divineValue": 0.02849
-    },
-    {
-      "category": "Verisium",
-      "name": "Swift Alloy",
-      "baseType": "Swift Alloy",
-      "detailsId": "swift-alloy",
-      "divineValue": 0.02792
     },
     {
       "category": "Abyss",
@@ -7503,13 +7617,6 @@
       "divineValue": 0.02768
     },
     {
-      "category": "Breach",
-      "name": "Flesh Catalyst",
-      "baseType": "Flesh Catalyst",
-      "detailsId": "flesh-catalyst",
-      "divineValue": 0.02761
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Paquate's Pact",
       "baseType": "Paquate's Pact",
@@ -7524,11 +7631,28 @@
       "divineValue": 0.02746
     },
     {
+      "category": "Verisium",
+      "name": "Swift Alloy",
+      "baseType": "Swift Alloy",
+      "detailsId": "swift-alloy",
+      "divineValue": 0.0274
+    },
+    {
       "category": "Essences",
       "name": "Perfect Essence of Command",
       "baseType": "Perfect Essence of Command",
       "detailsId": "perfect-essence-of-command",
       "divineValue": 0.02715
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Goldshaper",
+      "baseType": "Construct Hammer",
+      "detailsId": "goldshaper-construct-hammer",
+      "divineValue": 0.02705,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1538
     },
     {
       "category": "Currency",
@@ -7546,16 +7670,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 12
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Sands of Time",
-      "baseType": "Chronal Sceptre",
-      "detailsId": "the-sands-of-time-chronal-sceptre",
-      "divineValue": 0.02689,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 588
     },
     {
       "category": "UniqueAccessories",
@@ -7599,18 +7713,18 @@
       "divineValue": 0.02604
     },
     {
+      "category": "Verisium",
+      "name": "Expansive Alloy",
+      "baseType": "Expansive Alloy",
+      "detailsId": "expansive-alloy",
+      "divineValue": 0.02601
+    },
+    {
       "category": "Runes",
       "name": "The Greatwolf's Rune of Claws",
       "baseType": "The Greatwolf's Rune of Claws",
       "detailsId": "the-greatwolfs-rune-of-claws",
       "divineValue": 0.02597
-    },
-    {
-      "category": "Verisium",
-      "name": "Expansive Alloy",
-      "baseType": "Expansive Alloy",
-      "detailsId": "expansive-alloy",
-      "divineValue": 0.02591
     },
     {
       "category": "Runes",
@@ -7634,13 +7748,6 @@
       "divineValue": 0.02473
     },
     {
-      "category": "Verisium",
-      "name": "Cyclonic Alloy",
-      "baseType": "Cyclonic Alloy",
-      "detailsId": "cyclonic-alloy",
-      "divineValue": 0.02469
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 5)",
       "baseType": "Uncut Spirit Gem (Level 5)",
@@ -7653,6 +7760,26 @@
       "baseType": "Lesser Iron Rune",
       "detailsId": "lesser-iron-rune",
       "divineValue": 0.02386
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sadist's Mercy",
+      "baseType": "Flanged Mace",
+      "detailsId": "sadists-mercy-flanged-mace",
+      "divineValue": 0.02384,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7396
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Voltaxic Rift",
+      "baseType": "Fanatic Bow",
+      "detailsId": "voltaxic-rift-fanatic-bow",
+      "divineValue": 0.02384,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2490
     },
     {
       "category": "Runes",
@@ -7718,6 +7845,13 @@
       "baseType": "Saqawal's Rune of Memory",
       "detailsId": "saqawals-rune-of-memory",
       "divineValue": 0.02284
+    },
+    {
+      "category": "Breach",
+      "name": "Skittering Catalyst",
+      "baseType": "Skittering Catalyst",
+      "detailsId": "skittering-catalyst",
+      "divineValue": 0.02261
     },
     {
       "category": "Essences",
@@ -7814,25 +7948,18 @@
       "divineValue": 0.02158
     },
     {
-      "category": "Breach",
-      "name": "Skittering Catalyst",
-      "baseType": "Skittering Catalyst",
-      "detailsId": "skittering-catalyst",
-      "divineValue": 0.02153
+      "category": "Verisium",
+      "name": "Cyclonic Alloy",
+      "baseType": "Cyclonic Alloy",
+      "detailsId": "cyclonic-alloy",
+      "divineValue": 0.0212
     },
     {
       "category": "Forgemarks",
       "name": "Sanguar Resin",
       "baseType": "Sanguar Resin",
       "detailsId": "sanguar-resin",
-      "divineValue": 0.02114
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Vermilion Gold",
-      "baseType": "Vermilion Gold",
-      "detailsId": "vermilion-gold",
-      "divineValue": 0.02104
+      "divineValue": 0.02106
     },
     {
       "category": "Runes",
@@ -7856,11 +7983,35 @@
       "divineValue": 0.02087
     },
     {
+      "category": "Breach",
+      "name": "Refined Uul-Netol's Catalyst",
+      "baseType": "Refined Uul-Netol's Catalyst",
+      "detailsId": "refined-uul-netols-catalyst",
+      "divineValue": 0.02083
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of the Horde",
       "baseType": "Ancient Rune of the Horde",
       "detailsId": "ancient-rune-of-the-horde",
       "divineValue": 0.02076
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Vermilion Gold",
+      "baseType": "Vermilion Gold",
+      "detailsId": "vermilion-gold",
+      "divineValue": 0.02069
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Viper's Pledge",
+      "baseType": "Bloodletting Dagger",
+      "detailsId": "vipers-pledge-bloodletting-dagger",
+      "divineValue": 0.02043,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4883
     },
     {
       "category": "Runes",
@@ -7885,16 +8036,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4598
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Splinter of Lorrata",
-      "baseType": "Hardwood Spear",
-      "detailsId": "splinter-of-lorrata-hardwood-spear",
-      "divineValue": 0.02017,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 400
     },
     {
       "category": "UniqueAccessories",
@@ -7956,13 +8097,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1897
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Uul-Netol's Catalyst",
-      "baseType": "Refined Uul-Netol's Catalyst",
-      "detailsId": "refined-uul-netols-catalyst",
-      "divineValue": 0.01914
     },
     {
       "category": "Runes",
@@ -8031,11 +8165,24 @@
       "divineValue": 0.01731
     },
     {
-      "category": "Verisium",
-      "name": "Prismatic Alloy",
-      "baseType": "Prismatic Alloy",
-      "detailsId": "prismatic-alloy",
-      "divineValue": 0.01704
+      "category": "UniqueWeapons",
+      "name": "Ancestral Arbalest",
+      "baseType": "Piercing Crossbow",
+      "detailsId": "ancestral-arbalest-piercing-crossbow",
+      "divineValue": 0.01702,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1053
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hrimnor's Hymn",
+      "baseType": "Oak Greathammer",
+      "detailsId": "hrimnors-hymn-oak-greathammer",
+      "divineValue": 0.01702,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2837
     },
     {
       "category": "UncutGems",
@@ -8086,26 +8233,6 @@
       "listingCount": 2815
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Viper's Pledge",
-      "baseType": "Bloodletting Dagger",
-      "detailsId": "vipers-pledge-bloodletting-dagger",
-      "divineValue": 0.0168,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5859
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Voltaxic Rift",
-      "baseType": "Fanatic Bow",
-      "detailsId": "voltaxic-rift-fanatic-bow",
-      "divineValue": 0.0168,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2593
-    },
-    {
       "category": "UniqueAccessories",
       "name": "Reins of the Lord",
       "baseType": "Scarlet Pendant",
@@ -8114,6 +8241,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5414
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Pillar of the Caged God",
+      "baseType": "Long Quarterstaff",
+      "detailsId": "pillar-of-the-caged-god-long-quarterstaff",
+      "divineValue": 0.01668,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1592
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Watcher in the Dark",
+      "baseType": "Rotwood Oar",
+      "detailsId": "the-watcher-in-the-dark-rotwood-oar",
+      "divineValue": 0.01668,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4957
     },
     {
       "category": "Runes",
@@ -8154,31 +8301,18 @@
       "listingCount": 5929
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Ancestral Arbalest",
-      "baseType": "Piercing Crossbow",
-      "detailsId": "ancestral-arbalest-piercing-crossbow",
-      "divineValue": 0.01647,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1110
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hrimnor's Hymn",
-      "baseType": "Oak Greathammer",
-      "detailsId": "hrimnors-hymn-oak-greathammer",
-      "divineValue": 0.01647,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2974
-    },
-    {
       "category": "Breach",
       "name": "Uul-Netol's Catalyst",
       "baseType": "Uul-Netol's Catalyst",
       "detailsId": "uul-netols-catalyst",
-      "divineValue": 0.01641
+      "divineValue": 0.01643
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Flesh Catalyst",
+      "baseType": "Refined Flesh Catalyst",
+      "detailsId": "refined-flesh-catalyst",
+      "divineValue": 0.01632
     },
     {
       "category": "Currency",
@@ -8282,25 +8416,11 @@
       "listingCount": 769
     },
     {
-      "category": "Breach",
-      "name": "Refined Flesh Catalyst",
-      "baseType": "Refined Flesh Catalyst",
-      "detailsId": "refined-flesh-catalyst",
-      "divineValue": 0.01578
-    },
-    {
       "category": "Runes",
       "name": "Warding Rune of Reinforcement",
       "baseType": "Warding Rune of Reinforcement",
       "detailsId": "warding-rune-of-reinforcement",
       "divineValue": 0.01564
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Neural Catalyst",
-      "baseType": "Refined Neural Catalyst",
-      "detailsId": "refined-neural-catalyst",
-      "divineValue": 0.0156
     },
     {
       "category": "Runes",
@@ -8310,11 +8430,25 @@
       "divineValue": 0.01557
     },
     {
+      "category": "Verisium",
+      "name": "Prismatic Alloy",
+      "baseType": "Prismatic Alloy",
+      "detailsId": "prismatic-alloy",
+      "divineValue": 0.01555
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Resurgence",
       "baseType": "Omen of Resurgence",
       "detailsId": "omen-of-resurgence",
       "divineValue": 0.01524
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Neural Catalyst",
+      "baseType": "Refined Neural Catalyst",
+      "detailsId": "refined-neural-catalyst",
+      "divineValue": 0.01518
     },
     {
       "category": "Expedition",
@@ -8338,11 +8472,18 @@
       "divineValue": 0.01453
     },
     {
-      "category": "Verisium",
-      "name": "Venerable Starlit Ore",
-      "baseType": "Venerable Starlit Ore",
-      "detailsId": "venerable-starlit-ore",
-      "divineValue": 0.01413
+      "category": "Breach",
+      "name": "Carapace Catalyst",
+      "baseType": "Carapace Catalyst",
+      "detailsId": "carapace-catalyst",
+      "divineValue": 0.01435
+    },
+    {
+      "category": "Breach",
+      "name": "Neural Catalyst",
+      "baseType": "Neural Catalyst",
+      "detailsId": "neural-catalyst",
+      "divineValue": 0.0143
     },
     {
       "category": "Essences",
@@ -8366,13 +8507,6 @@
       "divineValue": 0.01394
     },
     {
-      "category": "Verisium",
-      "name": "Veridical Starlit Ore",
-      "baseType": "Veridical Starlit Ore",
-      "detailsId": "veridical-starlit-ore",
-      "divineValue": 0.01387
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Romira's Requital",
       "baseType": "Romira's Requital",
@@ -8387,6 +8521,26 @@
       "divineValue": 0.01378
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Saitha's Spear",
+      "baseType": "Barbed Spear",
+      "detailsId": "saithas-spear-barbed-spear",
+      "divineValue": 0.01362,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2291
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tidebreaker",
+      "baseType": "Pointed Maul",
+      "detailsId": "tidebreaker-pointed-maul",
+      "divineValue": 0.01362,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4616
+    },
+    {
       "category": "Essences",
       "name": "Essence of Grounding",
       "baseType": "Essence of Grounding",
@@ -8394,38 +8548,11 @@
       "divineValue": 0.0136
     },
     {
-      "category": "Breach",
-      "name": "Neural Catalyst",
-      "baseType": "Neural Catalyst",
-      "detailsId": "neural-catalyst",
-      "divineValue": 0.01354
-    },
-    {
       "category": "SoulCores",
       "name": "Cholotl's Soul Core of War",
       "baseType": "Cholotl's Soul Core of War",
       "detailsId": "cholotls-soul-core-of-war",
       "divineValue": 0.0135
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Sadist's Mercy",
-      "baseType": "Flanged Mace",
-      "detailsId": "sadists-mercy-flanged-mace",
-      "divineValue": 0.01344,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7378
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Watcher in the Dark",
-      "baseType": "Rotwood Oar",
-      "detailsId": "the-watcher-in-the-dark-rotwood-oar",
-      "divineValue": 0.01344,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4788
     },
     {
       "category": "UniqueAccessories",
@@ -8443,13 +8570,6 @@
       "baseType": "Ancient Liquid Paranoia",
       "detailsId": "ancient-liquid-paranoia",
       "divineValue": 0.01336
-    },
-    {
-      "category": "Breach",
-      "name": "Carapace Catalyst",
-      "baseType": "Carapace Catalyst",
-      "detailsId": "carapace-catalyst",
-      "divineValue": 0.01334
     },
     {
       "category": "SoulCores",
@@ -8671,13 +8791,6 @@
       "divineValue": 0.01143
     },
     {
-      "category": "Verisium",
-      "name": "Uhtred's Crest of the Chalice",
-      "baseType": "Uhtred's Crest of the Chalice",
-      "detailsId": "uhtreds-crest-of-the-chalice",
-      "divineValue": 0.0113
-    },
-    {
       "category": "Essences",
       "name": "Essence of Insulation",
       "baseType": "Essence of Insulation",
@@ -8748,6 +8861,56 @@
       "divineValue": 0.0104
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Hand of Weeping Black",
+      "baseType": "Rattling Sceptre",
+      "detailsId": "hand-of-weeping-black-rattling-sceptre",
+      "divineValue": 0.01022,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 743
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Lioneye's Glare",
+      "baseType": "Heavy Bow",
+      "detailsId": "lioneyes-glare-heavy-bow",
+      "divineValue": 0.01022,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2203
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Spire of Ire",
+      "baseType": "Helix Spear",
+      "detailsId": "spire-of-ire-helix-spear",
+      "divineValue": 0.01022,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1539
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Last Lament",
+      "baseType": "Desolate Crossbow",
+      "detailsId": "the-last-lament-desolate-crossbow",
+      "divineValue": 0.01022,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2752
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Unborn Lich",
+      "baseType": "Ravenous Staff",
+      "detailsId": "the-unborn-lich-ravenous-staff",
+      "divineValue": 0.01022,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "Runes",
       "name": "Warding Rune of Equinox",
       "baseType": "Warding Rune of Equinox",
@@ -8763,16 +8926,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Lioneye's Glare",
-      "baseType": "Heavy Bow",
-      "detailsId": "lioneyes-glare-heavy-bow",
-      "divineValue": 0.01008,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2298
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Skysliver",
       "baseType": "Winged Spear",
       "detailsId": "skysliver-winged-spear",
@@ -8780,43 +8933,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2667
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Spire of Ire",
-      "baseType": "Helix Spear",
-      "detailsId": "spire-of-ire-helix-spear",
-      "divineValue": 0.01008,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1524
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Last Lament",
-      "baseType": "Desolate Crossbow",
-      "detailsId": "the-last-lament-desolate-crossbow",
-      "divineValue": 0.01008,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2708
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Tidebreaker",
-      "baseType": "Pointed Maul",
-      "detailsId": "tidebreaker-pointed-maul",
-      "divineValue": 0.01008,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4620
-    },
-    {
-      "category": "Verisium",
-      "name": "Exceptional Verisium",
-      "baseType": "Exceptional Verisium",
-      "detailsId": "exceptional-verisium",
-      "divineValue": 0.01005
     },
     {
       "category": "Runes",
@@ -8953,6 +9069,13 @@
       "listingCount": 8311
     },
     {
+      "category": "Verisium",
+      "name": "Uhtred's Crest of the Chalice",
+      "baseType": "Uhtred's Crest of the Chalice",
+      "detailsId": "uhtreds-crest-of-the-chalice",
+      "divineValue": 0.009403
+    },
+    {
       "category": "Essences",
       "name": "Perfect Essence of Electricity",
       "baseType": "Perfect Essence of Electricity",
@@ -8995,6 +9118,13 @@
       "divineValue": 0.008881
     },
     {
+      "category": "Verisium",
+      "name": "Exceptional Verisium",
+      "baseType": "Exceptional Verisium",
+      "detailsId": "exceptional-verisium",
+      "divineValue": 0.008878
+    },
+    {
       "category": "Runes",
       "name": "Warding Rune of Bodyguards",
       "baseType": "Warding Rune of Bodyguards",
@@ -9028,6 +9158,13 @@
       "baseType": "Ancient Rune of Mechanism",
       "detailsId": "ancient-rune-of-mechanism",
       "divineValue": 0.00839
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Adaptive Catalyst",
+      "baseType": "Refined Adaptive Catalyst",
+      "detailsId": "refined-adaptive-catalyst",
+      "divineValue": 0.008302
     },
     {
       "category": "Runes",
@@ -9270,26 +9407,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Hand of Weeping Black",
-      "baseType": "Rattling Sceptre",
-      "detailsId": "hand-of-weeping-black-rattling-sceptre",
-      "divineValue": 0.00672,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 828
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hiltless",
-      "baseType": "Arced Blade",
-      "detailsId": "hiltless-arced-blade",
-      "divineValue": 0.00672,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Riptide",
       "baseType": "Seaglass Spear",
       "detailsId": "riptide-seaglass-spear",
@@ -9475,6 +9592,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2162
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Taryn's Shiver",
+      "baseType": "Gelid Staff",
+      "detailsId": "taryns-shiver-gelid-staff",
+      "divineValue": 0.00647,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 936
     },
     {
       "category": "UniqueArmours",
@@ -9709,13 +9836,6 @@
       "divineValue": 0.006103
     },
     {
-      "category": "Breach",
-      "name": "Refined Adaptive Catalyst",
-      "baseType": "Refined Adaptive Catalyst",
-      "detailsId": "refined-adaptive-catalyst",
-      "divineValue": 0.006091
-    },
-    {
       "category": "Expedition",
       "name": "Thaumaturgic Flux (Level 19)",
       "baseType": "Thaumaturgic Flux (Level 19)",
@@ -9742,13 +9862,6 @@
       "baseType": "Arcanist's Etcher",
       "detailsId": "arcanists-etcher",
       "divineValue": 0.005495
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Scarlet Hide",
-      "baseType": "Scarlet Hide",
-      "detailsId": "scarlet-hide",
-      "divineValue": 0.005422
     },
     {
       "category": "Currency",
@@ -9794,10 +9907,10 @@
     },
     {
       "category": "Forgemarks",
-      "name": "Sanguar Thread",
-      "baseType": "Sanguar Thread",
-      "detailsId": "sanguar-thread",
-      "divineValue": 0.005249
+      "name": "Scarlet Hide",
+      "baseType": "Scarlet Hide",
+      "detailsId": "scarlet-hide",
+      "divineValue": 0.005235
     },
     {
       "category": "UncutGems",
@@ -9805,6 +9918,13 @@
       "baseType": "Uncut Skill Gem (Level 2)",
       "detailsId": "uncut-skill-gem-level-2",
       "divineValue": 0.005205
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Sanguar Thread",
+      "baseType": "Sanguar Thread",
+      "detailsId": "sanguar-thread",
+      "divineValue": 0.005167
     },
     {
       "category": "Essences",
@@ -9891,13 +10011,6 @@
       "divineValue": 0.0041
     },
     {
-      "category": "Verisium",
-      "name": "Vorana's Crest of the Scythe",
-      "baseType": "Vorana's Crest of the Scythe",
-      "detailsId": "voranas-crest-of-the-scythe",
-      "divineValue": 0.004094
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Gambling",
       "baseType": "Omen of Gambling",
@@ -9909,7 +10022,14 @@
       "name": "Crimson Iron",
       "baseType": "Crimson Iron",
       "detailsId": "crimson-iron",
-      "divineValue": 0.003993
+      "divineValue": 0.003985
+    },
+    {
+      "category": "Verisium",
+      "name": "Vorana's Crest of the Scythe",
+      "baseType": "Vorana's Crest of the Scythe",
+      "detailsId": "voranas-crest-of-the-scythe",
+      "divineValue": 0.003899
     },
     {
       "category": "Runes",
@@ -10215,6 +10335,146 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4301
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Ako's Answer",
+      "baseType": "Barrier Quarterstaff",
+      "detailsId": "akos-answer-barrier-quarterstaff",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1534
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Amor Mandragora",
+      "baseType": "Changeling Talisman",
+      "detailsId": "amor-mandragora-changeling-talisman",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7786
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Atziri's Rule",
+      "baseType": "Reflecting Staff",
+      "detailsId": "atziris-rule-reflecting-staff",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2490
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Death's Harp",
+      "baseType": "Dualstring Bow",
+      "detailsId": "deaths-harp-dualstring-bow",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1516
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Ervig's Cane",
+      "baseType": "Druidic Staff",
+      "detailsId": "ervigs-cane-druidic-staff",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2523
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hiltless",
+      "baseType": "Arced Blade",
+      "detailsId": "hiltless-arced-blade",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9814
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Matsya",
+      "baseType": "Crescent Quarterstaff",
+      "detailsId": "matsya-crescent-quarterstaff",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1162
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Nebuloch",
+      "baseType": "Execratus Hammer",
+      "detailsId": "nebuloch-execratus-hammer",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1681
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Quecholli",
+      "baseType": "Crumbling Maul",
+      "detailsId": "quecholli-crumbling-maul",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1153
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Screamcatcher",
+      "baseType": "Roaring Staff",
+      "detailsId": "screamcatcher-roaring-staff",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Serle's Grit",
+      "baseType": "Kalguuran Forgehammer",
+      "detailsId": "serles-grit-kalguuran-forgehammer",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3249
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Seske's Spoon",
+      "baseType": "Crone Knife",
+      "detailsId": "seskes-spoon-crone-knife",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3218
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Shattered Moon",
+      "baseType": "Frigid Wand",
+      "detailsId": "shattered-moon-frigid-wand",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1934
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Shiversting",
+      "baseType": "Bastard Sword",
+      "detailsId": "shiversting-bastard-sword",
+      "divineValue": 0.0034,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "Essences",
@@ -10549,36 +10809,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Ako's Answer",
-      "baseType": "Barrier Quarterstaff",
-      "detailsId": "akos-answer-barrier-quarterstaff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1528
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Amor Mandragora",
-      "baseType": "Changeling Talisman",
-      "detailsId": "amor-mandragora-changeling-talisman",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7479
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Atziri's Rule",
-      "baseType": "Reflecting Staff",
-      "detailsId": "atziris-rule-reflecting-staff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2433
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Brain Rattler",
       "baseType": "Studded Greatclub",
       "detailsId": "brain-rattler-studded-greatclub",
@@ -10586,26 +10816,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 729
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Death's Harp",
-      "baseType": "Dualstring Bow",
-      "detailsId": "deaths-harp-dualstring-bow",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1541
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Edge of Confluence",
-      "baseType": "Arced Blade",
-      "detailsId": "edge-of-confluence-arced-blade",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7469
     },
     {
       "category": "UniqueWeapons",
@@ -10619,26 +10829,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Ervig's Cane",
-      "baseType": "Druidic Staff",
-      "detailsId": "ervigs-cane-druidic-staff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2472
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hysseg's Claw",
-      "baseType": "Familial Talisman",
-      "detailsId": "hyssegs-claw-familial-talisman",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8988
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Ironbound",
       "baseType": "Warden Bow",
       "detailsId": "ironbound-warden-bow",
@@ -10649,26 +10839,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Matsya",
-      "baseType": "Crescent Quarterstaff",
-      "detailsId": "matsya-crescent-quarterstaff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1115
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Nebuloch",
-      "baseType": "Execratus Hammer",
-      "detailsId": "nebuloch-execratus-hammer",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1606
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Olrovasara",
       "baseType": "Torment Club",
       "detailsId": "olrovasara-torment-club",
@@ -10676,16 +10846,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4196
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Quecholli",
-      "baseType": "Crumbling Maul",
-      "detailsId": "quecholli-crumbling-maul",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1118
     },
     {
       "category": "UniqueWeapons",
@@ -10709,76 +10869,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Screamcatcher",
-      "baseType": "Roaring Staff",
-      "detailsId": "screamcatcher-roaring-staff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Serle's Grit",
-      "baseType": "Kalguuran Forgehammer",
-      "detailsId": "serles-grit-kalguuran-forgehammer",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3183
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Seske's Spoon",
-      "baseType": "Crone Knife",
-      "detailsId": "seskes-spoon-crone-knife",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3386
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Shattered Moon",
-      "baseType": "Frigid Wand",
-      "detailsId": "shattered-moon-frigid-wand",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1930
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Shiversting",
-      "baseType": "Bastard Sword",
-      "detailsId": "shiversting-bastard-sword",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Splinterheart",
-      "baseType": "Recurve Bow",
-      "detailsId": "splinterheart-recurve-bow",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9356
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Taryn's Shiver",
-      "baseType": "Gelid Staff",
-      "detailsId": "taryns-shiver-gelid-staff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 903
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Flesh Poppet",
       "baseType": "Vicious Talisman",
       "detailsId": "the-flesh-poppet-vicious-talisman",
@@ -10786,16 +10876,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2002
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Unborn Lich",
-      "baseType": "Ravenous Staff",
-      "detailsId": "the-unborn-lich-ravenous-staff",
-      "divineValue": 0.00336,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -10908,6 +10988,286 @@
       "listingCount": 9974
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Chainsting",
+      "baseType": "Hunting Spear",
+      "detailsId": "chainsting-hunting-spear",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3848
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Chober Chaber",
+      "baseType": "Leaden Greathammer",
+      "detailsId": "chober-chaber-leaden-greathammer",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7740
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Cursecarver",
+      "baseType": "Acrid Wand",
+      "detailsId": "cursecarver-acrid-wand",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8388
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Death's Hand",
+      "baseType": "Clasped Sceptre",
+      "detailsId": "deaths-hand-clasped-sceptre",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7578
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Double Vision",
+      "baseType": "Dyad Crossbow",
+      "detailsId": "double-vision-dyad-crossbow",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8777
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Dusk Vigil",
+      "baseType": "Ashen Staff",
+      "detailsId": "dusk-vigil-ashen-staff",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Edge of Confluence",
+      "baseType": "Arced Blade",
+      "detailsId": "edge-of-confluence-arced-blade",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7597
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Fairgraves' Curse",
+      "baseType": "Artillery Bow",
+      "detailsId": "fairgraves-curse-artillery-bow",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9075
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Font of Power",
+      "baseType": "Omen Sceptre",
+      "detailsId": "font-of-power-omen-sceptre",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5262
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Grasp of Undeath",
+      "baseType": "Galvanic Wand",
+      "detailsId": "grasp-of-undeath-galvanic-wand",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7394
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hoghunt",
+      "baseType": "Felled Greatclub",
+      "detailsId": "hoghunt-felled-greatclub",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7835
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hysseg's Claw",
+      "baseType": "Familial Talisman",
+      "detailsId": "hyssegs-claw-familial-talisman",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9254
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Lifesprig",
+      "baseType": "Attuned Wand",
+      "detailsId": "lifesprig-attuned-wand",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Mist Whisper",
+      "baseType": "Makeshift Crossbow",
+      "detailsId": "mist-whisper-makeshift-crossbow",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9754
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sanguine Diviner",
+      "baseType": "Bone Wand",
+      "detailsId": "sanguine-diviner-bone-wand",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5783
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Seeing Stars",
+      "baseType": "Marching Mace",
+      "detailsId": "seeing-stars-marching-mace",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2199
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sire of Shards",
+      "baseType": "Chiming Staff",
+      "detailsId": "sire-of-shards-chiming-staff",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6390
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Spiteful Floret",
+      "baseType": "Nettle Talisman",
+      "detailsId": "spiteful-floret-nettle-talisman",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5144
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Splinterheart",
+      "baseType": "Recurve Bow",
+      "detailsId": "splinterheart-recurve-bow",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9582
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Surge of the Tide",
+      "baseType": "Lumbering Talisman",
+      "detailsId": "surge-of-the-tide-lumbering-talisman",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6262
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tangletongue",
+      "baseType": "Forked Spear",
+      "detailsId": "tangletongue-forked-spear",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7428
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Burden of Shadows",
+      "baseType": "Chiming Staff",
+      "detailsId": "the-burden-of-shadows-chiming-staff",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1293
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Dark Defiler",
+      "baseType": "Rattling Sceptre",
+      "detailsId": "the-dark-defiler-rattling-sceptre",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6235
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Empty Roar",
+      "baseType": "Cultist Greathammer",
+      "detailsId": "the-empty-roar-cultist-greathammer",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4231
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Sentry",
+      "baseType": "Gothic Quarterstaff",
+      "detailsId": "the-sentry-gothic-quarterstaff",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7062
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Trephina",
+      "baseType": "Forge Maul",
+      "detailsId": "trephina-forge-maul",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4205
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tyranny's Grip",
+      "baseType": "Ironhead Spear",
+      "detailsId": "tyrannys-grip-ironhead-spear",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Widowhail",
+      "baseType": "Crude Bow",
+      "detailsId": "widowhail-crude-bow",
+      "divineValue": 0.00333,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Arjun's Medal",
       "baseType": "Arjun's Medal",
@@ -10920,16 +11280,6 @@
       "baseType": "Thaumaturgic Flux (Level 18)",
       "detailsId": "thaumaturgic-flux-level-18",
       "divineValue": 0.003321
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Widowhail",
-      "baseType": "Crude Bow",
-      "detailsId": "widowhail-crude-bow",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "Essences",
@@ -11655,36 +12005,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Chainsting",
-      "baseType": "Hunting Spear",
-      "detailsId": "chainsting-hunting-spear",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3715
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Chober Chaber",
-      "baseType": "Leaden Greathammer",
-      "detailsId": "chober-chaber-leaden-greathammer",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7842
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Cursecarver",
-      "baseType": "Acrid Wand",
-      "detailsId": "cursecarver-acrid-wand",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8034
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Daevata's Wind",
       "baseType": "War Spear",
       "detailsId": "daevatas-wind-war-spear",
@@ -11692,36 +12012,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5205
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Death's Hand",
-      "baseType": "Clasped Sceptre",
-      "detailsId": "deaths-hand-clasped-sceptre",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7512
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Double Vision",
-      "baseType": "Dyad Crossbow",
-      "detailsId": "double-vision-dyad-crossbow",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8468
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Dusk Vigil",
-      "baseType": "Ashen Staff",
-      "detailsId": "dusk-vigil-ashen-staff",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueWeapons",
@@ -11745,26 +12035,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Fairgraves' Curse",
-      "baseType": "Artillery Bow",
-      "detailsId": "fairgraves-curse-artillery-bow",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8744
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Font of Power",
-      "baseType": "Omen Sceptre",
-      "detailsId": "font-of-power-omen-sceptre",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5088
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Frostbreath",
       "baseType": "Slim Mace",
       "detailsId": "frostbreath-slim-mace",
@@ -11772,46 +12042,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4559
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Grasp of Undeath",
-      "baseType": "Galvanic Wand",
-      "detailsId": "grasp-of-undeath-galvanic-wand",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7101
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hoghunt",
-      "baseType": "Felled Greatclub",
-      "detailsId": "hoghunt-felled-greatclub",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7385
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Lifesprig",
-      "baseType": "Attuned Wand",
-      "detailsId": "lifesprig-attuned-wand",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Mist Whisper",
-      "baseType": "Makeshift Crossbow",
-      "detailsId": "mist-whisper-makeshift-crossbow",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9551
     },
     {
       "category": "UniqueWeapons",
@@ -11825,16 +12055,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Sanguine Diviner",
-      "baseType": "Bone Wand",
-      "detailsId": "sanguine-diviner-bone-wand",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5524
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Sculpted Suffering",
       "baseType": "Warpick",
       "detailsId": "sculpted-suffering-warpick",
@@ -11842,26 +12062,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4085
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Seeing Stars",
-      "baseType": "Marching Mace",
-      "detailsId": "seeing-stars-marching-mace",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2101
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Sire of Shards",
-      "baseType": "Chiming Staff",
-      "detailsId": "sire-of-shards-chiming-staff",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6154
     },
     {
       "category": "UniqueWeapons",
@@ -11875,36 +12075,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Spiteful Floret",
-      "baseType": "Nettle Talisman",
-      "detailsId": "spiteful-floret-nettle-talisman",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5059
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Surge of the Tide",
-      "baseType": "Lumbering Talisman",
-      "detailsId": "surge-of-the-tide-lumbering-talisman",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6106
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Tangletongue",
-      "baseType": "Forked Spear",
-      "detailsId": "tangletongue-forked-spear",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7313
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Blood Thorn",
       "baseType": "Wrapped Quarterstaff",
       "detailsId": "the-blood-thorn-wrapped-quarterstaff",
@@ -11912,46 +12082,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6904
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Burden of Shadows",
-      "baseType": "Chiming Staff",
-      "detailsId": "the-burden-of-shadows-chiming-staff",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1255
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Dark Defiler",
-      "baseType": "Rattling Sceptre",
-      "detailsId": "the-dark-defiler-rattling-sceptre",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6110
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Empty Roar",
-      "baseType": "Cultist Greathammer",
-      "detailsId": "the-empty-roar-cultist-greathammer",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4044
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Sentry",
-      "baseType": "Gothic Quarterstaff",
-      "detailsId": "the-sentry-gothic-quarterstaff",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6760
     },
     {
       "category": "UniqueWeapons",
@@ -11964,24 +12094,11 @@
       "listingCount": 8491
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Trephina",
-      "baseType": "Forge Maul",
-      "detailsId": "trephina-forge-maul",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4059
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Tyranny's Grip",
-      "baseType": "Ironhead Spear",
-      "detailsId": "tyrannys-grip-ironhead-spear",
-      "divineValue": 0.00294,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
+      "category": "Breach",
+      "name": "Breach Splinter",
+      "baseType": "Breach Splinter",
+      "detailsId": "breach-splinter",
+      "divineValue": 0.002821
     },
     {
       "category": "UniqueArmours",
@@ -12674,13 +12791,6 @@
       "listingCount": 3682
     },
     {
-      "category": "Breach",
-      "name": "Breach Splinter",
-      "baseType": "Breach Splinter",
-      "detailsId": "breach-splinter",
-      "divineValue": 0.00279
-    },
-    {
       "category": "Essences",
       "name": "Lesser Essence of Command",
       "baseType": "Lesser Essence of Command",
@@ -12965,7 +13075,7 @@
       "name": "Medved's Crest of the Circle",
       "baseType": "Medved's Crest of the Circle",
       "detailsId": "medveds-crest-of-the-circle",
-      "divineValue": 0.0009609
+      "divineValue": 0.001008
     },
     {
       "category": "Currency",
@@ -13035,7 +13145,7 @@
       "name": "Verisium",
       "baseType": "Verisium",
       "detailsId": "verisium",
-      "divineValue": 9.174e-05
+      "divineValue": 8.844e-05
     },
     {
       "category": "Currency",
@@ -13046,7 +13156,7 @@
     }
   ],
   "etags": {
-    "UniqueWeapons": "W/555600bf1a9d3d82b820e8e3cfcb27b4",
+    "UniqueWeapons": "W/ecc1c45c4fb9cc601d2c4c1e85ff1b2e",
     "UniqueArmours": "W/51a886a2576c98b1b04a4ec794bf9b11",
     "UniqueAccessories": "W/f2d0aa906dff550fc7da9d66192ad57c",
     "UniqueFlasks": "W/f19d343f9d3556b24576d514b232d230",
@@ -13067,8 +13177,8 @@
     "Ritual": "W/bed55aec8149c4019c50507262f17230",
     "Expedition": "W/3ffb5aab9441cbdcfd620ea0790bfc49",
     "Delirium": "W/48d06d3600c165e267905393f89a189c",
-    "Breach": "W/559c8d0ad19ca7b90efc66173fd2342a",
-    "Verisium": "W/bbec2941ad61b8c04c1b0225aa046082",
-    "Forgemarks": "W/487af365af04115c2acee85316211ca6"
+    "Breach": "W/af1e7f4bab6641a8f0928bd2c60e962c",
+    "Verisium": "W/e91e63074d81850517f0ec22d680f3a1",
+    "Forgemarks": "W/86034c7936ab5970268d301b2add3cdd"
   }
 }
