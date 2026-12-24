@@ -30,11 +30,6 @@ namespace PoeLurker.UI.Views
             InitializeComponent();
         }
 
-        private void FocusItemClassSearch(object sender, EventArgs e)
-        {
-            Dispatcher.InvokeAsync(() => ItemClassSearchBox.Focus(), DispatcherPriority.Input);
-        }
-
         private void FocusWeaponSearch(object sender, EventArgs e)
         {
             ResetWeaponKeyboardHighlight();

@@ -67,7 +67,6 @@ public sealed class Player
 
     public bool HighlightBuildAttribute { get; set; }
 
-    public string BuildAttributeItemClass { get; set; }
 
     // The first attribute is dominant; an optional second attribute forms a hybrid.
     public string[] StandaloneAttributes { get; set; }

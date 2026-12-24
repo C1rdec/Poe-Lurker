@@ -52,7 +52,7 @@
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
             <Style x:Key="FilterInfoIcon" TargetType="TextBlock">
-                <Setter Property="Margin" Value="6,0,0,0" />
+                <Setter Property="Margin" Value="0,0,0,2" />
                 <Setter Property="VerticalAlignment" Value="Center" />
                 <Setter Property="FontFamily" Value="Segoe UI Symbol" />
                 <Setter Property="FontSize" Value="14" />
@@ -858,35 +858,41 @@
                     </TextBlock>
                     <StackPanel Grid.Row="2" Margin="2,0,0,4"
                                 Visibility="{Binding AdvancedFilterOptionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <Grid Margin="0,0,0,4">
+                        <Grid MinHeight="30" Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="20" />
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock VerticalAlignment="Center" FontSize="15" Text="Weapon" />
-                                <TextBlock>
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HighlightWeapon}" Value="False">
-                                                    <Setter Property="Visibility" Value="Visible" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                    <TextBlock.ToolTip>
-                                        <ToolTip Style="{StaticResource OverlayToolTip}">
-                                            <TextBlock MaxWidth="260" TextWrapping="Wrap"
-                                                       Text="Highlights your chosen weapon type during the campaign and endgame, and hides outdated bases as you progress." />
-                                        </ToolTip>
-                                    </TextBlock.ToolTip>
-                                </TextBlock>
-                            </StackPanel>
+                            <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Weapon" />
+                            <TextBlock Grid.Column="1" HorizontalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HighlightWeapon}" Value="False">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                                <TextBlock.ToolTip>
+                                    <ToolTip Style="{StaticResource OverlayToolTip}">
+                                        <TextBlock MaxWidth="260" TextWrapping="Wrap"
+                                                   Text="Highlights your chosen weapon type during the campaign and endgame, and hides outdated bases as you progress." />
+                                    </ToolTip>
+                                </TextBlock.ToolTip>
+                            </TextBlock>
+                            <Controls:ToggleSwitch Grid.Column="2"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   AutomationProperties.Name="Highlight Weapon"
+                                                   IsOn="{Binding HighlightWeapon, Mode=TwoWay}"
+                                                   OffContent=""
+                                                   OnContent=""
+                                                   Style="{StaticResource BuildOverlay.Switch}" />
                             <ComboBox x:Name="WeaponClassSelector"
-                                      Grid.Column="1"
-                                      Margin="0,0,6,0"
+                                      Grid.Column="3"
                                       FontSize="14"
                                       VerticalAlignment="Center"
                                       AutomationProperties.Name="Weapon class"
@@ -930,12 +936,6 @@
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Controls:ToggleSwitch Grid.Column="2"
-                                                   AutomationProperties.Name="Highlight Weapon"
-                                                   IsOn="{Binding HighlightWeapon, Mode=TwoWay}"
-                                                   OffContent="Off"
-                                                   OnContent="On"
-                                                   Style="{StaticResource BuildOverlay.Switch}" />
                         </Grid>
                         <Border Margin="0,0,0,4"
                                 Padding="8,6"
@@ -1025,76 +1025,48 @@
                             </Grid>
                         </Border>
 
-                        <Grid Visibility="{Binding ShowArmourControls, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Grid MinHeight="30" Margin="0,0,0,4" Visibility="{Binding ShowArmourControls, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="20" />
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock VerticalAlignment="Center"
-                                           FontSize="15"
-                                           Text="Armour" />
-                                <TextBlock>
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding HighlightBuildAttributeDraft}" Value="False">
-                                                    <Setter Property="Visibility" Value="Visible" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                    <TextBlock.ToolTip>
-                                        <ToolTip Style="{StaticResource OverlayToolTip}">
-                                            <TextBlock MaxWidth="260" TextWrapping="Wrap"
-                                                       Text="Highlights Magic or better armour that matches your preferred attributes." />
-                                        </ToolTip>
-                                    </TextBlock.ToolTip>
-                                </TextBlock>
-                                <Button Margin="8,0,0,0" Padding="0" VerticalAlignment="Center"
-                                        cal:Message.Attach="OpenAttributePicker"
-                                        Focusable="True"
-                                        FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
-                                        Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                        AutomationProperties.Name="{Binding BuildAttributeClass}"
-                                        ToolTip="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}"
-                                        Style="{StaticResource BuildOverlay.IconButton}">
-                                    <Ellipse Width="16" Height="16" Style="{StaticResource BuildAttributeIndicator}" />
-                                </Button>
-                            </StackPanel>
-                            <ComboBox x:Name="MatchingAttributeItemClasses"
-                                      Grid.Column="1"
-                                      Margin="0,0,6,0"
-                                      VerticalAlignment="Center"
-                                      AutomationProperties.Name="Item Class"
-                                      cal:Message.Attach="[Event DropDownClosed] = [Action ClearItemClassSearch]"
-                                      DropDownOpened="FocusItemClassSearch"
-                                      FontSize="14"
-                                      IsTextSearchEnabled="False"
-                                      SelectedItem="{Binding SelectedAttributeItemClass, Mode=TwoWay}"
-                                      Style="{StaticResource BuildOverlay.CompactComboBox}"
-                                      ToolTip="Adds a pink border to bases in this class that match the selected attributes."
-                                      Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <ComboBox.Tag>
-                                    <TextBox x:Name="ItemClassSearchBox"
-                                             Margin="4,4,4,0"
-                                             AutomationProperties.Name="Search item classes"
-                                             Controls:TextBoxHelper.Watermark="Search item classes"
-                                             Style="{StaticResource BuildOverlay.TextBox}"
-                                             Text="{Binding ItemClassSearchText, UpdateSourceTrigger=PropertyChanged}" />
-                                </ComboBox.Tag>
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" />
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
+                            <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Armour" />
+                            <TextBlock Grid.Column="1" HorizontalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource FilterInfoIcon}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HighlightBuildAttributeDraft}" Value="False">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                                <TextBlock.ToolTip>
+                                    <ToolTip Style="{StaticResource OverlayToolTip}">
+                                        <TextBlock MaxWidth="260" TextWrapping="Wrap"
+                                                   Text="Highlights Magic or better armour that matches your preferred attributes." />
+                                    </ToolTip>
+                                </TextBlock.ToolTip>
+                            </TextBlock>
+                            <Button Grid.Column="1" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    cal:Message.Attach="OpenAttributePicker"
+                                    Focusable="True"
+                                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                                    Visibility="{Binding HighlightBuildAttributeDraft, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    AutomationProperties.Name="{Binding BuildAttributeClass}"
+                                    ToolTip="{Binding BuildAttributeClass, StringFormat='Change attributes ({0})'}"
+                                    Style="{StaticResource BuildOverlay.IconButton}">
+                                <Ellipse Width="16" Height="16" Style="{StaticResource BuildAttributeIndicator}" />
+                            </Button>
                             <Controls:ToggleSwitch Grid.Column="2"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center"
                                                    AutomationProperties.Name="Armour"
                                                    IsOn="{Binding HighlightBuildAttributeDraft, Mode=TwoWay}"
-                                                   OffContent="Off"
-                                                   OnContent="On"
+                                                   OffContent=""
+                                                   OnContent=""
                                                    Style="{StaticResource BuildOverlay.Switch}">
                                 <Controls:ToggleSwitch.ToolTip>
                                     <TextBlock MaxWidth="260"
@@ -1103,28 +1075,29 @@
                                 </Controls:ToggleSwitch.ToolTip>
                             </Controls:ToggleSwitch>
                         </Grid>
-                        <Grid Margin="0,0,0,4">
+                        <Grid MinHeight="30" Margin="0,0,0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassLabel" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="20" />
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,8,0" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock VerticalAlignment="Center" FontSize="15" Text="Unique" />
-                                <TextBlock Style="{StaticResource FilterInfoIcon}" Visibility="Visible">
-                                    <TextBlock.ToolTip>
-                                        <ToolTip Style="{StaticResource OverlayToolTip}">
-                                            <TextBlock MaxWidth="260" TextWrapping="Wrap"
-                                                       Text="Hides a unique base when every known unique and variant of that base is worth less than the selected price on poe2.ninja." />
-                                        </ToolTip>
-                                    </TextBlock.ToolTip>
-                                </TextBlock>
-                            </StackPanel>
+                            <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Unique" />
+                            <TextBlock Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource FilterInfoIcon}" Visibility="Visible">
+                                <TextBlock.ToolTip>
+                                    <ToolTip Style="{StaticResource OverlayToolTip}">
+                                        <TextBlock MaxWidth="260" TextWrapping="Wrap"
+                                                   Text="Hides a unique base when every known unique and variant of that base is worth less than the selected price on poe2.ninja." />
+                                    </ToolTip>
+                                </TextBlock.ToolTip>
+                            </TextBlock>
                             <Controls:ToggleSwitch Grid.Column="2"
+                                                   Margin="8,0,0,0"
+                                                   VerticalAlignment="Center"
                                                    AutomationProperties.Name="Unique"
                                                    IsOn="{Binding HideLowValueUniques, Mode=TwoWay}"
-                                                   OffContent="Off"
-                                                   OnContent="On"
+                                                   OffContent=""
+                                                   OnContent=""
                                                    Style="{StaticResource BuildOverlay.Switch}" />
                         </Grid>
                         <Grid Margin="0,0,0,6"

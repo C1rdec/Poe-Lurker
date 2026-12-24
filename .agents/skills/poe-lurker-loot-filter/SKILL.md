@@ -13,7 +13,7 @@ Use these entry points:
 - `src/PoeLurker.UI/ViewModels/BuildDetailsViewModel.cs`: editor-facing values, `CanSaveFilter`, `RefreshApplyButton`, `SaveFilter`, and `ApplyToClient`.
 - `src/PoeLurker.UI/ViewModels/BuildViewModel.cs`: character/build transitions and `ApplyFilterIfChanged`.
 - `src/PoeLurker.UI/Controls/BindableTextEditor.cs` and `ItemFilterCompletionProvider.cs`: AvalonEdit binding and completion.
-- `src/PoeLurker.UI/Assets/Filter/`: completion data, not runtime filter defaults.
+- `src/PoeLurker.UI/Assets/Filter/ItemData.json`: embedded base-type data for completion, generated equipment rules and economy-rule validation. For patch updates, use [the ItemData update skill](../poe-lurker-update-item-data/SKILL.md).
 
 Preserve the downloaded base filter when composing additional rules. Keep selected base filter, style, additional text, last-applied values, and pending values consistent. Reuse the existing save/apply path and avoid applying twice for one user action.
 

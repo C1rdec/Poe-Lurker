@@ -8,14 +8,10 @@ using PoeLurker.Core.Services;
 internal static class ItemBaseTypes
 {
     private static readonly Lazy<ItemData> Data = new(Load);
-    private static readonly Lazy<string[]> BuildAttributeClasses = new(() => AttributeBases
-        .Select(item => item.ItemClass)
-        .Distinct().Order(StringComparer.Ordinal).ToArray());
     internal static IReadOnlyList<BaseType> All => Data.Value.BaseTypes;
     internal static IReadOnlyList<string> ItemClasses => Data.Value.ItemClasses;
     internal static IEnumerable<string> WeaponClasses => Data.Value.WeaponClasses.Keys.Order(StringComparer.Ordinal);
     internal static IEnumerable<BaseType> Weapons => All.Where(item => item.IsWeapon);
-    internal static IReadOnlyList<string> AttributeItemClasses => BuildAttributeClasses.Value;
     private static IEnumerable<BaseType> AttributeBases => All.Where(item => item.ItemClass is
         "Body Armours" or "Boots" or "Gloves" or "Helmets");
 
@@ -114,7 +110,7 @@ internal static class ItemBaseTypes
         => FilterText.GetWeaponRule(Weapons.Where(item => item.ItemClass == weaponClass)
             .Select(item => (item.Name, item.RequiredLevel)));
 
-    internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes, string itemClass)
+    internal static string GetAttributeRule(IReadOnlyList<string> preferredAttributes)
     {
         if (preferredAttributes == null || preferredAttributes.Count == 0)
         {
@@ -131,20 +127,7 @@ internal static class ItemBaseTypes
             return null;
         }
 
-        var attributeRule = $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor 80 235 210\n    Continue";
-        if (itemClass == null)
-        {
-            return attributeRule;
-        }
-
-        var classNames = QuoteNames(matches.Where(item => item.ItemClass == itemClass));
-        if (classNames.Length == 0)
-        {
-            return attributeRule;
-        }
-
-        var classRule = $"Show\n    BaseType == {classNames}\n    Rarity >= Magic\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor {FilterText.DefaultShowBorderColor}\n    Continue";
-        return FilterText.Compose(attributeRule, classRule);
+        return $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor 80 235 210\n    Continue";
     }
 
     private static string QuoteNames(IEnumerable<BaseType> items) => string.Join(' ', items.Select(item => $"\"{item.Name}\""));

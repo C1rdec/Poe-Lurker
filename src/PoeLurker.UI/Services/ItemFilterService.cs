@@ -391,22 +391,12 @@ public class ItemFilterService
         .Take(2)
         .ToArray();
 
-    public string BuildAttributeItemClass
-    {
-        get
-        {
-            var itemClass = _playerService.SettingsPlayer.BuildAttributeItemClass;
-            return ItemBaseTypes.AttributeItemClasses.Contains(itemClass) ? itemClass : null;
-        }
-    }
-
-    public void SetBuildAttributeFilter(bool enabled, string itemClass)
+    public void SetBuildAttributeFilter(bool enabled)
     {
         var player = _playerService.SettingsPlayer;
-        if (player.HighlightBuildAttribute != enabled || player.BuildAttributeItemClass != itemClass)
+        if (player.HighlightBuildAttribute != enabled)
         {
             player.HighlightBuildAttribute = enabled;
-            player.BuildAttributeItemClass = itemClass;
             _playerService.Save();
         }
     }
@@ -421,7 +411,7 @@ public class ItemFilterService
     }
 
     internal string BuildAttributeRule => HighlightBuildAttribute
-        ? ItemBaseTypes.GetAttributeRule(PreferredAttributes, BuildAttributeItemClass)
+        ? ItemBaseTypes.GetAttributeRule(PreferredAttributes)
         : null;
 
     internal string BuildFilterRule

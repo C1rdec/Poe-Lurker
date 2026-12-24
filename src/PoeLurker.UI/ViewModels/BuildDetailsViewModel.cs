@@ -21,9 +21,7 @@ using PoeLurker.UI.Services;
 /// </summary>
 public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 {
-    private const string AllItemClasses = "All classes";
     private const string NoWeaponClass = "None";
-    private static readonly string[] AttributeItemClasses = [AllItemClasses, .. ItemBaseTypes.AttributeItemClasses];
     private static readonly AttributeOption NoAttribute = new(null, "None", Colors.Transparent);
     private static readonly AttributeOption[] AttributeOptions =
     [
@@ -53,8 +51,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private bool _highlightBuildAttributeDraft;
     private AttributeOption _selectedDominantAttribute = NoAttribute;
     private AttributeOption _selectedSecondaryAttribute = NoAttribute;
-    private string _selectedAttributeItemClass = AllItemClasses;
-    private string _itemClassSearchText = string.Empty;
     private string _weaponSearchText = string.Empty;
     private string _filterStatus;
     private int _filterOperationVersion;
@@ -93,8 +89,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _includePassives = includePassives;
         _includeSkills = includeSkills;
         _highlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
-        var itemClass = _itemFilterService.BuildAttributeItemClass;
-        _selectedAttributeItemClass = _highlightBuildAttributeDraft && AttributeItemClasses.Contains(itemClass) ? itemClass : AllItemClasses;
         _ = RefreshFilterVersion();
     }
 
@@ -658,12 +652,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
                 return;
             }
 
-            if (!value)
-            {
-                ClearItemClassSearch();
-                Set(ref _selectedAttributeItemClass, AllItemClasses, nameof(SelectedAttributeItemClass));
-            }
-
             ApplyBuildAttributeFilter();
         }
     }
@@ -802,42 +790,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         _ => Colors.Transparent,
     };
 
-    public IEnumerable<string> MatchingAttributeItemClasses
-    {
-        get
-        {
-            var query = ItemClassSearchText.Trim();
-            return AttributeItemClasses.Where(itemClass => itemClass.Contains(query, StringComparison.OrdinalIgnoreCase));
-        }
-    }
-
-    public string ItemClassSearchText
-    {
-        get => _itemClassSearchText;
-        set
-        {
-            if (Set(ref _itemClassSearchText, value ?? string.Empty))
-            {
-                NotifyOfPropertyChange(nameof(MatchingAttributeItemClasses));
-                NotifyOfPropertyChange(nameof(SelectedAttributeItemClass));
-            }
-        }
-    }
-
-    public string SelectedAttributeItemClass
-    {
-        get => _selectedAttributeItemClass;
-        set
-        {
-            if (value != null && Set(ref _selectedAttributeItemClass, value))
-            {
-                ApplyBuildAttributeFilter();
-            }
-        }
-    }
-
-    public void ClearItemClassSearch() => ItemClassSearchText = string.Empty;
-
     public bool CanSaveFilter => !_itemFilterService.IsSelectedFilterCurrent;
 
     private async Task<bool> SaveFilter(bool applyInGame = true)
@@ -947,8 +899,6 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
         _resumeAdditionalFilterDraft = false;
         HighlightBuildAttributeDraft = _itemFilterService.HighlightBuildAttribute;
-        var itemClass = _itemFilterService.BuildAttributeItemClass;
-        SelectedAttributeItemClass = HighlightBuildAttributeDraft && AttributeItemClasses.Contains(itemClass) ? itemClass : AllItemClasses;
         SetEditor(DetailsEditor.AdditionalFilter);
     }
 
@@ -1021,8 +971,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     private void UpdateBuildAttributeFilter()
     {
-        _itemFilterService.SetBuildAttributeFilter(HighlightBuildAttributeDraft,
-            SelectedAttributeItemClass == AllItemClasses ? null : SelectedAttributeItemClass);
+        _itemFilterService.SetBuildAttributeFilter(HighlightBuildAttributeDraft);
     }
 
     public async Task SaveAdditionalFilterOnShortcut(System.Windows.Input.KeyEventArgs e)

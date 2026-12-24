@@ -336,7 +336,6 @@ public class PlayerService : IDisposable
         player.MinimumUniqueExaltedValue ??= pending.MinimumUniqueExaltedValue;
         player.HighlightBuildAttribute |= pending.HighlightBuildAttribute;
         player.StandaloneWeaponClass ??= pending.StandaloneWeaponClass;
-        player.BuildAttributeItemClass ??= pending.BuildAttributeItemClass;
         if (pending.StandaloneAttributes is { Length: > 0 } && player.StandaloneAttributes is not { Length: > 0 })
         {
             player.StandaloneAttributes = pending.StandaloneAttributes;

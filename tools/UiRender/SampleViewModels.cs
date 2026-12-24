@@ -36,7 +36,6 @@ public static class SampleViewModels
                 WaystoneIconEditorOpen = sample == "custom-affixes",
                 SelectedBaseFilter = "1 - Regular",
                 AdditionalFilterDraft = sample is "advanced-empty" or "advanced-no-custom" ? "" : "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
-                SelectedAttributeItemClass = "Body Armours",
                 HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
                 HideLowValueUniques = sample == "unique-filter-on",
@@ -563,14 +562,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool HighlightBuildAttributeDraft
     {
         get => _highlightBuildAttributeDraft;
-        set
-        {
-            if (Set(ref _highlightBuildAttributeDraft, value) && !value)
-            {
-                ClearItemClassSearch();
-                SelectedAttributeItemClass = "All classes";
-            }
-        }
+        set => Set(ref _highlightBuildAttributeDraft, value);
     }
 
     public string BuildAttributeClass { get; set; } = "INT + DEX";
@@ -607,20 +599,6 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public void CancelAttributePicker() { }
     public void ConfirmAttributes() { }
     public void ClearAttributes() { }
-
-    public string[] MatchingAttributeItemClasses { get; set; } = ["All classes", "Body Armours", "Boots", "Helmets"];
-
-    public string ItemClassSearchText { get; set; } = string.Empty;
-
-    public void ClearItemClassSearch() => ItemClassSearchText = string.Empty;
-
-    private string _selectedAttributeItemClass = "All classes";
-
-    public string SelectedAttributeItemClass
-    {
-        get => _selectedAttributeItemClass;
-        set => Set(ref _selectedAttributeItemClass, value);
-    }
 
     public ICompletionProvider CompletionProvider { get; } = new ItemFilterCompletionProvider();
 
