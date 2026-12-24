@@ -40,6 +40,7 @@ public class Build
     public ImportedGuideVariant SelectedVariant => ImportedGuide?.Variants.FirstOrDefault(variant => variant.Id == SelectedSkillTree?.VariantId);
 
     public string SourceUrl => ImportedGuide?.SourceUrl;
+    public string GameVersion => ImportedGuide?.GameVersion ?? ImportedGuide?.TitleVersion;
 
     public IReadOnlyList<string> InferredAttributes { get; set; } = [];
 

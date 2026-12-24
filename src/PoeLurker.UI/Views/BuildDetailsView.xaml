@@ -107,6 +107,7 @@
           TextElement.Foreground="{StaticResource BuildOverlay.Brushes.Text}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
@@ -148,7 +149,24 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Grid Margin="0,0,24,0">
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Margin" Value="0,0,24,0" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowGuideUpdate}" Value="True">
+                                        <Setter Property="Margin" Value="0,0,28,0" />
+                                    </DataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding ShowGuideUpdate}" Value="True" />
+                                            <Condition Binding="{Binding HasMultipleSkillTrees}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Margin" Value="0,0,54,0" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    FontSize="18"
@@ -169,14 +187,23 @@
             </Border>
 
             <!-- Build tile actions are siblings of the card so they do not open the build list. -->
-            <ComboBox Margin="0,0,34,0"
-                      HorizontalAlignment="Right"
+            <ComboBox HorizontalAlignment="Right"
                       VerticalAlignment="Center"
                       IsEnabled="{Binding CanSelectConfiguration}"
                       ItemsSource="{Binding SkillTrees}"
                       SelectedItem="{Binding SelectedSkillTree, Mode=TwoWay}"
                       ToolTip="{Binding SelectedSkillTree.DisplayName, StringFormat='Passive tree - {0}'}"
                       Visibility="{Binding HasMultipleSkillTrees, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ComboBox.Style>
+                    <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                        <Setter Property="Margin" Value="0,0,34,0" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ShowGuideUpdate}" Value="True">
+                                <Setter Property="Margin" Value="0,0,62,0" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
                 <ComboBox.ItemContainerStyle>
                     <Style TargetType="ComboBoxItem" BasedOn="{StaticResource BuildOverlay.ComboItem}">
                         <Setter Property="IsEnabled" Value="{Binding IsAvailable}" />
@@ -290,6 +317,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Bottom"
                     Style="{StaticResource BuildOverlay.IconButton}"
                     AutomationProperties.Name="Open build guide"
+                    ContextMenuService.IsEnabled="{Binding ShowGuideUpdate}"
                     Visibility="{Binding IsImportedGuide, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Border Width="22" Height="22" CornerRadius="11" BorderThickness="1">
                     <Border.Style>
@@ -315,28 +343,87 @@
                              DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                         <StackPanel MaxWidth="280">
                             <TextBlock Text="{Binding GuideSource, StringFormat='Open {0} guide'}" />
-                            <TextBlock Text="Right-click for refresh options" FontSize="13" />
                             <TextBlock Text="{Binding SelectedSkillTree.DisplayName}" FontSize="13" TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding GuideStatus}" FontSize="13" TextWrapping="Wrap"
-                                       Visibility="{Binding HasGuideStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         </StackPanel>
                     </ToolTip>
                 </Button.ToolTip>
                 <Button.ContextMenu>
                     <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
                                  cal:Action.TargetWithoutContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                        <MenuItem Header="Refresh guide"
+                        <MenuItem Header="Check for build updates"
+                                  Visibility="{Binding ShowGuideUpdate, Converter={StaticResource BooleanToVisibilityConverter}}"
                                   cal:Message.Attach="[Event Click] = [Action RefreshGuide]" />
                         <MenuItem Header="Cancel refresh"
                                   Visibility="{Binding CanCancelGuideRefresh, Converter={StaticResource BooleanToVisibilityConverter}}"
                                   cal:Message.Attach="[Event Click] = [Action CancelGuideRefresh]" />
-                        <MenuItem IsEnabled="False" Visibility="{Binding HasGuideStatus, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <MenuItem.Header>
-                                <TextBlock Text="{Binding GuideStatus}" TextWrapping="Wrap" MaxWidth="240" />
-                            </MenuItem.Header>
-                        </MenuItem>
                     </ContextMenu>
                 </Button.ContextMenu>
+            </Button>
+            <Button x:Name="RefreshGuide" Width="26" Height="32" Margin="0,0,34,0" Padding="0"
+                    HorizontalAlignment="Right" VerticalAlignment="Center" Focusable="True"
+                    FocusVisualStyle="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"
+                    AutomationProperties.Name="Update build"
+                    AutomationProperties.ItemStatus="{Binding GuideStatus}"
+                    ToolTipService.ShowOnDisabled="True"
+                    Style="{StaticResource BuildOverlay.IconButton}"
+                    Visibility="{Binding ShowGuideUpdate, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid Width="24" Height="26">
+                    <Path Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Data="{StaticResource BuildOverlay.Icons.Refresh}" RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform />
+                        </Path.RenderTransform>
+                        <Path.Style>
+                            <Style TargetType="Path" BasedOn="{StaticResource BuildOverlay.Icon}">
+                                <Setter Property="Opacity" Value="0.55" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding CanCancelGuideRefresh}" Value="True" />
+                                            <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        </MultiDataTrigger.Conditions>
+                                        <MultiDataTrigger.EnterActions>
+                                            <BeginStoryboard Name="RotateGuideRefreshIcon">
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                                     From="0" To="360" Duration="0:0:0.9" RepeatBehavior="Forever" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </MultiDataTrigger.EnterActions>
+                                        <MultiDataTrigger.ExitActions>
+                                            <RemoveStoryboard BeginStoryboardName="RotateGuideRefreshIcon" />
+                                        </MultiDataTrigger.ExitActions>
+                                        <Setter Property="Opacity" Value="1" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Path.Style>
+                    </Path>
+                    <Border Width="13" Height="13" CornerRadius="7"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                            Background="{StaticResource BuildOverlay.Brushes.Gold}"
+                            BorderBrush="{StaticResource BuildOverlay.Brushes.Inset}" BorderThickness="1"
+                            Visibility="{Binding HasGuideVersionWarning, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Path Width="2" Height="7" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Data="M0,0 H2 V4 H0 Z M0,5.5 H2 V7 H0 Z" Stretch="Fill"
+                              Fill="{StaticResource BuildOverlay.Brushes.Inset}" />
+                    </Border>
+                </Grid>
+                <Button.ToolTip>
+                    <ToolTip Style="{StaticResource OverlayToolTip}"
+                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <StackPanel MaxWidth="260">
+                            <TextBlock Text="Update build" />
+                            <TextBlock Text="{Binding GuideStatus}" FontSize="13" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </ToolTip>
+                </Button.ToolTip>
             </Button>
         </Grid>
 
@@ -375,8 +462,28 @@
             </Grid>
         </Button>
 
+        <StackPanel Grid.Row="1"
+                    Visibility="{Binding MainFilterViewVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <TextBlock Margin="0,2,0,0" Text="{Binding GuideNotice}" FontSize="13"
+                       Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                       AutomationProperties.LiveSetting="Polite"
+                       Visibility="{Binding HasGuideNotice, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="TextWrapping" Value="Wrap" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasGuideVersionWarning}" Value="True">
+                                <Setter Property="TextWrapping" Value="NoWrap" />
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+
         <!--  Item filter card  -->
-        <Border x:Name="MainFilterCard" Grid.Row="1" Margin="0,8,0,8">
+        <Border x:Name="MainFilterCard" Grid.Row="2" Margin="0,8,0,8">
             <Border.Style>
                 <Style BasedOn="{StaticResource BuildOverlay.Card}" TargetType="Border">
                     <Style.Triggers>
@@ -714,7 +821,7 @@
             </Grid>
         </Border>
 
-        <Border x:Name="FilterEditorCard" Grid.Row="1" Panel.ZIndex="1" Margin="0,8,0,8">
+        <Border x:Name="FilterEditorCard" Grid.Row="2" Panel.ZIndex="1" Margin="0,8,0,8">
             <Border.Style>
                 <Style BasedOn="{StaticResource BuildOverlay.Card}" TargetType="Border">
                     <Style.Triggers>
@@ -1307,7 +1414,7 @@
         </Border>
 
         <!--  Map Lurker footer  -->
-        <Border Grid.Row="2">
+        <Border Grid.Row="3">
             <Border.Style>
                 <Style BasedOn="{StaticResource BuildOverlay.Card}" TargetType="Border">
                     <Style.Triggers>

@@ -265,9 +265,10 @@
                                                         </TextBlock.ToolTip>
                                                     </TextBlock>
                                                     <TextBlock FontSize="12" Foreground="{StaticResource BuildOverlay.Brushes.Text}"
-                                                               Text="{Binding GuideAuthor}"
+                                                               Text="{Binding GuideSubtitle}"
+                                                               ToolTip="{Binding GuideSubtitle}"
                                                                TextTrimming="CharacterEllipsis"
-                                                               Visibility="{Binding HasGuideAuthor, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                               Visibility="{Binding HasGuideSubtitle, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                                 </StackPanel>
                                             </Grid>
                                             <StackPanel Grid.RowSpan="2"

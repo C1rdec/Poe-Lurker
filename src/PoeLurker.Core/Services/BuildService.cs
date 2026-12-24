@@ -7,6 +7,7 @@
 namespace PoeLurker.Core.Services;
 
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using PoeLurker.Core.Models;
 
 public class BuildService
@@ -41,7 +42,14 @@ public class BuildService
 
     public const int DefaultRecentCount = 100;
 
-    public async Task<Build> ImportGuideAsync(string url, CancellationToken token = default, string expectedDocumentId = null)
+    public Task<Build> ImportGuideAsync(string url, CancellationToken token = default)
+        => ImportGuideAsync(url, token, current: null);
+
+    // A null result means the assigned build already matches the latest cached guide.
+    public Task<Build> RefreshGuideAsync(Build current, CancellationToken token = default)
+        => ImportGuideAsync(current.ImportedGuide.CanonicalUrl, token, current);
+
+    private async Task<Build> ImportGuideAsync(string url, CancellationToken token, Build current)
     {
         if (!Uri.TryCreate(url?.Trim(), UriKind.Absolute, out var uri))
         {
@@ -54,24 +62,64 @@ public class BuildService
             "maxroll.gg" or "www.maxroll.gg" => await _maxrollService.GetGuideAsync(url, token).ConfigureAwait(false),
             _ => throw new ArgumentException("Enter a public Mobalytics or Maxroll PoE 2 build URL."),
         };
-        if (expectedDocumentId != null && !string.Equals(expectedDocumentId, guide.DocumentId, StringComparison.OrdinalIgnoreCase))
+        var maxrollArticle = guide.Source == "Maxroll" && !MaxrollService.ParseUrl(guide.CanonicalUrl).IsPlanner;
+        if (current != null && !SameDocument(current.ImportedGuide, guide)
+            && !(maxrollArticle && current.ImportedGuide.CanonicalUrl == guide.CanonicalUrl))
         {
             throw new InvalidDataException("The guide URL now points to a different build. Import it as a new guide.");
         }
 
         var directory = guide.Source == "Maxroll" ? _maxrollCacheDirectory : _cacheDirectory;
         var id = guide.Source == "Maxroll" ? guide.DocumentId : Guid.Parse(guide.DocumentId).ToString("D");
-        var path = Path.Combine(directory, id + ".json");
         await _cacheLock.WaitAsync(token).ConfigureAwait(false);
         try
         {
+            var path = current?.FilePath ?? Path.Combine(directory, id + ".json");
             var existing = ReadGuide(path);
+            if (current != null && existing == null)
+            {
+                throw new InvalidDataException("The imported guide is no longer available. Import it again to update it.");
+            }
+
+            if (current == null && guide.Source == "Maxroll" && !MatchesMaxrollImport(existing) && Directory.Exists(directory))
+            {
+                var occupied = existing != null;
+                existing = null;
+                foreach (var file in Directory.EnumerateFiles(directory, "*.json"))
+                {
+                    var cached = ReadGuide(file);
+                    if (MatchesMaxrollImport(cached))
+                    {
+                        path = file;
+                        existing = cached;
+                        break;
+                    }
+                }
+
+                if (occupied && existing == null)
+                {
+                    path = Path.Combine(directory, id + "-" + Guid.NewGuid().ToString("N") + ".json");
+                }
+            }
+
             if (existing != null)
             {
                 guide.SourceUrl = existing.SourceUrl;
-                if (existing.SourceUpdatedAt > guide.SourceUpdatedAt)
+                if (guide.Source == "Maxroll" && !maxrollArticle && !MaxrollService.ParseUrl(existing.CanonicalUrl).IsPlanner)
                 {
-                    return _pathOfBuildingService.CreateImportedBuild(existing, path);
+                    guide.CanonicalUrl = existing.CanonicalUrl;
+                    guide.GameVersion ??= existing.GameVersion;
+                    foreach (var variant in guide.Variants.Where(variant => variant.NativeBuild != null))
+                    {
+                        variant.NativeBuild["link"] = guide.CanonicalUrl;
+                    }
+                }
+
+                if ((SameDocument(existing, guide) && existing.SourceUpdatedAt > guide.SourceUpdatedAt)
+                    || (current != null && SameRevision(existing, guide)))
+                {
+                    return current != null && SameRevision(current.ImportedGuide, existing)
+                        ? null : _pathOfBuildingService.CreateImportedBuild(existing, path);
                 }
             }
 
@@ -99,6 +147,21 @@ public class BuildService
         {
             _cacheLock.Release();
         }
+
+        bool MatchesMaxrollImport(ImportedGuide cached) => cached != null
+            && (SameDocument(cached, guide) || (maxrollArticle && cached.CanonicalUrl == guide.CanonicalUrl));
+    }
+
+    private static bool SameDocument(ImportedGuide left, ImportedGuide right)
+        => left.Source == right.Source && string.Equals(left.DocumentId, right.DocumentId, StringComparison.OrdinalIgnoreCase);
+
+    private static bool SameRevision(ImportedGuide left, ImportedGuide right)
+    {
+        var leftData = JsonSerializer.SerializeToNode(left).AsObject();
+        var rightData = JsonSerializer.SerializeToNode(right).AsObject();
+        leftData.Remove(nameof(ImportedGuide.ImportedAt));
+        rightData.Remove(nameof(ImportedGuide.ImportedAt));
+        return JsonNode.DeepEquals(leftData, rightData);
     }
 
     public Task<List<Build>> GetAsync(int skip = 0, int count = DefaultRecentCount, string searchText = null)

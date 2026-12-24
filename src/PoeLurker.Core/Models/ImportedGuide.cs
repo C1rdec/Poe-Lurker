@@ -6,6 +6,10 @@ using System.Text.RegularExpressions;
 
 public sealed class ImportedGuide
 {
+    private const string PatchNumber = @"\d+(?:\.\d+)+[a-z]?";
+    private const string PatchLabel = $@"(?:(?i:v(?:ersion)?\.?|patch)\s*)?(?<patch>{PatchNumber})";
+    private const string PatchInTitle = $@"(?<![\w.])(?:\[\s*{PatchLabel}\s*\]|\(\s*{PatchLabel}\s*\)|{PatchLabel})(?![\w.])";
+
     public string Source { get; set; } = "Mobalytics";
     public string DocumentId { get; set; }
     public string SourceUrl { get; set; }
@@ -14,6 +18,7 @@ public sealed class ImportedGuide
     public string SourceAuthor { get; set; }
     public string ClassName { get; set; }
     public string Ascendancy { get; set; }
+    public string GameVersion { get; set; }
     public DateTimeOffset? SourceUpdatedAt { get; set; }
     public DateTimeOffset ImportedAt { get; set; }
     public List<ImportedGuideVariant> Variants { get; set; } = [];
@@ -81,8 +86,7 @@ public sealed class ImportedGuide
                 return Name;
             }
 
-            const string version = @"(?:(?i:v(?:ersion)?\.?|patch)\s*)?\d+(?:\.\d+)+[a-z]?";
-            var title = Regex.Replace(Name, $@"(?<![\w.])(?:\[\s*{version}\s*\]|\(\s*{version}\s*\)|{version})(?![\w.])", string.Empty);
+            var title = Regex.Replace(Name, PatchInTitle, string.Empty);
             if (title == Name)
             {
                 return Name;
@@ -92,6 +96,17 @@ public sealed class ImportedGuide
             return string.IsNullOrWhiteSpace(title) ? Name : title;
         }
     }
+
+    internal string TitleVersion => GetTitleVersion(Name);
+
+    internal static string GetTitleVersion(string title)
+        => GetVersionMatch(title, PatchInTitle);
+
+    internal static string GetTagVersion(string tag)
+        => GetVersionMatch(tag, $@"^\s*{PatchLabel}(?=\s|$)");
+
+    private static string GetVersionMatch(string value, string pattern)
+        => Regex.Match(value ?? string.Empty, pattern) is { Success: true } match ? match.Groups["patch"].Value : null;
 
     private static string NormalizeTitle(string title)
     {

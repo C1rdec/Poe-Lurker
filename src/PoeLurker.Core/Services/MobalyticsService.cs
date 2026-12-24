@@ -85,6 +85,8 @@ public class MobalyticsService : HttpServiceBase
             SourceAuthor = Text(document["author"]?["name"]),
             ClassName = Text(tags.FirstOrDefault(tag => Text(tag?["groupSlug"]) == "class")?["name"]),
             Ascendancy = Text(tags.FirstOrDefault(tag => Text(tag?["groupSlug"]) == "ascendancy")?["name"]),
+            GameVersion = tags.Where(tag => Text(tag?["groupSlug"]) == "patch")
+                .Select(tag => ImportedGuide.GetTagVersion(Text(tag["name"]))).FirstOrDefault(version => version != null),
             SourceUpdatedAt = DateTimeOffset.TryParse(Text(document["updatedAt"]), out var updated) ? updated : null,
         };
         if (string.IsNullOrWhiteSpace(guide.Name))
@@ -92,6 +94,7 @@ public class MobalyticsService : HttpServiceBase
             throw new InvalidDataException("Mobalytics returned a guide without a name.");
         }
 
+        guide.GameVersion ??= guide.TitleVersion;
         var variants = Array(data["buildVariants"]?["values"]).ToDictionary(value => Text(value["id"]));
         var labels = Array(document["content"]).SelectMany(widget => Array(widget?["data"]?["childrenVariants"]));
         var added = new HashSet<string>(StringComparer.Ordinal);

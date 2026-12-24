@@ -37,7 +37,10 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     private readonly Func<CancellationToken, Task> _refreshGuide;
     private readonly Func<IDisposable> _beginOverlayFilterApply;
     private CancellationTokenSource _guideRefresh;
-    private string _guideStatus;
+    private string _guideStatus = "No update check yet.";
+    private bool _hasGuideVersionWarning;
+    private string _guideNotice;
+    private int _guideCheckVersion;
     private readonly ItemFilterService _itemFilterService;
     private readonly SettingsService _settingsService;
     private readonly PlayerService _playerService;
@@ -124,23 +127,50 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public bool CanSelectConfiguration => IsImportedGuide || IncludePassives;
 
-    public bool CanRefreshGuide => IsImportedGuide && _guideRefresh == null;
+    public bool ShowGuideUpdate => IsImportedGuide && _refreshGuide != null;
+    public bool CanRefreshGuide => ShowGuideUpdate && _guideRefresh == null;
 
     public bool CanCancelGuideRefresh => _guideRefresh != null;
 
     public string GuideStatus
     {
         get => _guideStatus;
-        set
+        private set => Set(ref _guideStatus, value);
+    }
+
+    public bool HasGuideVersionWarning
+    {
+        get => _hasGuideVersionWarning;
+        private set => Set(ref _hasGuideVersionWarning, value);
+    }
+
+    public string GuideNotice
+    {
+        get => _guideNotice;
+        private set
         {
-            if (Set(ref _guideStatus, value))
+            if (Set(ref _guideNotice, value))
             {
-                NotifyOfPropertyChange(nameof(HasGuideStatus));
+                NotifyOfPropertyChange(nameof(HasGuideNotice));
             }
         }
     }
 
-    public bool HasGuideStatus => !string.IsNullOrEmpty(GuideStatus);
+    public bool HasGuideNotice => !string.IsNullOrEmpty(GuideNotice);
+
+    public void SetGuideUpdated(string status, bool showNotice = false, bool showVersionWarning = false)
+    {
+        HasGuideVersionWarning = showVersionWarning && ShowGuideUpdate;
+        GuideStatus = HasGuideVersionWarning && !showNotice ? "Latest guide targets an older game version." : status;
+        if (HasGuideVersionWarning)
+        {
+            _ = ShowGuideNoticeAsync($"Latest guide is for PoE {Build.GameVersion}. Current patch is {ItemBaseTypes.GamePatch}.");
+        }
+        else if (showNotice)
+        {
+            _ = ShowGuideNoticeAsync(status);
+        }
+    }
 
     public void OpenGuide()
     {
@@ -152,24 +182,27 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
     public async Task RefreshGuide()
     {
-        if (!CanRefreshGuide || _refreshGuide == null) return;
+        if (!CanRefreshGuide) return;
         using var cancellation = new CancellationTokenSource();
         _guideRefresh = cancellation;
+        _guideCheckVersion++;
+        GuideNotice = null;
+        HasGuideVersionWarning = false;
         NotifyOfPropertyChange(nameof(CanRefreshGuide));
         NotifyOfPropertyChange(nameof(CanCancelGuideRefresh));
-        GuideStatus = "Refreshing guide…";
+        GuideStatus = "Checking for updates…";
         try
         {
             await _refreshGuide(cancellation.Token);
-            GuideStatus = "Guide refreshed.";
         }
         catch (OperationCanceledException)
         {
-            GuideStatus = "Refresh canceled.";
+            GuideStatus = "Update check canceled.";
         }
         catch (Exception ex)
         {
-            GuideStatus = ex.Message;
+            GuideStatus = $"Could not update build. {ex.Message}";
+            _ = ShowGuideNoticeAsync("Could not update build.");
         }
         finally
         {
@@ -180,6 +213,17 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
     }
 
     public void CancelGuideRefresh() => _guideRefresh?.Cancel();
+
+    private async Task ShowGuideNoticeAsync(string message)
+    {
+        var version = _guideCheckVersion;
+        GuideNotice = message;
+        await Task.Delay(TimeSpan.FromSeconds(6));
+        if (version == _guideCheckVersion)
+        {
+            GuideNotice = null;
+        }
+    }
 
     public IReadOnlyList<string> WeaponClasses { get; } = [NoWeaponClass, .. ItemBaseTypes.WeaponClasses];
 

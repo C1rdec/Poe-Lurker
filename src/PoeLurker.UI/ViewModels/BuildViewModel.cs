@@ -581,6 +581,7 @@ public class BuildViewModel : PoeOverlayBase
             BuildSelector.SetSelected(build.FilePath);
             BuildSelector.SearchText = string.Empty;
             SelectBuild(build);
+            BuildDetails.SetGuideUpdated("Build imported.");
             DockingHelper.SetForeground();
         }
 
@@ -591,17 +592,22 @@ public class BuildViewModel : PoeOverlayBase
     {
         var selectionVersion = _selectionVersion;
         var selectedVariant = current.SelectedSkillTree?.VariantId;
-        var refreshed = await _buildService.ImportGuideAsync(current.ImportedGuide.CanonicalUrl, token, current.ImportedGuide.DocumentId);
-        if (!token.IsCancellationRequested && selectionVersion == _selectionVersion && ReferenceEquals(current, _currentBuild))
+        var refreshed = await _buildService.RefreshGuideAsync(current, token);
+        token.ThrowIfCancellationRequested();
+        if (selectionVersion == _selectionVersion && ReferenceEquals(current, _currentBuild))
         {
-            if (!IsSamePath(current.FilePath, refreshed.FilePath))
+            if (refreshed == null)
             {
-                throw new InvalidOperationException("The guide URL now points to a different build. Import it as a new guide.");
+                BuildDetails.SetGuideUpdated("Build is up to date.", showVersionWarning: true);
+                return;
             }
 
             SelectBuild(refreshed);
             var removed = selectedVariant != null && refreshed.SelectedSkillTree?.VariantId != selectedVariant;
-            BuildDetails.GuideStatus = removed ? "Selected variant is unavailable. Using the guide default." : "Guide refreshed.";
+            BuildDetails.SetGuideUpdated(
+                removed ? "Build updated. Using the guide default because the selected variant is unavailable." : "Build updated.",
+                showNotice: removed,
+                showVersionWarning: true);
         }
 
         BuildSelector.Refresh();
@@ -614,6 +620,7 @@ public class BuildViewModel : PoeOverlayBase
             return;
         }
 
+        BuildDetails?.CancelGuideRefresh();
         _selectionVersion++;
         var weaponOverride = _playerService.SettingsPlayer.BuildWeaponClass;
         ApplyBuildPreferences(build, weaponOverride, configuration.VariantId);
@@ -889,6 +896,8 @@ public class BuildViewModel : PoeOverlayBase
     private BuildDetailsViewModel CreateBuildDetails(Build build)
     {
         _itemFilterService.SetBuild(build);
+        var showGuideUpdate = build?.IsImportedGuide == true
+            && PoeGameVersion.IsNewerRelease(ItemBaseTypes.GameVersion, build.GameVersion);
         return new BuildDetailsViewModel(
             build,
             ShowBuildSelector,
@@ -901,7 +910,7 @@ public class BuildViewModel : PoeOverlayBase
             _includePassives,
             _includeSkills,
             SelectGuideVariant,
-            token => RefreshGuideAsync(build, token),
+            showGuideUpdate ? token => RefreshGuideAsync(build, token) : null,
             BeginOverlayFilterApply)
         {
             IsBuildPlannerGuideDismissed = BuildDetails?.IsBuildPlannerGuideDismissed ?? false,

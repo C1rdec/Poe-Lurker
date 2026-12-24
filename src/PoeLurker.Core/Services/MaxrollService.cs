@@ -18,7 +18,9 @@ public class MaxrollService(HttpClient client) : HttpServiceBase(client)
     public async Task<ImportedGuide> GetGuideAsync(string url, CancellationToken token = default)
     {
         var link = ParseUrl(url);
-        var plannerIds = link.IsPlanner ? [link.Slug] : await GetPlannerIdsAsync(link.Canonical, token).ConfigureAwait(false);
+        (string[] plannerIds, string gameVersion) = link.IsPlanner
+            ? ([link.Slug], null)
+            : await GetArticleAsync(link.Canonical, token).ConfigureAwait(false);
         var profiles = new List<(JsonNode Record, JsonNode Data)>();
         foreach (var id in plannerIds)
         {
@@ -53,10 +55,12 @@ public class MaxrollService(HttpClient client) : HttpServiceBase(client)
             SourceUrl = link.Original,
             CanonicalUrl = link.Canonical.AbsoluteUri,
             Name = Text(first["name"]),
+            GameVersion = gameVersion,
             SourceUpdatedAt = profiles.Select(profile => DateTimeOffset.TryParse(Text(profile.Record["date"]), CultureInfo.InvariantCulture,
                 DateTimeStyles.AssumeUniversal, out var updated) ? (DateTimeOffset?)updated : null).Max(),
             ImportedAt = DateTimeOffset.UtcNow,
         };
+        guide.GameVersion ??= guide.TitleVersion;
 
         var trees = new Dictionary<int, JsonNode>();
         foreach (var (record, data) in profiles)
@@ -105,7 +109,7 @@ public class MaxrollService(HttpClient client) : HttpServiceBase(client)
         return guide;
     }
 
-    private async Task<string[]> GetPlannerIdsAsync(Uri url, CancellationToken token)
+    private async Task<(string[] PlannerIds, string GameVersion)> GetArticleAsync(Uri url, CancellationToken token)
     {
         var html = await GetText(url.AbsoluteUri, token).ConfigureAwait(false);
         const string marker = "window.__remixContext = ";
@@ -120,7 +124,9 @@ public class MaxrollService(HttpClient client) : HttpServiceBase(client)
         if (post == null) throw new InvalidDataException("Maxroll could not find the build guide.");
         var ids = GetPlannerIds(post["gutenbergBlock"]).Distinct().ToArray();
         if (ids.Length == 0) throw new InvalidDataException("The Maxroll guide does not contain an embedded build planner.");
-        return ids;
+        var version = Array(post["tags"]).Select(tag => ImportedGuide.GetTagVersion(Text(tag?["name"])))
+            .FirstOrDefault(value => value != null) ?? ImportedGuide.GetTitleVersion(Text(post["title"]));
+        return (ids, version);
     }
 
     private static IEnumerable<string> GetPlannerIds(JsonNode blocks)

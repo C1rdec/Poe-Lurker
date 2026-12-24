@@ -30,6 +30,7 @@ public class MobalyticsTests
             Assert.True(imported.IsImportedGuide);
             Assert.Equal("Cyclone Build", imported.Name);
             Assert.Equal("Cyclone [1.0] Build", imported.ImportedGuide.Name);
+            Assert.Equal("1.0", imported.ImportedGuide.GameVersion);
             Assert.Equal("Guide Author", imported.ImportedGuide.Author);
             Assert.Equal(Url + "?source=guide#equipment", imported.SourceUrl);
             Assert.Equal(Url, imported.ImportedGuide.CanonicalUrl);
@@ -54,13 +55,28 @@ public class MobalyticsTests
             Assert.Single(builds.Get(searchText: "Guide Author"));
             Assert.Empty(builds.Get(skip: 1, count: 1));
 
+            Assert.Null(await builds.RefreshGuideAsync(duplicate, token));
+            Assert.Equal(duplicate.ImportedGuide.ImportedAt, builds.Get(duplicate.FilePath).ImportedGuide.ImportedAt);
+
+            handler.PassiveId = "updated-passive";
+            handler.PatchTag = "1.1.0b New League";
+            var updated = await builds.RefreshGuideAsync(duplicate, token);
+            Assert.NotNull(updated);
+            Assert.Equal(duplicate.FilePath, updated.FilePath);
+            Assert.Equal(duplicate.SourceUrl, updated.SourceUrl);
+            Assert.Equal("1.1.0b", updated.GameVersion);
+            Assert.Equal("updated-passive", updated.SelectedVariant.NativeBuild["passives"][0]["id"].GetValue<string>());
+            Assert.Null(await builds.RefreshGuideAsync(updated, token));
+
             handler.FailExport = true;
-            await Assert.ThrowsAsync<HttpRequestException>(() => builds.ImportGuideAsync(Url, token));
+            await Assert.ThrowsAsync<HttpRequestException>(() => builds.RefreshGuideAsync(updated, token));
             var restored = builds.Get(imported.FilePath);
             Assert.Equal(imported.SourceUrl, restored.SourceUrl);
             Assert.Equal("Cyclone Build", restored.Name);
             Assert.Equal("Guide Author", restored.ImportedGuide.Author);
             Assert.Equal(3, restored.SkillTrees.Count);
+            Assert.Equal("1.1.0b", restored.ImportedGuide.GameVersion);
+            Assert.Equal("updated-passive", restored.SelectedVariant.NativeBuild["passives"][0]["id"].GetValue<string>());
             Assert.Single(root.GetFiles());
 
             await builds.DeleteAsync(restored);
@@ -244,6 +260,8 @@ public class MobalyticsTests
     private sealed class GuideHandler : HttpMessageHandler
     {
         public bool FailExport { get; set; }
+        public string PassiveId { get; set; } = "passive";
+        public string PatchTag { get; set; }
         public bool IncludeAttributeMetadata { get; set; }
         public string AuthorName { get; set; } = "Guide Author";
         public List<string> Operations { get; } = [];
@@ -278,7 +296,7 @@ public class MobalyticsTests
                 var native = id == "missing" ? """{"name":"Unavailable","ascendancy":"Duelist1"}""" : JsonSerializer.Serialize(new
                 {
                     name = id,
-                    passives = new[] { new { id = "passive" } },
+                    passives = new[] { new { id = PassiveId } },
                     skills = new[] { new { id = "skill" } },
                     inventory_slots = Array.Empty<object>(),
                     futureField = id,
@@ -315,6 +333,13 @@ public class MobalyticsTests
                 }
                 """);
             document!["author"] = AuthorName == null ? null : new JsonObject { ["name"] = AuthorName };
+            if (PatchTag != null)
+            {
+                document["tags"] = new JsonObject
+                {
+                    ["data"] = new JsonArray(new JsonObject { ["groupSlug"] = "patch", ["name"] = PatchTag }),
+                };
+            }
             if (IncludeAttributeMetadata)
             {
                 Assert.Contains("mainTree { selectedSlugs }", query);

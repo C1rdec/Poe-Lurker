@@ -27,6 +27,7 @@ public class MaxrollTests
 
             var build = await service.ImportGuideAsync(GuideUrl + "#skills", token);
             Assert.Equal("Maxroll", build.ImportedGuide.Source);
+            Assert.Equal("0.5.5", build.ImportedGuide.GameVersion);
             Assert.Equal("Plant Build", build.Name);
             Assert.Equal("GuideAuthor", build.ImportedGuide.Author);
             Assert.Equal(GuideUrl + "#skills", build.SourceUrl);
@@ -68,6 +69,7 @@ public class MaxrollTests
             await File.WriteAllTextAsync(repeated.FilePath, JsonSerializer.Serialize(repeated.ImportedGuide), token);
             var restored = Assert.Single(service.Get());
             Assert.Equal("Maxroll", restored.ImportedGuide.Source);
+            Assert.Equal("0.5.5", restored.GameVersion);
             Assert.Equal("GuideAuthor", restored.ImportedGuide.Author);
             Assert.Single(service.Get(searchText: "GuideAuthor"));
             Assert.Equal(3, restored.SkillTrees.Count);
@@ -76,6 +78,19 @@ public class MaxrollTests
             using var export = JsonDocument.Parse(PathOfBuildingService.ConvertNativeBuild(restored.SelectedVariant.NativeBuild, "Poe Lurker", false, true, false));
             Assert.True(export.RootElement.TryGetProperty("passives", out _));
             Assert.False(export.RootElement.TryGetProperty("skills", out _));
+
+            Assert.Null(await service.RefreshGuideAsync(restored, token));
+            handler.EmbeddedPlannerId = "xyz98765";
+            handler.PatchTag = "1.0 Conquerors of Wraeclast";
+            var updated = await service.RefreshGuideAsync(restored, token);
+            Assert.NotNull(updated);
+            Assert.Equal(build.FilePath, updated.FilePath);
+            Assert.Equal(build.SourceUrl, updated.SourceUrl);
+            Assert.Equal("xyz98765:campaign", updated.SelectedVariant.Id);
+            Assert.Equal("1.0", updated.GameVersion);
+            Assert.Equal("xyz98765", Assert.Single(service.Get()).ImportedGuide.DocumentId);
+            Assert.Null(await service.RefreshGuideAsync(updated, token));
+            Assert.Equal(build.FilePath, (await service.ImportGuideAsync(GuideUrl, token)).FilePath);
             Assert.False(export.RootElement.TryGetProperty("inventory_slots", out _));
         }
         finally
@@ -184,13 +199,19 @@ public class MaxrollTests
 
     private sealed class PlannerHandler(bool shadow = false) : HttpMessageHandler
     {
+        public string EmbeddedPlannerId { get; set; } = "abc12345";
+        public string PatchTag { get; set; } = "0.5.5 The Forbidden Rites";
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var url = request.RequestUri!.AbsoluteUri;
             var payload = url switch
             {
-                GuideUrl => """<script>window.__remixContext = {"state":{"loaderData":{"branch-posts":{"post":{"gutenbergBlock":{"attributes":{"url":"https://maxroll.gg/poe2/planner/abc12345#planner"}}}}}}};</script>""",
-                "https://planners.maxroll.gg/profiles/load/poe2/abc12345" => Profile(),
+                GuideUrl => """<script>window.__remixContext = {"state":{"loaderData":{"branch-posts":{"post":{"tags":[{"name":"PATCH_TAG"}],"gutenbergBlock":{"attributes":{"url":"https://maxroll.gg/poe2/planner/abc12345#planner"}}}}}}};</script>"""
+                    .Replace("abc12345", EmbeddedPlannerId, StringComparison.Ordinal)
+                    .Replace("PATCH_TAG", PatchTag, StringComparison.Ordinal),
+                "https://planners.maxroll.gg/profiles/load/poe2/abc12345" => Profile("abc12345"),
+                "https://planners.maxroll.gg/profiles/load/poe2/xyz98765" => Profile("xyz98765"),
                 "https://planners.maxroll.gg/profiles/load/poe2/iac3702w" => JsonSerializer.Serialize(new { data = """{"FourUniqueBootsDex5":{"name":"Bushwhack"}}""" }),
                 "https://assets-ng.maxroll.gg/poe2planner/game/data.min.json" => Metadata,
                 "https://assets-ng.maxroll.gg/poe2planner/game/tree405.json" => Tree,
@@ -199,7 +220,7 @@ public class MaxrollTests
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(payload) });
         }
 
-        private string Profile()
+        private string Profile(string id)
         {
             var configuration = JsonNode.Parse(Configuration)!;
             if (shadow)
@@ -235,7 +256,7 @@ public class MaxrollTests
                 ["profiles"] = new JsonArray(configuration, maps, endgame),
                 ["items"] = JsonNode.Parse("""{"1":{"base":"staff","rarity":"rare"},"2":{"base":"boots","rarity":"unique","unique":"FourUniqueBootsDex5"}}"""),
             };
-            return JsonSerializer.Serialize(new { id = "abc12345", game = "poe2", name = "Plant Build by GuideAuthor", user = new { username = "GuideAuthor" }, date = "2026-12-14 05:26:43", data = data.ToJsonString() });
+            return JsonSerializer.Serialize(new { id, game = "poe2", name = "Plant Build by GuideAuthor", user = new { username = "GuideAuthor" }, date = "2026-12-14 05:26:43", data = data.ToJsonString() });
         }
 
         private const string Configuration = """

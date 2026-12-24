@@ -3,6 +3,7 @@ namespace PoeLurker.Tools.UiRender;
 using System.Collections.ObjectModel;
 using System.Windows.Media;
 using Caliburn.Micro;
+using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Models;
@@ -236,9 +237,28 @@ public sealed class BuildSampleViewModel : PropertyChangedBase
             BuildDetails.ShowBuildPlannerGuide = false;
             BuildDetails.ShowSupportCard = false;
         }
-        if (sample is "mobalytics" or "mobalytics-advanced" or "mobalytics-armour-off" or "mobalytics-armour-off-summary")
+        if (sample is "mobalytics" or "mobalytics-advanced" or "mobalytics-armour-off" or "mobalytics-armour-off-summary"
+            or "mobalytics-updating" or "mobalytics-update-failed" or "mobalytics-current-patch" or "mobalytics-version-warning")
         {
             BuildDetails.IsImportedGuide = true;
+            var guideVersion = sample == "mobalytics-current-patch" ? "1.0" : "0.5.5";
+            BuildDetails.ShowGuideUpdate = PoeGameVersion.IsNewerRelease("1.0.1.1", guideVersion);
+            BuildDetails.HasGuideVersionWarning = sample is "mobalytics" or "mobalytics-version-warning";
+            BuildDetails.CanCancelGuideRefresh = sample == "mobalytics-updating";
+            BuildDetails.GuideStatus = sample switch
+            {
+                "mobalytics-updating" => "Checking for updates…",
+                "mobalytics-update-failed" => "Could not update build. The source is unavailable.",
+                "mobalytics" or "mobalytics-version-warning" => "Latest guide targets an older game version.",
+                _ => "No update check yet.",
+            };
+            BuildDetails.GuideNotice = sample switch
+            {
+                "mobalytics-update-failed" => "Could not update build.",
+                "mobalytics-version-warning" => $"Latest guide is for PoE {guideVersion}. Current patch is 1.0.1.",
+                _ => null,
+            };
+
             BuildDetails.AdditionalFilterEditorOpen = sample is "mobalytics-advanced" or "mobalytics-armour-off";
             BuildDetails.HighlightWeapon = BuildDetails.AdditionalFilterEditorOpen;
             BuildDetails.HighlightBuildAttributeDraft = sample is not ("mobalytics-armour-off" or "mobalytics-armour-off-summary");
@@ -457,10 +477,13 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool IsImportedGuide { get; set; }
     public string GuideSource { get; set; } = "Mobalytics";
     public bool CanSelectConfiguration => IsImportedGuide || IncludePassives;
-    public bool CanRefreshGuide => IsImportedGuide;
-    public bool CanCancelGuideRefresh => false;
+    public bool ShowGuideUpdate { get; set; }
+    public bool CanRefreshGuide => ShowGuideUpdate && !CanCancelGuideRefresh;
+    public bool CanCancelGuideRefresh { get; set; }
+    public bool HasGuideVersionWarning { get; set; }
     public string GuideStatus { get; set; }
-    public bool HasGuideStatus => !string.IsNullOrEmpty(GuideStatus);
+    public string GuideNotice { get; set; }
+    public bool HasGuideNotice => !string.IsNullOrEmpty(GuideNotice);
     public void OpenGuide() { }
     public void RefreshGuide() { }
     public void CancelGuideRefresh() { }

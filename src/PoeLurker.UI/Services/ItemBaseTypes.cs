@@ -8,6 +8,10 @@ using PoeLurker.Core.Services;
 internal static class ItemBaseTypes
 {
     private static readonly Lazy<ItemData> Data = new(Load);
+    internal static string GameVersion => Data.Value.GameVersion;
+    internal static string GamePatch => GameVersion?.Split('.', 4) is { Length: 4 } parts
+        ? string.Join(".", parts, 0, 3)
+        : GameVersion;
     internal static IReadOnlyList<BaseType> All => Data.Value.BaseTypes;
     internal static IReadOnlyList<string> ItemClasses => Data.Value.ItemClasses;
     internal static IEnumerable<string> WeaponClasses => Data.Value.WeaponClasses.Keys.Order(StringComparer.Ordinal);
@@ -141,7 +145,7 @@ internal static class ItemBaseTypes
         });
     }
 
-    private sealed record ItemData(string[] ItemClasses, Dictionary<string, WeaponHandedness> WeaponClasses, BaseType[] BaseTypes);
+    private sealed record ItemData(string GameVersion, string[] ItemClasses, Dictionary<string, WeaponHandedness> WeaponClasses, BaseType[] BaseTypes);
 
     [JsonConverter(typeof(JsonStringEnumConverter<WeaponHandedness>))]
     internal enum WeaponHandedness
