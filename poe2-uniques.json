@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-25T05:24:17.509999+00:00",
+  "updatedAtUtc": "2026-12-25T06:32:52.951720+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -69610,8 +69610,8 @@
           }
         ],
         "rates": {
-          "exalted": 291.3,
-          "chaos": 23.73
+          "exalted": 314.6,
+          "chaos": 24.62
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -69627,19 +69627,19 @@
           "flavourText": "Her skin crawled at the sound of its cries. Something stirred\r\nwithin the basin. She opened a vein, blood streaming\r\ninto the hungry vial. In time, she too would be fed.",
           "levelRequired": 60,
           "category": "[Flask]",
-          "primaryValue": 2.06,
-          "listingCount": 3281,
+          "primaryValue": 1.95,
+          "listingCount": 3283,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -62.59,
+            "totalChange": -50.22,
             "data": [
               0,
-              -28.89,
-              -26.77,
-              -62.91,
-              -63.68,
-              -64.29,
-              -62.59
+              2.98,
+              -47.85,
+              -48.92,
+              -49.78,
+              -47.39,
+              -50.22
             ]
           },
           "explicitModifiers": [
@@ -69709,19 +69709,19 @@
           "flavourText": "\"How do I cope with what I witnessed on Wraeclast?\r\nThank the Ancestors! My cup, it overflows.\"\r\n- Lavianga, former advisor to Kaom",
           "levelRequired": 49,
           "category": "[Flask]",
-          "primaryValue": 0.9273,
-          "listingCount": 1078,
+          "primaryValue": 1.0,
+          "listingCount": 1099,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -44.94,
+            "totalChange": -37.36,
             "data": [
               0,
-              -5.21,
-              -4.17,
-              -38.34,
-              -44.04,
-              -39.25,
-              -44.94
+              1.1,
+              -34.95,
+              -40.96,
+              -35.91,
+              -41.91,
+              -37.36
             ]
           },
           "explicitModifiers": [
@@ -69767,19 +69767,19 @@
           "flavourText": "Uhtred drank. Verisium burned through his veins.\r\nHe gazed at death's face. With all his strength,\r\nhe turned instead to the stars, and witnessed Truth.",
           "levelRequired": 50,
           "category": "[Flask]",
-          "primaryValue": 0.2108,
-          "listingCount": 3480,
+          "primaryValue": 0.2397,
+          "listingCount": 3549,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 6.05,
+            "totalChange": -34.3,
             "data": [
               0,
-              83.62,
-              55.66,
-              29.63,
-              -8.44,
-              -20.79,
-              6.05
+              -15.22,
+              -29.4,
+              -50.13,
+              -56.86,
+              -42.24,
+              -34.3
             ]
           },
           "explicitModifiers": [
@@ -69821,7 +69821,7 @@
           ],
           "propertyModifiers": [
             {
-              "text": "Recovers (855-1183) Mana over 11.7 Seconds",
+              "text": "Recovers (855-1238) Mana over 11.7 Seconds",
               "optional": false
             },
             {
@@ -69837,65 +69837,6 @@
           ]
         },
         {
-          "id": 375,
-          "itemId": "Olroth's Resolve Ultimate Life Flask",
-          "detailsId": "olroths-resolve-ultimate-life-flask",
-          "name": "Olroth's Resolve",
-          "baseType": "Ultimate Life Flask",
-          "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9PbHJvdGhzUmVzb2x2ZSIsInciOjEsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIiLCJsZXZlbCI6MX1d/8c4fbaeb37/OlrothsResolve.png",
-          "flavourText": "Olroth the Gallant,\r\ntireless and true,\r\nhe fights for me,\r\nhe fights for you!",
-          "levelRequired": 60,
-          "category": "[Flask]",
-          "primaryValue": 0.0843,
-          "listingCount": 832,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -43.44,
-            "data": [
-              0,
-              -38.79,
-              -39.84,
-              -75.03,
-              -75.58,
-              -47.2,
-              -43.44
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(100-150)% increased Charges per use",
-              "optional": false,
-              "statIds": [
-                "local_charges_used_+%",
-                "local_flask_consume_charges_used_+%_when_used"
-              ]
-            },
-            {
-              "text": "Lose 50% of current [Ward|Runic Ward] when Effect ends to gain\n200% of that amount as [Guard] for 10 seconds",
-              "optional": false,
-              "statIds": [
-                "local_flask_life_recovery_from_flasks_instead_recovers_ward"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "Recovers (920-1104) Life over 3 Seconds",
-              "optional": false
-            },
-            {
-              "text": "Consumes (20-25) of 75 Charges on use",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 60",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 376,
           "itemId": "Melting Maelstrom Ultimate Mana Flask",
           "detailsId": "melting-maelstrom-ultimate-mana-flask",
@@ -69905,19 +69846,19 @@
           "flavourText": "What is life, but a dreamlike spiral of panic?",
           "levelRequired": 60,
           "category": "[Flask]",
-          "primaryValue": 0.0843,
-          "listingCount": 1022,
+          "primaryValue": 0.08126,
+          "listingCount": 1077,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -83.03,
+            "totalChange": -64.37,
             "data": [
               0,
-              -54.1,
-              -63.9,
-              -70.03,
-              -78.03,
-              -84.16,
-              -83.03
+              -21.37,
+              -34.72,
+              -52.13,
+              -65.49,
+              -63.03,
+              -64.37
             ]
           },
           "explicitModifiers": [
@@ -69969,6 +69910,65 @@
           ]
         },
         {
+          "id": 375,
+          "itemId": "Olroth's Resolve Ultimate Life Flask",
+          "detailsId": "olroths-resolve-ultimate-life-flask",
+          "name": "Olroth's Resolve",
+          "baseType": "Ultimate Life Flask",
+          "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9PbHJvdGhzUmVzb2x2ZSIsInciOjEsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIiLCJsZXZlbCI6MX1d/8c4fbaeb37/OlrothsResolve.png",
+          "flavourText": "Olroth the Gallant,\r\ntireless and true,\r\nhe fights for me,\r\nhe fights for you!",
+          "levelRequired": 60,
+          "category": "[Flask]",
+          "primaryValue": 0.04063,
+          "listingCount": 900,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -55.46,
+            "data": [
+              0,
+              -1.71,
+              -59.2,
+              -60.11,
+              -13.73,
+              -7.59,
+              -55.46
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(100-150)% increased Charges per use",
+              "optional": false,
+              "statIds": [
+                "local_charges_used_+%",
+                "local_flask_consume_charges_used_+%_when_used"
+              ]
+            },
+            {
+              "text": "Lose 50% of current [Ward|Runic Ward] when Effect ends to gain\n200% of that amount as [Guard] for 10 seconds",
+              "optional": false,
+              "statIds": [
+                "local_flask_life_recovery_from_flasks_instead_recovers_ward"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "Recovers (920-1104) Life over 3 Seconds",
+              "optional": false
+            },
+            {
+              "text": "Consumes (20-25) of 75 Charges on use",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 60",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 529,
           "itemId": "Opportunity Ultimate Life Flask",
           "detailsId": "opportunity-ultimate-life-flask",
@@ -69978,19 +69978,19 @@
           "flavourText": "\"Calculations complete, and He is assembled.\r\nOur immaculate tactics are set in motion.\"",
           "levelRequired": 60,
           "category": "[Flask]",
-          "primaryValue": 0.03399,
-          "listingCount": 5958,
+          "primaryValue": 0.02542,
+          "listingCount": 6366,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 123.2,
+            "totalChange": 13.33,
             "data": [
               0,
-              47.28,
-              194.4,
-              -13.26,
-              10.31,
-              8.21,
-              123.2
+              99.87,
+              -41.11,
+              -25.1,
+              -26.53,
+              51.54,
+              13.33
             ]
           },
           "explicitModifiers": [
@@ -70072,19 +70072,19 @@
           "flavourText": "\"Tukohama may be asleep, but he still gives us his strength. A small\r\nneedle, an offering, and a vial... drink deeply, my son, and you\r\nwill more than survive the coming battle... you will thrive.\"",
           "levelRequired": 40,
           "category": "[Flask]",
-          "primaryValue": 0.00687,
-          "listingCount": 6175,
+          "primaryValue": 0.01589,
+          "listingCount": 6628,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 76.15,
+            "totalChange": 144.5,
             "data": [
               0,
-              66.67,
-              72.82,
-              -15.38,
-              -13.85,
-              -15.38,
-              76.15
+              3.69,
+              -49.23,
+              -48.31,
+              -49.23,
+              5.69,
+              144.5
             ]
           },
           "explicitModifiers": [
@@ -70177,8 +70177,8 @@
           }
         ],
         "rates": {
-          "exalted": 291.3,
-          "chaos": 23.73
+          "exalted": 314.8,
+          "chaos": 24.67
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -70194,19 +70194,19 @@
           "flavourText": "To become a warrior and a hunter, each young\r\nAzmeri must prove themselves before the Spirit.",
           "levelRequired": 50,
           "category": "Charm",
-          "primaryValue": 158.0,
-          "listingCount": 418,
+          "primaryValue": 160.0,
+          "listingCount": 365,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 28.46,
+            "totalChange": 25.1,
             "data": [
               0,
-              3.98,
-              9.67,
-              38.21,
-              36.59,
-              37.4,
-              28.46
+              5.47,
+              32.92,
+              31.35,
+              32.13,
+              23.53,
+              25.1
             ]
           },
           "implicitModifiers": [
@@ -70293,19 +70293,19 @@
           "flavourText": "\"When the headsman's blade swings,\r\nyour last moments stretch to eternity.\"\r\n- Vorm, the Twice-Pardoned",
           "levelRequired": 10,
           "category": "Charm",
-          "primaryValue": 3.16,
-          "listingCount": 776,
+          "primaryValue": 2.3,
+          "listingCount": 1151,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -43.59,
+            "totalChange": -60.87,
             "data": [
               0,
-              4.99,
-              -4.8,
-              -28.62,
-              -48.05,
-              -55.13,
-              -43.59
+              -9.33,
+              -32.02,
+              -50.52,
+              -57.26,
+              -46.27,
+              -60.87
             ]
           },
           "implicitModifiers": [
@@ -70359,19 +70359,19 @@
           "flavourText": "\"It may be centuries hence, but I still hold utmost faith.\r\nThe Saviour will rise, and mankind will be free.\"",
           "levelRequired": 8,
           "category": "Charm",
-          "primaryValue": 0.548,
-          "listingCount": 307,
+          "primaryValue": 0.608,
+          "listingCount": 333,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 0.27,
+            "totalChange": -21.59,
             "data": [
               0,
-              41.88,
-              31.25,
-              7.51,
-              -14.1,
-              -1.07,
-              0.27
+              -7.49,
+              -24.23,
+              -39.46,
+              -30.28,
+              -29.33,
+              -21.59
             ]
           },
           "implicitModifiers": [
@@ -70425,19 +70425,19 @@
           "flavourText": "\"Even in the face of the Winter of the World,\r\nlife found a way. The Spirit always provides.\"",
           "levelRequired": 12,
           "category": "Charm",
-          "primaryValue": 0.1264,
-          "listingCount": 2349,
+          "primaryValue": 0.1216,
+          "listingCount": 2510,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -36.37,
+            "totalChange": -33.35,
             "data": [
               0,
-              -8.19,
-              -32.32,
-              -44.57,
-              -45.06,
-              -41.06,
-              -36.37
+              -26.28,
+              -39.62,
+              -40.16,
+              -35.8,
+              -30.69,
+              -33.35
             ]
           },
           "implicitModifiers": [
@@ -70498,19 +70498,19 @@
           "flavourText": "Among the Templars, a secret few ate the sins of others.\r\nThey bore this burden to empower their hidden Order.",
           "levelRequired": 40,
           "category": "Charm",
-          "primaryValue": 0.04215,
-          "listingCount": 2565,
+          "primaryValue": 0.04053,
+          "listingCount": 2486,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -57.58,
+            "totalChange": -55.57,
             "data": [
               0,
-              -8.19,
-              -9.76,
-              -62.54,
-              -49.28,
-              -60.2,
-              -57.58
+              -1.71,
+              -59.2,
+              -44.75,
+              -56.64,
+              -53.79,
+              -55.57
             ]
           },
           "implicitModifiers": [
@@ -70571,19 +70571,19 @@
           "flavourText": "They found a crying child tied to a frozen pyre.\r\nShe was clad in ice, but the village was ash.",
           "levelRequired": 32,
           "category": "Charm",
-          "primaryValue": 0.02025,
-          "listingCount": 8680,
+          "primaryValue": 0.02542,
+          "listingCount": 8112,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -59.24,
+            "totalChange": -44.27,
             "data": [
               0,
-              -8.19,
-              -9.76,
-              -73.47,
-              -60.1,
-              -73.47,
-              -59.24
+              -1.71,
+              -71.1,
+              -56.54,
+              -71.1,
+              -55.6,
+              -44.27
             ]
           },
           "implicitModifiers": [
@@ -70644,19 +70644,19 @@
           "flavourText": "The most beloved member of every Brinerot crew\r\nis the one that refuses to do any actual work.",
           "levelRequired": 32,
           "category": "Charm",
-          "primaryValue": 0.02025,
-          "listingCount": 1811,
+          "primaryValue": 0.01588,
+          "listingCount": 1771,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -59.24,
+            "totalChange": -65.18,
             "data": [
               0,
-              -8.19,
-              -9.76,
-              -73.47,
-              -59.42,
-              -60.19,
-              -59.24
+              -1.71,
+              -71.1,
+              -55.8,
+              -56.63,
+              -55.6,
+              -65.18
             ]
           },
           "implicitModifiers": [
@@ -70708,79 +70708,6 @@
           ]
         },
         {
-          "id": 368,
-          "itemId": "Ngamahu's Chosen Ruby Charm",
-          "detailsId": "ngamahus-chosen-ruby-charm",
-          "name": "Ngamahu's Chosen",
-          "baseType": "Ruby Charm",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvUnVieVVuaXF1ZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f88d02b00c/RubyUniqueCharm.png",
-          "flavourText": "Kaom was not known for his restraint.",
-          "levelRequired": 5,
-          "category": "Charm",
-          "primaryValue": 0.0103,
-          "listingCount": 3751,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.04,
-            "data": [
-              0,
-              -16.74,
-              -42.44,
-              -43.72,
-              -13.92,
-              -43.72,
-              -12.04
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Used when you take [Fire] damage from a [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_flask_use_on_fire_damage_taken"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(30-40)% increased maximum Charges",
-              "optional": false,
-              "statIds": [
-                "local_max_charges_+%"
-              ]
-            },
-            {
-              "text": "Grants up to your maximum [Rage] on use",
-              "optional": false,
-              "statIds": [
-                "charm_grants_up_to_your_maximum_rage_when_used"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "Lasts (4-4.6) Seconds",
-              "optional": false
-            },
-            {
-              "text": "Consumes 20 of (52-56) Charges on use",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 5",
-              "optional": false
-            }
-          ],
-          "utilityModifiers": [
-            {
-              "text": "+25% to [Resistances|Fire Resistance]",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 371,
           "itemId": "Sanguis Heroum Staunching Charm",
           "detailsId": "sanguis-heroum-staunching-charm",
@@ -70790,19 +70717,19 @@
           "flavourText": "Wraeclast has known too few true heroes.\r\nIt remembers those that stood in defiance.",
           "levelRequired": 18,
           "category": "Charm",
-          "primaryValue": 0.0103,
-          "listingCount": 4970,
+          "primaryValue": 0.00953,
+          "listingCount": 4973,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -34.06,
+            "totalChange": -79.11,
             "data": [
               0,
-              192.0,
-              187.0,
-              -15.62,
-              7.55,
-              -15.62,
-              -34.06
+              -1.71,
+              -71.1,
+              -63.17,
+              -71.1,
+              -77.42,
+              -79.11
             ]
           },
           "implicitModifiers": [
@@ -70854,6 +70781,79 @@
           ]
         },
         {
+          "id": 368,
+          "itemId": "Ngamahu's Chosen Ruby Charm",
+          "detailsId": "ngamahus-chosen-ruby-charm",
+          "name": "Ngamahu's Chosen",
+          "baseType": "Ruby Charm",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvUnVieVVuaXF1ZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f88d02b00c/RubyUniqueCharm.png",
+          "flavourText": "Kaom was not known for his restraint.",
+          "levelRequired": 5,
+          "category": "Charm",
+          "primaryValue": 0.00635,
+          "listingCount": 3839,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -34.87,
+            "data": [
+              0,
+              -30.87,
+              -32.41,
+              3.38,
+              -32.41,
+              5.64,
+              -34.87
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Used when you take [Fire] damage from a [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_flask_use_on_fire_damage_taken"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(30-40)% increased maximum Charges",
+              "optional": false,
+              "statIds": [
+                "local_max_charges_+%"
+              ]
+            },
+            {
+              "text": "Grants up to your maximum [Rage] on use",
+              "optional": false,
+              "statIds": [
+                "charm_grants_up_to_your_maximum_rage_when_used"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "Lasts (4-4.6) Seconds",
+              "optional": false
+            },
+            {
+              "text": "Consumes 20 of (52-56) Charges on use",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 5",
+              "optional": false
+            }
+          ],
+          "utilityModifiers": [
+            {
+              "text": "+25% to [Resistances|Fire Resistance]",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 362,
           "itemId": "Arakaali's Gift Antidote Charm",
           "detailsId": "arakaalis-gift-antidote-charm",
@@ -70863,19 +70863,19 @@
           "flavourText": "Devotees of the Goddess of Lust\r\nneeded never fear her sting.",
           "levelRequired": 24,
           "category": "Charm",
-          "primaryValue": 0.00343,
-          "listingCount": 6862,
+          "primaryValue": 0.00318,
+          "listingCount": 7054,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -56.08,
+            "totalChange": -51.08,
             "data": [
               0,
-              -16.77,
-              -13.7,
-              -57.75,
-              -56.98,
-              -57.75,
-              -56.08
+              3.69,
+              -49.23,
+              -48.31,
+              -49.23,
+              -47.23,
+              -51.08
             ]
           },
           "implicitModifiers": [
@@ -70927,6 +70927,79 @@
           ]
         },
         {
+          "id": 374,
+          "itemId": "Valako's Roar Topaz Charm",
+          "detailsId": "valakos-roar-topaz-charm",
+          "name": "Valako's Roar",
+          "baseType": "Topaz Charm",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvVG9wYXpVbmlxdWVDaGFybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4956985b3/TopazUniqueCharm.png",
+          "flavourText": "The sea swells, the sky thunders; two ships tilt at odds.\r\nFlashes of light show only swinging axes... and a grin.",
+          "levelRequired": 5,
+          "category": "Charm",
+          "primaryValue": 0.00318,
+          "listingCount": 8751,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -2.15,
+            "data": [
+              0,
+              3.69,
+              1.23,
+              3.38,
+              1.54,
+              5.54,
+              -2.15
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Used when you take [Lightning] damage from a [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_flask_use_on_lightning_damage_taken"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(30-40)% increased Charges gained",
+              "optional": false,
+              "statIds": [
+                "local_charges_added_+%"
+              ]
+            },
+            {
+              "text": "Grants a [Charges|Frenzy Charge] on use",
+              "optional": false,
+              "statIds": [
+                "charm_grants_frenzy_charge_when_used"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "Lasts (4-4.6) Seconds",
+              "optional": false
+            },
+            {
+              "text": "Consumes 20 of 40 Charges on use",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 5",
+              "optional": false
+            }
+          ],
+          "utilityModifiers": [
+            {
+              "text": "+25% to [Resistances|Lightning Resistance]",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 369,
           "itemId": "Breath of the Mountains Sapphire Charm",
           "detailsId": "breath-of-the-mountains-sapphire-charm",
@@ -70936,19 +71009,19 @@
           "flavourText": "\"To scrape the sky,\r\nto touch the clouds themselves,\r\nis to know true freedom.\"\r\n- Mutewind saying",
           "levelRequired": 5,
           "category": "Charm",
-          "primaryValue": 0.00343,
-          "listingCount": 7514,
+          "primaryValue": 0.00284,
+          "listingCount": 7361,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -12.05,
+            "totalChange": -12.62,
             "data": [
               0,
-              -16.67,
-              -13.59,
-              -15.64,
-              -13.85,
-              -15.38,
-              -12.05
+              3.69,
+              1.23,
+              3.38,
+              1.54,
+              5.54,
+              -12.62
             ]
           },
           "implicitModifiers": [
@@ -70996,79 +71069,6 @@
           "utilityModifiers": [
             {
               "text": "+25% to [Resistances|Cold Resistance]",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 374,
-          "itemId": "Valako's Roar Topaz Charm",
-          "detailsId": "valakos-roar-topaz-charm",
-          "name": "Valako's Roar",
-          "baseType": "Topaz Charm",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvVG9wYXpVbmlxdWVDaGFybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4956985b3/TopazUniqueCharm.png",
-          "flavourText": "The sea swells, the sky thunders; two ships tilt at odds.\r\nFlashes of light show only swinging axes... and a grin.",
-          "levelRequired": 5,
-          "category": "Charm",
-          "primaryValue": 0.00343,
-          "listingCount": 8348,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.05,
-            "data": [
-              0,
-              -16.67,
-              -13.59,
-              -15.64,
-              -13.85,
-              -15.38,
-              -12.05
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Used when you take [Lightning] damage from a [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_flask_use_on_lightning_damage_taken"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(30-40)% increased Charges gained",
-              "optional": false,
-              "statIds": [
-                "local_charges_added_+%"
-              ]
-            },
-            {
-              "text": "Grants a [Charges|Frenzy Charge] on use",
-              "optional": false,
-              "statIds": [
-                "charm_grants_frenzy_charge_when_used"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "Lasts (4-4.6) Seconds",
-              "optional": false
-            },
-            {
-              "text": "Consumes 20 of 40 Charges on use",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 5",
-              "optional": false
-            }
-          ],
-          "utilityModifiers": [
-            {
-              "text": "+25% to [Resistances|Lightning Resistance]",
               "optional": false
             }
           ]
