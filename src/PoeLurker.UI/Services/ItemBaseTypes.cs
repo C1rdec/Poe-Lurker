@@ -5,6 +5,7 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 
@@ -24,15 +25,16 @@ internal sealed class ItemBaseTypes
     };
 
     private readonly JsonElement _content;
+    private readonly int[] _version;
     private readonly ImmutableArray<string> _weaponClasses;
     private readonly ImmutableArray<BaseType> _weapons;
     private readonly ImmutableArray<BaseType> _attributeBases;
 
-    private ItemBaseTypes(ItemData data, Version version, ImmutableArray<BaseType> bases, JsonElement content)
+    private ItemBaseTypes(ItemData data, int[] version, ImmutableArray<BaseType> bases, JsonElement content)
     {
         _content = content;
         GameVersion = data.GameVersion;
-        Version = version;
+        _version = version;
         All = bases;
         BaseNames = bases.Select(item => item.Name).ToFrozenSet(StringComparer.Ordinal);
         ItemClasses = [.. data.ItemClasses];
@@ -43,7 +45,6 @@ internal sealed class ItemBaseTypes
     }
 
     internal string GameVersion { get; }
-    internal Version Version { get; }
     internal string GamePatch => GameVersion.Split('.', 4) is { Length: 4 } parts
         ? string.Join(".", parts, 0, 3)
         : GameVersion;
@@ -204,6 +205,8 @@ internal sealed class ItemBaseTypes
 
     internal bool HasSameContent(ItemBaseTypes other) => JsonElement.DeepEquals(_content, other._content);
 
+    internal int CompareVersionTo(ItemBaseTypes other) => _version.AsSpan().SequenceCompareTo(other._version);
+
     internal static ItemBaseTypes LoadBundled()
     {
         using var stream = typeof(ItemBaseTypes).Assembly.GetManifestResourceStream("PoeLurker.UI.Assets.Filter.ItemData.json")
@@ -216,7 +219,7 @@ internal sealed class ItemBaseTypes
     {
         using var document = JsonDocument.Parse(json, new JsonDocumentOptions { AllowDuplicateProperties = false });
         var data = document.RootElement.Deserialize<ItemData>(JsonOptions);
-        if (data == null || !Version.TryParse(data.GameVersion, out var version)
+        if (PoeGameVersion.ParseNumericComponents(data?.GameVersion) is not { } version
             || data.ItemClasses is not { Length: > 0 } || data.WeaponClasses is not { Count: > 0 }
             || data.BaseTypes is not { Length: > 0 })
         {

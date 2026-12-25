@@ -23,4 +23,23 @@ public class PoeGameVersionTests
     {
         Assert.Equal(isNewer, PoeGameVersion.IsNewerRelease(bundled, baseline));
     }
+
+    [Fact]
+    public void ParsesAllNumericComponentsOfAnInternalGameVersion()
+    {
+        Assert.Equal(new[] { 1, 0, 1, 2, 2 }, PoeGameVersion.ParseNumericComponents("1.0.1.2.2"));
+        Assert.Equal(new[] { 1, 0, 1, 1 }, PoeGameVersion.ParseNumericComponents("1.0.1.1"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("1")]
+    [InlineData("1.0.1..2")]
+    [InlineData("1.0.1.-2")]
+    [InlineData("1.0.1b")]
+    [InlineData("1.0.1.2147483648")]
+    public void RejectsInvalidNumericGameVersions(string value)
+    {
+        Assert.Null(PoeGameVersion.ParseNumericComponents(value));
+    }
 }

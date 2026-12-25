@@ -69,7 +69,7 @@ internal sealed class ItemDataLoader
         try
         {
             var bundled = ItemBaseTypes.LoadBundled();
-            return cached != null && cached.Version >= bundled.Version ? cached : bundled;
+            return cached != null && cached.CompareVersionTo(bundled) >= 0 ? cached : bundled;
         }
         catch (Exception ex) when (cached != null && (ex is JsonException or IOException))
         {
@@ -116,7 +116,7 @@ internal sealed class ItemDataLoader
 
         var current = Current;
         shutdown.ThrowIfCancellationRequested();
-        if (candidate.Version < current.Version)
+        if (candidate.CompareVersionTo(current) < 0)
         {
             Logger.Debug("Ignored PoE 2 item catalog {CandidateVersion} because {ActiveVersion} is active.",
                 candidate.GameVersion, current.GameVersion);
