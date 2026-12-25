@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-25T12:27:34.527283+00:00",
+  "updatedAtUtc": "2026-12-25T13:23:17.202398+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -182,7 +182,7 @@
       "name": "Silas' Hunger",
       "baseType": "Silas' Hunger",
       "detailsId": "silas-hunger",
-      "divineValue": 171.8,
+      "divineValue": 166.6,
       "tier": "Exceptional"
     },
     {
@@ -190,7 +190,7 @@
       "name": "Atziri's Communion",
       "baseType": "Atziri's Communion",
       "detailsId": "atziris-communion",
-      "divineValue": 164.5,
+      "divineValue": 163.5,
       "tier": "Exceptional"
     },
     {
@@ -198,7 +198,7 @@
       "name": "Uul-Netol's Embrace",
       "baseType": "Uul-Netol's Embrace",
       "detailsId": "uul-netols-embrace",
-      "divineValue": 163.0,
+      "divineValue": 161.6,
       "tier": "Exceptional"
     },
     {
@@ -233,7 +233,7 @@
       "name": "Dialla's Desire",
       "baseType": "Dialla's Desire",
       "detailsId": "diallas-desire",
-      "divineValue": 101.9,
+      "divineValue": 101.1,
       "tier": "Exceptional"
     },
     {
@@ -253,6 +253,14 @@
       "tier": "Exceptional"
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Her Declaration",
+      "baseType": "Her Declaration",
+      "detailsId": "her-declaration",
+      "divineValue": 65.1,
+      "tier": "Exceptional"
+    },
+    {
       "category": "SoulCores",
       "name": "Guatelitzi's Thesis",
       "baseType": "Guatelitzi's Thesis",
@@ -262,18 +270,10 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Her Declaration",
-      "baseType": "Her Declaration",
-      "detailsId": "her-declaration",
-      "divineValue": 63.55,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "LineageSupportGems",
       "name": "Rigwald's Ferocity",
       "baseType": "Rigwald's Ferocity",
       "detailsId": "rigwalds-ferocity",
-      "divineValue": 63.22,
+      "divineValue": 64.23,
       "tier": "Exceptional"
     },
     {
@@ -307,14 +307,6 @@
       "tier": "Exceptional"
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Uhtred's Exodus",
-      "baseType": "Uhtred's Exodus",
-      "detailsId": "uhtreds-exodus",
-      "divineValue": 45.3,
-      "tier": "Exceptional"
-    },
-    {
       "category": "UniqueArmours",
       "name": "The Master's Reach",
       "baseType": "Tethering Bands",
@@ -323,6 +315,14 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 142,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Uhtred's Exodus",
+      "baseType": "Uhtred's Exodus",
+      "detailsId": "uhtreds-exodus",
+      "divineValue": 44.1,
       "tier": "Exceptional"
     },
     {
@@ -338,7 +338,7 @@
       "name": "Tul's Stillness",
       "baseType": "Tul's Stillness",
       "detailsId": "tuls-stillness",
-      "divineValue": 38.42,
+      "divineValue": 38.9,
       "tier": "Exceptional"
     },
     {
@@ -351,26 +351,18 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Vorana's Siege",
-      "baseType": "Vorana's Siege",
-      "detailsId": "voranas-siege",
-      "divineValue": 35.8,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "LineageSupportGems",
       "name": "Khatal's Rejuvenation",
       "baseType": "Khatal's Rejuvenation",
       "detailsId": "khatals-rejuvenation",
-      "divineValue": 35.32,
+      "divineValue": 36.22,
       "tier": "Exceptional"
     },
     {
       "category": "LineageSupportGems",
-      "name": "Xoph's Pyre",
-      "baseType": "Xoph's Pyre",
-      "detailsId": "xophs-pyre",
-      "divineValue": 32.98,
+      "name": "Vorana's Siege",
+      "baseType": "Vorana's Siege",
+      "detailsId": "voranas-siege",
+      "divineValue": 35.32,
       "tier": "Exceptional"
     },
     {
@@ -386,10 +378,18 @@
     },
     {
       "category": "LineageSupportGems",
+      "name": "Xoph's Pyre",
+      "baseType": "Xoph's Pyre",
+      "detailsId": "xophs-pyre",
+      "divineValue": 31.91,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "LineageSupportGems",
       "name": "Atalui's Bloodletting",
       "baseType": "Atalui's Bloodletting",
       "detailsId": "ataluis-bloodletting",
-      "divineValue": 28.98,
+      "divineValue": 29.03,
       "tier": "Exceptional"
     },
     {
@@ -431,6 +431,14 @@
       "tier": "Exceptional"
     },
     {
+      "category": "Ritual",
+      "name": "Omen of Chaotic Monsters",
+      "baseType": "Omen of Chaotic Monsters",
+      "detailsId": "omen-of-chaotic-monsters",
+      "divineValue": 24.33,
+      "tier": "Exceptional"
+    },
+    {
       "category": "UniqueArmours",
       "name": "The Wanderer",
       "baseType": "Runemastered Leather Vest",
@@ -442,27 +450,11 @@
       "tier": "Exceptional"
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Chaotic Monsters",
-      "baseType": "Omen of Chaotic Monsters",
-      "detailsId": "omen-of-chaotic-monsters",
-      "divineValue": 23.5,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "Idols",
-      "name": "Bat Idol",
-      "baseType": "Bat Idol",
-      "detailsId": "bat-idol",
-      "divineValue": 22.34,
-      "tier": "Exceptional"
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Rakiata's Flow",
       "baseType": "Rakiata's Flow",
       "detailsId": "rakiatas-flow",
-      "divineValue": 21.34,
+      "divineValue": 21.99,
       "tier": "Exceptional"
     },
     {
@@ -481,7 +473,15 @@
       "name": "Uhtred's Augury",
       "baseType": "Uhtred's Augury",
       "detailsId": "uhtreds-augury",
-      "divineValue": 19.84,
+      "divineValue": 19.54,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "Idols",
+      "name": "Bat Idol",
+      "baseType": "Bat Idol",
+      "detailsId": "bat-idol",
+      "divineValue": 19.33,
       "tier": "Exceptional"
     },
     {
@@ -489,7 +489,7 @@
       "name": "Esh's Radiance",
       "baseType": "Esh's Radiance",
       "detailsId": "eshs-radiance",
-      "divineValue": 18.88,
+      "divineValue": 18.9,
       "tier": "Exceptional"
     },
     {
@@ -497,7 +497,7 @@
       "name": "Seraph's Heart",
       "baseType": "Seraph's Heart",
       "detailsId": "seraphs-heart",
-      "divineValue": 17.78,
+      "divineValue": 17.72,
       "tier": "Exceptional"
     },
     {
@@ -513,7 +513,7 @@
       "name": "Carved Majesty",
       "baseType": "Carved Majesty",
       "detailsId": "carved-majesty",
-      "divineValue": 16.46,
+      "divineValue": 16.49,
       "tier": "Exceptional"
     },
     {
@@ -543,7 +543,7 @@
       "name": "Omen of the Hunt",
       "baseType": "Omen of the Hunt",
       "detailsId": "omen-of-the-hunt",
-      "divineValue": 15.25,
+      "divineValue": 15.41,
       "tier": "Exceptional"
     },
     {
@@ -573,7 +573,7 @@
       "name": "Omen of Light",
       "baseType": "Omen of Light",
       "detailsId": "omen-of-light",
-      "divineValue": 13.54,
+      "divineValue": 13.52,
       "tier": "Exceptional"
     },
     {
@@ -601,22 +601,11 @@
       "tier": "Exceptional"
     },
     {
-      "category": "UniqueArmours",
-      "name": "The Vertex",
-      "baseType": "Tribal Mask",
-      "detailsId": "the-vertex-tribal-mask",
-      "divineValue": 11.64,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 408,
-      "tier": "Exceptional"
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Chance",
       "baseType": "Omen of Chance",
       "detailsId": "omen-of-chance",
-      "divineValue": 10.39,
+      "divineValue": 10.44,
       "tier": "Exceptional"
     },
     {
@@ -624,8 +613,17 @@
       "name": "Omen of Secret Compartments",
       "baseType": "Omen of Secret Compartments",
       "detailsId": "omen-of-secret-compartments",
-      "divineValue": 10.21,
-      "tier": "Exceptional"
+      "divineValue": 9.95
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Vertex",
+      "baseType": "Tribal Mask",
+      "detailsId": "the-vertex-tribal-mask",
+      "divineValue": 9.92,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1005
     },
     {
       "category": "Fragments",
@@ -646,7 +644,7 @@
       "name": "Uhtred's Omen",
       "baseType": "Uhtred's Omen",
       "detailsId": "uhtreds-omen",
-      "divineValue": 9.72
+      "divineValue": 9.61
     },
     {
       "category": "UniqueArmours",
@@ -828,6 +826,16 @@
       "listingCount": 56
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Twisted Empyrean",
+      "baseType": "Aberrant Sledge",
+      "detailsId": "twisted-empyrean-aberrant-sledge",
+      "divineValue": 6.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 185
+    },
+    {
       "category": "UniqueArmours",
       "name": "Sine Aequo",
       "baseType": "Runemastered Grand Manchettes",
@@ -852,17 +860,10 @@
       "divineValue": 5.52
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Sinistral Erasure",
-      "baseType": "Omen of Sinistral Erasure",
-      "detailsId": "omen-of-sinistral-erasure",
-      "divineValue": 5.37
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of Sinistral Annulment",
-      "baseType": "Omen of Sinistral Annulment",
-      "detailsId": "omen-of-sinistral-annulment",
+      "category": "Forgemarks",
+      "name": "Sovereign Iron",
+      "baseType": "Sovereign Iron",
+      "detailsId": "sovereign-iron",
       "divineValue": 5.32
     },
     {
@@ -873,18 +874,25 @@
       "divineValue": 5.28
     },
     {
-      "category": "Forgemarks",
-      "name": "Sovereign Iron",
-      "baseType": "Sovereign Iron",
-      "detailsId": "sovereign-iron",
-      "divineValue": 5.24
+      "category": "Ritual",
+      "name": "Omen of Sinistral Erasure",
+      "baseType": "Omen of Sinistral Erasure",
+      "detailsId": "omen-of-sinistral-erasure",
+      "divineValue": 5.27
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Sinistral Annulment",
+      "baseType": "Omen of Sinistral Annulment",
+      "detailsId": "omen-of-sinistral-annulment",
+      "divineValue": 5.21
     },
     {
       "category": "LineageSupportGems",
       "name": "Medved's Felling",
       "baseType": "Medved's Felling",
       "detailsId": "medveds-felling",
-      "divineValue": 5.23
+      "divineValue": 5.13
     },
     {
       "category": "UniqueAccessories",
@@ -907,6 +915,13 @@
       "listingCount": 1
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Lundara's Gale",
+      "baseType": "Lundara's Gale",
+      "detailsId": "lundaras-gale",
+      "divineValue": 4.9
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Belmund's Bane",
       "baseType": "Winged Dagger",
@@ -927,46 +942,32 @@
       "listingCount": 58
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Lundara's Gale",
-      "baseType": "Lundara's Gale",
-      "detailsId": "lundaras-gale",
-      "divineValue": 4.64
+      "category": "Idols",
+      "name": "Idol of Ralakesh",
+      "baseType": "Idol of Ralakesh",
+      "detailsId": "idol-of-ralakesh",
+      "divineValue": 4.67
     },
     {
       "category": "Forgemarks",
       "name": "Undying Hide",
       "baseType": "Undying Hide",
       "detailsId": "undying-hide",
-      "divineValue": 4.6
+      "divineValue": 4.66
     },
     {
       "category": "Ritual",
       "name": "Omen of Dextral Annulment",
       "baseType": "Omen of Dextral Annulment",
       "detailsId": "omen-of-dextral-annulment",
-      "divineValue": 4.59
+      "divineValue": 4.57
     },
     {
       "category": "Ritual",
       "name": "Omen of Dextral Erasure",
       "baseType": "Omen of Dextral Erasure",
       "detailsId": "omen-of-dextral-erasure",
-      "divineValue": 4.55
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Ralakesh",
-      "baseType": "Idol of Ralakesh",
-      "detailsId": "idol-of-ralakesh",
-      "divineValue": 4.49
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Hyrri's Draw",
-      "baseType": "Hyrri's Draw",
-      "detailsId": "hyrris-draw",
-      "divineValue": 4.43
+      "divineValue": 4.5
     },
     {
       "category": "Forgemarks",
@@ -974,6 +975,13 @@
       "baseType": "Eternal Gold",
       "detailsId": "eternal-gold",
       "divineValue": 4.34
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Hyrri's Draw",
+      "baseType": "Hyrri's Draw",
+      "detailsId": "hyrris-draw",
+      "divineValue": 4.01
     },
     {
       "category": "Runes",
@@ -990,14 +998,14 @@
       "divineValue": 4.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 390
+      "listingCount": 446
     },
     {
       "category": "Ritual",
       "name": "Omen of Whittling",
       "baseType": "Omen of Whittling",
       "detailsId": "omen-of-whittling",
-      "divineValue": 3.95
+      "divineValue": 3.94
     },
     {
       "category": "UniqueArmours",
@@ -1027,13 +1035,6 @@
       "listingCount": 4
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Mórrigan's Insight",
-      "baseType": "Mórrigan's Insight",
-      "detailsId": "morrigans-insight",
-      "divineValue": 3.29
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 20)",
       "baseType": "Uncut Spirit Gem (Level 20)",
@@ -1056,6 +1057,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3164
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Amanamu's Tithe",
+      "baseType": "Amanamu's Tithe",
+      "detailsId": "amanamus-tithe",
+      "divineValue": 3.16
     },
     {
       "category": "Fragments",
@@ -1129,16 +1137,6 @@
       "listingCount": 158
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Twisted Empyrean",
-      "baseType": "Aberrant Sledge",
-      "detailsId": "twisted-empyrean-aberrant-sledge",
-      "divineValue": 3.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 288
-    },
-    {
       "category": "UniqueArmours",
       "name": "Sandstorm Visage",
       "baseType": "Chain Tiara",
@@ -1167,6 +1165,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 534
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Mórrigan's Insight",
+      "baseType": "Mórrigan's Insight",
+      "detailsId": "morrigans-insight",
+      "divineValue": 2.85
     },
     {
       "category": "UniqueTablets",
@@ -1217,24 +1222,17 @@
       "divineValue": 2.58
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Amanamu's Tithe",
-      "baseType": "Amanamu's Tithe",
-      "detailsId": "amanamus-tithe",
-      "divineValue": 2.57
+      "category": "Fragments",
+      "name": "Ancient Crisis Fragment",
+      "baseType": "Ancient Crisis Fragment",
+      "detailsId": "ancient-crisis-fragment",
+      "divineValue": 2.51
     },
     {
       "category": "LineageSupportGems",
       "name": "Breachlord's Rift",
       "baseType": "Breachlord's Rift",
       "detailsId": "breachlords-rift",
-      "divineValue": 2.53
-    },
-    {
-      "category": "Fragments",
-      "name": "Ancient Crisis Fragment",
-      "baseType": "Ancient Crisis Fragment",
-      "detailsId": "ancient-crisis-fragment",
       "divineValue": 2.51
     },
     {
@@ -1283,7 +1281,14 @@
       "name": "Auric Gold",
       "baseType": "Auric Gold",
       "detailsId": "auric-gold",
-      "divineValue": 2.35
+      "divineValue": 2.36
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Abyssal Echoes",
+      "baseType": "Omen of Abyssal Echoes",
+      "detailsId": "omen-of-abyssal-echoes",
+      "divineValue": 2.36
     },
     {
       "category": "Fragments",
@@ -1293,11 +1298,11 @@
       "divineValue": 2.35
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Abyssal Echoes",
-      "baseType": "Omen of Abyssal Echoes",
-      "detailsId": "omen-of-abyssal-echoes",
-      "divineValue": 2.35
+      "category": "LineageSupportGems",
+      "name": "Zerphi's Infamy",
+      "baseType": "Zerphi's Infamy",
+      "detailsId": "zerphis-infamy",
+      "divineValue": 2.33
     },
     {
       "category": "UniqueCharms",
@@ -1317,13 +1322,6 @@
       "divineValue": 2.29
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Zerphi's Infamy",
-      "baseType": "Zerphi's Infamy",
-      "detailsId": "zerphis-infamy",
-      "divineValue": 2.26
-    },
-    {
       "category": "Abyss",
       "name": "Ancient Rib",
       "baseType": "Ancient Rib",
@@ -1338,18 +1336,18 @@
       "divineValue": 2.13
     },
     {
+      "category": "Idols",
+      "name": "Carved Tenacity",
+      "baseType": "Carved Tenacity",
+      "detailsId": "carved-tenacity",
+      "divineValue": 2.11
+    },
+    {
       "category": "Currency",
       "name": "Perfect Exalted Orb",
       "baseType": "Perfect Exalted Orb",
       "detailsId": "perfect-exalted-orb",
       "divineValue": 2.09
-    },
-    {
-      "category": "Idols",
-      "name": "Carved Tenacity",
-      "baseType": "Carved Tenacity",
-      "detailsId": "carved-tenacity",
-      "divineValue": 2.08
     },
     {
       "category": "Currency",
@@ -1487,16 +1485,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Benevolence",
-      "baseType": "Commander Sword",
-      "detailsId": "benevolence-commander-sword",
-      "divineValue": 2.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5416
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Matsya",
       "baseType": "Runeforged Crescent Quarterstaff",
       "detailsId": "matsya-runeforged-crescent-quarterstaff",
@@ -1563,13 +1551,6 @@
       "listingCount": 15
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Sevira's Devotion",
-      "baseType": "Sevira's Devotion",
-      "detailsId": "seviras-devotion",
-      "divineValue": 1.83
-    },
-    {
       "category": "UniqueArmours",
       "name": "Queen of the Forest",
       "baseType": "Runemastered Smuggler Coat",
@@ -1614,11 +1595,28 @@
       "listingCount": 38
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Sevira's Devotion",
+      "baseType": "Sevira's Devotion",
+      "detailsId": "seviras-devotion",
+      "divineValue": 1.7
+    },
+    {
       "category": "Delirium",
       "name": "Potent Liquid Ferocity",
       "baseType": "Potent Liquid Ferocity",
       "detailsId": "potent-liquid-ferocity",
       "divineValue": 1.67
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Benevolence",
+      "baseType": "Commander Sword",
+      "detailsId": "benevolence-commander-sword",
+      "divineValue": 1.65,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5887
     },
     {
       "category": "Fragments",
@@ -1904,6 +1902,13 @@
       "divineValue": 1.19
     },
     {
+      "category": "Idols",
+      "name": "Idol of Greust",
+      "baseType": "Idol of Greust",
+      "detailsId": "idol-of-greust",
+      "divineValue": 1.15
+    },
+    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Radiance",
       "baseType": "Jiquani's Soul Core of Radiance",
@@ -1921,13 +1926,6 @@
       "listingCount": 639
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Esh's Prowess",
-      "baseType": "Esh's Prowess",
-      "detailsId": "eshs-prowess",
-      "divineValue": 1.11
-    },
-    {
       "category": "UniqueArmours",
       "name": "Nightwalker",
       "baseType": "Runemastered Frayed Shoes",
@@ -1936,6 +1934,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Esh's Prowess",
+      "baseType": "Esh's Prowess",
+      "detailsId": "eshs-prowess",
+      "divineValue": 1.1
     },
     {
       "category": "UniqueWeapons",
@@ -1973,13 +1978,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 33
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Greust",
-      "baseType": "Idol of Greust",
-      "detailsId": "idol-of-greust",
-      "divineValue": 1.03
     },
     {
       "category": "UniqueWeapons",
@@ -2289,13 +2287,6 @@
       "listingCount": 25
     },
     {
-      "category": "Breach",
-      "name": "Refined Necrotic Catalyst",
-      "baseType": "Refined Necrotic Catalyst",
-      "detailsId": "refined-necrotic-catalyst",
-      "divineValue": 0.9794
-    },
-    {
       "category": "UniqueArmours",
       "name": "Starkonja's Head",
       "baseType": "Runemastered Leatherbound Hood",
@@ -2321,6 +2312,13 @@
       "baseType": "Architect's Orb",
       "detailsId": "architects-orb",
       "divineValue": 0.9514
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Necrotic Catalyst",
+      "baseType": "Refined Necrotic Catalyst",
+      "detailsId": "refined-necrotic-catalyst",
+      "divineValue": 0.9309
     },
     {
       "category": "UniqueArmours",
@@ -2438,7 +2436,7 @@
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
       "detailsId": "sanguine-iron",
-      "divineValue": 0.7974
+      "divineValue": 0.798
     },
     {
       "category": "Currency",
@@ -2448,6 +2446,13 @@
       "divineValue": 0.7882
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Komaki",
+      "baseType": "Bloodvial of Komaki",
+      "detailsId": "bloodvial-of-komaki",
+      "divineValue": 0.7631
+    },
+    {
       "category": "SoulCores",
       "name": "Quipolatl's Soul Core of Flow",
       "baseType": "Quipolatl's Soul Core of Flow",
@@ -2455,25 +2460,18 @@
       "divineValue": 0.759
     },
     {
-      "category": "Idols",
-      "name": "Carved Cunning",
-      "baseType": "Carved Cunning",
-      "detailsId": "carved-cunning",
-      "divineValue": 0.7566
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Komaki",
-      "baseType": "Bloodvial of Komaki",
-      "detailsId": "bloodvial-of-komaki",
-      "divineValue": 0.7562
-    },
-    {
       "category": "SoulCores",
       "name": "Soul Core of Jiquani",
       "baseType": "Soul Core of Jiquani",
       "detailsId": "soul-core-of-jiquani",
       "divineValue": 0.7562
+    },
+    {
+      "category": "Verisium",
+      "name": "Celestial Alloy",
+      "baseType": "Celestial Alloy",
+      "detailsId": "celestial-alloy",
+      "divineValue": 0.7445
     },
     {
       "category": "UniqueArmours",
@@ -2486,11 +2484,11 @@
       "listingCount": 15
     },
     {
-      "category": "Verisium",
-      "name": "Celestial Alloy",
-      "baseType": "Celestial Alloy",
-      "detailsId": "celestial-alloy",
-      "divineValue": 0.7283
+      "category": "Idols",
+      "name": "Carved Cunning",
+      "baseType": "Carved Cunning",
+      "detailsId": "carved-cunning",
+      "divineValue": 0.7281
     },
     {
       "category": "Currency",
@@ -2518,7 +2516,7 @@
       "name": "Greatwolf's Bane",
       "baseType": "Greatwolf's Bane",
       "detailsId": "greatwolfs-bane",
-      "divineValue": 0.6873
+      "divineValue": 0.6924
     },
     {
       "category": "UniqueArmours",
@@ -2565,18 +2563,18 @@
       "listingCount": 29
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Sanctification",
-      "baseType": "Omen of Sanctification",
-      "detailsId": "omen-of-sanctification",
-      "divineValue": 0.623
-    },
-    {
       "category": "Essences",
       "name": "Essence of Hysteria",
       "baseType": "Essence of Hysteria",
       "detailsId": "essence-of-hysteria",
       "divineValue": 0.622
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Sanctification",
+      "baseType": "Omen of Sanctification",
+      "detailsId": "omen-of-sanctification",
+      "divineValue": 0.6168
     },
     {
       "category": "Currency",
@@ -2831,6 +2829,13 @@
       "divineValue": 0.4976
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Eldra",
+      "baseType": "Bloodvial of Eldra",
+      "detailsId": "bloodvial-of-eldra",
+      "divineValue": 0.4921
+    },
+    {
       "category": "UniqueArmours",
       "name": "Ghostwrithe",
       "baseType": "Runemastered Tattered Robe",
@@ -2852,16 +2857,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Sable Edge",
-      "baseType": "Covetous Blade",
-      "detailsId": "sable-edge-covetous-blade",
-      "divineValue": 0.4897,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4604
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Flesh Poppet",
       "baseType": "Runeforged Vicious Talisman",
       "detailsId": "the-flesh-poppet-runeforged-vicious-talisman",
@@ -2869,13 +2864,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Eldra",
-      "baseType": "Bloodvial of Eldra",
-      "detailsId": "bloodvial-of-eldra",
-      "divineValue": 0.4884
     },
     {
       "category": "UniqueAccessories",
@@ -2909,7 +2897,7 @@
       "name": "Uhtred's Saga",
       "baseType": "Uhtred's Saga",
       "detailsId": "uhtreds-saga",
-      "divineValue": 0.4794
+      "divineValue": 0.4787
     },
     {
       "category": "Abyss",
@@ -2919,18 +2907,11 @@
       "divineValue": 0.4765
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Garukhan's Resolve",
-      "baseType": "Garukhan's Resolve",
-      "detailsId": "garukhans-resolve",
-      "divineValue": 0.4711
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Sinistral Necromancy",
       "baseType": "Omen of Sinistral Necromancy",
       "detailsId": "omen-of-sinistral-necromancy",
-      "divineValue": 0.4698
+      "divineValue": 0.4678
     },
     {
       "category": "UniqueArmours",
@@ -2941,6 +2922,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 12
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Garukhan's Resolve",
+      "baseType": "Garukhan's Resolve",
+      "detailsId": "garukhans-resolve",
+      "divineValue": 0.4621
     },
     {
       "category": "UniqueArmours",
@@ -3051,6 +3039,13 @@
       "listingCount": 22
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Breachlord's Amalgam",
+      "baseType": "Breachlord's Amalgam",
+      "detailsId": "breachlords-amalgam",
+      "divineValue": 0.4225
+    },
+    {
       "category": "UniqueArmours",
       "name": "Powertread",
       "baseType": "Runemastered Hunting Shoes",
@@ -3081,11 +3076,14 @@
       "listingCount": 44
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Breachlord's Amalgam",
-      "baseType": "Breachlord's Amalgam",
-      "detailsId": "breachlords-amalgam",
-      "divineValue": 0.4168
+      "category": "UniqueWeapons",
+      "name": "Sable Edge",
+      "baseType": "Covetous Blade",
+      "detailsId": "sable-edge-covetous-blade",
+      "divineValue": 0.4123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4775
     },
     {
       "category": "Currency",
@@ -3273,6 +3271,13 @@
       "divineValue": 0.3714
     },
     {
+      "category": "Ritual",
+      "name": "Olroth's Saga",
+      "baseType": "Olroth's Saga",
+      "detailsId": "olroths-saga",
+      "divineValue": 0.3697
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Guiding Palm of the Eye",
       "baseType": "Shrine Sceptre",
@@ -3301,6 +3306,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 279
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of Eyes",
+      "baseType": "Vermeil Circlet",
+      "detailsId": "crown-of-eyes-vermeil-circlet",
+      "divineValue": 0.3644,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2116
     },
     {
       "category": "UniqueArmours",
@@ -3357,13 +3372,6 @@
       "listingCount": 71
     },
     {
-      "category": "Ritual",
-      "name": "Olroth's Saga",
-      "baseType": "Olroth's Saga",
-      "detailsId": "olroths-saga",
-      "divineValue": 0.3423
-    },
-    {
       "category": "UniqueArmours",
       "name": "Ghostmarch",
       "baseType": "Runemastered Threaded Shoes",
@@ -3372,6 +3380,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Hammer of Faith",
+      "baseType": "Giant Maul",
+      "detailsId": "the-hammer-of-faith-giant-maul",
+      "divineValue": 0.3298,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2789
     },
     {
       "category": "UniqueWeapons",
@@ -3392,16 +3410,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1322
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Hammer of Faith",
-      "baseType": "Giant Maul",
-      "detailsId": "the-hammer-of-faith-giant-maul",
-      "divineValue": 0.3265,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2633
     },
     {
       "category": "UniqueArmours",
@@ -3474,13 +3482,6 @@
       "listingCount": 40
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Sione's Temper",
-      "baseType": "Sione's Temper",
-      "detailsId": "siones-temper",
-      "divineValue": 0.3208
-    },
-    {
       "category": "UniqueArmours",
       "name": "Candlemaker",
       "baseType": "Runemastered Sombre Gloves",
@@ -3541,6 +3542,13 @@
       "listingCount": 1847
     },
     {
+      "category": "Idols",
+      "name": "Rabbit Idol",
+      "baseType": "Rabbit Idol",
+      "detailsId": "rabbit-idol",
+      "divineValue": 0.3098
+    },
+    {
       "category": "PrecursorTablets",
       "name": "Overseer Tablet",
       "baseType": "Overseer Tablet",
@@ -3549,13 +3557,6 @@
       "variant": "Normal",
       "corrupted": false,
       "listingCount": 3
-    },
-    {
-      "category": "Idols",
-      "name": "Rabbit Idol",
-      "baseType": "Rabbit Idol",
-      "detailsId": "rabbit-idol",
-      "divineValue": 0.3079
     },
     {
       "category": "UniqueArmours",
@@ -3572,7 +3573,7 @@
       "name": "Incurable Hide",
       "baseType": "Incurable Hide",
       "detailsId": "incurable-hide",
-      "divineValue": 0.3051
+      "divineValue": 0.305
     },
     {
       "category": "UniqueArmours",
@@ -3586,10 +3587,10 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Arbiter's Ignition",
-      "baseType": "Arbiter's Ignition",
-      "detailsId": "arbiters-ignition",
-      "divineValue": 0.2973
+      "name": "Sione's Temper",
+      "baseType": "Sione's Temper",
+      "detailsId": "siones-temper",
+      "divineValue": 0.299
     },
     {
       "category": "Currency",
@@ -3600,6 +3601,33 @@
     },
     {
       "category": "UniqueWeapons",
+      "name": "Doomfletch",
+      "baseType": "Composite Bow",
+      "detailsId": "doomfletch-composite-bow",
+      "divineValue": 0.2886,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 723
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Periphery",
+      "baseType": "Heartwood Shortbow",
+      "detailsId": "periphery-heartwood-shortbow",
+      "divineValue": 0.2886,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2876
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Arbiter's Ignition",
+      "baseType": "Arbiter's Ignition",
+      "detailsId": "arbiters-ignition",
+      "divineValue": 0.2875
+    },
+    {
+      "category": "UniqueWeapons",
       "name": "Quecholli",
       "baseType": "Runeforged Crumbling Maul",
       "detailsId": "quecholli-runeforged-crumbling-maul",
@@ -3607,13 +3635,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 21
-    },
-    {
-      "category": "Breach",
-      "name": "Reaver Catalyst",
-      "baseType": "Reaver Catalyst",
-      "detailsId": "reaver-catalyst",
-      "divineValue": 0.2834
     },
     {
       "category": "PrecursorTablets",
@@ -3666,21 +3687,18 @@
       "listingCount": 6832
     },
     {
+      "category": "Breach",
+      "name": "Reaver Catalyst",
+      "baseType": "Reaver Catalyst",
+      "detailsId": "reaver-catalyst",
+      "divineValue": 0.2831
+    },
+    {
       "category": "SoulCores",
       "name": "Soul Core of Tacati",
       "baseType": "Soul Core of Tacati",
       "detailsId": "soul-core-of-tacati",
       "divineValue": 0.2829
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Doomfletch",
-      "baseType": "Composite Bow",
-      "detailsId": "doomfletch-composite-bow",
-      "divineValue": 0.2816,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 708
     },
     {
       "category": "UniqueArmours",
@@ -3723,11 +3741,18 @@
       "listingCount": 12
     },
     {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Sevira",
-      "baseType": "Bloodvial of Sevira",
-      "detailsId": "bloodvial-of-sevira",
-      "divineValue": 0.2773
+      "category": "Ritual",
+      "name": "Medved's Saga",
+      "baseType": "Medved's Saga",
+      "detailsId": "medveds-saga",
+      "divineValue": 0.2769
+    },
+    {
+      "category": "Idols",
+      "name": "Primate Idol",
+      "baseType": "Primate Idol",
+      "detailsId": "primate-idol",
+      "divineValue": 0.2767
     },
     {
       "category": "UniqueArmours",
@@ -3740,18 +3765,11 @@
       "listingCount": 29
     },
     {
-      "category": "Idols",
-      "name": "Primate Idol",
-      "baseType": "Primate Idol",
-      "detailsId": "primate-idol",
-      "divineValue": 0.2731
-    },
-    {
-      "category": "Ritual",
-      "name": "Medved's Saga",
-      "baseType": "Medved's Saga",
-      "detailsId": "medveds-saga",
-      "divineValue": 0.2726
+      "category": "Forgemarks",
+      "name": "Bloodvial of Sevira",
+      "baseType": "Bloodvial of Sevira",
+      "detailsId": "bloodvial-of-sevira",
+      "divineValue": 0.2748
     },
     {
       "category": "Essences",
@@ -3818,18 +3836,11 @@
       "divineValue": 0.2575
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Doedre's Undoing",
-      "baseType": "Doedre's Undoing",
-      "detailsId": "doedres-undoing",
-      "divineValue": 0.2572
-    },
-    {
       "category": "Forgemarks",
       "name": "Raw Bloodstone",
       "baseType": "Raw Bloodstone",
       "detailsId": "raw-bloodstone",
-      "divineValue": 0.2555
+      "divineValue": 0.2566
     },
     {
       "category": "Runes",
@@ -3844,6 +3855,13 @@
       "baseType": "Greater Rune of Nobility",
       "detailsId": "greater-rune-of-nobility",
       "divineValue": 0.2547
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Doedre's Undoing",
+      "baseType": "Doedre's Undoing",
+      "detailsId": "doedres-undoing",
+      "divineValue": 0.253
     },
     {
       "category": "UniqueWeapons",
@@ -3866,24 +3884,11 @@
       "listingCount": 13
     },
     {
-      "category": "UniqueArmours",
-      "name": "Crown of Eyes",
-      "baseType": "Vermeil Circlet",
-      "detailsId": "crown-of-eyes-vermeil-circlet",
-      "divineValue": 0.2494,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2166
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Periphery",
-      "baseType": "Heartwood Shortbow",
-      "detailsId": "periphery-heartwood-shortbow",
-      "divineValue": 0.2449,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2824
+      "category": "LineageSupportGems",
+      "name": "Arbiter's Reach",
+      "baseType": "Arbiter's Reach",
+      "detailsId": "arbiters-reach",
+      "divineValue": 0.2487
     },
     {
       "category": "UniqueWeapons",
@@ -3914,13 +3919,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 271
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Arbiter's Reach",
-      "baseType": "Arbiter's Reach",
-      "detailsId": "arbiters-reach",
-      "divineValue": 0.2429
     },
     {
       "category": "PrecursorTablets",
@@ -3977,6 +3975,13 @@
       "divineValue": 0.2358
     },
     {
+      "category": "Idols",
+      "name": "Idol of Eeshta",
+      "baseType": "Idol of Eeshta",
+      "detailsId": "idol-of-eeshta",
+      "divineValue": 0.2323
+    },
+    {
       "category": "Abyss",
       "name": "Preserved Collarbone",
       "baseType": "Preserved Collarbone",
@@ -4004,13 +4009,6 @@
       "listingCount": 27
     },
     {
-      "category": "Idols",
-      "name": "Idol of Eeshta",
-      "baseType": "Idol of Eeshta",
-      "detailsId": "idol-of-eeshta",
-      "divineValue": 0.2252
-    },
-    {
       "category": "Delirium",
       "name": "Liquid Despair",
       "baseType": "Liquid Despair",
@@ -4018,11 +4016,11 @@
       "divineValue": 0.2242
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Dextral Crystallisation",
-      "baseType": "Omen of Dextral Crystallisation",
-      "detailsId": "omen-of-dextral-crystallisation",
-      "divineValue": 0.2234
+      "category": "LineageSupportGems",
+      "name": "Uhtred's Rite",
+      "baseType": "Uhtred's Rite",
+      "detailsId": "uhtreds-rite",
+      "divineValue": 0.2236
     },
     {
       "category": "PrecursorTablets",
@@ -4050,6 +4048,13 @@
       "baseType": "Uncut Spirit Gem (Level 15)",
       "detailsId": "uncut-spirit-gem-level-15",
       "divineValue": 0.2223
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Dextral Crystallisation",
+      "baseType": "Omen of Dextral Crystallisation",
+      "detailsId": "omen-of-dextral-crystallisation",
+      "divineValue": 0.2218
     },
     {
       "category": "SoulCores",
@@ -4093,7 +4098,7 @@
       "name": "Uhtred's Constellation",
       "baseType": "Uhtred's Constellation",
       "detailsId": "uhtreds-constellation",
-      "divineValue": 0.2092
+      "divineValue": 0.2088
     },
     {
       "category": "Delirium",
@@ -4117,14 +4122,7 @@
       "name": "Refined Reaver Catalyst",
       "baseType": "Refined Reaver Catalyst",
       "detailsId": "refined-reaver-catalyst",
-      "divineValue": 0.206
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Uhtred's Rite",
-      "baseType": "Uhtred's Rite",
-      "detailsId": "uhtreds-rite",
-      "divineValue": 0.2044
+      "divineValue": 0.2046
     },
     {
       "category": "UniqueWeapons",
@@ -4175,16 +4173,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 76
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Zalatl's Ire",
-      "baseType": "Condemned Talisman",
-      "detailsId": "zalatls-ire-condemned-talisman",
-      "divineValue": 0.204,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2636
     },
     {
       "category": "UniqueAccessories",
@@ -4357,13 +4345,6 @@
       "listingCount": 3977
     },
     {
-      "category": "Verisium",
-      "name": "Transcendent Alloy",
-      "baseType": "Transcendent Alloy",
-      "detailsId": "transcendent-alloy",
-      "divineValue": 0.1996
-    },
-    {
       "category": "UniqueArmours",
       "name": "Crown of the Victor",
       "baseType": "Runemastered Iron Crown",
@@ -4394,18 +4375,18 @@
       "listingCount": 20
     },
     {
+      "category": "Verisium",
+      "name": "Transcendent Alloy",
+      "baseType": "Transcendent Alloy",
+      "detailsId": "transcendent-alloy",
+      "divineValue": 0.198
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 16)",
       "baseType": "Uncut Spirit Gem (Level 16)",
       "detailsId": "uncut-spirit-gem-level-16",
       "divineValue": 0.1958
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Ixchel's Torment",
-      "baseType": "Ixchel's Torment",
-      "detailsId": "ixchels-torment",
-      "divineValue": 0.1953
     },
     {
       "category": "PrecursorTablets",
@@ -4416,6 +4397,13 @@
       "variant": "Magic",
       "corrupted": false,
       "listingCount": 10000
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Ixchel's Torment",
+      "baseType": "Ixchel's Torment",
+      "detailsId": "ixchels-torment",
+      "divineValue": 0.1942
     },
     {
       "category": "SoulCores",
@@ -4429,7 +4417,7 @@
       "name": "Omen of Sinistral Crystallisation",
       "baseType": "Omen of Sinistral Crystallisation",
       "detailsId": "omen-of-sinistral-crystallisation",
-      "divineValue": 0.1934
+      "divineValue": 0.1916
     },
     {
       "category": "PrecursorTablets",
@@ -4442,18 +4430,18 @@
       "listingCount": 9917
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Dextral Necromancy",
-      "baseType": "Omen of Dextral Necromancy",
-      "detailsId": "omen-of-dextral-necromancy",
-      "divineValue": 0.1893
-    },
-    {
       "category": "Abyss",
       "name": "Preserved Cranium",
       "baseType": "Preserved Cranium",
       "detailsId": "preserved-cranium",
       "divineValue": 0.1886
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Dextral Necromancy",
+      "baseType": "Omen of Dextral Necromancy",
+      "detailsId": "omen-of-dextral-necromancy",
+      "divineValue": 0.1866
     },
     {
       "category": "UniqueArmours",
@@ -4477,14 +4465,7 @@
       "name": "Kaom's Madness",
       "baseType": "Kaom's Madness",
       "detailsId": "kaoms-madness",
-      "divineValue": 0.179
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Maxarius",
-      "baseType": "Idol of Maxarius",
-      "detailsId": "idol-of-maxarius",
-      "divineValue": 0.1789
+      "divineValue": 0.1801
     },
     {
       "category": "UniqueArmours",
@@ -4507,18 +4488,18 @@
       "listingCount": 35
     },
     {
+      "category": "Idols",
+      "name": "Idol of Maxarius",
+      "baseType": "Idol of Maxarius",
+      "detailsId": "idol-of-maxarius",
+      "divineValue": 0.1754
+    },
+    {
       "category": "SoulCores",
       "name": "Soul Core of Citaqualotl",
       "baseType": "Soul Core of Citaqualotl",
       "detailsId": "soul-core-of-citaqualotl",
       "divineValue": 0.1698
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Xibaqua's Rending",
-      "baseType": "Xibaqua's Rending",
-      "detailsId": "xibaquas-rending",
-      "divineValue": 0.1674
     },
     {
       "category": "Essences",
@@ -4577,13 +4558,6 @@
       "variant": "Normal",
       "corrupted": false,
       "listingCount": 5801
-    },
-    {
-      "category": "Idols",
-      "name": "Fox Idol",
-      "baseType": "Fox Idol",
-      "detailsId": "fox-idol",
-      "divineValue": 0.1649
     },
     {
       "category": "UniqueWeapons",
@@ -4766,11 +4740,18 @@
       "listingCount": 9203
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Xibaqua's Rending",
+      "baseType": "Xibaqua's Rending",
+      "detailsId": "xibaquas-rending",
+      "divineValue": 0.1585
+    },
+    {
       "category": "Ritual",
       "name": "Omen of the Blessed",
       "baseType": "Omen of the Blessed",
       "detailsId": "omen-of-the-blessed",
-      "divineValue": 0.1586
+      "divineValue": 0.1581
     },
     {
       "category": "UniqueArmours",
@@ -4781,6 +4762,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 82
+    },
+    {
+      "category": "Idols",
+      "name": "Fox Idol",
+      "baseType": "Fox Idol",
+      "detailsId": "fox-idol",
+      "divineValue": 0.157
     },
     {
       "category": "UniqueArmours",
@@ -4800,11 +4788,25 @@
       "divineValue": 0.1538
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Prototype Seventeen",
+      "baseType": "Prototype Seventeen",
+      "detailsId": "prototype-seventeen",
+      "divineValue": 0.1523
+    },
+    {
       "category": "Breach",
       "name": "Refined Xoph's Catalyst",
       "baseType": "Refined Xoph's Catalyst",
       "detailsId": "refined-xophs-catalyst",
-      "divineValue": 0.1493
+      "divineValue": 0.1509
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Tul's Catalyst",
+      "baseType": "Refined Tul's Catalyst",
+      "detailsId": "refined-tuls-catalyst",
+      "divineValue": 0.1485
     },
     {
       "category": "Runes",
@@ -4821,11 +4823,11 @@
       "divineValue": 0.1459
     },
     {
-      "category": "Breach",
-      "name": "Refined Tul's Catalyst",
-      "baseType": "Refined Tul's Catalyst",
-      "detailsId": "refined-tuls-catalyst",
-      "divineValue": 0.1456
+      "category": "Idols",
+      "name": "Carved Mischief",
+      "baseType": "Carved Mischief",
+      "detailsId": "carved-mischief",
+      "divineValue": 0.1451
     },
     {
       "category": "UncutGems",
@@ -4833,13 +4835,6 @@
       "baseType": "Uncut Spirit Gem (Level 14)",
       "detailsId": "uncut-spirit-gem-level-14",
       "divineValue": 0.1447
-    },
-    {
-      "category": "Verisium",
-      "name": "Sovereign Alloy",
-      "baseType": "Sovereign Alloy",
-      "detailsId": "sovereign-alloy",
-      "divineValue": 0.1446
     },
     {
       "category": "Delirium",
@@ -4857,6 +4852,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 24
+    },
+    {
+      "category": "Verisium",
+      "name": "Sovereign Alloy",
+      "baseType": "Sovereign Alloy",
+      "detailsId": "sovereign-alloy",
+      "divineValue": 0.142
     },
     {
       "category": "UniqueArmours",
@@ -4879,18 +4881,11 @@
       "listingCount": 16
     },
     {
-      "category": "Idols",
-      "name": "Carved Mischief",
-      "baseType": "Carved Mischief",
-      "detailsId": "carved-mischief",
-      "divineValue": 0.1396
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Prototype Seventeen",
-      "baseType": "Prototype Seventeen",
-      "detailsId": "prototype-seventeen",
-      "divineValue": 0.1393
+      "category": "Breach",
+      "name": "Refined Chayula's Catalyst",
+      "baseType": "Refined Chayula's Catalyst",
+      "detailsId": "refined-chayulas-catalyst",
+      "divineValue": 0.1381
     },
     {
       "category": "UniqueArmours",
@@ -4903,20 +4898,6 @@
       "listingCount": 14
     },
     {
-      "category": "Breach",
-      "name": "Refined Chayula's Catalyst",
-      "baseType": "Refined Chayula's Catalyst",
-      "detailsId": "refined-chayulas-catalyst",
-      "divineValue": 0.1331
-    },
-    {
-      "category": "Breach",
-      "name": "Sibilant Catalyst",
-      "baseType": "Sibilant Catalyst",
-      "detailsId": "sibilant-catalyst",
-      "divineValue": 0.1329
-    },
-    {
       "category": "Delirium",
       "name": "Ancient Concentrated Liquid Suffering",
       "baseType": "Ancient Concentrated Liquid Suffering",
@@ -4925,10 +4906,17 @@
     },
     {
       "category": "Breach",
+      "name": "Sibilant Catalyst",
+      "baseType": "Sibilant Catalyst",
+      "detailsId": "sibilant-catalyst",
+      "divineValue": 0.1326
+    },
+    {
+      "category": "Breach",
       "name": "Refined Esh's Catalyst",
       "baseType": "Refined Esh's Catalyst",
       "detailsId": "refined-eshs-catalyst",
-      "divineValue": 0.131
+      "divineValue": 0.1313
     },
     {
       "category": "SoulCores",
@@ -4936,13 +4924,6 @@
       "baseType": "Jiquani's Soul Core of Abundance",
       "detailsId": "jiquanis-soul-core-of-abundance",
       "divineValue": 0.1307
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Tecrod's Revenge",
-      "baseType": "Tecrod's Revenge",
-      "detailsId": "tecrods-revenge",
-      "divineValue": 0.1306
     },
     {
       "category": "UniqueWeapons",
@@ -4956,31 +4937,24 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Styrn's Ferocity",
-      "baseType": "Styrn's Ferocity",
-      "detailsId": "styrns-ferocity",
-      "divineValue": 0.1302
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of Answered Prayers",
-      "baseType": "Omen of Answered Prayers",
-      "detailsId": "omen-of-answered-prayers",
+      "name": "Tecrod's Revenge",
+      "baseType": "Tecrod's Revenge",
+      "detailsId": "tecrods-revenge",
       "divineValue": 0.1294
     },
     {
-      "category": "Verisium",
-      "name": "The Runefather's Alloy",
-      "baseType": "The Runefather's Alloy",
-      "detailsId": "the-runefathers-alloy",
-      "divineValue": 0.1286
+      "category": "LineageSupportGems",
+      "name": "Hayoxi's Fulmination",
+      "baseType": "Hayoxi's Fulmination",
+      "detailsId": "hayoxis-fulmination",
+      "divineValue": 0.1281
     },
     {
       "category": "LineageSupportGems",
-      "name": "Trickster's Shard",
-      "baseType": "Trickster's Shard",
-      "detailsId": "tricksters-shard",
-      "divineValue": 0.1284
+      "name": "Styrn's Ferocity",
+      "baseType": "Styrn's Ferocity",
+      "detailsId": "styrns-ferocity",
+      "divineValue": 0.1281
     },
     {
       "category": "Fragments",
@@ -5000,18 +4974,18 @@
       "listingCount": 31
     },
     {
+      "category": "Ritual",
+      "name": "Omen of Answered Prayers",
+      "baseType": "Omen of Answered Prayers",
+      "detailsId": "omen-of-answered-prayers",
+      "divineValue": 0.1272
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Atziri's Allure",
       "baseType": "Atziri's Allure",
       "detailsId": "atziris-allure",
-      "divineValue": 0.1273
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Hayoxi's Fulmination",
-      "baseType": "Hayoxi's Fulmination",
-      "detailsId": "hayoxis-fulmination",
-      "divineValue": 0.1265
+      "divineValue": 0.1266
     },
     {
       "category": "UniqueArmours",
@@ -5022,6 +4996,30 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 54
+    },
+    {
+      "category": "Verisium",
+      "name": "The Runefather's Alloy",
+      "baseType": "The Runefather's Alloy",
+      "detailsId": "the-runefathers-alloy",
+      "divineValue": 0.1238
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Zalatl's Ire",
+      "baseType": "Condemned Talisman",
+      "detailsId": "zalatls-ire-condemned-talisman",
+      "divineValue": 0.1237,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3189
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Trickster's Shard",
+      "baseType": "Trickster's Shard",
+      "detailsId": "tricksters-shard",
+      "divineValue": 0.1229
     },
     {
       "category": "UniqueWeapons",
@@ -5074,16 +5072,6 @@
       "listingCount": 50
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Winter's Bite",
-      "baseType": "Glass Shank",
-      "detailsId": "winters-bite-glass-shank",
-      "divineValue": 0.1224,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4914
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 19)",
       "baseType": "Uncut Spirit Gem (Level 19)",
@@ -5129,6 +5117,16 @@
       "variant": "Rare",
       "corrupted": false,
       "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Constricting Command",
+      "baseType": "Viper Cap",
+      "detailsId": "constricting-command-viper-cap",
+      "divineValue": 0.1215,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5202
     },
     {
       "category": "UniqueArmours",
@@ -5258,6 +5256,13 @@
       "divineValue": 0.1196
     },
     {
+      "category": "Verisium",
+      "name": "Olroth's Crest of the Sun",
+      "baseType": "Olroth's Crest of the Sun",
+      "detailsId": "olroths-crest-of-the-sun",
+      "divineValue": 0.1191
+    },
+    {
       "category": "SoulCores",
       "name": "Atziri's Soul Core of Inoculation",
       "baseType": "Atziri's Soul Core of Inoculation",
@@ -5286,7 +5291,7 @@
       "name": "Omen of Amelioration",
       "baseType": "Omen of Amelioration",
       "detailsId": "omen-of-amelioration",
-      "divineValue": 0.1113
+      "divineValue": 0.1118
     },
     {
       "category": "Runes",
@@ -5318,13 +5323,6 @@
       "baseType": "Soul Core of Zantipi",
       "detailsId": "soul-core-of-zantipi",
       "divineValue": 0.1092
-    },
-    {
-      "category": "Verisium",
-      "name": "Olroth's Crest of the Sun",
-      "baseType": "Olroth's Crest of the Sun",
-      "detailsId": "olroths-crest-of-the-sun",
-      "divineValue": 0.1079
     },
     {
       "category": "Runes",
@@ -5368,13 +5366,6 @@
       "divineValue": 0.09992
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Meginord's Pride",
-      "baseType": "Meginord's Pride",
-      "detailsId": "meginords-pride",
-      "divineValue": 0.0993
-    },
-    {
       "category": "UniqueArmours",
       "name": "Calgyra's Arc",
       "baseType": "Runemastered Ornate Buckler",
@@ -5383,6 +5374,20 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Sibilant Catalyst",
+      "baseType": "Refined Sibilant Catalyst",
+      "detailsId": "refined-sibilant-catalyst",
+      "divineValue": 0.09664
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Meginord's Pride",
+      "baseType": "Meginord's Pride",
+      "detailsId": "meginords-pride",
+      "divineValue": 0.09598
     },
     {
       "category": "UncutGems",
@@ -5410,13 +5415,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 11
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Sibilant Catalyst",
-      "baseType": "Refined Sibilant Catalyst",
-      "detailsId": "refined-sibilant-catalyst",
-      "divineValue": 0.09453
     },
     {
       "category": "Essences",
@@ -5494,6 +5492,13 @@
       "divineValue": 0.089
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Zarokh's Refrain",
+      "baseType": "Zarokh's Refrain",
+      "detailsId": "zarokhs-refrain",
+      "divineValue": 0.08795
+    },
+    {
       "category": "Fragments",
       "name": "Shattered Triskelion",
       "baseType": "Shattered Triskelion",
@@ -5518,18 +5523,18 @@
       "listingCount": 2313
     },
     {
-      "category": "Idols",
-      "name": "Idol of Egrin",
-      "baseType": "Idol of Egrin",
-      "detailsId": "idol-of-egrin",
-      "divineValue": 0.08595
-    },
-    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Rippling",
       "baseType": "Jiquani's Soul Core of Rippling",
       "detailsId": "jiquanis-soul-core-of-rippling",
       "divineValue": 0.08593
+    },
+    {
+      "category": "Breach",
+      "name": "Xoph's Catalyst",
+      "baseType": "Xoph's Catalyst",
+      "detailsId": "xophs-catalyst",
+      "divineValue": 0.08378
     },
     {
       "category": "SoulCores",
@@ -5539,18 +5544,18 @@
       "divineValue": 0.08364
     },
     {
+      "category": "Idols",
+      "name": "Idol of Egrin",
+      "baseType": "Idol of Egrin",
+      "detailsId": "idol-of-egrin",
+      "divineValue": 0.08363
+    },
+    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Rallying",
       "baseType": "Jiquani's Soul Core of Rallying",
       "detailsId": "jiquanis-soul-core-of-rallying",
       "divineValue": 0.08339
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Zarokh's Refrain",
-      "baseType": "Zarokh's Refrain",
-      "detailsId": "zarokhs-refrain",
-      "divineValue": 0.08313
     },
     {
       "category": "Essences",
@@ -5560,31 +5565,24 @@
       "divineValue": 0.08287
     },
     {
-      "category": "Breach",
-      "name": "Xoph's Catalyst",
-      "baseType": "Xoph's Catalyst",
-      "detailsId": "xophs-catalyst",
-      "divineValue": 0.08195
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Collapsing Horizon",
       "baseType": "Aeonic Quarterstaff",
       "detailsId": "collapsing-horizon-aeonic-quarterstaff",
-      "divineValue": 0.08162,
+      "divineValue": 0.08246,
       "variant": null,
       "corrupted": false,
-      "listingCount": 969
+      "listingCount": 1073
     },
     {
       "category": "UniqueWeapons",
-      "name": "Fury of the King",
-      "baseType": "Ashbark Talisman",
-      "detailsId": "fury-of-the-king-ashbark-talisman",
-      "divineValue": 0.08162,
+      "name": "Winter's Bite",
+      "baseType": "Glass Shank",
+      "detailsId": "winters-bite-glass-shank",
+      "divineValue": 0.08246,
       "variant": null,
       "corrupted": false,
-      "listingCount": 3504
+      "listingCount": 5191
     },
     {
       "category": "UniqueWeapons",
@@ -5595,16 +5593,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4074
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Trampletoe",
-      "baseType": "Trimmed Greaves",
-      "detailsId": "trampletoe-trimmed-greaves",
-      "divineValue": 0.08145,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1362
     },
     {
       "category": "UniqueAccessories",
@@ -5828,6 +5816,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Trampletoe",
+      "baseType": "Trimmed Greaves",
+      "detailsId": "trampletoe-trimmed-greaves",
+      "divineValue": 0.08098,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1581
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Treefingers",
       "baseType": "Riveted Mitts",
       "detailsId": "treefingers-riveted-mitts",
@@ -5918,6 +5916,13 @@
       "divineValue": 0.08011
     },
     {
+      "category": "Idols",
+      "name": "Idol of the Martyr",
+      "baseType": "Idol of the Martyr",
+      "detailsId": "idol-of-the-martyr",
+      "divineValue": 0.07969
+    },
+    {
       "category": "UniqueArmours",
       "name": "Pariah's Embrace",
       "baseType": "Runemastered Cloaked Mail",
@@ -5935,11 +5940,14 @@
       "divineValue": 0.07914
     },
     {
-      "category": "Verisium",
-      "name": "Revered Starlit Ore",
-      "baseType": "Revered Starlit Ore",
-      "detailsId": "revered-starlit-ore",
-      "divineValue": 0.07791
+      "category": "UniqueWeapons",
+      "name": "Fury of the King",
+      "baseType": "Ashbark Talisman",
+      "detailsId": "fury-of-the-king-ashbark-talisman",
+      "divineValue": 0.07888,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3608
     },
     {
       "category": "UniqueAccessories",
@@ -6001,28 +6009,28 @@
       "name": "Idol of the Sycophant",
       "baseType": "Idol of the Sycophant",
       "detailsId": "idol-of-the-sycophant",
-      "divineValue": 0.07359
+      "divineValue": 0.07265
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Kalisa's Crescendo",
-      "baseType": "Kalisa's Crescendo",
-      "detailsId": "kalisas-crescendo",
-      "divineValue": 0.07342
+      "category": "Verisium",
+      "name": "Protective Alloy",
+      "baseType": "Protective Alloy",
+      "detailsId": "protective-alloy",
+      "divineValue": 0.07263
     },
     {
       "category": "Ritual",
       "name": "Omen of Catalysing Exaltation",
       "baseType": "Omen of Catalysing Exaltation",
       "detailsId": "omen-of-catalysing-exaltation",
-      "divineValue": 0.07284
+      "divineValue": 0.07256
     },
     {
-      "category": "Verisium",
-      "name": "The Runebinder's Alloy",
-      "baseType": "The Runebinder's Alloy",
-      "detailsId": "the-runebinders-alloy",
-      "divineValue": 0.0721
+      "category": "LineageSupportGems",
+      "name": "Kalisa's Crescendo",
+      "baseType": "Kalisa's Crescendo",
+      "detailsId": "kalisas-crescendo",
+      "divineValue": 0.07219
     },
     {
       "category": "Expedition",
@@ -6030,13 +6038,6 @@
       "baseType": "Crackling Flux",
       "detailsId": "crackling-flux",
       "divineValue": 0.07105
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Skittering Catalyst",
-      "baseType": "Refined Skittering Catalyst",
-      "detailsId": "refined-skittering-catalyst",
-      "divineValue": 0.07078
     },
     {
       "category": "Delirium",
@@ -6053,11 +6054,11 @@
       "divineValue": 0.0706
     },
     {
-      "category": "Verisium",
-      "name": "Protective Alloy",
-      "baseType": "Protective Alloy",
-      "detailsId": "protective-alloy",
-      "divineValue": 0.07018
+      "category": "Breach",
+      "name": "Refined Skittering Catalyst",
+      "baseType": "Refined Skittering Catalyst",
+      "detailsId": "refined-skittering-catalyst",
+      "divineValue": 0.0704
     },
     {
       "category": "Currency",
@@ -6077,13 +6078,6 @@
       "listingCount": 10000
     },
     {
-      "category": "Ritual",
-      "name": "Vorana's Saga",
-      "baseType": "Vorana's Saga",
-      "detailsId": "voranas-saga",
-      "divineValue": 0.07
-    },
-    {
       "category": "Runes",
       "name": "Countess Seske's Rune of Archery",
       "baseType": "Countess Seske's Rune of Archery",
@@ -6092,31 +6086,45 @@
     },
     {
       "category": "Verisium",
-      "name": "Runic Alloy",
-      "baseType": "Runic Alloy",
-      "detailsId": "runic-alloy",
-      "divineValue": 0.06997
+      "name": "The Runebinder's Alloy",
+      "baseType": "The Runebinder's Alloy",
+      "detailsId": "the-runebinders-alloy",
+      "divineValue": 0.06973
     },
     {
       "category": "Forgemarks",
       "name": "Sanguar Oil",
       "baseType": "Sanguar Oil",
       "detailsId": "sanguar-oil",
-      "divineValue": 0.06897
+      "divineValue": 0.06942
     },
     {
       "category": "Verisium",
-      "name": "Warding Starlit Ore",
-      "baseType": "Warding Starlit Ore",
-      "detailsId": "warding-starlit-ore",
-      "divineValue": 0.06563
+      "name": "Runic Alloy",
+      "baseType": "Runic Alloy",
+      "detailsId": "runic-alloy",
+      "divineValue": 0.06785
     },
     {
-      "category": "Verisium",
-      "name": "Prismatic Alloy",
-      "baseType": "Prismatic Alloy",
-      "detailsId": "prismatic-alloy",
-      "divineValue": 0.06547
+      "category": "Ritual",
+      "name": "Vorana's Saga",
+      "baseType": "Vorana's Saga",
+      "detailsId": "voranas-saga",
+      "divineValue": 0.06755
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Carapace Catalyst",
+      "baseType": "Refined Carapace Catalyst",
+      "detailsId": "refined-carapace-catalyst",
+      "divineValue": 0.06694
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Ahn's Citadel",
+      "baseType": "Ahn's Citadel",
+      "detailsId": "ahns-citadel",
+      "divineValue": 0.0654
     },
     {
       "category": "UniqueWeapons",
@@ -6170,6 +6178,13 @@
       "listingCount": 12
     },
     {
+      "category": "Verisium",
+      "name": "Warding Starlit Ore",
+      "baseType": "Warding Starlit Ore",
+      "detailsId": "warding-starlit-ore",
+      "divineValue": 0.06441
+    },
+    {
       "category": "Essences",
       "name": "Perfect Essence of Enhancement",
       "baseType": "Perfect Essence of Enhancement",
@@ -6214,11 +6229,11 @@
       "divineValue": 0.06313
     },
     {
-      "category": "Breach",
-      "name": "Refined Carapace Catalyst",
-      "baseType": "Refined Carapace Catalyst",
-      "detailsId": "refined-carapace-catalyst",
-      "divineValue": 0.06257
+      "category": "Verisium",
+      "name": "Prismatic Alloy",
+      "baseType": "Prismatic Alloy",
+      "detailsId": "prismatic-alloy",
+      "divineValue": 0.06128
     },
     {
       "category": "SoulCores",
@@ -6264,6 +6279,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8
+    },
+    {
+      "category": "Verisium",
+      "name": "Revered Starlit Ore",
+      "baseType": "Revered Starlit Ore",
+      "detailsId": "revered-starlit-ore",
+      "divineValue": 0.05741
     },
     {
       "category": "UniqueArmours",
@@ -6331,6 +6353,13 @@
       "divineValue": 0.05171
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Dominus' Grasp",
+      "baseType": "Dominus' Grasp",
+      "detailsId": "dominus-grasp",
+      "divineValue": 0.05149
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Mist Whisper",
       "baseType": "Runeforged Makeshift Crossbow",
@@ -6342,10 +6371,10 @@
     },
     {
       "category": "Idols",
-      "name": "Idol of Thruldana",
-      "baseType": "Idol of Thruldana",
-      "detailsId": "idol-of-thruldana",
-      "divineValue": 0.05099
+      "name": "Hawk Idol",
+      "baseType": "Hawk Idol",
+      "detailsId": "hawk-idol",
+      "divineValue": 0.05113
     },
     {
       "category": "Runes",
@@ -6355,6 +6384,13 @@
       "divineValue": 0.05098
     },
     {
+      "category": "Idols",
+      "name": "Idol of Thruldana",
+      "baseType": "Idol of Thruldana",
+      "detailsId": "idol-of-thruldana",
+      "divineValue": 0.05058
+    },
+    {
       "category": "Runes",
       "name": "Rune of Liberation",
       "baseType": "Rune of Liberation",
@@ -6362,25 +6398,11 @@
       "divineValue": 0.05014
     },
     {
-      "category": "Idols",
-      "name": "Hawk Idol",
-      "baseType": "Hawk Idol",
-      "detailsId": "hawk-idol",
-      "divineValue": 0.04987
-    },
-    {
       "category": "Verisium",
       "name": "Liquid Verisium",
       "baseType": "Liquid Verisium",
       "detailsId": "liquid-verisium",
-      "divineValue": 0.04985
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Dominus' Grasp",
-      "baseType": "Dominus' Grasp",
-      "detailsId": "dominus-grasp",
-      "divineValue": 0.04984
+      "divineValue": 0.05008
     },
     {
       "category": "Currency",
@@ -6390,11 +6412,11 @@
       "divineValue": 0.04953
     },
     {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Rithva",
-      "baseType": "Bloodvial of Rithva",
-      "detailsId": "bloodvial-of-rithva",
-      "divineValue": 0.04852
+      "category": "LineageSupportGems",
+      "name": "Olroth's Hubris",
+      "baseType": "Olroth's Hubris",
+      "detailsId": "olroths-hubris",
+      "divineValue": 0.04851
     },
     {
       "category": "Delirium",
@@ -6404,11 +6426,25 @@
       "divineValue": 0.04818
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Rithva",
+      "baseType": "Bloodvial of Rithva",
+      "detailsId": "bloodvial-of-rithva",
+      "divineValue": 0.04805
+    },
+    {
       "category": "Expedition",
       "name": "Thaumaturgic Flux (Level 20)",
       "baseType": "Thaumaturgic Flux (Level 20)",
       "detailsId": "thaumaturgic-flux-level-20",
       "divineValue": 0.04778
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Zarokh's Revolt",
+      "baseType": "Zarokh's Revolt",
+      "detailsId": "zarokhs-revolt",
+      "divineValue": 0.04769
     },
     {
       "category": "UniqueArmours",
@@ -6431,13 +6467,6 @@
       "listingCount": 14
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Olroth's Hubris",
-      "baseType": "Olroth's Hubris",
-      "detailsId": "olroths-hubris",
-      "divineValue": 0.04476
-    },
-    {
       "category": "UniqueArmours",
       "name": "Wulfsbane",
       "baseType": "Runemastered Painted Tower Shield",
@@ -6448,6 +6477,20 @@
       "listingCount": 12
     },
     {
+      "category": "Breach",
+      "name": "Chayula's Catalyst",
+      "baseType": "Chayula's Catalyst",
+      "detailsId": "chayulas-catalyst",
+      "divineValue": 0.04429
+    },
+    {
+      "category": "Breach",
+      "name": "Tul's Catalyst",
+      "baseType": "Tul's Catalyst",
+      "detailsId": "tuls-catalyst",
+      "divineValue": 0.04428
+    },
+    {
       "category": "UniqueArmours",
       "name": "The Biting Gale",
       "baseType": "Runemastered Full Plate",
@@ -6456,20 +6499,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 16
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Zarokh's Revolt",
-      "baseType": "Zarokh's Revolt",
-      "detailsId": "zarokhs-revolt",
-      "divineValue": 0.04407
-    },
-    {
-      "category": "Breach",
-      "name": "Tul's Catalyst",
-      "baseType": "Tul's Catalyst",
-      "detailsId": "tuls-catalyst",
-      "divineValue": 0.04349
     },
     {
       "category": "SoulCores",
@@ -6486,18 +6515,18 @@
       "divineValue": 0.04327
     },
     {
+      "category": "Breach",
+      "name": "Esh's Catalyst",
+      "baseType": "Esh's Catalyst",
+      "detailsId": "eshs-catalyst",
+      "divineValue": 0.04315
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 7)",
       "baseType": "Uncut Skill Gem (Level 7)",
       "detailsId": "uncut-skill-gem-level-7",
       "divineValue": 0.04291
-    },
-    {
-      "category": "Breach",
-      "name": "Chayula's Catalyst",
-      "baseType": "Chayula's Catalyst",
-      "detailsId": "chayulas-catalyst",
-      "divineValue": 0.04261
     },
     {
       "category": "SoulCores",
@@ -6515,27 +6544,10 @@
     },
     {
       "category": "Breach",
-      "name": "Esh's Catalyst",
-      "baseType": "Esh's Catalyst",
-      "detailsId": "eshs-catalyst",
-      "divineValue": 0.04188
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Ahn's Citadel",
-      "baseType": "Ahn's Citadel",
-      "detailsId": "ahns-citadel",
-      "divineValue": 0.04172
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Constricting Command",
-      "baseType": "Viper Cap",
-      "detailsId": "constricting-command-viper-cap",
-      "divineValue": 0.04156,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5325
+      "name": "Adaptive Catalyst",
+      "baseType": "Adaptive Catalyst",
+      "detailsId": "adaptive-catalyst",
+      "divineValue": 0.04138
     },
     {
       "category": "PrecursorTablets",
@@ -6555,6 +6567,20 @@
       "divineValue": 0.0413
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Olroth's Conviction",
+      "baseType": "Olroth's Conviction",
+      "detailsId": "olroths-conviction",
+      "divineValue": 0.04125
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Viridi's Lead",
+      "baseType": "Viridi's Lead",
+      "detailsId": "viridis-lead",
+      "divineValue": 0.04125
+    },
+    {
       "category": "Currency",
       "name": "Chaos Orb",
       "baseType": "Chaos Orb",
@@ -6562,18 +6588,24 @@
       "divineValue": 0.04123
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Olroth's Conviction",
-      "baseType": "Olroth's Conviction",
-      "detailsId": "olroths-conviction",
-      "divineValue": 0.04123
+      "category": "UniqueWeapons",
+      "name": "The Ordained",
+      "baseType": "Grand Spear",
+      "detailsId": "the-ordained-grand-spear",
+      "divineValue": 0.04123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2274
     },
     {
-      "category": "Breach",
-      "name": "Adaptive Catalyst",
-      "baseType": "Adaptive Catalyst",
-      "detailsId": "adaptive-catalyst",
-      "divineValue": 0.04121
+      "category": "UniqueWeapons",
+      "name": "Windripper",
+      "baseType": "Greatbow",
+      "detailsId": "windripper-greatbow",
+      "divineValue": 0.04123,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5188
     },
     {
       "category": "UncutGems",
@@ -6701,16 +6733,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "The Ordained",
-      "baseType": "Grand Spear",
-      "detailsId": "the-ordained-grand-spear",
-      "divineValue": 0.04081,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2233
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Raven's Flock",
       "baseType": "Perching Staff",
       "detailsId": "the-ravens-flock-perching-staff",
@@ -6718,26 +6740,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1428
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Sands of Time",
-      "baseType": "Chronal Sceptre",
-      "detailsId": "the-sands-of-time-chronal-sceptre",
-      "divineValue": 0.04081,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 465
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Windripper",
-      "baseType": "Greatbow",
-      "detailsId": "windripper-greatbow",
-      "divineValue": 0.04081,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5107
     },
     {
       "category": "UniqueAccessories",
@@ -6798,13 +6800,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 900
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Tangmazu's Thurible",
-      "baseType": "Tangmazu's Thurible",
-      "detailsId": "tangmazus-thurible",
-      "divineValue": 0.04062
     },
     {
       "category": "UniqueCharms",
@@ -7231,6 +7226,20 @@
       "divineValue": 0.03858
     },
     {
+      "category": "Breach",
+      "name": "Flesh Catalyst",
+      "baseType": "Flesh Catalyst",
+      "detailsId": "flesh-catalyst",
+      "divineValue": 0.03835
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Tangmazu's Thurible",
+      "baseType": "Tangmazu's Thurible",
+      "detailsId": "tangmazus-thurible",
+      "divineValue": 0.03798
+    },
+    {
       "category": "PrecursorTablets",
       "name": "Temple Tablet",
       "baseType": "Temple Tablet",
@@ -7265,13 +7274,6 @@
       "divineValue": 0.03738
     },
     {
-      "category": "Idols",
-      "name": "Idol of the Martyr",
-      "baseType": "Idol of the Martyr",
-      "detailsId": "idol-of-the-martyr",
-      "divineValue": 0.03737
-    },
-    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Thundering",
       "baseType": "Jiquani's Soul Core of Thundering",
@@ -7279,18 +7281,18 @@
       "divineValue": 0.03737
     },
     {
-      "category": "Breach",
-      "name": "Flesh Catalyst",
-      "baseType": "Flesh Catalyst",
-      "detailsId": "flesh-catalyst",
-      "divineValue": 0.03715
+      "category": "LineageSupportGems",
+      "name": "Uruk's Smelting",
+      "baseType": "Uruk's Smelting",
+      "detailsId": "uruks-smelting",
+      "divineValue": 0.03655
     },
     {
       "category": "Ritual",
       "name": "Omen of Sinistral Exaltation",
       "baseType": "Omen of Sinistral Exaltation",
       "detailsId": "omen-of-sinistral-exaltation",
-      "divineValue": 0.03707
+      "divineValue": 0.03649
     },
     {
       "category": "Runes",
@@ -7311,14 +7313,14 @@
       "name": "Necrotic Catalyst",
       "baseType": "Necrotic Catalyst",
       "detailsId": "necrotic-catalyst",
-      "divineValue": 0.03633
+      "divineValue": 0.03619
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Uruk's Smelting",
-      "baseType": "Uruk's Smelting",
-      "detailsId": "uruks-smelting",
-      "divineValue": 0.03626
+      "category": "Idols",
+      "name": "Ox Idol",
+      "baseType": "Ox Idol",
+      "detailsId": "ox-idol",
+      "divineValue": 0.03606
     },
     {
       "category": "UncutGems",
@@ -7342,34 +7344,6 @@
       "divineValue": 0.03383
     },
     {
-      "category": "Verisium",
-      "name": "Mystic Alloy",
-      "baseType": "Mystic Alloy",
-      "detailsId": "mystic-alloy",
-      "divineValue": 0.03364
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Sevira's Malice",
-      "baseType": "Sevira's Malice",
-      "detailsId": "seviras-malice",
-      "divineValue": 0.03349
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of Putrefaction",
-      "baseType": "Omen of Putrefaction",
-      "detailsId": "omen-of-putrefaction",
-      "divineValue": 0.03336
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Kraityn",
-      "baseType": "Idol of Kraityn",
-      "detailsId": "idol-of-kraityn",
-      "divineValue": 0.03301
-    },
-    {
       "category": "SoulCores",
       "name": "Zalatl's Soul Core of Insulation",
       "baseType": "Zalatl's Soul Core of Insulation",
@@ -7384,24 +7358,18 @@
       "divineValue": 0.0326
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Penance",
-      "baseType": "Conscripted Instrument",
-      "detailsId": "penance-conscripted-instrument",
-      "divineValue": 0.03204,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1751
+      "category": "LineageSupportGems",
+      "name": "Sevira's Malice",
+      "baseType": "Sevira's Malice",
+      "detailsId": "seviras-malice",
+      "divineValue": 0.0325
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Splinter of Lorrata",
-      "baseType": "Hardwood Spear",
-      "detailsId": "splinter-of-lorrata-hardwood-spear",
-      "divineValue": 0.03204,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 351
+      "category": "Ritual",
+      "name": "Omen of Putrefaction",
+      "baseType": "Omen of Putrefaction",
+      "detailsId": "omen-of-putrefaction",
+      "divineValue": 0.03242
     },
     {
       "category": "Runes",
@@ -7478,6 +7446,26 @@
       "listingCount": 3040
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Penance",
+      "baseType": "Conscripted Instrument",
+      "detailsId": "penance-conscripted-instrument",
+      "divineValue": 0.03155,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1763
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Splinter of Lorrata",
+      "baseType": "Hardwood Spear",
+      "detailsId": "splinter-of-lorrata-hardwood-spear",
+      "divineValue": 0.03155,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 337
+    },
+    {
       "category": "UniqueArmours",
       "name": "Ghostwrithe",
       "baseType": "Tattered Robe",
@@ -7498,13 +7486,6 @@
       "listingCount": 6099
     },
     {
-      "category": "Verisium",
-      "name": "Adaptive Alloy",
-      "baseType": "Adaptive Alloy",
-      "detailsId": "adaptive-alloy",
-      "divineValue": 0.03145
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Liminal Coil",
       "baseType": "Twisted Wand",
@@ -7522,11 +7503,11 @@
       "divineValue": 0.03125
     },
     {
-      "category": "Ritual",
-      "name": "Omen of the Blackblooded",
-      "baseType": "Omen of the Blackblooded",
-      "detailsId": "omen-of-the-blackblooded",
-      "divineValue": 0.03089
+      "category": "Idols",
+      "name": "Idol of Kraityn",
+      "baseType": "Idol of Kraityn",
+      "detailsId": "idol-of-kraityn",
+      "divineValue": 0.03092
     },
     {
       "category": "Runes",
@@ -7537,10 +7518,17 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Ailith's Chimes",
-      "baseType": "Ailith's Chimes",
-      "detailsId": "ailiths-chimes",
-      "divineValue": 0.03044
+      "name": "Eonyr's Thunder",
+      "baseType": "Eonyr's Thunder",
+      "detailsId": "eonyrs-thunder",
+      "divineValue": 0.0304
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Paquate's Pact",
+      "baseType": "Paquate's Pact",
+      "detailsId": "paquates-pact",
+      "divineValue": 0.02955
     },
     {
       "category": "SoulCores",
@@ -7548,6 +7536,13 @@
       "baseType": "Jiquani's Soul Core of Snares",
       "detailsId": "jiquanis-soul-core-of-snares",
       "divineValue": 0.02922
+    },
+    {
+      "category": "Verisium",
+      "name": "Adaptive Alloy",
+      "baseType": "Adaptive Alloy",
+      "detailsId": "adaptive-alloy",
+      "divineValue": 0.02915
     },
     {
       "category": "Runes",
@@ -7575,13 +7570,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Eonyr's Thunder",
-      "baseType": "Eonyr's Thunder",
-      "detailsId": "eonyrs-thunder",
-      "divineValue": 0.02882
     },
     {
       "category": "UniqueArmours",
@@ -7634,11 +7622,21 @@
       "listingCount": 1034
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Voltaxic Rift",
+      "baseType": "Fanatic Bow",
+      "detailsId": "voltaxic-rift-fanatic-bow",
+      "divineValue": 0.0284,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2554
+    },
+    {
       "category": "LineageSupportGems",
-      "name": "Paquate's Pact",
-      "baseType": "Paquate's Pact",
-      "detailsId": "paquates-pact",
-      "divineValue": 0.02841
+      "name": "Ailith's Chimes",
+      "baseType": "Ailith's Chimes",
+      "detailsId": "ailiths-chimes",
+      "divineValue": 0.0282
     },
     {
       "category": "Runes",
@@ -7646,6 +7644,13 @@
       "baseType": "Lesser Ward Rune",
       "detailsId": "lesser-ward-rune",
       "divineValue": 0.02811
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of the Blackblooded",
+      "baseType": "Omen of the Blackblooded",
+      "detailsId": "omen-of-the-blackblooded",
+      "divineValue": 0.02805
     },
     {
       "category": "SoulCores",
@@ -7680,7 +7685,7 @@
       "name": "Omen of Dextral Exaltation",
       "baseType": "Omen of Dextral Exaltation",
       "detailsId": "omen-of-dextral-exaltation",
-      "divineValue": 0.02763
+      "divineValue": 0.02685
     },
     {
       "category": "Runes",
@@ -7701,21 +7706,7 @@
       "name": "Omen of Bartering",
       "baseType": "Omen of Bartering",
       "detailsId": "omen-of-bartering",
-      "divineValue": 0.02593
-    },
-    {
-      "category": "Idols",
-      "name": "Panther Idol",
-      "baseType": "Panther Idol",
-      "detailsId": "panther-idol",
-      "divineValue": 0.02589
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Eramir",
-      "baseType": "Idol of Eramir",
-      "detailsId": "idol-of-eramir",
-      "divineValue": 0.0257
+      "divineValue": 0.02626
     },
     {
       "category": "UniqueWeapons",
@@ -7726,16 +7717,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2563
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Voltaxic Rift",
-      "baseType": "Fanatic Bow",
-      "detailsId": "voltaxic-rift-fanatic-bow",
-      "divineValue": 0.02563,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2535
     },
     {
       "category": "Essences",
@@ -7749,13 +7730,6 @@
       "name": "Essence of Haste",
       "baseType": "Essence of Haste",
       "detailsId": "essence-of-haste",
-      "divineValue": 0.02552
-    },
-    {
-      "category": "Idols",
-      "name": "Ox Idol",
-      "baseType": "Ox Idol",
-      "detailsId": "ox-idol",
       "divineValue": 0.02552
     },
     {
@@ -7809,11 +7783,25 @@
       "listingCount": 6366
     },
     {
+      "category": "Idols",
+      "name": "Bear Idol",
+      "baseType": "Bear Idol",
+      "detailsId": "bear-idol",
+      "divineValue": 0.02505
+    },
+    {
       "category": "Runes",
       "name": "The Greatwolf's Rune of Willpower",
       "baseType": "The Greatwolf's Rune of Willpower",
       "detailsId": "the-greatwolfs-rune-of-willpower",
       "divineValue": 0.02498
+    },
+    {
+      "category": "Idols",
+      "name": "Panther Idol",
+      "baseType": "Panther Idol",
+      "detailsId": "panther-idol",
+      "divineValue": 0.02491
     },
     {
       "category": "Runes",
@@ -7823,18 +7811,11 @@
       "divineValue": 0.0249
     },
     {
-      "category": "Idols",
-      "name": "Bear Idol",
-      "baseType": "Bear Idol",
-      "detailsId": "bear-idol",
-      "divineValue": 0.02475
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Uul-Netol's Catalyst",
-      "baseType": "Refined Uul-Netol's Catalyst",
-      "detailsId": "refined-uul-netols-catalyst",
-      "divineValue": 0.02462
+      "category": "Forgemarks",
+      "name": "Vermilion Gold",
+      "baseType": "Vermilion Gold",
+      "detailsId": "vermilion-gold",
+      "divineValue": 0.02468
     },
     {
       "category": "Runes",
@@ -7865,25 +7846,11 @@
       "divineValue": 0.02397
     },
     {
-      "category": "Forgemarks",
-      "name": "Vermilion Gold",
-      "baseType": "Vermilion Gold",
-      "detailsId": "vermilion-gold",
-      "divineValue": 0.02389
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Darktongue's Reproach",
-      "baseType": "Darktongue's Reproach",
-      "detailsId": "darktongues-reproach",
-      "divineValue": 0.02378
-    },
-    {
-      "category": "Verisium",
-      "name": "Veridical Starlit Ore",
-      "baseType": "Veridical Starlit Ore",
-      "detailsId": "veridical-starlit-ore",
-      "divineValue": 0.02356
+      "category": "Idols",
+      "name": "Idol of Eramir",
+      "baseType": "Idol of Eramir",
+      "detailsId": "idol-of-eramir",
+      "divineValue": 0.02358
     },
     {
       "category": "Essences",
@@ -7921,25 +7888,11 @@
       "divineValue": 0.02247
     },
     {
-      "category": "Idols",
-      "name": "Idol of Grold",
-      "baseType": "Idol of Grold",
-      "detailsId": "idol-of-grold",
-      "divineValue": 0.02246
-    },
-    {
       "category": "Runes",
       "name": "Rune of Vitality",
       "baseType": "Rune of Vitality",
       "detailsId": "rune-of-vitality",
       "divineValue": 0.02246
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Alira",
-      "baseType": "Idol of Alira",
-      "detailsId": "idol-of-alira",
-      "divineValue": 0.02211
     },
     {
       "category": "Abyss",
@@ -7977,6 +7930,13 @@
       "divineValue": 0.02152
     },
     {
+      "category": "Idols",
+      "name": "Idol of Grold",
+      "baseType": "Idol of Grold",
+      "detailsId": "idol-of-grold",
+      "divineValue": 0.02141
+    },
+    {
       "category": "Runes",
       "name": "Lesser Iron Rune",
       "baseType": "Lesser Iron Rune",
@@ -7984,32 +7944,18 @@
       "divineValue": 0.02133
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Solerai's Spite",
-      "baseType": "Solerai's Spite",
-      "detailsId": "solerais-spite",
-      "divineValue": 0.02114
-    },
-    {
       "category": "Verisium",
-      "name": "Expansive Alloy",
-      "baseType": "Expansive Alloy",
-      "detailsId": "expansive-alloy",
-      "divineValue": 0.02107
+      "name": "Mystic Alloy",
+      "baseType": "Mystic Alloy",
+      "detailsId": "mystic-alloy",
+      "divineValue": 0.02065
     },
     {
       "category": "Forgemarks",
       "name": "Sanguar Resin",
       "baseType": "Sanguar Resin",
       "detailsId": "sanguar-resin",
-      "divineValue": 0.02098
-    },
-    {
-      "category": "Breach",
-      "name": "Skittering Catalyst",
-      "baseType": "Skittering Catalyst",
-      "detailsId": "skittering-catalyst",
-      "divineValue": 0.02058
+      "divineValue": 0.02059
     },
     {
       "category": "UniqueArmours",
@@ -8020,6 +7966,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 15
+    },
+    {
+      "category": "Breach",
+      "name": "Skittering Catalyst",
+      "baseType": "Skittering Catalyst",
+      "detailsId": "skittering-catalyst",
+      "divineValue": 0.02035
     },
     {
       "category": "SoulCores",
@@ -8033,6 +7986,13 @@
       "name": "Rune of the Blossom",
       "baseType": "Rune of the Blossom",
       "detailsId": "rune-of-the-blossom",
+      "divineValue": 0.02026
+    },
+    {
+      "category": "Verisium",
+      "name": "Swift Alloy",
+      "baseType": "Swift Alloy",
+      "detailsId": "swift-alloy",
       "divineValue": 0.02026
     },
     {
@@ -8064,6 +8024,27 @@
       "divineValue": 0.02001
     },
     {
+      "category": "Breach",
+      "name": "Refined Uul-Netol's Catalyst",
+      "baseType": "Refined Uul-Netol's Catalyst",
+      "detailsId": "refined-uul-netols-catalyst",
+      "divineValue": 0.01987
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Darktongue's Reproach",
+      "baseType": "Darktongue's Reproach",
+      "detailsId": "darktongues-reproach",
+      "divineValue": 0.0193
+    },
+    {
+      "category": "Verisium",
+      "name": "Expansive Alloy",
+      "baseType": "Expansive Alloy",
+      "detailsId": "expansive-alloy",
+      "divineValue": 0.0193
+    },
+    {
       "category": "SoulCores",
       "name": "Xipocado's Soul Core of Dominion",
       "baseType": "Xipocado's Soul Core of Dominion",
@@ -8071,28 +8052,25 @@
       "divineValue": 0.01924
     },
     {
+      "category": "Idols",
+      "name": "Idol of Alira",
+      "baseType": "Idol of Alira",
+      "detailsId": "idol-of-alira",
+      "divineValue": 0.01901
+    },
+    {
+      "category": "Idols",
+      "name": "Boar Idol",
+      "baseType": "Boar Idol",
+      "detailsId": "boar-idol",
+      "divineValue": 0.01899
+    },
+    {
       "category": "Essences",
       "name": "Essence of Command",
       "baseType": "Essence of Command",
       "detailsId": "essence-of-command",
       "divineValue": 0.01893
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Viper's Pledge",
-      "baseType": "Bloodletting Dagger",
-      "detailsId": "vipers-pledge-bloodletting-dagger",
-      "divineValue": 0.0189,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5312
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of the Ancients",
-      "baseType": "Omen of the Ancients",
-      "detailsId": "omen-of-the-ancients",
-      "divineValue": 0.01886
     },
     {
       "category": "Runes",
@@ -8146,6 +8124,13 @@
       "listingCount": 6941
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Solerai's Spite",
+      "baseType": "Solerai's Spite",
+      "detailsId": "solerais-spite",
+      "divineValue": 0.01871
+    },
+    {
       "category": "Fragments",
       "name": "Call of the Shadows",
       "baseType": "Call of the Shadows",
@@ -8160,13 +8145,6 @@
       "divineValue": 0.01857
     },
     {
-      "category": "Idols",
-      "name": "Boar Idol",
-      "baseType": "Boar Idol",
-      "detailsId": "boar-idol",
-      "divineValue": 0.01823
-    },
-    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Targeting",
       "baseType": "Jiquani's Soul Core of Targeting",
@@ -8174,11 +8152,25 @@
       "divineValue": 0.01822
     },
     {
+      "category": "Verisium",
+      "name": "Veridical Starlit Ore",
+      "baseType": "Veridical Starlit Ore",
+      "detailsId": "veridical-starlit-ore",
+      "divineValue": 0.01822
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Morgana's Tempest",
       "baseType": "Morgana's Tempest",
       "detailsId": "morganas-tempest",
-      "divineValue": 0.01812
+      "divineValue": 0.01795
+    },
+    {
+      "category": "Breach",
+      "name": "Neural Catalyst",
+      "baseType": "Neural Catalyst",
+      "detailsId": "neural-catalyst",
+      "divineValue": 0.0179
     },
     {
       "category": "Runes",
@@ -8188,11 +8180,32 @@
       "divineValue": 0.01772
     },
     {
+      "category": "Ritual",
+      "name": "Omen of the Ancients",
+      "baseType": "Omen of the Ancients",
+      "detailsId": "omen-of-the-ancients",
+      "divineValue": 0.01766
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Daresso's Passion",
+      "baseType": "Daresso's Passion",
+      "detailsId": "daressos-passion",
+      "divineValue": 0.01765
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 8)",
       "baseType": "Uncut Skill Gem (Level 8)",
       "detailsId": "uncut-skill-gem-level-8",
       "divineValue": 0.01761
+    },
+    {
+      "category": "Breach",
+      "name": "Refined Neural Catalyst",
+      "baseType": "Refined Neural Catalyst",
+      "detailsId": "refined-neural-catalyst",
+      "divineValue": 0.01753
     },
     {
       "category": "Runes",
@@ -8223,32 +8236,11 @@
       "divineValue": 0.01728
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Daresso's Passion",
-      "baseType": "Daresso's Passion",
-      "detailsId": "daressos-passion",
-      "divineValue": 0.01718
-    },
-    {
-      "category": "Breach",
-      "name": "Neural Catalyst",
-      "baseType": "Neural Catalyst",
-      "detailsId": "neural-catalyst",
-      "divineValue": 0.0171
-    },
-    {
       "category": "Currency",
       "name": "Greater Exalted Orb",
       "baseType": "Greater Exalted Orb",
       "detailsId": "greater-exalted-orb",
       "divineValue": 0.01706
-    },
-    {
-      "category": "Breach",
-      "name": "Refined Neural Catalyst",
-      "baseType": "Refined Neural Catalyst",
-      "detailsId": "refined-neural-catalyst",
-      "divineValue": 0.01702
     },
     {
       "category": "Essences",
@@ -8300,6 +8292,13 @@
       "divineValue": 0.01645
     },
     {
+      "category": "Breach",
+      "name": "Uul-Netol's Catalyst",
+      "baseType": "Uul-Netol's Catalyst",
+      "detailsId": "uul-netols-catalyst",
+      "divineValue": 0.01644
+    },
+    {
       "category": "Runes",
       "name": "Warding Rune of Nourishment",
       "baseType": "Warding Rune of Nourishment",
@@ -8332,16 +8331,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Sadist's Mercy",
-      "baseType": "Flanged Mace",
-      "detailsId": "sadists-mercy-flanged-mace",
-      "divineValue": 0.01602,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7626
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Watcher in the Dark",
       "baseType": "Rotwood Oar",
       "detailsId": "the-watcher-in-the-dark-rotwood-oar",
@@ -8349,13 +8338,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5269
-    },
-    {
-      "category": "Verisium",
-      "name": "Cyclonic Alloy",
-      "baseType": "Cyclonic Alloy",
-      "detailsId": "cyclonic-alloy",
-      "divineValue": 0.01601
     },
     {
       "category": "Runes",
@@ -8502,20 +8484,6 @@
       "listingCount": 1771
     },
     {
-      "category": "Breach",
-      "name": "Uul-Netol's Catalyst",
-      "baseType": "Uul-Netol's Catalyst",
-      "detailsId": "uul-netols-catalyst",
-      "divineValue": 0.01585
-    },
-    {
-      "category": "Verisium",
-      "name": "Swift Alloy",
-      "baseType": "Swift Alloy",
-      "detailsId": "swift-alloy",
-      "divineValue": 0.0158
-    },
-    {
       "category": "Essences",
       "name": "Lesser Essence of Ruin",
       "baseType": "Lesser Essence of Ruin",
@@ -8523,11 +8491,51 @@
       "divineValue": 0.01578
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Sadist's Mercy",
+      "baseType": "Flanged Mace",
+      "detailsId": "sadists-mercy-flanged-mace",
+      "divineValue": 0.01578,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7758
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Saitha's Spear",
+      "baseType": "Barbed Spear",
+      "detailsId": "saithas-spear-barbed-spear",
+      "divineValue": 0.01578,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2526
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Viper's Pledge",
+      "baseType": "Bloodletting Dagger",
+      "detailsId": "vipers-pledge-bloodletting-dagger",
+      "divineValue": 0.01578,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5287
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Support Gem (Level 3)",
       "baseType": "Uncut Support Gem (Level 3)",
       "detailsId": "uncut-support-gem-level-3",
       "divineValue": 0.01571
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Sands of Time",
+      "baseType": "Chronal Sceptre",
+      "detailsId": "the-sands-of-time-chronal-sceptre",
+      "divineValue": 0.01546,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 595
     },
     {
       "category": "Abyss",
@@ -8544,11 +8552,11 @@
       "divineValue": 0.01513
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Ngamahu's Fire",
-      "baseType": "Ngamahu's Fire",
-      "detailsId": "ngamahus-fire",
-      "divineValue": 0.01485
+      "category": "Breach",
+      "name": "Refined Flesh Catalyst",
+      "baseType": "Refined Flesh Catalyst",
+      "detailsId": "refined-flesh-catalyst",
+      "divineValue": 0.01456
     },
     {
       "category": "Currency",
@@ -8558,11 +8566,18 @@
       "divineValue": 0.01439
     },
     {
-      "category": "Breach",
-      "name": "Refined Flesh Catalyst",
-      "baseType": "Refined Flesh Catalyst",
-      "detailsId": "refined-flesh-catalyst",
-      "divineValue": 0.01438
+      "category": "Verisium",
+      "name": "Cyclonic Alloy",
+      "baseType": "Cyclonic Alloy",
+      "detailsId": "cyclonic-alloy",
+      "divineValue": 0.01425
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Ngamahu's Fire",
+      "baseType": "Ngamahu's Fire",
+      "detailsId": "ngamahus-fire",
+      "divineValue": 0.01414
     },
     {
       "category": "Delirium",
@@ -8586,6 +8601,13 @@
       "divineValue": 0.01394
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Styrn's Mountain",
+      "baseType": "Styrn's Mountain",
+      "detailsId": "styrns-mountain",
+      "divineValue": 0.01394
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of the Horde",
       "baseType": "Ancient Rune of the Horde",
@@ -8593,17 +8615,17 @@
       "divineValue": 0.01391
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Styrn's Mountain",
-      "baseType": "Styrn's Mountain",
-      "detailsId": "styrns-mountain",
-      "divineValue": 0.01384
-    },
-    {
       "category": "Essences",
       "name": "Essence of the Infinite",
       "baseType": "Essence of the Infinite",
       "detailsId": "essence-of-the-infinite",
+      "divineValue": 0.01377
+    },
+    {
+      "category": "Idols",
+      "name": "Owl Idol",
+      "baseType": "Owl Idol",
+      "detailsId": "owl-idol",
       "divineValue": 0.01377
     },
     {
@@ -8618,28 +8640,21 @@
       "name": "Tasalio's Rhythm",
       "baseType": "Tasalio's Rhythm",
       "detailsId": "tasalios-rhythm",
-      "divineValue": 0.01363
+      "divineValue": 0.01372
     },
     {
       "category": "Ritual",
       "name": "Omen of Resurgence",
       "baseType": "Omen of Resurgence",
       "detailsId": "omen-of-resurgence",
-      "divineValue": 0.01355
-    },
-    {
-      "category": "Idols",
-      "name": "Owl Idol",
-      "baseType": "Owl Idol",
-      "detailsId": "owl-idol",
-      "divineValue": 0.01354
+      "divineValue": 0.01357
     },
     {
       "category": "Ritual",
       "name": "Omen of Greater Exaltation",
       "baseType": "Omen of Greater Exaltation",
       "detailsId": "omen-of-greater-exaltation",
-      "divineValue": 0.01349
+      "divineValue": 0.01352
     },
     {
       "category": "Runes",
@@ -8653,14 +8668,7 @@
       "name": "Carapace Catalyst",
       "baseType": "Carapace Catalyst",
       "detailsId": "carapace-catalyst",
-      "divineValue": 0.01331
-    },
-    {
-      "category": "Idols",
-      "name": "Snake Idol",
-      "baseType": "Snake Idol",
-      "detailsId": "snake-idol",
-      "divineValue": 0.0133
+      "divineValue": 0.01341
     },
     {
       "category": "Essences",
@@ -8677,13 +8685,6 @@
       "divineValue": 0.01322
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Romira's Requital",
-      "baseType": "Romira's Requital",
-      "detailsId": "romiras-requital",
-      "divineValue": 0.01321
-    },
-    {
       "category": "Essences",
       "name": "Essence of Ruin",
       "baseType": "Essence of Ruin",
@@ -8691,11 +8692,25 @@
       "divineValue": 0.01319
     },
     {
+      "category": "Idols",
+      "name": "Snake Idol",
+      "baseType": "Snake Idol",
+      "detailsId": "snake-idol",
+      "divineValue": 0.01306
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Romira's Requital",
+      "baseType": "Romira's Requital",
+      "detailsId": "romiras-requital",
+      "divineValue": 0.01306
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Oisín's Oath",
       "baseType": "Oisín's Oath",
       "detailsId": "oisins-oath",
-      "divineValue": 0.01299
+      "divineValue": 0.01289
     },
     {
       "category": "UniqueWeapons",
@@ -8726,16 +8741,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 733
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Saitha's Spear",
-      "baseType": "Barbed Spear",
-      "detailsId": "saithas-spear-barbed-spear",
-      "divineValue": 0.01282,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2452
     },
     {
       "category": "UniqueArmours",
@@ -8808,18 +8813,21 @@
       "listingCount": 10000
     },
     {
-      "category": "Idols",
-      "name": "Idol of Silk",
-      "baseType": "Idol of Silk",
-      "detailsId": "idol-of-silk",
-      "divineValue": 0.01262
-    },
-    {
       "category": "Runes",
       "name": "Greater Ward Rune",
       "baseType": "Greater Ward Rune",
       "detailsId": "greater-ward-rune",
       "divineValue": 0.01262
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Last Lament",
+      "baseType": "Desolate Crossbow",
+      "detailsId": "the-last-lament-desolate-crossbow",
+      "divineValue": 0.01262,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2823
     },
     {
       "category": "UncutGems",
@@ -8841,6 +8849,13 @@
       "baseType": "Warding Rune of Glancing",
       "detailsId": "warding-rune-of-glancing",
       "divineValue": 0.01242
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Sin's Lament",
+      "baseType": "Sin's Lament",
+      "detailsId": "sins-lament",
+      "divineValue": 0.01221
     },
     {
       "category": "Runes",
@@ -8878,6 +8893,13 @@
       "divineValue": 0.01176
     },
     {
+      "category": "Idols",
+      "name": "Idol of Silk",
+      "baseType": "Idol of Silk",
+      "detailsId": "idol-of-silk",
+      "divineValue": 0.01174
+    },
+    {
       "category": "Essences",
       "name": "Perfect Essence of Electricity",
       "baseType": "Perfect Essence of Electricity",
@@ -8897,13 +8919,6 @@
       "baseType": "Greater Body Rune",
       "detailsId": "greater-body-rune",
       "divineValue": 0.01139
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Oak",
-      "baseType": "Idol of Oak",
-      "detailsId": "idol-of-oak",
-      "divineValue": 0.01137
     },
     {
       "category": "Runes",
@@ -8938,7 +8953,7 @@
       "name": "Refined Adaptive Catalyst",
       "baseType": "Refined Adaptive Catalyst",
       "detailsId": "refined-adaptive-catalyst",
-      "divineValue": 0.01093
+      "divineValue": 0.01075
     },
     {
       "category": "Runes",
@@ -8969,11 +8984,11 @@
       "divineValue": 0.01019
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Arakaali's Lust",
-      "baseType": "Arakaali's Lust",
-      "detailsId": "arakaalis-lust",
-      "divineValue": 0.01009
+      "category": "Idols",
+      "name": "Idol of Oak",
+      "baseType": "Idol of Oak",
+      "detailsId": "idol-of-oak",
+      "divineValue": 0.01013
     },
     {
       "category": "Runes",
@@ -8983,26 +8998,6 @@
       "divineValue": 0.01003
     },
     {
-      "category": "UniqueArmours",
-      "name": "Heatshiver",
-      "baseType": "Velvet Cap",
-      "detailsId": "heatshiver-velvet-cap",
-      "divineValue": 0.00996,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1790
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Surrender",
-      "baseType": "Vaal Tower Shield",
-      "detailsId": "the-surrender-vaal-tower-shield",
-      "divineValue": 0.00996,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1412
-    },
-    {
       "category": "Runes",
       "name": "Lesser Glacial Rune",
       "baseType": "Lesser Glacial Rune",
@@ -9010,24 +9005,11 @@
       "divineValue": 0.009708
     },
     {
-      "category": "UniqueArmours",
-      "name": "Thunderfist",
-      "baseType": "Utility Wraps",
-      "detailsId": "thunderfist-utility-wraps",
-      "divineValue": 0.00963,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3251
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Lioneye's Glare",
-      "baseType": "Heavy Bow",
-      "detailsId": "lioneyes-glare-heavy-bow",
-      "divineValue": 0.00961,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2207
+      "category": "LineageSupportGems",
+      "name": "Arakaali's Lust",
+      "baseType": "Arakaali's Lust",
+      "detailsId": "arakaalis-lust",
+      "divineValue": 0.009653
     },
     {
       "category": "UniqueWeapons",
@@ -9051,26 +9033,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Spire of Ire",
-      "baseType": "Helix Spear",
-      "detailsId": "spire-of-ire-helix-spear",
-      "divineValue": 0.00961,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1545
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Last Lament",
-      "baseType": "Desolate Crossbow",
-      "detailsId": "the-last-lament-desolate-crossbow",
-      "divineValue": 0.00961,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2797
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Unborn Lich",
       "baseType": "Ravenous Staff",
       "detailsId": "the-unborn-lich-ravenous-staff",
@@ -9088,13 +9050,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4689
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Sin's Lament",
-      "baseType": "Sin's Lament",
-      "detailsId": "sins-lament",
-      "divineValue": 0.009593
     },
     {
       "category": "UniqueArmours",
@@ -9208,6 +9163,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "The Surrender",
+      "baseType": "Vaal Tower Shield",
+      "detailsId": "the-surrender-vaal-tower-shield",
+      "divineValue": 0.00956,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1452
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Thunderfist",
+      "baseType": "Utility Wraps",
+      "detailsId": "thunderfist-utility-wraps",
+      "divineValue": 0.00956,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3325
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Veil of the Night",
       "baseType": "Martyr Crown",
       "detailsId": "veil-of-the-night-martyr-crown",
@@ -9304,6 +9279,33 @@
       "divineValue": 0.009466
     },
     {
+      "category": "Idols",
+      "name": "Idol of the Pharisee",
+      "baseType": "Idol of the Pharisee",
+      "detailsId": "idol-of-the-pharisee",
+      "divineValue": 0.00946
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Lioneye's Glare",
+      "baseType": "Heavy Bow",
+      "detailsId": "lioneyes-glare-heavy-bow",
+      "divineValue": 0.00946,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2211
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Spire of Ire",
+      "baseType": "Helix Spear",
+      "detailsId": "spire-of-ire-helix-spear",
+      "divineValue": 0.00946,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1528
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of Splinters",
       "baseType": "Ancient Rune of Splinters",
@@ -9315,7 +9317,7 @@
       "name": "Idol of Yeena",
       "baseType": "Idol of Yeena",
       "detailsId": "idol-of-yeena",
-      "divineValue": 0.009249
+      "divineValue": 0.009272
     },
     {
       "category": "UniqueArmours",
@@ -9386,20 +9388,6 @@
       "divineValue": 0.008724
     },
     {
-      "category": "Idols",
-      "name": "Idol of the Pharisee",
-      "baseType": "Idol of the Pharisee",
-      "detailsId": "idol-of-the-pharisee",
-      "divineValue": 0.00865
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Einhar's Beastrite",
-      "baseType": "Einhar's Beastrite",
-      "detailsId": "einhars-beastrite",
-      "divineValue": 0.00855
-    },
-    {
       "category": "Essences",
       "name": "Perfect Essence of Abrasion",
       "baseType": "Perfect Essence of Abrasion",
@@ -9421,25 +9409,18 @@
       "divineValue": 0.008253
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Einhar's Beastrite",
+      "baseType": "Einhar's Beastrite",
+      "detailsId": "einhars-beastrite",
+      "divineValue": 0.008142
+    },
+    {
       "category": "Currency",
       "name": "Glassblower's Bauble",
       "baseType": "Glassblower's Bauble",
       "detailsId": "glassblowers-bauble",
       "divineValue": 0.007973
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Tacati's Ire",
-      "baseType": "Tacati's Ire",
-      "detailsId": "tacatis-ire",
-      "divineValue": 0.007964
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Ratha's Assault",
-      "baseType": "Ratha's Assault",
-      "detailsId": "rathas-assault",
-      "divineValue": 0.007904
     },
     {
       "category": "Runes",
@@ -9491,6 +9472,13 @@
       "divineValue": 0.00745
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Tacati's Ire",
+      "baseType": "Tacati's Ire",
+      "detailsId": "tacatis-ire",
+      "divineValue": 0.007432
+    },
+    {
       "category": "Runes",
       "name": "Warding Rune of Equinox",
       "baseType": "Warding Rune of Equinox",
@@ -9526,20 +9514,6 @@
       "divineValue": 0.007091
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Bhatair's Vengeance",
-      "baseType": "Bhatair's Vengeance",
-      "detailsId": "bhatairs-vengeance",
-      "divineValue": 0.007078
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Innocence's Ambition",
-      "baseType": "Innocence's Ambition",
-      "detailsId": "innocences-ambition",
-      "divineValue": 0.007049
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 11)",
       "baseType": "Uncut Skill Gem (Level 11)",
@@ -9568,31 +9542,25 @@
       "divineValue": 0.006797
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Ratha's Assault",
+      "baseType": "Ratha's Assault",
+      "detailsId": "rathas-assault",
+      "divineValue": 0.006797
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Bhatair's Vengeance",
+      "baseType": "Bhatair's Vengeance",
+      "detailsId": "bhatairs-vengeance",
+      "divineValue": 0.006779
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of Blades",
       "baseType": "Ancient Rune of Blades",
       "detailsId": "ancient-rune-of-blades",
       "divineValue": 0.006762
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Murkshaft",
-      "baseType": "Toxic Quiver",
-      "detailsId": "murkshaft-toxic-quiver",
-      "divineValue": 0.00664,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4068
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wanderlust",
-      "baseType": "Wrapped Sandals",
-      "detailsId": "wanderlust-wrapped-sandals",
-      "divineValue": 0.00664,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3840
     },
     {
       "category": "Essences",
@@ -9614,16 +9582,6 @@
       "baseType": "Lady Hestra's Rune of Winter",
       "detailsId": "lady-hestras-rune-of-winter",
       "divineValue": 0.006417
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Goldshaper",
-      "baseType": "Construct Hammer",
-      "detailsId": "goldshaper-construct-hammer",
-      "divineValue": 0.00641,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2928
     },
     {
       "category": "UniqueWeapons",
@@ -9704,6 +9662,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1095
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Heatshiver",
+      "baseType": "Velvet Cap",
+      "detailsId": "heatshiver-velvet-cap",
+      "divineValue": 0.00637,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1857
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Murkshaft",
+      "baseType": "Toxic Quiver",
+      "detailsId": "murkshaft-toxic-quiver",
+      "divineValue": 0.00637,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4092
     },
     {
       "category": "UniqueArmours",
@@ -9796,6 +9774,16 @@
       "listingCount": 6386
     },
     {
+      "category": "UniqueArmours",
+      "name": "Wanderlust",
+      "baseType": "Wrapped Sandals",
+      "detailsId": "wanderlust-wrapped-sandals",
+      "divineValue": 0.00637,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3746
+    },
+    {
       "category": "UniqueSanctumRelics",
       "name": "The Changing Seasons",
       "baseType": "Seal Relic",
@@ -9873,18 +9861,31 @@
       "divineValue": 0.006311
     },
     {
+      "category": "UniqueWeapons",
+      "name": "Goldshaper",
+      "baseType": "Construct Hammer",
+      "detailsId": "goldshaper-construct-hammer",
+      "divineValue": 0.00631,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3376
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Taryn's Shiver",
+      "baseType": "Gelid Staff",
+      "detailsId": "taryns-shiver-gelid-staff",
+      "divineValue": 0.00631,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 962
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Vilenta's Propulsion",
       "baseType": "Vilenta's Propulsion",
       "detailsId": "vilentas-propulsion",
-      "divineValue": 0.006292
-    },
-    {
-      "category": "Verisium",
-      "name": "Exceptional Verisium",
-      "baseType": "Exceptional Verisium",
-      "detailsId": "exceptional-verisium",
-      "divineValue": 0.006231
+      "divineValue": 0.00626
     },
     {
       "category": "Runes",
@@ -9901,11 +9902,18 @@
       "divineValue": 0.006199
     },
     {
+      "category": "LineageSupportGems",
+      "name": "Innocence's Ambition",
+      "baseType": "Innocence's Ambition",
+      "detailsId": "innocences-ambition",
+      "divineValue": 0.006192
+    },
+    {
       "category": "Verisium",
       "name": "Uhtred's Crest of the Chalice",
       "baseType": "Uhtred's Crest of the Chalice",
       "detailsId": "uhtreds-crest-of-the-chalice",
-      "divineValue": 0.006188
+      "divineValue": 0.006101
     },
     {
       "category": "Essences",
@@ -9953,6 +9961,13 @@
       "divineValue": 0.005807
     },
     {
+      "category": "Verisium",
+      "name": "Exceptional Verisium",
+      "baseType": "Exceptional Verisium",
+      "detailsId": "exceptional-verisium",
+      "divineValue": 0.005782
+    },
+    {
       "category": "Currency",
       "name": "Blacksmith's Whetstone",
       "baseType": "Blacksmith's Whetstone",
@@ -9972,6 +9987,13 @@
       "baseType": "Lesser Essence of the Body",
       "detailsId": "lesser-essence-of-the-body",
       "divineValue": 0.00561
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Scarlet Hide",
+      "baseType": "Scarlet Hide",
+      "detailsId": "scarlet-hide",
+      "divineValue": 0.005575
     },
     {
       "category": "Delirium",
@@ -9995,6 +10017,13 @@
       "divineValue": 0.00536
     },
     {
+      "category": "Idols",
+      "name": "Stag Idol",
+      "baseType": "Stag Idol",
+      "detailsId": "stag-idol",
+      "divineValue": 0.00534
+    },
+    {
       "category": "Currency",
       "name": "Arcanist's Etcher",
       "baseType": "Arcanist's Etcher",
@@ -10002,25 +10031,11 @@
       "divineValue": 0.005318
     },
     {
-      "category": "Idols",
-      "name": "Stag Idol",
-      "baseType": "Stag Idol",
-      "detailsId": "stag-idol",
-      "divineValue": 0.005307
-    },
-    {
       "category": "Essences",
       "name": "Perfect Essence of Alacrity",
       "baseType": "Perfect Essence of Alacrity",
       "detailsId": "perfect-essence-of-alacrity",
       "divineValue": 0.005294
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Scarlet Hide",
-      "baseType": "Scarlet Hide",
-      "detailsId": "scarlet-hide",
-      "divineValue": 0.005211
     },
     {
       "category": "Runes",
@@ -10072,25 +10087,11 @@
       "divineValue": 0.004733
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Viridi's Lead",
-      "baseType": "Viridi's Lead",
-      "detailsId": "viridis-lead",
-      "divineValue": 0.004733
-    },
-    {
       "category": "Runes",
       "name": "Desert Rune",
       "baseType": "Desert Rune",
       "detailsId": "desert-rune",
       "divineValue": 0.004731
-    },
-    {
-      "category": "Verisium",
-      "name": "Venerable Starlit Ore",
-      "baseType": "Venerable Starlit Ore",
-      "detailsId": "venerable-starlit-ore",
-      "divineValue": 0.004681
     },
     {
       "category": "Essences",
@@ -10118,7 +10119,7 @@
       "name": "Cat Idol",
       "baseType": "Cat Idol",
       "detailsId": "cat-idol",
-      "divineValue": 0.004572
+      "divineValue": 0.004518
     },
     {
       "category": "Essences",
@@ -10142,25 +10143,11 @@
       "divineValue": 0.004347
     },
     {
-      "category": "Forgemarks",
-      "name": "Sanguar Thread",
-      "baseType": "Sanguar Thread",
-      "detailsId": "sanguar-thread",
-      "divineValue": 0.004329
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 10)",
       "baseType": "Uncut Skill Gem (Level 10)",
       "detailsId": "uncut-skill-gem-level-10",
       "divineValue": 0.004282
-    },
-    {
-      "category": "Idols",
-      "name": "Wolf Idol",
-      "baseType": "Wolf Idol",
-      "detailsId": "wolf-idol",
-      "divineValue": 0.004279
     },
     {
       "category": "Essences",
@@ -10170,6 +10157,13 @@
       "divineValue": 0.004248
     },
     {
+      "category": "Verisium",
+      "name": "Venerable Starlit Ore",
+      "baseType": "Venerable Starlit Ore",
+      "detailsId": "venerable-starlit-ore",
+      "divineValue": 0.004246
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 9)",
       "baseType": "Uncut Skill Gem (Level 9)",
@@ -10177,10 +10171,24 @@
       "divineValue": 0.004226
     },
     {
+      "category": "Forgemarks",
+      "name": "Sanguar Thread",
+      "baseType": "Sanguar Thread",
+      "detailsId": "sanguar-thread",
+      "divineValue": 0.004063
+    },
+    {
       "category": "Expedition",
       "name": "Thaumaturgic Flux (Level 18)",
       "baseType": "Thaumaturgic Flux (Level 18)",
       "detailsId": "thaumaturgic-flux-level-18",
+      "divineValue": 0.004049
+    },
+    {
+      "category": "Idols",
+      "name": "Wolf Idol",
+      "baseType": "Wolf Idol",
+      "detailsId": "wolf-idol",
       "divineValue": 0.004049
     },
     {
@@ -10191,11 +10199,18 @@
       "divineValue": 0.003957
     },
     {
+      "category": "Idols",
+      "name": "Stoat Idol",
+      "baseType": "Stoat Idol",
+      "detailsId": "stoat-idol",
+      "divineValue": 0.003954
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Kurgal's Leash",
       "baseType": "Kurgal's Leash",
       "detailsId": "kurgals-leash",
-      "divineValue": 0.003907
+      "divineValue": 0.003903
     },
     {
       "category": "Essences",
@@ -10233,13 +10248,6 @@
       "divineValue": 0.003566
     },
     {
-      "category": "Idols",
-      "name": "Stoat Idol",
-      "baseType": "Stoat Idol",
-      "detailsId": "stoat-idol",
-      "divineValue": 0.003516
-    },
-    {
       "category": "Runes",
       "name": "Lesser Inspiration Rune",
       "baseType": "Lesser Inspiration Rune",
@@ -10275,86 +10283,6 @@
       "divineValue": 0.00336
     },
     {
-      "category": "UniqueArmours",
-      "name": "Apep's Supremacy",
-      "baseType": "Voodoo Focus",
-      "detailsId": "apeps-supremacy-voodoo-focus",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1101
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Beyond Reach",
-      "baseType": "Visceral Quiver",
-      "detailsId": "beyond-reach-visceral-quiver",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1377
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Deathrattle",
-      "baseType": "Twig Focus",
-      "detailsId": "deathrattle-twig-focus",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3716
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Eyes of the Runefather",
-      "baseType": "Venerable Defender",
-      "detailsId": "eyes-of-the-runefather-venerable-defender",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1689
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Glimpse of Chaos",
-      "baseType": "Tribal Mask",
-      "detailsId": "glimpse-of-chaos-tribal-mask",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2395
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Greed's Embrace",
-      "baseType": "Vaal Cuirass",
-      "detailsId": "greeds-embrace-vaal-cuirass",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1809
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Tetzlapokal's Desire",
-      "baseType": "Votive Raiment",
-      "detailsId": "tetzlapokals-desire-votive-raiment",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1299
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Thaumic Draw",
-      "baseType": "Volant Quiver",
-      "detailsId": "the-thaumic-draw-volant-quiver",
-      "divineValue": 0.00332,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5821
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 4)",
       "baseType": "Uncut Skill Gem (Level 4)",
@@ -10367,16 +10295,6 @@
       "baseType": "Greater Storm Rune",
       "detailsId": "greater-storm-rune",
       "divineValue": 0.003222
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Ako's Answer",
-      "baseType": "Barrier Quarterstaff",
-      "detailsId": "akos-answer-barrier-quarterstaff",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1616
     },
     {
       "category": "UniqueWeapons",
@@ -10410,16 +10328,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Death's Harp",
-      "baseType": "Dualstring Bow",
-      "detailsId": "deaths-harp-dualstring-bow",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1539
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Elysium",
       "baseType": "Sickle Sword",
       "detailsId": "elysium-sickle-sword",
@@ -10427,26 +10335,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Ervig's Cane",
-      "baseType": "Druidic Staff",
-      "detailsId": "ervigs-cane-druidic-staff",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2690
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hiltless",
-      "baseType": "Arced Blade",
-      "detailsId": "hiltless-arced-blade",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9304
     },
     {
       "category": "UniqueWeapons",
@@ -10460,26 +10348,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Matsya",
-      "baseType": "Crescent Quarterstaff",
-      "detailsId": "matsya-crescent-quarterstaff",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1257
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Nebuloch",
-      "baseType": "Execratus Hammer",
-      "detailsId": "nebuloch-execratus-hammer",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1740
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Olrovasara",
       "baseType": "Torment Club",
       "detailsId": "olrovasara-torment-club",
@@ -10487,16 +10355,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4119
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Quecholli",
-      "baseType": "Crumbling Maul",
-      "detailsId": "quecholli-crumbling-maul",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1021
     },
     {
       "category": "UniqueWeapons",
@@ -10530,36 +10388,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Seske's Spoon",
-      "baseType": "Crone Knife",
-      "detailsId": "seskes-spoon-crone-knife",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3076
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Shattered Moon",
-      "baseType": "Frigid Wand",
-      "detailsId": "shattered-moon-frigid-wand",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2071
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Taryn's Shiver",
-      "baseType": "Gelid Staff",
-      "detailsId": "taryns-shiver-gelid-staff",
-      "divineValue": 0.0032,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 953
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Flesh Poppet",
       "baseType": "Vicious Talisman",
       "detailsId": "the-flesh-poppet-vicious-talisman",
@@ -10574,13 +10402,6 @@
       "baseType": "Perfect Essence of Thawing",
       "detailsId": "perfect-essence-of-thawing",
       "divineValue": 0.003199
-    },
-    {
-      "category": "Breach",
-      "name": "Breach Splinter",
-      "baseType": "Breach Splinter",
-      "detailsId": "breach-splinter",
-      "divineValue": 0.003187
     },
     {
       "category": "UniqueAccessories",
@@ -10864,6 +10685,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Apep's Supremacy",
+      "baseType": "Voodoo Focus",
+      "detailsId": "apeps-supremacy-voodoo-focus",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1112
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Apron of Emiran",
       "baseType": "Hermit Garb",
       "detailsId": "apron-of-emiran-hermit-garb",
@@ -10894,6 +10725,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Beyond Reach",
+      "baseType": "Visceral Quiver",
+      "detailsId": "beyond-reach-visceral-quiver",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1406
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Birth of Fury",
       "baseType": "Stone Greaves",
       "detailsId": "birth-of-fury-stone-greaves",
@@ -10921,6 +10762,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1928
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Deathrattle",
+      "baseType": "Twig Focus",
+      "detailsId": "deathrattle-twig-focus",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3939
     },
     {
       "category": "UniqueArmours",
@@ -10974,6 +10825,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Eyes of the Runefather",
+      "baseType": "Venerable Defender",
+      "detailsId": "eyes-of-the-runefather-venerable-defender",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1700
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Foxshade",
       "baseType": "Quilted Vest",
       "detailsId": "foxshade-quilted-vest",
@@ -10991,6 +10852,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1237
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Glimpse of Chaos",
+      "baseType": "Tribal Mask",
+      "detailsId": "glimpse-of-chaos-tribal-mask",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2361
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Greed's Embrace",
+      "baseType": "Vaal Cuirass",
+      "detailsId": "greeds-embrace-vaal-cuirass",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1726
     },
     {
       "category": "UniqueArmours",
@@ -11021,6 +10902,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 896
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Ironride",
+      "baseType": "Visored Helm",
+      "detailsId": "ironride-visored-helm",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 777
     },
     {
       "category": "UniqueArmours",
@@ -11144,6 +11035,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Tetzlapokal's Desire",
+      "baseType": "Votive Raiment",
+      "detailsId": "tetzlapokals-desire-votive-raiment",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1295
+    },
+    {
+      "category": "UniqueArmours",
       "name": "The Black Insignia",
       "baseType": "Corsair Cap",
       "detailsId": "the-black-insignia-corsair-cap",
@@ -11171,6 +11072,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3051
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Thaumic Draw",
+      "baseType": "Volant Quiver",
+      "detailsId": "the-thaumic-draw-volant-quiver",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5861
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Threaded Light",
+      "baseType": "Woven Focus",
+      "detailsId": "threaded-light-woven-focus",
+      "divineValue": 0.00318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4766
     },
     {
       "category": "UniqueArmours",
@@ -11263,14 +11184,101 @@
       "listingCount": 626
     },
     {
+      "category": "Breach",
+      "name": "Breach Splinter",
+      "baseType": "Breach Splinter",
+      "detailsId": "breach-splinter",
+      "divineValue": 0.003172
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Ako's Answer",
+      "baseType": "Barrier Quarterstaff",
+      "detailsId": "akos-answer-barrier-quarterstaff",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1619
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Amor Mandragora",
       "baseType": "Changeling Talisman",
       "detailsId": "amor-mandragora-changeling-talisman",
-      "divineValue": 0.00318,
+      "divineValue": 0.00316,
       "variant": null,
       "corrupted": false,
-      "listingCount": 8085
+      "listingCount": 8029
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Death's Harp",
+      "baseType": "Dualstring Bow",
+      "detailsId": "deaths-harp-dualstring-bow",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1539
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hiltless",
+      "baseType": "Arced Blade",
+      "detailsId": "hiltless-arced-blade",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8994
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Matsya",
+      "baseType": "Crescent Quarterstaff",
+      "detailsId": "matsya-crescent-quarterstaff",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1288
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Nebuloch",
+      "baseType": "Execratus Hammer",
+      "detailsId": "nebuloch-execratus-hammer",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1747
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Quecholli",
+      "baseType": "Crumbling Maul",
+      "detailsId": "quecholli-crumbling-maul",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 990
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Seske's Spoon",
+      "baseType": "Crone Knife",
+      "detailsId": "seskes-spoon-crone-knife",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2950
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Shattered Moon",
+      "baseType": "Frigid Wand",
+      "detailsId": "shattered-moon-frigid-wand",
+      "divineValue": 0.00316,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2094
     },
     {
       "category": "Currency",
@@ -11291,20 +11299,6 @@
       "name": "Thaumaturgic Flux (Level 16)",
       "baseType": "Thaumaturgic Flux (Level 16)",
       "detailsId": "thaumaturgic-flux-level-16",
-      "divineValue": 0.003155
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Helbrym's Hide",
-      "baseType": "Helbrym's Hide",
-      "detailsId": "helbryms-hide",
-      "divineValue": 0.003155
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Kulemak's Dominion",
-      "baseType": "Kulemak's Dominion",
-      "detailsId": "kulemaks-dominion",
       "divineValue": 0.003155
     },
     {
@@ -11350,18 +11344,45 @@
       "divineValue": 0.003155
     },
     {
+      "category": "UniqueArmours",
+      "name": "Painter's Servant",
+      "baseType": "Torn Gloves",
+      "detailsId": "painters-servant-torn-gloves",
+      "divineValue": 0.00315,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7259
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Helbrym's Hide",
+      "baseType": "Helbrym's Hide",
+      "detailsId": "helbryms-hide",
+      "divineValue": 0.003142
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Kulemak's Dominion",
+      "baseType": "Kulemak's Dominion",
+      "detailsId": "kulemaks-dominion",
+      "divineValue": 0.003142
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Ervig's Cane",
+      "baseType": "Druidic Staff",
+      "detailsId": "ervigs-cane-druidic-staff",
+      "divineValue": 0.00314,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2709
+    },
+    {
       "category": "Forgemarks",
       "name": "Crimson Iron",
       "baseType": "Crimson Iron",
       "detailsId": "crimson-iron",
-      "divineValue": 0.003102
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Tawhoa's Tending",
-      "baseType": "Tawhoa's Tending",
-      "detailsId": "tawhoas-tending",
-      "divineValue": 0.003063
+      "divineValue": 0.003064
     },
     {
       "category": "Delirium",
@@ -11385,111 +11406,138 @@
       "divineValue": 0.003012
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Guatelitzi's Ablation",
-      "baseType": "Guatelitzi's Ablation",
-      "detailsId": "guatelitzis-ablation",
-      "divineValue": 0.002989
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Atsak's Sight",
-      "baseType": "Veiled Mask",
-      "detailsId": "atsaks-sight-veiled-mask",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7854
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Black Sun Crest",
-      "baseType": "Wrapped Greathelm",
-      "detailsId": "black-sun-crest-wrapped-greathelm",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Corona of the Red Sun",
-      "baseType": "Warrior Greathelm",
-      "detailsId": "corona-of-the-red-sun-warrior-greathelm",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9900
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Gloomform",
-      "baseType": "Waxed Jacket",
-      "detailsId": "gloomform-waxed-jacket",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ironride",
-      "baseType": "Visored Helm",
-      "detailsId": "ironride-visored-helm",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 753
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Painter's Servant",
-      "baseType": "Torn Gloves",
-      "detailsId": "painters-servant-torn-gloves",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7474
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Devouring Diadem",
-      "baseType": "Wicker Tiara",
-      "detailsId": "the-devouring-diadem-wicker-tiara",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5714
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Threaded Light",
-      "baseType": "Woven Focus",
-      "detailsId": "threaded-light-woven-focus",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4786
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Vow of Naoma",
-      "baseType": "Wayfarer Jacket",
-      "detailsId": "vow-of-naoma-wayfarer-jacket",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5345
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Chainsting",
       "baseType": "Hunting Spear",
       "detailsId": "chainsting-hunting-spear",
-      "divineValue": 0.00298,
+      "divineValue": 0.00301,
       "variant": null,
       "corrupted": false,
-      "listingCount": 4018
+      "listingCount": 4139
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Death's Hand",
+      "baseType": "Clasped Sceptre",
+      "detailsId": "deaths-hand-clasped-sceptre",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7757
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Dusk Vigil",
+      "baseType": "Ashen Staff",
+      "detailsId": "dusk-vigil-ashen-staff",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Edge of Confluence",
+      "baseType": "Arced Blade",
+      "detailsId": "edge-of-confluence-arced-blade",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7324
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hysseg's Claw",
+      "baseType": "Familial Talisman",
+      "detailsId": "hyssegs-claw-familial-talisman",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9363
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Lifesprig",
+      "baseType": "Attuned Wand",
+      "detailsId": "lifesprig-attuned-wand",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Shiversting",
+      "baseType": "Bastard Sword",
+      "detailsId": "shiversting-bastard-sword",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9966
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tangletongue",
+      "baseType": "Forked Spear",
+      "detailsId": "tangletongue-forked-spear",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7745
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Burden of Shadows",
+      "baseType": "Chiming Staff",
+      "detailsId": "the-burden-of-shadows-chiming-staff",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1267
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Sentry",
+      "baseType": "Gothic Quarterstaff",
+      "detailsId": "the-sentry-gothic-quarterstaff",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7509
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Tyranny's Grip",
+      "baseType": "Ironhead Spear",
+      "detailsId": "tyrannys-grip-ironhead-spear",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Widowhail",
+      "baseType": "Crude Bow",
+      "detailsId": "widowhail-crude-bow",
+      "divineValue": 0.00301,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Guatelitzi's Ablation",
+      "baseType": "Guatelitzi's Ablation",
+      "detailsId": "guatelitzis-ablation",
+      "divineValue": 0.002985
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Tawhoa's Tending",
+      "baseType": "Tawhoa's Tending",
+      "detailsId": "tawhoas-tending",
+      "divineValue": 0.002985
     },
     {
       "category": "UniqueWeapons",
@@ -11503,36 +11551,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Cursecarver",
-      "baseType": "Acrid Wand",
-      "detailsId": "cursecarver-acrid-wand",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8578
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Death's Hand",
-      "baseType": "Clasped Sceptre",
-      "detailsId": "deaths-hand-clasped-sceptre",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7724
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Dusk Vigil",
-      "baseType": "Ashen Staff",
-      "detailsId": "dusk-vigil-ashen-staff",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Earthbound",
       "baseType": "Voltaic Staff",
       "detailsId": "earthbound-voltaic-staff",
@@ -11540,26 +11558,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7690
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Edge of Confluence",
-      "baseType": "Arced Blade",
-      "detailsId": "edge-of-confluence-arced-blade",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7394
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Fairgraves' Curse",
-      "baseType": "Artillery Bow",
-      "detailsId": "fairgraves-curse-artillery-bow",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9372
     },
     {
       "category": "UniqueWeapons",
@@ -11583,36 +11581,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Grasp of Undeath",
-      "baseType": "Galvanic Wand",
-      "detailsId": "grasp-of-undeath-galvanic-wand",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7507
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Hysseg's Claw",
-      "baseType": "Familial Talisman",
-      "detailsId": "hyssegs-claw-familial-talisman",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9364
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Lifesprig",
-      "baseType": "Attuned Wand",
-      "detailsId": "lifesprig-attuned-wand",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Sculpted Suffering",
       "baseType": "Warpick",
       "detailsId": "sculpted-suffering-warpick",
@@ -11633,16 +11601,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Shiversting",
-      "baseType": "Bastard Sword",
-      "detailsId": "shiversting-bastard-sword",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Shyaba",
       "baseType": "Temple Maul",
       "detailsId": "shyaba-temple-maul",
@@ -11650,16 +11608,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3629
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Sire of Shards",
-      "baseType": "Chiming Staff",
-      "detailsId": "sire-of-shards-chiming-staff",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6418
     },
     {
       "category": "UniqueWeapons",
@@ -11703,26 +11651,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Tangletongue",
-      "baseType": "Forked Spear",
-      "detailsId": "tangletongue-forked-spear",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7592
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Burden of Shadows",
-      "baseType": "Chiming Staff",
-      "detailsId": "the-burden-of-shadows-chiming-staff",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1298
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "The Dark Defiler",
       "baseType": "Rattling Sceptre",
       "detailsId": "the-dark-defiler-rattling-sceptre",
@@ -11732,51 +11660,18 @@
       "listingCount": 6564
     },
     {
-      "category": "UniqueWeapons",
-      "name": "The Empty Roar",
-      "baseType": "Cultist Greathammer",
-      "detailsId": "the-empty-roar-cultist-greathammer",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4378
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "The Sentry",
-      "baseType": "Gothic Quarterstaff",
-      "detailsId": "the-sentry-gothic-quarterstaff",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7386
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Tyranny's Grip",
-      "baseType": "Ironhead Spear",
-      "detailsId": "tyrannys-grip-ironhead-spear",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Widowhail",
-      "baseType": "Crude Bow",
-      "detailsId": "widowhail-crude-bow",
-      "divineValue": 0.00298,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 16)",
       "baseType": "Uncut Skill Gem (Level 16)",
       "detailsId": "uncut-skill-gem-level-16",
       "divineValue": 0.002948
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Cirel's Cultivation",
+      "baseType": "Cirel's Cultivation",
+      "detailsId": "cirels-cultivation",
+      "divineValue": 0.0029
     },
     {
       "category": "UniqueAccessories",
@@ -11936,28 +11831,11 @@
       "divineValue": 0.002897
     },
     {
-      "category": "UniqueArmours",
-      "name": "Crown of Thorns",
-      "baseType": "Twig Circlet",
-      "detailsId": "crown-of-thorns-twig-circlet",
-      "divineValue": 0.00285,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9898
-    },
-    {
       "category": "Delirium",
       "name": "Ancient Diluted Liquid Greed",
       "baseType": "Ancient Diluted Liquid Greed",
       "detailsId": "ancient-diluted-liquid-greed",
       "divineValue": 0.002849
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Cirel's Cultivation",
-      "baseType": "Cirel's Cultivation",
-      "detailsId": "cirels-cultivation",
-      "divineValue": 0.00284
     },
     {
       "category": "UniqueCharms",
@@ -11970,13 +11848,6 @@
       "listingCount": 7361
     },
     {
-      "category": "LineageSupportGems",
-      "name": "Arjun's Medal",
-      "baseType": "Arjun's Medal",
-      "detailsId": "arjuns-medal",
-      "divineValue": 0.002829
-    },
-    {
       "category": "UniqueArmours",
       "name": "Alkem Eira",
       "baseType": "Blazon Crest Shield",
@@ -11985,6 +11856,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4114
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Atsak's Sight",
+      "baseType": "Veiled Mask",
+      "detailsId": "atsaks-sight-veiled-mask",
+      "divineValue": 0.00281,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7906
     },
     {
       "category": "UniqueArmours",
@@ -12005,6 +11886,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5443
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Black Sun Crest",
+      "baseType": "Wrapped Greathelm",
+      "detailsId": "black-sun-crest-wrapped-greathelm",
+      "divineValue": 0.00281,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -12075,6 +11966,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6100
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Corona of the Red Sun",
+      "baseType": "Warrior Greathelm",
+      "detailsId": "corona-of-the-red-sun-warrior-greathelm",
+      "divineValue": 0.00281,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9901
     },
     {
       "category": "UniqueArmours",
@@ -12188,6 +12089,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Gloomform",
+      "baseType": "Waxed Jacket",
+      "detailsId": "gloomform-waxed-jacket",
+      "divineValue": 0.00281,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Grip of Winter",
       "baseType": "Firm Bracers",
       "detailsId": "grip-of-winter-firm-bracers",
@@ -12275,6 +12186,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Nocturne",
+      "baseType": "Wooden Buckler",
+      "detailsId": "nocturne-wooden-buckler",
+      "divineValue": 0.00281,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4193
     },
     {
       "category": "UniqueArmours",
@@ -12551,28 +12472,21 @@
       "divineValue": 0.002805
     },
     {
+      "category": "UniqueArmours",
+      "name": "The Devouring Diadem",
+      "baseType": "Wicker Tiara",
+      "detailsId": "the-devouring-diadem-wicker-tiara",
+      "divineValue": 0.00279,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5810
+    },
+    {
       "category": "Essences",
       "name": "Lesser Essence of Command",
       "baseType": "Lesser Essence of Command",
       "detailsId": "lesser-essence-of-command",
       "divineValue": 0.002784
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Double Vision",
-      "baseType": "Dyad Crossbow",
-      "detailsId": "double-vision-dyad-crossbow",
-      "divineValue": 0.00277,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9108
-    },
-    {
-      "category": "LineageSupportGems",
-      "name": "Varashta's Blessing",
-      "baseType": "Varashta's Blessing",
-      "detailsId": "varashtas-blessing",
-      "divineValue": 0.002761
     },
     {
       "category": "UncutGems",
@@ -12590,17 +12504,17 @@
     },
     {
       "category": "LineageSupportGems",
-      "name": "Vruun's Aftermath",
-      "baseType": "Vruun's Aftermath",
-      "detailsId": "vruuns-aftermath",
-      "divineValue": 0.002725
+      "name": "Arjun's Medal",
+      "baseType": "Arjun's Medal",
+      "detailsId": "arjuns-medal",
+      "divineValue": 0.002723
     },
     {
-      "category": "Verisium",
-      "name": "Vorana's Crest of the Scythe",
-      "baseType": "Vorana's Crest of the Scythe",
-      "detailsId": "voranas-crest-of-the-scythe",
-      "divineValue": 0.002709
+      "category": "LineageSupportGems",
+      "name": "Varashta's Blessing",
+      "baseType": "Varashta's Blessing",
+      "detailsId": "varashtas-blessing",
+      "divineValue": 0.002723
     },
     {
       "category": "Expedition",
@@ -12608,6 +12522,16 @@
       "baseType": "Thaumaturgic Flux (Level 17)",
       "detailsId": "thaumaturgic-flux-level-17",
       "divineValue": 0.002705
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Vow of Naoma",
+      "baseType": "Wayfarer Jacket",
+      "detailsId": "vow-of-naoma-wayfarer-jacket",
+      "divineValue": 0.0027,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5434
     },
     {
       "category": "Runes",
@@ -12624,14 +12548,11 @@
       "divineValue": 0.00263
     },
     {
-      "category": "UniqueWeapons",
-      "name": "Sanguine Diviner",
-      "baseType": "Bone Wand",
-      "detailsId": "sanguine-diviner-bone-wand",
-      "divineValue": 0.00263,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5845
+      "category": "Verisium",
+      "name": "Vorana's Crest of the Scythe",
+      "baseType": "Vorana's Crest of the Scythe",
+      "detailsId": "voranas-crest-of-the-scythe",
+      "divineValue": 0.002627
     },
     {
       "category": "UniqueArmours",
@@ -12719,7 +12640,7 @@
       "name": "Vruun's Inevitability",
       "baseType": "Vruun's Inevitability",
       "detailsId": "vruuns-inevitability",
-      "divineValue": 0.00251
+      "divineValue": 0.002499
     },
     {
       "category": "Runes",
@@ -12727,6 +12648,23 @@
       "baseType": "Greater Glacial Rune",
       "detailsId": "greater-glacial-rune",
       "divineValue": 0.002489
+    },
+    {
+      "category": "LineageSupportGems",
+      "name": "Vruun's Aftermath",
+      "baseType": "Vruun's Aftermath",
+      "detailsId": "vruuns-aftermath",
+      "divineValue": 0.002487
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Grasp of Undeath",
+      "baseType": "Galvanic Wand",
+      "detailsId": "grasp-of-undeath-galvanic-wand",
+      "divineValue": 0.00247,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7510
     },
     {
       "category": "Runes",
@@ -12813,18 +12751,18 @@
       "divineValue": 0.001902
     },
     {
+      "category": "Ritual",
+      "name": "Omen of the Liege",
+      "baseType": "Omen of the Liege",
+      "detailsId": "omen-of-the-liege",
+      "divineValue": 0.001848
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 15)",
       "baseType": "Uncut Skill Gem (Level 15)",
       "detailsId": "uncut-skill-gem-level-15",
       "divineValue": 0.001805
-    },
-    {
-      "category": "Ritual",
-      "name": "Omen of the Liege",
-      "baseType": "Omen of the Liege",
-      "detailsId": "omen-of-the-liege",
-      "divineValue": 0.001794
     },
     {
       "category": "UniqueArmours",
@@ -12835,6 +12773,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4215
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of Thorns",
+      "baseType": "Twig Circlet",
+      "detailsId": "crown-of-thorns-twig-circlet",
+      "divineValue": 0.00174,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9904
     },
     {
       "category": "UniqueArmours",
@@ -12857,18 +12805,21 @@
       "listingCount": 5570
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Gambling",
-      "baseType": "Omen of Gambling",
-      "detailsId": "omen-of-gambling",
-      "divineValue": 0.001728
-    },
-    {
       "category": "Runes",
       "name": "Stone Rune",
       "baseType": "Stone Rune",
       "detailsId": "stone-rune",
       "divineValue": 0.001721
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sire of Shards",
+      "baseType": "Chiming Staff",
+      "detailsId": "sire-of-shards-chiming-staff",
+      "divineValue": 0.0017,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6412
     },
     {
       "category": "Essences",
@@ -12883,6 +12834,13 @@
       "baseType": "Greater Mind Rune",
       "detailsId": "greater-mind-rune",
       "divineValue": 0.001611
+    },
+    {
+      "category": "Ritual",
+      "name": "Omen of Gambling",
+      "baseType": "Omen of Gambling",
+      "detailsId": "omen-of-gambling",
+      "divineValue": 0.001602
     },
     {
       "category": "Delirium",
@@ -12983,6 +12941,13 @@
       "divineValue": 0.001218
     },
     {
+      "category": "Ritual",
+      "name": "Omen of Refreshment",
+      "baseType": "Omen of Refreshment",
+      "detailsId": "omen-of-refreshment",
+      "divineValue": 0.001213
+    },
+    {
       "category": "Currency",
       "name": "Greater Orb of Augmentation",
       "baseType": "Greater Orb of Augmentation",
@@ -13004,13 +12969,6 @@
       "divineValue": 0.001127
     },
     {
-      "category": "Ritual",
-      "name": "Omen of Refreshment",
-      "baseType": "Omen of Refreshment",
-      "detailsId": "omen-of-refreshment",
-      "divineValue": 0.001122
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 13)",
       "baseType": "Uncut Skill Gem (Level 13)",
@@ -13022,7 +12980,7 @@
       "name": "Omen of the Sovereign",
       "baseType": "Omen of the Sovereign",
       "detailsId": "omen-of-the-sovereign",
-      "divineValue": 0.001033
+      "divineValue": 0.001006
     },
     {
       "category": "UniqueWeapons",
@@ -13066,16 +13024,6 @@
     },
     {
       "category": "UniqueWeapons",
-      "name": "Hoghunt",
-      "baseType": "Felled Greatclub",
-      "detailsId": "hoghunt-felled-greatclub",
-      "divineValue": 0.00088,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7941
-    },
-    {
-      "category": "UniqueWeapons",
       "name": "Mist Whisper",
       "baseType": "Makeshift Crossbow",
       "detailsId": "mist-whisper-makeshift-crossbow",
@@ -13113,16 +13061,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8794
-    },
-    {
-      "category": "UniqueWeapons",
-      "name": "Trephina",
-      "baseType": "Forge Maul",
-      "detailsId": "trephina-forge-maul",
-      "divineValue": 0.00088,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4311
     },
     {
       "category": "UniqueArmours",
@@ -13292,14 +13230,74 @@
       "divineValue": 0.0008506
     },
     {
-      "category": "UniqueArmours",
-      "name": "Nocturne",
-      "baseType": "Wooden Buckler",
-      "detailsId": "nocturne-wooden-buckler",
-      "divineValue": 0.00084,
+      "category": "UniqueWeapons",
+      "name": "Cursecarver",
+      "baseType": "Acrid Wand",
+      "detailsId": "cursecarver-acrid-wand",
+      "divineValue": 0.00085,
       "variant": null,
       "corrupted": false,
-      "listingCount": 4196
+      "listingCount": 8679
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Double Vision",
+      "baseType": "Dyad Crossbow",
+      "detailsId": "double-vision-dyad-crossbow",
+      "divineValue": 0.00085,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9197
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Fairgraves' Curse",
+      "baseType": "Artillery Bow",
+      "detailsId": "fairgraves-curse-artillery-bow",
+      "divineValue": 0.00085,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9356
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Hoghunt",
+      "baseType": "Felled Greatclub",
+      "detailsId": "hoghunt-felled-greatclub",
+      "divineValue": 0.00085,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8016
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Sanguine Diviner",
+      "baseType": "Bone Wand",
+      "detailsId": "sanguine-diviner-bone-wand",
+      "divineValue": 0.00085,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5891
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "The Empty Roar",
+      "baseType": "Cultist Greathammer",
+      "detailsId": "the-empty-roar-cultist-greathammer",
+      "divineValue": 0.00085,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4448
+    },
+    {
+      "category": "UniqueWeapons",
+      "name": "Trephina",
+      "baseType": "Forge Maul",
+      "detailsId": "trephina-forge-maul",
+      "divineValue": 0.00085,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4381
     },
     {
       "category": "Currency",
@@ -13355,7 +13353,7 @@
       "name": "Medved's Crest of the Circle",
       "baseType": "Medved's Crest of the Circle",
       "detailsId": "medveds-crest-of-the-circle",
-      "divineValue": 0.0005312
+      "divineValue": 0.000515
     },
     {
       "category": "Essences",
@@ -13376,7 +13374,7 @@
       "name": "Verisium",
       "baseType": "Verisium",
       "detailsId": "verisium",
-      "divineValue": 6.934e-05
+      "divineValue": 6.569e-05
     },
     {
       "category": "Currency",
@@ -13387,8 +13385,8 @@
     }
   ],
   "etags": {
-    "UniqueWeapons": "W/8d44f20fe0d289ceb1635a6329ac0b89",
-    "UniqueArmours": "W/d5155a40ede9e0af49a23bbd88a90a04",
+    "UniqueWeapons": "W/3a5fe5d623a50786b7e9e072708d2957",
+    "UniqueArmours": "W/a360e8b9b1a8433c2ece99952b95e8e7",
     "UniqueAccessories": "W/c4cc904038bb5dd2dd2b907afe58cee2",
     "UniqueFlasks": "W/2b9d24dcd29d214008ac4fe733e4baef",
     "UniqueCharms": "W/f80a20755306ac733a75bdbfe439a750",
@@ -13400,16 +13398,16 @@
     "Fragments": "W/a06c50d1e2abeb03d4890a80e5522dcd",
     "Abyss": "W/749ece9693af8a0ed82590686236c71c",
     "UncutGems": "W/787f2c956159460b2234d53900e1b0dd",
-    "LineageSupportGems": "W/eb4b67f29971af04130625cefe0969d2",
+    "LineageSupportGems": "W/e6193dabc6ee3da0efa820c312e1ad0f",
     "Essences": "W/48f8e13249f7f2516080746060369a05",
     "SoulCores": "W/c83e529dba733b461489079af6944960",
-    "Idols": "W/49007fd59495b0585d13d4af7c4d18e7",
+    "Idols": "W/9084254b2ba3759acf073d4dfd5d539d",
     "Runes": "W/69dc52675a2e270bd4bfeddb2d7b2075",
-    "Ritual": "W/ab4da6c367377635f24ba4f0b8424912",
+    "Ritual": "W/5640e8092044a01678357a8e1d0ace58",
     "Expedition": "W/d274d38d7c35b6b7295d712e03e901cd",
     "Delirium": "W/4d1ec8c59962bef720c86277c912e6a0",
-    "Breach": "W/60467ce7e4b19cb660fd879f4f02e17f",
-    "Verisium": "W/cfe0c2d2b41b60e45f9e80bc634c88a2",
-    "Forgemarks": "W/c2b1754cb0ccd4e1089ec8a0a905e29b"
+    "Breach": "W/95971d5f5f675c62a964e5a92534b419",
+    "Verisium": "W/bd634846bcecc4b0b2bbabe6702485c9",
+    "Forgemarks": "W/0cea7022c045e221013b2e02d758c05b"
   }
 }
