@@ -26,7 +26,7 @@ public static class SampleViewModels
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
             "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
-            "FactionWarView" => new FactionWarSampleViewModel(),
+            "FactionWarView" => new FactionWarSampleViewModel(sample),
             "ManaBulbView" => new ManaBulbSampleViewModel(),
             "BuildDetailsView" => new BuildDetailsSampleViewModel
             {
@@ -430,7 +430,33 @@ public sealed class ManaBulbSampleViewModel : PropertyChangedBase
 
 public sealed class FactionWarSampleViewModel : PropertyChangedBase
 {
-    public FactionWarStandings Standings { get; } = new(31, 45, 23);
+    public FactionWarSampleViewModel(string sample)
+    {
+        if (sample == "no-weapon")
+        {
+            return;
+        }
+
+        Standings = Standings with
+        {
+            WeaponCastleFaction = sample switch
+            {
+                "ezomyte" => "Ezomyte",
+                "maraketh" => "Maraketh",
+                _ => "Karui",
+            },
+        };
+        WeaponCountdown = sample == "weapon-live" ? "37:52" : "23h 37m";
+        WeaponHolderName = "Becoul";
+    }
+
+    public FactionWarStandings Standings { get; } = new(34, 35, 31);
+
+    public string WeaponCountdown { get; set; }
+
+    public string WeaponHolderName { get; set; }
+
+    public bool HasWeaponCountdown => WeaponCountdown != null;
 
     public System.Windows.GridLength EzomyteWidth => new(Standings.Ezomyte, System.Windows.GridUnitType.Star);
     public System.Windows.GridLength MarakethWidth => new(Standings.Maraketh, System.Windows.GridUnitType.Star);

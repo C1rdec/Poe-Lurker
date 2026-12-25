@@ -8,6 +8,7 @@ namespace PoeLurker.Core.Services;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -111,7 +112,7 @@ public class GithubService : HttpServiceBase
 
     private sealed record DivineRatesSnapshot(string CurrencyTypeName, double? ChaosEquivalent, SparkLine ReceiveSparkLine);
 
-    /// <summary>Gets the castle ownership counts from the published PoE 2 faction war snapshot.</summary>
+    /// <summary>Gets castle ownership counts and weapon readiness from the published PoE 2 faction war snapshot.</summary>
     public async Task<FactionWarStandings> GetPoe2FactionWarStandingsAsync(CancellationToken token = default)
     {
         var json = await GetText(FactionWarUrl, token).ConfigureAwait(false);
@@ -121,17 +122,32 @@ public class GithubService : HttpServiceBase
             return null;
         }
 
+        var weaponCastle = castles.FirstOrDefault(castle =>
+            castle?.Flags is { WeaponPreparing: true } or { WeaponPrepared: true });
         var standings = new FactionWarStandings(
             castles.Count(castle => castle?.Faction == "Ezomyte"),
             castles.Count(castle => castle?.Faction == "Maraketh"),
-            castles.Count(castle => castle?.Faction == "Karui"));
+            castles.Count(castle => castle?.Faction == "Karui"))
+        {
+            WeaponCastleFaction = weaponCastle?.Faction,
+            WeaponCastleAccount = weaponCastle?.Account,
+            WeaponReadyAt = weaponCastle?.Flags.WeaponPreparing == true
+                && DateTimeOffset.TryParse(weaponCastle.WeaponReadyAt, CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal, out var readyAt) ? readyAt : null,
+        };
 
         return standings.Total == castles.Length ? standings : null;
     }
 
     private sealed record FactionWarSnapshot(FactionWarCastle[] Data);
 
-    private sealed record FactionWarCastle(string Faction);
+    private sealed record FactionWarCastle(
+        string Faction,
+        string Account,
+        FactionWarCastleFlags Flags,
+        [property: JsonPropertyName("weapon_ready_at")] string WeaponReadyAt);
+
+    private sealed record FactionWarCastleFlags(bool WeaponPreparing, bool WeaponPrepared);
 
     public IEnumerable<WikiItem> Search(string value)
         => string.IsNullOrEmpty(value)

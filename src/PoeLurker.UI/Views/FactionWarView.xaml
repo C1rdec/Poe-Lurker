@@ -11,7 +11,35 @@
     <Window.Resources>
         <SolidColorBrush x:Key="EzomyteBrush" Color="#B63046" />
         <SolidColorBrush x:Key="MarakethBrush" Color="#CB922A" />
-        <SolidColorBrush x:Key="KaruiBrush" Color="#309B87" />
+        <SolidColorBrush x:Key="KaruiBrush" Color="#72E38A" />
+        <SolidColorBrush x:Key="EzomyteHighlight" Color="#F4A8B4" />
+        <SolidColorBrush x:Key="MarakethHighlight" Color="#F4D494" />
+        <SolidColorBrush x:Key="KaruiHighlight" Color="#D8FFE0" />
+        <Style x:Key="FactionCard" TargetType="StackPanel">
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Ezomyte" />
+                        <Condition Binding="{Binding Standings.WeaponCastleFaction}" Value="Ezomyte" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="TextElement.Foreground" Value="{StaticResource EzomyteHighlight}" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Maraketh" />
+                        <Condition Binding="{Binding Standings.WeaponCastleFaction}" Value="Maraketh" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="TextElement.Foreground" Value="{StaticResource MarakethHighlight}" />
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Karui" />
+                        <Condition Binding="{Binding Standings.WeaponCastleFaction}" Value="Karui" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="TextElement.Foreground" Value="{StaticResource KaruiHighlight}" />
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
         <Geometry x:Key="CastleIcon">M 0,0 L 4,0 4,4 8,4 8,0 12,0 12,4 16,4 16,0 20,0 20,8 17,10 17,19 12,19 12,15 A 2,2 0 0 0 8,15 L 8,19 3,19 3,10 0,8 Z</Geometry>
         <Style x:Key="Castle" TargetType="Path">
             <Setter Property="Data" Value="{StaticResource CastleIcon}" />
@@ -28,6 +56,7 @@
         <Style x:Key="FactionName" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13" />
             <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,4" />
         </Style>
     </Window.Resources>
     <Grid>
@@ -48,7 +77,41 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <StackPanel>
+                    <Border x:Name="WeaponCastleHighlight" CornerRadius="2" BorderThickness="1" IsHitTestVisible="False">
+                        <Border.ToolTip>
+                            <ToolTip Content="{Binding PlacementTarget.DataContext.WeaponHolderName, RelativeSource={RelativeSource Self}}"
+                                     ContentStringFormat="Held by {0}" Placement="Top"
+                                     StaysOpen="True" IsHitTestVisible="False" />
+                        </Border.ToolTip>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Standings.WeaponCastleFaction}" Value="Ezomyte">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Setter Property="Margin" Value="0,0,2,0" />
+                                        <Setter Property="BorderBrush" Value="#96B63046" />
+                                        <Setter Property="Background" Value="#30B63046" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Standings.WeaponCastleFaction}" Value="Maraketh">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Setter Property="Grid.Column" Value="1" />
+                                        <Setter Property="Margin" Value="2,0" />
+                                        <Setter Property="BorderBrush" Value="#96CB922A" />
+                                        <Setter Property="Background" Value="#30CB922A" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Standings.WeaponCastleFaction}" Value="Karui">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Setter Property="Grid.Column" Value="2" />
+                                        <Setter Property="Margin" Value="2,0,0,0" />
+                                        <Setter Property="BorderBrush" Value="#CC72E38A" />
+                                        <Setter Property="Background" Value="#80243524" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <StackPanel Tag="Ezomyte" Style="{StaticResource FactionCard}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <Path Style="{StaticResource Castle}" Fill="{StaticResource EzomyteBrush}" />
                             <TextBlock Style="{StaticResource CastleCount}" Text="{Binding Standings.Ezomyte}" />
@@ -56,7 +119,7 @@
                         <TextBlock Style="{StaticResource FactionName}" Text="Ezomyte" />
                     </StackPanel>
                     <Border Grid.Column="1" BorderBrush="#747B7976" BorderThickness="1,0">
-                        <StackPanel>
+                        <StackPanel Tag="Maraketh" Style="{StaticResource FactionCard}">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <Path Style="{StaticResource Castle}" Fill="{StaticResource MarakethBrush}" />
                                 <TextBlock Style="{StaticResource CastleCount}" Text="{Binding Standings.Maraketh}" />
@@ -64,7 +127,7 @@
                             <TextBlock Style="{StaticResource FactionName}" Text="Maraketh" />
                         </StackPanel>
                     </Border>
-                    <StackPanel Grid.Column="2">
+                    <StackPanel Grid.Column="2" Tag="Karui" Style="{StaticResource FactionCard}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <Path Style="{StaticResource Castle}" Fill="{StaticResource KaruiBrush}" />
                             <TextBlock Style="{StaticResource CastleCount}" Text="{Binding Standings.Karui}" />
@@ -84,6 +147,34 @@
                         <Rectangle Grid.Column="2" Fill="{StaticResource KaruiBrush}" />
                     </Grid>
                 </Border>
+                <Grid Margin="0,7,0,0"
+                      Visibility="{Binding HasWeaponCountdown, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Weapon" FontSize="18"
+                               VerticalAlignment="Center" Foreground="#E4D5BC" />
+                    <TextBlock x:Name="WeaponCountdown" Grid.Column="1" FontFamily="Consolas"
+                               FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#EDBD79" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Standings.WeaponCastleFaction}" Value="Ezomyte">
+                                        <Setter Property="Foreground" Value="{StaticResource EzomyteHighlight}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Standings.WeaponCastleFaction}" Value="Maraketh">
+                                        <Setter Property="Foreground" Value="{StaticResource MarakethHighlight}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Standings.WeaponCastleFaction}" Value="Karui">
+                                        <Setter Property="Foreground" Value="{StaticResource KaruiHighlight}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
             </StackPanel>
         </Viewbox>
     </Grid>

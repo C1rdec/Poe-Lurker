@@ -124,6 +124,32 @@ public class ServiceTests
     }
 
     [Theory]
+    [InlineData(true, false, "2026-12-26T19:00:00Z", true)]
+    [InlineData(false, true, "2026-12-26T19:00:00Z", false)]
+    [InlineData(false, false, "2026-12-26T19:00:00Z", false)]
+    [InlineData(true, false, "invalid", false)]
+    public async Task Poe2FactionWarReadsWeaponCastleAndCountsDownOnlyDuringPreparation(
+        bool preparing, bool prepared, string readyAt, bool showCountdown)
+    {
+        var json = $$"""
+            {"data":[{"index":95,"faction":"Karui","account":"Becoul#8922",
+                      "flags":{"WeaponPreparing":{{preparing.ToString().ToLowerInvariant()}},"WeaponPrepared":{{prepared.ToString().ToLowerInvariant()}}},
+                      "weapon_ready_at":"{{readyAt}}"},
+                     {"index":96,"faction":"Maraketh","account":"OtherPlayer#1234"}]}
+            """;
+        using var client = new HttpClient(new StubHandler(_ => new(HttpStatusCode.OK) { Content = new StringContent(json) }));
+
+        var standings = await new GithubService(client).GetPoe2FactionWarStandingsAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(new FactionWarStandings(0, 1, 1)
+        {
+            WeaponCastleFaction = preparing || prepared ? "Karui" : null,
+            WeaponCastleAccount = preparing || prepared ? "Becoul#8922" : null,
+            WeaponReadyAt = showCountdown ? new DateTimeOffset(2026, 12, 26, 19, 0, 0, TimeSpan.Zero) : null,
+        }, standings);
+    }
+
+    [Theory]
     [InlineData("{\"data\":[]}")]
     [InlineData("{\"data\":[{\"index\":0}]}")]
     public async Task Poe2FactionWarIgnoresUnavailableSnapshots(string json)

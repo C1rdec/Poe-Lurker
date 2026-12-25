@@ -1,7 +1,8 @@
 namespace PoeLurker.UI.ViewModels;
 
-using System.Windows;
 using System.ComponentModel;
+using System.Windows;
+using System.Windows.Threading;
 using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
@@ -12,9 +13,12 @@ using ProcessLurker;
 
 public sealed class FactionWarViewModel : BulbViewModelBase
 {
+    private static readonly TimeSpan LiveCountdownThreshold = TimeSpan.FromHours(1);
+    private readonly DispatcherTimer _weaponTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private GameSession _session;
     private ManaBulbViewModel _manaBulb;
     private LeagueViewModel _leagueView;
+    private string _weaponCountdown;
 
     public FactionWarViewModel(
         DockingHelper dockingHelper,
@@ -23,9 +27,16 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         ClientLurker clientLurker)
         : base(dockingHelper, processLurker, settingsService, clientLurker)
     {
+        _weaponTimer.Tick += (_, _) => UpdateWeaponCountdown();
     }
 
     public FactionWarStandings Standings => _session?.FactionWarStandings;
+
+    public string WeaponCountdown => _weaponCountdown;
+
+    public bool HasWeaponCountdown => WeaponCountdown != null;
+
+    public string WeaponHolderName => Standings?.WeaponCastleAccount?.Split('#', 2)[0];
 
     public GridLength EzomyteWidth => new(Standings?.Ezomyte ?? 0, GridUnitType.Star);
     public GridLength MarakethWidth => new(Standings?.Maraketh ?? 0, GridUnitType.Star);
@@ -47,7 +58,9 @@ public sealed class FactionWarViewModel : BulbViewModelBase
     protected override void OnViewLoaded(object view)
     {
         base.OnViewLoaded(view);
+        View.IsVisibleChanged += View_IsVisibleChanged;
         UpdateVisibility();
+        UpdateWeaponCountdown();
     }
 
     protected override void ShowView()
@@ -66,6 +79,15 @@ public sealed class FactionWarViewModel : BulbViewModelBase
 
     protected override Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        if (close)
+        {
+            _weaponTimer.Stop();
+            if (View != null)
+            {
+                View.IsVisibleChanged -= View_IsVisibleChanged;
+            }
+        }
+
         if (close && _session != null)
         {
             _session.HideoutOrTownChanged -= Session_HideoutOrTownChanged;
@@ -131,10 +153,42 @@ public sealed class FactionWarViewModel : BulbViewModelBase
     private void Session_FactionWarStandingsChanged(object sender, EventArgs e)
     {
         NotifyOfPropertyChange(nameof(Standings));
+        NotifyOfPropertyChange(nameof(WeaponHolderName));
         NotifyOfPropertyChange(nameof(EzomyteWidth));
         NotifyOfPropertyChange(nameof(MarakethWidth));
         NotifyOfPropertyChange(nameof(KaruiWidth));
         UpdateVisibility();
+        UpdateWeaponCountdown();
+    }
+
+    private void View_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e) => UpdateWeaponCountdown();
+
+    private void UpdateWeaponCountdown()
+    {
+        var remaining = Standings?.WeaponReadyAt - DateTimeOffset.UtcNow;
+        if (View?.IsVisible == true && remaining is { Ticks: > 0 } time)
+        {
+            var seconds = (long)Math.Ceiling(time.TotalSeconds);
+            var minutes = (long)time.TotalMinutes;
+            var display = time > LiveCountdownThreshold
+                ? $"{minutes / 60}h {minutes % 60:00}m"
+                : $"{seconds / 60:00}:{seconds % 60:00}";
+            SetWeaponCountdown(display);
+            _weaponTimer.Start();
+        }
+        else
+        {
+            _weaponTimer.Stop();
+            SetWeaponCountdown(null);
+        }
+    }
+
+    private void SetWeaponCountdown(string value)
+    {
+        if (Set(ref _weaponCountdown, value, nameof(WeaponCountdown)))
+        {
+            NotifyOfPropertyChange(nameof(HasWeaponCountdown));
+        }
     }
 
     private void UpdateVisibility()
