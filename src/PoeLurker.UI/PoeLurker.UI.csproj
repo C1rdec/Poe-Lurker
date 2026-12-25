@@ -18,7 +18,7 @@
     <None Remove="Assets\UpdateAnimation.json" />
     <None Remove="Assets\UpdateSuccessAnimation.json" />
     <None Remove="Assets\UpdateWorkingAnimation.json" />
-    <None Remove="Assets\**\*.png;Assets\**\*.ico;Assets\**\*.ttf" />
+    <None Remove="Assets\**\*.png;Assets\**\*.ico;Assets\**\*.ttf;Assets\MapGrabbing.cur" />
     <None Remove="Svg.tt" />
     <None Remove="SVG\Android.svg" />
     <None Remove="SVG\Apple.svg" />
@@ -107,6 +107,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\**\*.png;Assets\**\*.ico;Assets\**\*.ttf" Exclude="Assets\LurkerIcon.png" />
+    <Resource Include="Assets\MapGrabbing.cur" />
     <Resource Include="..\..\LurkerIcon.png" Link="Assets\LurkerIcon.png" />
     <Resource Include="..\..\TrayIcon.ico" Link="TrayIcon.ico" />
   </ItemGroup>

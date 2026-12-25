@@ -8,25 +8,30 @@ using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
+using PoeLurker.UI.Views;
 using ProcessLurker;
 
 public sealed class FactionWarViewModel : BulbViewModelBase
 {
-    private static readonly TimeSpan LiveCountdownThreshold = TimeSpan.FromHours(1);
+    private readonly IWindowManager _windowManager;
     private readonly DispatcherTimer _weaponTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private GameSession _session;
     private ManaBulbViewModel _manaBulb;
     private LeagueViewModel _leagueView;
+    private volatile FactionWarMapViewModel _map;
     private string _weaponCountdown;
 
     public FactionWarViewModel(
         DockingHelper dockingHelper,
         ProcessService processLurker,
         SettingsService settingsService,
-        ClientLurker clientLurker)
+        ClientLurker clientLurker,
+        IWindowManager windowManager)
         : base(dockingHelper, processLurker, settingsService, clientLurker)
     {
+        _windowManager = windowManager;
         _weaponTimer.Tick += (_, _) => UpdateWeaponCountdown();
     }
 
@@ -42,6 +47,84 @@ public sealed class FactionWarViewModel : BulbViewModelBase
     public GridLength MarakethWidth => new(Standings?.Maraketh ?? 0, GridUnitType.Star);
     public GridLength KaruiWidth => new(Standings?.Karui ?? 0, GridUnitType.Star);
 
+    public async Task OpenFactionWarMap()
+    {
+        if (_map != null)
+        {
+            FocusOpenMap();
+            return;
+        }
+
+        if (Standings == null)
+        {
+            return;
+        }
+
+        var map = new FactionWarMapViewModel(Standings);
+        _map = map;
+        map.Deactivated += (_, args) =>
+        {
+            if (args.WasClosed && ReferenceEquals(_map, map))
+            {
+                _map = null;
+                _manaBulb?.SetFactionWarMapFocus(null);
+            }
+            return Task.CompletedTask;
+        };
+        var settings = new Dictionary<string, object>
+        {
+            [nameof(FactionWarMapView.GameWindowHandle)] = DockingHelper.GameWindowHandle,
+        };
+        if (DockingHelper.TryGetWindowBounds(out var bounds))
+        {
+            settings[nameof(Window.WindowStartupLocation)] = WindowStartupLocation.Manual;
+            settings[nameof(FactionWarMapView.GameBounds)] = bounds;
+        }
+        try
+        {
+            await _windowManager.ShowWindowAsync(map, settings: settings);
+            if (ReferenceEquals(_map, map))
+            {
+                _manaBulb?.SetFactionWarMapFocus(FocusOpenMap);
+                FocusOpenMap();
+            }
+        }
+        catch
+        {
+            if (ReferenceEquals(_map, map))
+            {
+                _map = null;
+                _manaBulb?.SetFactionWarMapFocus(null);
+            }
+            throw;
+        }
+    }
+
+    private void FocusOpenMap()
+    {
+        if (_map?.GetView() is FactionWarMapView view)
+        {
+            view.FocusMap();
+        }
+    }
+
+    private void GameMouseButtonDown(object sender, IntPtr window)
+    {
+        var map = _map;
+        if (map == null || !DockingHelper.IsGameWindow(window))
+        {
+            return;
+        }
+
+        Execute.BeginOnUIThread(() =>
+        {
+            if (ReferenceEquals(_map, map) && map.GetView() is Window { IsVisible: true } view)
+            {
+                view.Close();
+            }
+        });
+    }
+
     private bool CanShow => SettingsService.FactionWarEnabled && _session?.IsInHideoutOrTown == true && Standings != null
         && (_manaBulb?.ActionView == null || _manaBulb.ActionView is LeagueViewModel { Animate: false });
 
@@ -51,6 +134,7 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         _manaBulb = manaBulb;
         session.HideoutOrTownChanged += Session_HideoutOrTownChanged;
         session.FactionWarStandingsChanged += Session_FactionWarStandingsChanged;
+        session.Mouse.MouseButtonDown += GameMouseButtonDown;
         manaBulb.PropertyChanged += ManaBulb_PropertyChanged;
         ObserveLeagueView();
     }
@@ -77,7 +161,7 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         Execute.BeginOnUIThread(UpdateVisibility);
     }
 
-    protected override Task OnDeactivateAsync(bool close, CancellationToken token)
+    protected override async Task OnDeactivateAsync(bool close, CancellationToken token)
     {
         if (close)
         {
@@ -85,6 +169,15 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             if (View != null)
             {
                 View.IsVisibleChanged -= View_IsVisibleChanged;
+            }
+            if (_session?.Mouse != null)
+            {
+                _session.Mouse.MouseButtonDown -= GameMouseButtonDown;
+            }
+            _manaBulb?.SetFactionWarMapFocus(null);
+            if (_map != null)
+            {
+                await _map.TryCloseAsync();
             }
         }
 
@@ -98,7 +191,7 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             ObserveLeagueView();
         }
 
-        return base.OnDeactivateAsync(close, token);
+        await base.OnDeactivateAsync(close, token);
     }
 
     protected override void SetWindowPosition(PoeWindowInformation windowInformation)
@@ -152,6 +245,7 @@ public sealed class FactionWarViewModel : BulbViewModelBase
 
     private void Session_FactionWarStandingsChanged(object sender, EventArgs e)
     {
+        _map?.UpdateStandings(Standings);
         NotifyOfPropertyChange(nameof(Standings));
         NotifyOfPropertyChange(nameof(WeaponHolderName));
         NotifyOfPropertyChange(nameof(EzomyteWidth));
@@ -165,22 +259,16 @@ public sealed class FactionWarViewModel : BulbViewModelBase
 
     private void UpdateWeaponCountdown()
     {
-        var remaining = Standings?.WeaponReadyAt - DateTimeOffset.UtcNow;
-        if (View?.IsVisible == true && remaining is { Ticks: > 0 } time)
+        var display = View?.IsVisible == true ? FactionWarCountdown.Format(Standings?.WeaponReadyAt, DateTimeOffset.UtcNow) : null;
+        if (display != null)
         {
-            var seconds = (long)Math.Ceiling(time.TotalSeconds);
-            var minutes = (long)time.TotalMinutes;
-            var display = time > LiveCountdownThreshold
-                ? $"{minutes / 60}h {minutes % 60:00}m"
-                : $"{seconds / 60:00}:{seconds % 60:00}";
-            SetWeaponCountdown(display);
             _weaponTimer.Start();
         }
         else
         {
             _weaponTimer.Stop();
-            SetWeaponCountdown(null);
         }
+        SetWeaponCountdown(display);
     }
 
     private void SetWeaponCountdown(string value)

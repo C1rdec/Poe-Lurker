@@ -120,7 +120,10 @@ public class ServiceTests
             };
         }));
         var service = new GithubService(client);
-        Assert.Equal(new FactionWarStandings(1, 2, 1), await service.GetPoe2FactionWarStandingsAsync(TestContext.Current.CancellationToken));
+        Assert.Equal(new FactionWarStandings(1, 2, 1)
+        {
+            UpdatedAt = new DateTimeOffset(2026, 12, 23, 5, 56, 15, TimeSpan.Zero),
+        }, await service.GetPoe2FactionWarStandingsAsync(TestContext.Current.CancellationToken));
     }
 
     [Theory]
@@ -132,10 +135,10 @@ public class ServiceTests
         bool preparing, bool prepared, string readyAt, bool showCountdown)
     {
         var json = $$"""
-            {"data":[{"index":95,"faction":"Karui","account":"Becoul#8922",
+            {"data":[{"index":95,"block_x":-9,"block_y":3,"adjacent_castle_indices":[96],"faction":"Karui","account":"Becoul#8922",
                       "flags":{"WeaponPreparing":{{preparing.ToString().ToLowerInvariant()}},"WeaponPrepared":{{prepared.ToString().ToLowerInvariant()}}},
                       "weapon_ready_at":"{{readyAt}}"},
-                     {"index":96,"faction":"Maraketh","account":"OtherPlayer#1234"}]}
+                     {"index":96,"block_x":-8,"block_y":5,"faction":"Maraketh","account":"OtherPlayer#1234"}]}
             """;
         using var client = new HttpClient(new StubHandler(_ => new(HttpStatusCode.OK) { Content = new StringContent(json) }));
 
@@ -146,7 +149,17 @@ public class ServiceTests
             WeaponCastleFaction = preparing || prepared ? "Karui" : null,
             WeaponCastleAccount = preparing || prepared ? "Becoul#8922" : null,
             WeaponReadyAt = showCountdown ? new DateTimeOffset(2026, 12, 26, 19, 0, 0, TimeSpan.Zero) : null,
+            Castles = standings.Castles,
         }, standings);
+        Assert.Collection(standings.Castles, castle =>
+        {
+            Assert.Equal((95, -9, 3, preparing || prepared), (castle.Index, castle.X, castle.Y, castle.HasWeapon));
+            Assert.Equal([96], castle.AdjacentCastleIndices);
+        }, castle =>
+        {
+            Assert.Equal((96, -8, 5, false), (castle.Index, castle.X, castle.Y, castle.HasWeapon));
+            Assert.Empty(castle.AdjacentCastleIndices);
+        });
     }
 
     [Theory]

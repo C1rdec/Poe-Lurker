@@ -24,6 +24,7 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
 
     private readonly IEventAggregator _eventAggregator;
     private bool _updateRequired;
+    private System.Action _focusFactionWarMap;
 
     #endregion
 
@@ -56,6 +57,8 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
 
     #region Properties
 
+    public override bool HasAction => _focusFactionWarMap != null || base.HasAction;
+
     /// <summary>
     /// Gets the default action.
     /// </summary>
@@ -75,6 +78,23 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     #endregion
 
     #region Methods
+
+    internal void SetFactionWarMapFocus(System.Action focus)
+    {
+        _focusFactionWarMap = focus;
+        NotifyOfPropertyChange(nameof(HasAction));
+    }
+
+    public override Task OnClick()
+    {
+        if (_focusFactionWarMap == null)
+        {
+            return base.OnClick();
+        }
+
+        _focusFactionWarMap();
+        return Task.CompletedTask;
+    }
 
     /// <summary>
     /// Handles the message.

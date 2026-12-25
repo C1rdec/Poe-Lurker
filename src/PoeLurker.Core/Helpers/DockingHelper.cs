@@ -106,6 +106,8 @@ public class DockingHelper : IDisposable
     /// </summary>
     public bool IsWindowInForeground => _windowHandle == Native.GetForegroundWindow();
 
+    public IntPtr GameWindowHandle => _windowHandle;
+
     /// <summary>
     /// Gets the window information.
     /// </summary>
@@ -114,6 +116,15 @@ public class DockingHelper : IDisposable
     #endregion
 
     #region Methods
+
+    public bool TryGetWindowBounds(out Rect bounds)
+    {
+        bounds = default;
+        return GetWindowRect(_windowHandle, ref bounds) && bounds.Right > bounds.Left && bounds.Bottom > bounds.Top;
+    }
+
+    public bool IsGameWindow(IntPtr handle) =>
+        GetWindowThreadProcessId(handle, out var processId) != 0 && processId == _process.Id;
 
     /// <summary>
     /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.

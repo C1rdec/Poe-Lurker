@@ -122,8 +122,9 @@ public class GithubService : HttpServiceBase
             return null;
         }
 
-        var weaponCastle = castles.FirstOrDefault(castle =>
-            castle?.Flags is { WeaponPreparing: true } or { WeaponPrepared: true });
+        var weaponCastle = castles.FirstOrDefault(castle => castle?.Flags is { WeaponPreparing: true, Destroyed: false })
+            ?? castles.FirstOrDefault(castle =>
+                castle?.Flags is { WeaponPrepared: true, Destroyed: false } or { HasWeapon: true, Destroyed: false });
         var standings = new FactionWarStandings(
             castles.Count(castle => castle?.Faction == "Ezomyte"),
             castles.Count(castle => castle?.Faction == "Maraketh"),
@@ -132,22 +133,38 @@ public class GithubService : HttpServiceBase
             WeaponCastleFaction = weaponCastle?.Faction,
             WeaponCastleAccount = weaponCastle?.Account,
             WeaponReadyAt = weaponCastle?.Flags.WeaponPreparing == true
-                && DateTimeOffset.TryParse(weaponCastle.WeaponReadyAt, CultureInfo.InvariantCulture,
-                DateTimeStyles.AssumeUniversal, out var readyAt) ? readyAt : null,
+                ? ParseCastleTime(weaponCastle.WeaponReadyAt) : null,
+            UpdatedAt = ParseCastleTime(snapshot.Meta?.LastUpdate),
+            Castles = castles
+                .OfType<FactionWarCastleData>()
+                .Where(castle => castle.Index.HasValue && castle.X.HasValue && castle.Y.HasValue)
+                .Select(castle => new FactionWarCastle(castle.Index.Value, castle.X.Value, castle.Y.Value,
+                    castle.Faction, castle.Account, castle.AdjacentCastleIndices ?? Array.Empty<int>(),
+                    ReferenceEquals(castle, weaponCastle)))
+                .ToArray(),
         };
 
         return standings.Total == castles.Length ? standings : null;
     }
 
-    private sealed record FactionWarSnapshot(FactionWarCastle[] Data);
+    private static DateTimeOffset? ParseCastleTime(string value) =>
+        DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var time) ? time : null;
 
-    private sealed record FactionWarCastle(
+    private sealed record FactionWarSnapshot(FactionWarCastleData[] Data, FactionWarSnapshotMeta Meta);
+
+    private sealed record FactionWarSnapshotMeta([property: JsonPropertyName("last_update")] string LastUpdate);
+
+    private sealed record FactionWarCastleData(
+        int? Index,
+        [property: JsonPropertyName("block_x")] int? X,
+        [property: JsonPropertyName("block_y")] int? Y,
         string Faction,
         string Account,
         FactionWarCastleFlags Flags,
+        [property: JsonPropertyName("adjacent_castle_indices")] int[] AdjacentCastleIndices,
         [property: JsonPropertyName("weapon_ready_at")] string WeaponReadyAt);
 
-    private sealed record FactionWarCastleFlags(bool WeaponPreparing, bool WeaponPrepared);
+    private sealed record FactionWarCastleFlags(bool WeaponPreparing, bool WeaponPrepared, bool HasWeapon, bool Destroyed);
 
     public IEnumerable<WikiItem> Search(string value)
         => string.IsNullOrEmpty(value)

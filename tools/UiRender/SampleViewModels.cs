@@ -27,6 +27,7 @@ public static class SampleViewModels
             "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
             "FactionWarView" => new FactionWarSampleViewModel(sample),
+            "FactionWarMapView" => CreateFactionWarMapSample(sample),
             "ManaBulbView" => new ManaBulbSampleViewModel(),
             "BuildDetailsView" => new BuildDetailsSampleViewModel
             {
@@ -76,6 +77,46 @@ public static class SampleViewModels
     public static string DefaultTab(string viewName)
     {
         return viewName == "SettingsView" ? nameof(SettingsTab.ItemAlerts) : null;
+    }
+
+    private static FactionWarMapViewModel CreateFactionWarMapSample(string sample)
+    {
+        var captured = new DateTimeOffset(2026, 12, 25, 21, 52, 49, TimeSpan.Zero);
+        FactionWarCastle[] castles =
+        [
+            new(4, -22, 2, "Ezomyte", null, [5, 18], false),
+            new(5, -20, 5, "Ezomyte", null, [23, 28], false),
+            new(18, -16, 10, "Ezomyte", null, [28, 31], false),
+            new(23, -11, 3, "Karui", null, [59, 95], false),
+            new(28, -15, 15, "Ezomyte", null, [31, 46], false),
+            new(31, -7, 19, "Ezomyte", null, [46, 56], false),
+            new(46, -2, 21, "Ezomyte", null, [56], false),
+            new(56, 0, 17, "Ezomyte", null, [71], false),
+            new(59, -8, 5, "Karui", null, [63, 64, 95], false),
+            new(62, -6, 3, "Karui", null, [95, 98], false),
+            new(63, -9, 4, "Karui", null, [62, 95], false),
+            new(64, -9, 6, "Karui", null, [59, 95], false),
+            new(71, 7, 15, "Maraketh", null, [75, 82], false),
+            new(75, 11, 19, "Maraketh", null, [82], false),
+            new(82, 16, 13, "Maraketh", null, [83, 87], false),
+            new(83, 21, 4, "Maraketh", null, [87], false),
+            new(87, 13, 7, "Maraketh", null, [90], false),
+            new(90, 6, 1, "Maraketh", null, [], false),
+            new(92, -5, 0, "Karui", null, [98], false),
+            new(95, -9, 3, "Karui", "Becoul#8922", [23, 59, 62, 63, 64, 98], true),
+            new(98, -8, 1, "Karui", null, [92, 95], false),
+        ];
+        return new FactionWarMapViewModel(new FactionWarStandings(7, 6, 8)
+        {
+            Castles = sample == "no-positions" ? [] : castles,
+            UpdatedAt = captured,
+            WeaponReadyAt = new DateTimeOffset(2026, 12, 26, 19, 0, 0, TimeSpan.Zero),
+        }, new FactionWarSampleClock(captured));
+    }
+
+    private sealed class FactionWarSampleClock(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
     }
 
     private static SettingsTab ParseSettingsTab(string tab)
@@ -457,6 +498,10 @@ public sealed class FactionWarSampleViewModel : PropertyChangedBase
     public string WeaponHolderName { get; set; }
 
     public bool HasWeaponCountdown => WeaponCountdown != null;
+
+    public bool MapOpened { get; private set; }
+
+    public void OpenFactionWarMap() => MapOpened = true;
 
     public System.Windows.GridLength EzomyteWidth => new(Standings.Ezomyte, System.Windows.GridUnitType.Star);
     public System.Windows.GridLength MarakethWidth => new(Standings.Maraketh, System.Windows.GridUnitType.Star);

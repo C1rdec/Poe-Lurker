@@ -7,12 +7,18 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Caliburn.Micro;
 using MahApps.Metro.Controls.Dialogs;
+using PoeLurker.Core;
+using PoeLurker.UI.Controls;
+using PoeLurker.UI.ViewModels;
+using PoeLurker.UI.Views;
 
 /// <summary>
 /// Renders a PoeLurker.UI view offscreen to PNG files with <see cref="RenderTargetBitmap"/>.
@@ -92,8 +98,134 @@ public static class Program
             ViewModelBinder.Bind(viewModel, view, null);
         }
 
+        var checkMapPlacement = options.Sample is "map-placement" or "map-placement-small" && window is FactionWarMapView;
+        var gameBounds = options.Sample == "map-placement-small"
+            ? new Native.Rect { Left = 180, Top = 120, Right = 1140, Bottom = 680 }
+            : new Native.Rect { Left = 180, Top = 120, Right = 1460, Bottom = 920 };
+        if (checkMapPlacement)
+        {
+            ((FactionWarMapView)window).GameBounds = gameBounds;
+            window.Opacity = 0;
+        }
         window.Show();
         Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        if (checkMapPlacement)
+        {
+            var bounds = new Native.Rect();
+            if (!Native.GetWindowRect(new WindowInteropHelper(window).Handle, ref bounds) || !window.Topmost
+                || Math.Abs(bounds.Left + bounds.Right - gameBounds.Left - gameBounds.Right) > 2
+                || Math.Abs(bounds.Top + bounds.Bottom - gameBounds.Top - gameBounds.Bottom) > 2
+                || Math.Abs(bounds.Right - bounds.Left - (gameBounds.Right - gameBounds.Left) * .62) > 2
+                || Math.Abs(bounds.Bottom - bounds.Top - (gameBounds.Bottom - gameBounds.Top) * .71) > 2)
+            {
+                throw new InvalidOperationException($"The map was not centered over the game at the expected size. Map bounds: "
+                    + $"({bounds.Left}, {bounds.Top}) to ({bounds.Right}, {bounds.Bottom}). "
+                    + $"Game bounds: ({gameBounds.Left}, {gameBounds.Top}) to ({gameBounds.Right}, {gameBounds.Bottom}).");
+            }
+            window.Left = -20000;
+            window.Top = -20000;
+            window.Opacity = 1;
+        }
+        if (options.Sample == "map-entry" && viewModel is FactionWarSampleViewModel factionWar)
+        {
+            var target = window.OwnedWindows.OfType<Window>().Single();
+            var button = FindVisuals<Button>(target).Single();
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if (!target.IsVisible || button.ActualWidth <= 0 || !factionWar.MapOpened)
+            {
+                throw new InvalidOperationException("The Faction War standings did not route the map click.");
+            }
+        }
+        if (options.Sample == "map-controls" && viewModel is FactionWarMapViewModel)
+        {
+            var map = FindVisuals<FactionWarMap>(view).Single();
+            map.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, 120)
+            {
+                RoutedEvent = Mouse.MouseWheelEvent,
+            });
+            if (map.Zoom != 1.25)
+            {
+                throw new InvalidOperationException("The Faction War map did not zoom in with the wheel.");
+            }
+            map.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, -120)
+            {
+                RoutedEvent = Mouse.MouseWheelEvent,
+            });
+            if (map.Zoom != 1)
+            {
+                throw new InvalidOperationException("The Faction War map did not zoom out with the wheel.");
+            }
+        }
+        if (options.Sample == "map-markers" && viewModel is FactionWarMapViewModel markerMap)
+        {
+            var map = FindVisuals<FactionWarMap>(view).Single();
+            var weapon = markerMap.Standings.Castles.Single(castle => castle.HasWeapon);
+            var pointer = new Point(map.ActualWidth / 3, map.ActualHeight * .75);
+            var hover = typeof(FactionWarMap).GetMethod("SetHoveredCastle", BindingFlags.Instance | BindingFlags.NonPublic);
+            hover.Invoke(map, [weapon, pointer]);
+            if (map.OwnerCardCastleIndex.HasValue)
+            {
+                throw new InvalidOperationException("The castle owner card opened before the hover delay.");
+            }
+            var hoverCursor = new QueryCursorEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.QueryCursorEvent };
+            map.RaiseEvent(hoverCursor);
+            if (hoverCursor.Cursor != Cursors.Hand)
+            {
+                throw new InvalidOperationException("The castle marker did not use the hand cursor on hover.");
+            }
+            hover.Invoke(map, [null, pointer]);
+            var mapCursor = new QueryCursorEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.QueryCursorEvent };
+            map.RaiseEvent(mapCursor);
+            if (mapCursor.Cursor == Cursors.Hand)
+            {
+                throw new InvalidOperationException("The hand cursor did not clear after leaving the castle.");
+            }
+            Pump(TimeSpan.FromMilliseconds(200));
+            if (map.OwnerCardCastleIndex.HasValue)
+            {
+                throw new InvalidOperationException("The castle owner card opened after the pointer left.");
+            }
+            hover.Invoke(map, [weapon, pointer]);
+            Pump(TimeSpan.FromMilliseconds(200));
+            if (map.OwnerCardCastleIndex != weapon.Index)
+            {
+                throw new InvalidOperationException("The castle owner card did not open after the hover delay.");
+            }
+            hover.Invoke(map, [null, pointer]);
+            if (map.OwnerCardCastleIndex.HasValue)
+            {
+                throw new InvalidOperationException("Leaving a castle should dismiss its owner card immediately.");
+            }
+            var pin = typeof(FactionWarMap).GetMethod("TogglePinnedCastle", BindingFlags.Instance | BindingFlags.NonPublic);
+            pin.Invoke(map, [weapon, pointer]);
+            if (map.OwnerCardCastleIndex != weapon.Index)
+            {
+                throw new InvalidOperationException("Pinning a castle should open its owner card immediately.");
+            }
+            var otherCastle = markerMap.Standings.Castles.First(castle => castle.Index != weapon.Index);
+            hover.Invoke(map, [otherCastle, pointer]);
+            Pump(TimeSpan.FromMilliseconds(200));
+            if (map.OwnerCardCastleIndex != weapon.Index)
+            {
+                throw new InvalidOperationException("The pinned owner card should stay open when hovering another castle.");
+            }
+            pin.Invoke(map, [otherCastle, pointer]);
+            if (map.OwnerCardCastleIndex != otherCastle.Index)
+            {
+                throw new InvalidOperationException("Pinning another castle should switch the open owner card.");
+            }
+            pin.Invoke(map, [otherCastle, pointer]);
+            Pump(TimeSpan.FromMilliseconds(200));
+            if (map.OwnerCardCastleIndex.HasValue)
+            {
+                throw new InvalidOperationException("Clicking the pinned castle again should close its owner card.");
+            }
+            hover.Invoke(map, [null, pointer]);
+            pin.Invoke(map, [weapon, pointer]);
+            using var cursorStream = Application.GetResourceStream(
+                new Uri("pack://application:,,,/PoeLurker;component/Assets/MapGrabbing.cur")).Stream;
+            using var grabbingCursor = new Cursor(cursorStream, scaleWithDpi: true);
+        }
         var dropDownSelector = (options.Sample, viewModel) switch
         {
             ("player-selector", PlayerSampleViewModel) => FindVisuals<ComboBox>(window).Single(),

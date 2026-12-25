@@ -62,7 +62,7 @@ public abstract class BulbViewModelBase : PoeOverlayBase
     /// <summary>
     /// Gets a value indicating whether this instance has action.
     /// </summary>
-    public bool HasAction => Action != null;
+    public virtual bool HasAction => Action != null;
 
     /// <summary>
     /// Gets a value indicating whether this instance is default action.
@@ -116,7 +116,7 @@ public abstract class BulbViewModelBase : PoeOverlayBase
     /// <summary>
     /// Called when [click].
     /// </summary>
-    public Task OnClick() => (Action ?? DefaultAction)?.Invoke() ?? Task.CompletedTask;
+    public virtual Task OnClick() => (Action ?? DefaultAction)?.Invoke() ?? Task.CompletedTask;
 
     /// <summary>
     /// Hides this instance.

@@ -41,6 +41,10 @@ public class MouseLurker : IDisposable
         _settingsService = settingsService;
         _mouseHook = new MouseHook(processId, MouseMessageTypes.All);
 
+        _mouseHook.LeftButtonDown += MouseHook_ButtonDown;
+        _mouseHook.RightButtonDown += MouseHook_ButtonDown;
+        _mouseHook.MiddleButtonDown += MouseHook_ButtonDown;
+        _mouseHook.XButtonDown += MouseHook_ButtonDown;
         _mouseHook.RightButtonUp += MouseHook_RightButtonUp;
         _mouseHook.LeftButtonUp += MouseHook_LeftButtonUp;
         _mouseHook.MouseMove += MouseHook_MouseMove;
@@ -70,6 +74,9 @@ public class MouseLurker : IDisposable
     /// Occurs when [mouse mouve left button up].
     /// </summary>
     public event EventHandler MouseLeftButtonUp;
+
+    /// <summary>Passes the native window that received a mouse press.</summary>
+    public event EventHandler<IntPtr> MouseButtonDown;
 
     #endregion
 
@@ -106,6 +113,10 @@ public class MouseLurker : IDisposable
             {
                 try
                 {
+                    _mouseHook.LeftButtonDown -= MouseHook_ButtonDown;
+                    _mouseHook.RightButtonDown -= MouseHook_ButtonDown;
+                    _mouseHook.MiddleButtonDown -= MouseHook_ButtonDown;
+                    _mouseHook.XButtonDown -= MouseHook_ButtonDown;
                     _mouseHook.LeftButtonUp -= MouseHook_LeftButtonUp;
                     _mouseHook.RemoveAllHandlers();
                 }
@@ -132,6 +143,9 @@ public class MouseLurker : IDisposable
 
         MouseMove?.Invoke(this, e);
     }
+
+    private void MouseHook_ButtonDown(object sender, MouseMessageEventArgs e) =>
+        MouseButtonDown?.Invoke(this, new IntPtr(e.Handle));
 
     /// <summary>
     /// Handles the MouseLeftButtonUp event of the MouseHookService control.
