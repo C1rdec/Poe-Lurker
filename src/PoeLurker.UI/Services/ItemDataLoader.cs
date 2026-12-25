@@ -2,6 +2,7 @@ namespace PoeLurker.UI.Services;
 
 using System.IO;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using NLog;
 
@@ -13,7 +14,11 @@ internal sealed class ItemDataLoader
     private readonly string _cachePath;
     private readonly Lazy<ItemBaseTypes> _initial;
     private readonly TimeSpan _requestTimeout;
+    private readonly CancellationTokenSource _shutdown = new();
+    private readonly object _refreshLock = new();
+    private Task<RefreshResult> _refresh;
     private ItemBaseTypes _downloaded;
+    private bool _cachePending;
 
     internal static ItemDataLoader Default { get; } = new(
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PoeLurker", "poe2-item-data.json"),
@@ -29,6 +34,21 @@ internal sealed class ItemDataLoader
     internal ItemBaseTypes Current => Volatile.Read(ref _downloaded) ?? _initial.Value;
 
     internal event Action CatalogChanged;
+
+    internal void Stop() => _shutdown.Cancel();
+
+    internal Task<RefreshResult> RefreshAsync(HttpClient client)
+    {
+        lock (_refreshLock)
+        {
+            if (_refresh == null || _refresh.IsCompleted)
+            {
+                _refresh = Task.Run(() => RefreshSafelyAsync(client));
+            }
+
+            return _refresh;
+        }
+    }
 
     private ItemBaseTypes LoadLocal()
     {
@@ -58,54 +78,65 @@ internal sealed class ItemDataLoader
         }
     }
 
-    internal async Task RefreshAsync(HttpClient client, CancellationToken shutdown)
+    private async Task<RefreshResult> RefreshSafelyAsync(HttpClient client)
     {
-        string json;
-        ItemBaseTypes candidate;
         try
         {
-            using var request = CancellationTokenSource.CreateLinkedTokenSource(shutdown);
-            request.CancelAfter(_requestTimeout);
-            using var response = await client.GetAsync(CatalogUrl, HttpCompletionOption.ResponseHeadersRead, request.Token)
-                .ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
-            await response.Content.LoadIntoBufferAsync(MaxDownloadBytes, request.Token).ConfigureAwait(false);
-            json = await response.Content.ReadAsStringAsync(request.Token).ConfigureAwait(false);
-            candidate = ItemBaseTypes.Parse(json);
-            request.Token.ThrowIfCancellationRequested();
+            return await RefreshCoreAsync(client, _shutdown.Token).ConfigureAwait(false);
         }
-        catch (OperationCanceledException) when (shutdown.IsCancellationRequested)
+        catch (Exception ex) when (_shutdown.IsCancellationRequested && ex is (OperationCanceledException or ObjectDisposedException))
         {
-            return;
+            return RefreshResult.Canceled;
         }
-        catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
+        catch (Exception ex)
         {
             Logger.Warn(ex, "Could not refresh the PoE 2 item catalog.");
-            return;
+            return RefreshResult.Failed;
+        }
+    }
+
+    private async Task<RefreshResult> RefreshCoreAsync(HttpClient client, CancellationToken shutdown)
+    {
+        shutdown.ThrowIfCancellationRequested();
+        string json;
+        ItemBaseTypes candidate;
+        using (var timeout = CancellationTokenSource.CreateLinkedTokenSource(shutdown))
+        {
+            timeout.CancelAfter(_requestTimeout);
+            using var request = new HttpRequestMessage(HttpMethod.Get, CatalogUrl);
+            request.Headers.CacheControl = new CacheControlHeaderValue { NoCache = true };
+            using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
+                .ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+            await response.Content.LoadIntoBufferAsync(MaxDownloadBytes, timeout.Token).ConfigureAwait(false);
+            json = await response.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false);
+            candidate = ItemBaseTypes.Parse(json);
+            timeout.Token.ThrowIfCancellationRequested();
         }
 
         var current = Current;
-        if (shutdown.IsCancellationRequested)
-        {
-            return;
-        }
-
+        shutdown.ThrowIfCancellationRequested();
         if (candidate.Version < current.Version)
         {
             Logger.Debug("Ignored PoE 2 item catalog {CandidateVersion} because {ActiveVersion} is active.",
                 candidate.GameVersion, current.GameVersion);
-            return;
+            return RefreshResult.Older;
         }
 
-        if (candidate.HasSameContent(current))
+        var changed = !candidate.HasSameContent(current);
+        if (!changed && !_cachePending)
         {
             Logger.Debug("The branch PoE 2 item catalog {GameVersion} is already active.", current.GameVersion);
-            return;
+            return RefreshResult.Unchanged;
         }
 
-        Volatile.Write(ref _downloaded, candidate);
-        Logger.Info("Activated PoE 2 item catalog {GameVersion} from the branch.", candidate.GameVersion);
-        CatalogChanged?.Invoke();
+        if (changed)
+        {
+            Volatile.Write(ref _downloaded, candidate);
+            _cachePending = true;
+            Logger.Info("Activated PoE 2 item catalog {GameVersion} from the branch.", candidate.GameVersion);
+            CatalogChanged?.Invoke();
+        }
 
         try
         {
@@ -116,18 +147,28 @@ internal sealed class ItemDataLoader
                 await File.WriteAllTextAsync(temporaryPath, json, shutdown).ConfigureAwait(false);
                 shutdown.ThrowIfCancellationRequested();
                 File.Move(temporaryPath, _cachePath, overwrite: true);
+                _cachePending = false;
             }
             finally
             {
                 File.Delete(temporaryPath);
             }
-        }
-        catch (OperationCanceledException) when (shutdown.IsCancellationRequested)
-        {
+            return changed ? RefreshResult.Updated : RefreshResult.Unchanged;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Logger.Warn(ex, "Could not cache the downloaded PoE 2 item catalog.");
+            return RefreshResult.SessionOnly;
         }
+    }
+
+    internal enum RefreshResult
+    {
+        Updated,
+        Unchanged,
+        Older,
+        SessionOnly,
+        Failed,
+        Canceled,
     }
 }

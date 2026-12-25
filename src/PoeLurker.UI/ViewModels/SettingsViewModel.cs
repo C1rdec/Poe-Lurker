@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Net.Http;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
@@ -64,6 +65,9 @@ public class SettingsViewModel : Screen
     private MetroWindow _view;
     private readonly IEnumerable<string> _excludePropertyNames;
     private readonly WinookService _winookService;
+    private readonly HttpClient _httpClient;
+    private bool _refreshingItemCatalog;
+    private string _itemCatalogStatus;
 
     #endregion
 
@@ -86,10 +90,12 @@ public class SettingsViewModel : Screen
         PushHoverService pushHoverService,
         WinookService winookService,
         PoeLurkerPatreonService patreonService,
-        PoeLurkerUpdateManager updateManager)
+        PoeLurkerUpdateManager updateManager,
+        HttpClient httpClient)
     {
         _currentPatreonService = patreonService;
         _updateManager = updateManager;
+        _httpClient = httpClient;
         _winookService = winookService;
         _settingService = settingsService;
         _hotkeyService = hotkeyService;
@@ -121,6 +127,10 @@ public class SettingsViewModel : Screen
     #endregion
 
     #region Properties
+
+    public bool CanRefreshItemCatalog => !_refreshingItemCatalog;
+
+    public string ItemCatalogStatus => _itemCatalogStatus ?? $"Catalog version {ItemDataLoader.Default.Current.GamePatch}";
 
     /// <summary>
     /// Gets a value indicating whether HasHotkeys.
@@ -723,6 +733,51 @@ public class SettingsViewModel : Screen
 
     #region Methods
 
+    public async Task RefreshItemCatalog()
+    {
+        if (!CanRefreshItemCatalog)
+        {
+            return;
+        }
+
+        _refreshingItemCatalog = true;
+        _itemCatalogStatus = "Checking for item data…";
+        NotifyOfPropertyChange(nameof(CanRefreshItemCatalog));
+        NotifyOfPropertyChange(nameof(ItemCatalogStatus));
+
+        try
+        {
+            var result = await ItemDataLoader.Default.RefreshAsync(_httpClient);
+            var version = ItemDataLoader.Default.Current.GamePatch;
+            _itemCatalogStatus = result switch
+            {
+                ItemDataLoader.RefreshResult.Updated => $"Catalog {version} loaded. Use Apply in the filter editor to reload your filter.",
+                ItemDataLoader.RefreshResult.SessionOnly => $"Catalog {version} loaded for this session. Use Apply in the filter editor to reload your filter.",
+                ItemDataLoader.RefreshResult.Unchanged => $"Catalog {version} is up to date.",
+                ItemDataLoader.RefreshResult.Older => $"The branch catalog is older. Still using {version}.",
+                ItemDataLoader.RefreshResult.Failed => $"Could not refresh item data. Still using {version}.",
+                _ => null,
+            };
+        }
+        finally
+        {
+            _refreshingItemCatalog = false;
+            NotifyOfPropertyChange(nameof(ItemCatalogStatus));
+            NotifyOfPropertyChange(nameof(CanRefreshItemCatalog));
+        }
+    }
+
+    private void OnItemCatalogChanged()
+    {
+        Execute.BeginOnUIThread(() =>
+        {
+            if (IsActive && _itemCatalogStatus == null)
+            {
+                NotifyOfPropertyChange(nameof(ItemCatalogStatus));
+            }
+        });
+    }
+
     public async Task SetPowered()
     {
         ThankYouMessage = PoweredThankYou;
@@ -994,6 +1049,7 @@ public class SettingsViewModel : Screen
     /// <param name="close">Inidicates whether this instance will be closed.</param>
     protected override async Task OnDeactivateAsync(bool close, CancellationToken token)
     {
+        ItemDataLoader.Default.CatalogChanged -= OnItemCatalogChanged;
         _soundPreview.Stop();
         if (close)
         {
@@ -1054,6 +1110,8 @@ public class SettingsViewModel : Screen
         _activated = true;
 
         await base.OnActivatedAsync(token);
+        ItemDataLoader.Default.CatalogChanged += OnItemCatalogChanged;
+        NotifyOfPropertyChange(nameof(ItemCatalogStatus));
     }
 
     private static int ToPercent(double value)
@@ -1082,6 +1140,8 @@ public class SettingsViewModel : Screen
             nameof(SelectedTab),
             nameof(IsActive),
             nameof(NeedsUpdate),
+            nameof(CanRefreshItemCatalog),
+            nameof(ItemCatalogStatus),
         };
     }
 

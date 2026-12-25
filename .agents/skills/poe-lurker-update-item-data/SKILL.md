@@ -5,7 +5,7 @@ description: Update or audit Poe Lurker's ItemData.json against ExileData after 
 
 # Update Poe Lurker Item Data
 
-The app checks the root `ItemData.json` on the `poe2-item-data` branch at launch. The catalog drives item-filter completion, build-related armour and weapon rules, and economy-rule base-type validation. A renamed item can invalidate a generated filter. Preserve the catalog format and review changes against the target game export. The file at `src/PoeLurker.UI/Assets/Filter/ItemData.json` is the bundled fallback. Bring it up to date with the latest reviewed catalog when preparing a normal app release.
+The app checks the root `ItemData.json` on the `poe2-item-data` branch when it detects a PoE 2 session. You can also check from **Settings → Advanced → Refresh catalog**. The catalog drives item-filter completion, build-related armour and weapon rules, and economy-rule base-type validation. A renamed item can invalidate a generated filter. Preserve the catalog format and review changes against the target game export. The file at `src/PoeLurker.UI/Assets/Filter/ItemData.json` is the bundled fallback. Bring it up to date with the latest reviewed catalog when preparing a normal app release.
 
 ## Get the patch data
 
@@ -63,6 +63,6 @@ git commit -m "Update PoE 2 item data to <gameVersion>"
 git push origin HEAD:refs/heads/poe2-item-data
 ```
 
-Wait for GitHub to serve the reviewed bytes at the [raw branch URL](https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-item-data/ItemData.json). Compare the served file with the committed file, then relaunch a loader-enabled build and verify a changed name or other reviewed catalog behavior. Use normal Apply to check generated rules in the game. The next launch can use the validated cache at `%LOCALAPPDATA%\PoeLurker\poe2-item-data.json` when offline.
+Wait for GitHub to serve the reviewed bytes at the [raw branch URL](https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-item-data/ItemData.json). Compare the served file with the committed file. Start PoE 2 with Poe Lurker running, or use **Refresh catalog** in Settings, then verify a changed name or other reviewed catalog behavior. Use normal Apply to check generated rules in the game. On the next app launch, Poe Lurker can use the validated cache at `%LOCALAPPDATA%\PoeLurker\poe2-item-data.json` when offline.
 
 Seed and check the branch before shipping the one-time loader release. After that release, a compatible catalog update only needs the reviewed branch push. The loader accepts corrections at the active version and ignores a catalog with an older numeric version.

@@ -157,6 +157,12 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool CenteredUI { get; set; }
 
+    public string ItemCatalogStatus => "Catalog version 1.0.1";
+
+    public void RefreshItemCatalog()
+    {
+    }
+
     public bool Pledging { get; set; }
 
     public bool NotConnected { get; set; } = true;

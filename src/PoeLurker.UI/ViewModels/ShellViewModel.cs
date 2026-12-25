@@ -9,6 +9,7 @@ namespace PoeLurker.UI.ViewModels;
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
@@ -632,6 +633,11 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
 
         _session = new GameSession(_container, processId, _filterFiles, _settingsService, _soundService);
+        if (PoeApplicationContext.Poe2)
+        {
+            _ = ItemDataLoader.Default.RefreshAsync(_container.GetInstance<HttpClient>());
+        }
+
         var client = _session.Client;
         client.AdminRequested += CurrentLurker_AdminRequested;
         client.LeagueChanged += CurrentLurker_LeagueChanged;
