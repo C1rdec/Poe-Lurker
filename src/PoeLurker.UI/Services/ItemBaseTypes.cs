@@ -246,6 +246,7 @@ internal sealed class ItemBaseTypes
         Fire,
         Cold,
         Lightning,
+        Chaos,
     }
 
     internal sealed record BaseType(string Name, string ItemClass, ImmutableArray<ItemAttribute> AttributeRequirements,
