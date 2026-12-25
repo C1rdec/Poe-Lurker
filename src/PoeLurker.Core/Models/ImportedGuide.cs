@@ -115,7 +115,10 @@ public sealed class ImportedGuide
     }
 
     public string InferWeaponClass(Func<ImportedGuideVariant, string> resolveVariantWeapon)
-        => GetMostAllocatedVariant() is { HasUnresolvedPrimaryWeapon: false } variant ? resolveVariantWeapon(variant) : null;
+        => GetWeaponVariant() is { } variant ? resolveVariantWeapon(variant) : null;
+
+    public ImportedGuideVariant GetWeaponVariant()
+        => GetMostAllocatedVariant() is { HasUnresolvedPrimaryWeapon: false } variant ? variant : null;
 
     public IReadOnlyList<string> InferAttributes(Func<ImportedGuideVariant, IReadOnlyDictionary<string, decimal>> getArmourVotes)
     {

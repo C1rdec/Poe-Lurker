@@ -24,7 +24,10 @@ public class PendingCharacterTests
                 Assert.Null(service.ActivePlayer);
                 service.SettingsPlayer.BuildPath = "pending.xml";
                 service.SettingsPlayer.SkillTreeIndex = 2;
-                service.SettingsPlayer.BuildWeaponClass = "Bow";
+                service.SettingsPlayer.BuildWeaponClass = "Staves";
+                service.SettingsPlayer.BuildWeaponElement = "Cold";
+                service.SettingsPlayer.StandaloneWeaponClass = "Wands";
+                service.SettingsPlayer.StandaloneWeaponElement = "Chaos";
                 service.SettingsPlayer.AdditionalFilter = "Show";
                 service.SettingsPlayer.HideLowValueUniques = true;
                 service.SettingsPlayer.MinimumUniqueExaltedValue = 12;
@@ -39,6 +42,8 @@ public class PendingCharacterTests
                 Assert.Single(service.Players);
                 Assert.Equal("pending.xml", service.SettingsPlayer.BuildPath);
                 Assert.Equal(2, service.SettingsPlayer.SkillTreeIndex);
+                Assert.Equal("Cold", service.SettingsPlayer.BuildWeaponElement);
+                Assert.Equal("Chaos", service.SettingsPlayer.StandaloneWeaponElement);
                 Assert.Equal("Show", service.SettingsPlayer.AdditionalFilter);
                 Assert.True(service.SettingsPlayer.HideLowValueUniques);
                 Assert.Equal(12, service.SettingsPlayer.MinimumUniqueExaltedValue);
@@ -46,6 +51,8 @@ public class PendingCharacterTests
                 {
                     service.ChangePlayer(service.FirstPlayer);
                     Assert.Equal("existing.xml", service.ActivePlayer.BuildPath);
+                    Assert.Null(service.ActivePlayer.BuildWeaponElement);
+                    Assert.Null(service.ActivePlayer.StandaloneWeaponElement);
                     Assert.Null(service.ActivePlayer.AdditionalFilter);
                     Assert.False(service.ActivePlayer.HideLowValueUniques);
                     Assert.Null(service.ActivePlayer.MinimumUniqueExaltedValue);
@@ -59,7 +66,10 @@ public class PendingCharacterTests
                     Assert.Equal(2, service.ActivePlayer.GetCurrentLevel());
                     Assert.Equal("pending.xml", service.ActivePlayer.BuildPath);
                     Assert.Equal(2, service.ActivePlayer.SkillTreeIndex);
-                    Assert.Equal("Bow", service.ActivePlayer.BuildWeaponClass);
+                    Assert.Equal("Staves", service.ActivePlayer.BuildWeaponClass);
+                    Assert.Equal("Cold", service.ActivePlayer.BuildWeaponElement);
+                    Assert.Equal("Wands", service.ActivePlayer.StandaloneWeaponClass);
+                    Assert.Equal("Chaos", service.ActivePlayer.StandaloneWeaponElement);
                     Assert.Equal("Show", service.ActivePlayer.AdditionalFilter);
                     Assert.True(service.ActivePlayer.HideLowValueUniques);
                     Assert.Equal(12, service.ActivePlayer.MinimumUniqueExaltedValue);

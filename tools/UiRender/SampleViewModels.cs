@@ -40,6 +40,9 @@ public static class SampleViewModels
                 HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
                 HideLowValueUniques = sample == "unique-filter-on",
+                HighlightWeapon = sample is "weapon-element" or "weapon-element-menu" or "weapon-element-hidden",
+                SelectedWeaponClass = sample is "weapon-element" or "weapon-element-menu" ? "Wands & Staves" : "Daggers",
+                SelectedWeaponElement = sample == "weapon-element" ? "Chaos" : "Any element",
             },
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
@@ -494,7 +497,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public void RefreshGuide() { }
     public void CancelGuideRefresh() { }
 
-    public string[] WeaponClasses { get; } = ["None", "Bows", "Claws", "Crossbows", "Daggers", "Fishing Rods", "Flails", "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Sceptres", "Spears", "Staves", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces", "Two Hand Swords", "Wands"];
+    public string[] WeaponClasses { get; } = ["None", "Bows", "Claws", "Crossbows", "Daggers", "Fishing Rods", "Flails", "One Hand Axes", "One Hand Maces", "One Hand Swords", "Quarterstaves", "Sceptres", "Spears", "Talismans", "Traps", "Two Hand Axes", "Two Hand Maces", "Two Hand Swords", "Wands & Staves"];
 
     public IEnumerable<string> MatchingWeaponClasses =>
         WeaponClasses.Where(itemClass => itemClass.Contains(WeaponSearchText.Trim(), StringComparison.OrdinalIgnoreCase));
@@ -531,6 +534,9 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     }
 
     public bool HighlightWeapon { get; set; }
+    public string[] WeaponElements { get; } = ["Any element", "Fire", "Cold", "Lightning", "Chaos"];
+    public bool ShowWeaponElementPicker => HighlightWeapon && SelectedWeaponClass == "Wands & Staves";
+    public string SelectedWeaponElement { get; set; } = "Any element";
 
     public bool HighlightValuableItems { get; set; }
     public bool HasCustomNinjaSound { get; set; }

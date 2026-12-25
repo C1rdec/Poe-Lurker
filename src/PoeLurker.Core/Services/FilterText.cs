@@ -21,7 +21,7 @@ public static class FilterText
             ? baseFilter
             : $"{additionalRules.TrimEnd()}\n\n{baseFilter}";
 
-    public static string GetWeaponRule(IEnumerable<(string Name, int? RequiredLevel)> weapons)
+    public static string GetWeaponRule(IEnumerable<(string Name, int? RequiredLevel)> weapons, bool hideOutdatedBases = true)
     {
         const int endgameBaseLevel = 65;
         const int upgradeGrace = 2;
@@ -36,12 +36,15 @@ public static class FilterText
         static string QuoteNames(IEnumerable<(string Name, int? RequiredLevel)> items)
             => string.Join(' ', items.Select(item => $"\"{item.Name}\""));
 
-        for (var i = 0; i < tiers.Length - 1; i++)
+        if (hideOutdatedBases)
         {
-            var hideFrom = tiers[i + 1].Key + upgradeGrace;
-            if (hideFrom < CampaignEndAreaLevel)
+            for (var i = 0; i < tiers.Length - 1; i++)
             {
-                rules.Add($"Hide\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}\n    AreaLevel < {CampaignEndAreaLevel}");
+                var hideFrom = tiers[i + 1].Key + upgradeGrace;
+                if (hideFrom < CampaignEndAreaLevel)
+                {
+                    rules.Add($"Hide\n    BaseType == {QuoteNames(tiers[i])}\n    Rarity < Unique\n    AreaLevel >= {hideFrom}\n    AreaLevel < {CampaignEndAreaLevel}");
+                }
             }
         }
 

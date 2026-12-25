@@ -10,6 +10,8 @@ using PoeLurker.Core.Services;
 
 internal sealed class ItemBaseTypes
 {
+    internal const string WandsAndStaves = "Wands & Staves";
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -22,6 +24,7 @@ internal sealed class ItemBaseTypes
     };
 
     private readonly JsonElement _content;
+    private readonly ImmutableArray<string> _weaponClasses;
     private readonly ImmutableArray<BaseType> _weapons;
     private readonly ImmutableArray<BaseType> _attributeBases;
 
@@ -33,7 +36,8 @@ internal sealed class ItemBaseTypes
         All = bases;
         BaseNames = bases.Select(item => item.Name).ToFrozenSet(StringComparer.Ordinal);
         ItemClasses = [.. data.ItemClasses];
-        WeaponClasses = [.. data.WeaponClasses.Keys.Order(StringComparer.Ordinal)];
+        _weaponClasses = [.. data.WeaponClasses.Keys];
+        WeaponClasses = [.. _weaponClasses.Select(GroupWeaponClass).Distinct().Order(StringComparer.Ordinal)];
         _weapons = [.. bases.Where(item => item.IsWeapon)];
         _attributeBases = [.. bases.Where(item => item.ItemClass is "Body Armours" or "Boots" or "Gloves" or "Helmets")];
     }
@@ -50,32 +54,51 @@ internal sealed class ItemBaseTypes
 
     internal string GetSelectedWeaponClass(Build build, string weaponClassOverride)
     {
-        if (weaponClassOverride != null)
+        if (weaponClassOverride != null || build == null)
         {
-            return WeaponClasses.Contains(weaponClassOverride) ? weaponClassOverride : null;
+            var weaponClass = GroupWeaponClass(weaponClassOverride);
+            return WeaponClasses.Contains(weaponClass) ? weaponClass : null;
         }
 
         if (build.IsImportedGuide)
         {
-            return build.ImportedGuide.InferWeaponClass(GetGuideVariantWeaponClass);
+            return GroupWeaponClass(build.ImportedGuide.InferWeaponClass(GetGuideVariantWeaponClass));
         }
 
         foreach (var (name, isMagic) in build.EquippedWeapons)
         {
-            var weapon = _weapons.FirstOrDefault(item => item.Name == name);
-            if (weapon == null && isMagic)
-            {
-                weapon = _weapons.Where(item => $" {name} ".Contains($" {item.Name} ", StringComparison.Ordinal))
-                    .OrderByDescending(item => item.Name.Length).FirstOrDefault();
-            }
-
+            var weapon = FindWeaponBase(name, isMagic);
             if (weapon != null)
             {
-                return weapon.ItemClass;
+                return GroupWeaponClass(weapon.ItemClass);
             }
         }
 
         return null;
+    }
+
+    private BaseType FindWeaponBase(string name, bool allowAffixes = false)
+    {
+        var weapon = _weapons.FirstOrDefault(item => item.Name == name);
+        return weapon == null && allowAffixes
+            ? _weapons.Where(item => $" {name} ".Contains($" {item.Name} ", StringComparison.Ordinal))
+                .OrderByDescending(item => item.Name.Length).FirstOrDefault()
+            : weapon;
+    }
+
+    internal string InferWeaponElement(Build build, string weaponClass)
+    {
+        if (!SupportsWeaponElement(weaponClass))
+        {
+            return null;
+        }
+
+        var weapons = build.IsImportedGuide
+            ? build.ImportedGuide.GetWeaponVariant()?.Weapons.Select(item => FindWeaponBase(item.Name)) ?? []
+            : build.EquippedWeapons.Select(item => FindWeaponBase(item.Name, item.IsMagic));
+        var elements = weapons.Where(weapon => GroupWeaponClass(weapon?.ItemClass) == weaponClass)
+            .SelectMany(weapon => weapon.Element).Distinct().Take(2).ToArray();
+        return elements.Length == 1 ? elements[0].ToString() : null;
     }
 
     private string GetGuideVariantWeaponClass(ImportedGuideVariant variant)
@@ -104,8 +127,8 @@ internal sealed class ItemBaseTypes
                 "wand" => "Wands",
                 _ => null,
             };
-            mapped ??= WeaponClasses.Contains(item.ItemClassSlug) ? item.ItemClassSlug : _weapons.FirstOrDefault(weapon => weapon.Name == item.Name)?.ItemClass;
-            if (mapped != null && WeaponClasses.Contains(mapped))
+            mapped ??= _weaponClasses.Contains(item.ItemClassSlug) ? item.ItemClassSlug : FindWeaponBase(item.Name)?.ItemClass;
+            if (mapped != null && _weaponClasses.Contains(mapped))
             {
                 return mapped;
             }
@@ -139,9 +162,23 @@ internal sealed class ItemBaseTypes
         return votes;
     }
 
-    internal string GetWeaponRule(string weaponClass)
-        => FilterText.GetWeaponRule(_weapons.Where(item => item.ItemClass == weaponClass)
-            .Select(item => (item.Name, item.RequiredLevel)));
+    private static string GroupWeaponClass(string weaponClass) => weaponClass is "Wands" or "Staves" ? WandsAndStaves : weaponClass;
+
+    internal static bool SupportsWeaponElement(string weaponClass) => weaponClass == WandsAndStaves;
+
+    internal string GetWeaponRule(string weaponClass, string weaponElement)
+    {
+        var bases = _weapons.Where(item => GroupWeaponClass(item.ItemClass) == weaponClass);
+        var supportsElement = SupportsWeaponElement(weaponClass);
+        if (supportsElement
+            && Enum.TryParse<ItemElement>(weaponElement, out var element) && Enum.IsDefined(element))
+        {
+            bases = bases.Where(item => item.Element.Contains(element));
+        }
+
+        return FilterText.GetWeaponRule(
+            bases.Select(item => (item.Name, item.RequiredLevel)), hideOutdatedBases: !supportsElement);
+    }
 
     internal string GetAttributeRule(IReadOnlyList<string> preferredAttributes)
     {

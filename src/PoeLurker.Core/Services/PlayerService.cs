@@ -312,6 +312,7 @@ public class PlayerService : IDisposable
             player.BuildPath = pending.BuildPath;
             player.SkillTreeIndex = pending.SkillTreeIndex;
             player.BuildWeaponClass = pending.BuildWeaponClass;
+            player.BuildWeaponElement = pending.BuildWeaponElement;
             player.MobalyticsVariantId = pending.MobalyticsVariantId;
         }
 
@@ -336,6 +337,11 @@ public class PlayerService : IDisposable
         player.MinimumUniqueExaltedValue ??= pending.MinimumUniqueExaltedValue;
         player.HighlightBuildAttribute |= pending.HighlightBuildAttribute;
         player.StandaloneWeaponClass ??= pending.StandaloneWeaponClass;
+        if (string.Equals(player.StandaloneWeaponClass, pending.StandaloneWeaponClass, StringComparison.Ordinal))
+        {
+            player.StandaloneWeaponElement ??= pending.StandaloneWeaponElement;
+        }
+
         if (pending.StandaloneAttributes is { Length: > 0 } && player.StandaloneAttributes is not { Length: > 0 })
         {
             player.StandaloneAttributes = pending.StandaloneAttributes;

@@ -45,6 +45,11 @@ public sealed class Player
 
     public string StandaloneWeaponClass { get; set; }
 
+    // Null follows the build's inferred element; an empty string explicitly selects any element.
+    public string BuildWeaponElement { get; set; }
+
+    public string StandaloneWeaponElement { get; set; }
+
     public bool HighlightWeapon { get; set; }
 
     public bool HighlightValuableItems { get; set; }

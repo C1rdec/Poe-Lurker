@@ -94,12 +94,18 @@ public static class Program
 
         window.Show();
         Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
-        if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
+        var dropDownSelector = (options.Sample, viewModel) switch
         {
-            var selector = FindVisuals<ComboBox>(window).Single();
-            var popup = FindVisuals<Popup>(selector).Single();
-            popup.StaysOpen = true;
-            selector.IsDropDownOpen = true;
+            ("player-selector", PlayerSampleViewModel) => FindVisuals<ComboBox>(window).Single(),
+            ("weapon-element-menu", BuildDetailsSampleViewModel) => (ComboBox)view.FindName("WeaponElements"),
+            _ => null,
+        };
+        Popup dropDown = null;
+        if (dropDownSelector != null)
+        {
+            dropDown = FindVisuals<Popup>(dropDownSelector).Single();
+            dropDown.StaysOpen = true;
+            dropDownSelector.IsDropDownOpen = true;
             Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
         }
         using var dialogCancellation = new CancellationTokenSource();
@@ -173,9 +179,9 @@ public static class Program
                 tooltipBitmap.Render(titleToolTip);
                 Save(tooltipBitmap, Path.Combine(options.OutputDirectory, $"{baseName}-tooltip{ScaleSuffix(scale)}.png"));
             }
-            if (options.Sample == "player-selector" && viewModel is PlayerSampleViewModel)
+            if (dropDown != null)
             {
-                var content = (FrameworkElement)FindVisuals<Popup>(window).Single(p => p.IsOpen).Child;
+                var content = (FrameworkElement)dropDown.Child;
                 var popupBitmap = new RenderTargetBitmap(
                     (int)Math.Ceiling(content.ActualWidth * scale),
                     (int)Math.Ceiling(content.ActualHeight * scale),

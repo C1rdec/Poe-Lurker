@@ -996,13 +996,14 @@
                                 <ColumnDefinition Width="20" />
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="FilterClassToggle" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Margin="0,0,6,0" VerticalAlignment="Center" FontSize="15" Text="Weapon" />
                             <TextBlock Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource FilterInfoIcon}">
                                 <TextBlock.ToolTip>
                                     <ToolTip Style="{StaticResource OverlayToolTip}">
                                         <TextBlock MaxWidth="260" TextWrapping="Wrap"
-                                                   Text="Highlights your chosen weapon type during the campaign and endgame, and hides outdated bases as you progress." />
+                                                   Text="Highlights your chosen weapon type during the campaign and endgame. Wands and Staves can also be filtered by element." />
                                     </ToolTip>
                                 </TextBlock.ToolTip>
                             </TextBlock>
@@ -1056,6 +1057,62 @@
                                             </Border.Style>
                                             <TextBlock Text="{Binding}" TextWrapping="Wrap" />
                                         </Border>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <ComboBox x:Name="WeaponElements"
+                                      Grid.Column="4"
+                                      Width="44"
+                                      Margin="4,0,0,0"
+                                      VerticalAlignment="Center"
+                                      AutomationProperties.Name="Weapon element"
+                                      FontSize="14"
+                                      SelectedItem="{Binding SelectedWeaponElement, Mode=TwoWay}"
+                                      Style="{StaticResource BuildOverlay.CompactComboBox}"
+                                      ToolTip="{Binding SelectedWeaponElement, StringFormat='Weapon element - {0}'}"
+                                      Visibility="{Binding ShowWeaponElementPicker, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <icons:IconPack Width="13" Height="13" VerticalAlignment="Center">
+                                                <icons:IconPack.Style>
+                                                    <Style BasedOn="{StaticResource PackIconStyle}" TargetType="{x:Type icons:IconPack}">
+                                                        <Setter Property="Data" Value="M8,0 11,5 8,8 5,5Z M16,8 11,11 8,8 11,5Z M8,16 5,11 8,8 11,11Z M0,8 5,5 8,8 5,11Z" />
+                                                        <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding}" Value="Fire">
+                                                                <Setter Property="Data" Value="{x:Static icons:IconPackData.Fire}" />
+                                                                <Setter Property="Foreground" Value="#E68B57" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding}" Value="Cold">
+                                                                <Setter Property="Data" Value="{x:Static icons:IconPackData.Cold}" />
+                                                                <Setter Property="Foreground" Value="#89C8EE" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding}" Value="Lightning">
+                                                                <Setter Property="Data" Value="{x:Static icons:IconPackData.Lightning}" />
+                                                                <Setter Property="Foreground" Value="#E9C76B" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding}" Value="Chaos">
+                                                                <Setter Property="Data" Value="{x:Static icons:IconPackData.Chaos}" />
+                                                                <Setter Property="Foreground" Value="#CF9FFF" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </icons:IconPack.Style>
+                                            </icons:IconPack>
+                                            <TextBlock Margin="6,0,4,0" VerticalAlignment="Center" Text="{Binding}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>

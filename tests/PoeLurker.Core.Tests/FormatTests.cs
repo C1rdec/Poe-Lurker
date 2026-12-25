@@ -142,6 +142,17 @@ public class FormatTests
     }
 
     [Fact]
+    public void WeaponProgressionCanKeepEarlierBasesVisible()
+    {
+        var rules = FilterText.GetWeaponRule(
+            [("Ashen Staff", 1), ("Pyrophyte Staff", 20), ("Infernal Staff", 65)], hideOutdatedBases: false);
+
+        Assert.DoesNotContain("Hide\n", rules);
+        Assert.Contains("AreaLevel < 65\n    BaseType == \"Ashen Staff\" \"Pyrophyte Staff\"", rules);
+        Assert.Contains("# End Game\nShow\n    Rarity < Unique\n    BaseType == \"Infernal Staff\"", rules);
+    }
+
+    [Fact]
     public void ValuableItemHighlightDefaultsOffAndPersistsPerPlayer()
     {
         var player = JsonSerializer.Deserialize<Player>("{\"Name\":\"Resuma\"}");

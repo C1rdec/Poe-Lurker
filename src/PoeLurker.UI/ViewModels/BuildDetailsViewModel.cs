@@ -23,6 +23,7 @@ using PoeLurker.UI.Services;
 public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 {
     private const string NoWeaponClass = "None";
+    private const string AnyWeaponElement = "Any element";
     private static readonly AttributeOption NoAttribute = new(null, "None", Colors.Transparent);
     private static readonly AttributeOption[] AttributeOptions =
     [
@@ -187,6 +188,8 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             NotifyOfPropertyChange(nameof(WeaponClasses));
             NotifyOfPropertyChange(nameof(MatchingWeaponClasses));
             NotifyOfPropertyChange(nameof(SelectedWeaponClass));
+            NotifyOfPropertyChange(nameof(ShowWeaponElementPicker));
+            NotifyOfPropertyChange(nameof(SelectedWeaponElement));
         }
         finally
         {
@@ -300,6 +303,7 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.HighlightWeapon = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(ShowWeaponElementPicker));
             if (ItemFilterEnabled)
             {
                 _ = ApplyFilter();
@@ -425,7 +429,39 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
             }
 
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(ShowWeaponElementPicker));
+            NotifyOfPropertyChange(nameof(SelectedWeaponElement));
             if (ItemFilterEnabled && HighlightWeapon)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
+
+    public IReadOnlyList<string> WeaponElements { get; } = [AnyWeaponElement, .. Enum.GetNames<ItemBaseTypes.ItemElement>()];
+
+    public bool ShowWeaponElementPicker => HighlightWeapon && ItemBaseTypes.SupportsWeaponElement(SelectedWeaponClass);
+
+    public string SelectedWeaponElement
+    {
+        get
+        {
+            var catalog = ItemDataLoader.Default.Current;
+            var element = _itemFilterService.GetWeaponElement(Build, catalog, _itemFilterService.GetWeaponClass(Build, catalog));
+            return WeaponElements.Contains(element) ? element : AnyWeaponElement;
+        }
+
+        set
+        {
+            if (_refreshingWeaponPicker || _player != _playerService.SettingsPlayer || !ShowWeaponElementPicker
+                || !WeaponElements.Contains(value) || SelectedWeaponElement == value)
+            {
+                return;
+            }
+
+            _itemFilterService.SetWeaponElement(value == AnyWeaponElement ? null : value);
+            NotifyOfPropertyChange();
+            if (ItemFilterEnabled)
             {
                 _ = ApplyFilter();
             }

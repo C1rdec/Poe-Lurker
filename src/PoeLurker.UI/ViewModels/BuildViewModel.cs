@@ -467,6 +467,7 @@ public class BuildViewModel : PoeOverlayBase
             player.BuildPath = null;
             player.SkillTreeIndex = null;
             player.BuildWeaponClass = null;
+            player.BuildWeaponElement = null;
             player.BuildAttributeSelection = null;
             player.MobalyticsVariantId = null;
             _playerService.Save();
@@ -486,6 +487,7 @@ public class BuildViewModel : PoeOverlayBase
         {
             player.SkillTreeIndex = null;
             player.BuildWeaponClass = null;
+            player.BuildWeaponElement = null;
             player.BuildAttributeSelection = null;
             player.MobalyticsVariantId = null;
             if (build.IsImportedGuide)
@@ -562,6 +564,7 @@ public class BuildViewModel : PoeOverlayBase
             player.BuildPath = null;
             player.SkillTreeIndex = null;
             player.BuildWeaponClass = null;
+            player.BuildWeaponElement = null;
             player.BuildAttributeSelection = null;
             player.MobalyticsVariantId = null;
         }

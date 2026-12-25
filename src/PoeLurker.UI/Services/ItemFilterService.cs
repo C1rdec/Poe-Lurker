@@ -434,8 +434,29 @@ public class ItemFilterService
     internal string GetWeaponClass(Build build, ItemBaseTypes catalog)
     {
         var player = _playerService.SettingsPlayer;
-        return build != null ? catalog.GetSelectedWeaponClass(build, player.BuildWeaponClass)
-            : catalog.WeaponClasses.Contains(player.StandaloneWeaponClass) ? player.StandaloneWeaponClass : null;
+        return catalog.GetSelectedWeaponClass(build, build == null ? player.StandaloneWeaponClass : player.BuildWeaponClass);
+    }
+
+    internal string GetWeaponElement(Build build, ItemBaseTypes catalog, string weaponClass)
+    {
+        var player = _playerService.SettingsPlayer;
+        return build == null ? player.StandaloneWeaponElement
+            : player.BuildWeaponElement ?? catalog.InferWeaponElement(build, weaponClass);
+    }
+
+    internal void SetWeaponElement(string value)
+    {
+        var player = _playerService.SettingsPlayer;
+        if (_build == null)
+        {
+            player.StandaloneWeaponElement = value;
+        }
+        else
+        {
+            player.BuildWeaponElement = value ?? string.Empty;
+        }
+
+        _playerService.Save();
     }
 
     internal IReadOnlyList<string> PreferredAttributes => GetPreferredAttributes(ItemDataLoader.Default.Current);
@@ -458,7 +479,8 @@ public class ItemFilterService
 
     private string GetBuildFilterRule(ItemBaseTypes catalog)
     {
-        var weaponRule = HighlightWeapon ? catalog.GetWeaponRule(GetWeaponClass(_build, catalog)) : null;
+        var weaponClass = HighlightWeapon ? GetWeaponClass(_build, catalog) : null;
+        var weaponRule = weaponClass == null ? null : catalog.GetWeaponRule(weaponClass, GetWeaponElement(_build, catalog, weaponClass));
         var attributeRule = GetBuildAttributeRule(catalog);
         if (weaponRule != null)
         {
