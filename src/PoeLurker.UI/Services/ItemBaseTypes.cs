@@ -17,6 +17,7 @@ internal sealed class ItemBaseTypes
         {
             new JsonStringEnumConverter<WeaponHandedness>(allowIntegerValues: false),
             new JsonStringEnumConverter<ItemAttribute>(allowIntegerValues: false),
+            new JsonStringEnumConverter<ItemElement>(allowIntegerValues: false),
         },
     };
 
@@ -212,7 +213,8 @@ internal sealed class ItemBaseTypes
                 throw new JsonException($"Invalid equipment metadata for '{item.Name}'.");
             }
 
-            bases.Add(new BaseType(item.Name, item.ItemClass, [.. item.AttributeRequirements ?? []], item.RequiredLevel, handedness));
+            bases.Add(new BaseType(item.Name, item.ItemClass, [.. item.AttributeRequirements ?? []], item.RequiredLevel, handedness,
+                [.. item.Element ?? []]));
         }
 
         return new ItemBaseTypes(data, version, bases.MoveToImmutable(), document.RootElement.Clone());
@@ -220,7 +222,8 @@ internal sealed class ItemBaseTypes
 
     private sealed record ItemData(string GameVersion, string[] ItemClasses, Dictionary<string, WeaponHandedness> WeaponClasses, BaseTypeData[] BaseTypes);
 
-    private sealed record BaseTypeData(string Name, string ItemClass, ItemAttribute[] AttributeRequirements, int? RequiredLevel);
+    private sealed record BaseTypeData(string Name, string ItemClass, ItemAttribute[] AttributeRequirements, int? RequiredLevel,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ItemElement[] Element);
 
     internal enum WeaponHandedness
     {
@@ -238,8 +241,15 @@ internal sealed class ItemBaseTypes
         Int = 4,
     }
 
+    internal enum ItemElement
+    {
+        Fire,
+        Cold,
+        Lightning,
+    }
+
     internal sealed record BaseType(string Name, string ItemClass, ImmutableArray<ItemAttribute> AttributeRequirements,
-        int? RequiredLevel, WeaponHandedness Handedness)
+        int? RequiredLevel, WeaponHandedness Handedness, ImmutableArray<ItemElement> Element)
     {
         internal bool IsWeapon => Handedness != WeaponHandedness.None;
     }
