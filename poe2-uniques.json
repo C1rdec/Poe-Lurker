@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-26T18:23:52.992874+00:00",
+  "updatedAtUtc": "2026-12-26T19:22:30.555571+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -71449,8 +71449,8 @@
           }
         ],
         "rates": {
-          "exalted": 347.2,
-          "chaos": 25.31
+          "exalted": 359.4,
+          "chaos": 24.79
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -71467,11 +71467,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 437.0,
-          "listingCount": 41,
+          "primaryValue": 438.6,
+          "listingCount": 37,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": 31.0,
+            "totalChange": 31.47,
             "data": [
               0,
               16.52,
@@ -71479,7 +71479,7 @@
               28.9,
               18.17,
               28.9,
-              31.0
+              31.47
             ]
           },
           "explicitModifiers": [
@@ -71503,11 +71503,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 28.0,
-          "listingCount": 70,
+          "primaryValue": 38.0,
+          "listingCount": 28,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 55.56,
+            "totalChange": 111.1,
             "data": [
               0,
               -5.56,
@@ -71515,7 +71515,7 @@
               55.56,
               77.78,
               77.78,
-              55.56
+              111.1
             ]
           },
           "explicitModifiers": [
@@ -71539,11 +71539,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 27.0,
+          "primaryValue": 29.0,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 77.14,
+            "totalChange": 90.26,
             "data": [
               0,
               11.53,
@@ -71551,7 +71551,7 @@
               57.46,
               64.02,
               77.14,
-              77.14
+              90.26
             ]
           },
           "explicitModifiers": [
@@ -71872,11 +71872,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 14.0,
-          "listingCount": 86,
+          "primaryValue": 13.0,
+          "listingCount": 105,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 55.56,
+            "totalChange": 44.44,
             "data": [
               0,
               11.11,
@@ -71884,7 +71884,7 @@
               44.44,
               66.67,
               55.56,
-              55.56
+              44.44
             ]
           },
           "explicitModifiers": [
@@ -71908,11 +71908,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 5.0,
-          "listingCount": 110,
+          "primaryValue": 4.59,
+          "listingCount": 83,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 298.3,
+            "totalChange": 265.4,
             "data": [
               0,
               -0.83,
@@ -71920,7 +71920,7 @@
               3.45,
               139.0,
               378.0,
-              298.3
+              265.4
             ]
           },
           "explicitModifiers": [
@@ -71946,10 +71946,10 @@
           "limitedTo": 1,
           "radius": "Small",
           "primaryValue": 3.55,
-          "listingCount": 3319,
+          "listingCount": 3594,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 76.07,
+            "totalChange": 75.97,
             "data": [
               0,
               98.28,
@@ -71957,7 +71957,7 @@
               104.8,
               101.3,
               60.57,
-              76.07
+              75.97
             ]
           },
           "explicitModifiers": [
@@ -72055,11 +72055,11 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Variable",
-          "primaryValue": 1.78,
-          "listingCount": 1817,
+          "primaryValue": 1.0,
+          "listingCount": 2096,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 561.0,
+            "totalChange": 271.8,
             "data": [
               0,
               -31.74,
@@ -72067,7 +72067,7 @@
               271.8,
               643.6,
               425.4,
-              561.0
+              271.8
             ]
           },
           "explicitModifiers": [
@@ -72124,11 +72124,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "radius": "Very Large",
-          "primaryValue": 1.38,
-          "listingCount": 5037,
+          "primaryValue": 1.0,
+          "listingCount": 5398,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 46.89,
+            "totalChange": 6.22,
             "data": [
               0,
               36.13,
@@ -72136,7 +72136,7 @@
               37.93,
               43.82,
               6.22,
-              46.89
+              6.22
             ]
           },
           "explicitModifiers": [
@@ -72178,6 +72178,10 @@
             },
             {
               "text": "Conquered Attribute Passive Skills also grant +(5-8) to [Intelligence]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Attribute Passive Skills also grant +6 to [Strength]",
               "optional": true
             },
             {
@@ -72250,6 +72254,111 @@
           }
         },
         {
+          "id": 404,
+          "itemId": "The Adorned Diamond",
+          "detailsId": "the-adorned-diamond",
+          "name": "The Adorned",
+          "baseType": "Diamond",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1RyaWFsbWFzdGVySmV3ZWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa6b8d5683/TrialmasterJewel.png",
+          "flavourText": "At their height, the Vaal glittered under the sun.\r\nA decade, a century, an aeon of prosperity...\r\nnow nothing more than a passing wonder.",
+          "levelRequired": 0,
+          "category": "[Jewel]",
+          "limitedTo": 1,
+          "primaryValue": 0.8068,
+          "listingCount": 1092,
+          "corrupted": true,
+          "sparkLine": {
+            "totalChange": 79.97,
+            "data": [
+              0,
+              -18.09,
+              -37.5,
+              -12.22,
+              2.87,
+              24.64,
+              79.97
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(1-23)% reduced [Fire] Damage",
+              "optional": true
+            },
+            {
+              "text": "(13-124)% increased Effect of [Jewel] Socket Passive Skills\ncontaining [Corrupted] [ItemRarity|Magic] [Jewel|Jewels]",
+              "optional": true
+            },
+            {
+              "text": "(2-12)% increased Global [Physical] Damage",
+              "optional": true
+            },
+            {
+              "text": "(2-29)% reduced [Chaos] Damage",
+              "optional": true
+            },
+            {
+              "text": "(3-30)% reduced [Evasion|Evasion Rating]",
+              "optional": true
+            },
+            {
+              "text": "+(-28-28) to maximum [EnergyShield|Energy Shield]",
+              "optional": true
+            },
+            {
+              "text": "(1-21)% increased [Chaos] Damage",
+              "optional": true
+            },
+            {
+              "text": "(5-13)% increased [Fire] Damage",
+              "optional": true
+            },
+            {
+              "text": "(4-26)% reduced [Cold] Damage",
+              "optional": true
+            },
+            {
+              "text": "(1-30)% reduced [Lightning] Damage",
+              "optional": true
+            },
+            {
+              "text": "(6-19)% increased [Armour]",
+              "optional": true
+            },
+            {
+              "text": "[Minion|Minions] deal (6-30)% reduced Damage",
+              "optional": true
+            },
+            {
+              "text": "(1-18)% increased [Evasion|Evasion Rating]",
+              "optional": true
+            },
+            {
+              "text": "[Minion|Minions] deal (1-13)% increased Damage",
+              "optional": true
+            },
+            {
+              "text": "(3-30)% reduced Global [Physical] Damage",
+              "optional": true
+            },
+            {
+              "text": "(1-30)% reduced [Armour]",
+              "optional": true
+            },
+            {
+              "text": "(3-9)% increased Effect of [Jewel] Socket Passive Skills\ncontaining [Corrupted] [ItemRarity|Rare] [Jewel|Jewels]",
+              "optional": true
+            },
+            {
+              "text": "(1-19)% increased [Cold] Damage",
+              "optional": true
+            },
+            {
+              "text": "(3-24)% increased [Lightning] Damage",
+              "optional": true
+            }
+          ]
+        },
+        {
           "id": 378,
           "itemId": "Heart of the Well Diamond",
           "detailsId": "heart-of-the-well-diamond",
@@ -72260,11 +72369,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.7902,
+          "primaryValue": 0.7987,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 17.51,
+            "totalChange": 18.78,
             "data": [
               0,
               -18.09,
@@ -72272,7 +72381,7 @@
               -24.43,
               25.36,
               48.71,
-              17.51
+              18.78
             ]
           },
           "explicitModifiers": [
@@ -72489,7 +72598,7 @@
               "optional": true
             },
             {
-              "text": "(42-60)% increased [IceCrystals|Ice Crystal] Life",
+              "text": "(40-60)% increased [IceCrystals|Ice Crystal] Life",
               "optional": true
             },
             {
@@ -72517,10 +72626,6 @@
               "optional": true
             },
             {
-              "text": "(40-57)% increased [EnergyShield|Energy Shield] from Equipped Body Armour",
-              "optional": true
-            },
-            {
               "text": "[Minion|Minions] Regenerate (1.1-2.9)% of maximum Life per second",
               "optional": true
             },
@@ -72539,6 +72644,10 @@
             {
               "text": "(40-60)% increased [Evasion] Rating from Equipped Body Armour",
               "optional": true
+            },
+            {
+              "text": "(40-58)% increased [EnergyShield|Energy Shield] from Equipped Body Armour",
+              "optional": true
             }
           ]
         },
@@ -72553,11 +72662,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "radius": "Very Large",
-          "primaryValue": 0.4307,
-          "listingCount": 8737,
+          "primaryValue": 0.4034,
+          "listingCount": 9589,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 37.24,
+            "totalChange": 28.55,
             "data": [
               0,
               -18.09,
@@ -72565,7 +72674,7 @@
               -12.22,
               48.31,
               67.74,
-              37.24
+              28.55
             ]
           },
           "explicitModifiers": [
@@ -72591,111 +72700,6 @@
           ]
         },
         {
-          "id": 404,
-          "itemId": "The Adorned Diamond",
-          "detailsId": "the-adorned-diamond",
-          "name": "The Adorned",
-          "baseType": "Diamond",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1RyaWFsbWFzdGVySmV3ZWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/fa6b8d5683/TrialmasterJewel.png",
-          "flavourText": "At their height, the Vaal glittered under the sun.\r\nA decade, a century, an aeon of prosperity...\r\nnow nothing more than a passing wonder.",
-          "levelRequired": 0,
-          "category": "[Jewel]",
-          "limitedTo": 1,
-          "primaryValue": 0.3951,
-          "listingCount": 990,
-          "corrupted": true,
-          "sparkLine": {
-            "totalChange": -11.87,
-            "data": [
-              0,
-              -18.09,
-              -37.5,
-              -12.22,
-              2.87,
-              24.64,
-              -11.87
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(1-23)% reduced [Fire] Damage",
-              "optional": true
-            },
-            {
-              "text": "(13-124)% increased Effect of [Jewel] Socket Passive Skills\ncontaining [Corrupted] [ItemRarity|Magic] [Jewel|Jewels]",
-              "optional": true
-            },
-            {
-              "text": "(2-12)% increased Global [Physical] Damage",
-              "optional": true
-            },
-            {
-              "text": "(2-29)% reduced [Chaos] Damage",
-              "optional": true
-            },
-            {
-              "text": "(3-30)% reduced [Evasion|Evasion Rating]",
-              "optional": true
-            },
-            {
-              "text": "+(-28-28) to maximum [EnergyShield|Energy Shield]",
-              "optional": true
-            },
-            {
-              "text": "(1-21)% increased [Chaos] Damage",
-              "optional": true
-            },
-            {
-              "text": "(4-19)% increased [Cold] Damage",
-              "optional": true
-            },
-            {
-              "text": "(5-13)% increased [Fire] Damage",
-              "optional": true
-            },
-            {
-              "text": "(4-26)% reduced [Cold] Damage",
-              "optional": true
-            },
-            {
-              "text": "(1-30)% reduced [Lightning] Damage",
-              "optional": true
-            },
-            {
-              "text": "(6-19)% increased [Armour]",
-              "optional": true
-            },
-            {
-              "text": "[Minion|Minions] deal (6-30)% reduced Damage",
-              "optional": true
-            },
-            {
-              "text": "(1-18)% increased [Evasion|Evasion Rating]",
-              "optional": true
-            },
-            {
-              "text": "[Minion|Minions] deal (1-10)% increased Damage",
-              "optional": true
-            },
-            {
-              "text": "(3-30)% reduced Global [Physical] Damage",
-              "optional": true
-            },
-            {
-              "text": "(1-30)% reduced [Armour]",
-              "optional": true
-            },
-            {
-              "text": "(3-9)% increased Effect of [Jewel] Socket Passive Skills\ncontaining [Corrupted] [ItemRarity|Rare] [Jewel|Jewels]",
-              "optional": true
-            },
-            {
-              "text": "(3-24)% increased [Lightning] Damage",
-              "optional": true
-            }
-          ]
-        },
-        {
           "id": 400,
           "itemId": "Flesh Crucible Diamond",
           "detailsId": "flesh-crucible-diamond",
@@ -72706,11 +72710,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.1976,
-          "listingCount": 4156,
+          "primaryValue": 0.2017,
+          "listingCount": 4491,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -10.07,
+            "totalChange": -8.18,
             "data": [
               0,
               -16.42,
@@ -72718,7 +72722,7 @@
               -46.26,
               -23.25,
               -7.84,
-              -10.07
+              -8.18
             ]
           },
           "explicitModifiers": [
@@ -72764,6 +72768,10 @@
             },
             {
               "text": "[TrarthanRebellionTechnique|Trarthan Rebellion Technique]",
+              "optional": true
+            },
+            {
+              "text": "[TrustedKinship|Trusted Kinship]",
               "optional": true
             },
             {
@@ -72868,11 +72876,11 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 0.03951,
-          "listingCount": 8539,
+          "primaryValue": 0.04034,
+          "listingCount": 9060,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -11.87,
+            "totalChange": -10.02,
             "data": [
               0,
               -26.52,
@@ -72880,7 +72888,7 @@
               -12.22,
               -5.98,
               -9.68,
-              -11.87
+              -10.02
             ]
           },
           "explicitModifiers": [
@@ -73005,11 +73013,11 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.00288,
+          "primaryValue": 0.00278,
           "listingCount": 10000,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -25,
+            "totalChange": -27.6,
             "data": [
               0,
               -14.32,
@@ -73017,10 +73025,22 @@
               -14.06,
               -10.68,
               -17.19,
-              -25
+              -27.6
             ]
           },
           "explicitModifiers": [
+            {
+              "text": "+(1-2) to Level of all Electrocution Trap Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Iron Ward Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Voltaic Grenade Skills",
+              "optional": true
+            },
             {
               "text": "+1 to Level of all Glacial Cascade Skills",
               "optional": true
@@ -73419,10 +73439,6 @@
             },
             {
               "text": "+(1-2) to Level of all Detonate Dead Skills",
-              "optional": true
-            },
-            {
-              "text": "+1 to Level of all Electrocution Trap Skills",
               "optional": true
             },
             {
@@ -73827,8 +73843,8 @@
           }
         ],
         "rates": {
-          "exalted": 347.2,
-          "chaos": 25.31
+          "exalted": 365.8,
+          "chaos": 24.92
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -73844,11 +73860,11 @@
           "flavourText": "In the coldest depths of the Winter of the World, overrun by darkness and fighting to the last, life itself clung to existence by the barest remaining thread.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 2614,
-          "listingCount": 29,
+          "primaryValue": 2443,
+          "listingCount": 24,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 102.4,
+            "totalChange": 89.09,
             "data": [
               0,
               47.91,
@@ -73856,7 +73872,7 @@
               209.1,
               96.97,
               93.45,
-              102.4
+              89.09
             ]
           },
           "explicitModifiers": [
@@ -73908,7 +73924,7 @@
           "levelRequired": 0,
           "category": "Relic",
           "primaryValue": 3.0,
-          "listingCount": 1085,
+          "listingCount": 863,
           "corrupted": false,
           "sparkLine": {
             "totalChange": 91.2,
@@ -73963,11 +73979,11 @@
           "flavourText": "All rejoiced when Solerai and Lundara shattered the grey sky,\r\nbut with the cold banished, sandier climes began to creep in...",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.01152,
-          "listingCount": 132,
+          "primaryValue": 0.00793,
+          "listingCount": 142,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 241.8,
+            "totalChange": 135.3,
             "data": [
               0,
               378.9,
@@ -73975,7 +73991,7 @@
               95.55,
               103.6,
               89.02,
-              241.8
+              135.3
             ]
           },
           "explicitModifiers": [
@@ -74003,55 +74019,6 @@
           ]
         },
         {
-          "id": 397,
-          "itemId": "The Burden of Leadership Tapestry Relic",
-          "detailsId": "the-burden-of-leadership-tapestry-relic",
-          "name": "The Burden of Leadership",
-          "baseType": "Tapestry Relic",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmVsaWNzL1JlbGljVW5pcXVlM3gxIiwidyI6MywiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0fd744ac28/RelicUnique3x1.png",
-          "flavourText": "The path forward is unknown,\r\nbut someone must lead.\r\nLet it be the best of us.",
-          "levelRequired": 0,
-          "category": "Relic",
-          "primaryValue": 0.00576,
-          "listingCount": 555,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 70.92,
-            "data": [
-              0,
-              95.55,
-              89.32,
-              95.55,
-              103.6,
-              -5.64,
-              70.92
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Zarokh, the Temporal drops Sekhema's Resolve",
-              "optional": false,
-              "statIds": [
-                "map_sanctum_boss_drop_unique_3"
-              ]
-            },
-            {
-              "text": "Rooms are unknown on the Trial Map",
-              "optional": false,
-              "statIds": [
-                "sanctum_hide_room_all"
-              ]
-            },
-            {
-              "text": "This item is destroyed when applied to a Trial",
-              "optional": false,
-              "statIds": [
-                "local_unique_relic_sanctum_level_restriction"
-              ]
-            }
-          ]
-        },
-        {
           "id": 394,
           "itemId": "The Peacemaker's Draught Amphora Relic",
           "detailsId": "the-peacemakers-draught-amphora-relic",
@@ -74061,11 +74028,11 @@
           "flavourText": "Centuries of peace brought immense wealth to Keth,\r\nbut many worried that it had also left the people soft.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00498,
-          "listingCount": 617,
+          "primaryValue": 0.00273,
+          "listingCount": 686,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 29.69,
+            "totalChange": -28.91,
             "data": [
               0,
               -14.32,
@@ -74073,7 +74040,7 @@
               71.61,
               78.65,
               -17.19,
-              29.69
+              -28.91
             ]
           },
           "explicitModifiers": [
@@ -74089,6 +74056,55 @@
               "optional": false,
               "statIds": [
                 "map_player_armour_evasion_energy_shield_are_zero"
+              ]
+            },
+            {
+              "text": "This item is destroyed when applied to a Trial",
+              "optional": false,
+              "statIds": [
+                "local_unique_relic_sanctum_level_restriction"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 397,
+          "itemId": "The Burden of Leadership Tapestry Relic",
+          "detailsId": "the-burden-of-leadership-tapestry-relic",
+          "name": "The Burden of Leadership",
+          "baseType": "Tapestry Relic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmVsaWNzL1JlbGljVW5pcXVlM3gxIiwidyI6MywiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0fd744ac28/RelicUnique3x1.png",
+          "flavourText": "The path forward is unknown,\r\nbut someone must lead.\r\nLet it be the best of us.",
+          "levelRequired": 0,
+          "category": "Relic",
+          "primaryValue": 0.00273,
+          "listingCount": 591,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -18.99,
+            "data": [
+              0,
+              95.55,
+              89.32,
+              95.55,
+              103.6,
+              -5.64,
+              -18.99
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Zarokh, the Temporal drops Sekhema's Resolve",
+              "optional": false,
+              "statIds": [
+                "map_sanctum_boss_drop_unique_3"
+              ]
+            },
+            {
+              "text": "Rooms are unknown on the Trial Map",
+              "optional": false,
+              "statIds": [
+                "sanctum_hide_room_all"
               ]
             },
             {
@@ -74128,8 +74144,8 @@
           }
         ],
         "rates": {
-          "exalted": 347.2,
-          "chaos": 25.31
+          "exalted": 365.8,
+          "chaos": 24.92
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -74145,11 +74161,11 @@
           "flavourText": "\"I see a pattern in these towers. Whoever the Precursors were, they sought to master\r\nthis world, to shape it as they saw fit. My people had the same ambition...\"",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 5.53,
-          "listingCount": 3051,
+          "primaryValue": 6.22,
+          "listingCount": 1791,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.8,
+            "totalChange": -7.56,
             "data": [
               0,
               17.56,
@@ -74157,7 +74173,7 @@
               21.72,
               22.49,
               5.37,
-              -17.8
+              -7.56
             ]
           },
           "implicitModifiers": [
@@ -74180,6 +74196,101 @@
           ]
         },
         {
+          "id": 412,
+          "itemId": "Visions of Paradise Irradiated Tablet",
+          "detailsId": "visions-of-paradise-irradiated-tablet",
+          "name": "Visions of Paradise",
+          "baseType": "Irradiated Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljVW5pcXVlMyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6fffa18e78/PrecursorTabletGenericUnique3.png",
+          "flavourText": "\"If they had ever completed the tower network,\r\nit could have changed the face of the world...\"",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 3.0,
+          "listingCount": 828,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 45.79,
+            "data": [
+              0,
+              -2.8,
+              22.47,
+              -2.8,
+              24.92,
+              37.74,
+              45.79
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_irradiated_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "If Map was not previously [IrradiatedNonAtlas|Irradiated], completing Map adds [IrradiatedNonAtlas|Irradiation] instead",
+              "optional": false,
+              "statIds": [
+                "map_add_irradiation_instead_of_completing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 408,
+          "itemId": "Unforeseen Consequences Abyss Tablet",
+          "detailsId": "unforeseen-consequences-abyss-tablet",
+          "name": "Unforeseen Consequences",
+          "baseType": "Abyss Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzc1VuaXF1ZTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a5c2d8a638/PrecursorTabletAbyssUnique1.png",
+          "flavourText": "The Well was naught.\r\nThe Precursors dug too deep.\r\nThe Well always had been.",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.7625,
+          "listingCount": 1559,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -14.96,
+            "data": [
+              0,
+              -5.8,
+              -31.0,
+              -34.61,
+              -33.93,
+              -36.78,
+              -14.96
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_abyss_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Map is overrun by the [ContainsAbyss|Abyssal]",
+              "optional": false,
+              "statIds": [
+                "map_abyss_overrun_no_monsters"
+              ]
+            },
+            {
+              "text": "Map contains (14-18) additional [ContainsAbyss|Abysses]",
+              "optional": false,
+              "statIds": [
+                "map_abyss_overrun_extra_pits"
+              ]
+            }
+          ]
+        },
+        {
           "id": 870,
           "itemId": "Anoint in Blood Irradiated Tablet",
           "detailsId": "anoint-in-blood-irradiated-tablet",
@@ -74189,11 +74300,11 @@
           "flavourText": "An offering of blood to whet their sanguine appetite.\r\nInvoke the pact, and slake their violent thirst.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 4.0,
-          "listingCount": 385,
+          "primaryValue": 0.4013,
+          "listingCount": 601,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -56.52,
+            "totalChange": -95.64,
             "data": [
               null,
               null,
@@ -74201,12 +74312,12 @@
               null,
               0,
               -34.78,
-              -56.52
+              -95.64
             ]
           },
           "implicitModifiers": [
             {
-              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n(2-3) uses remaining",
+              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n(1-3) uses remaining",
               "optional": false,
               "statIds": [
                 "tower_add_irradiated_to_X_maps"
@@ -74289,101 +74400,6 @@
           ]
         },
         {
-          "id": 412,
-          "itemId": "Visions of Paradise Irradiated Tablet",
-          "detailsId": "visions-of-paradise-irradiated-tablet",
-          "name": "Visions of Paradise",
-          "baseType": "Irradiated Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljVW5pcXVlMyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6fffa18e78/PrecursorTabletGenericUnique3.png",
-          "flavourText": "\"If they had ever completed the tower network,\r\nit could have changed the face of the world...\"",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 2.49,
-          "listingCount": 1429,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 20.97,
-            "data": [
-              0,
-              -2.8,
-              22.47,
-              -2.8,
-              24.92,
-              37.74,
-              20.97
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining",
-              "optional": false,
-              "statIds": [
-                "tower_add_irradiated_to_X_maps"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "If Map was not previously [IrradiatedNonAtlas|Irradiated], completing Map adds [IrradiatedNonAtlas|Irradiation] instead",
-              "optional": false,
-              "statIds": [
-                "map_add_irradiation_instead_of_completing"
-              ]
-            }
-          ]
-        },
-        {
-          "id": 408,
-          "itemId": "Unforeseen Consequences Abyss Tablet",
-          "detailsId": "unforeseen-consequences-abyss-tablet",
-          "name": "Unforeseen Consequences",
-          "baseType": "Abyss Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzc1VuaXF1ZTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a5c2d8a638/PrecursorTabletAbyssUnique1.png",
-          "flavourText": "The Well was naught.\r\nThe Precursors dug too deep.\r\nThe Well always had been.",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.5926,
-          "listingCount": 2095,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -33.9,
-            "data": [
-              0,
-              -5.8,
-              -31.0,
-              -34.61,
-              -33.93,
-              -36.78,
-              -33.9
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining",
-              "optional": false,
-              "statIds": [
-                "tower_add_abyss_to_X_maps"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Map is overrun by the [ContainsAbyss|Abyssal]",
-              "optional": false,
-              "statIds": [
-                "map_abyss_overrun_no_monsters"
-              ]
-            },
-            {
-              "text": "Map contains (14-18) additional [ContainsAbyss|Abysses]",
-              "optional": false,
-              "statIds": [
-                "map_abyss_overrun_extra_pits"
-              ]
-            }
-          ]
-        },
-        {
           "id": 406,
           "itemId": "Freedom of Faith Ritual Tablet",
           "detailsId": "freedom-of-faith-ritual-tablet",
@@ -74393,11 +74409,11 @@
           "flavourText": "When darkness comes, we pray for light.\r\nWhen darkness is all that there is,\r\nwe pray for death.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1976,
-          "listingCount": 8081,
+          "primaryValue": 0.1605,
+          "listingCount": 8445,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -11.87,
+            "totalChange": -28.39,
             "data": [
               0,
               -1.71,
@@ -74405,7 +74421,7 @@
               -29.78,
               -5.62,
               26.45,
-              -11.87
+              -28.39
             ]
           },
           "implicitModifiers": [
@@ -74444,11 +74460,11 @@
           "flavourText": "Darkness and light, naught but forest between.\r\nAs the forest fades, the twilight hunt begins.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.07902,
-          "listingCount": 2215,
+          "primaryValue": 0.08026,
+          "listingCount": 2306,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 76.27,
+            "totalChange": 79.03,
             "data": [
               0,
               -41.22,
@@ -74456,7 +74472,7 @@
               -12.22,
               363.0,
               171.0,
-              76.27
+              79.03
             ]
           },
           "implicitModifiers": [
@@ -74488,11 +74504,11 @@
           "flavourText": "A simple instruction that will purify an entire region,\r\nmaking it safe and kind for weary travellers.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.0288,
-          "listingCount": 7646,
+          "primaryValue": 0.02706,
+          "listingCount": 8076,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -35.76,
+            "totalChange": -39.64,
             "data": [
               0,
               -18.09,
@@ -74500,7 +74516,7 @@
               -12.22,
               -5.62,
               -9.68,
-              -35.76
+              -39.64
             ]
           },
           "implicitModifiers": [
@@ -74537,6 +74553,67 @@
           ]
         },
         {
+          "id": 530,
+          "itemId": "Mastered Domain Irradiated Tablet",
+          "detailsId": "mastered-domain-irradiated-tablet",
+          "name": "Mastered Domain",
+          "baseType": "Irradiated Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRNYXN0ZXJlZERvbWFpbiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b9d8f1bd46/PrecursorTabletMasteredDomain.png",
+          "flavourText": "For a brief shining time, the Precursors\r\ncould resculpt the world as they saw fit.",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.01093,
+          "listingCount": 9916,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -35.1,
+            "data": [
+              0,
+              -41.33,
+              -20.19,
+              -41.27,
+              -40.91,
+              -62.17,
+              -35.1
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_irradiated_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Map also counts as a [Biome|Desert] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Forest] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Grass] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Mountain] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Water] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Swamp] Map",
+              "optional": true
+            }
+          ]
+        },
+        {
           "id": 409,
           "itemId": "Wraeclast Besieged Breach Tablet",
           "detailsId": "wraeclast-besieged-breach-tablet",
@@ -74546,11 +74623,11 @@
           "flavourText": "In his broken madness, Xesht spills forth the hordes,\r\nreaching out to wreak pain and ruination.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00576,
+          "primaryValue": 0.00547,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -87.15,
+            "totalChange": -87.8,
             "data": [
               0,
               -63.26,
@@ -74558,7 +74635,7 @@
               -77.94,
               -69.37,
               -78.67,
-              -87.15
+              -87.8
             ]
           },
           "implicitModifiers": [
@@ -74618,11 +74695,11 @@
           "flavourText": "The lash of the whip,\r\nthe ire of the tithe...\r\nthe press of the boot.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00576,
-          "listingCount": 4644,
+          "primaryValue": 0.00547,
+          "listingCount": 4302,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -75.57,
+            "totalChange": -76.8,
             "data": [
               0,
               -58.1,
@@ -74630,7 +74707,7 @@
               -58.06,
               -70.91,
               -59.46,
-              -75.57
+              -76.8
             ]
           },
           "implicitModifiers": [
@@ -74649,67 +74726,6 @@
               "statIds": [
                 "map_unique_boss_num_additional_modifiers"
               ]
-            }
-          ]
-        },
-        {
-          "id": 530,
-          "itemId": "Mastered Domain Irradiated Tablet",
-          "detailsId": "mastered-domain-irradiated-tablet",
-          "name": "Mastered Domain",
-          "baseType": "Irradiated Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRNYXN0ZXJlZERvbWFpbiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b9d8f1bd46/PrecursorTabletMasteredDomain.png",
-          "flavourText": "For a brief shining time, the Precursors\r\ncould resculpt the world as they saw fit.",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.00576,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -65.8,
-            "data": [
-              0,
-              -41.33,
-              -20.19,
-              -41.27,
-              -40.91,
-              -62.17,
-              -65.8
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining",
-              "optional": false,
-              "statIds": [
-                "tower_add_irradiated_to_X_maps"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Map also counts as a [Biome|Desert] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Forest] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Grass] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Mountain] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Water] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Swamp] Map",
-              "optional": true
             }
           ]
         }
