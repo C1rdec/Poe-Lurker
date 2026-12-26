@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-26T00:39:53.893579+00:00",
+  "updatedAtUtc": "2026-12-26T01:23:23.643616+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -71221,8 +71221,8 @@
           }
         ],
         "rates": {
-          "exalted": 314.0,
-          "chaos": 24.7
+          "exalted": 347.2,
+          "chaos": 25.31
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -71239,19 +71239,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 430.0,
-          "listingCount": 43,
+          "primaryValue": 437.0,
+          "listingCount": 41,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": 38.98,
+            "totalChange": 31.0,
             "data": [
               0,
-              7.82,
-              25.63,
-              41.76,
-              38.98,
-              27.41,
-              38.98
+              16.52,
+              31.47,
+              28.9,
+              18.17,
+              28.9,
+              31.0
             ]
           },
           "explicitModifiers": [
@@ -71275,19 +71275,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 32.0,
-          "listingCount": 34,
+          "primaryValue": 28.0,
+          "listingCount": 70,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 68.42,
+            "totalChange": 55.56,
             "data": [
               0,
-              -5.26,
-              -10.53,
-              -5.26,
-              47.37,
-              68.42,
-              68.42
+              -5.56,
+              0,
+              55.56,
+              77.78,
+              77.78,
+              55.56
             ]
           },
           "explicitModifiers": [
@@ -71315,15 +71315,15 @@
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 85.57,
+            "totalChange": 77.14,
             "data": [
               0,
-              4.76,
-              16.84,
-              30.59,
-              64.95,
-              71.83,
-              85.57
+              11.53,
+              24.65,
+              57.46,
+              64.02,
+              77.14,
+              77.14
             ]
           },
           "explicitModifiers": [
@@ -71645,18 +71645,18 @@
           "category": "[Jewel]",
           "limitedTo": 3,
           "primaryValue": 14.0,
-          "listingCount": 76,
+          "listingCount": 86,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 75,
+            "totalChange": 55.56,
             "data": [
               0,
-              12.5,
-              25,
-              150,
-              62.5,
-              87.5,
-              75
+              11.11,
+              122.2,
+              44.44,
+              66.67,
+              55.56,
+              55.56
             ]
           },
           "explicitModifiers": [
@@ -71680,19 +71680,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 6.0,
-          "listingCount": 65,
+          "primaryValue": 5.0,
+          "listingCount": 110,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 426.2,
+            "totalChange": 298.3,
             "data": [
               0,
-              10.08,
-              9.17,
-              27.66,
-              13.88,
-              163.1,
-              426.2
+              -0.83,
+              15.96,
+              3.45,
+              139.0,
+              378.0,
+              298.3
             ]
           },
           "explicitModifiers": [
@@ -71717,19 +71717,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 3.24,
-          "listingCount": 3164,
+          "primaryValue": 3.55,
+          "listingCount": 3319,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 29.13,
+            "totalChange": 76.07,
             "data": [
               0,
-              -19.58,
-              59.45,
-              99.32,
-              64.71,
-              61.92,
-              29.13
+              98.28,
+              147.8,
+              104.8,
+              101.3,
+              60.57,
+              76.07
             ]
           },
           "explicitModifiers": [
@@ -71827,19 +71827,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Variable",
-          "primaryValue": 1.41,
-          "listingCount": 1457,
+          "primaryValue": 1.78,
+          "listingCount": 1817,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 342.6,
+            "totalChange": 561.0,
             "data": [
               0,
-              -15.75,
-              -42.49,
-              -20.21,
-              213.2,
-              526.4,
-              342.6
+              -31.74,
+              -5.3,
+              271.8,
+              643.6,
+              425.4,
+              561.0
             ]
           },
           "explicitModifiers": [
@@ -71886,6 +71886,142 @@
           ]
         },
         {
+          "id": 384,
+          "itemId": "Undying Hate Timeless Jewel",
+          "detailsId": "undying-hate-timeless-jewel",
+          "name": "Undying Hate",
+          "baseType": "Timeless Jewel",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvVW5keWluZ0hhdHJlZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/077ca94281/UndyingHatred.png",
+          "flavourText": "They believed themselves driven by necessity,\r\nbut that desperation made them monstrous.",
+          "levelRequired": 0,
+          "category": "[Jewel]",
+          "radius": "Very Large",
+          "primaryValue": 1.38,
+          "listingCount": 5037,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 46.89,
+            "data": [
+              0,
+              36.13,
+              6.22,
+              37.93,
+              43.82,
+              6.22,
+              46.89
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Glorifying the defilement of (4757-25862) souls in tribute to Amanamu\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "optional": true
+            },
+            {
+              "text": "Glorifying the defilement of (331-30929) souls in tribute to Kurgal\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "optional": true
+            },
+            {
+              "text": "Glorifying the defilement of (163-30805) souls in tribute to Ulaman\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "optional": true
+            },
+            {
+              "text": "Glorifying the defilement of (222-30522) souls in tribute to Tecrod\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "optional": true
+            },
+            {
+              "text": "Glorifying the defilement of (162-30669) souls in tribute to Kulemak\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "optional": true
+            },
+            {
+              "text": "[Historic]",
+              "optional": false
+            },
+            {
+              "text": "Conquered Attribute Passive Skills also grant +6 to [Dexterity]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Attribute Passive Skills also grant +(2-3) to Tribute",
+              "optional": true
+            },
+            {
+              "text": "Conquered Attribute Passive Skills also grant +(2-3) to all [Attributes|Attributes]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Attribute Passive Skills also grant +(5-8) to [Intelligence]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant (3-4)% increased [Chaos|Chaos] damage",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant (3-4)% increased [ElementalDamage|Elemental Damage]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant [Minion|Minions] deal 3% increased damage",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant 4% increased [AilmentThreshold|Elemental Ailment Threshold]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant 4% increased [Armour]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant 3% increased [EnergyShield|Energy Shield]",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant (2-3)% increased Mana Regeneration rate",
+              "optional": true
+            },
+            {
+              "text": "Conquered Small Passive Skills also grant 4% increased [Attack] damage",
+              "optional": true
+            },
+            {
+              "text": "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_24|Kingslayer]",
+              "optional": true
+            },
+            {
+              "text": "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_11|Grand Tribute]",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": 402,
+          "itemId": "Megalomaniac Diamond",
+          "detailsId": "megalomaniac-diamond",
+          "name": "Megalomaniac",
+          "baseType": "Diamond",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0RlbGlyaXVtSmV3ZWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1d171dc8b/DeliriumJewel.png",
+          "flavourText": "If you're going to act like you're better\r\nthan everyone else, make sure you are.",
+          "levelRequired": 0,
+          "category": "[Jewel]",
+          "limitedTo": 1,
+          "primaryValue": 1.0,
+          "listingCount": 10000,
+          "corrupted": true,
+          "sparkLine": {
+            "totalChange": -50,
+            "data": [
+              0,
+              -50,
+              -50,
+              -50,
+              -50,
+              -50,
+              -50
+            ]
+          }
+        },
+        {
           "id": 378,
           "itemId": "Heart of the Well Diamond",
           "detailsId": "heart-of-the-well-diamond",
@@ -71896,19 +72032,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 1.0,
+          "primaryValue": 0.7902,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 56.61,
+            "totalChange": 17.51,
             "data": [
               0,
-              5.31,
-              -13.74,
-              5.24,
-              -20.41,
-              32.02,
-              56.61
+              -18.09,
+              -0.07,
+              -24.43,
+              25.36,
+              48.71,
+              17.51
             ]
           },
           "explicitModifiers": [
@@ -72137,7 +72273,7 @@
               "optional": true
             },
             {
-              "text": "Gain [Physical|Physical] [Thorns|Thorns] damage equal to (4.02-4.53)% of [ItemArmour|Item Armour] on [Equipped] Body Armour",
+              "text": "Gain [Physical|Physical] [Thorns|Thorns] damage equal to (4.02-4.54)% of [ItemArmour|Item Armour] on [Equipped] Body Armour",
               "optional": true
             },
             {
@@ -72179,140 +72315,52 @@
           ]
         },
         {
-          "id": 384,
-          "itemId": "Undying Hate Timeless Jewel",
-          "detailsId": "undying-hate-timeless-jewel",
-          "name": "Undying Hate",
+          "id": 383,
+          "itemId": "Heroic Tragedy Timeless Jewel",
+          "detailsId": "heroic-tragedy-timeless-jewel",
+          "name": "Heroic Tragedy",
           "baseType": "Timeless Jewel",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvVW5keWluZ0hhdHJlZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/077ca94281/UndyingHatred.png",
-          "flavourText": "They believed themselves driven by necessity,\r\nbut that desperation made them monstrous.",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0V4cGVkaXRpb25KZXdlbCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8356e82d27/ExpeditionJewel.png",
+          "flavourText": "They believed themselves courageous and selfless,\r\nbut that bravery became the doom at their door.",
           "levelRequired": 0,
           "category": "[Jewel]",
           "radius": "Very Large",
-          "primaryValue": 1.0,
-          "listingCount": 5001,
+          "primaryValue": 0.4307,
+          "listingCount": 8737,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -7.49,
+            "totalChange": 37.24,
             "data": [
               0,
-              -12.91,
-              18.55,
-              -7.49,
-              20.13,
-              25.25,
-              -7.49
+              -18.09,
+              -18.83,
+              -12.22,
+              48.31,
+              67.74,
+              37.24
             ]
           },
           "explicitModifiers": [
             {
-              "text": "Glorifying the defilement of (4757-25862) souls in tribute to Amanamu\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "text": "Remembrancing (112-7959) songworthy deeds by the line of Medved\nPassives in radius are Conquered by the Kalguur",
               "optional": true
             },
             {
-              "text": "Glorifying the defilement of (331-30929) souls in tribute to Kurgal\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "text": "Remembrancing (1680-4004) songworthy deeds by the line of Vorana\nPassives in radius are Conquered by the Kalguur",
               "optional": true
             },
             {
-              "text": "Glorifying the defilement of (163-30805) souls in tribute to Ulaman\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
-              "optional": true
-            },
-            {
-              "text": "Glorifying the defilement of (222-30522) souls in tribute to Tecrod\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
-              "optional": true
-            },
-            {
-              "text": "Glorifying the defilement of (162-30669) souls in tribute to Kulemak\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]",
+              "text": "Remembrancing (113-7980) songworthy deeds by the line of Olroth\nPassives in radius are Conquered by the Kalguur",
               "optional": true
             },
             {
               "text": "[Historic]",
-              "optional": false
-            },
-            {
-              "text": "Conquered Attribute Passive Skills also grant +6 to [Dexterity]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Attribute Passive Skills also grant +(2-3) to Tribute",
-              "optional": true
-            },
-            {
-              "text": "Conquered Attribute Passive Skills also grant +(2-3) to all [Attributes|Attributes]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Attribute Passive Skills also grant +(5-8) to [Intelligence]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant (3-4)% increased [Chaos|Chaos] damage",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant (3-4)% increased [ElementalDamage|Elemental Damage]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant [Minion|Minions] deal 3% increased damage",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant 4% increased [AilmentThreshold|Elemental Ailment Threshold]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant 4% increased [Armour]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant 3% increased [EnergyShield|Energy Shield]",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant (2-3)% increased Mana Regeneration rate",
-              "optional": true
-            },
-            {
-              "text": "Conquered Small Passive Skills also grant 4% increased [Attack] damage",
-              "optional": true
-            },
-            {
-              "text": "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_24|Kingslayer]",
-              "optional": true
-            },
-            {
-              "text": "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_11|Grand Tribute]",
-              "optional": true
+              "optional": false,
+              "statIds": [
+                "local_is_alternate_tree_jewel"
+              ]
             }
           ]
-        },
-        {
-          "id": 402,
-          "itemId": "Megalomaniac Diamond",
-          "detailsId": "megalomaniac-diamond",
-          "name": "Megalomaniac",
-          "baseType": "Diamond",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0RlbGlyaXVtSmV3ZWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d1d171dc8b/DeliriumJewel.png",
-          "flavourText": "If you're going to act like you're better\r\nthan everyone else, make sure you are.",
-          "levelRequired": 0,
-          "category": "[Jewel]",
-          "limitedTo": 1,
-          "primaryValue": 1.0,
-          "listingCount": 10000,
-          "corrupted": true,
-          "sparkLine": {
-            "totalChange": -50,
-            "data": [
-              0,
-              0,
-              -50,
-              -50,
-              -50,
-              -50,
-              -50
-            ]
-          }
         },
         {
           "id": 404,
@@ -72325,19 +72373,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.5588,
-          "listingCount": 857,
+          "primaryValue": 0.3951,
+          "listingCount": 990,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": 2.95,
+            "totalChange": -11.87,
             "data": [
               0,
-              -17.4,
-              -32.35,
-              -48.37,
-              -27.5,
-              -15.03,
-              2.95
+              -18.09,
+              -37.5,
+              -12.22,
+              2.87,
+              24.64,
+              -11.87
             ]
           },
           "explicitModifiers": [
@@ -72420,54 +72468,6 @@
           ]
         },
         {
-          "id": 383,
-          "itemId": "Heroic Tragedy Timeless Jewel",
-          "detailsId": "heroic-tragedy-timeless-jewel",
-          "name": "Heroic Tragedy",
-          "baseType": "Timeless Jewel",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0V4cGVkaXRpb25KZXdlbCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8356e82d27/ExpeditionJewel.png",
-          "flavourText": "They believed themselves courageous and selfless,\r\nbut that bravery became the doom at their door.",
-          "levelRequired": 0,
-          "category": "[Jewel]",
-          "radius": "Very Large",
-          "primaryValue": 0.5264,
-          "listingCount": 8038,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 64.87,
-            "data": [
-              0,
-              -1.71,
-              -19.49,
-              -20.21,
-              -13.73,
-              45.77,
-              64.87
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Remembrancing (112-7959) songworthy deeds by the line of Medved\nPassives in radius are Conquered by the Kalguur",
-              "optional": true
-            },
-            {
-              "text": "Remembrancing (1680-4004) songworthy deeds by the line of Vorana\nPassives in radius are Conquered by the Kalguur",
-              "optional": true
-            },
-            {
-              "text": "Remembrancing (113-7980) songworthy deeds by the line of Olroth\nPassives in radius are Conquered by the Kalguur",
-              "optional": true
-            },
-            {
-              "text": "[Historic]",
-              "optional": false,
-              "statIds": [
-                "local_is_alternate_tree_jewel"
-              ]
-            }
-          ]
-        },
-        {
           "id": 400,
           "itemId": "Flesh Crucible Diamond",
           "detailsId": "flesh-crucible-diamond",
@@ -72478,19 +72478,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.2024,
-          "listingCount": 3977,
+          "primaryValue": 0.1976,
+          "listingCount": 4156,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -11.23,
+            "totalChange": -10.07,
             "data": [
               0,
-              -3.67,
-              -19.49,
-              -52.13,
-              -48.24,
-              -26.07,
-              -11.23
+              -16.42,
+              -50.3,
+              -46.26,
+              -23.25,
+              -7.84,
+              -10.07
             ]
           },
           "explicitModifiers": [
@@ -72540,6 +72540,10 @@
             },
             {
               "text": "[IndomitableWill|Indomitable Will]",
+              "optional": true
+            },
+            {
+              "text": "(10-19)% less maximum Life",
               "optional": true
             },
             {
@@ -72599,10 +72603,6 @@
               "optional": true
             },
             {
-              "text": "(11-19)% less maximum Life",
-              "optional": true
-            },
-            {
               "text": "[EldritchBattery|Eldritch Battery]",
               "optional": true
             },
@@ -72640,19 +72640,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 0.04049,
-          "listingCount": 8040,
+          "primaryValue": 0.03951,
+          "listingCount": 8539,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -11.23,
+            "totalChange": -11.87,
             "data": [
               0,
-              -1.71,
-              -27.78,
-              -20.21,
-              -13.73,
-              -7.59,
-              -11.23
+              -26.52,
+              -18.83,
+              -12.22,
+              -5.98,
+              -9.68,
+              -11.87
             ]
           },
           "explicitModifiers": [
@@ -72777,19 +72777,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.00318,
+          "primaryValue": 0.00288,
           "listingCount": 10000,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -2.15,
+            "totalChange": -25,
             "data": [
               0,
-              18.15,
-              1.23,
-              3.38,
-              1.54,
-              5.54,
-              -2.15
+              -14.32,
+              -12.5,
+              -14.06,
+              -10.68,
+              -17.19,
+              -25
             ]
           },
           "explicitModifiers": [
@@ -72831,6 +72831,22 @@
             },
             {
               "text": "+1 to Level of all Whispers of the Damned Skills",
+              "optional": true
+            },
+            {
+              "text": "+2 to Level of all Pestilent Volley Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Shockburst Shards Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Skeletal Arsonist Skills",
+              "optional": true
+            },
+            {
+              "text": "+1 to Level of all Weaver's Trap Skills",
               "optional": true
             },
             {
@@ -73126,7 +73142,7 @@
               "optional": true
             },
             {
-              "text": "+2 to Level of all Herald of Plague Skills",
+              "text": "+(1-2) to Level of all Herald of Plague Skills",
               "optional": true
             },
             {
@@ -73226,7 +73242,7 @@
               "optional": true
             },
             {
-              "text": "+1 to Level of all Voltaic Mark Skills",
+              "text": "+(1-2) to Level of all Voltaic Mark Skills",
               "optional": true
             },
             {
@@ -73310,7 +73326,7 @@
               "optional": true
             },
             {
-              "text": "+1 to Level of all Killing Palm Skills",
+              "text": "+(1-2) to Level of all Killing Palm Skills",
               "optional": true
             },
             {
@@ -73514,7 +73530,7 @@
               "optional": true
             },
             {
-              "text": "+1 to Level of all Magnetic Salvo Skills",
+              "text": "+(1-2) to Level of all Magnetic Salvo Skills",
               "optional": true
             },
             {
@@ -73583,8 +73599,8 @@
           }
         ],
         "rates": {
-          "exalted": 314.0,
-          "chaos": 24.7
+          "exalted": 347.2,
+          "chaos": 25.31
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -73600,19 +73616,19 @@
           "flavourText": "In the coldest depths of the Winter of the World, overrun by darkness and fighting to the last, life itself clung to existence by the barest remaining thread.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 2499,
-          "listingCount": 25,
+          "primaryValue": 2614,
+          "listingCount": 29,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 81.77,
+            "totalChange": 102.4,
             "data": [
               0,
-              -6.04,
-              38.98,
-              69.09,
-              190.5,
-              85.08,
-              81.77
+              47.91,
+              79.95,
+              209.1,
+              96.97,
+              93.45,
+              102.4
             ]
           },
           "explicitModifiers": [
@@ -73663,19 +73679,19 @@
           "flavourText": "By fire and ice, perhaps the end of the world.\r\nThey did not fall on their knees and lament.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 3.12,
-          "listingCount": 861,
+          "primaryValue": 3.0,
+          "listingCount": 1085,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 241.8,
+            "totalChange": 91.2,
             "data": [
               0,
-              72.01,
-              69.72,
-              251.0,
-              274.9,
-              271.1,
-              241.8
+              -1.33,
+              104.1,
+              117.9,
+              115.7,
+              98.7,
+              91.2
             ]
           },
           "explicitModifiers": [
@@ -73719,19 +73735,19 @@
           "flavourText": "All rejoiced when Solerai and Lundara shattered the grey sky,\r\nbut with the cold banished, sandier climes began to creep in...",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00637,
-          "listingCount": 156,
+          "primaryValue": 0.01152,
+          "listingCount": 132,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 96,
+            "totalChange": 241.8,
             "data": [
               0,
-              3.69,
-              396.6,
-              210.2,
-              102.8,
-              111.1,
-              96
+              378.9,
+              199.1,
+              95.55,
+              103.6,
+              89.02,
+              241.8
             ]
           },
           "explicitModifiers": [
@@ -73759,55 +73775,6 @@
           ]
         },
         {
-          "id": 394,
-          "itemId": "The Peacemaker's Draught Amphora Relic",
-          "detailsId": "the-peacemakers-draught-amphora-relic",
-          "name": "The Peacemaker's Draught",
-          "baseType": "Amphora Relic",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmVsaWNzL1JlbGljVW5pcXVlMXgzIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9a0c871b8b/RelicUnique1x3.png",
-          "flavourText": "Centuries of peace brought immense wealth to Keth,\r\nbut many worried that it had also left the people soft.",
-          "levelRequired": 0,
-          "category": "Relic",
-          "primaryValue": 0.00318,
-          "listingCount": 626,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -2.15,
-            "data": [
-              0,
-              18.15,
-              1.23,
-              106.8,
-              102.8,
-              111.1,
-              -2.15
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Zarokh, the Temporal drops an additional Barya",
-              "optional": false,
-              "statIds": [
-                "map_lycia2_drop_additional_sanctum_key"
-              ]
-            },
-            {
-              "text": "Your [Armour], [Evasion] and [EnergyShield|Energy Shield] are zero",
-              "optional": false,
-              "statIds": [
-                "map_player_armour_evasion_energy_shield_are_zero"
-              ]
-            },
-            {
-              "text": "This item is destroyed when applied to a Trial",
-              "optional": false,
-              "statIds": [
-                "local_unique_relic_sanctum_level_restriction"
-              ]
-            }
-          ]
-        },
-        {
           "id": 397,
           "itemId": "The Burden of Leadership Tapestry Relic",
           "detailsId": "the-burden-of-leadership-tapestry-relic",
@@ -73817,19 +73784,19 @@
           "flavourText": "The path forward is unknown,\r\nbut someone must lead.\r\nLet it be the best of us.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00318,
-          "listingCount": 591,
+          "primaryValue": 0.00576,
+          "listingCount": 555,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -2.15,
+            "totalChange": 70.92,
             "data": [
               0,
-              3.69,
-              102.8,
-              96.31,
-              102.8,
-              111.1,
-              -2.15
+              95.55,
+              89.32,
+              95.55,
+              103.6,
+              -5.64,
+              70.92
             ]
           },
           "explicitModifiers": [
@@ -73845,6 +73812,55 @@
               "optional": false,
               "statIds": [
                 "sanctum_hide_room_all"
+              ]
+            },
+            {
+              "text": "This item is destroyed when applied to a Trial",
+              "optional": false,
+              "statIds": [
+                "local_unique_relic_sanctum_level_restriction"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 394,
+          "itemId": "The Peacemaker's Draught Amphora Relic",
+          "detailsId": "the-peacemakers-draught-amphora-relic",
+          "name": "The Peacemaker's Draught",
+          "baseType": "Amphora Relic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmVsaWNzL1JlbGljVW5pcXVlMXgzIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9a0c871b8b/RelicUnique1x3.png",
+          "flavourText": "Centuries of peace brought immense wealth to Keth,\r\nbut many worried that it had also left the people soft.",
+          "levelRequired": 0,
+          "category": "Relic",
+          "primaryValue": 0.00498,
+          "listingCount": 617,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 29.69,
+            "data": [
+              0,
+              -14.32,
+              75,
+              71.61,
+              78.65,
+              -17.19,
+              29.69
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Zarokh, the Temporal drops an additional Barya",
+              "optional": false,
+              "statIds": [
+                "map_lycia2_drop_additional_sanctum_key"
+              ]
+            },
+            {
+              "text": "Your [Armour], [Evasion] and [EnergyShield|Energy Shield] are zero",
+              "optional": false,
+              "statIds": [
+                "map_player_armour_evasion_energy_shield_are_zero"
               ]
             },
             {
@@ -73884,8 +73900,8 @@
           }
         ],
         "rates": {
-          "exalted": 314.0,
-          "chaos": 24.7
+          "exalted": 347.2,
+          "chaos": 25.31
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -73901,19 +73917,19 @@
           "flavourText": "\"I see a pattern in these towers. Whoever the Precursors were, they sought to master\r\nthis world, to shape it as they saw fit. My people had the same ambition...\"",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 7.09,
-          "listingCount": 2050,
+          "primaryValue": 5.53,
+          "listingCount": 3051,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 15.08,
+            "totalChange": -17.8,
             "data": [
               0,
-              9.21,
-              28.39,
-              47.59,
-              32.93,
-              33.77,
-              15.08
+              17.56,
+              35.14,
+              21.72,
+              22.49,
+              5.37,
+              -17.8
             ]
           },
           "implicitModifiers": [
@@ -73945,19 +73961,19 @@
           "flavourText": "An offering of blood to whet their sanguine appetite.\r\nInvoke the pact, and slake their violent thirst.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 6.0,
-          "listingCount": 56,
+          "primaryValue": 4.0,
+          "listingCount": 385,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -34.78,
+            "totalChange": -56.52,
             "data": [
               null,
               null,
               null,
               null,
-              null,
               0,
-              -34.78
+              -34.78,
+              -56.52
             ]
           },
           "implicitModifiers": [
@@ -74023,11 +74039,23 @@
               "optional": true
             },
             {
+              "text": "[Essence] Monsters in Map are Bloodbound",
+              "optional": true
+            },
+            {
+              "text": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+              "optional": true
+            },
+            {
               "text": "Map contains an additional [Strongbox]",
               "optional": true
             },
             {
               "text": "Map contains an additional [StoneSummoningCircle|Summoning Circle]",
+              "optional": true
+            },
+            {
+              "text": "Map contains 2 additional [Essence|Essences]",
               "optional": true
             }
           ]
@@ -74042,19 +74070,19 @@
           "flavourText": "\"If they had ever completed the tower network,\r\nit could have changed the face of the world...\"",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 2.83,
-          "listingCount": 298,
+          "primaryValue": 2.49,
+          "listingCount": 1429,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 107.1,
+            "totalChange": 20.97,
             "data": [
               0,
-              50.38,
-              46.17,
-              84.17,
-              46.17,
-              87.86,
-              107.1
+              -2.8,
+              22.47,
+              -2.8,
+              24.92,
+              37.74,
+              20.97
             ]
           },
           "implicitModifiers": [
@@ -74086,19 +74114,19 @@
           "flavourText": "The Well was naught.\r\nThe Precursors dug too deep.\r\nThe Well always had been.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.5669,
-          "listingCount": 2360,
+          "primaryValue": 0.5926,
+          "listingCount": 2095,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -45.96,
+            "totalChange": -33.9,
             "data": [
               0,
-              -14.53,
-              -19.49,
-              -41.03,
-              -44.11,
-              -43.53,
-              -45.96
+              -5.8,
+              -31.0,
+              -34.61,
+              -33.93,
+              -36.78,
+              -33.9
             ]
           },
           "implicitModifiers": [
@@ -74137,19 +74165,19 @@
           "flavourText": "When darkness comes, we pray for light.\r\nWhen darkness is all that there is,\r\nwe pray for death.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.2834,
-          "listingCount": 6832,
+          "primaryValue": 0.1976,
+          "listingCount": 8081,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 24.28,
+            "totalChange": -11.87,
             "data": [
               0,
               -1.71,
-              -3.39,
-              11.7,
-              -30.98,
-              -7.24,
-              24.28
+              13.64,
+              -29.78,
+              -5.62,
+              26.45,
+              -11.87
             ]
           },
           "implicitModifiers": [
@@ -74188,24 +74216,24 @@
           "flavourText": "Darkness and light, naught but forest between.\r\nAs the forest fades, the twilight hunt begins.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1215,
-          "listingCount": 1711,
+          "primaryValue": 0.07902,
+          "listingCount": 2215,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 647.0,
+            "totalChange": 76.27,
             "data": [
               0,
-              175.7,
-              62.05,
-              106.6,
-              142.0,
-              1177,
-              647.0
+              -41.22,
+              -25.05,
+              -12.22,
+              363.0,
+              171.0,
+              76.27
             ]
           },
           "implicitModifiers": [
             {
-              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(4-5) uses remaining",
+              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(2-5) uses remaining",
               "optional": false,
               "statIds": [
                 "tower_add_map_bosses_to_X_maps"
@@ -74232,19 +74260,19 @@
           "flavourText": "A simple instruction that will purify an entire region,\r\nmaking it safe and kind for weary travellers.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.04049,
-          "listingCount": 7345,
+          "primaryValue": 0.0288,
+          "listingCount": 7646,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 149.0,
+            "totalChange": -35.76,
             "data": [
               0,
-              175.7,
-              125.8,
-              262.8,
-              142.0,
-              160.2,
-              149.0
+              -18.09,
+              31.61,
+              -12.22,
+              -5.62,
+              -9.68,
+              -35.76
             ]
           },
           "implicitModifiers": [
@@ -74290,19 +74318,19 @@
           "flavourText": "In his broken madness, Xesht spills forth the hordes,\r\nreaching out to wreak pain and ruination.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00956,
+          "primaryValue": 0.00576,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -79.04,
+            "totalChange": -87.15,
             "data": [
               0,
-              -1.71,
-              -63.89,
-              -77.9,
-              -78.32,
-              -69.9,
-              -79.04
+              -63.26,
+              -77.52,
+              -77.94,
+              -69.37,
+              -78.67,
+              -87.15
             ]
           },
           "implicitModifiers": [
@@ -74362,19 +74390,19 @@
           "flavourText": "The lash of the whip,\r\nthe ire of the tithe...\r\nthe press of the boot.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00956,
-          "listingCount": 4681,
+          "primaryValue": 0.00576,
+          "listingCount": 4644,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -26.46,
+            "totalChange": -75.57,
             "data": [
               0,
-              81.38,
-              -24,
-              -22.46,
-              -23.92,
-              -47.23,
-              -26.46
+              -58.1,
+              -57.25,
+              -58.06,
+              -70.91,
+              -59.46,
+              -75.57
             ]
           },
           "implicitModifiers": [
@@ -74406,19 +74434,19 @@
           "flavourText": "For a brief shining time, the Precursors\r\ncould resculpt the world as they saw fit.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00637,
-          "listingCount": 9997,
+          "primaryValue": 0.00576,
+          "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -34.67,
+            "totalChange": -65.8,
             "data": [
               0,
-              72.72,
-              1.33,
-              37.85,
-              1.44,
-              2.05,
-              -34.67
+              -41.33,
+              -20.19,
+              -41.27,
+              -40.91,
+              -62.17,
+              -65.8
             ]
           },
           "implicitModifiers": [
@@ -74485,8 +74513,8 @@
           }
         ],
         "rates": {
-          "exalted": 314.0,
-          "chaos": 24.7
+          "exalted": 347.2,
+          "chaos": 25.31
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -74502,19 +74530,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.5669,
+          "primaryValue": 0.3161,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 4.44,
+            "totalChange": -45.76,
             "data": [
               0,
-              7.38,
-              -5.28,
-              13.98,
-              29.15,
-              37.83,
-              4.44
+              -11.79,
+              6.15,
+              20.28,
+              28.36,
+              -2.73,
+              -45.76
             ]
           }
         },
@@ -74528,97 +74556,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.3089,
-          "listingCount": 3,
+          "primaryValue": 0.2734,
+          "listingCount": 2,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -89.7,
+            "totalChange": -90.89,
             "data": [
-              0,
               0,
               -66.67,
               -66.67,
               -86.41,
               -89.65,
-              -89.7
-            ]
-          }
-        },
-        {
-          "id": 749,
-          "itemId": "Ritual Tablet Ritual Tablet Rare",
-          "detailsId": "ritual-tablet-ritual-tablet-rare",
-          "name": "Ritual Tablet",
-          "baseType": "Ritual Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.2834,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 210.7,
-            "data": [
-              0,
-              -1.71,
-              -19.49,
-              -20.21,
-              21.98,
-              82.24,
-              210.7
-            ]
-          }
-        },
-        {
-          "id": 733,
-          "itemId": "Abyss Tablet Abyss Tablet Normal",
-          "detailsId": "abyss-tablet-abyss-tablet-normal",
-          "name": "Abyss Tablet",
-          "baseType": "Abyss Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.2673,
-          "listingCount": 1866,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -15.07,
-            "data": [
-              0,
-              -0.29,
-              -41.66,
-              -30.62,
-              -32.63,
-              -27.29,
-              -15.07
-            ]
-          }
-        },
-        {
-          "id": 740,
-          "itemId": "Delirium Tablet Delirium Tablet Magic",
-          "detailsId": "delirium-tablet-delirium-tablet-magic",
-          "name": "Delirium Tablet",
-          "baseType": "Delirium Tablet",
-          "variant": "Magic",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.2429,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -51.58,
-            "data": [
-              0,
-              16.16,
-              2.4,
-              25.91,
-              28.08,
-              -33.73,
-              -51.58
+              -89.7,
+              -90.89
             ]
           }
         },
@@ -74632,71 +74582,71 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.223,
-          "listingCount": 3373,
+          "primaryValue": 0.2592,
+          "listingCount": 2716,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -31.81,
+            "totalChange": -1.55,
             "data": [
               0,
-              -19.47,
-              -19.4,
-              -18.61,
-              -20.18,
-              -24.6,
-              -31.81
+              0.09,
+              1.07,
+              -0.88,
+              -6.37,
+              -15.32,
+              -1.55
             ]
           }
         },
         {
-          "id": 735,
-          "itemId": "Abyss Tablet Abyss Tablet Rare",
-          "detailsId": "abyss-tablet-abyss-tablet-rare",
-          "name": "Abyss Tablet",
-          "baseType": "Abyss Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.2024,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 10.97,
-            "data": [
-              0,
-              -26.28,
-              -39.62,
-              -40.16,
-              -39.01,
-              13.9,
-              10.97
-            ]
-          }
-        },
-        {
-          "id": 748,
-          "itemId": "Ritual Tablet Ritual Tablet Magic",
-          "detailsId": "ritual-tablet-ritual-tablet-magic",
+          "id": 749,
+          "itemId": "Ritual Tablet Ritual Tablet Rare",
+          "detailsId": "ritual-tablet-ritual-tablet-rare",
           "name": "Ritual Tablet",
           "baseType": "Ritual Tablet",
-          "variant": "Magic",
+          "variant": "Rare",
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1943,
+          "primaryValue": 0.2371,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.8,
+            "totalChange": 164.4,
             "data": [
               0,
-              -5.7,
-              -30.31,
-              -21.81,
-              -24.09,
-              -15.69,
-              -17.8
+              -18.09,
+              -18.83,
+              24.1,
+              85.41,
+              216.1,
+              164.4
+            ]
+          }
+        },
+        {
+          "id": 733,
+          "itemId": "Abyss Tablet Abyss Tablet Normal",
+          "detailsId": "abyss-tablet-abyss-tablet-normal",
+          "name": "Abyss Tablet",
+          "baseType": "Abyss Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.2304,
+          "listingCount": 1433,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -26.58,
+            "data": [
+              0,
+              -41.49,
+              -30.42,
+              -32.43,
+              -27.08,
+              -14.83,
+              -26.58
             ]
           }
         },
@@ -74710,71 +74660,97 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1911,
-          "listingCount": 9917,
+          "primaryValue": 0.1976,
+          "listingCount": 8724,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -16.2,
+            "totalChange": -26.56,
             "data": [
               0,
-              17.95,
-              -35.59,
-              -27.81,
-              -28.48,
-              -27.19,
-              -16.2
+              -45.39,
+              -38.79,
+              -39.36,
+              -38.27,
+              -28.95,
+              -26.56
             ]
           }
         },
         {
-          "id": 739,
-          "itemId": "Delirium Tablet Delirium Tablet Normal",
-          "detailsId": "delirium-tablet-delirium-tablet-normal",
-          "name": "Delirium Tablet",
-          "baseType": "Delirium Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+          "id": 735,
+          "itemId": "Abyss Tablet Abyss Tablet Rare",
+          "detailsId": "abyss-tablet-abyss-tablet-rare",
+          "name": "Abyss Tablet",
+          "baseType": "Abyss Tablet",
+          "variant": "Rare",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1656,
-          "listingCount": 5801,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -69.74,
-            "data": [
-              0,
-              14.67,
-              -4.31,
-              16.03,
-              19.2,
-              -54.44,
-              -69.74
-            ]
-          }
-        },
-        {
-          "id": 743,
-          "itemId": "Irradiated Tablet Irradiated Tablet Magic",
-          "detailsId": "irradiated-tablet-irradiated-tablet-magic",
-          "name": "Irradiated Tablet",
-          "baseType": "Irradiated Tablet",
-          "variant": "Magic",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.1601,
+          "primaryValue": 0.1976,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 10.85,
+            "totalChange": 46.89,
             "data": [
               0,
-              -3.55,
-              -39.49,
-              -24.41,
-              -30.21,
-              15.1,
-              10.85
+              -18.09,
+              -18.83,
+              -17.27,
+              54.51,
+              50.53,
+              46.89
+            ]
+          }
+        },
+        {
+          "id": 748,
+          "itemId": "Ritual Tablet Ritual Tablet Magic",
+          "detailsId": "ritual-tablet-ritual-tablet-magic",
+          "name": "Ritual Tablet",
+          "baseType": "Ritual Tablet",
+          "variant": "Magic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.1872,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.01,
+            "data": [
+              0,
+              -26.1,
+              -17.09,
+              -19.5,
+              -10.6,
+              -12.83,
+              -16.01
+            ]
+          }
+        },
+        {
+          "id": 740,
+          "itemId": "Delirium Tablet Delirium Tablet Magic",
+          "detailsId": "delirium-tablet-delirium-tablet-magic",
+          "name": "Delirium Tablet",
+          "baseType": "Delirium Tablet",
+          "variant": "Magic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.158,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -72.88,
+            "data": [
+              0,
+              -11.85,
+              8.39,
+              10.26,
+              -42.95,
+              -58.31,
+              -72.88
             ]
           }
         },
@@ -74788,19 +74764,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1592,
-          "listingCount": 9203,
+          "primaryValue": 0.158,
+          "listingCount": 6276,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -6.7,
+            "totalChange": -5.46,
             "data": [
               0,
-              -2.07,
-              -5.63,
-              1.97,
-              29.38,
-              -2.72,
-              -6.7
+              -3.64,
+              4.12,
+              32.11,
+              -0.66,
+              -4.73,
+              -5.46
             ]
           }
         },
@@ -74814,19 +74790,71 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1215,
+          "primaryValue": 0.1185,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 33.16,
+            "totalChange": 32.2,
             "data": [
               0,
-              -1.71,
-              -19.49,
-              -20.83,
-              -59.34,
-              36.68,
-              33.16
+              -18.09,
+              -19.45,
+              -58.63,
+              39.06,
+              35.48,
+              32.2
+            ]
+          }
+        },
+        {
+          "id": 743,
+          "itemId": "Irradiated Tablet Irradiated Tablet Magic",
+          "detailsId": "irradiated-tablet-irradiated-tablet-magic",
+          "name": "Irradiated Tablet",
+          "baseType": "Irradiated Tablet",
+          "variant": "Magic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.1152,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -17.3,
+            "data": [
+              0,
+              -37.26,
+              -21.63,
+              -27.64,
+              19.34,
+              14.93,
+              -17.3
+            ]
+          }
+        },
+        {
+          "id": 739,
+          "itemId": "Delirium Tablet Delirium Tablet Normal",
+          "detailsId": "delirium-tablet-delirium-tablet-normal",
+          "name": "Delirium Tablet",
+          "baseType": "Delirium Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.1008,
+          "listingCount": 5312,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -83.94,
+            "data": [
+              0,
+              -16.55,
+              1.18,
+              3.95,
+              -60.27,
+              -73.61,
+              -83.94
             ]
           }
         },
@@ -74840,19 +74868,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCcmVhY2giLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b45b6e660e/PrecursorTabletBreach.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.086,
-          "listingCount": 2313,
+          "primaryValue": 0.0834,
+          "listingCount": 2900,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -40.46,
+            "totalChange": -40.13,
             "data": [
               0,
-              -3.55,
-              -34.09,
-              -44.4,
-              -41.65,
-              -42.45,
-              -40.46
+              -31.66,
+              -42.35,
+              -39.5,
+              -40.33,
+              -38.26,
+              -40.13
             ]
           }
         },
@@ -74866,19 +74894,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCcmVhY2giLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b45b6e660e/PrecursorTabletBreach.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08098,
+          "primaryValue": 0.07902,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -38.32,
+            "totalChange": -43.27,
             "data": [
               0,
-              6.09,
-              -49.82,
-              -51.38,
-              -71.75,
-              -37.46,
-              -38.32
+              -52.71,
+              -54.17,
+              -73.37,
+              -41.06,
+              -41.87,
+              -43.27
             ]
           }
         },
@@ -74892,71 +74920,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCcmVhY2giLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b45b6e660e/PrecursorTabletBreach.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08098,
+          "primaryValue": 0.07902,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 77.55,
+            "totalChange": -11.87,
             "data": [
               0,
-              96.58,
-              -19.49,
-              -20.21,
-              -18.68,
-              82.24,
-              77.55
-            ]
-          }
-        },
-        {
-          "id": 746,
-          "itemId": "Overseer Tablet Overseer Tablet Rare",
-          "detailsId": "overseer-tablet-overseer-tablet-rare",
-          "name": "Overseer Tablet",
-          "baseType": "Overseer Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.08098,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 77.55,
-            "data": [
-              0,
-              -1.71,
-              -27.78,
-              -20.21,
-              -28.48,
-              82.24,
-              77.55
-            ]
-          }
-        },
-        {
-          "id": 761,
-          "itemId": "Expedition Tablet Expedition Tablet Normal",
-          "detailsId": "expedition-tablet-expedition-tablet-normal",
-          "name": "Expedition Tablet",
-          "baseType": "Expedition Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.08098,
-          "listingCount": 4949,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 208.4,
-            "data": [
-              0,
-              59.14,
-              83.32,
-              177.2,
-              182.5,
-              135.2,
-              208.4
+              -59.05,
+              -59.41,
+              -58.63,
+              -7.29,
+              -9.68,
+              -11.87
             ]
           }
         },
@@ -74970,19 +74946,45 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.07007,
+          "primaryValue": 0.06624,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 433.7,
+            "totalChange": 375.5,
             "data": [
               0,
-              6.09,
-              0.38,
-              102.1,
-              182.5,
-              275.5,
-              433.7
+              -5.38,
+              90.52,
+              166.3,
+              253.9,
+              403.0,
+              375.5
+            ]
+          }
+        },
+        {
+          "id": 761,
+          "itemId": "Expedition Tablet Expedition Tablet Normal",
+          "detailsId": "expedition-tablet-expedition-tablet-normal",
+          "name": "Expedition Tablet",
+          "baseType": "Expedition Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.0576,
+          "listingCount": 6616,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 37.83,
+            "data": [
+              0,
+              15.2,
+              74.16,
+              77.51,
+              47.81,
+              93.78,
+              37.83
             ]
           }
         },
@@ -74996,19 +74998,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.0637,
-          "listingCount": 4754,
+          "primaryValue": 0.05232,
+          "listingCount": 3045,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 39.66,
+            "totalChange": -24.88,
             "data": [
               0,
-              52.71,
-              8.33,
-              40.21,
-              78.8,
-              82.24,
-              39.66
+              -29.06,
+              -8.18,
+              17.09,
+              19.34,
+              -8.54,
+              -24.88
             ]
           }
         },
@@ -75022,19 +75024,45 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.04131,
+          "primaryValue": 0.03951,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -9.43,
+            "totalChange": -11.87,
             "data": [
               0,
-              -1.71,
-              -27.78,
-              -34.22,
-              -42.78,
-              -8.88,
-              -9.43
+              -26.52,
+              -33.08,
+              -41.78,
+              -7.29,
+              -7.85,
+              -11.87
+            ]
+          }
+        },
+        {
+          "id": 746,
+          "itemId": "Overseer Tablet Overseer Tablet Rare",
+          "detailsId": "overseer-tablet-overseer-tablet-rare",
+          "name": "Overseer Tablet",
+          "baseType": "Overseer Tablet",
+          "variant": "Rare",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.03951,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -11.87,
+            "data": [
+              0,
+              -26.52,
+              -18.83,
+              -27.24,
+              85.41,
+              80.64,
+              -11.87
             ]
           }
         },
@@ -75048,19 +75076,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.04049,
+          "primaryValue": 0.03951,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -11.23,
+            "totalChange": -11.87,
             "data": [
               0,
-              -1.71,
-              -19.49,
-              -20.21,
-              -18.68,
-              82.24,
-              -11.23
+              -18.09,
+              -18.83,
+              -17.27,
+              85.41,
+              -9.68,
+              -11.87
             ]
           }
         },
@@ -75074,19 +75102,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.04049,
+          "primaryValue": 0.03951,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 54.19,
+            "totalChange": 41.82,
             "data": [
               0,
-              6.09,
-              -62.38,
-              -74.41,
-              -37.89,
-              58.26,
-              54.19
+              -64.54,
+              -75.88,
+              -41.46,
+              49.17,
+              45.33,
+              41.82
             ]
           }
         },
@@ -75100,19 +75128,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.0379,
+          "primaryValue": 0.0288,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -16.9,
+            "totalChange": -35.76,
             "data": [
               0,
-              -1.71,
-              -19.49,
-              -20.21,
-              -18.68,
-              9.23,
-              -16.9
+              -18.09,
+              -18.83,
+              -17.27,
+              11.13,
+              -15.46,
+              -35.76
             ]
           }
         }

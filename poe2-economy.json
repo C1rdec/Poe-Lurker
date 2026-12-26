@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-26T00:39:53.893579+00:00",
+  "updatedAtUtc": "2026-12-26T01:23:23.643616+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -66,6 +66,17 @@
       "tier": "Exceptional"
     },
     {
+      "category": "UniqueSanctumRelics",
+      "name": "The Last Flame",
+      "baseType": "Incense Relic",
+      "detailsId": "the-last-flame-incense-relic",
+      "divineValue": 2614,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 29,
+      "tier": "Exceptional"
+    },
+    {
       "category": "UniqueArmours",
       "name": "Temporalis",
       "baseType": "Silk Robe",
@@ -74,17 +85,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 36,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "UniqueSanctumRelics",
-      "name": "The Last Flame",
-      "baseType": "Incense Relic",
-      "detailsId": "the-last-flame-incense-relic",
-      "divineValue": 2499,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 25,
       "tier": "Exceptional"
     },
     {
@@ -111,10 +111,10 @@
       "name": "Voices",
       "baseType": "Sapphire",
       "detailsId": "voices-sapphire",
-      "divineValue": 430.0,
+      "divineValue": 437.0,
       "variant": null,
       "corrupted": true,
-      "listingCount": 43,
+      "listingCount": 41,
       "tier": "Exceptional"
     },
     {
@@ -374,17 +374,6 @@
       "tier": "Exceptional"
     },
     {
-      "category": "UniqueJewels",
-      "name": "Grand Spectrum",
-      "baseType": "Ruby",
-      "detailsId": "grand-spectrum-ruby",
-      "divineValue": 32.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 34,
-      "tier": "Exceptional"
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Chaotic Rarity",
       "baseType": "Omen of Chaotic Rarity",
@@ -398,6 +387,17 @@
       "baseType": "Xoph's Pyre",
       "detailsId": "xophs-pyre",
       "divineValue": 30.56,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Grand Spectrum",
+      "baseType": "Ruby",
+      "detailsId": "grand-spectrum-ruby",
+      "divineValue": 28.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 70,
       "tier": "Exceptional"
     },
     {
@@ -557,7 +557,7 @@
       "divineValue": 14.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 76,
+      "listingCount": 86,
       "tier": "Exceptional"
     },
     {
@@ -746,16 +746,6 @@
       "listingCount": 7
     },
     {
-      "category": "UniqueTablets",
-      "name": "The Grand Project",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "the-grand-project-irradiated-tablet",
-      "divineValue": 7.09,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2050
-    },
-    {
       "category": "UniqueArmours",
       "name": "Kaom's Roots",
       "baseType": "Runemastered Monument Greaves",
@@ -817,26 +807,6 @@
       "listingCount": 15
     },
     {
-      "category": "UniqueJewels",
-      "name": "Grand Spectrum",
-      "baseType": "Emerald",
-      "detailsId": "grand-spectrum-emerald",
-      "divineValue": 6.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 65
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Anoint in Blood",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "anoint-in-blood-irradiated-tablet",
-      "divineValue": 6.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 56
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Twisted Empyrean",
       "baseType": "Aberrant Sledge",
@@ -892,6 +862,16 @@
       "divineValue": 5.61
     },
     {
+      "category": "UniqueTablets",
+      "name": "The Grand Project",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "the-grand-project-irradiated-tablet",
+      "divineValue": 5.53,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3051
+    },
+    {
       "category": "Fragments",
       "name": "Breachlord Sac",
       "baseType": "Breachlord Sac",
@@ -926,18 +906,28 @@
       "listingCount": 1
     },
     {
-      "category": "Forgemarks",
-      "name": "Undying Hide",
-      "baseType": "Undying Hide",
-      "detailsId": "undying-hide",
-      "divineValue": 4.95
+      "category": "UniqueJewels",
+      "name": "Grand Spectrum",
+      "baseType": "Emerald",
+      "detailsId": "grand-spectrum-emerald",
+      "divineValue": 5.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 110
     },
     {
       "category": "Forgemarks",
       "name": "Eternal Gold",
       "baseType": "Eternal Gold",
       "detailsId": "eternal-gold",
-      "divineValue": 4.93
+      "divineValue": 4.94
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Undying Hide",
+      "baseType": "Undying Hide",
+      "detailsId": "undying-hide",
+      "divineValue": 4.92
     },
     {
       "category": "Ritual",
@@ -951,7 +941,7 @@
       "name": "Sovereign Iron",
       "baseType": "Sovereign Iron",
       "detailsId": "sovereign-iron",
-      "divineValue": 4.64
+      "divineValue": 4.67
     },
     {
       "category": "LineageSupportGems",
@@ -987,6 +977,16 @@
       "baseType": "Greater Rune of Alacrity",
       "detailsId": "greater-rune-of-alacrity",
       "divineValue": 4.21
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Anoint in Blood",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "anoint-in-blood-irradiated-tablet",
+      "divineValue": 4.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 385
     },
     {
       "category": "UniqueWeapons",
@@ -1026,6 +1026,16 @@
       "divineValue": 3.67
     },
     {
+      "category": "UniqueJewels",
+      "name": "Against the Darkness",
+      "baseType": "Time-Lost Diamond",
+      "detailsId": "against-the-darkness-time-lost-diamond",
+      "divineValue": 3.55,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3319
+    },
+    {
       "category": "Fragments",
       "name": "Raven's Reflection",
       "baseType": "Raven's Reflection",
@@ -1050,16 +1060,6 @@
       "listingCount": 4
     },
     {
-      "category": "UniqueJewels",
-      "name": "Against the Darkness",
-      "baseType": "Time-Lost Diamond",
-      "detailsId": "against-the-darkness-time-lost-diamond",
-      "divineValue": 3.24,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3164
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 20)",
       "baseType": "Uncut Skill Gem (Level 20)",
@@ -1079,16 +1079,6 @@
       "baseType": "Kulemak's Invitation",
       "detailsId": "kulemaks-invitation",
       "divineValue": 3.13
-    },
-    {
-      "category": "UniqueSanctumRelics",
-      "name": "The Desperate Alliance",
-      "baseType": "Vase Relic",
-      "detailsId": "the-desperate-alliance-vase-relic",
-      "divineValue": 3.12,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 861
     },
     {
       "category": "Fragments",
@@ -1116,6 +1106,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 34
+    },
+    {
+      "category": "UniqueSanctumRelics",
+      "name": "The Desperate Alliance",
+      "baseType": "Vase Relic",
+      "detailsId": "the-desperate-alliance-vase-relic",
+      "divineValue": 3.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1085
     },
     {
       "category": "UniqueWeapons",
@@ -1202,16 +1202,6 @@
       "divineValue": 2.88
     },
     {
-      "category": "UniqueTablets",
-      "name": "Visions of Paradise",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "visions-of-paradise-irradiated-tablet",
-      "divineValue": 2.83,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 298
-    },
-    {
       "category": "Currency",
       "name": "Fracturing Orb",
       "baseType": "Fracturing Orb",
@@ -1262,6 +1252,16 @@
       "baseType": "Weathered Crisis Fragment",
       "detailsId": "weathered-crisis-fragment",
       "divineValue": 2.52
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Visions of Paradise",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "visions-of-paradise-irradiated-tablet",
+      "divineValue": 2.49,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1429
     },
     {
       "category": "Abyss",
@@ -1484,7 +1484,7 @@
       "name": "Auric Gold",
       "baseType": "Auric Gold",
       "detailsId": "auric-gold",
-      "divineValue": 1.95
+      "divineValue": 1.96
     },
     {
       "category": "Currency",
@@ -1567,6 +1567,16 @@
       "baseType": "Potent Liquid Ferocity",
       "detailsId": "potent-liquid-ferocity",
       "divineValue": 1.78
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Controlled Metamorphosis",
+      "baseType": "Diamond",
+      "detailsId": "controlled-metamorphosis-diamond",
+      "divineValue": 1.78,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1817
     },
     {
       "category": "Fragments",
@@ -1771,16 +1781,6 @@
       "divineValue": 1.42
     },
     {
-      "category": "UniqueJewels",
-      "name": "Controlled Metamorphosis",
-      "baseType": "Diamond",
-      "detailsId": "controlled-metamorphosis-diamond",
-      "divineValue": 1.41,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1457
-    },
-    {
       "category": "Runes",
       "name": "Perfect Glacial Rune",
       "baseType": "Perfect Glacial Rune",
@@ -1800,6 +1800,16 @@
       "baseType": "Jiquani's Soul Core of Radiance",
       "detailsId": "jiquanis-soul-core-of-radiance",
       "divineValue": 1.38
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Undying Hate",
+      "baseType": "Timeless Jewel",
+      "detailsId": "undying-hate-timeless-jewel",
+      "divineValue": 1.38,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5037
     },
     {
       "category": "UniqueWeapons",
@@ -2148,16 +2158,6 @@
     },
     {
       "category": "UniqueJewels",
-      "name": "Heart of the Well",
-      "baseType": "Diamond",
-      "detailsId": "heart-of-the-well-diamond",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueJewels",
       "name": "Megalomaniac",
       "baseType": "Diamond",
       "detailsId": "megalomaniac-diamond",
@@ -2165,16 +2165,6 @@
       "variant": null,
       "corrupted": true,
       "listingCount": 10000
-    },
-    {
-      "category": "UniqueJewels",
-      "name": "Undying Hate",
-      "baseType": "Timeless Jewel",
-      "detailsId": "undying-hate-timeless-jewel",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5001
     },
     {
       "category": "UniqueWeapons",
@@ -2427,7 +2417,17 @@
       "name": "Bloodvial of Komaki",
       "baseType": "Bloodvial of Komaki",
       "detailsId": "bloodvial-of-komaki",
-      "divineValue": 0.7837
+      "divineValue": 0.7963
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Heart of the Well",
+      "baseType": "Diamond",
+      "detailsId": "heart-of-the-well-diamond",
+      "divineValue": 0.7902,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "Idols",
@@ -2448,7 +2448,7 @@
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
       "detailsId": "sanguine-iron",
-      "divineValue": 0.7531
+      "divineValue": 0.7568
     },
     {
       "category": "UniqueArmours",
@@ -2640,6 +2640,16 @@
       "listingCount": 38
     },
     {
+      "category": "UniqueTablets",
+      "name": "Unforeseen Consequences",
+      "baseType": "Abyss Tablet",
+      "detailsId": "unforeseen-consequences-abyss-tablet",
+      "divineValue": 0.5926,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2095
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Esh's Prowess",
       "baseType": "Esh's Prowess",
@@ -2691,34 +2701,11 @@
       "divineValue": 0.5728
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Delirium Tablet",
-      "baseType": "Delirium Tablet",
-      "detailsId": "delirium-tablet-delirium-tablet-rare",
-      "divineValue": 0.5669,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Unforeseen Consequences",
-      "baseType": "Abyss Tablet",
-      "detailsId": "unforeseen-consequences-abyss-tablet",
-      "divineValue": 0.5669,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2360
-    },
-    {
-      "category": "UniqueJewels",
-      "name": "The Adorned",
-      "baseType": "Diamond",
-      "detailsId": "the-adorned-diamond",
-      "divineValue": 0.5588,
-      "variant": null,
-      "corrupted": true,
-      "listingCount": 857
+      "category": "Forgemarks",
+      "name": "Bloodvial of Eldra",
+      "baseType": "Bloodvial of Eldra",
+      "detailsId": "bloodvial-of-eldra",
+      "divineValue": 0.5721
     },
     {
       "category": "Fragments",
@@ -2726,13 +2713,6 @@
       "baseType": "Origin Cradle",
       "detailsId": "origin-cradle",
       "divineValue": 0.5423
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Eldra",
-      "baseType": "Bloodvial of Eldra",
-      "detailsId": "bloodvial-of-eldra",
-      "divineValue": 0.5413
     },
     {
       "category": "Verisium",
@@ -2794,16 +2774,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1121
-    },
-    {
-      "category": "UniqueJewels",
-      "name": "Heroic Tragedy",
-      "baseType": "Timeless Jewel",
-      "detailsId": "heroic-tragedy-timeless-jewel",
-      "divineValue": 0.5264,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8038
     },
     {
       "category": "Ritual",
@@ -2935,6 +2905,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 215
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Heroic Tragedy",
+      "baseType": "Timeless Jewel",
+      "detailsId": "heroic-tragedy-timeless-jewel",
+      "divineValue": 0.4307,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8737
     },
     {
       "category": "UniqueArmours",
@@ -3157,6 +3137,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 37
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "The Adorned",
+      "baseType": "Diamond",
+      "detailsId": "the-adorned-diamond",
+      "divineValue": 0.3951,
+      "variant": null,
+      "corrupted": true,
+      "listingCount": 990
     },
     {
       "category": "LineageSupportGems",
@@ -3490,6 +3480,16 @@
       "divineValue": 0.3172
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "detailsId": "delirium-tablet-delirium-tablet-rare",
+      "divineValue": 0.3161,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "UniqueArmours",
       "name": "Beetlebite",
       "baseType": "Runemastered Threaded Shoes",
@@ -3557,16 +3557,6 @@
       "divineValue": 0.3102
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Overseer Tablet",
-      "baseType": "Overseer Tablet",
-      "detailsId": "overseer-tablet-overseer-tablet-normal",
-      "divineValue": 0.3089,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 3
-    },
-    {
       "category": "UniqueArmours",
       "name": "Aurseize",
       "baseType": "Runemastered Layered Gauntlets",
@@ -3616,6 +3606,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 14
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Incurable Hide",
+      "baseType": "Incurable Hide",
+      "detailsId": "incurable-hide",
+      "divineValue": 0.2954
     },
     {
       "category": "UniqueWeapons",
@@ -3668,13 +3665,6 @@
       "listingCount": 37
     },
     {
-      "category": "Forgemarks",
-      "name": "Incurable Hide",
-      "baseType": "Incurable Hide",
-      "detailsId": "incurable-hide",
-      "divineValue": 0.2876
-    },
-    {
       "category": "Currency",
       "name": "Kamasa's Orb of Sacrifice",
       "baseType": "Kamasa's Orb of Sacrifice",
@@ -3690,16 +3680,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1439
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Ritual Tablet",
-      "baseType": "Ritual Tablet",
-      "detailsId": "ritual-tablet-ritual-tablet-rare",
-      "divineValue": 0.2834,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -3730,16 +3710,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1945
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Freedom of Faith",
-      "baseType": "Ritual Tablet",
-      "detailsId": "freedom-of-faith-ritual-tablet",
-      "divineValue": 0.2834,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6832
     },
     {
       "category": "UniqueWeapons",
@@ -3802,6 +3772,16 @@
       "listingCount": 29
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Overseer Tablet",
+      "baseType": "Overseer Tablet",
+      "detailsId": "overseer-tablet-overseer-tablet-normal",
+      "divineValue": 0.2734,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 2
+    },
+    {
       "category": "UniqueArmours",
       "name": "Goldrim",
       "baseType": "Runemastered Felt Cap",
@@ -3826,16 +3806,6 @@
       "divineValue": 0.2674
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Abyss Tablet",
-      "baseType": "Abyss Tablet",
-      "detailsId": "abyss-tablet-abyss-tablet-normal",
-      "divineValue": 0.2673,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 1866
-    },
-    {
       "category": "UniqueArmours",
       "name": "Tetzlapokal's Desire",
       "baseType": "Runemastered Votive Raiment",
@@ -3856,11 +3826,35 @@
       "listingCount": 3
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Sevira",
+      "baseType": "Bloodvial of Sevira",
+      "detailsId": "bloodvial-of-sevira",
+      "divineValue": 0.2616
+    },
+    {
       "category": "Breach",
       "name": "Reaver Catalyst",
       "baseType": "Reaver Catalyst",
       "detailsId": "reaver-catalyst",
       "divineValue": 0.2605
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Raw Bloodstone",
+      "baseType": "Raw Bloodstone",
+      "detailsId": "raw-bloodstone",
+      "divineValue": 0.2596
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Ritual Tablet",
+      "baseType": "Ritual Tablet",
+      "detailsId": "ritual-tablet-ritual-tablet-normal",
+      "divineValue": 0.2592,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 2716
     },
     {
       "category": "UniqueArmours",
@@ -3871,20 +3865,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Raw Bloodstone",
-      "baseType": "Raw Bloodstone",
-      "detailsId": "raw-bloodstone",
-      "divineValue": 0.2566
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Sevira",
-      "baseType": "Bloodvial of Sevira",
-      "detailsId": "bloodvial-of-sevira",
-      "divineValue": 0.2553
     },
     {
       "category": "UniqueArmours",
@@ -3961,16 +3941,6 @@
       "listingCount": 267
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Delirium Tablet",
-      "baseType": "Delirium Tablet",
-      "detailsId": "delirium-tablet-delirium-tablet-magic",
-      "divineValue": 0.2429,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Apron of Emiran",
       "baseType": "Runemastered Hermit Garb",
@@ -3998,6 +3968,26 @@
       "divineValue": 0.2377
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Ritual Tablet",
+      "baseType": "Ritual Tablet",
+      "detailsId": "ritual-tablet-ritual-tablet-rare",
+      "divineValue": 0.2371,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Abyss Tablet",
+      "baseType": "Abyss Tablet",
+      "detailsId": "abyss-tablet-abyss-tablet-normal",
+      "divineValue": 0.2304,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 1433
+    },
+    {
       "category": "Fragments",
       "name": "Deadly Fate",
       "baseType": "Deadly Fate",
@@ -4020,16 +4010,6 @@
       "baseType": "Greater Rune of Nobility",
       "detailsId": "greater-rune-of-nobility",
       "divineValue": 0.2261
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Ritual Tablet",
-      "baseType": "Ritual Tablet",
-      "detailsId": "ritual-tablet-ritual-tablet-normal",
-      "divineValue": 0.223,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 3373
     },
     {
       "category": "UniqueArmours",
@@ -4184,16 +4164,6 @@
       "listingCount": 1746
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Abyss Tablet",
-      "baseType": "Abyss Tablet",
-      "detailsId": "abyss-tablet-abyss-tablet-rare",
-      "divineValue": 0.2024,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Alpha's Howl",
       "baseType": "Plumed Cap",
@@ -4314,16 +4284,6 @@
       "listingCount": 32
     },
     {
-      "category": "UniqueJewels",
-      "name": "Flesh Crucible",
-      "baseType": "Diamond",
-      "detailsId": "flesh-crucible-diamond",
-      "divineValue": 0.2024,
-      "variant": null,
-      "corrupted": true,
-      "listingCount": 3977
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Slivertongue",
       "baseType": "Runeforged Zealot Bow",
@@ -4371,6 +4331,46 @@
       "divineValue": 0.1979
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Abyss Tablet",
+      "baseType": "Abyss Tablet",
+      "detailsId": "abyss-tablet-abyss-tablet-magic",
+      "divineValue": 0.1976,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 8724
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Abyss Tablet",
+      "baseType": "Abyss Tablet",
+      "detailsId": "abyss-tablet-abyss-tablet-rare",
+      "divineValue": 0.1976,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Flesh Crucible",
+      "baseType": "Diamond",
+      "detailsId": "flesh-crucible-diamond",
+      "divineValue": 0.1976,
+      "variant": null,
+      "corrupted": true,
+      "listingCount": 4156
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Freedom of Faith",
+      "baseType": "Ritual Tablet",
+      "detailsId": "freedom-of-faith-ritual-tablet",
+      "divineValue": 0.1976,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8081
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Dextral Crystallisation",
       "baseType": "Omen of Dextral Crystallisation",
@@ -4385,16 +4385,6 @@
       "divineValue": 0.1943
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Ritual Tablet",
-      "baseType": "Ritual Tablet",
-      "detailsId": "ritual-tablet-ritual-tablet-magic",
-      "divineValue": 0.1943,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "Verisium",
       "name": "Transcendent Alloy",
       "baseType": "Transcendent Alloy",
@@ -4402,21 +4392,21 @@
       "divineValue": 0.1918
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Abyss Tablet",
-      "baseType": "Abyss Tablet",
-      "detailsId": "abyss-tablet-abyss-tablet-magic",
-      "divineValue": 0.1911,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 9917
-    },
-    {
       "category": "Abyss",
       "name": "Preserved Collarbone",
       "baseType": "Preserved Collarbone",
       "detailsId": "preserved-collarbone",
       "divineValue": 0.188
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Ritual Tablet",
+      "baseType": "Ritual Tablet",
+      "detailsId": "ritual-tablet-ritual-tablet-magic",
+      "divineValue": 0.1872,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -4517,16 +4507,6 @@
       "baseType": "Soul Core of Citaqualotl",
       "detailsId": "soul-core-of-citaqualotl",
       "divineValue": 0.1658
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Delirium Tablet",
-      "baseType": "Delirium Tablet",
-      "detailsId": "delirium-tablet-delirium-tablet-normal",
-      "divineValue": 0.1656,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 5801
     },
     {
       "category": "UniqueAccessories",
@@ -4673,16 +4653,6 @@
       "listingCount": 721
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Irradiated Tablet",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "irradiated-tablet-irradiated-tablet-magic",
-      "divineValue": 0.1601,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Sinistral Crystallisation",
       "baseType": "Omen of Sinistral Crystallisation",
@@ -4691,13 +4661,23 @@
     },
     {
       "category": "PrecursorTablets",
+      "name": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "detailsId": "delirium-tablet-delirium-tablet-magic",
+      "divineValue": 0.158,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
       "name": "Irradiated Tablet",
       "baseType": "Irradiated Tablet",
       "detailsId": "irradiated-tablet-irradiated-tablet-normal",
-      "divineValue": 0.1592,
+      "divineValue": 0.158,
       "variant": "Normal",
       "corrupted": false,
-      "listingCount": 9203
+      "listingCount": 6276
     },
     {
       "category": "UniqueArmours",
@@ -5058,16 +5038,6 @@
       "divineValue": 0.1217
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Irradiated Tablet",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "irradiated-tablet-irradiated-tablet-rare",
-      "divineValue": 0.1215,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "UniqueArmours",
       "name": "Constricting Command",
       "baseType": "Viper Cap",
@@ -5178,16 +5148,6 @@
       "listingCount": 15
     },
     {
-      "category": "UniqueTablets",
-      "name": "Season of the Hunt",
-      "baseType": "Overseer Tablet",
-      "detailsId": "season-of-the-hunt-overseer-tablet",
-      "divineValue": 0.1215,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1711
-    },
-    {
       "category": "Breach",
       "name": "Sibilant Catalyst",
       "baseType": "Sibilant Catalyst",
@@ -5195,11 +5155,31 @@
       "divineValue": 0.1193
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Irradiated Tablet",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "irradiated-tablet-irradiated-tablet-rare",
+      "divineValue": 0.1185,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "Runes",
       "name": "Greater Rune of Tithing",
       "baseType": "Greater Rune of Tithing",
       "detailsId": "greater-rune-of-tithing",
       "divineValue": 0.1161
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Irradiated Tablet",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "irradiated-tablet-irradiated-tablet-magic",
+      "divineValue": 0.1152,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "Currency",
@@ -5309,6 +5289,13 @@
       "divineValue": 0.102
     },
     {
+      "category": "Forgemarks",
+      "name": "Sanguar Oil",
+      "baseType": "Sanguar Oil",
+      "detailsId": "sanguar-oil",
+      "divineValue": 0.1015
+    },
+    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Rallying",
       "baseType": "Jiquani's Soul Core of Rallying",
@@ -5321,6 +5308,16 @@
       "baseType": "Essence of Insanity",
       "detailsId": "essence-of-insanity",
       "divineValue": 0.1011
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "detailsId": "delirium-tablet-delirium-tablet-normal",
+      "divineValue": 0.1008,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 5312
     },
     {
       "category": "UniqueArmours",
@@ -5338,13 +5335,6 @@
       "baseType": "Perfect Essence of Battle",
       "detailsId": "perfect-essence-of-battle",
       "divineValue": 0.1003
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Sanguar Oil",
-      "baseType": "Sanguar Oil",
-      "detailsId": "sanguar-oil",
-      "divineValue": 0.09981
     },
     {
       "category": "SoulCores",
@@ -5493,16 +5483,6 @@
       "divineValue": 0.08704
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Breach Tablet",
-      "baseType": "Breach Tablet",
-      "detailsId": "breach-tablet-breach-tablet-normal",
-      "divineValue": 0.086,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 2313
-    },
-    {
       "category": "Verisium",
       "name": "Olroth's Crest of the Sun",
       "baseType": "Olroth's Crest of the Sun",
@@ -5515,6 +5495,16 @@
       "baseType": "Uncut Spirit Gem (Level 4)",
       "detailsId": "uncut-spirit-gem-level-4",
       "divineValue": 0.0835
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Breach Tablet",
+      "baseType": "Breach Tablet",
+      "detailsId": "breach-tablet-breach-tablet-normal",
+      "divineValue": 0.0834,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 2900
     },
     {
       "category": "Breach",
@@ -5619,46 +5609,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 930
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Breach Tablet",
-      "baseType": "Breach Tablet",
-      "detailsId": "breach-tablet-breach-tablet-magic",
-      "divineValue": 0.08098,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Breach Tablet",
-      "baseType": "Breach Tablet",
-      "detailsId": "breach-tablet-breach-tablet-rare",
-      "divineValue": 0.08098,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Expedition Tablet",
-      "baseType": "Expedition Tablet",
-      "detailsId": "expedition-tablet-expedition-tablet-normal",
-      "divineValue": 0.08098,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 4949
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Overseer Tablet",
-      "baseType": "Overseer Tablet",
-      "detailsId": "overseer-tablet-overseer-tablet-rare",
-      "divineValue": 0.08098,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -5878,6 +5828,36 @@
       "listingCount": 48
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Breach Tablet",
+      "baseType": "Breach Tablet",
+      "detailsId": "breach-tablet-breach-tablet-magic",
+      "divineValue": 0.07902,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Breach Tablet",
+      "baseType": "Breach Tablet",
+      "detailsId": "breach-tablet-breach-tablet-rare",
+      "divineValue": 0.07902,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Season of the Hunt",
+      "baseType": "Overseer Tablet",
+      "detailsId": "season-of-the-hunt-overseer-tablet",
+      "divineValue": 0.07902,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2215
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Fury of the King",
       "baseType": "Ashbark Talisman",
@@ -5957,16 +5937,6 @@
       "divineValue": 0.07089
     },
     {
-      "category": "PrecursorTablets",
-      "name": "Expedition Tablet",
-      "baseType": "Expedition Tablet",
-      "detailsId": "expedition-tablet-expedition-tablet-magic",
-      "divineValue": 0.07007,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
       "category": "Expedition",
       "name": "Chilling Flux",
       "baseType": "Chilling Flux",
@@ -6035,6 +6005,16 @@
       "baseType": "Vaal Armourer's Infuser",
       "detailsId": "vaal-armourers-infuser",
       "divineValue": 0.06701
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Expedition Tablet",
+      "baseType": "Expedition Tablet",
+      "detailsId": "expedition-tablet-expedition-tablet-magic",
+      "divineValue": 0.06624,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "SoulCores",
@@ -6111,16 +6091,6 @@
       "baseType": "Saqawal's Rune of the Sky",
       "detailsId": "saqawals-rune-of-the-sky",
       "divineValue": 0.06397
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Temple Tablet",
-      "baseType": "Temple Tablet",
-      "detailsId": "temple-tablet-temple-tablet-normal",
-      "divineValue": 0.0637,
-      "variant": "Normal",
-      "corrupted": false,
-      "listingCount": 4754
     },
     {
       "category": "UniqueArmours",
@@ -6243,6 +6213,16 @@
       "listingCount": 8
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Expedition Tablet",
+      "baseType": "Expedition Tablet",
+      "detailsId": "expedition-tablet-expedition-tablet-normal",
+      "divineValue": 0.0576,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 6616
+    },
+    {
       "category": "UniqueArmours",
       "name": "Luminous Pace",
       "baseType": "Runemastered Straw Sandals",
@@ -6318,6 +6298,16 @@
       "listingCount": 14
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Temple Tablet",
+      "baseType": "Temple Tablet",
+      "detailsId": "temple-tablet-temple-tablet-normal",
+      "divineValue": 0.05232,
+      "variant": "Normal",
+      "corrupted": false,
+      "listingCount": 3045
+    },
+    {
       "category": "Breach",
       "name": "Refined Skittering Catalyst",
       "baseType": "Refined Skittering Catalyst",
@@ -6387,18 +6377,18 @@
       "divineValue": 0.04726
     },
     {
+      "category": "Forgemarks",
+      "name": "Bloodvial of Rithva",
+      "baseType": "Bloodvial of Rithva",
+      "detailsId": "bloodvial-of-rithva",
+      "divineValue": 0.04661
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Zarokh's Refrain",
       "baseType": "Zarokh's Refrain",
       "detailsId": "zarokhs-refrain",
       "divineValue": 0.04634
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Rithva",
-      "baseType": "Bloodvial of Rithva",
-      "detailsId": "bloodvial-of-rithva",
-      "divineValue": 0.04606
     },
     {
       "category": "UniqueArmours",
@@ -6509,16 +6499,6 @@
       "baseType": "Orb of Chance",
       "detailsId": "orb-of-chance",
       "divineValue": 0.0417
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Overseer Tablet",
-      "baseType": "Overseer Tablet",
-      "detailsId": "overseer-tablet-overseer-tablet-magic",
-      "divineValue": 0.04131,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueAccessories",
@@ -6714,26 +6694,6 @@
       "detailsId": "the-flame-of-hope-tribal-bow",
       "divineValue": 0.04058,
       "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Expedition Tablet",
-      "baseType": "Expedition Tablet",
-      "detailsId": "expedition-tablet-expedition-tablet-rare",
-      "divineValue": 0.04049,
-      "variant": "Rare",
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Temple Tablet",
-      "baseType": "Temple Tablet",
-      "detailsId": "temple-tablet-temple-tablet-rare",
-      "divineValue": 0.04049,
-      "variant": "Rare",
       "corrupted": false,
       "listingCount": 10000
     },
@@ -7068,26 +7028,6 @@
       "listingCount": 5182
     },
     {
-      "category": "UniqueJewels",
-      "name": "From Nothing",
-      "baseType": "Diamond",
-      "detailsId": "from-nothing-diamond",
-      "divineValue": 0.04049,
-      "variant": null,
-      "corrupted": true,
-      "listingCount": 8040
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Clear Skies",
-      "baseType": "Delirium Tablet",
-      "detailsId": "clear-skies-delirium-tablet",
-      "divineValue": 0.04049,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7345
-    },
-    {
       "category": "UniqueArmours",
       "name": "Ab Aeterno",
       "baseType": "Grand Cuisses",
@@ -7105,11 +7045,61 @@
       "divineValue": 0.03951
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Expedition Tablet",
+      "baseType": "Expedition Tablet",
+      "detailsId": "expedition-tablet-expedition-tablet-rare",
+      "divineValue": 0.03951,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Overseer Tablet",
+      "baseType": "Overseer Tablet",
+      "detailsId": "overseer-tablet-overseer-tablet-magic",
+      "divineValue": 0.03951,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Overseer Tablet",
+      "baseType": "Overseer Tablet",
+      "detailsId": "overseer-tablet-overseer-tablet-rare",
+      "divineValue": 0.03951,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "PrecursorTablets",
+      "name": "Temple Tablet",
+      "baseType": "Temple Tablet",
+      "detailsId": "temple-tablet-temple-tablet-rare",
+      "divineValue": 0.03951,
+      "variant": "Rare",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Automation",
       "baseType": "Jiquani's Soul Core of Automation",
       "detailsId": "jiquanis-soul-core-of-automation",
       "divineValue": 0.03951
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "From Nothing",
+      "baseType": "Diamond",
+      "detailsId": "from-nothing-diamond",
+      "divineValue": 0.03951,
+      "variant": null,
+      "corrupted": true,
+      "listingCount": 8539
     },
     {
       "category": "UniqueArmours",
@@ -7127,16 +7117,6 @@
       "baseType": "Rune of the Hunt",
       "detailsId": "rune-of-the-hunt",
       "divineValue": 0.0383
-    },
-    {
-      "category": "PrecursorTablets",
-      "name": "Temple Tablet",
-      "baseType": "Temple Tablet",
-      "detailsId": "temple-tablet-temple-tablet-magic",
-      "divineValue": 0.0379,
-      "variant": "Magic",
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -7445,6 +7425,26 @@
       "divineValue": 0.02959
     },
     {
+      "category": "PrecursorTablets",
+      "name": "Temple Tablet",
+      "baseType": "Temple Tablet",
+      "detailsId": "temple-tablet-temple-tablet-magic",
+      "divineValue": 0.0288,
+      "variant": "Magic",
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Clear Skies",
+      "baseType": "Delirium Tablet",
+      "detailsId": "clear-skies-delirium-tablet",
+      "divineValue": 0.0288,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7646
+    },
+    {
       "category": "UniqueArmours",
       "name": "Asphyxia's Wrath",
       "baseType": "Broadhead Quiver",
@@ -7702,13 +7702,6 @@
       "divineValue": 0.02292
     },
     {
-      "category": "Forgemarks",
-      "name": "Vermilion Gold",
-      "baseType": "Vermilion Gold",
-      "detailsId": "vermilion-gold",
-      "divineValue": 0.02284
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Viridi's Lead",
       "baseType": "Viridi's Lead",
@@ -7721,6 +7714,13 @@
       "baseType": "Omen of the Blackblooded",
       "detailsId": "omen-of-the-blackblooded",
       "divineValue": 0.0228
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Vermilion Gold",
+      "baseType": "Vermilion Gold",
+      "detailsId": "vermilion-gold",
+      "divineValue": 0.02261
     },
     {
       "category": "SoulCores",
@@ -8048,7 +8048,7 @@
       "name": "Sanguar Resin",
       "baseType": "Sanguar Resin",
       "detailsId": "sanguar-resin",
-      "divineValue": 0.01797
+      "divineValue": 0.01803
     },
     {
       "category": "Runes",
@@ -8742,6 +8742,16 @@
       "divineValue": 0.01154
     },
     {
+      "category": "UniqueSanctumRelics",
+      "name": "The Changing Seasons",
+      "baseType": "Seal Relic",
+      "detailsId": "the-changing-seasons-seal-relic",
+      "divineValue": 0.01152,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 132
+    },
+    {
       "category": "Runes",
       "name": "Greater Charging Rune",
       "baseType": "Greater Charging Rune",
@@ -9002,26 +9012,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7849
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Cruel Hegemony",
-      "baseType": "Overseer Tablet",
-      "detailsId": "cruel-hegemony-overseer-tablet",
-      "divineValue": 0.00956,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4681
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Wraeclast Besieged",
-      "baseType": "Breach Tablet",
-      "detailsId": "wraeclast-besieged-breach-tablet",
-      "divineValue": 0.00956,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
     },
     {
       "category": "UniqueWeapons",
@@ -9660,26 +9650,6 @@
       "listingCount": 3746
     },
     {
-      "category": "UniqueSanctumRelics",
-      "name": "The Changing Seasons",
-      "baseType": "Seal Relic",
-      "detailsId": "the-changing-seasons-seal-relic",
-      "divineValue": 0.00637,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 156
-    },
-    {
-      "category": "UniqueTablets",
-      "name": "Mastered Domain",
-      "baseType": "Irradiated Tablet",
-      "detailsId": "mastered-domain-irradiated-tablet",
-      "divineValue": 0.00637,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9997
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Goldshaper",
       "baseType": "Construct Hammer",
@@ -9884,6 +9854,46 @@
       "divineValue": 0.00576
     },
     {
+      "category": "UniqueSanctumRelics",
+      "name": "The Burden of Leadership",
+      "baseType": "Tapestry Relic",
+      "detailsId": "the-burden-of-leadership-tapestry-relic",
+      "divineValue": 0.00576,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 555
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Cruel Hegemony",
+      "baseType": "Overseer Tablet",
+      "detailsId": "cruel-hegemony-overseer-tablet",
+      "divineValue": 0.00576,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4644
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Mastered Domain",
+      "baseType": "Irradiated Tablet",
+      "detailsId": "mastered-domain-irradiated-tablet",
+      "divineValue": 0.00576,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueTablets",
+      "name": "Wraeclast Besieged",
+      "baseType": "Breach Tablet",
+      "detailsId": "wraeclast-besieged-breach-tablet",
+      "divineValue": 0.00576,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of Discovery",
       "baseType": "Ancient Rune of Discovery",
@@ -9968,6 +9978,16 @@
       "divineValue": 0.004994
     },
     {
+      "category": "UniqueSanctumRelics",
+      "name": "The Peacemaker's Draught",
+      "baseType": "Amphora Relic",
+      "detailsId": "the-peacemakers-draught-amphora-relic",
+      "divineValue": 0.00498,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 617
+    },
+    {
       "category": "Runes",
       "name": "Craiceann's Rune of Recovery",
       "baseType": "Craiceann's Rune of Recovery",
@@ -9979,7 +9999,7 @@
       "name": "Sanguar Thread",
       "baseType": "Sanguar Thread",
       "detailsId": "sanguar-thread",
-      "divineValue": 0.004873
+      "divineValue": 0.004742
     },
     {
       "category": "Essences",
@@ -10185,6 +10205,13 @@
       "divineValue": 0.003367
     },
     {
+      "category": "Forgemarks",
+      "name": "Scarlet Hide",
+      "baseType": "Scarlet Hide",
+      "detailsId": "scarlet-hide",
+      "divineValue": 0.003365
+    },
+    {
       "category": "Essences",
       "name": "Lesser Essence of Thawing",
       "baseType": "Lesser Essence of Thawing",
@@ -10197,13 +10224,6 @@
       "baseType": "Perfect Essence of the Body",
       "detailsId": "perfect-essence-of-the-body",
       "divineValue": 0.003284
-    },
-    {
-      "category": "Forgemarks",
-      "name": "Scarlet Hide",
-      "baseType": "Scarlet Hide",
-      "detailsId": "scarlet-hide",
-      "divineValue": 0.003268
     },
     {
       "category": "Currency",
@@ -10682,36 +10702,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2316
-    },
-    {
-      "category": "UniqueJewels",
-      "name": "Prism of Belief",
-      "baseType": "Diamond",
-      "detailsId": "prism-of-belief-diamond",
-      "divineValue": 0.00318,
-      "variant": null,
-      "corrupted": true,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueSanctumRelics",
-      "name": "The Burden of Leadership",
-      "baseType": "Tapestry Relic",
-      "detailsId": "the-burden-of-leadership-tapestry-relic",
-      "divineValue": 0.00318,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 591
-    },
-    {
-      "category": "UniqueSanctumRelics",
-      "name": "The Peacemaker's Draught",
-      "baseType": "Amphora Relic",
-      "detailsId": "the-peacemakers-draught-amphora-relic",
-      "divineValue": 0.00318,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 626
     },
     {
       "category": "LineageSupportGems",
@@ -11231,6 +11221,13 @@
       "listingCount": 7310
     },
     {
+      "category": "Forgemarks",
+      "name": "Crimson Iron",
+      "baseType": "Crimson Iron",
+      "detailsId": "crimson-iron",
+      "divineValue": 0.003054
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Beacon of Azis",
       "baseType": "Solar Amulet",
@@ -11662,13 +11659,6 @@
       "listingCount": 8275
     },
     {
-      "category": "Forgemarks",
-      "name": "Crimson Iron",
-      "baseType": "Crimson Iron",
-      "detailsId": "crimson-iron",
-      "divineValue": 0.002918
-    },
-    {
       "category": "Currency",
       "name": "Exalted Orb",
       "baseType": "Exalted Orb",
@@ -11758,6 +11748,16 @@
       "baseType": "Warding Rune of Obsession",
       "detailsId": "warding-rune-of-obsession",
       "divineValue": 0.00288
+    },
+    {
+      "category": "UniqueJewels",
+      "name": "Prism of Belief",
+      "baseType": "Diamond",
+      "detailsId": "prism-of-belief-diamond",
+      "divineValue": 0.00288,
+      "variant": null,
+      "corrupted": true,
+      "listingCount": 10000
     },
     {
       "category": "LineageSupportGems",
@@ -13391,10 +13391,10 @@
     "UniqueAccessories": "W/82b7170da3ea53114749c0ea0d82b0c5",
     "UniqueFlasks": "W/fce9cfc29433a917c314ce995297a0c3",
     "UniqueCharms": "W/1076e3d5f900c3b7f02322e34d438dd5",
-    "UniqueJewels": "W/95a154c522e1bf6f2199a5f1810d5bd4",
-    "UniqueSanctumRelics": "W/38e5a8518cad57e5f3b98f66fa476493",
-    "UniqueTablets": "W/1db1bae2f0f73518c908b707dc7de86c",
-    "PrecursorTablets": "W/510bcdff16220304f593faed4abdea12",
+    "UniqueJewels": "W/173bc51a638d02c76f675d8ed6dca3f0",
+    "UniqueSanctumRelics": "W/7ab729e76b6ea0d690219da12cd7f0c5",
+    "UniqueTablets": "W/430684759709d36572a5a120c452d323",
+    "PrecursorTablets": "W/cd59661a3b5f068886d59cdace75f540",
     "Currency": "W/98c2e4219ea197aae49983383f866c86",
     "Fragments": "W/8359fb3c679f5399426c1e2c2e9a536b",
     "Abyss": "W/f55d40b62ccab6fd80f97ef133e04568",
@@ -13409,6 +13409,6 @@
     "Delirium": "W/e98b212cc4034a04b43e4181ca7b2fe0",
     "Breach": "W/9fd77a424f5a58dca6a14ad9bcfa13b3",
     "Verisium": "W/100ed8785c1fc8939d045d23033d9c66",
-    "Forgemarks": "W/2d07f3b283f7ee7cc64a2089dea16852"
+    "Forgemarks": "W/cfcbf0181f80d85cc8480d1ef3219e8a"
   }
 }
