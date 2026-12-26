@@ -67,7 +67,6 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             if (args.WasClosed && ReferenceEquals(_map, map))
             {
                 _map = null;
-                _manaBulb?.SetFactionWarMapFocus(null);
             }
             return Task.CompletedTask;
         };
@@ -85,7 +84,6 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             await _windowManager.ShowWindowAsync(map, settings: settings);
             if (ReferenceEquals(_map, map))
             {
-                _manaBulb?.SetFactionWarMapFocus(FocusOpenMap);
                 FocusOpenMap();
             }
         }
@@ -94,7 +92,6 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             if (ReferenceEquals(_map, map))
             {
                 _map = null;
-                _manaBulb?.SetFactionWarMapFocus(null);
             }
             throw;
         }
@@ -174,7 +171,6 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             {
                 _session.Mouse.MouseButtonDown -= GameMouseButtonDown;
             }
-            _manaBulb?.SetFactionWarMapFocus(null);
             if (_map != null)
             {
                 await _map.TryCloseAsync();
