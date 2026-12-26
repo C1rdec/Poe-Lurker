@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-26T10:22:50.287805+00:00",
+  "updatedAtUtc": "2026-12-26T11:22:29.960175+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -918,17 +918,10 @@
     },
     {
       "category": "Forgemarks",
-      "name": "Eternal Gold",
-      "baseType": "Eternal Gold",
-      "detailsId": "eternal-gold",
-      "divineValue": 4.74
-    },
-    {
-      "category": "Forgemarks",
       "name": "Undying Hide",
       "baseType": "Undying Hide",
       "detailsId": "undying-hide",
-      "divineValue": 4.58
+      "divineValue": 4.59
     },
     {
       "category": "LineageSupportGems",
@@ -950,6 +943,13 @@
       "baseType": "Greater Rune of Alacrity",
       "detailsId": "greater-rune-of-alacrity",
       "divineValue": 4.4
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Eternal Gold",
+      "baseType": "Eternal Gold",
+      "detailsId": "eternal-gold",
+      "divineValue": 4.32
     },
     {
       "category": "Idols",
@@ -1456,13 +1456,6 @@
       "divineValue": 1.84
     },
     {
-      "category": "Forgemarks",
-      "name": "Auric Gold",
-      "baseType": "Auric Gold",
-      "detailsId": "auric-gold",
-      "divineValue": 1.83
-    },
-    {
       "category": "Runes",
       "name": "Perfect Rebirth Rune",
       "baseType": "Perfect Rebirth Rune",
@@ -1478,6 +1471,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 16
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Auric Gold",
+      "baseType": "Auric Gold",
+      "detailsId": "auric-gold",
+      "divineValue": 1.78
     },
     {
       "category": "Runes",
@@ -2294,13 +2294,6 @@
       "listingCount": 71
     },
     {
-      "category": "Forgemarks",
-      "name": "Bloodvial of Komaki",
-      "baseType": "Bloodvial of Komaki",
-      "detailsId": "bloodvial-of-komaki",
-      "divineValue": 0.7966
-    },
-    {
       "category": "UniqueArmours",
       "name": "Bones of Ullr",
       "baseType": "Runemastered Lattice Sandals",
@@ -2342,10 +2335,17 @@
     },
     {
       "category": "Forgemarks",
+      "name": "Bloodvial of Komaki",
+      "baseType": "Bloodvial of Komaki",
+      "detailsId": "bloodvial-of-komaki",
+      "divineValue": 0.7888
+    },
+    {
+      "category": "Forgemarks",
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
       "detailsId": "sanguine-iron",
-      "divineValue": 0.7828
+      "divineValue": 0.7847
     },
     {
       "category": "UniqueArmours",
@@ -2493,7 +2493,7 @@
       "name": "Bloodvial of Eldra",
       "baseType": "Bloodvial of Eldra",
       "detailsId": "bloodvial-of-eldra",
-      "divineValue": 0.6447
+      "divineValue": 0.6529
     },
     {
       "category": "Breach",
@@ -3397,13 +3397,6 @@
       "divineValue": 0.3353
     },
     {
-      "category": "Forgemarks",
-      "name": "Incurable Hide",
-      "baseType": "Incurable Hide",
-      "detailsId": "incurable-hide",
-      "divineValue": 0.3227
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Edge of Confluence",
       "baseType": "Runeforged Arced Blade",
@@ -3422,6 +3415,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 27
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Incurable Hide",
+      "baseType": "Incurable Hide",
+      "detailsId": "incurable-hide",
+      "divineValue": 0.3209
     },
     {
       "category": "PrecursorTablets",
@@ -3519,7 +3519,7 @@
       "name": "Bloodvial of Sevira",
       "baseType": "Bloodvial of Sevira",
       "detailsId": "bloodvial-of-sevira",
-      "divineValue": 0.2966
+      "divineValue": 0.2946
     },
     {
       "category": "UniqueArmours",
@@ -3666,18 +3666,18 @@
       "listingCount": 2
     },
     {
-      "category": "Forgemarks",
-      "name": "Raw Bloodstone",
-      "baseType": "Raw Bloodstone",
-      "detailsId": "raw-bloodstone",
-      "divineValue": 0.2709
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Ixchel's Torment",
       "baseType": "Ixchel's Torment",
       "detailsId": "ixchels-torment",
       "divineValue": 0.2691
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Raw Bloodstone",
+      "baseType": "Raw Bloodstone",
+      "detailsId": "raw-bloodstone",
+      "divineValue": 0.2665
     },
     {
       "category": "UniqueWeapons",
@@ -5247,7 +5247,7 @@
       "name": "Sanguar Oil",
       "baseType": "Sanguar Oil",
       "detailsId": "sanguar-oil",
-      "divineValue": 0.1091
+      "divineValue": 0.1101
     },
     {
       "category": "LineageSupportGems",
@@ -6505,7 +6505,7 @@
       "name": "Bloodvial of Rithva",
       "baseType": "Bloodvial of Rithva",
       "detailsId": "bloodvial-of-rithva",
-      "divineValue": 0.04186
+      "divineValue": 0.04197
     },
     {
       "category": "Breach",
@@ -7933,17 +7933,10 @@
     },
     {
       "category": "Forgemarks",
-      "name": "Vermilion Gold",
-      "baseType": "Vermilion Gold",
-      "detailsId": "vermilion-gold",
-      "divineValue": 0.02058
-    },
-    {
-      "category": "Forgemarks",
       "name": "Sanguar Resin",
       "baseType": "Sanguar Resin",
       "detailsId": "sanguar-resin",
-      "divineValue": 0.02016
+      "divineValue": 0.02048
     },
     {
       "category": "UniqueArmours",
@@ -7968,6 +7961,13 @@
       "baseType": "Liquid Envy",
       "detailsId": "liquid-envy",
       "divineValue": 0.01998
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Vermilion Gold",
+      "baseType": "Vermilion Gold",
+      "detailsId": "vermilion-gold",
+      "divineValue": 0.01987
     },
     {
       "category": "Runes",
@@ -10031,13 +10031,6 @@
       "listingCount": 617
     },
     {
-      "category": "Forgemarks",
-      "name": "Sanguar Thread",
-      "baseType": "Sanguar Thread",
-      "detailsId": "sanguar-thread",
-      "divineValue": 0.004977
-    },
-    {
       "category": "Verisium",
       "name": "Exceptional Verisium",
       "baseType": "Exceptional Verisium",
@@ -10073,6 +10066,13 @@
       "divineValue": 0.004798
     },
     {
+      "category": "Forgemarks",
+      "name": "Sanguar Thread",
+      "baseType": "Sanguar Thread",
+      "detailsId": "sanguar-thread",
+      "divineValue": 0.004746
+    },
+    {
       "category": "Currency",
       "name": "Blacksmith's Whetstone",
       "baseType": "Blacksmith's Whetstone",
@@ -10101,13 +10101,6 @@
       "divineValue": 0.004467
     },
     {
-      "category": "Forgemarks",
-      "name": "Scarlet Hide",
-      "baseType": "Scarlet Hide",
-      "detailsId": "scarlet-hide",
-      "divineValue": 0.004432
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 9)",
       "baseType": "Uncut Skill Gem (Level 9)",
@@ -10120,6 +10113,13 @@
       "baseType": "Lesser Desert Rune",
       "detailsId": "lesser-desert-rune",
       "divineValue": 0.004273
+    },
+    {
+      "category": "Forgemarks",
+      "name": "Scarlet Hide",
+      "baseType": "Scarlet Hide",
+      "detailsId": "scarlet-hide",
+      "divineValue": 0.004244
     },
     {
       "category": "Runes",
@@ -10266,7 +10266,7 @@
       "name": "Crimson Iron",
       "baseType": "Crimson Iron",
       "detailsId": "crimson-iron",
-      "divineValue": 0.00294
+      "divineValue": 0.002942
     },
     {
       "category": "Currency",
@@ -13433,6 +13433,6 @@
     "Delirium": "W/d34bc470f9753209309d4b5d90210e25",
     "Breach": "W/050e8d31f85d67a929c5261c21adfecb",
     "Verisium": "W/8e25f8343e9cf747e242ddd35d145110",
-    "Forgemarks": "W/1f637dc8e0bda1d01cf0fd15b263394b"
+    "Forgemarks": "W/1abe03940356234ffb42588b55fed39f"
   }
 }
