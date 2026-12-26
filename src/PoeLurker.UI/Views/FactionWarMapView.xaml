@@ -6,7 +6,7 @@
         WindowStyle="None" ResizeMode="CanResize" Topmost="True" WindowStartupLocation="CenterScreen" Background="#0E0E0D"
         Foreground="{DynamicResource BuildOverlay.Brushes.Text}" ShowActivated="True"
         FocusManager.FocusedElement="{Binding ElementName=CastleMap}"
-        FontFamily="pack://application:,,,/Assets/#Fontin" UseLayoutRounding="True">
+        FontFamily="pack://application:,,,/Assets/#Fontin" UseLayoutRounding="True" Loaded="AnimateEntrance">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6" />
     </WindowChrome.WindowChrome>
@@ -29,7 +29,7 @@
             </Style>
         </ResourceDictionary>
     </Window.Resources>
-    <Border BorderThickness="1.5" CornerRadius="6"
+    <Border x:Name="MapPanel" BorderThickness="1.5" CornerRadius="6"
             BorderBrush="{StaticResource BuildOverlay.Brushes.Frame}"
             Background="{StaticResource BuildOverlay.Brushes.Panel}">
         <Border Margin="4" Padding="16,0" BorderThickness="1" CornerRadius="4"

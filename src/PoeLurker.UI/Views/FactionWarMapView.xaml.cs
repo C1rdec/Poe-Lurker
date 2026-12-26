@@ -4,6 +4,8 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using PoeLurker.Core;
 
@@ -30,6 +32,27 @@ public partial class FactionWarMapView : Window
     {
         base.OnActivated(e);
         Keyboard.Focus(CastleMap);
+    }
+
+    private void AnimateEntrance(object sender, RoutedEventArgs e)
+    {
+        Loaded -= AnimateEntrance;
+        if (!SystemParameters.ClientAreaAnimation)
+        {
+            return;
+        }
+
+        var offset = new TranslateTransform();
+        MapPanel.RenderTransform = offset;
+        offset.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, TimeSpan.FromMilliseconds(160))
+        {
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            FillBehavior = FillBehavior.Stop,
+        });
+        MapPanel.BeginAnimation(OpacityProperty, new DoubleAnimation(.7, 1, TimeSpan.FromMilliseconds(90))
+        {
+            FillBehavior = FillBehavior.Stop,
+        });
     }
 
     protected override void OnSourceInitialized(EventArgs e)
