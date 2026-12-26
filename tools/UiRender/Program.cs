@@ -136,7 +136,7 @@ public static class Program
                 throw new InvalidOperationException("The Faction War standings did not route the map click.");
             }
         }
-        if (options.Sample == "capture-history" && viewModel is FactionWarMapViewModel captureMap)
+        if (options.Sample is "capture-history" or "destroyed-castle" && viewModel is FactionWarMapViewModel captureMap)
         {
             var toggle = (ToggleButton)view.FindName("RecentCapturesToggle");
             var panel = (Border)view.FindName("RecentCapturesPanel");

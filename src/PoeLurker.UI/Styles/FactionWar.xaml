@@ -6,5 +6,8 @@
     <SolidColorBrush x:Key="EzomyteHighlight" Color="#F4A8B4" />
     <SolidColorBrush x:Key="MarakethHighlight" Color="#F4D494" />
     <SolidColorBrush x:Key="KaruiHighlight" Color="#D8FFE0" />
+    <SolidColorBrush x:Key="DestroyedCastleFill" Color="#361C17" />
+    <SolidColorBrush x:Key="DestroyedCastleBorder" Color="#FF7957" />
+    <SolidColorBrush x:Key="DestroyedCastleText" Color="#FFCFBA" />
     <Geometry x:Key="CastleIcon">M 0,0 L 4,0 4,4 8,4 8,0 12,0 12,4 16,4 16,0 20,0 20,8 17,10 17,19 12,19 12,15 A 2,2 0 0 0 8,15 L 8,19 3,19 3,10 0,8 Z</Geometry>
 </ResourceDictionary>

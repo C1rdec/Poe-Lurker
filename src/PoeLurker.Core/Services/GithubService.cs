@@ -122,13 +122,13 @@ public class GithubService : HttpServiceBase
             return null;
         }
 
-        var weaponCastle = castles.FirstOrDefault(castle => castle?.Flags is { WeaponPreparing: true, Destroyed: false })
-            ?? castles.FirstOrDefault(castle =>
-                castle?.Flags is { WeaponPrepared: true, Destroyed: false } or { HasWeapon: true, Destroyed: false });
+        var intactCastles = castles.Where(castle => castle?.Flags?.Destroyed != true).ToArray();
+        var weaponCastle = intactCastles.FirstOrDefault(castle => castle?.Flags is { WeaponPreparing: true })
+            ?? intactCastles.FirstOrDefault(castle => castle?.Flags is { WeaponPrepared: true } or { HasWeapon: true });
         var standings = new FactionWarStandings(
-            castles.Count(castle => castle?.Faction == "Ezomyte"),
-            castles.Count(castle => castle?.Faction == "Maraketh"),
-            castles.Count(castle => castle?.Faction == "Karui"))
+            intactCastles.Count(castle => castle?.Faction == "Ezomyte"),
+            intactCastles.Count(castle => castle?.Faction == "Maraketh"),
+            intactCastles.Count(castle => castle?.Faction == "Karui"))
         {
             WeaponCastleFaction = weaponCastle?.Faction,
             WeaponCastleAccount = weaponCastle?.Account,
@@ -142,12 +142,13 @@ public class GithubService : HttpServiceBase
                     castle.Faction, castle.Account, castle.AdjacentCastleIndices ?? Array.Empty<int>(),
                     ReferenceEquals(castle, weaponCastle))
                 {
+                    IsDestroyed = castle.Flags?.Destroyed == true,
                     CapturedAt = ParseCastleTime(castle.Captured),
                 })
                 .ToArray(),
         };
 
-        return standings.Total == castles.Length ? standings : null;
+        return standings.Total == intactCastles.Length ? standings : null;
     }
 
     private static DateTimeOffset? ParseCastleTime(string value) =>

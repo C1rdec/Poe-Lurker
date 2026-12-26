@@ -139,13 +139,14 @@ public class ServiceTests
                       "captured":"2026-12-25T22:34:56Z",
                       "flags":{"WeaponPreparing":{{preparing.ToString().ToLowerInvariant()}},"WeaponPrepared":{{prepared.ToString().ToLowerInvariant()}}},
                       "weapon_ready_at":"{{readyAt}}"},
-                     {"index":96,"block_x":-8,"block_y":5,"faction":"Maraketh","account":"OtherPlayer#1234"}]}
+                     {"index":96,"block_x":-8,"block_y":5,"faction":"Maraketh","account":null,
+                      "flags":{"Destroyed":true,"HasWeapon":true} }]}
             """;
         using var client = new HttpClient(new StubHandler(_ => new(HttpStatusCode.OK) { Content = new StringContent(json) }));
 
         var standings = await new GithubService(client).GetPoe2FactionWarStandingsAsync(TestContext.Current.CancellationToken);
 
-        Assert.Equal(new FactionWarStandings(0, 1, 1)
+        Assert.Equal(new FactionWarStandings(0, 0, 1)
         {
             WeaponCastleFaction = preparing || prepared ? "Karui" : null,
             WeaponCastleAccount = preparing || prepared ? "Becoul#8922" : null,
@@ -155,11 +156,13 @@ public class ServiceTests
         Assert.Collection(standings.Castles, castle =>
         {
             Assert.Equal((95, -9, 3, preparing || prepared), (castle.Index, castle.X, castle.Y, castle.HasWeapon));
+            Assert.False(castle.IsDestroyed);
             Assert.Equal(new DateTimeOffset(2026, 12, 25, 22, 34, 56, TimeSpan.Zero), castle.CapturedAt);
             Assert.Equal([96], castle.AdjacentCastleIndices);
         }, castle =>
         {
             Assert.Equal((96, -8, 5, false), (castle.Index, castle.X, castle.Y, castle.HasWeapon));
+            Assert.True(castle.IsDestroyed);
             Assert.Null(castle.CapturedAt);
             Assert.Empty(castle.AdjacentCastleIndices);
         });

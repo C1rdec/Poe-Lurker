@@ -139,6 +139,9 @@
                                                                 <Trigger Property="IsMouseOver" Value="True">
                                                                     <Setter Property="Background" Value="{StaticResource BuildOverlay.Brushes.Inset}" />
                                                                 </Trigger>
+                                                                <DataTrigger Binding="{Binding IsDestroyed}" Value="True">
+                                                                    <Setter Property="Background" Value="{StaticResource DestroyedCastleFill}" />
+                                                                </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Border.Style>
@@ -149,9 +152,21 @@
                                                             <Run Text="{Binding Index, Mode=OneWay, StringFormat='#{0}'}" />
                                                         </TextBlock>
                                                         <TextBlock ToolTip="{Binding Account}" TextWrapping="Wrap">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsDestroyed}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
                                                             <Run Text="Captured by " Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
                                                             <Run Text="{Binding Account, Mode=OneWay, TargetNullValue='Unknown account'}" />
                                                         </TextBlock>
+                                                        <TextBlock Text="Destroyed" FontWeight="Bold"
+                                                                   Foreground="{StaticResource DestroyedCastleText}"
+                                                                   Visibility="{Binding IsDestroyed, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                                         <TextBlock TextWrapping="Wrap" ToolTip="Last faction seen holding the castle">
                                                             <TextBlock.Style>
                                                                 <Style TargetType="TextBlock">

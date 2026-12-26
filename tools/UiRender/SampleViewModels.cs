@@ -106,13 +106,19 @@ public static class SampleViewModels
             new(95, -9, 3, "Karui", "Becoul#8922", [23, 59, 62, 63, 64, 98], true),
             new(98, -8, 1, "Karui", null, [92, 95], false),
         ];
+        if (sample == "destroyed-castle")
+        {
+            castles = [new(43, -1, 10, "Maraketh", null, [56, 71], false), .. castles];
+        }
         return new FactionWarMapViewModel(new FactionWarStandings(7, 6, 8)
         {
             Castles = sample == "no-positions" ? [] : castles.Select((castle, position) => castle with
             {
-                Account = castle.Account ?? $"SamplePlayer{castle.Index}#0123",
+                IsDestroyed = castle.Index == 43,
+                Account = castle.Index == 43 ? null : castle.Account ?? $"SamplePlayer{castle.Index}#0123",
                 CapturedAt = captured.AddMinutes(-7 * position),
-                PreviousFaction = position % 3 != 1 ? (castle.Faction == "Karui" ? "Maraketh" : "Karui") : null,
+                PreviousFaction = castle.Index != 43 && position % 3 != 1
+                    ? (castle.Faction == "Karui" ? "Maraketh" : "Karui") : null,
             }).ToArray(),
             UpdatedAt = captured,
             WeaponReadyAt = new DateTimeOffset(2026, 12, 26, 19, 0, 0, TimeSpan.Zero),

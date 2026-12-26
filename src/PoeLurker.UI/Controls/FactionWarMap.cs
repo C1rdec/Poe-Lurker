@@ -12,6 +12,7 @@ public sealed class FactionWarMap : FrameworkElement
 {
     private const double MapWidth = 1760;
     private const double MapHeight = 808;
+    private const double DestroyedBadgeFontSize = 16;
     private static readonly Typeface ClockFont = new(new FontFamily("Consolas"),
         FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
     private static readonly Brush QuietText = CreateBrush(Color.FromRgb(176, 161, 139));
@@ -21,6 +22,7 @@ public sealed class FactionWarMap : FrameworkElement
     private static readonly Pen GridPen = new(CreateBrush(Color.FromArgb(36, 132, 120, 94)), 1);
     private static readonly Pen RoutePen = new(CreateBrush(Color.FromArgb(56, 163, 150, 122)), 1.1);
     private static readonly Pen BadgeBorder = new(CreateBrush(Color.FromRgb(87, 74, 57)), .9);
+    private static readonly Brush DestroyedGlow = new RadialGradientBrush(Color.FromArgb(125, 255, 89, 48), Colors.Transparent);
     private static readonly Lazy<Cursor> GrabbingCursor = new(() =>
     {
         var resource = Application.GetResourceStream(new Uri("pack://application:,,,/PoeLurker;component/Assets/MapGrabbing.cur"));
@@ -149,7 +151,7 @@ public sealed class FactionWarMap : FrameworkElement
     }
 
     private double MarkerRadius(CastlePosition position) =>
-        position == _weapon ? 28 : _neighbors.Contains(position.Castle.Index) ? 12 : 10;
+        position.Castle.IsDestroyed ? 18 : position == _weapon ? 28 : _neighbors.Contains(position.Castle.Index) ? 12 : 10;
 
     private void PlaceBadges()
     {
@@ -159,13 +161,16 @@ public sealed class FactionWarMap : FrameworkElement
             return new Rect(position.Point.X - radius, position.Point.Y - radius, 2 * radius, 2 * radius);
         });
         var placed = new List<Rect>(_positions.Count);
-        foreach (var position in _positions.Values.OrderByDescending(position => position == _weapon).ThenBy(position => position.Castle.Index))
+        foreach (var position in _positions.Values.OrderByDescending(position => position.Castle.IsDestroyed)
+            .ThenByDescending(position => position == _weapon).ThenBy(position => position.Castle.Index))
         {
             var index = position.Castle.Index;
             var radius = MarkerRadius(position);
             var center = position.Point;
-            var width = Math.Max(22, 7 + position.Number.Length * 8);
-            const double height = 18;
+            var width = position.Castle.IsDestroyed
+                ? Math.Ceiling(Text(position.BadgeLabel, DestroyedBadgeFontSize, BadgeText).Width) + 12
+                : Math.Max(22, 7 + position.BadgeLabel.Length * 8);
+            var height = position.Castle.IsDestroyed ? 22 : 18;
             var left = center.X - radius * .65 - width;
             var right = center.X + radius * .65;
             var above = center.Y - radius - 9;
@@ -210,7 +215,7 @@ public sealed class FactionWarMap : FrameworkElement
         DrawRoutes(drawing, weaponBrush);
         foreach (var position in _positions.Values)
         {
-            if (position != _weapon)
+            if (position != _weapon && !position.Castle.IsDestroyed)
             {
                 DrawCastle(drawing, icon, position);
             }
@@ -221,13 +226,21 @@ public sealed class FactionWarMap : FrameworkElement
         }
         foreach (var position in _positions.Values)
         {
+            if (!position.Castle.IsDestroyed)
+            {
+                DrawBadge(drawing, position);
+            }
+        }
+        foreach (var position in _positions.Values.Where(position => position.Castle.IsDestroyed))
+        {
+            DrawDestroyedCastle(drawing, position);
             DrawBadge(drawing, position);
         }
         drawing.Pop();
         if (CaptureHighlightIndex is int captureIndex && _positions.TryGetValue(captureIndex, out var capture))
         {
             var radius = Math.Max(10, MarkerRadius(capture) * mapTransform.M11 + 4);
-            drawing.DrawEllipse(null, new Pen(FactionHighlight(capture.Castle.Faction), 2),
+            drawing.DrawEllipse(null, new Pen(CastleHighlight(capture.Castle), 2),
                 mapTransform.Transform(capture.Point), radius, radius);
         }
         if (OwnerCardCastleIndex is int index && _positions.TryGetValue(index, out var selection))
@@ -255,8 +268,8 @@ public sealed class FactionWarMap : FrameworkElement
         }
 
         var accountName = string.IsNullOrWhiteSpace(castle.Account) ? "—" : castle.Account.Split('#', 2)[0];
-        var label = Text("Held by", 14, QuietText);
-        var owner = Text(accountName, 24, FactionHighlight(castle.Faction));
+        var label = Text(castle.IsDestroyed ? $"Castle #{castle.Index}" : "Held by", 14, QuietText);
+        var owner = Text(castle.IsDestroyed ? "Destroyed" : accountName, 24, CastleHighlight(castle));
         var width = Math.Clamp(Math.Ceiling(owner.Width) + padding * 2, 112, Math.Min(270, usableWidth));
         owner.MaxTextWidth = width - padding * 2;
         owner.MaxLineCount = 1;
@@ -288,8 +301,9 @@ public sealed class FactionWarMap : FrameworkElement
                 width, height);
         }
         var background = (Brush)FindResource("BuildOverlay.Brushes.Popup");
-        var border = castle.Index == PinnedCastleIndex
-            ? FactionBrush(castle.Faction) : (Brush)FindResource("BuildOverlay.Brushes.ControlBorder");
+        var border = castle.IsDestroyed ? (Brush)FindResource("DestroyedCastleBorder")
+            : castle.Index == PinnedCastleIndex ? FactionBrush(castle.Faction)
+            : (Brush)FindResource("BuildOverlay.Brushes.ControlBorder");
         drawing.DrawRoundedRectangle(background, new Pen(border, 1), card, 4, 4);
         var origin = card.TopLeft + new Vector(padding, padding);
         drawing.DrawText(label, origin);
@@ -366,6 +380,28 @@ public sealed class FactionWarMap : FrameworkElement
         position.Castle.Index == _hoveredCastle || position.Castle.Index == PinnedCastleIndex
         || position.Castle.Index == CaptureHighlightIndex;
 
+    private void DrawDestroyedCastle(DrawingContext drawing, CastlePosition position)
+    {
+        var center = position.Point;
+        var radius = MarkerRadius(position);
+        var border = (Brush)FindResource("DestroyedCastleBorder");
+        var fill = (Brush)FindResource("DestroyedCastleFill");
+        drawing.DrawEllipse(DestroyedGlow, null, center, radius * 2.8, radius * 2.8);
+        drawing.DrawEllipse(null, new Pen(border, 1), center, radius + 5, radius + 5);
+        drawing.DrawEllipse(fill, new Pen(border, 2.5), center, radius, radius);
+        var cross = new Pen(CastleHighlight(position.Castle), 3.5)
+        {
+            StartLineCap = PenLineCap.Round,
+            EndLineCap = PenLineCap.Round,
+        };
+        drawing.DrawLine(cross, center + new Vector(-7, -7), center + new Vector(7, 7));
+        drawing.DrawLine(cross, center + new Vector(-7, 7), center + new Vector(7, -7));
+        if (IsEmphasized(position))
+        {
+            drawing.DrawEllipse(null, new Pen(CastleHighlight(position.Castle), 1.5), center, radius + 9, radius + 9);
+        }
+    }
+
     private void DrawMarkerHighlight(DrawingContext drawing, CastlePosition position)
     {
         var radius = MarkerRadius(position) + 3;
@@ -377,12 +413,15 @@ public sealed class FactionWarMap : FrameworkElement
 
     private void DrawBadge(DrawingContext drawing, CastlePosition position)
     {
+        var destroyed = position.Castle.IsDestroyed;
         var emphasized = IsEmphasized(position) || position == _weapon;
-        var foreground = emphasized ? FactionHighlight(position.Castle.Faction) : BadgeText;
-        var outline = emphasized ? new Pen(FactionBrush(position.Castle.Faction), 1) : BadgeBorder;
+        var foreground = destroyed || emphasized ? CastleHighlight(position.Castle) : BadgeText;
+        var outline = destroyed ? new Pen((Brush)FindResource("DestroyedCastleBorder"), 1.5)
+            : emphasized ? new Pen(FactionBrush(position.Castle.Faction), 1) : BadgeBorder;
+        var fill = destroyed ? (Brush)FindResource("DestroyedCastleFill") : BadgeFill;
         var bounds = position.Badge;
-        var text = Text(position.Number, 14, foreground, TextAlignment.Center);
-        drawing.DrawRoundedRectangle(BadgeFill, outline, bounds, 3, 3);
+        var text = Text(position.BadgeLabel, destroyed ? DestroyedBadgeFontSize : 14, foreground, TextAlignment.Center);
+        drawing.DrawRoundedRectangle(fill, outline, bounds, 3, 3);
         drawing.DrawText(text, new Point(bounds.Left + bounds.Width / 2, bounds.Top + (bounds.Height - text.Height) / 2));
     }
 
@@ -459,6 +498,9 @@ public sealed class FactionWarMap : FrameworkElement
     private Brush FactionBrush(string faction) => (Brush)FindResource($"{faction}Brush");
 
     private Brush FactionHighlight(string faction) => (Brush)FindResource($"{faction}Highlight");
+
+    private Brush CastleHighlight(FactionWarCastle castle) =>
+        castle.IsDestroyed ? (Brush)FindResource("DestroyedCastleText") : FactionHighlight(castle.Faction);
 
     protected override void OnMouseWheel(MouseWheelEventArgs e)
     {
@@ -676,7 +718,9 @@ public sealed class FactionWarMap : FrameworkElement
     {
         public FactionWarCastle Castle { get; } = castle;
         public Point Point { get; } = point;
-        public string Number { get; } = castle.Index.ToString(CultureInfo.InvariantCulture);
+        public string BadgeLabel { get; } = castle.IsDestroyed
+            ? $"#{castle.Index}"
+            : castle.Index.ToString(CultureInfo.InvariantCulture);
         public Rect Badge { get; set; }
     }
 }
