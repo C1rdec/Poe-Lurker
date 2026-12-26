@@ -136,6 +136,52 @@ public static class Program
                 throw new InvalidOperationException("The Faction War standings did not route the map click.");
             }
         }
+        if (options.Sample == "capture-history" && viewModel is FactionWarMapViewModel captureMap)
+        {
+            var toggle = (ToggleButton)view.FindName("RecentCapturesToggle");
+            var panel = (Border)view.FindName("RecentCapturesPanel");
+            var map = (FactionWarMap)view.FindName("CastleMap");
+            var collapsedWidth = map.ActualWidth;
+            if (panel.IsVisible || toggle.IsChecked == true)
+            {
+                throw new InvalidOperationException("Recent captures should start collapsed.");
+            }
+
+            toggle.IsChecked = true;
+            view.UpdateLayout();
+            var scrollBar = FindVisuals<ScrollBar>(panel).Single();
+            if (!panel.IsVisible || map.ActualWidth >= collapsedWidth || !scrollBar.IsVisible
+                || !ReferenceEquals(scrollBar.Style, view.FindResource("BuildOverlay.PopupScrollBar")))
+            {
+                throw new InvalidOperationException("The expanded captures panel did not make room for its styled scrollbar.");
+            }
+
+            var captures = (ItemsControl)view.FindName("RecentCaptures");
+            var castle = captureMap.RecentCaptures[0];
+            var row = FindVisuals<Border>(captures).First(border => ReferenceEquals(border.DataContext, castle));
+            row.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
+            if (map.CaptureHighlightIndex != castle.Index || map.OwnerCardCastleIndex.HasValue)
+            {
+                throw new InvalidOperationException("Hovering over a capture should highlight its castle on the map.");
+            }
+            row.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseLeaveEvent });
+            if (map.CaptureHighlightIndex.HasValue)
+            {
+                throw new InvalidOperationException("Leaving the capture row should clear the castle highlight.");
+            }
+
+            row.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
+            toggle.IsChecked = false;
+            view.UpdateLayout();
+            if (panel.IsVisible || map.CaptureHighlightIndex.HasValue || map.ActualWidth != collapsedWidth)
+            {
+                throw new InvalidOperationException("Collapsing captures should clear the highlight and restore the map width.");
+            }
+
+            toggle.IsChecked = true;
+            view.UpdateLayout();
+            row.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
+        }
         if (options.Sample == "map-controls" && viewModel is FactionWarMapViewModel)
         {
             var map = FindVisuals<FactionWarMap>(view).Single();

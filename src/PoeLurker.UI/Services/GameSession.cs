@@ -206,7 +206,7 @@ internal sealed class GameSession : IDisposable
             var standings = await _githubService.GetPoe2FactionWarStandingsAsync(token);
             if (!_disposed && standings != null)
             {
-                FactionWarStandings = standings;
+                FactionWarStandings = standings.WithPreviousHolders(FactionWarStandings);
                 FactionWarStandingsChanged?.Invoke(this, EventArgs.Empty);
             }
         }

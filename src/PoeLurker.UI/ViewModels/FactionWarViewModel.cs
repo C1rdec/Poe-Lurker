@@ -64,9 +64,9 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         _map = map;
         map.Deactivated += (_, args) =>
         {
-            if (args.WasClosed && ReferenceEquals(_map, map))
+            if (args.WasClosed)
             {
-                _map = null;
+                ClearMap(map);
             }
             return Task.CompletedTask;
         };
@@ -81,6 +81,7 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         }
         try
         {
+            _manaBulb?.SetClickThrough(true);
             await _windowManager.ShowWindowAsync(map, settings: settings);
             if (ReferenceEquals(_map, map))
             {
@@ -89,11 +90,17 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         }
         catch
         {
-            if (ReferenceEquals(_map, map))
-            {
-                _map = null;
-            }
+            ClearMap(map);
             throw;
+        }
+    }
+
+    private void ClearMap(FactionWarMapViewModel map)
+    {
+        if (ReferenceEquals(_map, map))
+        {
+            _map = null;
+            _manaBulb?.SetClickThrough(false);
         }
     }
 

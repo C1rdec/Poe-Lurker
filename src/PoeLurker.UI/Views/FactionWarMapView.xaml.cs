@@ -8,17 +8,42 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using PoeLurker.Core;
+using PoeLurker.Core.Models;
 
 public partial class FactionWarMapView : Window
 {
     private const double GameWidthFraction = .62;
     private const double GameHeightFraction = .71;
+    private FrameworkElement _highlightedCaptureRow;
 
     public FactionWarMapView() => InitializeComponent();
 
     public Native.Rect? GameBounds { get; set; }
 
     public IntPtr GameWindowHandle { get; set; }
+
+    private void HighlightCapture(object sender, MouseEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: FactionWarCastle castle } row)
+        {
+            _highlightedCaptureRow = row;
+            CastleMap.CaptureHighlightIndex = castle.Index;
+        }
+    }
+
+    private void ClearCaptureRowHighlight(object sender, RoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, _highlightedCaptureRow))
+        {
+            ClearCaptureHighlight(sender, e);
+        }
+    }
+
+    private void ClearCaptureHighlight(object sender, RoutedEventArgs e)
+    {
+        _highlightedCaptureRow = null;
+        CastleMap.CaptureHighlightIndex = null;
+    }
 
     internal void FocusMap()
     {

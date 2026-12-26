@@ -8,6 +8,8 @@ namespace PoeLurker.UI.Views;
 
 using System;
 using System.Windows;
+using System.Windows.Interop;
+using PoeLurker.Core;
 
 /// <summary>
 /// Interaction logic for ManaBulbView.xaml.
@@ -23,6 +25,15 @@ public partial class ManaBulbView : Window
     {
         InitializeComponent();
         HideFromAltTab();
+    }
+
+    internal void SetClickThrough(bool clickThrough)
+    {
+        var handle = new WindowInteropHelper(this).Handle;
+        if (handle != IntPtr.Zero)
+        {
+            Native.SetWindowClickThrough(handle, clickThrough);
+        }
     }
 
     /// <summary>

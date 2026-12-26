@@ -140,7 +140,10 @@ public class GithubService : HttpServiceBase
                 .Where(castle => castle.Index.HasValue && castle.X.HasValue && castle.Y.HasValue)
                 .Select(castle => new FactionWarCastle(castle.Index.Value, castle.X.Value, castle.Y.Value,
                     castle.Faction, castle.Account, castle.AdjacentCastleIndices ?? Array.Empty<int>(),
-                    ReferenceEquals(castle, weaponCastle)))
+                    ReferenceEquals(castle, weaponCastle))
+                {
+                    CapturedAt = ParseCastleTime(castle.Captured),
+                })
                 .ToArray(),
         };
 
@@ -160,6 +163,7 @@ public class GithubService : HttpServiceBase
         [property: JsonPropertyName("block_y")] int? Y,
         string Faction,
         string Account,
+        string Captured,
         FactionWarCastleFlags Flags,
         [property: JsonPropertyName("adjacent_castle_indices")] int[] AdjacentCastleIndices,
         [property: JsonPropertyName("weapon_ready_at")] string WeaponReadyAt);

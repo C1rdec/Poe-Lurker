@@ -13,6 +13,7 @@ using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.UI.Models;
+using PoeLurker.UI.Views;
 using ProcessLurker;
 
 /// <summary>
@@ -24,6 +25,7 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
 
     private readonly IEventAggregator _eventAggregator;
     private bool _updateRequired;
+    private bool _clickThrough;
 
     #endregion
 
@@ -75,6 +77,18 @@ public class ManaBulbViewModel : BulbViewModelBase, IHandle<ManaBulbMessage>
     #endregion
 
     #region Methods
+
+    internal void SetClickThrough(bool clickThrough)
+    {
+        _clickThrough = clickThrough;
+        (View as ManaBulbView)?.SetClickThrough(clickThrough);
+    }
+
+    protected override void OnViewLoaded(object view)
+    {
+        base.OnViewLoaded(view);
+        (view as ManaBulbView)?.SetClickThrough(_clickThrough);
+    }
 
     /// <summary>
     /// Handles the message.

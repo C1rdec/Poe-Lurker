@@ -22,6 +22,8 @@ public sealed class FactionWarMapViewModel : Screen
 
     public FactionWarStandings Standings => _standings;
 
+    public IReadOnlyList<FactionWarCastle> RecentCaptures { get; private set; } = [];
+
     public string WeaponCountdown => _weaponCountdown;
 
     public string SnapshotLabel => Standings?.UpdatedAt is { } time
@@ -32,6 +34,13 @@ public sealed class FactionWarMapViewModel : Screen
     {
         if (Set(ref _standings, standings, nameof(Standings)))
         {
+            RecentCaptures = standings?.Castles
+                .Where(castle => castle.CapturedAt.HasValue)
+                .OrderByDescending(castle => castle.CapturedAt)
+                .ThenBy(castle => castle.Index)
+                .Take(15)
+                .ToArray() ?? [];
+            NotifyOfPropertyChange(nameof(RecentCaptures));
             NotifyOfPropertyChange(nameof(SnapshotLabel));
             UpdateCountdown();
         }

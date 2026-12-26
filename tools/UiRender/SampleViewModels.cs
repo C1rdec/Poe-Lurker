@@ -108,7 +108,12 @@ public static class SampleViewModels
         ];
         return new FactionWarMapViewModel(new FactionWarStandings(7, 6, 8)
         {
-            Castles = sample == "no-positions" ? [] : castles,
+            Castles = sample == "no-positions" ? [] : castles.Select((castle, position) => castle with
+            {
+                Account = castle.Account ?? $"SamplePlayer{castle.Index}#0123",
+                CapturedAt = captured.AddMinutes(-7 * position),
+                PreviousFaction = position % 3 != 1 ? (castle.Faction == "Karui" ? "Maraketh" : "Karui") : null,
+            }).ToArray(),
             UpdatedAt = captured,
             WeaponReadyAt = new DateTimeOffset(2026, 12, 26, 19, 0, 0, TimeSpan.Zero),
         }, new FactionWarSampleClock(captured));

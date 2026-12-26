@@ -36,6 +36,10 @@ public sealed class FactionWarMap : FrameworkElement
         nameof(WeaponCountdown), typeof(string), typeof(FactionWarMap),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
+    public static readonly DependencyProperty CaptureHighlightIndexProperty = DependencyProperty.Register(
+        nameof(CaptureHighlightIndex), typeof(int?), typeof(FactionWarMap),
+        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
     private readonly Dictionary<int, CastlePosition> _positions = new();
     private readonly DispatcherTimer _ownerHoverTimer = new(DispatcherPriority.Input)
     {
@@ -71,6 +75,12 @@ public sealed class FactionWarMap : FrameworkElement
     {
         get => (string)GetValue(WeaponCountdownProperty);
         set => SetValue(WeaponCountdownProperty, value);
+    }
+
+    public int? CaptureHighlightIndex
+    {
+        get => (int?)GetValue(CaptureHighlightIndexProperty);
+        set => SetValue(CaptureHighlightIndexProperty, value);
     }
 
     public double Zoom { get; private set; } = 1;
@@ -214,6 +224,12 @@ public sealed class FactionWarMap : FrameworkElement
             DrawBadge(drawing, position);
         }
         drawing.Pop();
+        if (CaptureHighlightIndex is int captureIndex && _positions.TryGetValue(captureIndex, out var capture))
+        {
+            var radius = Math.Max(10, MarkerRadius(capture) * mapTransform.M11 + 4);
+            drawing.DrawEllipse(null, new Pen(FactionHighlight(capture.Castle.Faction), 2),
+                mapTransform.Transform(capture.Point), radius, radius);
+        }
         if (OwnerCardCastleIndex is int index && _positions.TryGetValue(index, out var selection))
         {
             var weaponCard = _weaponCallout.IsEmpty ? Rect.Empty : new Rect(
@@ -347,7 +363,8 @@ public sealed class FactionWarMap : FrameworkElement
     }
 
     private bool IsEmphasized(CastlePosition position) =>
-        position.Castle.Index == _hoveredCastle || position.Castle.Index == PinnedCastleIndex;
+        position.Castle.Index == _hoveredCastle || position.Castle.Index == PinnedCastleIndex
+        || position.Castle.Index == CaptureHighlightIndex;
 
     private void DrawMarkerHighlight(DrawingContext drawing, CastlePosition position)
     {
