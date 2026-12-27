@@ -33,7 +33,7 @@
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" TextElement.FontSize="32">
                             <Image Width="46" Height="46" Source="/Assets/Poe2/Divine.png" AutomationProperties.Name="One Divine Orb" />
                             <TextBlock Margin="8,0" VerticalAlignment="Center" Text="≈" />
-                            <TextBlock x:Name="DivineRatio" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding DivineRatio}" VerticalAlignment="Center" FontWeight="SemiBold" />
                             <Image x:Name="ChaosOrb" Width="34" Height="34" Margin="4,0,0,0" Source="/Assets/Poe2/Chaos.png" AutomationProperties.Name="Chaos Orbs" />
                         </StackPanel>
                         <controls:Sparkline Height="42" Margin="0,4,0,0"
