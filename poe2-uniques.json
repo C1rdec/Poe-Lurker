@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-27T03:26:20.468659+00:00",
+  "updatedAtUtc": "2026-12-27T04:24:35.385399+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -62210,11 +62210,11 @@
           "flavourText": "\"A man's soul rules from a cavern of bone, learns and\r\njudges through flesh-born windows. The heart is meat.\r\nThe head is where the Man is.\"\r\n- Lavianga, Advisor to Kaom",
           "levelRequired": 50,
           "category": "Belt",
-          "primaryValue": 288.0,
-          "listingCount": 290,
+          "primaryValue": 296.9,
+          "listingCount": 241,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.24,
+            "totalChange": -14.68,
             "data": [
               0,
               -7.18,
@@ -62222,7 +62222,7 @@
               -16.95,
               -19.83,
               -17.24,
-              null
+              -14.68
             ]
           },
           "implicitModifiers": [
@@ -63095,11 +63095,11 @@
           "flavourText": "The respect of Karui warriors is hard to earn,\r\nbut lasts a lifetime... and beyond.",
           "levelRequired": 56,
           "category": "Amulet",
-          "primaryValue": 0.2416,
-          "listingCount": 6662,
+          "primaryValue": 0.2383,
+          "listingCount": 6505,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -7.26,
+            "totalChange": -8.52,
             "data": [
               0,
               -16.22,
@@ -63107,7 +63107,7 @@
               -19.59,
               -20.84,
               -7.26,
-              null
+              -8.52
             ]
           },
           "implicitModifiers": [
@@ -63152,6 +63152,70 @@
           "requirementModifiers": [
             {
               "text": "Level: 56",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 308,
+          "itemId": "Andvarius Gold Ring",
+          "detailsId": "andvarius-gold-ring",
+          "name": "Andvarius",
+          "baseType": "Gold Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9BbmR2YXJpdXMiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/62ed73e3a0/Andvarius.png",
+          "flavourText": "Danger is the price of wealth.",
+          "levelRequired": 40,
+          "category": "Ring",
+          "primaryValue": 0.1998,
+          "listingCount": 1936,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 436.8,
+            "data": [
+              0,
+              291.0,
+              327.0,
+              789.3,
+              232.5,
+              332.8,
+              436.8
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(6-15)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(50-67)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            },
+            {
+              "text": "+10 to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "-20% to all [ElementalDamage|Elemental] [Resistances]",
+              "optional": false,
+              "statIds": [
+                "base_resist_all_elements_%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 40",
               "optional": false
             }
           ]
@@ -63257,141 +63321,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (18-20) Midnight Zenith",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 310,
-          "itemId": "Ventor's Gamble Gold Ring",
-          "detailsId": "ventors-gamble-gold-ring",
-          "name": "Ventor's Gamble",
-          "baseType": "Gold Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WZW50b3JzR2FtYmxlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bc113c96d9/VentorsGamble.png",
-          "flavourText": "In a blaze of glory,\r\nAn anomaly defying all odds\r\nThe \"unkillable\" beast met the divine\r\nAnd Ventor met his latest trophy.",
-          "levelRequired": 64,
-          "category": "Ring",
-          "primaryValue": 0.1689,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 2455,
-            "data": [
-              0,
-              304.2,
-              204.5,
-              1168,
-              641.0,
-              2455,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(6-15)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(1-80) to maximum Life",
-              "optional": true
-            },
-            {
-              "text": "(1-25)% reduced [ItemRarity|Rarity of Items] found",
-              "optional": true
-            },
-            {
-              "text": "+(1-20) to [Spirit|Spirit]",
-              "optional": true
-            },
-            {
-              "text": "(1-25)% increased [ItemRarity|Rarity of Items] found",
-              "optional": true
-            },
-            {
-              "text": "+(-40-40)% to [Resistances|Fire Resistance]",
-              "optional": true
-            },
-            {
-              "text": "+(-40-40)% to [Resistances|Cold Resistance]",
-              "optional": true
-            },
-            {
-              "text": "+(-40-40)% to [Resistances|Lightning Resistance]",
-              "optional": true
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 64",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 308,
-          "itemId": "Andvarius Gold Ring",
-          "detailsId": "andvarius-gold-ring",
-          "name": "Andvarius",
-          "baseType": "Gold Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9BbmR2YXJpdXMiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/62ed73e3a0/Andvarius.png",
-          "flavourText": "Danger is the price of wealth.",
-          "levelRequired": 40,
-          "category": "Ring",
-          "primaryValue": 0.1611,
-          "listingCount": 1793,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 332.8,
-            "data": [
-              0,
-              291.0,
-              327.0,
-              789.3,
-              232.5,
-              332.8,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(6-15)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(50-67)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            },
-            {
-              "text": "+10 to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "-20% to all [ElementalDamage|Elemental] [Resistances]",
-              "optional": false,
-              "statIds": [
-                "base_resist_all_elements_%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 40",
               "optional": false
             }
           ]
@@ -63948,84 +63877,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 18",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 320,
-          "itemId": "Surefooted Sigil Jade Amulet",
-          "detailsId": "surefooted-sigil-jade-amulet",
-          "name": "Surefooted Sigil",
-          "baseType": "Jade Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1N1cmVmb290ZWRTaWdpbCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/78449612a8/SurefootedSigil.png",
-          "flavourText": "Natural grace is born, not earned.",
-          "levelRequired": 8,
-          "category": "Amulet",
-          "primaryValue": 0.04027,
-          "listingCount": 3916,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 148.9,
-            "data": [
-              0,
-              124.8,
-              312.6,
-              159.0,
-              154.9,
-              148.9,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(10-15) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(40-60) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(10-15) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "+1 metre to Dodge Roll distance",
-              "optional": false,
-              "statIds": [
-                "dodge_roll_base_travel_distance"
-              ]
-            },
-            {
-              "text": "50% increased [Evasion|Evasion Rating] if you've Dodge Rolled [Recently]",
-              "optional": false,
-              "statIds": [
-                "evasion_rating_+%_if_you_dodge_rolled_recently"
-              ]
-            },
-            {
-              "text": "Skills which leap into the air grant [Agility] when you land",
-              "optional": false,
-              "statIds": [
-                "grant_agility_for_X_units_travelled_on_landing"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 8",
               "optional": false
             }
           ]
@@ -64677,6 +64528,155 @@
           ]
         },
         {
+          "id": 320,
+          "itemId": "Surefooted Sigil Jade Amulet",
+          "detailsId": "surefooted-sigil-jade-amulet",
+          "name": "Surefooted Sigil",
+          "baseType": "Jade Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1N1cmVmb290ZWRTaWdpbCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/78449612a8/SurefootedSigil.png",
+          "flavourText": "Natural grace is born, not earned.",
+          "levelRequired": 8,
+          "category": "Amulet",
+          "primaryValue": 0.03996,
+          "listingCount": 5725,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 147.0,
+            "data": [
+              0,
+              124.8,
+              312.6,
+              159.0,
+              154.9,
+              148.9,
+              147.0
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(10-15) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(40-60) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(10-15) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "+1 metre to Dodge Roll distance",
+              "optional": false,
+              "statIds": [
+                "dodge_roll_base_travel_distance"
+              ]
+            },
+            {
+              "text": "50% increased [Evasion|Evasion Rating] if you've Dodge Rolled [Recently]",
+              "optional": false,
+              "statIds": [
+                "evasion_rating_+%_if_you_dodge_rolled_recently"
+              ]
+            },
+            {
+              "text": "Skills which leap into the air grant [Agility] when you land",
+              "optional": false,
+              "statIds": [
+                "grant_agility_for_X_units_travelled_on_landing"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 8",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 310,
+          "itemId": "Ventor's Gamble Gold Ring",
+          "detailsId": "ventors-gamble-gold-ring",
+          "name": "Ventor's Gamble",
+          "baseType": "Gold Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WZW50b3JzR2FtYmxlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/bc113c96d9/VentorsGamble.png",
+          "flavourText": "In a blaze of glory,\r\nAn anomaly defying all odds\r\nThe \"unkillable\" beast met the divine\r\nAnd Ventor met his latest trophy.",
+          "levelRequired": 64,
+          "category": "Ring",
+          "primaryValue": 0.02654,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 301.5,
+            "data": [
+              0,
+              304.2,
+              204.5,
+              1168,
+              641.0,
+              2455,
+              301.5
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(6-15)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(1-80) to maximum Life",
+              "optional": true
+            },
+            {
+              "text": "(1-25)% reduced [ItemRarity|Rarity of Items] found",
+              "optional": true
+            },
+            {
+              "text": "+(1-20) to [Spirit|Spirit]",
+              "optional": true
+            },
+            {
+              "text": "(1-25)% increased [ItemRarity|Rarity of Items] found",
+              "optional": true
+            },
+            {
+              "text": "+(-40-40)% to [Resistances|Fire Resistance]",
+              "optional": true
+            },
+            {
+              "text": "+(-40-40)% to [Resistances|Cold Resistance]",
+              "optional": true
+            },
+            {
+              "text": "+(-40-40)% to [Resistances|Lightning Resistance]",
+              "optional": true
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 64",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 836,
           "itemId": "Fellflight Stellar Amulet",
           "detailsId": "fellflight-stellar-amulet",
@@ -64777,76 +64777,6 @@
           ]
         },
         {
-          "id": 323,
-          "itemId": "The Pandemonius Lapis Amulet",
-          "detailsId": "the-pandemonius-lapis-amulet",
-          "name": "The Pandemonius",
-          "baseType": "Lapis Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1RoZVBhbmRlbW9uaXVzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5757408698/ThePandemonius.png",
-          "flavourText": "A single moment sets in motion an eternal fall,\r\nbeneath which all are buried.",
-          "levelRequired": 52,
-          "category": "Amulet",
-          "primaryValue": 0.02526,
-          "listingCount": 3426,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -23.52,
-            "data": [
-              0,
-              10.14,
-              20.28,
-              26.85,
-              -23.89,
-              -23.52,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(10-15) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(50-99)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "[Hit|Hits] treat [Freeze|Frozen] Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted",
-              "optional": false,
-              "statIds": [
-                "treat_frozen_enemy_monster_resistances_as_inverted"
-              ]
-            },
-            {
-              "text": "[Blind] [Chill|Chilled] enemies on [Hit]",
-              "optional": false,
-              "statIds": [
-                "blind_chilled_enemies_on_hit_%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 52",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (18-19) Heart of Ice",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 352,
           "itemId": "Strugglescream Stellar Amulet",
           "detailsId": "strugglescream-stellar-amulet",
@@ -64892,6 +64822,76 @@
           "requirementModifiers": [
             {
               "text": "Level: 52",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 323,
+          "itemId": "The Pandemonius Lapis Amulet",
+          "detailsId": "the-pandemonius-lapis-amulet",
+          "name": "The Pandemonius",
+          "baseType": "Lapis Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1RoZVBhbmRlbW9uaXVzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5757408698/ThePandemonius.png",
+          "flavourText": "A single moment sets in motion an eternal fall,\r\nbeneath which all are buried.",
+          "levelRequired": 52,
+          "category": "Amulet",
+          "primaryValue": 0.02389,
+          "listingCount": 3640,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -27.67,
+            "data": [
+              0,
+              10.14,
+              20.28,
+              26.85,
+              -23.89,
+              -23.52,
+              -27.67
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(10-15) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(50-99)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "[Hit|Hits] treat [Freeze|Frozen] Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted",
+              "optional": false,
+              "statIds": [
+                "treat_frozen_enemy_monster_resistances_as_inverted"
+              ]
+            },
+            {
+              "text": "[Blind] [Chill|Chilled] enemies on [Hit]",
+              "optional": false,
+              "statIds": [
+                "blind_chilled_enemies_on_hit_%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 52",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (18-19) Heart of Ice",
               "optional": false
             }
           ]
@@ -65246,11 +65246,11 @@
           "flavourText": "Bring mystery to life. Again and again.",
           "levelRequired": 62,
           "category": "Belt",
-          "primaryValue": 0.01107,
-          "listingCount": 7033,
+          "primaryValue": 0.01327,
+          "listingCount": 7122,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -32.99,
+            "totalChange": -19.67,
             "data": [
               0,
               -19.01,
@@ -65258,7 +65258,7 @@
               45.64,
               -4.9,
               -32.99,
-              null
+              -19.67
             ]
           },
           "implicitModifiers": [
@@ -65310,112 +65310,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 62",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 307,
-          "itemId": "Serpent's Egg Gold Amulet",
-          "detailsId": "serpents-egg-gold-amulet",
-          "name": "Serpent's Egg",
-          "baseType": "Gold Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1RoZVNlcnBlbnRzRWdnIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fe60331911/TheSerpentsEgg.png",
-          "flavourText": "When Kabala the Serpent Queen was banished from Keth,\r\nthe Sekhemas took a single hostage as punishment.",
-          "levelRequired": 35,
-          "category": "Amulet",
-          "primaryValue": 0.01107,
-          "listingCount": 4370,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -31.58,
-            "data": [
-              0,
-              3.4,
-              65.88,
-              25.34,
-              16.5,
-              -31.58,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(12-20)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+1 to Level of all [Fire|Fire] [Spell|Spell] Skills",
-              "optional": true,
-              "statIds": [
-                "fire_spell_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "+(10-20) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            },
-            {
-              "text": "+(1-2) to Level of all [Chaos|Chaos] [Spell|Spell] Skills",
-              "optional": true,
-              "statIds": [
-                "chaos_spell_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "+(1-2) to Level of all [Cold|Cold] [Spell|Spell] Skills",
-              "optional": true,
-              "statIds": [
-                "cold_spell_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "+1 to Level of all [Lightning|Lightning] [Spell|Spell] Skills",
-              "optional": true,
-              "statIds": [
-                "lightning_spell_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "+(17-23)% to [Resistances|Chaos Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_chaos_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "Gain an additional [Charges|Charge] when you gain a [Charges|Charge]",
-              "optional": false,
-              "statIds": [
-                "chance_to_gain_1_more_charge_%"
-              ]
-            },
-            {
-              "text": "+1 to Level of all [Physical|Physical] [Spell|Spell] Skills",
-              "optional": true,
-              "statIds": [
-                "physical_spell_skill_gem_level_+"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 35",
               "optional": false
             }
           ]
@@ -65499,138 +65393,107 @@
           ]
         },
         {
-          "id": 314,
-          "itemId": "Blackheart Iron Ring",
-          "detailsId": "blackheart-iron-ring",
-          "name": "Blackheart",
-          "baseType": "Iron Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CbGFja2hlYXJ0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d6d4fda0c5/Blackheart.png",
-          "flavourText": "Fear is highly infectious.",
-          "levelRequired": 0,
-          "category": "Ring",
-          "primaryValue": 0.00851,
-          "listingCount": 8476,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -48.49,
-            "data": [
-              0,
-              -21.0,
-              -18.77,
-              4.0,
-              -42.92,
-              -48.49,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Adds 1 to 4 [Physical|Physical] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_physical_damage",
-                "attack_maximum_added_physical_damage"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(3-6) Life Regeneration per second",
-              "optional": false,
-              "statIds": [
-                "base_life_regeneration_rate_per_minute"
-              ]
-            },
-            {
-              "text": "Adds (4-6) to (8-10) [Chaos] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_chaos_damage",
-                "attack_maximum_added_chaos_damage"
-              ]
-            },
-            {
-              "text": "+(10-20)% of [Armour] also applies to [Chaos|Chaos Damage]",
-              "optional": false,
-              "statIds": [
-                "base_armour_%_applies_to_chaos_damage"
-              ]
-            },
-            {
-              "text": "25% chance to [Intimidate] Enemies for 4 seconds on [Hit]",
-              "optional": false,
-              "statIds": [
-                "chance_to_intimidate_on_hit_%"
-              ]
-            }
-          ]
-        },
-        {
-          "id": 318,
-          "itemId": "Choir of the Storm Jade Amulet",
-          "detailsId": "choir-of-the-storm-jade-amulet",
-          "name": "Choir of the Storm",
-          "baseType": "Jade Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0Nob2lyT2ZUaGVTdG9ybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/59c9c7bfc8/ChoirOfTheStorm.png",
-          "flavourText": "But the fool did not bow.\r\nThe fool stood and questioned.\r\nAnd the fool was unwritten.",
-          "levelRequired": 78,
+          "id": 307,
+          "itemId": "Serpent's Egg Gold Amulet",
+          "detailsId": "serpents-egg-gold-amulet",
+          "name": "Serpent's Egg",
+          "baseType": "Gold Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1RoZVNlcnBlbnRzRWdnIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fe60331911/TheSerpentsEgg.png",
+          "flavourText": "When Kabala the Serpent Queen was banished from Keth,\r\nthe Sekhemas took a single hostage as punishment.",
+          "levelRequired": 35,
           "category": "Amulet",
-          "primaryValue": 0.00851,
-          "listingCount": 2066,
+          "primaryValue": 0.01035,
+          "listingCount": 4620,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -14.13,
+            "totalChange": -36.03,
             "data": [
               0,
-              1.31,
-              -32.29,
-              4.04,
-              -4.84,
-              -14.13,
-              null
+              3.4,
+              65.88,
+              25.34,
+              16.5,
+              -31.58,
+              -36.03
             ]
           },
           "implicitModifiers": [
             {
-              "text": "+(10-15) to [Dexterity|Dexterity]",
+              "text": "(12-20)% increased [ItemRarity|Rarity of Items] found",
               "optional": false,
               "statIds": [
-                "additional_dexterity"
+                "base_item_found_rarity_+%"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "+(50-100)% to [Resistances|Lightning Resistance]",
-              "optional": false,
+              "text": "+1 to Level of all [Fire|Fire] [Spell|Spell] Skills",
+              "optional": true,
               "statIds": [
-                "base_lightning_damage_resistance_%"
+                "fire_spell_skill_gem_level_+"
               ]
             },
             {
-              "text": "[Critical|Critical Hits] [IgnoreResistances|Ignore] Enemy Monster [Resistances|Lightning Resistance]",
+              "text": "+(10-20) to all [Attributes|Attributes]",
               "optional": false,
               "statIds": [
-                "critical_strikes_ignore_lightning_resistance"
+                "additional_all_attributes"
               ]
             },
             {
-              "text": "[Trigger] Lightning Bolt Skill on [Critical|Critical Hit]",
+              "text": "+(1-2) to Level of all [Chaos|Chaos] [Spell|Spell] Skills",
+              "optional": true,
+              "statIds": [
+                "chaos_spell_skill_gem_level_+"
+              ]
+            },
+            {
+              "text": "+(1-2) to Level of all [Cold|Cold] [Spell|Spell] Skills",
+              "optional": true,
+              "statIds": [
+                "cold_spell_skill_gem_level_+"
+              ]
+            },
+            {
+              "text": "+1 to Level of all [Lightning|Lightning] [Spell|Spell] Skills",
+              "optional": true,
+              "statIds": [
+                "lightning_spell_skill_gem_level_+"
+              ]
+            },
+            {
+              "text": "+(17-23)% to [Resistances|Chaos Resistance]",
               "optional": false,
               "statIds": [
-                "local_display_triggers_level_x_lightning_bolt_on_critical_strike"
+                "base_chaos_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "Gain an additional [Charges|Charge] when you gain a [Charges|Charge]",
+              "optional": false,
+              "statIds": [
+                "chance_to_gain_1_more_charge_%"
+              ]
+            },
+            {
+              "text": "+1 to Level of all [Physical|Physical] [Spell|Spell] Skills",
+              "optional": true,
+              "statIds": [
+                "physical_spell_skill_gem_level_+"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 55",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (14-19) Lightning Bolt",
+              "text": "Level: 35",
               "optional": false
             }
           ]
@@ -66027,28 +65890,28 @@
           ]
         },
         {
-          "id": 316,
-          "itemId": "Prized Pain Iron Ring",
-          "detailsId": "prized-pain-iron-ring",
-          "name": "Prized Pain",
+          "id": 314,
+          "itemId": "Blackheart Iron Ring",
+          "detailsId": "blackheart-iron-ring",
+          "name": "Blackheart",
           "baseType": "Iron Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9Qcml6ZWRQYWluIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c6e64a607b/PrizedPain.png",
-          "flavourText": "Agony brings clarity to those of pure mind.",
-          "levelRequired": 48,
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CbGFja2hlYXJ0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/d6d4fda0c5/Blackheart.png",
+          "flavourText": "Fear is highly infectious.",
+          "levelRequired": 0,
           "category": "Ring",
-          "primaryValue": 0.00568,
-          "listingCount": 2758,
+          "primaryValue": 0.00796,
+          "listingCount": 8493,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -64.89,
+            "totalChange": -51.82,
             "data": [
               0,
-              -17.31,
-              -58.53,
-              -78.74,
-              -80.59,
-              -64.89,
-              null
+              -21.0,
+              -18.77,
+              4.0,
+              -42.92,
+              -48.49,
+              -51.82
             ]
           },
           "implicitModifiers": [
@@ -66063,39 +65926,33 @@
           ],
           "explicitModifiers": [
             {
-              "text": "+(20-30) to [Strength|Strength]",
+              "text": "(3-6) Life Regeneration per second",
               "optional": false,
               "statIds": [
-                "additional_strength"
+                "base_life_regeneration_rate_per_minute"
               ]
             },
             {
-              "text": "Skills [StatGain|Gain] 10% of Mana Cost as [StatGain|Extra] Life Cost",
+              "text": "Adds (4-6) to (8-10) [Chaos] Damage to [Attack|Attacks]",
               "optional": false,
               "statIds": [
-                "base_skill_gain_life_cost_%_of_mana_cost"
+                "attack_minimum_added_chaos_damage",
+                "attack_maximum_added_chaos_damage"
               ]
             },
             {
-              "text": "(24-35) to (36-53) [Physical|Physical] [Thorns|Thorns] damage",
+              "text": "+(10-20)% of [Armour] also applies to [Chaos|Chaos Damage]",
               "optional": false,
               "statIds": [
-                "thorns_minimum_base_physical_damage",
-                "thorns_maximum_base_physical_damage"
+                "base_armour_%_applies_to_chaos_damage"
               ]
             },
             {
-              "text": "(15-24)% chance to deal your [Thorns] Damage to Enemies you [Hit] with [Melee] [Attack|Attacks]",
+              "text": "25% chance to [Intimidate] Enemies for 4 seconds on [Hit]",
               "optional": false,
               "statIds": [
-                "melee_attack_deal_thorns_damage_chance_%_on_hit"
+                "chance_to_intimidate_on_hit_%"
               ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 48",
-              "optional": false
             }
           ]
         },
@@ -66519,446 +66376,28 @@
           ]
         },
         {
-          "id": 303,
-          "itemId": "Vigilant View Emerald Ring",
-          "detailsId": "vigilant-view-emerald-ring",
-          "name": "Vigilant View",
-          "baseType": "Emerald Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WaWdpbGFudFZpZXciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/345b32ae58/VigilantView.png",
-          "flavourText": "The warriors of the Unblinking Eye moved\r\ntogether as one, shoulder to shoulder.",
-          "levelRequired": 26,
-          "category": "Ring",
-          "primaryValue": 0.00284,
-          "listingCount": 1775,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -13.94,
-            "data": [
-              0,
-              1.52,
-              1.82,
-              4.24,
-              -4.85,
-              -13.94,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(120-160) to [Accuracy|Accuracy] Rating",
-              "optional": false,
-              "statIds": [
-                "accuracy_rating"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(100-150) to [Accuracy|Accuracy] Rating",
-              "optional": false,
-              "statIds": [
-                "accuracy_rating"
-              ]
-            },
-            {
-              "text": "+(100-150) to [Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "base_evasion_rating"
-              ]
-            },
-            {
-              "text": "(10-20)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            },
-            {
-              "text": "+(20-30) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "Enemies have an [Accuracy|Accuracy] Penalty against you based on Distance",
-              "optional": false,
-              "statIds": [
-                "enemy_hits_against_you_have_distance_based_accuracy_falloff"
-              ]
-            },
-            {
-              "text": "Maximum Chance to [Evasion|Evade] is 50%",
-              "optional": false,
-              "statIds": [
-                "maximum_chance_to_evade_is_50%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 26",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 304,
-          "itemId": "Darkness Enthroned Fine Belt",
-          "detailsId": "darkness-enthroned-fine-belt",
-          "name": "Darkness Enthroned",
-          "baseType": "Fine Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9EYXJrbmVzc0VudGhyb25lZCIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9bbef2f97f/DarknessEnthroned.png",
-          "flavourText": "Kulemak sat triumphant, raising the crown.\r\nDarkness coiled the world in eternal night.\r\nVictory, a mere moment, came crashing down.\r\nNo conqueror, no conquered, only searing Light.",
-          "levelRequired": 62,
-          "category": "Belt",
-          "primaryValue": 0.00284,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -13.94,
-            "data": [
-              0,
-              102.7,
-              1.82,
-              212.4,
-              90.3,
-              -13.94,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "[Flask|Flasks] gain (0.25-0.33) charges per Second",
-              "optional": false,
-              "statIds": [
-                "generate_x_charges_for_any_flask_per_minute"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(50-94)% increased effect of Socketed [Augment] Items",
-              "optional": false,
-              "statIds": [
-                "local_socketed_items_effect_+%"
-              ]
-            },
-            {
-              "text": "This item gains bonuses from Socketed Items as though it was a Shield",
-              "optional": true,
-              "statIds": [
-                "local_item_benefit_socketable_as_if_shield"
-              ]
-            },
-            {
-              "text": "This item gains bonuses from Socketed Items as though it was Gloves",
-              "optional": true,
-              "statIds": [
-                "local_item_benefit_socketable_as_if_gloves"
-              ]
-            },
-            {
-              "text": "This item gains bonuses from Socketed Items as though it was Boots",
-              "optional": true,
-              "statIds": [
-                "local_item_benefit_socketable_as_if_boots"
-              ]
-            },
-            {
-              "text": "This item gains bonuses from Socketed Items as though it was a Helmet",
-              "optional": true,
-              "statIds": [
-                "local_item_benefit_socketable_as_if_helmet"
-              ]
-            },
-            {
-              "text": "This item gains bonuses from Socketed Items as though it was a Body Armour",
-              "optional": true,
-              "statIds": [
-                "local_item_benefit_socketable_as_if_body_armour"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 62",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 309,
-          "itemId": "Perandus Seal Gold Ring",
-          "detailsId": "perandus-seal-gold-ring",
-          "name": "Perandus Seal",
-          "baseType": "Gold Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9QZXJhbmR1c1NlYWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/72cf86d082/PerandusSeal.png",
-          "flavourText": "A pact with Prospero always comes at a price.",
-          "levelRequired": 40,
-          "category": "Ring",
-          "primaryValue": 0.00284,
-          "listingCount": 1689,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -13.94,
-            "data": [
-              0,
-              102.7,
-              1.82,
-              4.24,
-              -4.85,
-              -13.94,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(6-15)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(30-50) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "+(5-10) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            },
-            {
-              "text": "(10-15)% increased Quantity of Gold Dropped by Slain Enemies",
-              "optional": false,
-              "statIds": [
-                "gold_+%_from_enemies"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 40",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 312,
-          "itemId": "Waistgate Heavy Belt",
-          "detailsId": "waistgate-heavy-belt",
-          "name": "Waistgate",
-          "baseType": "Heavy Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9XYWlzdGdhdGUiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/02bb2a2fb4/Waistgate.png",
-          "flavourText": "Clever artifice is not always complex.",
-          "levelRequired": 50,
-          "category": "Belt",
-          "primaryValue": 0.00284,
-          "listingCount": 8272,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -13.94,
-            "data": [
-              0,
-              1.52,
-              1.82,
-              4.24,
-              -4.85,
-              -13.94,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [StunThreshold|Stun Threshold]",
-              "optional": false,
-              "statIds": [
-                "stun_threshold_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(50-80) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(50-80) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Flask] Life Recovery rate",
-              "optional": false,
-              "statIds": [
-                "flask_life_recovery_rate_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Flask] Mana Recovery rate",
-              "optional": false,
-              "statIds": [
-                "flask_mana_recovery_rate_+%"
-              ]
-            },
-            {
-              "text": "Life and Mana [Flask|Flasks] can be equipped in either slot",
-              "optional": false,
-              "statIds": [
-                "life_and_mana_flasks_can_be_equipped_in_either_slot"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 50",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 313,
-          "itemId": "Zerphi's Genesis Heavy Belt",
-          "detailsId": "zerphis-genesis-heavy-belt",
-          "name": "Zerphi's Genesis",
-          "baseType": "Heavy Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9aZXJwaGlzR2VuZXNpcyIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/adbb363605/ZerphisGenesis.png",
-          "flavourText": "The most horrifying ideas often begin with a simple innovation.",
-          "levelRequired": 56,
-          "category": "Belt",
-          "primaryValue": 0.00284,
-          "listingCount": 2998,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -13.94,
-            "data": [
-              0,
-              1.52,
-              1.82,
-              4.24,
-              -4.85,
-              -13.94,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [StunThreshold|Stun Threshold]",
-              "optional": false,
-              "statIds": [
-                "stun_threshold_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(25-50)% increased [Corrupted] [Charm|Charms] effect duration",
-              "optional": false,
-              "statIds": [
-                "corrupted_charms_have_+%_duration"
-              ]
-            },
-            {
-              "text": "50% of Charges consumed by used [Charm|Charms] are granted to your [Flask|Life Flasks]",
-              "optional": false,
-              "statIds": [
-                "charm_charges_used_%_granted_to_life_flasks"
-              ]
-            },
-            {
-              "text": "50% of Charges consumed by used [Flask|Life Flasks] are granted to your [Charm|Charms]",
-              "optional": false,
-              "statIds": [
-                "life_flask_charges_used_%_granted_to_charms"
-              ]
-            },
-            {
-              "text": "+(10-30) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "Skills from [Corrupted] Gems have (15-25)% increased Cost [Efficiency] during any [Flask] Effect",
-              "optional": false,
-              "statIds": [
-                "corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect"
-              ]
-            },
-            {
-              "text": "[CorruptedBlood|Corrupted Blood] cannot be inflicted on you",
-              "optional": false,
-              "statIds": [
-                "cannot_be_inflicted_by_corrupted_blood"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 56",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 315,
-          "itemId": "Icefang Orbit Iron Ring",
-          "detailsId": "icefang-orbit-iron-ring",
-          "name": "Icefang Orbit",
+          "id": 316,
+          "itemId": "Prized Pain Iron Ring",
+          "detailsId": "prized-pain-iron-ring",
+          "name": "Prized Pain",
           "baseType": "Iron Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9JY2VmYW5nT3JiaXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9669553284/IcefangOrbit.png",
-          "flavourText": "Those members of the Brotherhood who employ the venom of \r\nTrarthan ice snakes must take great care with the volatile substance.",
-          "levelRequired": 36,
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9Qcml6ZWRQYWluIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c6e64a607b/PrizedPain.png",
+          "flavourText": "Agony brings clarity to those of pure mind.",
+          "levelRequired": 48,
           "category": "Ring",
-          "primaryValue": 0.00284,
-          "listingCount": 5387,
+          "primaryValue": 0.00531,
+          "listingCount": 2786,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -13.94,
+            "totalChange": -67.18,
             "data": [
               0,
-              1.52,
-              1.82,
-              4.24,
-              -7.88,
-              -13.94,
-              null
+              -17.31,
+              -58.53,
+              -78.74,
+              -80.59,
+              -64.89,
+              -67.18
             ]
           },
           "implicitModifiers": [
@@ -66972,94 +66411,6 @@
             }
           ],
           "explicitModifiers": [
-            {
-              "text": "Adds (5-7) to (9-13) [Physical|Physical] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_physical_damage",
-                "attack_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "+(20-30) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "[DamageTypes|All Damage] taken from [Hit|Hits] while [Poison|Poisoned] [Contributes|Contributes] to [BuffMagnitude|Magnitude] of [Chill] on you",
-              "optional": false,
-              "statIds": [
-                "all_damage_taken_chills_you_while_poisoned"
-              ]
-            },
-            {
-              "text": "[DamageTypes|All Damage] from [Hit|Hits] against [Poison|Poisoned] targets [Contributes|Contributes] to [Chill] [BuffMagnitude|Magnitude]",
-              "optional": false,
-              "statIds": [
-                "all_damage_to_poisoned_enemies_contributes_to_chill"
-              ]
-            },
-            {
-              "text": "(25-35)% increased [BuffMagnitude|Magnitude] of [Poison] you inflict",
-              "optional": false,
-              "statIds": [
-                "base_poison_effect_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 36",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 317,
-          "itemId": "Venopuncture Iron Ring",
-          "detailsId": "venopuncture-iron-ring",
-          "name": "Venopuncture",
-          "baseType": "Iron Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WZW5vcHVuY3R1cmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/052bb442a9/Venopuncture.png",
-          "flavourText": "There is a way to survive the bite of an ice snake,\r\nbut few have the resolve to attempt it.",
-          "levelRequired": 36,
-          "category": "Ring",
-          "primaryValue": 0.00284,
-          "listingCount": 5672,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -13.94,
-            "data": [
-              0,
-              1.52,
-              1.82,
-              4.24,
-              -7.88,
-              -13.94,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Adds 1 to 4 [Physical|Physical] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_physical_damage",
-                "attack_maximum_added_physical_damage"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (5-7) to (9-13) [Physical|Physical] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_physical_damage",
-                "attack_maximum_added_physical_damage"
-              ]
-            },
             {
               "text": "+(20-30) to [Strength|Strength]",
               "optional": false,
@@ -67068,37 +66419,101 @@
               ]
             },
             {
-              "text": "(15-25)% increased [BuffMagnitude|Magnitude] of [Bleeding|Bleeding] you inflict",
+              "text": "Skills [StatGain|Gain] 10% of Mana Cost as [StatGain|Extra] Life Cost",
               "optional": false,
               "statIds": [
-                "base_bleeding_effect_+%"
+                "base_skill_gain_life_cost_%_of_mana_cost"
               ]
             },
             {
-              "text": "[DamageTypes|All Damage] taken from [Hit|Hits] while [Bleeding] [Contributes|Contributes] to [BuffMagnitude|Magnitude] of [Chill] on you",
+              "text": "(24-35) to (36-53) [Physical|Physical] [Thorns|Thorns] damage",
               "optional": false,
               "statIds": [
-                "all_damage_taken_chills_you_while_bleeding"
+                "thorns_minimum_base_physical_damage",
+                "thorns_maximum_base_physical_damage"
               ]
             },
             {
-              "text": "[DamageTypes|All Damage] from [Hit|Hits] against [Bleeding] targets [Contributes|Contributes] to [Chill] [BuffMagnitude|Magnitude]",
+              "text": "(15-24)% chance to deal your [Thorns] Damage to Enemies you [Hit] with [Melee] [Attack|Attacks]",
               "optional": false,
               "statIds": [
-                "all_damage_to_bleeding_enemies_contributes_to_chill"
-              ]
-            },
-            {
-              "text": "[Bleeding] Enemies you Kill with [Hit|Hits] [Shatter]",
-              "optional": false,
-              "statIds": [
-                "shatter_on_kill_vs_bleeding_enemies"
+                "melee_attack_deal_thorns_damage_chance_%_on_hit"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 36",
+              "text": "Level: 48",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 318,
+          "itemId": "Choir of the Storm Jade Amulet",
+          "detailsId": "choir-of-the-storm-jade-amulet",
+          "name": "Choir of the Storm",
+          "baseType": "Jade Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0Nob2lyT2ZUaGVTdG9ybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/59c9c7bfc8/ChoirOfTheStorm.png",
+          "flavourText": "But the fool did not bow.\r\nThe fool stood and questioned.\r\nAnd the fool was unwritten.",
+          "levelRequired": 78,
+          "category": "Amulet",
+          "primaryValue": 0.00531,
+          "listingCount": 2117,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -46.42,
+            "data": [
+              0,
+              1.31,
+              -32.29,
+              4.04,
+              -4.84,
+              -14.13,
+              -46.42
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(10-15) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(50-100)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "[Critical|Critical Hits] [IgnoreResistances|Ignore] Enemy Monster [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "critical_strikes_ignore_lightning_resistance"
+              ]
+            },
+            {
+              "text": "[Trigger] Lightning Bolt Skill on [Critical|Critical Hit]",
+              "optional": false,
+              "statIds": [
+                "local_display_triggers_level_x_lightning_bolt_on_critical_strike"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 55",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (14-19) Lightning Bolt",
               "optional": false
             }
           ]
@@ -68148,225 +67563,6 @@
           ]
         },
         {
-          "id": 306,
-          "itemId": "Eye of Chayula Gold Amulet",
-          "detailsId": "eye-of-chayula-gold-amulet",
-          "name": "Eye of Chayula",
-          "baseType": "Gold Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0V5ZU9mQ2hheXVsYSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b46b4e3204/EyeOfChayula.png",
-          "flavourText": "Never blinking, always watching.",
-          "levelRequired": 35,
-          "category": "Amulet",
-          "primaryValue": 0.00274,
-          "listingCount": 1173,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -16.97,
-            "data": [
-              0,
-              -24.55,
-              -10.3,
-              4.24,
-              -7.88,
-              -16.97,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(12-20)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(20-30)% reduced maximum Life",
-              "optional": false,
-              "statIds": [
-                "maximum_life_+%"
-              ]
-            },
-            {
-              "text": "+(10-15) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            },
-            {
-              "text": "Cannot be [LightStun|Light Stunned]",
-              "optional": false,
-              "statIds": [
-                "cannot_be_light_stunned"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 35",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 321,
-          "itemId": "Ligurium Talisman Lapis Amulet",
-          "detailsId": "ligurium-talisman-lapis-amulet",
-          "name": "Ligurium Talisman",
-          "baseType": "Lapis Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0xpZ3VyaXVtVGFsaXNtYW4iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad4bae46d9/LiguriumTalisman.png",
-          "flavourText": "Healing the soul requires sacrifice.",
-          "levelRequired": 35,
-          "category": "Amulet",
-          "primaryValue": 0.00274,
-          "listingCount": 8721,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 10.04,
-            "data": [
-              0,
-              0,
-              18.88,
-              39.76,
-              22.09,
-              10.04,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(10-15) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(30-40) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "base_maximum_energy_shield"
-              ]
-            },
-            {
-              "text": "+(30-35) to [Spirit|Spirit]",
-              "optional": false,
-              "statIds": [
-                "base_spirit_from_equipment"
-              ]
-            },
-            {
-              "text": "+(20-30) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "Life Regeneration is applied to [EnergyShield|Energy Shield] instead",
-              "optional": false,
-              "statIds": [
-                "regenerate_energy_shield_instead_of_life"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 35",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (9-19) Self Sacrifice",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 322,
-          "itemId": "Stone of Lazhwar Lapis Amulet",
-          "detailsId": "stone-of-lazhwar-lapis-amulet",
-          "name": "Stone of Lazhwar",
-          "baseType": "Lapis Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1N0b25lT2ZMYXpod2FyIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8d95196560/StoneOfLazhwar.png",
-          "flavourText": "You are slow, foolish and ignorant.\r\nI am not.",
-          "levelRequired": 8,
-          "category": "Amulet",
-          "primaryValue": 0.00274,
-          "listingCount": 7874,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 10.04,
-            "data": [
-              0,
-              0,
-              18.88,
-              39.76,
-              22.09,
-              10.04,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(10-15) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(50-100) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "(15-25)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased Mana Cost [Efficiency]",
-              "optional": false,
-              "statIds": [
-                "base_mana_cost_efficiency_+%"
-              ]
-            },
-            {
-              "text": "+5% to [Block] chance per 10% of maximum Mana you have",
-              "optional": false,
-              "statIds": [
-                "additional_block_%_per_10%_current_mana"
-              ]
-            },
-            {
-              "text": "Lose 10% of your maximum Mana when you [Block]",
-              "optional": false,
-              "statIds": [
-                "mana_%_gained_on_block"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 8",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 329,
           "itemId": "Soul Tether Long Belt",
           "detailsId": "soul-tether-long-belt",
@@ -68832,84 +68028,6 @@
               "statIds": [
                 "gain_arcane_surge_on_mana_flask_use"
               ]
-            }
-          ]
-        },
-        {
-          "id": 785,
-          "itemId": "Bonemeld Gold Amulet",
-          "detailsId": "bonemeld-gold-amulet",
-          "name": "Bonemeld",
-          "baseType": "Gold Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0JvbmVtZWxkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/029adcf607/Bonemeld.png",
-          "flavourText": "\"Before you stands a horde, heaving, undulating,\r\nlonging to snuff out the light of the living. Ally with me,\r\nand my golems shall banish them to the darkest depths,\r\nfor death only serves to replenish the Lightless ranks.\"\r\n- Ahkeli, the Clayshaper",
-          "levelRequired": 45,
-          "category": "Amulet",
-          "primaryValue": 0.00274,
-          "listingCount": 9975,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 10.04,
-            "data": [
-              0,
-              0,
-              18.88,
-              39.76,
-              22.09,
-              10.04,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(12-20)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(1-2) to Level of all [Minion|Minion] Skills",
-              "optional": false,
-              "statIds": [
-                "minion_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "+(10-15) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            },
-            {
-              "text": "+1% Chance to [Block] per [Undead] [Minion]",
-              "optional": false,
-              "statIds": [
-                "additional_block_%_per_active_undead_minion"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] [Reviving|Revive] (30-50)% slower",
-              "optional": false,
-              "statIds": [
-                "minion_resummon_speed_+%"
-              ]
-            },
-            {
-              "text": "+50 to [Armour] per [Undead] [Minion]",
-              "optional": false,
-              "statIds": [
-                "physical_damage_reduction_rating_per_active_undead_minion"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 45",
-              "optional": false
             }
           ]
         },
@@ -69387,6 +68505,591 @@
           ]
         },
         {
+          "id": 303,
+          "itemId": "Vigilant View Emerald Ring",
+          "detailsId": "vigilant-view-emerald-ring",
+          "name": "Vigilant View",
+          "baseType": "Emerald Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WaWdpbGFudFZpZXciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/345b32ae58/VigilantView.png",
+          "flavourText": "The warriors of the Unblinking Eye moved\r\ntogether as one, shoulder to shoulder.",
+          "levelRequired": 26,
+          "category": "Ring",
+          "primaryValue": 0.00265,
+          "listingCount": 1752,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              1.52,
+              1.82,
+              4.24,
+              -4.85,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(120-160) to [Accuracy|Accuracy] Rating",
+              "optional": false,
+              "statIds": [
+                "accuracy_rating"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(100-150) to [Accuracy|Accuracy] Rating",
+              "optional": false,
+              "statIds": [
+                "accuracy_rating"
+              ]
+            },
+            {
+              "text": "+(100-150) to [Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "base_evasion_rating"
+              ]
+            },
+            {
+              "text": "(10-20)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "Enemies have an [Accuracy|Accuracy] Penalty against you based on Distance",
+              "optional": false,
+              "statIds": [
+                "enemy_hits_against_you_have_distance_based_accuracy_falloff"
+              ]
+            },
+            {
+              "text": "Maximum Chance to [Evasion|Evade] is 50%",
+              "optional": false,
+              "statIds": [
+                "maximum_chance_to_evade_is_50%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 26",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 304,
+          "itemId": "Darkness Enthroned Fine Belt",
+          "detailsId": "darkness-enthroned-fine-belt",
+          "name": "Darkness Enthroned",
+          "baseType": "Fine Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9EYXJrbmVzc0VudGhyb25lZCIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9bbef2f97f/DarknessEnthroned.png",
+          "flavourText": "Kulemak sat triumphant, raising the crown.\r\nDarkness coiled the world in eternal night.\r\nVictory, a mere moment, came crashing down.\r\nNo conqueror, no conquered, only searing Light.",
+          "levelRequired": 62,
+          "category": "Belt",
+          "primaryValue": 0.00265,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              102.7,
+              1.82,
+              212.4,
+              90.3,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "[Flask|Flasks] gain (0.25-0.33) charges per Second",
+              "optional": false,
+              "statIds": [
+                "generate_x_charges_for_any_flask_per_minute"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(50-94)% increased effect of Socketed [Augment] Items",
+              "optional": false,
+              "statIds": [
+                "local_socketed_items_effect_+%"
+              ]
+            },
+            {
+              "text": "This item gains bonuses from Socketed Items as though it was a Shield",
+              "optional": true,
+              "statIds": [
+                "local_item_benefit_socketable_as_if_shield"
+              ]
+            },
+            {
+              "text": "This item gains bonuses from Socketed Items as though it was Gloves",
+              "optional": true,
+              "statIds": [
+                "local_item_benefit_socketable_as_if_gloves"
+              ]
+            },
+            {
+              "text": "This item gains bonuses from Socketed Items as though it was Boots",
+              "optional": true,
+              "statIds": [
+                "local_item_benefit_socketable_as_if_boots"
+              ]
+            },
+            {
+              "text": "This item gains bonuses from Socketed Items as though it was a Helmet",
+              "optional": true,
+              "statIds": [
+                "local_item_benefit_socketable_as_if_helmet"
+              ]
+            },
+            {
+              "text": "This item gains bonuses from Socketed Items as though it was a Body Armour",
+              "optional": true,
+              "statIds": [
+                "local_item_benefit_socketable_as_if_body_armour"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 62",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 309,
+          "itemId": "Perandus Seal Gold Ring",
+          "detailsId": "perandus-seal-gold-ring",
+          "name": "Perandus Seal",
+          "baseType": "Gold Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9QZXJhbmR1c1NlYWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/72cf86d082/PerandusSeal.png",
+          "flavourText": "A pact with Prospero always comes at a price.",
+          "levelRequired": 40,
+          "category": "Ring",
+          "primaryValue": 0.00265,
+          "listingCount": 1724,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              102.7,
+              1.82,
+              4.24,
+              -4.85,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(6-15)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(30-50) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "+(5-10) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            },
+            {
+              "text": "(10-15)% increased Quantity of Gold Dropped by Slain Enemies",
+              "optional": false,
+              "statIds": [
+                "gold_+%_from_enemies"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 40",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 312,
+          "itemId": "Waistgate Heavy Belt",
+          "detailsId": "waistgate-heavy-belt",
+          "name": "Waistgate",
+          "baseType": "Heavy Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9XYWlzdGdhdGUiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/02bb2a2fb4/Waistgate.png",
+          "flavourText": "Clever artifice is not always complex.",
+          "levelRequired": 50,
+          "category": "Belt",
+          "primaryValue": 0.00265,
+          "listingCount": 8739,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              1.52,
+              1.82,
+              4.24,
+              -4.85,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [StunThreshold|Stun Threshold]",
+              "optional": false,
+              "statIds": [
+                "stun_threshold_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(50-80) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(50-80) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask] Life Recovery rate",
+              "optional": false,
+              "statIds": [
+                "flask_life_recovery_rate_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask] Mana Recovery rate",
+              "optional": false,
+              "statIds": [
+                "flask_mana_recovery_rate_+%"
+              ]
+            },
+            {
+              "text": "Life and Mana [Flask|Flasks] can be equipped in either slot",
+              "optional": false,
+              "statIds": [
+                "life_and_mana_flasks_can_be_equipped_in_either_slot"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 50",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 313,
+          "itemId": "Zerphi's Genesis Heavy Belt",
+          "detailsId": "zerphis-genesis-heavy-belt",
+          "name": "Zerphi's Genesis",
+          "baseType": "Heavy Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9aZXJwaGlzR2VuZXNpcyIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/adbb363605/ZerphisGenesis.png",
+          "flavourText": "The most horrifying ideas often begin with a simple innovation.",
+          "levelRequired": 56,
+          "category": "Belt",
+          "primaryValue": 0.00265,
+          "listingCount": 3111,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              1.52,
+              1.82,
+              4.24,
+              -4.85,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [StunThreshold|Stun Threshold]",
+              "optional": false,
+              "statIds": [
+                "stun_threshold_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(25-50)% increased [Corrupted] [Charm|Charms] effect duration",
+              "optional": false,
+              "statIds": [
+                "corrupted_charms_have_+%_duration"
+              ]
+            },
+            {
+              "text": "50% of Charges consumed by used [Charm|Charms] are granted to your [Flask|Life Flasks]",
+              "optional": false,
+              "statIds": [
+                "charm_charges_used_%_granted_to_life_flasks"
+              ]
+            },
+            {
+              "text": "50% of Charges consumed by used [Flask|Life Flasks] are granted to your [Charm|Charms]",
+              "optional": false,
+              "statIds": [
+                "life_flask_charges_used_%_granted_to_charms"
+              ]
+            },
+            {
+              "text": "+(10-30) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "Skills from [Corrupted] Gems have (15-25)% increased Cost [Efficiency] during any [Flask] Effect",
+              "optional": false,
+              "statIds": [
+                "corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect"
+              ]
+            },
+            {
+              "text": "[CorruptedBlood|Corrupted Blood] cannot be inflicted on you",
+              "optional": false,
+              "statIds": [
+                "cannot_be_inflicted_by_corrupted_blood"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 56",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 315,
+          "itemId": "Icefang Orbit Iron Ring",
+          "detailsId": "icefang-orbit-iron-ring",
+          "name": "Icefang Orbit",
+          "baseType": "Iron Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9JY2VmYW5nT3JiaXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9669553284/IcefangOrbit.png",
+          "flavourText": "Those members of the Brotherhood who employ the venom of \r\nTrarthan ice snakes must take great care with the volatile substance.",
+          "levelRequired": 36,
+          "category": "Ring",
+          "primaryValue": 0.00265,
+          "listingCount": 5264,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              1.52,
+              1.82,
+              4.24,
+              -7.88,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds 1 to 4 [Physical|Physical] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_physical_damage",
+                "attack_maximum_added_physical_damage"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (5-7) to (9-13) [Physical|Physical] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_physical_damage",
+                "attack_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "[DamageTypes|All Damage] taken from [Hit|Hits] while [Poison|Poisoned] [Contributes|Contributes] to [BuffMagnitude|Magnitude] of [Chill] on you",
+              "optional": false,
+              "statIds": [
+                "all_damage_taken_chills_you_while_poisoned"
+              ]
+            },
+            {
+              "text": "[DamageTypes|All Damage] from [Hit|Hits] against [Poison|Poisoned] targets [Contributes|Contributes] to [Chill] [BuffMagnitude|Magnitude]",
+              "optional": false,
+              "statIds": [
+                "all_damage_to_poisoned_enemies_contributes_to_chill"
+              ]
+            },
+            {
+              "text": "(25-35)% increased [BuffMagnitude|Magnitude] of [Poison] you inflict",
+              "optional": false,
+              "statIds": [
+                "base_poison_effect_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 36",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 317,
+          "itemId": "Venopuncture Iron Ring",
+          "detailsId": "venopuncture-iron-ring",
+          "name": "Venopuncture",
+          "baseType": "Iron Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9WZW5vcHVuY3R1cmUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/052bb442a9/Venopuncture.png",
+          "flavourText": "There is a way to survive the bite of an ice snake,\r\nbut few have the resolve to attempt it.",
+          "levelRequired": 36,
+          "category": "Ring",
+          "primaryValue": 0.00265,
+          "listingCount": 5671,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -19.7,
+            "data": [
+              0,
+              1.52,
+              1.82,
+              4.24,
+              -7.88,
+              -13.94,
+              -19.7
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds 1 to 4 [Physical|Physical] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_physical_damage",
+                "attack_maximum_added_physical_damage"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (5-7) to (9-13) [Physical|Physical] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_physical_damage",
+                "attack_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "(15-25)% increased [BuffMagnitude|Magnitude] of [Bleeding|Bleeding] you inflict",
+              "optional": false,
+              "statIds": [
+                "base_bleeding_effect_+%"
+              ]
+            },
+            {
+              "text": "[DamageTypes|All Damage] taken from [Hit|Hits] while [Bleeding] [Contributes|Contributes] to [BuffMagnitude|Magnitude] of [Chill] on you",
+              "optional": false,
+              "statIds": [
+                "all_damage_taken_chills_you_while_bleeding"
+              ]
+            },
+            {
+              "text": "[DamageTypes|All Damage] from [Hit|Hits] against [Bleeding] targets [Contributes|Contributes] to [Chill] [BuffMagnitude|Magnitude]",
+              "optional": false,
+              "statIds": [
+                "all_damage_to_bleeding_enemies_contributes_to_chill"
+              ]
+            },
+            {
+              "text": "[Bleeding] Enemies you Kill with [Hit|Hits] [Shatter]",
+              "optional": false,
+              "statIds": [
+                "shatter_on_kill_vs_bleeding_enemies"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 36",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 522,
           "itemId": "Veilpiercer Amethyst Ring",
           "detailsId": "veilpiercer-amethyst-ring",
@@ -69791,6 +69494,226 @@
           ]
         },
         {
+          "id": 306,
+          "itemId": "Eye of Chayula Gold Amulet",
+          "detailsId": "eye-of-chayula-gold-amulet",
+          "name": "Eye of Chayula",
+          "baseType": "Gold Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0V5ZU9mQ2hheXVsYSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b46b4e3204/EyeOfChayula.png",
+          "flavourText": "Never blinking, always watching.",
+          "levelRequired": 35,
+          "category": "Amulet",
+          "primaryValue": 0.00247,
+          "listingCount": 1215,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -25.15,
+            "data": [
+              0,
+              -24.55,
+              -10.3,
+              4.24,
+              -7.88,
+              -16.97,
+              -25.15
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(12-20)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(20-30)% reduced maximum Life",
+              "optional": false,
+              "statIds": [
+                "maximum_life_+%"
+              ]
+            },
+            {
+              "text": "+(10-15) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            },
+            {
+              "text": "Cannot be [LightStun|Light Stunned]",
+              "optional": false,
+              "statIds": [
+                "cannot_be_light_stunned"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 35",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 322,
+          "itemId": "Stone of Lazhwar Lapis Amulet",
+          "detailsId": "stone-of-lazhwar-lapis-amulet",
+          "name": "Stone of Lazhwar",
+          "baseType": "Lapis Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1N0b25lT2ZMYXpod2FyIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8d95196560/StoneOfLazhwar.png",
+          "flavourText": "You are slow, foolish and ignorant.\r\nI am not.",
+          "levelRequired": 8,
+          "category": "Amulet",
+          "primaryValue": 0.00247,
+          "listingCount": 7667,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -0.8,
+            "data": [
+              0,
+              0,
+              18.88,
+              39.76,
+              22.09,
+              10.04,
+              -0.8
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(10-15) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(50-100) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "(15-25)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "base_cast_speed_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased Mana Cost [Efficiency]",
+              "optional": false,
+              "statIds": [
+                "base_mana_cost_efficiency_+%"
+              ]
+            },
+            {
+              "text": "+5% to [Block] chance per 10% of maximum Mana you have",
+              "optional": false,
+              "statIds": [
+                "additional_block_%_per_10%_current_mana"
+              ]
+            },
+            {
+              "text": "Lose 10% of your maximum Mana when you [Block]",
+              "optional": false,
+              "statIds": [
+                "mana_%_gained_on_block"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 8",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 785,
+          "itemId": "Bonemeld Gold Amulet",
+          "detailsId": "bonemeld-gold-amulet",
+          "name": "Bonemeld",
+          "baseType": "Gold Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0JvbmVtZWxkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/029adcf607/Bonemeld.png",
+          "flavourText": "\"Before you stands a horde, heaving, undulating,\r\nlonging to snuff out the light of the living. Ally with me,\r\nand my golems shall banish them to the darkest depths,\r\nfor death only serves to replenish the Lightless ranks.\"\r\n- Ahkeli, the Clayshaper",
+          "levelRequired": 45,
+          "category": "Amulet",
+          "primaryValue": 0.00247,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -0.8,
+            "data": [
+              0,
+              0,
+              18.88,
+              39.76,
+              22.09,
+              10.04,
+              -0.8
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(12-20)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(1-2) to Level of all [Minion|Minion] Skills",
+              "optional": false,
+              "statIds": [
+                "minion_skill_gem_level_+"
+              ]
+            },
+            {
+              "text": "+(10-15) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            },
+            {
+              "text": "+1% Chance to [Block] per [Undead] [Minion]",
+              "optional": false,
+              "statIds": [
+                "additional_block_%_per_active_undead_minion"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] [Reviving|Revive] (30-50)% slower",
+              "optional": false,
+              "statIds": [
+                "minion_resummon_speed_+%"
+              ]
+            },
+            {
+              "text": "+50 to [Armour] per [Undead] [Minion]",
+              "optional": false,
+              "statIds": [
+                "physical_damage_reduction_rating_per_active_undead_minion"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 45",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 295,
           "itemId": "Ungil's Harmony Azure Amulet",
           "detailsId": "ungils-harmony-azure-amulet",
@@ -69956,6 +69879,83 @@
           "requirementModifiers": [
             {
               "text": "Level: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 321,
+          "itemId": "Ligurium Talisman Lapis Amulet",
+          "detailsId": "ligurium-talisman-lapis-amulet",
+          "name": "Ligurium Talisman",
+          "baseType": "Lapis Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0xpZ3VyaXVtVGFsaXNtYW4iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/ad4bae46d9/LiguriumTalisman.png",
+          "flavourText": "Healing the soul requires sacrifice.",
+          "levelRequired": 35,
+          "category": "Amulet",
+          "primaryValue": 0.00069,
+          "listingCount": 9104,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -72.29,
+            "data": [
+              0,
+              0,
+              18.88,
+              39.76,
+              22.09,
+              10.04,
+              -72.29
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(10-15) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(30-40) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "base_maximum_energy_shield"
+              ]
+            },
+            {
+              "text": "+(30-35) to [Spirit|Spirit]",
+              "optional": false,
+              "statIds": [
+                "base_spirit_from_equipment"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "Life Regeneration is applied to [EnergyShield|Energy Shield] instead",
+              "optional": false,
+              "statIds": [
+                "regenerate_energy_shield_instead_of_life"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 35",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (9-19) Self Sacrifice",
               "optional": false
             }
           ]
