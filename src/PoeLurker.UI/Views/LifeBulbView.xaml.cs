@@ -86,7 +86,7 @@ public partial class LifeBulbView : Window
             return;
         }
 
-        // Apply the current bounds explicitly because the game docks this window after it loads.
+        // Keep the separate click-through window aligned with the life overlay.
         _ratioWindow.Left = Left;
         _ratioWindow.Top = Top;
         _ratioWindow.Width = ActualWidth;

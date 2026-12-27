@@ -284,22 +284,38 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     }
 
     /// <summary>
-    /// Called when an attached view's Loaded event fires.
+    /// Sets up docking before the overlay's first show.
+    /// </summary>
+    /// <param name="view">The view.</param>
+    /// <param name="context">The view context.</param>
+    protected override void OnViewAttached(object view, object context)
+    {
+        base.OnViewAttached(view, context);
+
+        if (view is Window window)
+        {
+            // Finish creating the hidden native window before setting its bounds.
+            // WPF can overwrite size and position changes made during SourceInitialized.
+            var handle = new WindowInteropHelper(window).EnsureHandle();
+            View = window;
+            if (HwndSource.FromHwnd(handle)?.CompositionTarget is { } target)
+            {
+                var transform = target.TransformToDevice;
+                _scaleX = transform.M11;
+                _scaleY = transform.M22;
+            }
+
+            SetWindowPosition(DockingHelper.WindowInformation);
+        }
+    }
+
+    /// <summary>
+    /// Prevents subsequent shows from taking focus.
     /// </summary>
     /// <param name="view">The view.</param>
     protected override void OnViewLoaded(object view)
     {
-        View = view as Window;
         View.ShowActivated = false;
-
-        var source = PresentationSource.FromVisual(View);
-        if (source != null)
-        {
-            _scaleX = source.CompositionTarget.TransformToDevice.M11;
-            _scaleY = source.CompositionTarget.TransformToDevice.M22;
-        }
-
-        SetWindowPosition(DockingHelper.WindowInformation);
     }
 
     /// <summary>
