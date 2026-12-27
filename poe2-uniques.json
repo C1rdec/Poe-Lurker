@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-27T14:22:49.382614+00:00",
+  "updatedAtUtc": "2026-12-27T15:22:43.540305+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -71479,8 +71479,8 @@
           }
         ],
         "rates": {
-          "exalted": 359.4,
-          "chaos": 24.79
+          "exalted": 355.4,
+          "chaos": 23.34
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -71497,19 +71497,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 438.6,
-          "listingCount": 37,
+          "primaryValue": 571.9,
+          "listingCount": 32,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": 31.47,
+            "totalChange": 47.13,
             "data": [
               0,
-              16.52,
-              31.47,
-              28.9,
-              18.17,
-              28.9,
-              31.47
+              12.84,
+              10.63,
+              1.41,
+              10.63,
+              12.84,
+              47.13
             ]
           },
           "explicitModifiers": [
@@ -71533,19 +71533,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 38.0,
-          "listingCount": 28,
+          "primaryValue": 54.9,
+          "listingCount": 55,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 111.1,
+            "totalChange": 222.9,
             "data": [
               0,
-              -5.56,
-              0,
-              55.56,
-              77.78,
-              77.78,
-              111.1
+              5.88,
+              64.71,
+              88.24,
+              88.24,
+              123.5,
+              222.9
             ]
           },
           "explicitModifiers": [
@@ -71569,19 +71569,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 29.0,
+          "primaryValue": 30.0,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 90.26,
+            "totalChange": 76.47,
             "data": [
               0,
-              11.53,
-              24.65,
-              57.46,
-              64.02,
-              77.14,
-              90.26
+              11.76,
+              41.18,
+              47.06,
+              58.82,
+              70.59,
+              76.47
             ]
           },
           "explicitModifiers": [
@@ -71902,19 +71902,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 13.0,
-          "listingCount": 105,
+          "primaryValue": 16.0,
+          "listingCount": 29,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 44.44,
+            "totalChange": 60,
             "data": [
               0,
-              11.11,
-              122.2,
-              44.44,
-              66.67,
-              55.56,
-              44.44
+              100,
+              30,
+              50,
+              40,
+              30,
+              60
             ]
           },
           "explicitModifiers": [
@@ -71938,19 +71938,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 3,
-          "primaryValue": 4.59,
-          "listingCount": 83,
+          "primaryValue": 5.0,
+          "listingCount": 63,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 265.4,
+            "totalChange": 301.7,
             "data": [
               0,
-              -0.83,
-              15.96,
-              3.45,
-              139.0,
-              378.0,
-              265.4
+              16.93,
+              4.32,
+              141.0,
+              382.0,
+              268.5,
+              301.7
             ]
           },
           "explicitModifiers": [
@@ -71975,19 +71975,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 3.55,
-          "listingCount": 3594,
+          "primaryValue": 3.73,
+          "listingCount": 4290,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 75.97,
+            "totalChange": -6.8,
             "data": [
               0,
-              98.28,
-              147.8,
-              104.8,
-              101.3,
-              60.57,
-              75.97
+              25,
+              3.29,
+              1.54,
+              -19.02,
+              -11.25,
+              -6.8
             ]
           },
           "explicitModifiers": [
@@ -72074,76 +72074,6 @@
           ]
         },
         {
-          "id": 377,
-          "itemId": "Controlled Metamorphosis Diamond",
-          "detailsId": "controlled-metamorphosis-diamond",
-          "name": "Controlled Metamorphosis",
-          "baseType": "Diamond",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0JyZWFjaEpld2VsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c17747ff2/BreachJewel.png",
-          "flavourText": "Our world was dying, but we chose to survive.\r\nWe broke free from the chains within.",
-          "levelRequired": 0,
-          "category": "[Jewel]",
-          "limitedTo": 1,
-          "radius": "Variable",
-          "primaryValue": 1.0,
-          "listingCount": 2096,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 271.8,
-            "data": [
-              0,
-              -31.74,
-              -5.3,
-              271.8,
-              643.6,
-              425.4,
-              271.8
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Only affects Passives in Medium-Large Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Large Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Massive Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Medium Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Very Large Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Very Small Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Medium-Small Ring",
-              "optional": true
-            },
-            {
-              "text": "Only affects Passives in Small Ring",
-              "optional": true
-            },
-            {
-              "text": "Passives in Radius can be Allocated without being connected to your tree",
-              "optional": false
-            },
-            {
-              "text": "-(20-5)% to all [ElementalDamage|Elemental] [Resistances]",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 384,
           "itemId": "Undying Hate Timeless Jewel",
           "detailsId": "undying-hate-timeless-jewel",
@@ -72154,19 +72084,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "radius": "Very Large",
-          "primaryValue": 1.0,
-          "listingCount": 5398,
+          "primaryValue": 2.0,
+          "listingCount": 5539,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 6.22,
+            "totalChange": 56.06,
             "data": [
               0,
-              36.13,
-              6.22,
-              37.93,
-              43.82,
-              6.22,
-              6.22
+              -21.97,
+              1.33,
+              5.65,
+              -21.97,
+              -21.97,
+              56.06
             ]
           },
           "explicitModifiers": [
@@ -72207,7 +72137,7 @@
               "optional": true
             },
             {
-              "text": "Conquered Attribute Passive Skills also grant +(5-8) to [Intelligence]",
+              "text": "Conquered Attribute Passive Skills also grant +(4-8) to [Intelligence]",
               "optional": true
             },
             {
@@ -72257,6 +72187,76 @@
           ]
         },
         {
+          "id": 377,
+          "itemId": "Controlled Metamorphosis Diamond",
+          "detailsId": "controlled-metamorphosis-diamond",
+          "name": "Controlled Metamorphosis",
+          "baseType": "Diamond",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL0JyZWFjaEpld2VsIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9c17747ff2/BreachJewel.png",
+          "flavourText": "Our world was dying, but we chose to survive.\r\nWe broke free from the chains within.",
+          "levelRequired": 0,
+          "category": "[Jewel]",
+          "limitedTo": 1,
+          "radius": "Variable",
+          "primaryValue": 1.28,
+          "listingCount": 2305,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 595.5,
+            "data": [
+              0,
+              38.74,
+              444.7,
+              989.3,
+              669.7,
+              444.7,
+              595.5
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Only affects Passives in Medium-Large Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Large Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Massive Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Medium Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Very Large Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Very Small Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Medium-Small Ring",
+              "optional": true
+            },
+            {
+              "text": "Only affects Passives in Small Ring",
+              "optional": true
+            },
+            {
+              "text": "Passives in Radius can be Allocated without being connected to your tree",
+              "optional": false
+            },
+            {
+              "text": "-(20-5)% to all [ElementalDamage|Elemental] [Resistances]",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 402,
           "itemId": "Megalomaniac Diamond",
           "detailsId": "megalomaniac-diamond",
@@ -72271,15 +72271,15 @@
           "listingCount": 10000,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -50,
+            "totalChange": 0,
             "data": [
               0,
-              -50,
-              -50,
-              -50,
-              -50,
-              -50,
-              -50
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
             ]
           }
         },
@@ -72294,19 +72294,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.8068,
-          "listingCount": 1092,
+          "primaryValue": 0.857,
+          "listingCount": 1115,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": 79.97,
+            "totalChange": 133.4,
             "data": [
               0,
-              -18.09,
-              -37.5,
-              -12.22,
-              2.87,
-              24.64,
-              79.97
+              -23.69,
+              7.16,
+              25.59,
+              52.17,
+              119.7,
+              133.4
             ]
           },
           "explicitModifiers": [
@@ -72367,7 +72367,7 @@
               "optional": true
             },
             {
-              "text": "(3-30)% reduced Global [Physical] Damage",
+              "text": "(2-30)% reduced Global [Physical] Damage",
               "optional": true
             },
             {
@@ -72399,19 +72399,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.7987,
+          "primaryValue": 0.5913,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 18.78,
+            "totalChange": 7.36,
             "data": [
               0,
-              -18.09,
-              -0.07,
-              -24.43,
-              25.36,
-              48.71,
-              18.78
+              22.0,
+              -7.74,
+              53.05,
+              81.55,
+              45.01,
+              7.36
             ]
           },
           "explicitModifiers": [
@@ -72508,7 +72508,7 @@
               "optional": true
             },
             {
-              "text": "[Minion|Minions] have (5-12)% additional [Physical] Damage Reduction",
+              "text": "[Minion|Minions] have (4-12)% additional [Physical] Damage Reduction",
               "optional": true
             },
             {
@@ -72692,19 +72692,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "radius": "Very Large",
-          "primaryValue": 0.4034,
-          "listingCount": 9589,
+          "primaryValue": 0.4285,
+          "listingCount": 9901,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 28.55,
+            "totalChange": 66.71,
             "data": [
               0,
-              -18.09,
-              -18.83,
-              -12.22,
-              48.31,
-              67.74,
-              28.55
+              -0.9,
+              7.16,
+              81.07,
+              104.8,
+              56.94,
+              66.71
             ]
           },
           "explicitModifiers": [
@@ -72740,19 +72740,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.2017,
-          "listingCount": 4491,
+          "primaryValue": 0.3,
+          "listingCount": 4744,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -8.18,
+            "totalChange": 63.37,
             "data": [
               0,
-              -16.42,
-              -50.3,
-              -46.26,
-              -23.25,
-              -7.84,
-              -8.18
+              -40.54,
+              -35.7,
+              -8.17,
+              10.27,
+              9.86,
+              63.37
             ]
           },
           "explicitModifiers": [
@@ -72906,19 +72906,19 @@
           "category": "[Jewel]",
           "limitedTo": 1,
           "radius": "Small",
-          "primaryValue": 0.04034,
-          "listingCount": 9060,
+          "primaryValue": 0.03377,
+          "listingCount": 9268,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -10.02,
+            "totalChange": 2.52,
             "data": [
               0,
-              -26.52,
-              -18.83,
-              -12.22,
-              -5.98,
-              -9.68,
-              -10.02
+              10.47,
+              19.46,
+              27.96,
+              22.92,
+              22.47,
+              2.52
             ]
           },
           "explicitModifiers": [
@@ -73029,6 +73029,14 @@
             {
               "text": "Passives in Radius of [passive_keystone_elemental_equilibrium|Elemental Equilibrium] can be Allocated\nwithout being connected to your tree",
               "optional": true
+            },
+            {
+              "text": "Passives in Radius of [passive_keystone_crimson_dance_|Crimson Assault] can be Allocated\nwithout being connected to your tree",
+              "optional": true
+            },
+            {
+              "text": "Passives in Radius of [passive_keystone_resonance|Resonance] can be Allocated\nwithout being connected to your tree",
+              "optional": true
             }
           ]
         },
@@ -73043,19 +73051,19 @@
           "levelRequired": 0,
           "category": "[Jewel]",
           "limitedTo": 1,
-          "primaryValue": 0.00278,
+          "primaryValue": 0.00281,
           "listingCount": 10000,
           "corrupted": true,
           "sparkLine": {
-            "totalChange": -27.6,
+            "totalChange": -14.59,
             "data": [
               0,
-              -14.32,
-              -12.5,
-              -14.06,
-              -10.68,
-              -17.19,
-              -27.6
+              2.13,
+              0.3,
+              4.26,
+              -3.34,
+              -15.5,
+              -14.59
             ]
           },
           "explicitModifiers": [
@@ -73480,7 +73488,7 @@
               "optional": true
             },
             {
-              "text": "+1 to Level of all Boneshatter Skills",
+              "text": "+(1-2) to Level of all Boneshatter Skills",
               "optional": true
             },
             {
@@ -73842,6 +73850,10 @@
             {
               "text": "+1 to Level of all Snipe Skills",
               "optional": true
+            },
+            {
+              "text": "+1 to Level of all Skeletal Storm Mage Skills",
+              "optional": true
             }
           ]
         }
@@ -74174,8 +74186,8 @@
           }
         ],
         "rates": {
-          "exalted": 365.8,
-          "chaos": 24.92
+          "exalted": 355.4,
+          "chaos": 23.34
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -74191,19 +74203,19 @@
           "flavourText": "\"I see a pattern in these towers. Whoever the Precursors were, they sought to master\r\nthis world, to shape it as they saw fit. My people had the same ambition...\"",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 6.22,
-          "listingCount": 1791,
+          "primaryValue": 9.0,
+          "listingCount": 1075,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -7.56,
+            "totalChange": 13.82,
             "data": [
               0,
-              17.56,
-              35.14,
-              21.72,
-              22.49,
-              5.37,
-              -7.56
+              14.95,
+              3.53,
+              4.19,
+              -10.37,
+              -21.37,
+              13.82
             ]
           },
           "implicitModifiers": [
@@ -74236,18 +74248,18 @@
           "levelRequired": 0,
           "category": "Tablet",
           "primaryValue": 3.0,
-          "listingCount": 828,
+          "listingCount": 943,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 45.79,
+            "totalChange": 50,
             "data": [
               0,
-              -2.8,
-              22.47,
-              -2.8,
-              24.92,
-              37.74,
-              45.79
+              26,
+              0,
+              28.52,
+              41.72,
+              50,
+              50
             ]
           },
           "implicitModifiers": [
@@ -74270,57 +74282,6 @@
           ]
         },
         {
-          "id": 408,
-          "itemId": "Unforeseen Consequences Abyss Tablet",
-          "detailsId": "unforeseen-consequences-abyss-tablet",
-          "name": "Unforeseen Consequences",
-          "baseType": "Abyss Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzc1VuaXF1ZTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a5c2d8a638/PrecursorTabletAbyssUnique1.png",
-          "flavourText": "The Well was naught.\r\nThe Precursors dug too deep.\r\nThe Well always had been.",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.7625,
-          "listingCount": 1559,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -14.96,
-            "data": [
-              0,
-              -5.8,
-              -31.0,
-              -34.61,
-              -33.93,
-              -36.78,
-              -14.96
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining",
-              "optional": false,
-              "statIds": [
-                "tower_add_abyss_to_X_maps"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Map is overrun by the [ContainsAbyss|Abyssal]",
-              "optional": false,
-              "statIds": [
-                "map_abyss_overrun_no_monsters"
-              ]
-            },
-            {
-              "text": "Map contains (14-18) additional [ContainsAbyss|Abysses]",
-              "optional": false,
-              "statIds": [
-                "map_abyss_overrun_extra_pits"
-              ]
-            }
-          ]
-        },
-        {
           "id": 870,
           "itemId": "Anoint in Blood Irradiated Tablet",
           "detailsId": "anoint-in-blood-irradiated-tablet",
@@ -74330,19 +74291,19 @@
           "flavourText": "An offering of blood to whet their sanguine appetite.\r\nInvoke the pact, and slake their violent thirst.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.4013,
-          "listingCount": 601,
+          "primaryValue": 2.0,
+          "listingCount": 604,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -95.64,
+            "totalChange": -78.26,
             "data": [
-              null,
               null,
               null,
               null,
               0,
               -34.78,
-              -95.64
+              -95.64,
+              -78.26
             ]
           },
           "implicitModifiers": [
@@ -74430,6 +74391,57 @@
           ]
         },
         {
+          "id": 408,
+          "itemId": "Unforeseen Consequences Abyss Tablet",
+          "detailsId": "unforeseen-consequences-abyss-tablet",
+          "name": "Unforeseen Consequences",
+          "baseType": "Abyss Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzc1VuaXF1ZTEiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a5c2d8a638/PrecursorTabletAbyssUnique1.png",
+          "flavourText": "The Well was naught.\r\nThe Precursors dug too deep.\r\nThe Well always had been.",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 1.5,
+          "listingCount": 1670,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 77.58,
+            "data": [
+              0,
+              -26.75,
+              -30.58,
+              -29.86,
+              -32.88,
+              -9.72,
+              77.58
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Adds [ContainsAbyss|Abysses] to a Map \n1 use remaining",
+              "optional": false,
+              "statIds": [
+                "tower_add_abyss_to_X_maps"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Map is overrun by the [ContainsAbyss|Abyssal]",
+              "optional": false,
+              "statIds": [
+                "map_abyss_overrun_no_monsters"
+              ]
+            },
+            {
+              "text": "Map contains (14-18) additional [ContainsAbyss|Abysses]",
+              "optional": false,
+              "statIds": [
+                "map_abyss_overrun_extra_pits"
+              ]
+            }
+          ]
+        },
+        {
           "id": 406,
           "itemId": "Freedom of Faith Ritual Tablet",
           "detailsId": "freedom-of-faith-ritual-tablet",
@@ -74439,19 +74451,19 @@
           "flavourText": "When darkness comes, we pray for light.\r\nWhen darkness is all that there is,\r\nwe pray for death.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1605,
-          "listingCount": 8445,
+          "primaryValue": 0.1714,
+          "listingCount": 7775,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -28.39,
+            "totalChange": -22.2,
             "data": [
               0,
-              -1.71,
-              13.64,
-              -29.78,
-              -5.62,
-              26.45,
-              -28.39
+              15.62,
+              -28.56,
+              -3.98,
+              28.64,
+              -27.14,
+              -22.2
             ]
           },
           "implicitModifiers": [
@@ -74490,19 +74502,19 @@
           "flavourText": "Darkness and light, naught but forest between.\r\nAs the forest fades, the twilight hunt begins.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08026,
-          "listingCount": 2306,
+          "primaryValue": 0.04285,
+          "listingCount": 3022,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 79.03,
+            "totalChange": 62.62,
             "data": [
               0,
-              -41.22,
-              -25.05,
-              -12.22,
-              363.0,
-              171.0,
-              79.03
+              27.51,
+              49.34,
+              687.7,
+              361.0,
+              204.6,
+              62.62
             ]
           },
           "implicitModifiers": [
@@ -74534,19 +74546,19 @@
           "flavourText": "A simple instruction that will purify an entire region,\r\nmaking it safe and kind for weary travellers.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.02706,
-          "listingCount": 8076,
+          "primaryValue": 0.01407,
+          "listingCount": 8344,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -39.64,
+            "totalChange": -61.68,
             "data": [
               0,
-              -18.09,
-              31.61,
-              -12.22,
-              -5.62,
-              -9.68,
-              -39.64
+              60.68,
+              7.16,
+              15.22,
+              10.27,
+              -26.31,
+              -61.68
             ]
           },
           "implicitModifiers": [
@@ -74583,63 +74595,46 @@
           ]
         },
         {
-          "id": 530,
-          "itemId": "Mastered Domain Irradiated Tablet",
-          "detailsId": "mastered-domain-irradiated-tablet",
-          "name": "Mastered Domain",
-          "baseType": "Irradiated Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRNYXN0ZXJlZERvbWFpbiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b9d8f1bd46/PrecursorTabletMasteredDomain.png",
-          "flavourText": "For a brief shining time, the Precursors\r\ncould resculpt the world as they saw fit.",
+          "id": 413,
+          "itemId": "Cruel Hegemony Overseer Tablet",
+          "detailsId": "cruel-hegemony-overseer-tablet",
+          "name": "Cruel Hegemony",
+          "baseType": "Overseer Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRPdmVyc2VlclVuaXF1ZTIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b80eae0441/PrecursorTabletOverseerUnique2.png",
+          "flavourText": "The lash of the whip,\r\nthe ire of the tithe...\r\nthe press of the boot.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.01093,
-          "listingCount": 9916,
+          "primaryValue": 0.00816,
+          "listingCount": 4473,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -35.1,
+            "totalChange": -17.41,
             "data": [
               0,
-              -41.33,
-              -20.19,
-              -41.27,
-              -40.91,
-              -62.17,
-              -35.1
+              2.02,
+              0.1,
+              -30.57,
+              -3.24,
+              -44.64,
+              -17.41
             ]
           },
           "implicitModifiers": [
             {
-              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining",
+              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(1-5) uses remaining",
               "optional": false,
               "statIds": [
-                "tower_add_irradiated_to_X_maps"
+                "tower_add_map_bosses_to_X_maps"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "Map also counts as a [Biome|Desert] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Forest] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Grass] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Mountain] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Water] Map",
-              "optional": true
-            },
-            {
-              "text": "Map also counts as a [Biome|Swamp] Map",
-              "optional": true
+              "text": "[MapBoss|Map Bosses] have 1 additional [MonsterModifiers|Modifier]",
+              "optional": false,
+              "statIds": [
+                "map_unique_boss_num_additional_modifiers"
+              ]
             }
           ]
         },
@@ -74653,19 +74648,19 @@
           "flavourText": "In his broken madness, Xesht spills forth the hordes,\r\nreaching out to wreak pain and ruination.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00547,
+          "primaryValue": 0.00563,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -87.8,
+            "totalChange": -65.82,
             "data": [
               0,
-              -63.26,
-              -77.52,
-              -77.94,
-              -69.37,
-              -78.67,
-              -87.8
+              -38.8,
+              -39.95,
+              -16.64,
+              -41.96,
+              -66.79,
+              -65.82
             ]
           },
           "implicitModifiers": [
@@ -74716,46 +74711,63 @@
           ]
         },
         {
-          "id": 413,
-          "itemId": "Cruel Hegemony Overseer Tablet",
-          "detailsId": "cruel-hegemony-overseer-tablet",
-          "name": "Cruel Hegemony",
-          "baseType": "Overseer Tablet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRPdmVyc2VlclVuaXF1ZTIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b80eae0441/PrecursorTabletOverseerUnique2.png",
-          "flavourText": "The lash of the whip,\r\nthe ire of the tithe...\r\nthe press of the boot.",
+          "id": 530,
+          "itemId": "Mastered Domain Irradiated Tablet",
+          "detailsId": "mastered-domain-irradiated-tablet",
+          "name": "Mastered Domain",
+          "baseType": "Irradiated Tablet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRNYXN0ZXJlZERvbWFpbiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b9d8f1bd46/PrecursorTabletMasteredDomain.png",
+          "flavourText": "For a brief shining time, the Precursors\r\ncould resculpt the world as they saw fit.",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.00547,
-          "listingCount": 4302,
+          "primaryValue": 0.00281,
+          "listingCount": 9994,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -76.8,
+            "totalChange": -71.56,
             "data": [
               0,
-              -58.1,
-              -57.25,
-              -58.06,
-              -70.91,
-              -59.46,
-              -76.8
+              36.03,
+              0.1,
+              0.71,
+              -35.53,
+              10.63,
+              -71.56
             ]
           },
           "implicitModifiers": [
             {
-              "text": "[ContainsMapBoss|Empowers] the [MapBoss|Map Boss] of a Map \n(2-5) uses remaining",
+              "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n1 use remaining",
               "optional": false,
               "statIds": [
-                "tower_add_map_bosses_to_X_maps"
+                "tower_add_irradiated_to_X_maps"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "[MapBoss|Map Bosses] have 1 additional [MonsterModifiers|Modifier]",
-              "optional": false,
-              "statIds": [
-                "map_unique_boss_num_additional_modifiers"
-              ]
+              "text": "Map also counts as a [Biome|Desert] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Forest] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Grass] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Mountain] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Water] Map",
+              "optional": true
+            },
+            {
+              "text": "Map also counts as a [Biome|Swamp] Map",
+              "optional": true
             }
           ]
         }
