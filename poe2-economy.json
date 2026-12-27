@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-27T00:42:21.794197+00:00",
+  "updatedAtUtc": "2026-12-27T01:23:20.849079+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -59,10 +59,10 @@
       "name": "Temporalis",
       "baseType": "Runemastered Silk Robe",
       "detailsId": "temporalis-runemastered-silk-robe",
-      "divineValue": 3194,
+      "divineValue": 2750,
       "variant": null,
       "corrupted": false,
-      "listingCount": 2,
+      "listingCount": 1,
       "tier": "Exceptional"
     },
     {
@@ -70,10 +70,10 @@
       "name": "Temporalis",
       "baseType": "Silk Robe",
       "detailsId": "temporalis-silk-robe",
-      "divineValue": 2699,
+      "divineValue": 2627,
       "variant": null,
       "corrupted": false,
-      "listingCount": 33,
+      "listingCount": 40,
       "tier": "Exceptional"
     },
     {
@@ -308,10 +308,10 @@
       "name": "The Master's Reach",
       "baseType": "Tethering Bands",
       "detailsId": "the-masters-reach-tethering-bands",
-      "divineValue": 43.0,
+      "divineValue": 38.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 319,
+      "listingCount": 475,
       "tier": "Exceptional"
     },
     {
@@ -474,17 +474,6 @@
       "tier": "Exceptional"
     },
     {
-      "category": "UniqueArmours",
-      "name": "The Vertex",
-      "baseType": "Runemastered Tribal Mask",
-      "detailsId": "the-vertex-runemastered-tribal-mask",
-      "divineValue": 17.65,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 19,
-      "tier": "Exceptional"
-    },
-    {
       "category": "Idols",
       "name": "Carved Majesty",
       "baseType": "Carved Majesty",
@@ -613,6 +602,17 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "The Vertex",
+      "baseType": "Runemastered Tribal Mask",
+      "detailsId": "the-vertex-runemastered-tribal-mask",
+      "divineValue": 10.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 16,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "UniqueArmours",
       "name": "The Wanderer",
       "baseType": "Runemastered Leather Vest",
       "detailsId": "the-wanderer-runemastered-leather-vest",
@@ -640,10 +640,10 @@
       "name": "The Vertex",
       "baseType": "Tribal Mask",
       "detailsId": "the-vertex-tribal-mask",
-      "divineValue": 9.19,
+      "divineValue": 8.83,
       "variant": null,
       "corrupted": false,
-      "listingCount": 1264
+      "listingCount": 959
     },
     {
       "category": "SoulCores",
@@ -651,16 +651,6 @@
       "baseType": "Quipolatl's Thesis",
       "detailsId": "quipolatls-thesis",
       "divineValue": 8.76
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Hateforge",
-      "baseType": "Runemastered Moulded Mitts",
-      "detailsId": "hateforge-runemastered-moulded-mitts",
-      "divineValue": 8.5,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 16
     },
     {
       "category": "Runes",
@@ -960,6 +950,16 @@
       "listingCount": 469
     },
     {
+      "category": "UniqueArmours",
+      "name": "Hateforge",
+      "baseType": "Runemastered Moulded Mitts",
+      "detailsId": "hateforge-runemastered-moulded-mitts",
+      "divineValue": 3.94,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 18
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Whittling",
       "baseType": "Omen of Whittling",
@@ -1072,16 +1072,6 @@
       "baseType": "Omen of Secret Compartments",
       "detailsId": "omen-of-secret-compartments",
       "divineValue": 3.0
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Rathpith Globe",
-      "baseType": "Runemastered Plumed Focus",
-      "detailsId": "rathpith-globe-runemastered-plumed-focus",
-      "divineValue": 3.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1
     },
     {
       "category": "UniqueArmours",
@@ -1323,7 +1313,7 @@
       "divineValue": 2.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 59
+      "listingCount": 55
     },
     {
       "category": "UniqueArmours",
@@ -1343,7 +1333,7 @@
       "divineValue": 2.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 47
+      "listingCount": 52
     },
     {
       "category": "UniqueArmours",
@@ -1373,7 +1363,7 @@
       "divineValue": 2.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 118
+      "listingCount": 134
     },
     {
       "category": "UniqueArmours",
@@ -1384,6 +1374,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Rathpith Globe",
+      "baseType": "Runemastered Plumed Focus",
+      "detailsId": "rathpith-globe-runemastered-plumed-focus",
+      "divineValue": 2.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10
     },
     {
       "category": "UniqueArmours",
@@ -1563,16 +1563,6 @@
       "listingCount": 1338
     },
     {
-      "category": "UniqueArmours",
-      "name": "Alpha's Howl",
-      "baseType": "Runemastered Plumed Cap",
-      "detailsId": "alphas-howl-runemastered-plumed-cap",
-      "divineValue": 1.57,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 60
-    },
-    {
       "category": "Runes",
       "name": "Perfect Desert Rune",
       "baseType": "Perfect Desert Rune",
@@ -1590,6 +1580,16 @@
       "listingCount": 48
     },
     {
+      "category": "UniqueArmours",
+      "name": "Alpha's Howl",
+      "baseType": "Runemastered Plumed Cap",
+      "detailsId": "alphas-howl-runemastered-plumed-cap",
+      "divineValue": 1.52,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 66
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Benevolence",
       "baseType": "Commander Sword",
@@ -1605,16 +1605,6 @@
       "baseType": "Perfect Robust Rune",
       "detailsId": "perfect-robust-rune",
       "divineValue": 1.51
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Rathpith Globe",
-      "baseType": "Sacred Focus",
-      "detailsId": "rathpith-globe-sacred-focus",
-      "divineValue": 1.5,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 988
     },
     {
       "category": "Delirium",
@@ -1700,6 +1690,16 @@
       "divineValue": 1.41
     },
     {
+      "category": "UniqueArmours",
+      "name": "Queen of the Forest",
+      "baseType": "Runemastered Smuggler Coat",
+      "detailsId": "queen-of-the-forest-runemastered-smuggler-coat",
+      "divineValue": 1.39,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 37
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 8)",
       "baseType": "Uncut Spirit Gem (Level 8)",
@@ -1715,13 +1715,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Reverie",
-      "baseType": "Runemastered Shaman Mantle",
-      "detailsId": "reverie-runemastered-shaman-mantle",
-      "divineValue": 1.19,
+      "name": "Rathpith Globe",
+      "baseType": "Sacred Focus",
+      "detailsId": "rathpith-globe-sacred-focus",
+      "divineValue": 1.24,
       "variant": null,
       "corrupted": false,
-      "listingCount": 74
+      "listingCount": 1562
     },
     {
       "category": "SoulCores",
@@ -1729,36 +1729,6 @@
       "baseType": "Jiquani's Soul Core of Malediction",
       "detailsId": "jiquanis-soul-core-of-malediction",
       "divineValue": 1.18
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Trampletoe",
-      "baseType": "Runemastered Trimmed Greaves",
-      "detailsId": "trampletoe-runemastered-trimmed-greaves",
-      "divineValue": 1.18,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 19
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Crown of Eyes",
-      "baseType": "Runemastered Vermeil Circlet",
-      "detailsId": "crown-of-eyes-runemastered-vermeil-circlet",
-      "divineValue": 1.17,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 29
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Hand of Wisdom and Action",
-      "baseType": "Runemastered Spiral Wraps",
-      "detailsId": "hand-of-wisdom-and-action-runemastered-spiral-wraps",
-      "divineValue": 1.17,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "Fragments",
@@ -1834,6 +1804,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Cloak of Flame",
+      "baseType": "Runemastered Silk Robe",
+      "detailsId": "cloak-of-flame-runemastered-silk-robe",
+      "divineValue": 1.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 23
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Cospri's Will",
       "baseType": "Runemastered Assassin Garb",
       "detailsId": "cospris-will-runemastered-assassin-garb",
@@ -1851,16 +1831,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 46
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dreamer's Benediction",
-      "baseType": "Runemastered Spiral Wraps",
-      "detailsId": "dreamers-benediction-runemastered-spiral-wraps",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "UniqueArmours",
@@ -1900,7 +1870,7 @@
       "divineValue": 1.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 23
+      "listingCount": 26
     },
     {
       "category": "UniqueArmours",
@@ -1921,16 +1891,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 40
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Queen of the Forest",
-      "baseType": "Runemastered Smuggler Coat",
-      "detailsId": "queen-of-the-forest-runemastered-smuggler-coat",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 34
     },
     {
       "category": "UniqueArmours",
@@ -1984,23 +1944,33 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "The Surrender",
-      "baseType": "Runemastered Vaal Tower Shield",
-      "detailsId": "the-surrender-runemastered-vaal-tower-shield",
+      "name": "Thrillsteel",
+      "baseType": "Runemastered Spired Greathelm",
+      "detailsId": "thrillsteel-runemastered-spired-greathelm",
+      "divineValue": 1.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Trampletoe",
+      "baseType": "Runemastered Trimmed Greaves",
+      "detailsId": "trampletoe-runemastered-trimmed-greaves",
+      "divineValue": 1.0,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 18
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Vis Mortis",
+      "baseType": "Runemastered Scholar's Raiment",
+      "detailsId": "vis-mortis-runemastered-scholars-raiment",
       "divineValue": 1.0,
       "variant": null,
       "corrupted": false,
       "listingCount": 13
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Thunderfist",
-      "baseType": "Runemastered Utility Wraps",
-      "detailsId": "thunderfist-runemastered-utility-wraps",
-      "divineValue": 1.0,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8
     },
     {
       "category": "UniqueArmours",
@@ -2010,7 +1980,7 @@
       "divineValue": 1.0,
       "variant": null,
       "corrupted": false,
-      "listingCount": 20
+      "listingCount": 24
     },
     {
       "category": "UniqueJewels",
@@ -2091,6 +2061,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Hand of Wisdom and Action",
+      "baseType": "Runemastered Spiral Wraps",
+      "detailsId": "hand-of-wisdom-and-action-runemastered-spiral-wraps",
+      "divineValue": 0.9852,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 17
+    },
+    {
+      "category": "UniqueArmours",
       "name": "The Brass Dome",
       "baseType": "Runeforged Champion Cuirass",
       "detailsId": "the-brass-dome-runeforged-champion-cuirass",
@@ -2098,16 +2078,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 64
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Atziri's Splendour",
-      "baseType": "Runemastered Sacrificial Regalia",
-      "detailsId": "atziris-splendour-runemastered-sacrificial-regalia",
-      "divineValue": 0.9738,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 19
     },
     {
       "category": "UniqueWeapons",
@@ -2144,6 +2114,16 @@
       "divineValue": 0.9364
     },
     {
+      "category": "UniqueArmours",
+      "name": "Crown of Eyes",
+      "baseType": "Runemastered Vermeil Circlet",
+      "detailsId": "crown-of-eyes-runemastered-vermeil-circlet",
+      "divineValue": 0.935,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 44
+    },
+    {
       "category": "UniqueFlasks",
       "name": "Lavianga's Spirits",
       "baseType": "Gargantuan Mana Flask",
@@ -2162,6 +2142,36 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Sands of Silk",
+      "baseType": "Runemastered Shrouded Vest",
+      "detailsId": "sands-of-silk-runemastered-shrouded-vest",
+      "divineValue": 0.9204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 29
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Heatshiver",
+      "baseType": "Runemastered Velvet Cap",
+      "detailsId": "heatshiver-runemastered-velvet-cap",
+      "divineValue": 0.8989,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 33
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Dreamer's Benediction",
+      "baseType": "Runemastered Spiral Wraps",
+      "detailsId": "dreamers-benediction-runemastered-spiral-wraps",
+      "divineValue": 0.8829,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 12
     },
     {
       "category": "UniqueArmours",
@@ -2198,16 +2208,6 @@
       "listingCount": 2733
     },
     {
-      "category": "UniqueArmours",
-      "name": "Torchoak Step",
-      "baseType": "Runemastered Reefsteel Greaves",
-      "detailsId": "torchoak-step-runemastered-reefsteel-greaves",
-      "divineValue": 0.81,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
-    },
-    {
       "category": "UniqueJewels",
       "name": "The Adorned",
       "baseType": "Diamond",
@@ -2233,6 +2233,16 @@
       "baseType": "Soul Core of Jiquani",
       "detailsId": "soul-core-of-jiquani",
       "divineValue": 0.8043
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Apep's Supremacy",
+      "baseType": "Runemastered Voodoo Focus",
+      "detailsId": "apeps-supremacy-runemastered-voodoo-focus",
+      "divineValue": 0.8026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
     },
     {
       "category": "UniqueArmours",
@@ -2283,13 +2293,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Veil of the Night",
-      "baseType": "Runemastered Martyr Crown",
-      "detailsId": "veil-of-the-night-runemastered-martyr-crown",
-      "divineValue": 0.7896,
+      "name": "Atziri's Splendour",
+      "baseType": "Runemastered Sacrificial Regalia",
+      "detailsId": "atziris-splendour-runemastered-sacrificial-regalia",
+      "divineValue": 0.7946,
       "variant": null,
       "corrupted": false,
-      "listingCount": 5
+      "listingCount": 19
     },
     {
       "category": "Currency",
@@ -2297,16 +2307,6 @@
       "baseType": "Core Destabiliser",
       "detailsId": "core-destabiliser",
       "divineValue": 0.7828
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Heatshiver",
-      "baseType": "Runemastered Velvet Cap",
-      "detailsId": "heatshiver-runemastered-velvet-cap",
-      "divineValue": 0.7704,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 36
     },
     {
       "category": "Essences",
@@ -2370,6 +2370,16 @@
       "listingCount": 44
     },
     {
+      "category": "UniqueArmours",
+      "name": "Thunderfist",
+      "baseType": "Runemastered Utility Wraps",
+      "detailsId": "thunderfist-runemastered-utility-wraps",
+      "divineValue": 0.7223,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7
+    },
+    {
       "category": "UniqueWeapons",
       "name": "The Sentry",
       "baseType": "Runemastered Gothic Quarterstaff",
@@ -2378,6 +2388,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 16
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Snakebite",
+      "baseType": "Runemastered Spined Bracers",
+      "detailsId": "snakebite-runemastered-spined-bracers",
+      "divineValue": 0.7214,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
     },
     {
       "category": "SoulCores",
@@ -2432,16 +2452,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Cloak of Flame",
-      "baseType": "Runemastered Silk Robe",
-      "detailsId": "cloak-of-flame-runemastered-silk-robe",
-      "divineValue": 0.6954,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 33
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Couture of Crimson",
       "baseType": "Runemastered Gilded Vestments",
       "detailsId": "couture-of-crimson-runemastered-gilded-vestments",
@@ -2471,6 +2481,16 @@
       "listingCount": 4134
     },
     {
+      "category": "UniqueArmours",
+      "name": "Reverie",
+      "baseType": "Runemastered Shaman Mantle",
+      "detailsId": "reverie-runemastered-shaman-mantle",
+      "divineValue": 0.6742,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 92
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Trenchtimbre",
       "baseType": "Runeforged Spiked Club",
@@ -2479,6 +2499,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 74
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Veil of the Night",
+      "baseType": "Runemastered Martyr Crown",
+      "detailsId": "veil-of-the-night-runemastered-martyr-crown",
+      "divineValue": 0.6662,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Sierran Inheritance",
+      "baseType": "Runemastered Marabout Garb",
+      "detailsId": "sierran-inheritance-runemastered-marabout-garb",
+      "divineValue": 0.6621,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 16
     },
     {
       "category": "Forgemarks",
@@ -2496,16 +2536,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 44
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Quatl's Molt",
-      "baseType": "Runemastered Serpentscale Coat",
-      "detailsId": "quatls-molt-runemastered-serpentscale-coat",
-      "divineValue": 0.6282,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "Fragments",
@@ -2594,16 +2624,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Atziri's Acuity",
-      "baseType": "Runemastered Moulded Mitts",
-      "detailsId": "atziris-acuity-runemastered-moulded-mitts",
-      "divineValue": 0.5926,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 29
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Aurseize",
       "baseType": "Runemastered Layered Gauntlets",
       "detailsId": "aurseize-runemastered-layered-gauntlets",
@@ -2618,16 +2638,6 @@
       "baseType": "Ancient Potent Liquid Contempt",
       "detailsId": "ancient-potent-liquid-contempt",
       "divineValue": 0.5895
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Glimpse of Chaos",
-      "baseType": "Runemastered Tribal Mask",
-      "detailsId": "glimpse-of-chaos-runemastered-tribal-mask",
-      "divineValue": 0.5887,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "LineageSupportGems",
@@ -2764,20 +2774,10 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Doryani's Prototype",
-      "baseType": "Runemastered Scale Mail",
-      "detailsId": "doryanis-prototype-runemastered-scale-mail",
-      "divineValue": 0.5136,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 21
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wake of Destruction",
-      "baseType": "Runemastered Secured Leggings",
-      "detailsId": "wake-of-destruction-runemastered-secured-leggings",
-      "divineValue": 0.5136,
+      "name": "Atziri's Acuity",
+      "baseType": "Runemastered Moulded Mitts",
+      "detailsId": "atziris-acuity-runemastered-moulded-mitts",
+      "divineValue": 0.5056,
       "variant": null,
       "corrupted": false,
       "listingCount": 37
@@ -2801,6 +2801,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 35
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Surrender",
+      "baseType": "Runemastered Vaal Tower Shield",
+      "detailsId": "the-surrender-runemastered-vaal-tower-shield",
+      "divineValue": 0.4856,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8
     },
     {
       "category": "UniqueWeapons",
@@ -2847,16 +2857,6 @@
       "listingCount": 39
     },
     {
-      "category": "UniqueArmours",
-      "name": "Vestige of Darkness",
-      "baseType": "Runemastered Tenebrous Crown",
-      "detailsId": "vestige-of-darkness-runemastered-tenebrous-crown",
-      "divineValue": 0.4623,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 54
-    },
-    {
       "category": "Runes",
       "name": "Masterwork Rune",
       "baseType": "Masterwork Rune",
@@ -2884,21 +2884,21 @@
       "listingCount": 51
     },
     {
-      "category": "UniqueArmours",
-      "name": "Thrillsteel",
-      "baseType": "Runemastered Spired Greathelm",
-      "detailsId": "thrillsteel-runemastered-spired-greathelm",
-      "divineValue": 0.4386,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Sanctification",
       "baseType": "Omen of Sanctification",
       "detailsId": "omen-of-sanctification",
       "divineValue": 0.4375
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Quatl's Molt",
+      "baseType": "Runemastered Serpentscale Coat",
+      "detailsId": "quatls-molt-runemastered-serpentscale-coat",
+      "divineValue": 0.4214,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 12
     },
     {
       "category": "Currency",
@@ -2926,16 +2926,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9589
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Beetlebite",
-      "baseType": "Runemastered Threaded Shoes",
-      "detailsId": "beetlebite-runemastered-threaded-shoes",
-      "divineValue": 0.403,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 42
     },
     {
       "category": "UniqueAccessories",
@@ -2999,6 +2989,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Legionstride",
+      "baseType": "Runemastered Rough Greaves",
+      "detailsId": "legionstride-runemastered-rough-greaves",
+      "divineValue": 0.4013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 95
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Powertread",
       "baseType": "Runemastered Hunting Shoes",
       "detailsId": "powertread-runemastered-hunting-shoes",
@@ -3006,6 +3006,46 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 40
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Treefingers",
+      "baseType": "Runemastered Riveted Mitts",
+      "detailsId": "treefingers-runemastered-riveted-mitts",
+      "divineValue": 0.4013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 65
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Vestige of Darkness",
+      "baseType": "Runemastered Tenebrous Crown",
+      "detailsId": "vestige-of-darkness-runemastered-tenebrous-crown",
+      "divineValue": 0.4013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 60
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wake of Destruction",
+      "baseType": "Runemastered Secured Leggings",
+      "detailsId": "wake-of-destruction-runemastered-secured-leggings",
+      "divineValue": 0.4013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 48
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Yriel's Fostering",
+      "baseType": "Runemastered Strider Vest",
+      "detailsId": "yriels-fostering-runemastered-strider-vest",
+      "divineValue": 0.4013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8
     },
     {
       "category": "UniqueTablets",
@@ -3109,73 +3149,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Ghostwrithe",
-      "baseType": "Runemastered Tattered Robe",
-      "detailsId": "ghostwrithe-runemastered-tattered-robe",
-      "divineValue": 0.3951,
+      "name": "Glimpse of Chaos",
+      "baseType": "Runemastered Tribal Mask",
+      "detailsId": "glimpse-of-chaos-runemastered-tribal-mask",
+      "divineValue": 0.3933,
       "variant": null,
       "corrupted": false,
-      "listingCount": 17
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Legionstride",
-      "baseType": "Runemastered Rough Greaves",
-      "detailsId": "legionstride-runemastered-rough-greaves",
-      "divineValue": 0.3951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 94
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Sierran Inheritance",
-      "baseType": "Runemastered Marabout Garb",
-      "detailsId": "sierran-inheritance-runemastered-marabout-garb",
-      "divineValue": 0.3951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 15
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Snakebite",
-      "baseType": "Runemastered Spined Bracers",
-      "detailsId": "snakebite-runemastered-spined-bracers",
-      "divineValue": 0.3951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 17
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Treefingers",
-      "baseType": "Runemastered Riveted Mitts",
-      "detailsId": "treefingers-runemastered-riveted-mitts",
-      "divineValue": 0.3951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 81
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Yriel's Fostering",
-      "baseType": "Runemastered Strider Vest",
-      "detailsId": "yriels-fostering-runemastered-strider-vest",
-      "divineValue": 0.3951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 11
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Thunderstep",
-      "baseType": "Runemastered Studded Boots",
-      "detailsId": "thunderstep-runemastered-studded-boots",
-      "divineValue": 0.3912,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 165
+      "listingCount": 19
     },
     {
       "category": "Currency",
@@ -3183,26 +3163,6 @@
       "baseType": "Crystallised Corruption",
       "detailsId": "crystallised-corruption",
       "divineValue": 0.3889
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Obern's Bastion",
-      "baseType": "Runemastered Stacked Sabatons",
-      "detailsId": "oberns-bastion-runemastered-stacked-sabatons",
-      "divineValue": 0.3872,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 30
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Vis Mortis",
-      "baseType": "Runemastered Scholar's Raiment",
-      "detailsId": "vis-mortis-runemastered-scholars-raiment",
-      "divineValue": 0.3872,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
     },
     {
       "category": "UniqueWeapons",
@@ -3239,6 +3199,26 @@
       "listingCount": 35
     },
     {
+      "category": "UniqueArmours",
+      "name": "Ghostwrithe",
+      "baseType": "Runemastered Tattered Robe",
+      "detailsId": "ghostwrithe-runemastered-tattered-robe",
+      "divineValue": 0.3772,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 18
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Doryani's Prototype",
+      "baseType": "Runemastered Scale Mail",
+      "detailsId": "doryanis-prototype-runemastered-scale-mail",
+      "divineValue": 0.3732,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 24
+    },
+    {
       "category": "PrecursorTablets",
       "name": "Abyss Tablet",
       "baseType": "Abyss Tablet",
@@ -3261,16 +3241,6 @@
       "baseType": "Orb of Annulment",
       "detailsId": "orb-of-annulment",
       "divineValue": 0.3635
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Apep's Supremacy",
-      "baseType": "Runemastered Voodoo Focus",
-      "detailsId": "apeps-supremacy-runemastered-voodoo-focus",
-      "divineValue": 0.3635,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 13
     },
     {
       "category": "Abyss",
@@ -3416,13 +3386,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Nightscale",
-      "baseType": "Runemastered Pauascale Gloves",
-      "detailsId": "nightscale-runemastered-pauascale-gloves",
-      "divineValue": 0.3161,
+      "name": "Thunderstep",
+      "baseType": "Runemastered Studded Boots",
+      "detailsId": "thunderstep-runemastered-studded-boots",
+      "divineValue": 0.317,
       "variant": null,
       "corrupted": false,
-      "listingCount": 92
+      "listingCount": 180
     },
     {
       "category": "UniqueWeapons",
@@ -3447,16 +3417,6 @@
       "baseType": "Incurable Hide",
       "detailsId": "incurable-hide",
       "divineValue": 0.3109
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Sands of Silk",
-      "baseType": "Runemastered Shrouded Vest",
-      "detailsId": "sands-of-silk-runemastered-shrouded-vest",
-      "divineValue": 0.3082,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 40
     },
     {
       "category": "Idols",
@@ -3486,6 +3446,46 @@
       "listingCount": 4225
     },
     {
+      "category": "UniqueArmours",
+      "name": "Ashrend",
+      "baseType": "Runemastered Pathfinder Coat",
+      "detailsId": "ashrend-runemastered-pathfinder-coat",
+      "divineValue": 0.2809,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Beetlebite",
+      "baseType": "Runemastered Threaded Shoes",
+      "detailsId": "beetlebite-runemastered-threaded-shoes",
+      "divineValue": 0.2809,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 63
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Candlemaker",
+      "baseType": "Runemastered Sombre Gloves",
+      "detailsId": "candlemaker-runemastered-sombre-gloves",
+      "divineValue": 0.2809,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 97
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Obern's Bastion",
+      "baseType": "Runemastered Stacked Sabatons",
+      "detailsId": "oberns-bastion-runemastered-stacked-sabatons",
+      "divineValue": 0.2809,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 37
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Guiding Palm of the Mind",
       "baseType": "Shrine Sceptre",
@@ -3506,6 +3506,16 @@
       "listingCount": 53
     },
     {
+      "category": "UniqueArmours",
+      "name": "Birth of Fury",
+      "baseType": "Runemastered Stone Greaves",
+      "detailsId": "birth-of-fury-runemastered-stone-greaves",
+      "divineValue": 0.2802,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 91
+    },
+    {
       "category": "UniqueWeapons",
       "name": "The Hammer of Faith",
       "baseType": "Giant Maul",
@@ -3524,46 +3534,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1494
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ashrend",
-      "baseType": "Runemastered Pathfinder Coat",
-      "detailsId": "ashrend-runemastered-pathfinder-coat",
-      "divineValue": 0.2766,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 11
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Birth of Fury",
-      "baseType": "Runemastered Stone Greaves",
-      "detailsId": "birth-of-fury-runemastered-stone-greaves",
-      "divineValue": 0.2766,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 90
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Candlemaker",
-      "baseType": "Runemastered Sombre Gloves",
-      "detailsId": "candlemaker-runemastered-sombre-gloves",
-      "divineValue": 0.2766,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 86
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Corona of the Red Sun",
-      "baseType": "Runemastered Warrior Greathelm",
-      "detailsId": "corona-of-the-red-sun-runemastered-warrior-greathelm",
-      "divineValue": 0.2766,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 32
     },
     {
       "category": "PrecursorTablets",
@@ -3618,16 +3588,6 @@
       "baseType": "Bloodbound Essence",
       "detailsId": "bloodbound-essence",
       "divineValue": 0.2622
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Tetzlapokal's Desire",
-      "baseType": "Runemastered Votive Raiment",
-      "detailsId": "tetzlapokals-desire-runemastered-votive-raiment",
-      "divineValue": 0.2568,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 16
     },
     {
       "category": "SoulCores",
@@ -3706,6 +3666,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Caged Mammoth",
+      "baseType": "Runemastered Titan Mitts",
+      "detailsId": "caged-mammoth-runemastered-titan-mitts",
+      "divineValue": 0.2408,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Prism Guardian",
       "baseType": "Intricate Crest Shield",
       "detailsId": "prism-guardian-intricate-crest-shield",
@@ -3753,16 +3723,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 189
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Serpent's Lesson",
-      "baseType": "Runemastered Tonal Focus",
-      "detailsId": "serpents-lesson-runemastered-tonal-focus",
-      "divineValue": 0.2371,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 11
     },
     {
       "category": "PrecursorTablets",
@@ -3844,6 +3804,16 @@
       "divineValue": 0.2246
     },
     {
+      "category": "UniqueArmours",
+      "name": "Ghostmarch",
+      "baseType": "Runemastered Threaded Shoes",
+      "detailsId": "ghostmarch-runemastered-threaded-shoes",
+      "divineValue": 0.2207,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Brain Rattler",
       "baseType": "Runeforged Studded Greatclub",
@@ -3852,6 +3822,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 12
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Torchoak Step",
+      "baseType": "Runemastered Reefsteel Greaves",
+      "detailsId": "torchoak-step-runemastered-reefsteel-greaves",
+      "divineValue": 0.2167,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 33
     },
     {
       "category": "LineageSupportGems",
@@ -3899,16 +3879,6 @@
       "divineValue": 0.2057
     },
     {
-      "category": "UniqueArmours",
-      "name": "Soul Mantle",
-      "baseType": "Runemastered Sacrificial Mantle",
-      "detailsId": "soul-mantle-runemastered-sacrificial-mantle",
-      "divineValue": 0.2054,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 33
-    },
-    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 16)",
       "baseType": "Uncut Spirit Gem (Level 16)",
@@ -3951,6 +3921,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Atsak's Sight",
+      "baseType": "Runemastered Veiled Mask",
+      "detailsId": "atsaks-sight-runemastered-veiled-mask",
+      "divineValue": 0.2006,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 78
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Blackbraid",
       "baseType": "Runeforged Fur Plate",
       "detailsId": "blackbraid-runeforged-fur-plate",
@@ -3971,6 +3951,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Corona of the Red Sun",
+      "baseType": "Runemastered Warrior Greathelm",
+      "detailsId": "corona-of-the-red-sun-runemastered-warrior-greathelm",
+      "divineValue": 0.2006,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 39
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of Eyes",
+      "baseType": "Vermeil Circlet",
+      "detailsId": "crown-of-eyes-vermeil-circlet",
+      "divineValue": 0.2006,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4007
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Dreadfist",
       "baseType": "Runemastered Bolstered Mitts",
       "detailsId": "dreadfist-runemastered-bolstered-mitts",
@@ -3978,6 +3978,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 31
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Enfolding Dawn",
+      "baseType": "Runemastered Pilgrim Vestments",
+      "detailsId": "enfolding-dawn-runemastered-pilgrim-vestments",
+      "divineValue": 0.2006,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 174
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Facebreaker",
+      "baseType": "Runemastered Stocky Mitts",
+      "detailsId": "facebreaker-runemastered-stocky-mitts",
+      "divineValue": 0.2006,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 21
     },
     {
       "category": "UniqueArmours",
@@ -3998,6 +4018,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3218
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Nightscale",
+      "baseType": "Runemastered Pauascale Gloves",
+      "detailsId": "nightscale-runemastered-pauascale-gloves",
+      "divineValue": 0.2006,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 105
     },
     {
       "category": "UniqueArmours",
@@ -4114,96 +4144,6 @@
       "listingCount": 3192
     },
     {
-      "category": "UniqueArmours",
-      "name": "Atsak's Sight",
-      "baseType": "Runemastered Veiled Mask",
-      "detailsId": "atsaks-sight-runemastered-veiled-mask",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 79
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Caged Mammoth",
-      "baseType": "Runemastered Titan Mitts",
-      "detailsId": "caged-mammoth-runemastered-titan-mitts",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 18
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Crown of Eyes",
-      "baseType": "Vermeil Circlet",
-      "detailsId": "crown-of-eyes-vermeil-circlet",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3177
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Deathrattle",
-      "baseType": "Runemastered Twig Focus",
-      "detailsId": "deathrattle-runemastered-twig-focus",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Empire's Grasp",
-      "baseType": "Runemastered Titan Mitts",
-      "detailsId": "empires-grasp-runemastered-titan-mitts",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 25
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Enfolding Dawn",
-      "baseType": "Runemastered Pilgrim Vestments",
-      "detailsId": "enfolding-dawn-runemastered-pilgrim-vestments",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 166
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Facebreaker",
-      "baseType": "Runemastered Stocky Mitts",
-      "detailsId": "facebreaker-runemastered-stocky-mitts",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 21
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Valako's Vice",
-      "baseType": "Runemastered Plate Gauntlets",
-      "detailsId": "valakos-vice-runemastered-plate-gauntlets",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 43
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wings of Caelyn",
-      "baseType": "Runemastered Rusted Greathelm",
-      "detailsId": "wings-of-caelyn-runemastered-rusted-greathelm",
-      "divineValue": 0.1976,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 12
-    },
-    {
       "category": "UniqueAccessories",
       "name": "Eventide Petals",
       "baseType": "Runemastered Veridical Chain",
@@ -4241,21 +4181,21 @@
       "listingCount": 10
     },
     {
+      "category": "UniqueArmours",
+      "name": "Waveshaper",
+      "baseType": "Runemastered Tideseer Mantle",
+      "detailsId": "waveshaper-runemastered-tideseer-mantle",
+      "divineValue": 0.1966,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 85
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Tecrod's Revenge",
       "baseType": "Tecrod's Revenge",
       "detailsId": "tecrods-revenge",
       "divineValue": 0.1936
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Painter's Servant",
-      "baseType": "Runemastered Torn Gloves",
-      "detailsId": "painters-servant-runemastered-torn-gloves",
-      "divineValue": 0.1936,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 89
     },
     {
       "category": "Essences",
@@ -4283,6 +4223,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 18
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Painter's Servant",
+      "baseType": "Runemastered Torn Gloves",
+      "detailsId": "painters-servant-runemastered-torn-gloves",
+      "divineValue": 0.1882,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 87
     },
     {
       "category": "UncutGems",
@@ -4323,21 +4273,21 @@
       "listingCount": 17
     },
     {
+      "category": "UniqueArmours",
+      "name": "Tetzlapokal's Desire",
+      "baseType": "Runemastered Votive Raiment",
+      "detailsId": "tetzlapokals-desire-runemastered-votive-raiment",
+      "divineValue": 0.1846,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 17
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Reinforcements",
       "baseType": "Omen of Reinforcements",
       "detailsId": "omen-of-reinforcements",
       "divineValue": 0.1823
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Three Dragons",
-      "baseType": "Runemastered Solid Mask",
-      "detailsId": "the-three-dragons-runemastered-solid-mask",
-      "divineValue": 0.1818,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9
     },
     {
       "category": "SoulCores",
@@ -4361,6 +4311,16 @@
       "divineValue": 0.1772
     },
     {
+      "category": "UniqueArmours",
+      "name": "Threaded Light",
+      "baseType": "Runemastered Woven Focus",
+      "detailsId": "threaded-light-runemastered-woven-focus",
+      "divineValue": 0.1766,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 15
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Ventor's Gamble",
       "baseType": "Gold Ring",
@@ -4376,16 +4336,6 @@
       "baseType": "Uncut Spirit Gem (Level 14)",
       "detailsId": "uncut-spirit-gem-level-14",
       "divineValue": 0.1659
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ghostmarch",
-      "baseType": "Runemastered Threaded Shoes",
-      "detailsId": "ghostmarch-runemastered-threaded-shoes",
-      "divineValue": 0.1642,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6
     },
     {
       "category": "UniqueArmours",
@@ -4490,6 +4440,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Doedre's Tenure",
+      "baseType": "Runemastered Stitched Gloves",
+      "detailsId": "doedres-tenure-runemastered-stitched-gloves",
+      "divineValue": 0.1605,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 46
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Gloamgown",
       "baseType": "Runemastered Elementalist Robe",
       "detailsId": "gloamgown-runemastered-elementalist-robe",
@@ -4500,6 +4460,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Greed's Embrace",
+      "baseType": "Runemastered Vaal Cuirass",
+      "detailsId": "greeds-embrace-runemastered-vaal-cuirass",
+      "divineValue": 0.1605,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 21
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Leopold's Applause",
       "baseType": "Embroidered Gloves",
       "detailsId": "leopolds-applause-embroidered-gloves",
@@ -4507,6 +4477,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2279
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Soul Mantle",
+      "baseType": "Runemastered Sacrificial Mantle",
+      "detailsId": "soul-mantle-runemastered-sacrificial-mantle",
+      "divineValue": 0.1605,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 44
     },
     {
       "category": "UniqueArmours",
@@ -4613,46 +4593,6 @@
       "divineValue": 0.1594
     },
     {
-      "category": "UniqueArmours",
-      "name": "Doedre's Tenure",
-      "baseType": "Runemastered Stitched Gloves",
-      "detailsId": "doedres-tenure-runemastered-stitched-gloves",
-      "divineValue": 0.158,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 36
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Greed's Embrace",
-      "baseType": "Runemastered Vaal Cuirass",
-      "detailsId": "greeds-embrace-runemastered-vaal-cuirass",
-      "divineValue": 0.158,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 26
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Rise of the Phoenix",
-      "baseType": "Runemastered Omen Crest Shield",
-      "detailsId": "rise-of-the-phoenix-runemastered-omen-crest-shield",
-      "divineValue": 0.158,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 29
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Waveshaper",
-      "baseType": "Runemastered Tideseer Mantle",
-      "detailsId": "waveshaper-runemastered-tideseer-mantle",
-      "divineValue": 0.158,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 82
-    },
-    {
       "category": "Delirium",
       "name": "Ancient Concentrated Liquid Isolation",
       "baseType": "Ancient Concentrated Liquid Isolation",
@@ -4728,6 +4668,16 @@
       "divineValue": 0.1468
     },
     {
+      "category": "UniqueArmours",
+      "name": "Empire's Grasp",
+      "baseType": "Runemastered Titan Mitts",
+      "detailsId": "empires-grasp-runemastered-titan-mitts",
+      "divineValue": 0.1448,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 27
+    },
+    {
       "category": "Ritual",
       "name": "Omen of Sinistral Crystallisation",
       "baseType": "Omen of Sinistral Crystallisation",
@@ -4753,6 +4703,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 37
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Dustbloom",
+      "baseType": "Runemastered Studded Vest",
+      "detailsId": "dustbloom-runemastered-studded-vest",
+      "divineValue": 0.1413,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 26
     },
     {
       "category": "Runes",
@@ -4842,13 +4802,23 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Ironride",
-      "baseType": "Runemastered Visored Helm",
-      "detailsId": "ironride-runemastered-visored-helm",
-      "divineValue": 0.1304,
+      "name": "Serpent's Lesson",
+      "baseType": "Runemastered Tonal Focus",
+      "detailsId": "serpents-lesson-runemastered-tonal-focus",
+      "divineValue": 0.1324,
       "variant": null,
       "corrupted": false,
-      "listingCount": 14
+      "listingCount": 12
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Valako's Vice",
+      "baseType": "Runemastered Plate Gauntlets",
+      "detailsId": "valakos-vice-runemastered-plate-gauntlets",
+      "divineValue": 0.1318,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 48
     },
     {
       "category": "LineageSupportGems",
@@ -4891,6 +4861,16 @@
       "baseType": "Carved Mischief",
       "detailsId": "carved-mischief",
       "divineValue": 0.1289
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Jarngreipr",
+      "baseType": "Runemastered Ringmail Gauntlets",
+      "detailsId": "jarngreipr-runemastered-ringmail-gauntlets",
+      "divineValue": 0.1284,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 23
     },
     {
       "category": "UniqueArmours",
@@ -5040,6 +5020,76 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Gloomform",
+      "baseType": "Runemastered Waxed Jacket",
+      "detailsId": "gloomform-runemastered-waxed-jacket",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 692
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Gravebind",
+      "baseType": "Runemastered Rope Cuffs",
+      "detailsId": "gravebind-runemastered-rope-cuffs",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Horns of Brynden",
+      "baseType": "Runemastered Rusted Greathelm",
+      "detailsId": "horns-of-brynden-runemastered-rusted-greathelm",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Idle Hands",
+      "baseType": "Runemastered Sectioned Bracers",
+      "detailsId": "idle-hands-runemastered-sectioned-bracers",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 41
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Ironride",
+      "baseType": "Runemastered Visored Helm",
+      "detailsId": "ironride-runemastered-visored-helm",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Lochtonial Caress",
+      "baseType": "Runemastered Tempered Mitts",
+      "detailsId": "lochtonial-caress-runemastered-tempered-mitts",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 97
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Lycosidae",
+      "baseType": "Runemastered Rampart Tower Shield",
+      "detailsId": "lycosidae-runemastered-rampart-tower-shield",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 22
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Radiant Grief",
       "baseType": "Runemastered Lace Hood",
       "detailsId": "radiant-grief-runemastered-lace-hood",
@@ -5047,6 +5097,76 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 397
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Prisoner's Manacles",
+      "baseType": "Runemastered Verisium Cuffs",
+      "detailsId": "the-prisoners-manacles-runemastered-verisium-cuffs",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 26
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Three Dragons",
+      "baseType": "Runemastered Solid Mask",
+      "detailsId": "the-three-dragons-runemastered-solid-mask",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Titanrot Cataphract",
+      "baseType": "Runemastered Maraketh Cuirass",
+      "detailsId": "titanrot-cataphract-runemastered-maraketh-cuirass",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 145
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Vow of Naoma",
+      "baseType": "Runemastered Wayfarer Jacket",
+      "detailsId": "vow-of-naoma-runemastered-wayfarer-jacket",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 22
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wanderlust",
+      "baseType": "Runemastered Wrapped Sandals",
+      "detailsId": "wanderlust-runemastered-wrapped-sandals",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 36
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wings of Caelyn",
+      "baseType": "Runemastered Rusted Greathelm",
+      "detailsId": "wings-of-caelyn-runemastered-rusted-greathelm",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 18
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wondertrap",
+      "baseType": "Runemastered Silk Slippers",
+      "detailsId": "wondertrap-runemastered-silk-slippers",
+      "divineValue": 0.1204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 42
     },
     {
       "category": "UniqueWeapons",
@@ -5086,111 +5206,21 @@
       "divineValue": 0.1199
     },
     {
+      "category": "UniqueArmours",
+      "name": "Constricting Command",
+      "baseType": "Viper Cap",
+      "detailsId": "constricting-command-viper-cap",
+      "divineValue": 0.1198,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3981
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Zarokh's Refrain",
       "baseType": "Zarokh's Refrain",
       "detailsId": "zarokhs-refrain",
       "divineValue": 0.1194
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Horns of Brynden",
-      "baseType": "Runemastered Rusted Greathelm",
-      "detailsId": "horns-of-brynden-runemastered-rusted-greathelm",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 13
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Lochtonial Caress",
-      "baseType": "Runemastered Tempered Mitts",
-      "detailsId": "lochtonial-caress-runemastered-tempered-mitts",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 92
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Lycosidae",
-      "baseType": "Runemastered Rampart Tower Shield",
-      "detailsId": "lycosidae-runemastered-rampart-tower-shield",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 23
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Prisoner's Manacles",
-      "baseType": "Runemastered Verisium Cuffs",
-      "detailsId": "the-prisoners-manacles-runemastered-verisium-cuffs",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 21
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Threaded Light",
-      "baseType": "Runemastered Woven Focus",
-      "detailsId": "threaded-light-runemastered-woven-focus",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 22
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Thrillsteel",
-      "baseType": "Spired Greathelm",
-      "detailsId": "thrillsteel-spired-greathelm",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1277
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Titanrot Cataphract",
-      "baseType": "Runemastered Maraketh Cuirass",
-      "detailsId": "titanrot-cataphract-runemastered-maraketh-cuirass",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 125
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Vow of Naoma",
-      "baseType": "Runemastered Wayfarer Jacket",
-      "detailsId": "vow-of-naoma-runemastered-wayfarer-jacket",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 19
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wanderlust",
-      "baseType": "Runemastered Wrapped Sandals",
-      "detailsId": "wanderlust-runemastered-wrapped-sandals",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 37
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wondertrap",
-      "baseType": "Runemastered Silk Slippers",
-      "detailsId": "wondertrap-runemastered-silk-slippers",
-      "divineValue": 0.1185,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 38
     },
     {
       "category": "Essences",
@@ -5201,13 +5231,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Dustbloom",
-      "baseType": "Runemastered Studded Vest",
-      "detailsId": "dustbloom-runemastered-studded-vest",
-      "divineValue": 0.1172,
+      "name": "Oaksworn",
+      "baseType": "Runemastered Sigil Crest Shield",
+      "detailsId": "oaksworn-runemastered-sigil-crest-shield",
+      "divineValue": 0.1171,
       "variant": null,
       "corrupted": false,
-      "listingCount": 27
+      "listingCount": 18
     },
     {
       "category": "UniqueArmours",
@@ -5248,16 +5278,6 @@
       "divineValue": 0.1125
     },
     {
-      "category": "UniqueArmours",
-      "name": "Gravebind",
-      "baseType": "Runemastered Rope Cuffs",
-      "detailsId": "gravebind-runemastered-rope-cuffs",
-      "divineValue": 0.1106,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9
-    },
-    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Automation",
       "baseType": "Jiquani's Soul Core of Automation",
@@ -5270,6 +5290,16 @@
       "baseType": "Omen of Amelioration",
       "detailsId": "omen-of-amelioration",
       "divineValue": 0.1085
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Deathrattle",
+      "baseType": "Runemastered Twig Focus",
+      "detailsId": "deathrattle-runemastered-twig-focus",
+      "divineValue": 0.1084,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 18
     },
     {
       "category": "Delirium",
@@ -5351,16 +5381,6 @@
       "divineValue": 0.09858
     },
     {
-      "category": "UniqueArmours",
-      "name": "Calgyra's Arc",
-      "baseType": "Runemastered Ornate Buckler",
-      "detailsId": "calgyras-arc-runemastered-ornate-buckler",
-      "divineValue": 0.09677,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10
-    },
-    {
       "category": "Essences",
       "name": "Essence of Insanity",
       "baseType": "Essence of Insanity",
@@ -5427,26 +5447,6 @@
       "divineValue": 0.08689
     },
     {
-      "category": "UniqueArmours",
-      "name": "The Vile Knight",
-      "baseType": "Runemastered Shielded Helm",
-      "detailsId": "the-vile-knight-runemastered-shielded-helm",
-      "divineValue": 0.0864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 11
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Unleashed",
-      "baseType": "Runemastered Revered Vestments",
-      "detailsId": "the-unleashed-runemastered-revered-vestments",
-      "divineValue": 0.08566,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 61
-    },
-    {
       "category": "Runes",
       "name": "Medved's Tending",
       "baseType": "Medved's Tending",
@@ -5469,16 +5469,6 @@
       "baseType": "Perfect Essence of Battle",
       "detailsId": "perfect-essence-of-battle",
       "divineValue": 0.08306
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Jarngreipr",
-      "baseType": "Runemastered Ringmail Gauntlets",
-      "detailsId": "jarngreipr-runemastered-ringmail-gauntlets",
-      "divineValue": 0.08297,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 32
     },
     {
       "category": "UniqueArmours",
@@ -5568,6 +5558,16 @@
       "listingCount": 10000
     },
     {
+      "category": "UniqueArmours",
+      "name": "The Vile Knight",
+      "baseType": "Runemastered Shielded Helm",
+      "detailsId": "the-vile-knight-runemastered-shielded-helm",
+      "divineValue": 0.08043,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 12
+    },
+    {
       "category": "PrecursorTablets",
       "name": "Breach Tablet",
       "baseType": "Breach Tablet",
@@ -5609,6 +5609,36 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Briskwrap",
+      "baseType": "Runemastered Rhoahide Coat",
+      "detailsId": "briskwrap-runemastered-rhoahide-coat",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 39
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Foxshade",
+      "baseType": "Runemastered Quilted Vest",
+      "detailsId": "foxshade-runemastered-quilted-vest",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 37
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Hand of Wisdom and Action",
+      "baseType": "Spiral Wraps",
+      "detailsId": "hand-of-wisdom-and-action-spiral-wraps",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 840
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Horror's Flight",
       "baseType": "Engraved Bracers",
       "detailsId": "horrors-flight-engraved-bracers",
@@ -5616,6 +5646,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2878
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Keeper of the Arc",
+      "baseType": "Runemastered Spiritbone Crown",
+      "detailsId": "keeper-of-the-arc-runemastered-spiritbone-crown",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 115
     },
     {
       "category": "UniqueArmours",
@@ -5649,6 +5689,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Northpaw",
+      "baseType": "Runemastered Suede Bracers",
+      "detailsId": "northpaw-runemastered-suede-bracers",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 61
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Rise of the Phoenix",
+      "baseType": "Runemastered Omen Crest Shield",
+      "detailsId": "rise-of-the-phoenix-runemastered-omen-crest-shield",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 37
+    },
+    {
+      "category": "UniqueArmours",
       "name": "The Black Doubt",
       "baseType": "Runemastered Hexer's Robe",
       "detailsId": "the-black-doubt-runemastered-hexers-robe",
@@ -5666,6 +5726,36 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 16
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Unleashed",
+      "baseType": "Runemastered Revered Vestments",
+      "detailsId": "the-unleashed-runemastered-revered-vestments",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 71
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Thrillsteel",
+      "baseType": "Spired Greathelm",
+      "detailsId": "thrillsteel-spired-greathelm",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1557
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Trampletoe",
+      "baseType": "Trimmed Greaves",
+      "detailsId": "trampletoe-trimmed-greaves",
+      "divineValue": 0.08026,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1954
     },
     {
       "category": "UniqueArmours",
@@ -5788,86 +5878,6 @@
       "listingCount": 56
     },
     {
-      "category": "UniqueArmours",
-      "name": "Foxshade",
-      "baseType": "Runemastered Quilted Vest",
-      "detailsId": "foxshade-runemastered-quilted-vest",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 35
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Gloomform",
-      "baseType": "Runemastered Waxed Jacket",
-      "detailsId": "gloomform-runemastered-waxed-jacket",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 621
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Hand of Wisdom and Action",
-      "baseType": "Spiral Wraps",
-      "detailsId": "hand-of-wisdom-and-action-spiral-wraps",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 710
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Idle Hands",
-      "baseType": "Runemastered Sectioned Bracers",
-      "detailsId": "idle-hands-runemastered-sectioned-bracers",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 41
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Northpaw",
-      "baseType": "Runemastered Suede Bracers",
-      "detailsId": "northpaw-runemastered-suede-bracers",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 58
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Reverie",
-      "baseType": "Shaman Mantle",
-      "detailsId": "reverie-shaman-mantle",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3625
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Trampletoe",
-      "baseType": "Trimmed Greaves",
-      "detailsId": "trampletoe-trimmed-greaves",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1610
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wandering Reliquary",
-      "baseType": "Runemastered Steel Plate",
-      "detailsId": "wandering-reliquary-runemastered-steel-plate",
-      "divineValue": 0.07902,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 13
-    },
-    {
       "category": "Currency",
       "name": "Vaal Armourer's Infuser",
       "baseType": "Vaal Armourer's Infuser",
@@ -5920,21 +5930,21 @@
       "divineValue": 0.07253
     },
     {
+      "category": "UniqueArmours",
+      "name": "Ezomyte Peak",
+      "baseType": "Runemastered Soldier Greathelm",
+      "detailsId": "ezomyte-peak-runemastered-soldier-greathelm",
+      "divineValue": 0.07241,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9
+    },
+    {
       "category": "Idols",
       "name": "Idol of the Sycophant",
       "baseType": "Idol of the Sycophant",
       "detailsId": "idol-of-the-sycophant",
       "divineValue": 0.07172
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Constricting Command",
-      "baseType": "Viper Cap",
-      "detailsId": "constricting-command-viper-cap",
-      "divineValue": 0.07171,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4352
     },
     {
       "category": "Essences",
@@ -6001,16 +6011,6 @@
       "baseType": "Betrayal of Aldur",
       "detailsId": "betrayal-of-aldur",
       "divineValue": 0.0664
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Barrow Dweller",
-      "baseType": "Runemastered Rogue Armour",
-      "detailsId": "the-barrow-dweller-runemastered-rogue-armour",
-      "divineValue": 0.06624,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 27
     },
     {
       "category": "UniqueArmours",
@@ -6097,6 +6097,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 14
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Black Sun Crest",
+      "baseType": "Runemastered Wrapped Greathelm",
+      "detailsId": "black-sun-crest-runemastered-wrapped-greathelm",
+      "divineValue": 0.06204,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 64
     },
     {
       "category": "SoulCores",
@@ -6217,26 +6227,6 @@
       "divineValue": 0.056
     },
     {
-      "category": "UniqueArmours",
-      "name": "Briskwrap",
-      "baseType": "Runemastered Rhoahide Coat",
-      "detailsId": "briskwrap-runemastered-rhoahide-coat",
-      "divineValue": 0.05576,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 36
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Luminous Pace",
-      "baseType": "Runemastered Straw Sandals",
-      "detailsId": "luminous-pace-runemastered-straw-sandals",
-      "divineValue": 0.0553,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 17
-    },
-    {
       "category": "Verisium",
       "name": "Prismatic Alloy",
       "baseType": "Prismatic Alloy",
@@ -6343,13 +6333,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Oaksworn",
-      "baseType": "Runemastered Sigil Crest Shield",
-      "detailsId": "oaksworn-runemastered-sigil-crest-shield",
-      "divineValue": 0.04568,
+      "name": "Luminous Pace",
+      "baseType": "Runemastered Straw Sandals",
+      "detailsId": "luminous-pace-runemastered-straw-sandals",
+      "divineValue": 0.04509,
       "variant": null,
       "corrupted": false,
-      "listingCount": 16
+      "listingCount": 14
     },
     {
       "category": "Delirium",
@@ -6377,16 +6367,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 24
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Devouring Diadem",
-      "baseType": "Runemastered Wicker Tiara",
-      "detailsId": "the-devouring-diadem-runemastered-wicker-tiara",
-      "divineValue": 0.04435,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 18
     },
     {
       "category": "UniqueWeapons",
@@ -6515,6 +6495,16 @@
       "baseType": "Omen of Sinistral Exaltation",
       "detailsId": "omen-of-sinistral-exaltation",
       "divineValue": 0.04112
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Calgyra's Arc",
+      "baseType": "Runemastered Ornate Buckler",
+      "detailsId": "calgyras-arc-runemastered-ornate-buckler",
+      "divineValue": 0.041,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 11
     },
     {
       "category": "UniqueCharms",
@@ -6702,6 +6692,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Candlemaker",
+      "baseType": "Sombre Gloves",
+      "detailsId": "candlemaker-sombre-gloves",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8960
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Cloak of Flame",
+      "baseType": "Silk Robe",
+      "detailsId": "cloak-of-flame-silk-robe",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3175
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Coat of Red",
       "baseType": "Runemastered Chain Mail",
       "detailsId": "coat-of-red-runemastered-chain-mail",
@@ -6719,6 +6729,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1062
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of Thorns",
+      "baseType": "Runemastered Twig Circlet",
+      "detailsId": "crown-of-thorns-runemastered-twig-circlet",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 22
     },
     {
       "category": "UniqueArmours",
@@ -6749,6 +6769,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4220
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Facebreaker",
+      "baseType": "Stocky Mitts",
+      "detailsId": "facebreaker-stocky-mitts",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2432
     },
     {
       "category": "UniqueArmours",
@@ -6792,6 +6822,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Reverie",
+      "baseType": "Shaman Mantle",
+      "detailsId": "reverie-shaman-mantle",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4528
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Skin of the Loyal",
       "baseType": "Garment",
       "detailsId": "skin-of-the-loyal-garment",
@@ -6799,6 +6839,46 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 454
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Barrow Dweller",
+      "baseType": "Runemastered Rogue Armour",
+      "detailsId": "the-barrow-dweller-runemastered-rogue-armour",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 29
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Rat Cage",
+      "baseType": "Runemastered Scout's Vest",
+      "detailsId": "the-rat-cage-runemastered-scouts-vest",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 21
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wandering Reliquary",
+      "baseType": "Runemastered Steel Plate",
+      "detailsId": "wandering-reliquary-runemastered-steel-plate",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wulfsbane",
+      "baseType": "Runemastered Painted Tower Shield",
+      "detailsId": "wulfsbane-runemastered-painted-tower-shield",
+      "divineValue": 0.04013,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 13
     },
     {
       "category": "UniqueArmours",
@@ -6988,126 +7068,6 @@
       "divineValue": 0.03986
     },
     {
-      "category": "UniqueArmours",
-      "name": "Black Sun Crest",
-      "baseType": "Runemastered Wrapped Greathelm",
-      "detailsId": "black-sun-crest-runemastered-wrapped-greathelm",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 61
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Bramblejack",
-      "baseType": "Runemastered Rusted Cuirass",
-      "detailsId": "bramblejack-runemastered-rusted-cuirass",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 36
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Candlemaker",
-      "baseType": "Sombre Gloves",
-      "detailsId": "candlemaker-sombre-gloves",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8548
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Cloak of Flame",
-      "baseType": "Silk Robe",
-      "detailsId": "cloak-of-flame-silk-robe",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2909
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dionadair",
-      "baseType": "Runemastered Splintered Tower Shield",
-      "detailsId": "dionadair-runemastered-splintered-tower-shield",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 16
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Facebreaker",
-      "baseType": "Stocky Mitts",
-      "detailsId": "facebreaker-stocky-mitts",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2108
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Keeper of the Arc",
-      "baseType": "Runemastered Spiritbone Crown",
-      "detailsId": "keeper-of-the-arc-runemastered-spiritbone-crown",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 105
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Nocturne",
-      "baseType": "Runemastered Wooden Buckler",
-      "detailsId": "nocturne-runemastered-wooden-buckler",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 22
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Rondel de Ezo",
-      "baseType": "Runemastered Plated Buckler",
-      "detailsId": "rondel-de-ezo-runemastered-plated-buckler",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Rat Cage",
-      "baseType": "Runemastered Scout's Vest",
-      "detailsId": "the-rat-cage-runemastered-scouts-vest",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 16
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Thunderstep",
-      "baseType": "Studded Boots",
-      "detailsId": "thunderstep-studded-boots",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8312
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wulfsbane",
-      "baseType": "Runemastered Painted Tower Shield",
-      "detailsId": "wulfsbane-runemastered-painted-tower-shield",
-      "divineValue": 0.03951,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 13
-    },
-    {
       "category": "Breach",
       "name": "Esh's Catalyst",
       "baseType": "Esh's Catalyst",
@@ -7120,16 +7080,6 @@
       "baseType": "Refined Carapace Catalyst",
       "detailsId": "refined-carapace-catalyst",
       "divineValue": 0.03885
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Eyes of the Runefather",
-      "baseType": "Runemastered Venerable Defender",
-      "detailsId": "eyes-of-the-runefather-runemastered-venerable-defender",
-      "divineValue": 0.03844,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 256
     },
     {
       "category": "PrecursorTablets",
@@ -7160,13 +7110,13 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Crown of Thorns",
-      "baseType": "Runemastered Twig Circlet",
-      "detailsId": "crown-of-thorns-runemastered-twig-circlet",
-      "divineValue": 0.0363,
+      "name": "Rondel de Ezo",
+      "baseType": "Runemastered Plated Buckler",
+      "detailsId": "rondel-de-ezo-runemastered-plated-buckler",
+      "divineValue": 0.03629,
       "variant": null,
       "corrupted": false,
-      "listingCount": 18
+      "listingCount": 8
     },
     {
       "category": "LineageSupportGems",
@@ -7174,6 +7124,16 @@
       "baseType": "Sevira's Malice",
       "detailsId": "seviras-malice",
       "divineValue": 0.03625
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Kaltenhalt",
+      "baseType": "Runemastered Ridged Buckler",
+      "detailsId": "kaltenhalt-runemastered-ridged-buckler",
+      "divineValue": 0.03608,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 15
     },
     {
       "category": "UncutGems",
@@ -7197,21 +7157,31 @@
       "divineValue": 0.03529
     },
     {
+      "category": "UniqueArmours",
+      "name": "Silverthorne",
+      "baseType": "Runemastered Spiked Buckler",
+      "detailsId": "silverthorne-runemastered-spiked-buckler",
+      "divineValue": 0.035,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 14
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Nocturne",
+      "baseType": "Runemastered Wooden Buckler",
+      "detailsId": "nocturne-runemastered-wooden-buckler",
+      "divineValue": 0.03484,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 19
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 7)",
       "baseType": "Uncut Spirit Gem (Level 7)",
       "detailsId": "uncut-spirit-gem-level-7",
       "divineValue": 0.03457
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Kaltenhalt",
-      "baseType": "Runemastered Ridged Buckler",
-      "detailsId": "kaltenhalt-runemastered-ridged-buckler",
-      "divineValue": 0.03456,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 13
     },
     {
       "category": "UncutGems",
@@ -7359,46 +7329,6 @@
       "divineValue": 0.0289
     },
     {
-      "category": "UniqueArmours",
-      "name": "Atziri's Splendour",
-      "baseType": "Sacrificial Regalia",
-      "detailsId": "atziris-splendour-sacrificial-regalia",
-      "divineValue": 0.0288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6717
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ghostwrithe",
-      "baseType": "Tattered Robe",
-      "detailsId": "ghostwrithe-tattered-robe",
-      "divineValue": 0.0288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1647
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Innsmouth",
-      "baseType": "Runemastered Shabby Hood",
-      "detailsId": "innsmouth-runemastered-shabby-hood",
-      "divineValue": 0.0288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 16
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Silverthorne",
-      "baseType": "Runemastered Spiked Buckler",
-      "detailsId": "silverthorne-runemastered-spiked-buckler",
-      "divineValue": 0.0288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 17
-    },
-    {
       "category": "Essences",
       "name": "Lesser Essence of Haste",
       "baseType": "Lesser Essence of Haste",
@@ -7519,6 +7449,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Atziri's Splendour",
+      "baseType": "Sacrificial Regalia",
+      "detailsId": "atziris-splendour-sacrificial-regalia",
+      "divineValue": 0.02733,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7047
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Bramblejack",
+      "baseType": "Runemastered Rusted Cuirass",
+      "detailsId": "bramblejack-runemastered-rusted-cuirass",
+      "divineValue": 0.02733,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 41
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Decree of Flight",
       "baseType": "Ancient Leggings",
       "detailsId": "decree-of-flight-ancient-leggings",
@@ -7536,6 +7486,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5640
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Devouring Diadem",
+      "baseType": "Runemastered Wicker Tiara",
+      "detailsId": "the-devouring-diadem-runemastered-wicker-tiara",
+      "divineValue": 0.02733,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 24
     },
     {
       "category": "UniqueArmours",
@@ -7573,6 +7533,16 @@
       "baseType": "Idol of the Martyr",
       "detailsId": "idol-of-the-martyr",
       "divineValue": 0.02678
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Doryani's Prototype",
+      "baseType": "Scale Mail",
+      "detailsId": "doryanis-prototype-scale-mail",
+      "divineValue": 0.02678,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1146
     },
     {
       "category": "Ritual",
@@ -7723,16 +7693,6 @@
       "divineValue": 0.02363
     },
     {
-      "category": "UniqueArmours",
-      "name": "The Lethal Draw",
-      "baseType": "Sacral Quiver",
-      "detailsId": "the-lethal-draw-sacral-quiver",
-      "divineValue": 0.02304,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2096
-    },
-    {
       "category": "Runes",
       "name": "Lesser Iron Rune",
       "baseType": "Lesser Iron Rune",
@@ -7774,21 +7734,21 @@
       "listingCount": 2811
     },
     {
+      "category": "UniqueArmours",
+      "name": "Dionadair",
+      "baseType": "Runemastered Splintered Tower Shield",
+      "detailsId": "dionadair-runemastered-splintered-tower-shield",
+      "divineValue": 0.02186,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 16
+    },
+    {
       "category": "Essences",
       "name": "Lesser Essence of Opulence",
       "baseType": "Lesser Essence of Opulence",
       "detailsId": "lesser-essence-of-opulence",
       "divineValue": 0.02171
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ezomyte Peak",
-      "baseType": "Runemastered Soldier Greathelm",
-      "detailsId": "ezomyte-peak-runemastered-soldier-greathelm",
-      "divineValue": 0.0216,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 16
     },
     {
       "category": "UniqueArmours",
@@ -7931,6 +7891,16 @@
       "baseType": "Topotante's Soul Core of Dampening",
       "detailsId": "topotantes-soul-core-of-dampening",
       "divineValue": 0.01924
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Innsmouth",
+      "baseType": "Runemastered Shabby Hood",
+      "detailsId": "innsmouth-runemastered-shabby-hood",
+      "divineValue": 0.01913,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 19
     },
     {
       "category": "UniqueArmours",
@@ -8393,6 +8363,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Eyes of the Runefather",
+      "baseType": "Runemastered Venerable Defender",
+      "detailsId": "eyes-of-the-runefather-runemastered-venerable-defender",
+      "divineValue": 0.01366,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 279
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Ghostwrithe",
+      "baseType": "Tattered Robe",
+      "detailsId": "ghostwrithe-tattered-robe",
+      "divineValue": 0.01366,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1705
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Myris Uxor",
       "baseType": "Covert Hood",
       "detailsId": "myris-uxor-covert-hood",
@@ -8556,16 +8546,6 @@
       "divineValue": 0.01155
     },
     {
-      "category": "UniqueArmours",
-      "name": "Fidelio",
-      "baseType": "Shaded Mask",
-      "detailsId": "fidelio-shaded-mask",
-      "divineValue": 0.01152,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1375
-    },
-    {
       "category": "UniqueCharms",
       "name": "Sanguis Heroum",
       "baseType": "Staunching Charm",
@@ -8664,6 +8644,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Snakebite",
+      "baseType": "Spined Bracers",
+      "detailsId": "snakebite-spined-bracers",
+      "divineValue": 0.01093,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4066
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Solus Ipse",
       "baseType": "Grand Visage",
       "detailsId": "solus-ipse-grand-visage",
@@ -8681,6 +8671,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6374
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Lethal Draw",
+      "baseType": "Sacral Quiver",
+      "detailsId": "the-lethal-draw-sacral-quiver",
+      "divineValue": 0.01093,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2348
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Thunderstep",
+      "baseType": "Studded Boots",
+      "detailsId": "thunderstep-studded-boots",
+      "divineValue": 0.01093,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9071
     },
     {
       "category": "UniqueTablets",
@@ -8887,76 +8897,6 @@
       "baseType": "Snake Idol",
       "detailsId": "snake-idol",
       "divineValue": 0.008771
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Keeper of the Arc",
-      "baseType": "Spiritbone Crown",
-      "detailsId": "keeper-of-the-arc-spiritbone-crown",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2015
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Queen of the Forest",
-      "baseType": "Smuggler Coat",
-      "detailsId": "queen-of-the-forest-smuggler-coat",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1851
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Snakebite",
-      "baseType": "Spined Bracers",
-      "detailsId": "snakebite-spined-bracers",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4092
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Surrender",
-      "baseType": "Vaal Tower Shield",
-      "detailsId": "the-surrender-vaal-tower-shield",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1978
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Thaumic Draw",
-      "baseType": "Volant Quiver",
-      "detailsId": "the-thaumic-draw-volant-quiver",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5700
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Thunderfist",
-      "baseType": "Utility Wraps",
-      "detailsId": "thunderfist-utility-wraps",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3509
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wake of Destruction",
-      "baseType": "Secured Leggings",
-      "detailsId": "wake-of-destruction-secured-leggings",
-      "divineValue": 0.00864,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7664
     },
     {
       "category": "Essences",
@@ -9208,6 +9148,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Fidelio",
+      "baseType": "Shaded Mask",
+      "detailsId": "fidelio-shaded-mask",
+      "divineValue": 0.0082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1295
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Indigon",
       "baseType": "Magus Tiara",
       "detailsId": "indigon-magus-tiara",
@@ -9215,6 +9165,56 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 885
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Keeper of the Arc",
+      "baseType": "Spiritbone Crown",
+      "detailsId": "keeper-of-the-arc-spiritbone-crown",
+      "divineValue": 0.0082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2115
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Queen of the Forest",
+      "baseType": "Smuggler Coat",
+      "detailsId": "queen-of-the-forest-smuggler-coat",
+      "divineValue": 0.0082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1805
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Surrender",
+      "baseType": "Vaal Tower Shield",
+      "detailsId": "the-surrender-vaal-tower-shield",
+      "divineValue": 0.0082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2428
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Thunderfist",
+      "baseType": "Utility Wraps",
+      "detailsId": "thunderfist-utility-wraps",
+      "divineValue": 0.0082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3683
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wake of Destruction",
+      "baseType": "Secured Leggings",
+      "detailsId": "wake-of-destruction-secured-leggings",
+      "divineValue": 0.0082,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7779
     },
     {
       "category": "UniqueWeapons",
@@ -9495,56 +9495,6 @@
       "listingCount": 7003
     },
     {
-      "category": "UniqueArmours",
-      "name": "Doryani's Prototype",
-      "baseType": "Scale Mail",
-      "detailsId": "doryanis-prototype-scale-mail",
-      "divineValue": 0.00576,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1201
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Heatshiver",
-      "baseType": "Velvet Cap",
-      "detailsId": "heatshiver-velvet-cap",
-      "divineValue": 0.00576,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1835
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Sands of Silk",
-      "baseType": "Shrouded Vest",
-      "detailsId": "sands-of-silk-shrouded-vest",
-      "divineValue": 0.00576,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2589
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Vestige of Darkness",
-      "baseType": "Tenebrous Crown",
-      "detailsId": "vestige-of-darkness-tenebrous-crown",
-      "divineValue": 0.00576,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6294
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wanderlust",
-      "baseType": "Wrapped Sandals",
-      "detailsId": "wanderlust-wrapped-sandals",
-      "divineValue": 0.00576,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 3874
-    },
-    {
       "category": "Runes",
       "name": "Lady Hestra's Rune of Winter",
       "baseType": "Lady Hestra's Rune of Winter",
@@ -9688,6 +9638,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Heatshiver",
+      "baseType": "Velvet Cap",
+      "detailsId": "heatshiver-velvet-cap",
+      "divineValue": 0.00547,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1740
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Jarngreipr",
       "baseType": "Ringmail Gauntlets",
       "detailsId": "jarngreipr-ringmail-gauntlets",
@@ -9695,6 +9655,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4423
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Northpaw",
+      "baseType": "Suede Bracers",
+      "detailsId": "northpaw-suede-bracers",
+      "divineValue": 0.00547,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2953
     },
     {
       "category": "UniqueArmours",
@@ -9775,6 +9745,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6854
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Thaumic Draw",
+      "baseType": "Volant Quiver",
+      "detailsId": "the-thaumic-draw-volant-quiver",
+      "divineValue": 0.00547,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5762
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wanderlust",
+      "baseType": "Wrapped Sandals",
+      "detailsId": "wanderlust-wrapped-sandals",
+      "divineValue": 0.00547,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 3990
     },
     {
       "category": "UniqueTablets",
@@ -10164,186 +10154,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9156
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Apep's Supremacy",
-      "baseType": "Voodoo Focus",
-      "detailsId": "apeps-supremacy-voodoo-focus",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1159
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Beetlebite",
-      "baseType": "Threaded Shoes",
-      "detailsId": "beetlebite-threaded-shoes",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8218
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Beyond Reach",
-      "baseType": "Visceral Quiver",
-      "detailsId": "beyond-reach-visceral-quiver",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1518
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dreamer's Benediction",
-      "baseType": "Spiral Wraps",
-      "detailsId": "dreamers-benediction-spiral-wraps",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7358
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Eyes of the Runefather",
-      "baseType": "Venerable Defender",
-      "detailsId": "eyes-of-the-runefather-venerable-defender",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1724
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ghostmarch",
-      "baseType": "Threaded Shoes",
-      "detailsId": "ghostmarch-threaded-shoes",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1336
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Glimpse of Chaos",
-      "baseType": "Tribal Mask",
-      "detailsId": "glimpse-of-chaos-tribal-mask",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2351
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Greed's Embrace",
-      "baseType": "Vaal Cuirass",
-      "detailsId": "greeds-embrace-vaal-cuirass",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1758
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Horns of Brynden",
-      "baseType": "Rusted Greathelm",
-      "detailsId": "horns-of-brynden-rusted-greathelm",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2397
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ironride",
-      "baseType": "Visored Helm",
-      "detailsId": "ironride-visored-helm",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 793
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Murkshaft",
-      "baseType": "Toxic Quiver",
-      "detailsId": "murkshaft-toxic-quiver",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4187
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Northpaw",
-      "baseType": "Suede Bracers",
-      "detailsId": "northpaw-suede-bracers",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2928
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Quatl's Molt",
-      "baseType": "Serpentscale Coat",
-      "detailsId": "quatls-molt-serpentscale-coat",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2413
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Tetzlapokal's Desire",
-      "baseType": "Votive Raiment",
-      "detailsId": "tetzlapokals-desire-votive-raiment",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1335
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Vis Mortis",
-      "baseType": "Scholar's Raiment",
-      "detailsId": "vis-mortis-scholars-raiment",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1179
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wings of Caelyn",
-      "baseType": "Rusted Greathelm",
-      "detailsId": "wings-of-caelyn-rusted-greathelm",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 1792
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Yriel's Fostering",
-      "baseType": "Strider Vest",
-      "detailsId": "yriels-fostering-strider-vest",
-      "divineValue": 0.00288,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 2419
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Birth of Fury",
-      "baseType": "Stone Greaves",
-      "detailsId": "birth-of-fury-stone-greaves",
-      "divineValue": 0.00285,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9904
     },
     {
       "category": "UniqueAccessories",
@@ -11091,6 +10901,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Atsak's Sight",
+      "baseType": "Veiled Mask",
+      "detailsId": "atsaks-sight-veiled-mask",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8092
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Atziri's Disdain",
       "baseType": "Gold Circlet",
       "detailsId": "atziris-disdain-gold-circlet",
@@ -11098,6 +10918,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9947
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Birth of Fury",
+      "baseType": "Stone Greaves",
+      "detailsId": "birth-of-fury-stone-greaves",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9736
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Black Sun Crest",
+      "baseType": "Wrapped Greathelm",
+      "detailsId": "black-sun-crest-wrapped-greathelm",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
     },
     {
       "category": "UniqueArmours",
@@ -11121,6 +10961,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Caged Mammoth",
+      "baseType": "Titan Mitts",
+      "detailsId": "caged-mammoth-titan-mitts",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7016
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Calgyra's Arc",
       "baseType": "Ornate Buckler",
       "detailsId": "calgyras-arc-ornate-buckler",
@@ -11138,6 +10988,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6233
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Corona of the Red Sun",
+      "baseType": "Warrior Greathelm",
+      "detailsId": "corona-of-the-red-sun-warrior-greathelm",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9975
     },
     {
       "category": "UniqueArmours",
@@ -11161,6 +11021,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Deathrattle",
+      "baseType": "Twig Focus",
+      "detailsId": "deathrattle-twig-focus",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4993
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Doedre's Tenure",
+      "baseType": "Stitched Gloves",
+      "detailsId": "doedres-tenure-stitched-gloves",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Edyrn's Tusks",
       "baseType": "Iron Cuirass",
       "detailsId": "edyrns-tusks-iron-cuirass",
@@ -11168,6 +11048,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 9581
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Empire's Grasp",
+      "baseType": "Titan Mitts",
+      "detailsId": "empires-grasp-titan-mitts",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5183
     },
     {
       "category": "UniqueArmours",
@@ -11191,6 +11081,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Gloomform",
+      "baseType": "Waxed Jacket",
+      "detailsId": "gloomform-waxed-jacket",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Grip of Winter",
       "baseType": "Firm Bracers",
       "detailsId": "grip-of-winter-firm-bracers",
@@ -11198,6 +11098,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Idle Hands",
+      "baseType": "Sectioned Bracers",
+      "detailsId": "idle-hands-sectioned-bracers",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7087
     },
     {
       "category": "UniqueArmours",
@@ -11221,6 +11131,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Lochtonial Caress",
+      "baseType": "Tempered Mitts",
+      "detailsId": "lochtonial-caress-tempered-mitts",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9080
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Luminous Pace",
+      "baseType": "Straw Sandals",
+      "detailsId": "luminous-pace-straw-sandals",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8779
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Lycosidae",
       "baseType": "Rampart Tower Shield",
       "detailsId": "lycosidae-rampart-tower-shield",
@@ -11238,6 +11168,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Painter's Servant",
+      "baseType": "Torn Gloves",
+      "detailsId": "painters-servant-torn-gloves",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7063
     },
     {
       "category": "UniqueArmours",
@@ -11271,6 +11211,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Serpent's Lesson",
+      "baseType": "Tonal Focus",
+      "detailsId": "serpents-lesson-tonal-focus",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 631
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Soul Mantle",
+      "baseType": "Sacrificial Mantle",
+      "detailsId": "soul-mantle-sacrificial-mantle",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5202
+    },
+    {
+      "category": "UniqueArmours",
       "name": "The Infinite Pursuit",
       "baseType": "Bronze Greaves",
       "detailsId": "the-infinite-pursuit-bronze-greaves",
@@ -11288,6 +11248,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6051
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Three Dragons",
+      "baseType": "Solid Mask",
+      "detailsId": "the-three-dragons-solid-mask",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5941
     },
     {
       "category": "UniqueArmours",
@@ -11311,6 +11281,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Vow of Naoma",
+      "baseType": "Wayfarer Jacket",
+      "detailsId": "vow-of-naoma-wayfarer-jacket",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5802
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Waveshaper",
+      "baseType": "Tideseer Mantle",
+      "detailsId": "waveshaper-tideseer-mantle",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 10000
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Widow's Reign",
       "baseType": "Knight Armour",
       "detailsId": "widows-reign-knight-armour",
@@ -11328,6 +11318,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4216
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wondertrap",
+      "baseType": "Silk Slippers",
+      "detailsId": "wondertrap-silk-slippers",
+      "divineValue": 0.00276,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6175
     },
     {
       "category": "UniqueAccessories",
@@ -11461,6 +11461,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Apep's Supremacy",
+      "baseType": "Voodoo Focus",
+      "detailsId": "apeps-supremacy-voodoo-focus",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1177
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Apron of Emiran",
       "baseType": "Hermit Garb",
       "detailsId": "apron-of-emiran-hermit-garb",
@@ -11488,6 +11498,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1246
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Beetlebite",
+      "baseType": "Threaded Shoes",
+      "detailsId": "beetlebite-threaded-shoes",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8554
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Beyond Reach",
+      "baseType": "Visceral Quiver",
+      "detailsId": "beyond-reach-visceral-quiver",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1506
     },
     {
       "category": "UniqueArmours",
@@ -11551,6 +11581,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Dreamer's Benediction",
+      "baseType": "Spiral Wraps",
+      "detailsId": "dreamers-benediction-spiral-wraps",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7863
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Drillneck",
       "baseType": "Penetrating Quiver",
       "detailsId": "drillneck-penetrating-quiver",
@@ -11591,6 +11631,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Eyes of the Runefather",
+      "baseType": "Venerable Defender",
+      "detailsId": "eyes-of-the-runefather-venerable-defender",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1739
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Foxshade",
       "baseType": "Quilted Vest",
       "detailsId": "foxshade-quilted-vest",
@@ -11601,6 +11651,46 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Ghostmarch",
+      "baseType": "Threaded Shoes",
+      "detailsId": "ghostmarch-threaded-shoes",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1420
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Glimpse of Chaos",
+      "baseType": "Tribal Mask",
+      "detailsId": "glimpse-of-chaos-tribal-mask",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2317
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Greed's Embrace",
+      "baseType": "Vaal Cuirass",
+      "detailsId": "greeds-embrace-vaal-cuirass",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1858
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Horns of Brynden",
+      "baseType": "Rusted Greathelm",
+      "detailsId": "horns-of-brynden-rusted-greathelm",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2653
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Icetomb",
       "baseType": "Mail Vestments",
       "detailsId": "icetomb-mail-vestments",
@@ -11608,6 +11698,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1064
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Ironride",
+      "baseType": "Visored Helm",
+      "detailsId": "ironride-visored-helm",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 839
     },
     {
       "category": "UniqueArmours",
@@ -11671,6 +11771,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Murkshaft",
+      "baseType": "Toxic Quiver",
+      "detailsId": "murkshaft-toxic-quiver",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4311
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Nightscale",
       "baseType": "Pauascale Gloves",
       "detailsId": "nightscale-pauascale-gloves",
@@ -11688,6 +11798,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2362
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Quatl's Molt",
+      "baseType": "Serpentscale Coat",
+      "detailsId": "quatls-molt-serpentscale-coat",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2538
     },
     {
       "category": "UniqueArmours",
@@ -11711,6 +11831,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Sands of Silk",
+      "baseType": "Shrouded Vest",
+      "detailsId": "sands-of-silk-shrouded-vest",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2535
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Sierran Inheritance",
       "baseType": "Marabout Garb",
       "detailsId": "sierran-inheritance-marabout-garb",
@@ -11728,6 +11858,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 3396
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Tetzlapokal's Desire",
+      "baseType": "Votive Raiment",
+      "detailsId": "tetzlapokals-desire-votive-raiment",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1389
     },
     {
       "category": "UniqueArmours",
@@ -11781,6 +11921,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Threaded Light",
+      "baseType": "Woven Focus",
+      "detailsId": "threaded-light-woven-focus",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5047
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Veil of the Night",
       "baseType": "Martyr Crown",
       "detailsId": "veil-of-the-night-martyr-crown",
@@ -11791,6 +11941,26 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Vestige of Darkness",
+      "baseType": "Tenebrous Crown",
+      "detailsId": "vestige-of-darkness-tenebrous-crown",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6304
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Vis Mortis",
+      "baseType": "Scholar's Raiment",
+      "detailsId": "vis-mortis-scholars-raiment",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1230
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Voll's Protector",
       "baseType": "Plated Vestments",
       "detailsId": "volls-protector-plated-vestments",
@@ -11798,6 +11968,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1499
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Wings of Caelyn",
+      "baseType": "Rusted Greathelm",
+      "detailsId": "wings-of-caelyn-rusted-greathelm",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 1946
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Yriel's Fostering",
+      "baseType": "Strider Vest",
+      "detailsId": "yriels-fostering-strider-vest",
+      "divineValue": 0.00273,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 2512
     },
     {
       "category": "UniqueSanctumRelics",
@@ -11936,216 +12126,6 @@
     },
     {
       "category": "UniqueArmours",
-      "name": "Atsak's Sight",
-      "baseType": "Veiled Mask",
-      "detailsId": "atsaks-sight-veiled-mask",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8044
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Black Sun Crest",
-      "baseType": "Wrapped Greathelm",
-      "detailsId": "black-sun-crest-wrapped-greathelm",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Caged Mammoth",
-      "baseType": "Titan Mitts",
-      "detailsId": "caged-mammoth-titan-mitts",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6953
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Corona of the Red Sun",
-      "baseType": "Warrior Greathelm",
-      "detailsId": "corona-of-the-red-sun-warrior-greathelm",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9959
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Deathrattle",
-      "baseType": "Twig Focus",
-      "detailsId": "deathrattle-twig-focus",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4544
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Doedre's Tenure",
-      "baseType": "Stitched Gloves",
-      "detailsId": "doedres-tenure-stitched-gloves",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Empire's Grasp",
-      "baseType": "Titan Mitts",
-      "detailsId": "empires-grasp-titan-mitts",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5022
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Gloomform",
-      "baseType": "Waxed Jacket",
-      "detailsId": "gloomform-waxed-jacket",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Idle Hands",
-      "baseType": "Sectioned Bracers",
-      "detailsId": "idle-hands-sectioned-bracers",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6800
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Lochtonial Caress",
-      "baseType": "Tempered Mitts",
-      "detailsId": "lochtonial-caress-tempered-mitts",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9099
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Luminous Pace",
-      "baseType": "Straw Sandals",
-      "detailsId": "luminous-pace-straw-sandals",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 8607
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Obern's Bastion",
-      "baseType": "Stacked Sabatons",
-      "detailsId": "oberns-bastion-stacked-sabatons",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7922
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Painter's Servant",
-      "baseType": "Torn Gloves",
-      "detailsId": "painters-servant-torn-gloves",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7091
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Serpent's Lesson",
-      "baseType": "Tonal Focus",
-      "detailsId": "serpents-lesson-tonal-focus",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 592
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Soul Mantle",
-      "baseType": "Sacrificial Mantle",
-      "detailsId": "soul-mantle-sacrificial-mantle",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5108
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Rat Cage",
-      "baseType": "Scout's Vest",
-      "detailsId": "the-rat-cage-scouts-vest",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4982
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Three Dragons",
-      "baseType": "Solid Mask",
-      "detailsId": "the-three-dragons-solid-mask",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5609
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Threaded Light",
-      "baseType": "Woven Focus",
-      "detailsId": "threaded-light-woven-focus",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5015
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Vow of Naoma",
-      "baseType": "Wayfarer Jacket",
-      "detailsId": "vow-of-naoma-wayfarer-jacket",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5531
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Waveshaper",
-      "baseType": "Tideseer Mantle",
-      "detailsId": "waveshaper-tideseer-mantle",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 10000
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wondertrap",
-      "baseType": "Silk Slippers",
-      "detailsId": "wondertrap-silk-slippers",
-      "divineValue": 0.00258,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5791
-    },
-    {
-      "category": "UniqueArmours",
       "name": "Necromantle",
       "baseType": "Bone Raiment",
       "detailsId": "necromantle-bone-raiment",
@@ -12251,16 +12231,6 @@
       "baseType": "Vruun's Aftermath",
       "detailsId": "vruuns-aftermath",
       "divineValue": 0.002403
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Vile Knight",
-      "baseType": "Shielded Helm",
-      "detailsId": "the-vile-knight-shielded-helm",
-      "divineValue": 0.0024,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5174
     },
     {
       "category": "Essences",
@@ -12522,6 +12492,16 @@
       "divineValue": 0.001499
     },
     {
+      "category": "UniqueArmours",
+      "name": "The Vile Knight",
+      "baseType": "Shielded Helm",
+      "detailsId": "the-vile-knight-shielded-helm",
+      "divineValue": 0.00148,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5436
+    },
+    {
       "category": "Ritual",
       "name": "Omen of the Liege",
       "baseType": "Omen of the Liege",
@@ -12674,116 +12654,6 @@
       "baseType": "Lesser Essence of the Mind",
       "detailsId": "lesser-essence-of-the-mind",
       "divineValue": 0.0008835
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Bramblejack",
-      "baseType": "Rusted Cuirass",
-      "detailsId": "bramblejack-rusted-cuirass",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7244
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Crown of Thorns",
-      "baseType": "Twig Circlet",
-      "detailsId": "crown-of-thorns-twig-circlet",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9949
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dionadair",
-      "baseType": "Splintered Tower Shield",
-      "detailsId": "dionadair-splintered-tower-shield",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6222
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Dustbloom",
-      "baseType": "Studded Vest",
-      "detailsId": "dustbloom-studded-vest",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7966
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Ezomyte Peak",
-      "baseType": "Soldier Greathelm",
-      "detailsId": "ezomyte-peak-soldier-greathelm",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 9133
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Innsmouth",
-      "baseType": "Shabby Hood",
-      "detailsId": "innsmouth-shabby-hood",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7916
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Nocturne",
-      "baseType": "Wooden Buckler",
-      "detailsId": "nocturne-wooden-buckler",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 4224
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Oaksworn",
-      "baseType": "Sigil Crest Shield",
-      "detailsId": "oaksworn-sigil-crest-shield",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 7810
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Silverthorne",
-      "baseType": "Spiked Buckler",
-      "detailsId": "silverthorne-spiked-buckler",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 6171
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "The Devouring Diadem",
-      "baseType": "Wicker Tiara",
-      "detailsId": "the-devouring-diadem-wicker-tiara",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5931
-    },
-    {
-      "category": "UniqueArmours",
-      "name": "Wandering Reliquary",
-      "baseType": "Steel Plate",
-      "detailsId": "wandering-reliquary-steel-plate",
-      "divineValue": 0.00076,
-      "variant": null,
-      "corrupted": false,
-      "listingCount": 5707
     },
     {
       "category": "UniqueWeapons",
@@ -13017,6 +12887,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Bramblejack",
+      "baseType": "Rusted Cuirass",
+      "detailsId": "bramblejack-rusted-cuirass",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7324
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Briskwrap",
       "baseType": "Rhoahide Coat",
       "detailsId": "briskwrap-rhoahide-coat",
@@ -13044,6 +12924,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4338
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Crown of Thorns",
+      "baseType": "Twig Circlet",
+      "detailsId": "crown-of-thorns-twig-circlet",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9965
     },
     {
       "category": "UniqueArmours",
@@ -13077,6 +12967,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Dionadair",
+      "baseType": "Splintered Tower Shield",
+      "detailsId": "dionadair-splintered-tower-shield",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6306
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Doomgate",
       "baseType": "Braced Tower Shield",
       "detailsId": "doomgate-braced-tower-shield",
@@ -13097,6 +12997,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Ezomyte Peak",
+      "baseType": "Soldier Greathelm",
+      "detailsId": "ezomyte-peak-soldier-greathelm",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 9365
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Gamblesprint",
       "baseType": "Embossed Boots",
       "detailsId": "gamblesprint-embossed-boots",
@@ -13114,6 +13024,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5912
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Innsmouth",
+      "baseType": "Shabby Hood",
+      "detailsId": "innsmouth-shabby-hood",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8029
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Obern's Bastion",
+      "baseType": "Stacked Sabatons",
+      "detailsId": "oberns-bastion-stacked-sabatons",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8486
     },
     {
       "category": "UniqueArmours",
@@ -13147,6 +13077,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "The Devouring Diadem",
+      "baseType": "Wicker Tiara",
+      "detailsId": "the-devouring-diadem-wicker-tiara",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6011
+    },
+    {
+      "category": "UniqueArmours",
       "name": "The Hollow Mask",
       "baseType": "Hewn Mask",
       "detailsId": "the-hollow-mask-hewn-mask",
@@ -13164,6 +13104,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 5247
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "The Rat Cage",
+      "baseType": "Scout's Vest",
+      "detailsId": "the-rat-cage-scouts-vest",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5075
     },
     {
       "category": "UniqueArmours",
@@ -13197,6 +13147,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Wandering Reliquary",
+      "baseType": "Steel Plate",
+      "detailsId": "wandering-reliquary-steel-plate",
+      "divineValue": 0.00074,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 5827
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Blackgleam",
       "baseType": "Fire Quiver",
       "detailsId": "blackgleam-fire-quiver",
@@ -13217,6 +13177,16 @@
     },
     {
       "category": "UniqueArmours",
+      "name": "Dustbloom",
+      "baseType": "Studded Vest",
+      "detailsId": "dustbloom-studded-vest",
+      "divineValue": 0.00071,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 8303
+    },
+    {
+      "category": "UniqueArmours",
       "name": "Feathered Fortress",
       "baseType": "Crescent Targe",
       "detailsId": "feathered-fortress-crescent-targe",
@@ -13234,6 +13204,26 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 6842
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Nocturne",
+      "baseType": "Wooden Buckler",
+      "detailsId": "nocturne-wooden-buckler",
+      "divineValue": 0.00071,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 4303
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Oaksworn",
+      "baseType": "Sigil Crest Shield",
+      "detailsId": "oaksworn-sigil-crest-shield",
+      "divineValue": 0.00071,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 7951
     },
     {
       "category": "UniqueArmours",
@@ -13264,6 +13254,16 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4236
+    },
+    {
+      "category": "UniqueArmours",
+      "name": "Silverthorne",
+      "baseType": "Spiked Buckler",
+      "detailsId": "silverthorne-spiked-buckler",
+      "divineValue": 0.00071,
+      "variant": null,
+      "corrupted": false,
+      "listingCount": 6234
     },
     {
       "category": "UniqueArmours",
@@ -13423,7 +13423,7 @@
   ],
   "etags": {
     "UniqueWeapons": "W/764e6ab504e03b9ede029ed9e21939e0",
-    "UniqueArmours": "W/00d38c056c0ba93edfa1c80b0aa806ce",
+    "UniqueArmours": "W/85ee91c99192b3b04fd1f74776bced95",
     "UniqueAccessories": "W/8bf2c92a804d8a37234aa2ddb90c7580",
     "UniqueFlasks": "W/f4dc526d9aac2a6422c987c3d7038b5f",
     "UniqueCharms": "W/8a4b5901a361ca1681a16e3a8eab80b6",
