@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-27T15:22:43.540305+00:00",
+  "updatedAtUtc": "2026-12-27T16:23:14.907167+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -73885,8 +73885,8 @@
           }
         ],
         "rates": {
-          "exalted": 365.8,
-          "chaos": 24.92
+          "exalted": 355.4,
+          "chaos": 23.34
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -73902,19 +73902,19 @@
           "flavourText": "In the coldest depths of the Winter of the World, overrun by darkness and fighting to the last, life itself clung to existence by the barest remaining thread.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 2443,
-          "listingCount": 24,
+          "primaryValue": 3500,
+          "listingCount": 17,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 89.09,
+            "totalChange": 83.15,
             "data": [
               0,
-              47.91,
-              79.95,
-              209.1,
-              96.97,
-              93.45,
-              89.09
+              21.66,
+              109.0,
+              33.17,
+              30.79,
+              27.84,
+              83.15
             ]
           },
           "explicitModifiers": [
@@ -73965,19 +73965,19 @@
           "flavourText": "By fire and ice, perhaps the end of the world.\r\nThey did not fall on their knees and lament.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 3.0,
-          "listingCount": 863,
+          "primaryValue": 3.04,
+          "listingCount": 854,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 91.2,
+            "totalChange": 96.51,
             "data": [
               0,
-              -1.33,
-              104.1,
-              117.9,
-              115.7,
-              98.7,
-              91.2
+              106.8,
+              120.9,
+              118.6,
+              101.4,
+              93.78,
+              96.51
             ]
           },
           "explicitModifiers": [
@@ -74021,19 +74021,19 @@
           "flavourText": "All rejoiced when Solerai and Lundara shattered the grey sky,\r\nbut with the cold banished, sandier climes began to creep in...",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00793,
-          "listingCount": 142,
+          "primaryValue": 0.00563,
+          "listingCount": 138,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 135.3,
+            "totalChange": -65.12,
             "data": [
               0,
-              378.9,
-              199.1,
-              95.55,
-              103.6,
-              89.02,
-              135.3
+              -37.55,
+              -59.17,
+              -57.5,
+              -60.53,
+              -50.87,
+              -65.12
             ]
           },
           "explicitModifiers": [
@@ -74070,19 +74070,19 @@
           "flavourText": "Centuries of peace brought immense wealth to Keth,\r\nbut many worried that it had also left the people soft.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00273,
-          "listingCount": 686,
+          "primaryValue": 0.00281,
+          "listingCount": 638,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -28.91,
+            "totalChange": -14.59,
             "data": [
               0,
-              -14.32,
-              75,
-              71.61,
-              78.65,
-              -17.19,
-              -28.91
+              104.3,
+              100.3,
+              108.5,
+              -3.34,
+              -17.02,
+              -14.59
             ]
           },
           "explicitModifiers": [
@@ -74119,19 +74119,19 @@
           "flavourText": "The path forward is unknown,\r\nbut someone must lead.\r\nLet it be the best of us.",
           "levelRequired": 0,
           "category": "Relic",
-          "primaryValue": 0.00273,
-          "listingCount": 591,
+          "primaryValue": 0.00281,
+          "listingCount": 582,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -18.99,
+            "totalChange": -57.36,
             "data": [
               0,
-              95.55,
-              89.32,
-              95.55,
-              103.6,
-              -5.64,
-              -18.99
+              -3.19,
+              0,
+              4.1,
+              -51.75,
+              -58.57,
+              -57.36
             ]
           },
           "explicitModifiers": [
@@ -74799,36 +74799,36 @@
           }
         ],
         "rates": {
-          "exalted": 365.8,
-          "chaos": 24.92
+          "exalted": 357.3,
+          "chaos": 23.28
         },
         "primary": "divine",
         "secondary": "chaos"
       },
       "lines": [
         {
-          "id": 733,
-          "itemId": "Abyss Tablet Abyss Tablet Normal",
-          "detailsId": "abyss-tablet-abyss-tablet-normal",
-          "name": "Abyss Tablet",
-          "baseType": "Abyss Tablet",
+          "id": 755,
+          "itemId": "Overseer Tablet Overseer Tablet Normal",
+          "detailsId": "overseer-tablet-overseer-tablet-normal",
+          "name": "Overseer Tablet",
+          "baseType": "Overseer Tablet",
           "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.3709,
-          "listingCount": 1776,
+          "primaryValue": 2.0,
+          "listingCount": 5,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 18.19,
+            "totalChange": 100,
             "data": [
               0,
-              -41.49,
-              -30.42,
-              -32.43,
-              -27.08,
-              -14.83,
-              18.19
+              0,
+              -59.22,
+              -68.95,
+              -69.11,
+              -72.66,
+              100
             ]
           }
         },
@@ -74842,97 +74842,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.3572,
+          "primaryValue": 0.4253,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 165.6,
+            "totalChange": 286.1,
             "data": [
               0,
-              -18.09,
-              -18.83,
-              -17.27,
-              54.51,
-              50.53,
-              165.6
-            ]
-          }
-        },
-        {
-          "id": 755,
-          "itemId": "Overseer Tablet Overseer Tablet Normal",
-          "detailsId": "overseer-tablet-overseer-tablet-normal",
-          "name": "Overseer Tablet",
-          "baseType": "Overseer Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.2734,
-          "listingCount": 2,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -90.89,
-            "data": [
-              0,
-              -66.67,
-              -66.67,
-              -86.41,
-              -89.65,
-              -89.7,
-              -90.89
-            ]
-          }
-        },
-        {
-          "id": 747,
-          "itemId": "Ritual Tablet Ritual Tablet Normal",
-          "detailsId": "ritual-tablet-ritual-tablet-normal",
-          "name": "Ritual Tablet",
-          "baseType": "Ritual Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.2733,
-          "listingCount": 3812,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 3.81,
-            "data": [
-              0,
-              0.09,
-              1.07,
-              -0.88,
-              -6.37,
-              -15.32,
-              3.81
-            ]
-          }
-        },
-        {
-          "id": 749,
-          "itemId": "Ritual Tablet Ritual Tablet Rare",
-          "detailsId": "ritual-tablet-ritual-tablet-rare",
-          "name": "Ritual Tablet",
-          "baseType": "Ritual Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.27,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 201.2,
-            "data": [
-              0,
-              -18.09,
-              -18.83,
-              24.1,
-              85.41,
-              216.1,
-              201.2
+              -0.9,
+              1.01,
+              88.63,
+              83.78,
+              224.2,
+              286.1
             ]
           }
         },
@@ -74946,45 +74868,45 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.2408,
+          "primaryValue": 0.3437,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -58.68,
+            "totalChange": -33.15,
             "data": [
               0,
-              -11.79,
-              6.15,
-              20.28,
-              28.36,
-              -2.73,
-              -58.68
+              20.34,
+              36.36,
+              45.52,
+              10.27,
+              -53.16,
+              -33.15
             ]
           }
         },
         {
-          "id": 748,
-          "itemId": "Ritual Tablet Ritual Tablet Magic",
-          "detailsId": "ritual-tablet-ritual-tablet-magic",
-          "name": "Ritual Tablet",
-          "baseType": "Ritual Tablet",
-          "variant": "Magic",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
+          "id": 733,
+          "itemId": "Abyss Tablet Abyss Tablet Normal",
+          "detailsId": "abyss-tablet-abyss-tablet-normal",
+          "name": "Abyss Tablet",
+          "baseType": "Abyss Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.2408,
-          "listingCount": 10000,
+          "primaryValue": 0.3359,
+          "listingCount": 1855,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 8.03,
+            "totalChange": 82.94,
             "data": [
               0,
-              -26.1,
-              -17.09,
-              -19.5,
-              -10.6,
-              -12.83,
-              8.03
+              18.92,
+              15.48,
+              24.63,
+              45.57,
+              102.0,
+              82.94
             ]
           }
         },
@@ -74998,71 +74920,97 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRBYnlzcyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/478e9f6ae2/PrecursorTabletAbyss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.2368,
-          "listingCount": 9331,
+          "primaryValue": 0.3079,
+          "listingCount": 8868,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -11.97,
+            "totalChange": 109.6,
             "data": [
               0,
-              -45.39,
-              -38.79,
-              -39.36,
-              -38.27,
-              -28.95,
-              -11.97
+              12.09,
+              11.04,
+              13.05,
+              30.11,
+              61.2,
+              109.6
             ]
           }
         },
         {
-          "id": 742,
-          "itemId": "Irradiated Tablet Irradiated Tablet Normal",
-          "detailsId": "irradiated-tablet-irradiated-tablet-normal",
-          "name": "Irradiated Tablet",
-          "baseType": "Irradiated Tablet",
+          "id": 747,
+          "itemId": "Ritual Tablet Ritual Tablet Normal",
+          "detailsId": "ritual-tablet-ritual-tablet-normal",
+          "name": "Ritual Tablet",
+          "baseType": "Ritual Tablet",
           "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1605,
-          "listingCount": 9454,
+          "primaryValue": 0.2771,
+          "listingCount": 2956,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -3.97,
+            "totalChange": 5.15,
             "data": [
               0,
-              -3.64,
-              4.12,
-              32.11,
-              -0.66,
-              -4.73,
-              -3.97
+              0.98,
+              -0.97,
+              -6.46,
+              -15.4,
+              3.71,
+              5.15
             ]
           }
         },
         {
-          "id": 739,
-          "itemId": "Delirium Tablet Delirium Tablet Normal",
-          "detailsId": "delirium-tablet-delirium-tablet-normal",
-          "name": "Delirium Tablet",
-          "baseType": "Delirium Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+          "id": 748,
+          "itemId": "Ritual Tablet Ritual Tablet Magic",
+          "detailsId": "ritual-tablet-ritual-tablet-magic",
+          "name": "Ritual Tablet",
+          "baseType": "Ritual Tablet",
+          "variant": "Magic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1366,
-          "listingCount": 4920,
+          "primaryValue": 0.2376,
+          "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -78.23,
+            "totalChange": 44.29,
             "data": [
               0,
-              -16.55,
-              1.18,
-              3.95,
-              -60.27,
-              -73.61,
-              -78.23
+              12.2,
+              8.93,
+              20.98,
+              17.96,
+              46.19,
+              44.29
+            ]
+          }
+        },
+        {
+          "id": 749,
+          "itemId": "Ritual Tablet Ritual Tablet Rare",
+          "detailsId": "ritual-tablet-ritual-tablet-rare",
+          "name": "Ritual Tablet",
+          "baseType": "Ritual Tablet",
+          "variant": "Rare",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRSaXR1YWwiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/23c5248469/PrecursorTabletRitual.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.2148,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 192.5,
+            "data": [
+              0,
+              -0.9,
+              51.51,
+              126.4,
+              285.9,
+              267.7,
+              192.5
             ]
           }
         },
@@ -75076,19 +75024,71 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1204,
+          "primaryValue": 0.1718,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -79.34,
+            "totalChange": -66.55,
             "data": [
               0,
-              -11.85,
-              8.39,
-              10.26,
-              -42.95,
-              -58.31,
-              -79.34
+              22.96,
+              25.09,
+              -35.28,
+              -52.71,
+              -76.57,
+              -66.55
+            ]
+          }
+        },
+        {
+          "id": 742,
+          "itemId": "Irradiated Tablet Irradiated Tablet Normal",
+          "detailsId": "irradiated-tablet-irradiated-tablet-normal",
+          "name": "Irradiated Tablet",
+          "baseType": "Irradiated Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.1718,
+          "listingCount": 7710,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 6.68,
+            "data": [
+              0,
+              8.05,
+              37.1,
+              3.09,
+              -1.14,
+              -0.35,
+              6.68
+            ]
+          }
+        },
+        {
+          "id": 739,
+          "itemId": "Delirium Tablet Delirium Tablet Normal",
+          "detailsId": "delirium-tablet-delirium-tablet-normal",
+          "name": "Delirium Tablet",
+          "baseType": "Delirium Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.14,
+          "listingCount": 4459,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -73.28,
+            "data": [
+              0,
+              21.25,
+              24.56,
+              -52.39,
+              -68.38,
+              -73.91,
+              -73.28
             ]
           }
         },
@@ -75102,45 +75102,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.1204,
+          "primaryValue": 0.1289,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -13.58,
+            "totalChange": 47.48,
             "data": [
               0,
-              -37.26,
-              -21.63,
-              -27.64,
-              19.34,
-              14.93,
-              -13.58
-            ]
-          }
-        },
-        {
-          "id": 744,
-          "itemId": "Irradiated Tablet Irradiated Tablet Rare",
-          "detailsId": "irradiated-tablet-irradiated-tablet-rare",
-          "name": "Irradiated Tablet",
-          "baseType": "Irradiated Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.1204,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 34.27,
-            "data": [
-              0,
-              -18.09,
-              -19.45,
-              -58.63,
-              39.06,
-              35.48,
-              34.27
+              24.92,
+              15.35,
+              90.23,
+              83.2,
+              37.76,
+              47.48
             ]
           }
         },
@@ -75154,19 +75128,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCcmVhY2giLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b45b6e660e/PrecursorTabletBreach.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08026,
-          "listingCount": 2919,
+          "primaryValue": 0.08592,
+          "listingCount": 1741,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -42.38,
+            "totalChange": -9.75,
             "data": [
               0,
-              -31.66,
-              -42.35,
-              -39.5,
-              -40.33,
-              -38.26,
-              -42.38
+              -15.65,
+              -11.48,
+              -12.69,
+              -9.66,
+              -15.69,
+              -9.75
             ]
           }
         },
@@ -75180,19 +75154,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCcmVhY2giLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b45b6e660e/PrecursorTabletBreach.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08026,
+          "primaryValue": 0.08592,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -42.38,
+            "totalChange": 30.42,
             "data": [
               0,
-              -52.71,
-              -54.17,
-              -73.37,
-              -41.06,
-              -41.87,
-              -42.38
+              -3.1,
+              -43.7,
+              24.64,
+              22.92,
+              21.83,
+              30.42
             ]
           }
         },
@@ -75206,149 +75180,45 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCcmVhY2giLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b45b6e660e/PrecursorTabletBreach.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08026,
+          "primaryValue": 0.08592,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -10.48,
+            "totalChange": 134.0,
             "data": [
               0,
-              -59.05,
-              -59.41,
-              -58.63,
-              -7.29,
-              -9.68,
-              -10.48
+              -0.9,
+              1.01,
+              126.4,
+              120.5,
+              118.6,
+              134.0
             ]
           }
         },
         {
-          "id": 746,
-          "itemId": "Overseer Tablet Overseer Tablet Rare",
-          "detailsId": "overseer-tablet-overseer-tablet-rare",
-          "name": "Overseer Tablet",
-          "baseType": "Overseer Tablet",
+          "id": 744,
+          "itemId": "Irradiated Tablet Irradiated Tablet Rare",
+          "detailsId": "irradiated-tablet-irradiated-tablet-rare",
+          "name": "Irradiated Tablet",
+          "baseType": "Irradiated Tablet",
           "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRHZW5lcmljIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4fbc73f060/PrecursorTabletGeneric.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.08026,
+          "primaryValue": 0.08592,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 79.03,
+            "totalChange": 16.99,
             "data": [
               0,
-              -26.52,
-              -18.83,
-              -27.24,
-              85.41,
-              80.64,
-              79.03
-            ]
-          }
-        },
-        {
-          "id": 759,
-          "itemId": "Expedition Tablet Expedition Tablet Magic",
-          "detailsId": "expedition-tablet-expedition-tablet-magic",
-          "name": "Expedition Tablet",
-          "baseType": "Expedition Tablet",
-          "variant": "Magic",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.05958,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 327.7,
-            "data": [
-              0,
-              -5.38,
-              90.52,
-              166.3,
-              253.9,
-              403.0,
-              327.7
-            ]
-          }
-        },
-        {
-          "id": 750,
-          "itemId": "Temple Tablet Temple Tablet Normal",
-          "detailsId": "temple-tablet-temple-tablet-normal",
-          "name": "Temple Tablet",
-          "baseType": "Temple Tablet",
-          "variant": "Normal",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.05656,
-          "listingCount": 3832,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -18.79,
-            "data": [
-              0,
-              -29.06,
-              -8.18,
-              17.09,
-              19.34,
-              -8.54,
-              -18.79
-            ]
-          }
-        },
-        {
-          "id": 752,
-          "itemId": "Temple Tablet Temple Tablet Rare",
-          "detailsId": "temple-tablet-temple-tablet-rare",
-          "name": "Temple Tablet",
-          "baseType": "Temple Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.04013,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -10.48,
-            "data": [
-              0,
-              -18.09,
-              -18.83,
-              -17.27,
-              85.41,
-              -9.68,
-              -10.48
-            ]
-          }
-        },
-        {
-          "id": 760,
-          "itemId": "Expedition Tablet Expedition Tablet Rare",
-          "detailsId": "expedition-tablet-expedition-tablet-rare",
-          "name": "Expedition Tablet",
-          "baseType": "Expedition Tablet",
-          "variant": "Rare",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
-          "levelRequired": 0,
-          "category": "Tablet",
-          "primaryValue": 0.04013,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 44.04,
-            "data": [
-              0,
-              -64.54,
-              -75.88,
-              -41.46,
-              49.17,
-              45.33,
-              44.04
+              -1.66,
+              -49.5,
+              69.77,
+              65.4,
+              63.93,
+              16.99
             ]
           }
         },
@@ -75362,19 +75232,149 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.04013,
-          "listingCount": 7027,
+          "primaryValue": 0.08592,
+          "listingCount": 6170,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -3.97,
+            "totalChange": 78.48,
             "data": [
               0,
-              15.2,
-              74.16,
-              77.51,
-              47.81,
-              93.78,
-              -3.97
+              51.18,
+              54.09,
+              28.31,
+              68.22,
+              -16.64,
+              78.48
+            ]
+          }
+        },
+        {
+          "id": 759,
+          "itemId": "Expedition Tablet Expedition Tablet Magic",
+          "detailsId": "expedition-tablet-expedition-tablet-magic",
+          "name": "Expedition Tablet",
+          "baseType": "Expedition Tablet",
+          "variant": "Magic",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.08432,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 539.8,
+            "data": [
+              0,
+              101.4,
+              181.4,
+              274.0,
+              431.6,
+              352.0,
+              539.8
+            ]
+          }
+        },
+        {
+          "id": 746,
+          "itemId": "Overseer Tablet Overseer Tablet Rare",
+          "detailsId": "overseer-tablet-overseer-tablet-rare",
+          "name": "Overseer Tablet",
+          "baseType": "Overseer Tablet",
+          "variant": "Rare",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.04296,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 30.42,
+            "data": [
+              0,
+              10.47,
+              -0.97,
+              152.3,
+              145.8,
+              143.7,
+              30.42
+            ]
+          }
+        },
+        {
+          "id": 750,
+          "itemId": "Temple Tablet Temple Tablet Normal",
+          "detailsId": "temple-tablet-temple-tablet-normal",
+          "name": "Temple Tablet",
+          "baseType": "Temple Tablet",
+          "variant": "Normal",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.04296,
+          "listingCount": 3912,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -13.05,
+            "data": [
+              0,
+              29.43,
+              65.05,
+              68.23,
+              28.92,
+              14.47,
+              -13.05
+            ]
+          }
+        },
+        {
+          "id": 752,
+          "itemId": "Temple Tablet Temple Tablet Rare",
+          "detailsId": "temple-tablet-temple-tablet-rare",
+          "name": "Temple Tablet",
+          "baseType": "Temple Tablet",
+          "variant": "Rare",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.04296,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 16.99,
+            "data": [
+              0,
+              -0.9,
+              1.01,
+              126.4,
+              10.27,
+              9.29,
+              16.99
+            ]
+          }
+        },
+        {
+          "id": 760,
+          "itemId": "Expedition Tablet Expedition Tablet Rare",
+          "detailsId": "expedition-tablet-expedition-tablet-rare",
+          "name": "Expedition Tablet",
+          "baseType": "Expedition Tablet",
+          "variant": "Rare",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRFeHBlZGl0aW9uIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f8dc7fd47/PrecursorTabletExpedition.png",
+          "levelRequired": 0,
+          "category": "Tablet",
+          "primaryValue": 0.04296,
+          "listingCount": 10000,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 334.8,
+            "data": [
+              0,
+              -31.98,
+              65.08,
+              320.6,
+              309.8,
+              306.2,
+              334.8
             ]
           }
         },
@@ -75388,19 +75388,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRCb3NzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6a422fabb8/PrecursorTabletBoss.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.03826,
+          "primaryValue": 0.04198,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -14.66,
+            "totalChange": 27.44,
             "data": [
               0,
-              -26.52,
-              -33.08,
-              -41.78,
-              -7.29,
-              -7.85,
-              -14.66
+              -8.93,
+              -20.77,
+              26.17,
+              25.41,
+              16.15,
+              27.44
             ]
           }
         },
@@ -75414,19 +75414,19 @@
           "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXRJbmN1cnNpb24iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9beb68ac5d/PrecursorTabletIncursion.png",
           "levelRequired": 0,
           "category": "Tablet",
-          "primaryValue": 0.02828,
+          "primaryValue": 0.02799,
           "listingCount": 10000,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -36.92,
+            "totalChange": -23.77,
             "data": [
               0,
-              -18.09,
-              -18.83,
-              -17.27,
-              11.13,
-              -15.46,
-              -36.92
+              -0.9,
+              1.01,
+              35.68,
+              3.21,
+              -22.98,
+              -23.77
             ]
           }
         }
