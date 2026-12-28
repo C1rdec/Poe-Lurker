@@ -852,7 +852,7 @@ public sealed class WaystoneSampleViewModel : PropertyChangedBase
 
     public WaystoneOverlayIcon[] CustomIcons { get; } =
     [
-        new(PoeLurker.UI.IconPackData.Shield, "Ailment & Stun Threshold"),
-        new(PoeLurker.UI.IconPackData.Target, "Additional Projectiles"),
+        new(WaystoneIcon.Find("shield").Data, "Ailment & Stun Threshold"),
+        new(WaystoneIcon.Find("target").Data, "Additional Projectiles"),
     ];
 }

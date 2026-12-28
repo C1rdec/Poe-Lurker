@@ -84,7 +84,7 @@ public sealed class WaystoneIconsViewModel : PropertyChangedBase
         }
     }
 
-    public bool CanAdd => SelectedModifier != null && SelectedIcon?.CanAssign == true;
+    public bool CanAdd => SelectedModifier != null && SelectedIcon != null;
 
     public void Add()
     {
@@ -138,8 +138,7 @@ public sealed class WaystoneIconAssignmentViewModel(
 
     public WaystoneModifier Modifier { get; } = modifier;
 
-    // Retain a saved icon for display even when the picker no longer offers it.
-    public IReadOnlyList<WaystoneIcon> Icons { get; } = icon.CanAssign ? WaystoneIcon.Available : [.. WaystoneIcon.Available, icon];
+    public IReadOnlyList<WaystoneIcon> Icons => WaystoneIcon.Available;
 
     public void Remove() => remove(this);
 
@@ -148,7 +147,7 @@ public sealed class WaystoneIconAssignmentViewModel(
         get => _selectedIcon;
         set
         {
-            if (value?.CanAssign == true && value != _selectedIcon)
+            if (value != null && value != _selectedIcon)
             {
                 save(Modifier.Id, value);
                 Set(ref _selectedIcon, value);

@@ -10,14 +10,6 @@
                 <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <Style BasedOn="{StaticResource BuildOverlay.CompactComboBox}" TargetType="ComboBox" />
-            <Style x:Key="WaystoneIconChoice" BasedOn="{StaticResource BuildOverlay.ComboItem}" TargetType="ComboBoxItem">
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding CanAssign}" Value="False">
-                        <Setter Property="IsEnabled" Value="False" />
-                        <Setter Property="Visibility" Value="Collapsed" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
             <DataTemplate x:Key="WaystoneIconOption">
                 <Border Background="Transparent" ToolTip="{Binding Label}">
                     <icons:IconPack Width="15"
@@ -53,7 +45,6 @@
                                            ToolTip="{Binding Modifier.Description}" />
                                 <ComboBox Grid.Column="1"
                                           AutomationProperties.Name="{Binding Modifier.Label}"
-                                          ItemContainerStyle="{StaticResource WaystoneIconChoice}"
                                           ItemTemplate="{StaticResource WaystoneIconOption}"
                                           ItemsSource="{Binding Icons}"
                                           SelectedItem="{Binding SelectedIcon}"
