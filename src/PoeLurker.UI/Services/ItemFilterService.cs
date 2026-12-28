@@ -49,7 +49,6 @@ public class ItemFilterService
     private readonly SettingsService _settingsService;
     private FilterEconomySnapshot _economy;
     private string _defaultEconomyLeague;
-    private string _lastWrittenContent;
     private bool _lastApplied;
     private Build _build;
     private FilterSelection _lastSavedFilter;
@@ -496,7 +495,7 @@ public class ItemFilterService
     }
 
     internal bool IsSelectedFilterCurrent => _saveLock.CurrentCount != 0
-        && _files.Exists
+        && _files.HasFilterFiles
         && (ApplyInGameAsync == null || _lastApplied)
         && Volatile.Read(ref _lastSavedFilter) == GetFilterSelection(SelectedBaseFilter, AdditionalFilter, SelectedFilterStyle);
 
@@ -667,23 +666,21 @@ public class ItemFilterService
 
             var rules = FilterText.Compose(selection.AdditionalRules,
                 FilterText.Compose(lowValueUniqueRule, FilterText.Compose(valuableRules, selection.BuildRules)));
-            var content = FilterText.Compose(rules, downloadedBaseFilter);
 
             if (!Current())
             {
                 return false;
             }
 
-            var matchesPrevious = _lastWrittenContent != null && await _files.MatchesContentAsync(_lastWrittenContent, _lifetime);
+            var matchesContent = await _files.MatchesContentAsync(rules, downloadedBaseFilter, _lifetime);
             if (!Current())
             {
                 return false;
             }
 
-            if (!matchesPrevious || content != _lastWrittenContent)
+            if (!matchesContent)
             {
-                await _files.WriteAsync(null, content, _lifetime, Current);
-                _lastWrittenContent = content;
+                await _files.WriteAsync(rules, downloadedBaseFilter, _lifetime, Current);
                 _lastApplied = false;
             }
 
