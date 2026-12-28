@@ -65,6 +65,10 @@ public sealed class Player
     /// </summary>
     public string SelectedBaseFilter { get; set; }
 
+    public bool HideExaltedOrbs { get; set; }
+
+    public bool HideSupportGems { get; set; }
+
     public string SelectedFilterStyle { get; set; }
 
     /// <summary>

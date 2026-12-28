@@ -29,6 +29,11 @@ public class PendingCharacterTests
                 service.SettingsPlayer.StandaloneWeaponClass = "Wands";
                 service.SettingsPlayer.StandaloneWeaponElement = "Chaos";
                 service.SettingsPlayer.AdditionalFilter = "Show";
+                Assert.False(service.SettingsPlayer.HideExaltedOrbs);
+                Assert.False(service.SettingsPlayer.HideSupportGems);
+                service.SettingsPlayer.SelectedBaseFilter = "4 - Very Strict";
+                service.SettingsPlayer.HideExaltedOrbs = true;
+                service.SettingsPlayer.HideSupportGems = true;
                 service.SettingsPlayer.HideLowValueUniques = true;
                 service.SettingsPlayer.MinimumUniqueExaltedValue = 12;
                 service.SettingsPlayer.BuildAttributeSelection = ["Dex"];
@@ -45,6 +50,8 @@ public class PendingCharacterTests
                 Assert.Equal("Cold", service.SettingsPlayer.BuildWeaponElement);
                 Assert.Equal("Chaos", service.SettingsPlayer.StandaloneWeaponElement);
                 Assert.Equal("Show", service.SettingsPlayer.AdditionalFilter);
+                Assert.True(service.SettingsPlayer.HideExaltedOrbs);
+                Assert.True(service.SettingsPlayer.HideSupportGems);
                 Assert.True(service.SettingsPlayer.HideLowValueUniques);
                 Assert.Equal(12, service.SettingsPlayer.MinimumUniqueExaltedValue);
                 if (manualSelection)
@@ -54,6 +61,8 @@ public class PendingCharacterTests
                     Assert.Null(service.ActivePlayer.BuildWeaponElement);
                     Assert.Null(service.ActivePlayer.StandaloneWeaponElement);
                     Assert.Null(service.ActivePlayer.AdditionalFilter);
+                    Assert.False(service.ActivePlayer.HideExaltedOrbs);
+                    Assert.False(service.ActivePlayer.HideSupportGems);
                     Assert.False(service.ActivePlayer.HideLowValueUniques);
                     Assert.Null(service.ActivePlayer.MinimumUniqueExaltedValue);
                 }
@@ -71,6 +80,9 @@ public class PendingCharacterTests
                     Assert.Equal("Wands", service.ActivePlayer.StandaloneWeaponClass);
                     Assert.Equal("Chaos", service.ActivePlayer.StandaloneWeaponElement);
                     Assert.Equal("Show", service.ActivePlayer.AdditionalFilter);
+                    Assert.Equal("4 - Very Strict", service.ActivePlayer.SelectedBaseFilter);
+                    Assert.True(service.ActivePlayer.HideExaltedOrbs);
+                    Assert.True(service.ActivePlayer.HideSupportGems);
                     Assert.True(service.ActivePlayer.HideLowValueUniques);
                     Assert.Equal(12, service.ActivePlayer.MinimumUniqueExaltedValue);
                     Assert.Equal("Dex", Assert.Single(service.ActivePlayer.BuildAttributeSelection));

@@ -712,11 +712,52 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
 
             _itemFilterService.SelectedBaseFilter = value;
             NotifyOfPropertyChange();
+            NotifyOfPropertyChange(nameof(ShowHideOverrides));
             NotifyOfPropertyChange(nameof(FilterStyles));
             NotifyOfPropertyChange(nameof(HasMultipleFilterStyles));
             NotifyOfPropertyChange(nameof(SelectedFilterStyle));
             NotifyOfPropertyChange(nameof(IsDefaultFilterStyleSelected));
             _ = ApplyFilter();
+        }
+    }
+
+    public bool ShowHideOverrides => _itemFilterService.SupportsHideOverrides(SelectedBaseFilter);
+
+    public bool HideExaltedOrbs
+    {
+        get => _itemFilterService.HideExaltedOrbs;
+        set
+        {
+            if (_player != _playerService.SettingsPlayer || !ShowHideOverrides || HideExaltedOrbs == value)
+            {
+                return;
+            }
+
+            _itemFilterService.HideExaltedOrbs = value;
+            NotifyOfPropertyChange();
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
+
+    public bool HideSupportGems
+    {
+        get => _itemFilterService.HideSupportGems;
+        set
+        {
+            if (_player != _playerService.SettingsPlayer || !ShowHideOverrides || HideSupportGems == value)
+            {
+                return;
+            }
+
+            _itemFilterService.HideSupportGems = value;
+            NotifyOfPropertyChange();
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
         }
     }
 

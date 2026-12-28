@@ -25,6 +25,10 @@ public class ItemFilterService
 {
     public const string DefaultStyle = "Default";
 
+    private const int VeryStrictIndex = 4;
+    private const string HideExaltedOrbsRule = "Hide\n    BaseType == \"Exalted Orb\"";
+    private const string HideSupportGemsRules = "Hide\n    Class == \"Support Gems\"\n\nHide\n    BaseType \"Uncut Support Gem\"";
+
     private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
     private static readonly TimeSpan FilterApplyDelay = TimeSpan.FromMilliseconds(250);
     private const string EconomyUrl = "https://raw.githubusercontent.com/C1rdec/Poe-Lurker/poe2-economy-data/poe2-economy.json";
@@ -320,6 +324,28 @@ public class ItemFilterService
         {
             var player = _playerService.SettingsPlayer;
             player.AdditionalFilter = value;
+            _playerService.Save();
+        }
+    }
+
+    public bool SupportsHideOverrides(string baseFilter) => Array.IndexOf(BaseFilters, baseFilter) >= VeryStrictIndex;
+
+    public bool HideExaltedOrbs
+    {
+        get => _playerService.SettingsPlayer.HideExaltedOrbs;
+        set
+        {
+            _playerService.SettingsPlayer.HideExaltedOrbs = value;
+            _playerService.Save();
+        }
+    }
+
+    public bool HideSupportGems
+    {
+        get => _playerService.SettingsPlayer.HideSupportGems;
+        set
+        {
+            _playerService.SettingsPlayer.HideSupportGems = value;
             _playerService.Save();
         }
     }
@@ -683,6 +709,15 @@ public class ItemFilterService
 
             var generatedRules = FilterText.Compose(tabletRules, FilterText.Compose(lowValueUniqueRule, selection.BuildRules));
             var rules = FilterText.Compose(valuableRules, FilterText.Compose(selection.AdditionalRules, generatedRules));
+            if (selection.HideSupportGems)
+            {
+                rules = FilterText.Compose(HideSupportGemsRules, rules);
+            }
+
+            if (selection.HideExaltedOrbs)
+            {
+                rules = FilterText.Compose(HideExaltedOrbsRule, rules);
+            }
 
             if (!Current())
             {
@@ -745,9 +780,11 @@ public class ItemFilterService
     private FilterSelection GetFilterSelection(string baseFilter, string additionalFilter, string style, ItemBaseTypes catalog = null)
     {
         catalog ??= ItemDataLoader.Default.Current;
+        var supportsHideOverrides = SupportsHideOverrides(baseFilter);
         return new(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
             GetBuildFilterRule(catalog), HighlightValuableItems, GetCustomNinjaSoundPath(),
-            HideLowValueUniques ? MinimumUniqueExaltedValue : null, FilterTablets, catalog);
+            HideLowValueUniques ? MinimumUniqueExaltedValue : null, FilterTablets,
+            supportsHideOverrides && HideExaltedOrbs, supportsHideOverrides && HideSupportGems, catalog);
     }
 
     private string GetCustomNinjaSoundPath() => HighlightValuableItems && HasCustomNinjaSound
@@ -852,7 +889,8 @@ public class ItemFilterService
     }
 
     private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules,
-        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue, bool FilterTablets, ItemBaseTypes Catalog)
+        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue, bool FilterTablets,
+        bool HideExaltedOrbs, bool HideSupportGems, ItemBaseTypes Catalog)
     {
         public bool UsesEconomy => HighlightValuableItems || MinimumUniqueExaltedValue.HasValue || FilterTablets;
     }

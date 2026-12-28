@@ -563,6 +563,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0"
@@ -661,6 +662,43 @@
                                 </ComboBox.Template>
                             </ComboBox>
                         </Grid>
+                        <StackPanel Grid.Row="2"
+                                    Margin="2,8,0,0"
+                                    Orientation="Horizontal"
+                                    Visibility="{Binding ShowHideOverrides, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel.ToolTip>
+                                    <ToolTip Style="{StaticResource OverlayToolTip}" Content="Hide Exalted Orbs" />
+                                </StackPanel.ToolTip>
+                                <TextBlock Margin="0,0,4,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="15"
+                                           Text="Hide" />
+                                <Image Width="22"
+                                       Height="22"
+                                       Margin="0,0,8,0"
+                                       VerticalAlignment="Center"
+                                       Source="/Assets/Poe2/Exalted.png" />
+                                <Controls:ToggleSwitch VerticalAlignment="Center"
+                                                       AutomationProperties.Name="Hide Exalted Orbs"
+                                                       IsOn="{Binding HideExaltedOrbs, Mode=TwoWay}"
+                                                       OffContent=""
+                                                       OnContent=""
+                                                       Style="{StaticResource BuildOverlay.Switch}" />
+                            </StackPanel>
+                            <StackPanel Margin="8,0,0,0" Orientation="Horizontal">
+                                <TextBlock Margin="0,0,8,0"
+                                           VerticalAlignment="Center"
+                                           FontSize="15"
+                                           Text="Support Gems" />
+                                <Controls:ToggleSwitch VerticalAlignment="Center"
+                                                       AutomationProperties.Name="Hide Support Gems"
+                                                       IsOn="{Binding HideSupportGems, Mode=TwoWay}"
+                                                       OffContent=""
+                                                       OnContent=""
+                                                       Style="{StaticResource BuildOverlay.Switch}" />
+                            </StackPanel>
+                        </StackPanel>
                     </Grid>
 
                     <StackPanel Grid.Row="1"

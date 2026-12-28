@@ -33,10 +33,10 @@ public static class SampleViewModels
             {
                 IsImportedGuide = sample == "maxroll",
                 GuideSource = sample == "maxroll" ? "Maxroll" : "Mobalytics",
-                AdditionalFilterEditorOpen = sample is not ("neversink-card" or "custom-affixes"),
+                AdditionalFilterEditorOpen = sample is not ("neversink-card" or "custom-affixes" or "hide-exalted-orbs"),
                 CustomFilterEditorOpen = sample is "custom-filter" or "advanced-empty",
                 WaystoneIconEditorOpen = sample == "custom-affixes",
-                SelectedBaseFilter = "1 - Regular",
+                SelectedBaseFilter = sample == "hide-exalted-orbs" ? "4 - Very Strict" : "1 - Regular",
                 AdditionalFilterDraft = sample is "advanced-empty" or "advanced-no-custom" ? "" : "Show\n    BaseType == \"Arcane Raiment\"\n    SetFontSize 45\n    SetBorderColor 255 105 247",
                 HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
@@ -644,6 +644,12 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public string[] BaseFilters => ["0 - Soft", "1 - Regular", "2 - Semi-Strict", "3 - Strict", "4 - Very Strict", "5 - Uber Strict", "6 - Uber Plus Strict"];
 
     public string SelectedBaseFilter { get; set; } = "1 - Regular";
+
+    public bool ShowHideOverrides => Array.IndexOf(BaseFilters, SelectedBaseFilter) >= 4;
+
+    public bool HideExaltedOrbs { get; set; }
+
+    public bool HideSupportGems { get; set; }
 
     public string FilterVersion => "v8.17.1";
 
