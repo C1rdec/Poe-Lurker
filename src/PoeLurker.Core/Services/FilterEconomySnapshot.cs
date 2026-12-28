@@ -6,6 +6,8 @@ public sealed record FilterEconomyItem(string Category, string Name, string Base
 public sealed record FilterEconomySnapshot(int SchemaVersion, string League, DateTimeOffset UpdatedAtUtc,
     Dictionary<string, double> DivineRates, string[] CoveredCategories, FilterEconomyItem[] Items)
 {
+    public double? ChaosEquivalent { get; init; }
+
     public static FilterEconomySnapshot Parse(string json)
     {
         var snapshot = JsonSerializer.Deserialize<FilterEconomySnapshot>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });

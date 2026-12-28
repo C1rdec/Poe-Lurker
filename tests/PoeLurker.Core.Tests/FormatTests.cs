@@ -108,17 +108,17 @@ public class FormatTests
     {
         var rules = FilterText.GetTabletRules([
             new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", 1, 50, "Normal"),
-            new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", .15, 50, "Magic"),
+            new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", .1, 50, "Magic"),
             new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", .99, 50, "Rare"),
-            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .15, 50, "Normal"),
-            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .15, 50, "Magic"),
-            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .15, 50, "Rare"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .1, 50, "Normal"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .1, 50, "Magic"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .1, 50, "Rare"),
             new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .05, 50, "Normal"),
             new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .049, 50, "Magic"),
-            new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .149, 50, "Rare"),
+            new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .099, 50, "Rare"),
             new("PrecursorTablets", "Overseer Tablet", "Overseer Tablet", 20, 50),
             new("UniqueTablets", "Unique Expedition", "Expedition Tablet", 20, 50),
-        ], exaltedRate: 100);
+        ], exaltedRate: 100, chaosRate: 20);
 
         Assert.Collection(rules.Split("\n\n"),
             block =>
@@ -139,6 +139,25 @@ public class FormatTests
     }
 
     [Fact]
+    public void TabletTierRuleLeavesUniqueOfTheSameBaseToUniqueFiltering()
+    {
+        FilterEconomyItem[] items =
+        [
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Normal"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Magic"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Rare"),
+            new("UniqueTablets", "Unique Ritual", "Ritual Tablet", .01, 50),
+        ];
+
+        var tabletRules = FilterText.GetTabletRules(items, exaltedRate: 100, chaosRate: 20);
+        var uniqueRule = FilterText.GetLowValueUniqueRule(items, exaltedRate: 100, minimumExaltedValue: 5);
+
+        Assert.StartsWith("# Tablets - S tier\nShow\n    BaseType == \"Ritual Tablet\"\n    Rarity < Unique\n", tabletRules);
+        Assert.Single(tabletRules.Split("\n\n"));
+        Assert.Contains("Hide\n    Rarity == Unique\n    BaseType == \"Ritual Tablet\"", uniqueRule);
+    }
+
+    [Fact]
     public void TabletRulesShareBlocksAcrossOverlappingRarityGroups()
     {
         var rules = FilterText.GetTabletRules([
@@ -146,7 +165,7 @@ public class FormatTests
             new("PrecursorTablets", "Breach Tablet", "Breach Tablet", 1, 50, "Magic"),
             new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Normal"),
             new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Magic"),
-        ], exaltedRate: 100);
+        ], exaltedRate: 100, chaosRate: 0);
 
         Assert.Collection(rules.Split("\n\n"),
             block => Assert.Contains("BaseType == \"Abyss Tablet\" \"Ritual Tablet\"\n    Rarity == Normal", block),

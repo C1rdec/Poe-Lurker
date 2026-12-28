@@ -98,14 +98,14 @@ public static class FilterText
         return category == TabletCategory && (variant is "Normal" or "Magic" or "Rare") ? variant : null;
     }
 
-    public static string GetTabletRules(IEnumerable<FilterEconomyItem> items, double exaltedRate)
+    public static string GetTabletRules(IEnumerable<FilterEconomyItem> items, double exaltedRate, double chaosRate)
     {
         var tablets = items
             .Where(item => item.Category == TabletCategory && GetMarketRarity(item.Category, item.Variant) != null
                 && double.IsFinite(item.DivineValue) && item.DivineValue > 0)
             .GroupBy(item => item.BaseType, StringComparer.Ordinal)
             .OrderBy(group => group.Key, StringComparer.Ordinal)
-            .Select(group => (BaseType: group.Key, TierRarities: GetTabletTierRarities(group, exaltedRate)))
+            .Select(group => (BaseType: group.Key, TierRarities: GetTabletTierRarities(group, exaltedRate, chaosRate)))
             .ToArray();
         var blocks = new List<string>();
 
@@ -138,14 +138,15 @@ public static class FilterText
         return string.Join("\n\n", blocks);
     }
 
-    private static int[] GetTabletTierRarities(IEnumerable<FilterEconomyItem> items, double exaltedRate)
+    private static int[] GetTabletTierRarities(IEnumerable<FilterEconomyItem> items, double exaltedRate, double chaosRate)
     {
         var tierRarities = new int[TabletTiers.Length];
         foreach (var rarity in items.GroupBy(item => item.Variant))
         {
             var divineValue = rarity.Min(item => item.DivineValue);
             var exaltedValue = divineValue * exaltedRate;
-            var tier = divineValue >= 1 ? 0 : exaltedValue >= 15 ? 1 : exaltedValue >= 5 ? 2 : -1;
+            var meetsChaosCutoff = double.IsFinite(chaosRate) && divineValue * chaosRate >= 2;
+            var tier = divineValue >= 1 ? 0 : meetsChaosCutoff ? 1 : exaltedValue >= 5 ? 2 : -1;
             if (tier >= 0)
             {
                 tierRarities[tier] |= rarity.Key switch

@@ -670,7 +670,8 @@ public class ItemFilterService
 
                     if (selection.FilterTablets && economy.SchemaVersion == 2)
                     {
-                        tabletRules = FilterText.GetTabletRules(items, economy.DivineRates["exalted"]);
+                        tabletRules = FilterText.GetTabletRules(items, economy.DivineRates["exalted"],
+                            economy.ChaosEquivalent ?? economy.DivineRates.GetValueOrDefault("chaos"));
                     }
                 }
             }
@@ -680,8 +681,8 @@ public class ItemFilterService
                 valuableRules = "# Exceptional - 10+ Divine Orbs\n" + valuableRules;
             }
 
-            var economyRules = FilterText.Compose(tabletRules, FilterText.Compose(lowValueUniqueRule, valuableRules));
-            var rules = FilterText.Compose(selection.AdditionalRules, FilterText.Compose(economyRules, selection.BuildRules));
+            var generatedRules = FilterText.Compose(tabletRules, FilterText.Compose(lowValueUniqueRule, selection.BuildRules));
+            var rules = FilterText.Compose(valuableRules, FilterText.Compose(selection.AdditionalRules, generatedRules));
 
             if (!Current())
             {
