@@ -56,6 +56,8 @@ public sealed class Player
 
     public bool HideLowValueUniques { get; set; }
 
+    public bool FilterTablets { get; set; }
+
     public int? MinimumUniqueExaltedValue { get; set; }
 
     /// <summary>

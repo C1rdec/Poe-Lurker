@@ -1,5 +1,6 @@
 namespace PoeLurker.Core.Services;
 
+using System.Numerics;
 using System.Text.RegularExpressions;
 
 public static class FilterText
@@ -9,6 +10,31 @@ public static class FilterText
     internal const string ExceptionalPresentation = "SetFontSize 45\n    SetTextColor 231 0 0 255\n    SetBackgroundColor 30 0 65 255\n    SetBorderColor 30 0 65 255\n    PlayAlertSound 6 300\n    PlayEffect Purple\n    MinimapIcon 0 Purple Diamond";
 
     private static readonly Regex VersionPattern = new(@"^#\s*VERSION:\s*(\S+)", RegexOptions.Multiline);
+    private const string TabletCategory = "PrecursorTablets";
+    private static readonly (string Name, string Presentation)[] TabletTiers =
+    [
+        ("S", "SetFontSize 45\n    SetTextColor 255 0 0 255\n    SetBorderColor 255 0 0 255\n    SetBackgroundColor 255 255 255 255\n    PlayAlertSound 6 300\n    PlayEffect Red\n    MinimapIcon 0 Red Star"),
+        ("A", "SetFontSize 45\n    SetTextColor 255 255 255 255\n    SetBorderColor 255 255 255 255\n    SetBackgroundColor 220 0 255 255\n    PlayAlertSound 1 300\n    PlayEffect Red\n    MinimapIcon 0 Red Hexagon"),
+        ("B", "SetFontSize 42\n    SetTextColor 0 0 0 255\n    SetBorderColor 0 0 0 255\n    SetBackgroundColor 220 0 255 255\n    PlayAlertSound 2 300\n    PlayEffect Purple\n    MinimapIcon 1 Yellow Hexagon"),
+    ];
+
+    // Index bits represent Normal, Magic, and Rare respectively.
+    private static readonly string[] TabletRarityConditions =
+    [
+        "",
+        "Rarity == Normal",
+        "Rarity == Magic",
+        "Rarity <= Magic",
+        "Rarity == Rare",
+        "Rarity < Unique\n    Rarity != Magic",
+        "Rarity >= Magic\n    Rarity < Unique",
+        "Rarity < Unique",
+    ];
+
+    private static readonly int[][] TabletRarityCovers = Enumerable.Range(1, 127)
+        .OrderBy(mask => BitOperations.PopCount((uint)mask))
+        .Select(mask => Enumerable.Range(1, 7).Where(rarities => (mask & (1 << (rarities - 1))) != 0).ToArray())
+        .ToArray();
 
     public static string GetVersion(string content)
     {
@@ -69,7 +95,70 @@ public static class FilterText
             return "Unique";
         }
 
-        return category == "PrecursorTablets" && (variant is "Normal" or "Magic" or "Rare") ? variant : null;
+        return category == TabletCategory && (variant is "Normal" or "Magic" or "Rare") ? variant : null;
+    }
+
+    public static string GetTabletRules(IEnumerable<FilterEconomyItem> items, double exaltedRate)
+    {
+        var tablets = items
+            .Where(item => item.Category == TabletCategory && GetMarketRarity(item.Category, item.Variant) != null
+                && double.IsFinite(item.DivineValue) && item.DivineValue > 0)
+            .GroupBy(item => item.BaseType, StringComparer.Ordinal)
+            .OrderBy(group => group.Key, StringComparer.Ordinal)
+            .Select(group => (BaseType: group.Key, TierRarities: GetTabletTierRarities(group, exaltedRate)))
+            .ToArray();
+        var blocks = new List<string>();
+
+        for (var tier = 0; tier < TabletTiers.Length; tier++)
+        {
+            var bases = tablets.Where(tablet => tablet.TierRarities[tier] != 0)
+                .Select(tablet => (tablet.BaseType, Required: tablet.TierRarities[tier],
+                    Allowed: tablet.TierRarities.Take(tier + 1).Aggregate(0, (mask, rarities) => mask | rarities)))
+                .ToArray();
+            if (bases.Length == 0)
+            {
+                continue;
+            }
+
+            // Try rarity-condition combinations by block count. Higher tiers have already matched,
+            // so those rarities can also appear in a lower-tier block for the same base.
+            var cover = TabletRarityCovers.First(conditions => bases.All(tablet =>
+                (conditions.Where(condition => (condition & tablet.Allowed) == condition)
+                    .Aggregate(0, (mask, condition) => mask | condition) & tablet.Required) == tablet.Required));
+            foreach (var condition in cover)
+            {
+                var names = string.Join(' ', bases.Where(tablet => (condition & tablet.Allowed) == condition
+                        && (condition & tablet.Required) != 0)
+                    .Select(tablet => $"\"{tablet.BaseType}\""));
+                var (name, presentation) = TabletTiers[tier];
+                blocks.Add($"# Tablets - {name} tier\nShow\n    BaseType == {names}\n    {TabletRarityConditions[condition]}\n    {presentation}");
+            }
+        }
+
+        return string.Join("\n\n", blocks);
+    }
+
+    private static int[] GetTabletTierRarities(IEnumerable<FilterEconomyItem> items, double exaltedRate)
+    {
+        var tierRarities = new int[TabletTiers.Length];
+        foreach (var rarity in items.GroupBy(item => item.Variant))
+        {
+            var divineValue = rarity.Min(item => item.DivineValue);
+            var exaltedValue = divineValue * exaltedRate;
+            var tier = divineValue >= 1 ? 0 : exaltedValue >= 15 ? 1 : exaltedValue >= 5 ? 2 : -1;
+            if (tier >= 0)
+            {
+                tierRarities[tier] |= rarity.Key switch
+                {
+                    "Normal" => 1,
+                    "Magic" => 2,
+                    "Rare" => 4,
+                    _ => 0,
+                };
+            }
+        }
+
+        return tierRarities;
     }
 
     public static string GetLowValueUniqueRule(IEnumerable<FilterEconomyItem> items, double exaltedRate, int minimumExaltedValue)
@@ -96,9 +185,9 @@ public static class FilterText
         var prices = items.Select(item => (Item: item, Rarity: GetMarketRarity(item.Category, item.Variant))).ToArray();
         var uniqueBases = prices.Where(price => price.Rarity == "Unique")
             .Select(price => price.Item.BaseType).ToHashSet(StringComparer.Ordinal);
-        var tabletBases = prices.Where(price => price.Item.Category == "PrecursorTablets")
+        var tabletBases = prices.Where(price => price.Item.Category == TabletCategory)
             .Select(price => price.Item.BaseType).ToHashSet(StringComparer.Ordinal);
-        var blocks = prices.Where(price => price.Rarity != null || !tabletBases.Contains(price.Item.BaseType))
+        var blocks = prices.Where(price => price.Rarity == "Unique" || !tabletBases.Contains(price.Item.BaseType))
             .GroupBy(price => (price.Item.BaseType, price.Rarity))
             .Where(group => (completePrices || group.Key.Rarity != "Unique")
                 && group.All(price => double.IsFinite(price.Item.DivineValue) && price.Item.DivineValue >= 10))

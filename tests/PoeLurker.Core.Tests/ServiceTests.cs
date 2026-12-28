@@ -219,8 +219,9 @@ public class ServiceTests
             var token = TestContext.Current.CancellationToken;
             var original = await files.GetBaseAsync("https://example.test/base.filter", token);
             const string rules = "Show\n    Rarity Rare";
-            var rulesPath = Path.Combine(filterDirectory, "PoeLurker", "Poe-Lurker-Rules.filter");
-            var expectedMain = "Import \"PoeLurker/Poe-Lurker-Rules.filter\"\n\n" + original;
+            var rulesDirectory = Path.Combine(filterDirectory, "PoeLurker");
+            var rulesPath = Path.Combine(rulesDirectory, "Poe-Lurker-Rules.filter");
+            var expectedMain = "Import \"PoeLurker/Poe-Lurker-Rules.filter\" Optional\n\n" + original;
             await File.WriteAllTextAsync(placeholder, rules + "\n\n" + original, token);
             Assert.False(await files.MatchesContentAsync(rules, original, token));
 
@@ -242,6 +243,10 @@ public class ServiceTests
             File.Delete(rulesPath);
             Assert.False(files.HasFilterFiles);
             Assert.False(await files.MatchesContentAsync(rules, original, token));
+            Directory.Delete(rulesDirectory);
+            Assert.False(files.HasFilterFiles);
+            Assert.False(await files.MatchesContentAsync(rules, original, token));
+            Assert.Equal(expectedMain, await File.ReadAllTextAsync(placeholder, token));
             await files.WriteAsync(rules, original, token);
             await files.WriteAsync(null, original, token);
             files.EnsureFilterFileExists();

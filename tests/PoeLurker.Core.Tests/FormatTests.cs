@@ -90,16 +90,67 @@ public class FormatTests
     }
 
     [Fact]
-    public void NeverSinkExceptionalTabletUsesItsQuotedRarity()
+    public void ExceptionalHighlightLeavesRegularTabletsToTabletFilter()
     {
         var rules = FilterText.GetValuableItemRules([
             new("PrecursorTablets", "Overseer Tablet", "Overseer Tablet", 12, 50, "Normal"),
             new("PrecursorTablets", "Unknown Tablet", "Unknown Tablet", 12, 50),
+            new("UniqueTablets", "Unique Overseer", "Overseer Tablet", 12, 50),
         ], completePrices: true);
 
-        Assert.Contains("BaseType == \"Overseer Tablet\"\n    Rarity == Normal", rules);
+        Assert.Contains("BaseType == \"Overseer Tablet\"\n    Rarity == Unique", rules);
         Assert.DoesNotContain("Unknown Tablet", rules);
-        Assert.DoesNotContain("Rarity == Magic", rules);
+        Assert.DoesNotContain("Rarity == Normal", rules);
+    }
+
+    [Fact]
+    public void TabletTiersUseInclusiveCutoffsAndCombineCompatibleRarities()
+    {
+        var rules = FilterText.GetTabletRules([
+            new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", 1, 50, "Normal"),
+            new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", .15, 50, "Magic"),
+            new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", .99, 50, "Rare"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .15, 50, "Normal"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .15, 50, "Magic"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", .15, 50, "Rare"),
+            new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .05, 50, "Normal"),
+            new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .049, 50, "Magic"),
+            new("PrecursorTablets", "Temple Tablet", "Temple Tablet", .149, 50, "Rare"),
+            new("PrecursorTablets", "Overseer Tablet", "Overseer Tablet", 20, 50),
+            new("UniqueTablets", "Unique Expedition", "Expedition Tablet", 20, 50),
+        ], exaltedRate: 100);
+
+        Assert.Collection(rules.Split("\n\n"),
+            block =>
+            {
+                Assert.Contains("BaseType == \"Abyss Tablet\"\n    Rarity == Normal", block);
+                Assert.Contains("MinimapIcon 0 Red Star", block);
+            },
+            block =>
+            {
+                Assert.Contains("BaseType == \"Abyss Tablet\" \"Ritual Tablet\"\n    Rarity < Unique", block);
+                Assert.Contains("MinimapIcon 0 Red Hexagon", block);
+            },
+            block =>
+            {
+                Assert.Contains("BaseType == \"Temple Tablet\"\n    Rarity < Unique\n    Rarity != Magic", block);
+                Assert.Contains("MinimapIcon 1 Yellow Hexagon", block);
+            });
+    }
+
+    [Fact]
+    public void TabletRulesShareBlocksAcrossOverlappingRarityGroups()
+    {
+        var rules = FilterText.GetTabletRules([
+            new("PrecursorTablets", "Abyss Tablet", "Abyss Tablet", 1, 50, "Normal"),
+            new("PrecursorTablets", "Breach Tablet", "Breach Tablet", 1, 50, "Magic"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Normal"),
+            new("PrecursorTablets", "Ritual Tablet", "Ritual Tablet", 1, 50, "Magic"),
+        ], exaltedRate: 100);
+
+        Assert.Collection(rules.Split("\n\n"),
+            block => Assert.Contains("BaseType == \"Abyss Tablet\" \"Ritual Tablet\"\n    Rarity == Normal", block),
+            block => Assert.Contains("BaseType == \"Breach Tablet\" \"Ritual Tablet\"\n    Rarity == Magic", block));
     }
 
     [Fact]

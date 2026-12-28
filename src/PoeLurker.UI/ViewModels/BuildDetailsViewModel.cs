@@ -351,6 +351,25 @@ public class BuildDetailsViewModel : Caliburn.Micro.PropertyChangedBase
         }
     }
 
+    public bool FilterTablets
+    {
+        get => _itemFilterService.FilterTablets;
+        set
+        {
+            if (_player != _playerService.SettingsPlayer || FilterTablets == value)
+            {
+                return;
+            }
+
+            _itemFilterService.FilterTablets = value;
+            NotifyOfPropertyChange();
+            if (ItemFilterEnabled)
+            {
+                _ = ApplyFilter();
+            }
+        }
+    }
+
     public async Task SelectNinjaSound()
     {
         if (_player != _playerService.SettingsPlayer)

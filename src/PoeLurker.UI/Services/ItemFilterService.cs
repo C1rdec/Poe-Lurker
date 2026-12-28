@@ -360,6 +360,16 @@ public class ItemFilterService
         }
     }
 
+    public bool FilterTablets
+    {
+        get => _playerService.SettingsPlayer.FilterTablets;
+        set
+        {
+            _playerService.SettingsPlayer.FilterTablets = value;
+            _playerService.Save();
+        }
+    }
+
     public bool HighlightValuableItems
     {
         get => _playerService.SettingsPlayer.HighlightValuableItems;
@@ -638,6 +648,7 @@ public class ItemFilterService
 
             var valuableRules = string.Empty;
             var lowValueUniqueRule = string.Empty;
+            var tabletRules = string.Empty;
             if (selection.UsesEconomy)
             {
                 await UpdateEconomyAsync();
@@ -656,6 +667,11 @@ public class ItemFilterService
                     {
                         lowValueUniqueRule = FilterText.GetLowValueUniqueRule(items, economy.DivineRates["exalted"], minimum);
                     }
+
+                    if (selection.FilterTablets && economy.SchemaVersion == 2)
+                    {
+                        tabletRules = FilterText.GetTabletRules(items, economy.DivineRates["exalted"]);
+                    }
                 }
             }
 
@@ -664,8 +680,8 @@ public class ItemFilterService
                 valuableRules = "# Exceptional - 10+ Divine Orbs\n" + valuableRules;
             }
 
-            var rules = FilterText.Compose(selection.AdditionalRules,
-                FilterText.Compose(lowValueUniqueRule, FilterText.Compose(valuableRules, selection.BuildRules)));
+            var economyRules = FilterText.Compose(tabletRules, FilterText.Compose(lowValueUniqueRule, valuableRules));
+            var rules = FilterText.Compose(selection.AdditionalRules, FilterText.Compose(economyRules, selection.BuildRules));
 
             if (!Current())
             {
@@ -730,7 +746,7 @@ public class ItemFilterService
         catalog ??= ItemDataLoader.Default.Current;
         return new(GetBaseFilterUrl(baseFilter, style), additionalFilter?.TrimEnd() ?? string.Empty,
             GetBuildFilterRule(catalog), HighlightValuableItems, GetCustomNinjaSoundPath(),
-            HideLowValueUniques ? MinimumUniqueExaltedValue : null, catalog);
+            HideLowValueUniques ? MinimumUniqueExaltedValue : null, FilterTablets, catalog);
     }
 
     private string GetCustomNinjaSoundPath() => HighlightValuableItems && HasCustomNinjaSound
@@ -835,8 +851,8 @@ public class ItemFilterService
     }
 
     private sealed record FilterSelection(string BaseFilterUrl, string AdditionalRules, string BuildRules,
-        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue, ItemBaseTypes Catalog)
+        bool HighlightValuableItems, string CustomSoundPath, int? MinimumUniqueExaltedValue, bool FilterTablets, ItemBaseTypes Catalog)
     {
-        public bool UsesEconomy => HighlightValuableItems || MinimumUniqueExaltedValue.HasValue;
+        public bool UsesEconomy => HighlightValuableItems || MinimumUniqueExaltedValue.HasValue || FilterTablets;
     }
 }

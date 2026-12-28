@@ -41,6 +41,7 @@ public static class SampleViewModels
                 HighlightValuableItems = sample is "valuable-items-on" or "valuable-items-custom-sound" or "advanced-empty",
                 HasCustomNinjaSound = sample == "valuable-items-custom-sound",
                 HideLowValueUniques = sample == "unique-filter-on",
+                FilterTablets = sample == "tablet-filter-on",
                 HighlightWeapon = sample is "weapon-element" or "weapon-element-menu" or "weapon-element-hidden",
                 SelectedWeaponClass = sample is "weapon-element" or "weapon-element-menu" ? "Wands & Staves" : "Daggers",
                 SelectedWeaponElement = sample == "weapon-element" ? "Chaos" : "Any element",
@@ -676,6 +677,7 @@ public sealed class BuildDetailsSampleViewModel : PropertyChangedBase
     public bool HasCustomFilter => !string.IsNullOrWhiteSpace(AdditionalFilterDraft);
 
     public bool HideLowValueUniques { get; set; }
+    public bool FilterTablets { get; set; }
 
     public int MinimumUniqueExaltedValue { get; set; } = 5;
 
