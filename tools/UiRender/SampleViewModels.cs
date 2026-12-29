@@ -220,8 +220,6 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool KingsmarchEnabled { get; set; }
 
-    public WaystoneTutorialViewModel WaystoneTutorial { get; } = new(1.2);
-
     public HotkeySampleViewModel HideoutHotkey { get; set; } = new("Hideout", Modifiers.None, KeyCode.F5);
 
     public HotkeySampleViewModel KingsmarchHotkey { get; set; } = new("Kingsmarch", Modifiers.None, KeyCode.None);

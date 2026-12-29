@@ -102,7 +102,6 @@ public class SettingsViewModel : Screen
         _settingService = settingsService;
         _hotkeyService = hotkeyService;
         _soundService = soundService;
-        WaystoneTutorial = new WaystoneTutorialViewModel(settingsService.TradebarScaling);
         DisplayName = "Settings";
         _excludePropertyNames = GetExcludedPropertyNames();
         PropertyChanged += SettingsViewModel_PropertyChanged;
@@ -391,7 +390,6 @@ public class SettingsViewModel : Screen
         set
         {
             _settingService.UiScaling = value;
-            WaystoneTutorial.Preview.ContentScale = _settingService.TradebarScaling;
             NotifyOfPropertyChange();
         }
     }
@@ -626,8 +624,6 @@ public class SettingsViewModel : Screen
             NotifyOfPropertyChange();
         }
     }
-
-    public WaystoneTutorialViewModel WaystoneTutorial { get; }
 
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].

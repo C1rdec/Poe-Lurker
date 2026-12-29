@@ -402,18 +402,6 @@
                                Style="{StaticResource BuildOverlay.Hint}" />
                 </StackPanel>
             </TabItem>
-            <TabItem Header="Experimental" Tag="{x:Static models:SettingsTab.Experimental}">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="24,10,24,8">
-                        <ContentControl Content="Experimental" Style="{StaticResource BuildOverlay.PageHeader}" />
-                        <Border Margin="0,14,0,0"
-                                Padding="16,2"
-                                Style="{StaticResource BuildOverlay.Card}">
-                            <ContentControl x:Name="WaystoneTutorial" Margin="0,12,0,12" Focusable="False" />
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
-            </TabItem>
             <TabItem Header="Advanced" Tag="{x:Static models:SettingsTab.Advanced}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <Grid Margin="24,10,24,12">
