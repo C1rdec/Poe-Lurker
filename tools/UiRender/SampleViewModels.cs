@@ -227,6 +227,14 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public HotkeySampleViewModel KingsmarchHotkey { get; set; } = new("Kingsmarch", Modifiers.None, KeyCode.None);
 
     public bool DivineRatioEnabled { get; set; } = true;
+    public bool IncomingTradeEnabled { get; set; }
+    public bool OutgoingTradeEnabled { get; set; }
+    public string TradeTestStatus => "Check the incoming trade bar for the test whisper to ExampleCharacter.";
+
+    public void TestTradeBar()
+    {
+    }
+
     public bool FactionWarEnabled { get; set; } = true;
     public bool ShowBulbOverlaysInAllAreas { get; set; }
 

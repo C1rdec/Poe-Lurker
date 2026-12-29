@@ -59,6 +59,7 @@ public partial class TradebarView : Window
             Height = 1,
 
             WindowStyle = WindowStyle.ToolWindow, // Set window style as ToolWindow to avoid its icon in AltTab
+            ShowActivated = false,
             ShowInTaskbar = false,
         };
 

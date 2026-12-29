@@ -360,6 +360,48 @@
                     </Button>
                 </StackPanel>
             </TabItem>
+            <TabItem Header="Trade" Tag="{x:Static models:SettingsTab.Trade}">
+                <StackPanel Margin="24,10,24,12">
+                    <ContentControl Content="Trade" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <Border Margin="0,14,0,0"
+                            Padding="16,2"
+                            Style="{StaticResource BuildOverlay.Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="46" />
+                                <RowDefinition Height="46" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Incoming trade bar" />
+                            <Controls:ToggleSwitch Grid.Column="1"
+                                                   AutomationProperties.Name="Incoming trade bar"
+                                                   IsOn="{Binding IncomingTradeEnabled}"
+                                                   Style="{StaticResource Settings.Switch}" />
+                            <Rectangle Grid.ColumnSpan="2" Style="{StaticResource RowDivider}" />
+                            <TextBlock Grid.Row="1"
+                                       Style="{StaticResource BuildOverlay.RowLabel}"
+                                       Text="Outgoing trade bar" />
+                            <Controls:ToggleSwitch Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   AutomationProperties.Name="Outgoing trade bar"
+                                                   IsOn="{Binding OutgoingTradeEnabled}"
+                                                   Style="{StaticResource Settings.Switch}" />
+                        </Grid>
+                    </Border>
+                    <Button x:Name="TestTradeBar"
+                            Margin="0,14,0,0"
+                            HorizontalAlignment="Left"
+                            Content="Send test whisper"
+                            ToolTip="Send a sample buy whisper to your active character."
+                            Style="{StaticResource BuildOverlay.BevelButton}" />
+                    <TextBlock Margin="0,8,0,0"
+                               Text="{Binding TradeTestStatus}"
+                               Style="{StaticResource BuildOverlay.Hint}" />
+                </StackPanel>
+            </TabItem>
             <TabItem Header="Experimental" Tag="{x:Static models:SettingsTab.Experimental}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="24,10,24,8">

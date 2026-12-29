@@ -96,6 +96,7 @@ internal sealed class GameSession : IDisposable
     public event EventHandler FactionWarStandingsChanged;
 
     public DockingHelper Docking { get; private set; }
+    public PoeKeyboardHelper Commands { get; private set; }
     public KeyboardLurker Keyboard { get; private set; }
     public MouseLurker Mouse { get; private set; }
     private ClipboardLurker Clipboard { get; set; }
@@ -103,16 +104,16 @@ internal sealed class GameSession : IDisposable
     public void Attach(ProcessService process, SettingsService settings, HotkeyService hotkeys)
     {
         Docking = new DockingHelper(_processId, settings);
-        var commands = new PoeKeyboardHelper(_processId);
-        Keyboard = new KeyboardLurker(_processId, settings, hotkeys, commands);
+        Commands = new PoeKeyboardHelper(_processId);
+        Keyboard = new KeyboardLurker(_processId, settings, hotkeys, Commands);
         Mouse = new MouseLurker(_processId, settings);
-        Clipboard = new ClipboardLurker(commands, settings);
-        ItemFilter.ApplyInGameAsync = commands.ItemFilter;
+        Clipboard = new ClipboardLurker(Commands, settings);
+        ItemFilter.ApplyInGameAsync = Commands.ItemFilter;
 
         _container.RegisterInstance(typeof(ProcessService), null, process);
         _container.RegisterInstance(typeof(ClientLurker), null, Client);
         _container.RegisterInstance(typeof(DockingHelper), null, Docking);
-        _container.RegisterInstance(typeof(PoeKeyboardHelper), null, commands);
+        _container.RegisterInstance(typeof(PoeKeyboardHelper), null, Commands);
         _container.RegisterInstance(typeof(KeyboardLurker), null, Keyboard);
         _container.RegisterInstance(typeof(MouseLurker), null, Mouse);
         _container.RegisterInstance(typeof(ClipboardLurker), null, Clipboard);

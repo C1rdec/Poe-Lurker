@@ -106,6 +106,11 @@ public class DockingHelper : IDisposable
     /// </summary>
     public bool IsWindowInForeground => _windowHandle == Native.GetForegroundWindow();
 
+    /// <summary>
+    /// Gets whether an overlay can be shown with the current foreground window.
+    /// </summary>
+    public bool CanShowOverlay => !_settingsService.HideInBackground || IsGameOrLurkerInForeground();
+
     public IntPtr GameWindowHandle => _windowHandle;
 
     /// <summary>
@@ -210,9 +215,7 @@ public class DockingHelper : IDisposable
                     return;
                 }
 
-                var inForeground = false;
-                var foregroundWindow = Native.GetForegroundWindow();
-                GetWindowThreadProcessId(foregroundWindow, out var processId);
+                var inForeground = IsGameOrLurkerInForeground();
 
                 var style = Native.GetWindowLong(_windowHandle, -16);
                 if (_currentWindowStyle != style)
@@ -229,11 +232,6 @@ public class DockingHelper : IDisposable
 
                     _currentWindowStyle = style;
                     InvokeWindowMove();
-                }
-
-                if (processId == _myProcess.Id || foregroundWindow == _windowHandle)
-                {
-                    inForeground = true;
                 }
 
                 if (PoeApplicationContext.InForeground != inForeground)
@@ -270,6 +268,13 @@ public class DockingHelper : IDisposable
                 return;
             }
         }
+    }
+
+    private bool IsGameOrLurkerInForeground()
+    {
+        var foregroundWindow = Native.GetForegroundWindow();
+        GetWindowThreadProcessId(foregroundWindow, out var processId);
+        return processId == _myProcess.Id || foregroundWindow == _windowHandle;
     }
 
     /// <summary>

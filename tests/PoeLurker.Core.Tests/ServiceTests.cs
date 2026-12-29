@@ -277,12 +277,25 @@ public class ServiceTests
 
         Assert.Equal("saved-id", service.UserId);
         Assert.Equal(0.25, service.AlertVolume);
-        Assert.True(service.IncomingTradeEnabled);
+        Assert.False(service.IncomingTradeEnabled);
+        Assert.False(service.OutgoingTradeEnabled);
         Assert.True(service.DivineRatioEnabled);
         Assert.True(service.FactionWarEnabled);
         service.Save();
         service.Save(raiseEvent: false);
         Assert.Equal(new[] { "persist", "notify", "persist" }, calls);
+    }
+
+    [Theory]
+    [InlineData("""{"UserId":"saved-id","IncomingTradeEnabled":true}""", true, false)]
+    [InlineData("""{"UserId":"saved-id","OutgoingTradeEnabled":true}""", false, true)]
+    public void TradeBarsHonorIndependentSavedOptIns(string json, bool incoming, bool outgoing)
+    {
+        var settings = JsonSerializer.Deserialize<Settings>(json)!;
+        var service = new SettingsService(settings, () => { });
+
+        Assert.Equal(incoming, service.IncomingTradeEnabled);
+        Assert.Equal(outgoing, service.OutgoingTradeEnabled);
     }
 
     [Fact]

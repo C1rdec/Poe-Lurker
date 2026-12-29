@@ -52,7 +52,9 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private readonly BuildService _buildService;
     private bool _overlaysStarted;
     private BuildTimelineViewModel _skillTimelineOverlay;
+    private TradebarViewModel _incomingTradeBarOverlay;
     private OutgoingbarViewModel _outgoingTradeBarOverlay;
+    private readonly SemaphoreSlim _tradeBarRefresh = new(1);
     private PopupViewModel _popup;
     private ManaBulbViewModel _manaBulbOverlay;
     private HideoutViewModel _hideoutOverlay;
@@ -113,6 +115,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _keyCodeService = keyCodeService;
         _container = container;
         _settingsViewModel = settingsViewModel;
+        _settingsViewModel.SendTradeTestWhisper = SendTradeTestWhisperAsync;
 
         _openingTask = WaitForPoe();
         _ = ObserveAsync(pathOfBuildingService.InitializeAsync(), "initialize the build planner");
@@ -412,16 +415,8 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
     private async void SettingsService_OnSave(object sender, EventArgs e)
     {
+        await ObserveAsync(Execute.OnUIThreadAsync(RefreshTradeBarsAsync), "update the trade bars");
         await CheckPledgeStatus();
-
-        if (_settingsService.OutgoingTradeEnabled)
-        {
-            await ShowViewModel(_outgoingTradeBarOverlay);
-        }
-        else
-        {
-            await HideViewModel(_outgoingTradeBarOverlay);
-        }
 
         if (_settingsService.HideoutEnabled)
         {
@@ -430,6 +425,65 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         else
         {
             await HideViewModel(_hideoutOverlay);
+        }
+    }
+
+    private async Task RefreshTradeBarsAsync()
+    {
+        await _tradeBarRefresh.WaitAsync();
+        try
+        {
+            _incomingTradeBarOverlay = await UpdateTradeBarAsync(_incomingTradeBarOverlay, _settingsService.IncomingTradeEnabled);
+            _outgoingTradeBarOverlay = await UpdateTradeBarAsync(_outgoingTradeBarOverlay, _settingsService.OutgoingTradeEnabled);
+        }
+        finally
+        {
+            _tradeBarRefresh.Release();
+        }
+    }
+
+    private async Task<string> SendTradeTestWhisperAsync()
+    {
+        var session = _session;
+        var playerName = session?.Player.ActivePlayer?.Name;
+        if (_closing || session?.Commands == null || string.IsNullOrWhiteSpace(playerName))
+        {
+            return "Enter the game with an active character to send a test whisper.";
+        }
+
+        if (_incomingTradeBarOverlay is not { IsActive: true })
+        {
+            return "Enable the incoming trade bar and save settings first.";
+        }
+
+        var message = TradeEventHelper.CreateTestBuyWhisper(_settingsService.RecentLeagueName);
+        await session.Commands.Whisper(playerName, message);
+        return $"Check the incoming trade bar for the test whisper to {playerName}.";
+    }
+
+    private async Task<T> UpdateTradeBarAsync<T>(T overlay, bool enabled) where T : PoeOverlayBase
+    {
+        if (_closing || !_overlaysStarted || !enabled)
+        {
+            await DeactivateItemAsync(overlay);
+            return null;
+        }
+
+        if (overlay is { IsActive: true })
+        {
+            return overlay;
+        }
+
+        var newOverlay = _container.GetInstance<T>();
+        try
+        {
+            await ShowViewModel(newOverlay);
+            return newOverlay;
+        }
+        catch
+        {
+            await DeactivateItemAsync(newOverlay);
+            throw;
         }
     }
 
@@ -457,7 +511,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _session.Player.PlayerChanged += RefreshMapLurker;
 
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
-            _outgoingTradeBarOverlay = _container.GetInstance<OutgoingbarViewModel>();
             _popup = _container.GetInstance<PopupViewModel>();
             _manaBulbOverlay = _container.GetInstance<ManaBulbViewModel>();
             _afkService = _container.GetInstance<AfkService>();
@@ -468,11 +521,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
             ShowViewModel(_buildViewModel);
             ShowViewModel(_helpOverlay);
-
-            if (_settingsService.OutgoingTradeEnabled)
-            {
-                ShowViewModel(_outgoingTradeBarOverlay);
-            }
 
             if (_settingsService.HideoutEnabled)
             {
@@ -550,6 +598,13 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             return;
         }
 
+        _overlaysStarted = false;
+        await ObserveAsync(RefreshTradeBarsAsync(), "close the trade bars");
+        if (_closing)
+        {
+            return;
+        }
+
         CleanUp();
         _openingTask = WaitForPoe();
     }
@@ -604,6 +659,8 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
 
         _overlaysStarted = false;
+        _incomingTradeBarOverlay = null;
+        _outgoingTradeBarOverlay = null;
 
         if (_processLurker != null)
         {
@@ -716,6 +773,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _overlaysStarted = true;
         var affixServiceTask = AffixService.InitializeAsync();
         ShowOverlays();
+        await ObserveAsync(RefreshTradeBarsAsync(), "open the trade bars");
 
         await ShowStartupMessage();
         await CheckPledgeStatus();

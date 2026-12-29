@@ -29,8 +29,6 @@ public sealed class Settings
         ThankYouMessage = DefaultThankYouMessage;
 
         ShowWelcome = true;
-        IncomingTradeEnabled = true;
-        OutgoingTradeEnabled = true;
         ToolTipEnabled = true;
         ClipboardEnabled = true;
         AutoKickEnabled = true;

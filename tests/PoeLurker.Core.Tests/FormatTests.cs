@@ -1,6 +1,8 @@
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
+using PoeLurker.Patreon.Events;
+using PoeLurker.Patreon.Models;
 using System.Text.Json;
 using Xunit;
 
@@ -15,6 +17,22 @@ public class FormatTests
     [InlineData(null, false)]
     public void RecognizesTradeWhispers(string whisper, bool expected)
         => Assert.Equal(expected, TradeEventHelper.IsTradeMessage(whisper));
+
+    [Theory]
+    [InlineData("Standard")]
+    [InlineData(null)]
+    public void TestBuyWhisperParsesAsAnIncomingTrade(string league)
+    {
+        var message = TradeEventHelper.CreateTestBuyWhisper(league);
+        var trade = TradeEvent.TryParse($"2025/02/23 12:56:55 402482437 cff94598 [INFO Client 20384] @From ExampleCharacter: {message}");
+
+        Assert.NotNull(trade);
+        Assert.Equal("ExampleCharacter", trade.PlayerName);
+        Assert.Equal("Orb of Chance", trade.ItemName);
+        Assert.Equal(1, trade.Price.NumberOfCurrencies);
+        Assert.Equal(CurrencyType.Chaos, trade.Price.CurrencyType);
+        Assert.Equal(league, trade.LeagueName);
+    }
 
     [Fact]
     public void PreservesBaseFilterAndPutsCustomRulesFirst()

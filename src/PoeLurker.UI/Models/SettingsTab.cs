@@ -34,4 +34,9 @@ public enum SettingsTab
     /// The Lurker Pro tab.
     /// </summary>
     LurkerPro,
+
+    /// <summary>
+    /// The Trade tab.
+    /// </summary>
+    Trade,
 }

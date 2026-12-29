@@ -26,7 +26,7 @@ using ProcessLurker;
 /// Represent the trade bar.
 /// </summary>
 /// <seealso cref="PoeLurker.UI.ViewModels.PoeOverlayBase" />
-public class TradebarViewModel : PoeOverlayBase, IDisposable
+public class TradebarViewModel : PoeOverlayBase
 {
     #region Fields
 
@@ -38,8 +38,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     private readonly List<OfferViewModel> _activeOffers = [];
     private readonly List<TradeEvent> _soldOffers;
     private readonly SoundService _soundService;
-    private readonly PushBulletService _pushBulletService;
-    private readonly PushHoverService _pushHoverService;
     private readonly StashTabService _stashTabService;
 
     #endregion
@@ -55,10 +53,7 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <param name="dockingHelper">The docking helper.</param>
     /// <param name="keyboardHelper">The keyboard helper.</param>
     /// <param name="settingsService">The settings service.</param>
-    /// <param name="windowManager">The window manager.</param>
     /// <param name="soundService">The sound service.</param>
-    /// <param name="pushBulletService">The PushBullet service.</param>
-    /// <param name="pushHoverService">The PushHover service.</param>
     /// <param name="stashTabService">The stash tab service.</param>
     public TradebarViewModel(
         ClientLurker clientLurker,
@@ -68,16 +63,12 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         PoeKeyboardHelper keyboardHelper,
         SettingsService settingsService,
         SoundService soundService,
-        PushBulletService pushBulletService,
-        PushHoverService pushHoverService,
         StashTabService stashTabService)
         : base(dockingHelper, processLurker, settingsService)
     {
         _keyboardHelper = keyboardHelper;
         _soundService = soundService;
         _clientLurker = clientLurker;
-        _pushBulletService = pushBulletService;
-        _pushHoverService = pushHoverService;
         _stashTabService = stashTabService;
 
         _keyboardLurker = keyboardLurker;
@@ -127,27 +118,6 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         {
             await _keyboardHelper.Search(activeOffer.BuildSearchItemName());
             _stashTabService.PlaceMarker(activeOffer.Event.Location);
-        }
-    }
-
-    /// <summary>
-    /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
-    /// </summary>
-    public void Dispose()
-    {
-        Dispose(true);
-    }
-
-    /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
-    /// </summary>
-    /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
-    protected virtual void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            _pushBulletService?.Dispose();
-            _pushHoverService?.Dispose();
         }
     }
 
@@ -283,33 +253,27 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// </summary>
     /// <param name="sender">The sender.</param>
     /// <param name="e">The trade event.</param>
-    private async void Lurker_IncomingOffer(object sender, TradeEvent e)
+    private void Lurker_IncomingOffer(object sender, TradeEvent e)
     {
-        if (TradeOffers.Any(o => o.Event.Equals(e)))
-        {
-            return;
-        }
-
-        var alreadySold = CheckIfOfferIsAlreadySold(e);
-        if (alreadySold && SettingsService.IgnoreAlreadySold)
-        {
-            return;
-        }
-
-        if (SettingsService.AlertEnabled)
-        {
-            PlayAlert();
-        }
-
-        if (PoeApplicationContext.IsAfk)
-        {
-            await _pushBulletService.SendTradeMessageAsync(e);
-            await _pushHoverService.SendTradeMessageAsync(e);
-        }
-
         Execute.OnUIThread(() =>
         {
+            if (!IsActive || TradeOffers.Any(o => o.Event.Equals(e)))
+            {
+                return;
+            }
+
+            var alreadySold = CheckIfOfferIsAlreadySold(e);
+            if (alreadySold && SettingsService.IgnoreAlreadySold)
+            {
+                return;
+            }
+
             TradeOffers.Add(new OfferViewModel(e, _keyboardHelper, _context, SettingsService, alreadySold, DockingHelper));
+
+            if (SettingsService.AlertEnabled)
+            {
+                PlayAlert();
+            }
         });
     }
 
@@ -546,8 +510,14 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// </summary>
     private void ClearAll()
     {
+        foreach (var offer in TradeOffers)
+        {
+            offer.Dispose();
+        }
+
         TradeOffers.Clear();
         _activeOffers.Clear();
+        _stashTabService.Close();
 
         NotifyOfPropertyChange("ActiveOffer");
     }
@@ -570,15 +540,7 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         _clientLurker.PlayerLeft -= Lurker_PlayerLeft;
         if (close)
         {
-            Execute.OnUIThread(() =>
-            {
-                foreach (var offer in TradeOffers)
-                {
-                    offer.Dispose();
-                }
-
-                TradeOffers.Clear();
-            });
+            Execute.OnUIThread(ClearAll);
         }
 
         return base.OnDeactivateAsync(close, token);
@@ -587,14 +549,8 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <summary>
     /// Called when activating.
     /// </summary>
-    protected async override Task OnActivatedAsync(CancellationToken token)
+    protected override Task OnActivatedAsync(CancellationToken token)
     {
-        if (SettingsService.ConnectedToPatreon)
-        {
-            await _pushBulletService.CheckPledgeStatus();
-            await _pushHoverService.CheckPledgeStatus();
-        }
-
         _keyboardLurker.MainActionPressed += KeyboardLurker_MainActionPressed;
         _keyboardLurker.WhisperPressed += KeyboardLurker_WhisperPressed;
         _keyboardLurker.InvitePressed += KeyboardLurker_InvitePressed;
@@ -606,7 +562,16 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
         _clientLurker.PlayerJoined += Lurker_PlayerJoined;
         _clientLurker.PlayerLeft += Lurker_PlayerLeft;
 
-        await base.OnActivatedAsync(token);
+        return base.OnActivatedAsync(token);
+    }
+
+    protected override void OnViewLoaded(object view)
+    {
+        base.OnViewLoaded(view);
+        if (!DockingHelper.CanShowOverlay)
+        {
+            HideView();
+        }
     }
 
     /// <summary>
@@ -615,8 +580,7 @@ public class TradebarViewModel : PoeOverlayBase, IDisposable
     /// <param name="windowInformation">The window information.</param>
     protected override void SetWindowPosition(PoeWindowInformation windowInformation)
     {
-        // When Poe Lurker is updated we save the settings before the view are loaded
-        if (View == null)
+        if (View == null || windowInformation == null)
         {
             return;
         }

@@ -95,6 +95,7 @@ public class ClipboardLurker : IDisposable
         var currentText = e.Content as string;
         if (string.IsNullOrEmpty(currentText) ||
             _lastClipboardText == currentText ||
+            ClipboardHelper.IsPastedText(currentText) ||
             Native.IsKeyPressed(Native.VirtualKeyStates.VK_LSHIFT))
         {
             return;

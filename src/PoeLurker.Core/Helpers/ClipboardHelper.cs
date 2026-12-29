@@ -26,9 +26,10 @@ public static class ClipboardHelper
     private static readonly ItemParser ItemParser = new();
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly SemaphoreSlim ClipboardAccess = new(1, 1);
-    private static PendingRestore _pendingRestore;
+    private static volatile PendingRestore _pendingRestore;
+    private static volatile string _pasteText;
 
-    private sealed record PendingRestore(string Text, uint ClipboardSequence);
+    private sealed record PendingRestore(string Text, string PasteText, uint ClipboardSequence);
 
     #endregion
 
@@ -54,6 +55,17 @@ public static class ClipboardHelper
         });
     }
 
+    internal static bool IsPastedText(string text)
+    {
+        if (text == _pasteText)
+        {
+            return true;
+        }
+
+        var pending = _pendingRestore;
+        return pending != null && text == pending.PasteText && pending.ClipboardSequence == Native.GetClipboardSequenceNumber();
+    }
+
     internal static async Task PasteTextAsync(string text, Action paste)
     {
         await ClipboardAccess.WaitAsync();
@@ -70,8 +82,9 @@ public static class ClipboardHelper
                 return;
             }
 
+            _pasteText = text;
             await TextCopy.ClipboardService.SetTextAsync(text);
-            var restore = new PendingRestore(previousText, Native.GetClipboardSequenceNumber());
+            var restore = new PendingRestore(previousText, text, Native.GetClipboardSequenceNumber());
             _pendingRestore = restore;
 
             try
@@ -85,6 +98,7 @@ public static class ClipboardHelper
         }
         finally
         {
+            _pasteText = null;
             ClipboardAccess.Release();
         }
     }
@@ -100,7 +114,6 @@ public static class ClipboardHelper
                 return;
             }
 
-            _pendingRestore = null;
             if (Native.GetClipboardSequenceNumber() == restore.ClipboardSequence)
             {
                 await TextCopy.ClipboardService.SetTextAsync(restore.Text ?? string.Empty).ConfigureAwait(false);
@@ -112,6 +125,11 @@ public static class ClipboardHelper
         }
         finally
         {
+            if (ReferenceEquals(_pendingRestore, restore))
+            {
+                _pendingRestore = null;
+            }
+
             ClipboardAccess.Release();
         }
     }

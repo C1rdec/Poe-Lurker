@@ -68,6 +68,8 @@ public class SettingsViewModel : Screen
     private readonly HttpClient _httpClient;
     private bool _refreshingItemCatalog;
     private string _itemCatalogStatus;
+    private bool _sendingTradeTestWhisper;
+    private string _tradeTestStatus;
 
     #endregion
 
@@ -278,6 +280,64 @@ public class SettingsViewModel : Screen
         {
             _settingService.DivineRatioEnabled = value;
             NotifyOfPropertyChange();
+        }
+    }
+
+    public bool IncomingTradeEnabled
+    {
+        get => _settingService.IncomingTradeEnabled;
+        set
+        {
+            _settingService.IncomingTradeEnabled = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
+    public bool OutgoingTradeEnabled
+    {
+        get => _settingService.OutgoingTradeEnabled;
+        set
+        {
+            _settingService.OutgoingTradeEnabled = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
+    internal Func<Task<string>> SendTradeTestWhisper { get; set; }
+
+    public bool CanTestTradeBar => !_sendingTradeTestWhisper;
+
+    public string TradeTestStatus
+    {
+        get => _tradeTestStatus;
+        private set => Set(ref _tradeTestStatus, value);
+    }
+
+    public async Task TestTradeBar()
+    {
+        if (!CanTestTradeBar)
+        {
+            return;
+        }
+
+        _sendingTradeTestWhisper = true;
+        NotifyOfPropertyChange(nameof(CanTestTradeBar));
+        TradeTestStatus = string.Empty;
+        try
+        {
+            TradeTestStatus = SendTradeTestWhisper == null
+                ? "Enter the game with an active character to send a test whisper."
+                : await SendTradeTestWhisper();
+        }
+        catch (Exception ex)
+        {
+            Logger.Warn(ex, "Could not send a test trade whisper.");
+            TradeTestStatus = "The test whisper could not be sent.";
+        }
+        finally
+        {
+            _sendingTradeTestWhisper = false;
+            NotifyOfPropertyChange(nameof(CanTestTradeBar));
         }
     }
 
@@ -1152,6 +1212,8 @@ public class SettingsViewModel : Screen
             nameof(NeedsUpdate),
             nameof(CanRefreshItemCatalog),
             nameof(ItemCatalogStatus),
+            nameof(CanTestTradeBar),
+            nameof(TradeTestStatus),
         };
     }
 

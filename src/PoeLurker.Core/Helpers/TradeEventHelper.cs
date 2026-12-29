@@ -34,6 +34,15 @@ public static class TradeEventHelper
     #region Properties
 
     /// <summary>
+    /// Creates a buy whisper for testing the trade bar without a real listing.
+    /// </summary>
+    public static string CreateTestBuyWhisper(string league)
+    {
+        const string message = "Hi, I would like to buy your Orb of Chance listed for 1 Chaos Orb";
+        return string.IsNullOrWhiteSpace(league) ? message : $"{message} in {league}.";
+    }
+
+    /// <summary>
     /// Determines whether [is trade message] [the specified message].
     /// </summary>
     /// <param name="message">The message.</param>

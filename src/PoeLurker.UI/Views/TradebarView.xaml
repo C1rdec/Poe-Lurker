@@ -8,6 +8,7 @@
         AllowsTransparency="True"
         Background="Transparent"
         Icon="/Assets/TradeBarIcon.ico"
+        ShowActivated="False"
         ShowInTaskbar="False"
         Topmost="True"
         WindowStyle="None"
