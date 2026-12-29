@@ -27,7 +27,7 @@ public class ItemFilterService
 
     private const int VeryStrictIndex = 4;
     private const string HideExaltedOrbsRule = "Hide\n    BaseType == \"Exalted Orb\"";
-    private const string HideSupportGemsRules = "Hide\n    Class == \"Support Gems\"\n\nHide\n    BaseType \"Uncut Support Gem\"";
+    private const string HideSupportGemsRule = "Hide\n    BaseType \"Uncut Support Gem (Level 1)\" \"Uncut Support Gem (Level 2)\" \"Uncut Support Gem (Level 3)\" \"Uncut Support Gem (Level 4)\" \"Uncut Support Gem (Level 5)\"";
 
     private static readonly Logger Logger = LogManager.GetCurrentClassLogger();
     private static readonly TimeSpan FilterApplyDelay = TimeSpan.FromMilliseconds(250);
@@ -707,17 +707,19 @@ public class ItemFilterService
                 valuableRules = "# Exceptional - 10+ Divine Orbs\n" + valuableRules;
             }
 
-            var generatedRules = FilterText.Compose(tabletRules, FilterText.Compose(lowValueUniqueRule, selection.BuildRules));
-            var rules = FilterText.Compose(valuableRules, FilterText.Compose(selection.AdditionalRules, generatedRules));
+            var rules = FilterText.Compose(tabletRules, FilterText.Compose(lowValueUniqueRule, selection.BuildRules));
             if (selection.HideSupportGems)
             {
-                rules = FilterText.Compose(HideSupportGemsRules, rules);
+                rules = FilterText.Compose(HideSupportGemsRule, rules);
             }
 
             if (selection.HideExaltedOrbs)
             {
                 rules = FilterText.Compose(HideExaltedOrbsRule, rules);
             }
+
+            rules = FilterText.Compose(valuableRules, rules);
+            rules = FilterText.Compose(selection.AdditionalRules, rules);
 
             if (!Current())
             {

@@ -198,7 +198,7 @@ internal sealed class ItemBaseTypes
             return null;
         }
 
-        return $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor 80 235 210\n    Continue";
+        return $"Show\n    BaseType == {names}\n    Rarity >= Magic\n    Rarity < Unique\n    AreaLevel < {FilterText.CampaignEndAreaLevel}\n    SetBorderColor 80 235 210\n    Continue";
     }
 
     private static string QuoteNames(IEnumerable<BaseType> items) => string.Join(' ', items.Select(item => $"\"{item.Name}\""));
