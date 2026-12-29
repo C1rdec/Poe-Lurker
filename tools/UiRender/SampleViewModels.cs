@@ -28,6 +28,7 @@ public static class SampleViewModels
             "LifeBulbView" => new LifeBulbSampleViewModel(),
             "FactionWarView" => new FactionWarSampleViewModel(sample),
             "FactionWarMapView" => CreateFactionWarMapSample(sample),
+            "CurrencyPricesView" => new CurrencyPricesSampleViewModel(sample),
             "ManaBulbView" => new ManaBulbSampleViewModel(),
             "BuildDetailsView" => new BuildDetailsSampleViewModel
             {
@@ -49,6 +50,33 @@ public static class SampleViewModels
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
         };
+    }
+
+    private sealed class CurrencyPricesSampleViewModel(string sample) : PropertyChangedBase
+    {
+        public string LeagueName => "Conquerors of Wraeclast";
+        public bool HasMarketPage => true;
+        public bool Failed => sample == "failed";
+        public string Status => sample switch
+        {
+            "loading" => "Loading currency prices…",
+            "failed" => "Could not load currency prices.",
+            _ => null,
+        };
+
+        public IReadOnlyList<CurrencyPriceRow> Rows => Status != null ? [] :
+        [
+            new(new("Fracturing Orb", "Fracturing", "152.8", "Chaos", new("Divine Orb", [2.14, 8.87, 6.38, 6.71, 18.76, 69.02, 59.82], 59.82))),
+            new(new("Divine Orb", "Divine", "38.1", "Chaos", new("Chaos Orb", [0, 1, 4, 3, 6, 6, 7.9], 7.9))),
+            new(new("Perfect Jeweller's Orb", "PerfectJeweller", "5.3", "Chaos", new("Chaos Orb", [-9, -8, -23, -21, -30, -53, -59], -59))),
+            new(new("Chaos Orb", "Chaos", "10", "Exalted", new("Divine Orb", [0, -1, -4, -3, -5, -6, -7.3], -7.3))),
+            new(new("Orb of Annulment", "Annulment", "6.2", "Exalted", new("Divine Orb", [7.74, 14.29, 1.02, 1.39, 2.9, 12.37, 26.05], 26.05))),
+            new(new("Orb of Chance", "Chance", "4.8", "Exalted", new("Exalted Orb", [0, 2, 1.4, 3.5, 2.9, 3, 5.6], 5.6))),
+            new(new("Orb of Alchemy", "Alchemy", "<0.1", "Exalted", null)),
+        ];
+
+        public void RetryPrices() { }
+        public void OpenMarketPage() { }
     }
 
     // Child content (cal:View.Model) is located by name; map FooSampleViewModel to PoeLurker.UI.Views.FooView.
@@ -469,6 +497,8 @@ public sealed class LifeBulbSampleViewModel : PropertyChangedBase
     public IEnumerable<float?> DivineTrendSamples { get; } = [0, -1, 1, 2, 1, 3];
 
     public bool DebugEnabled => false;
+
+    public void OpenCurrencyPrices() { }
 
     public void OpenDivineRatioSettings()
     {

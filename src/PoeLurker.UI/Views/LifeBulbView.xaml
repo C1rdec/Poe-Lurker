@@ -13,7 +13,7 @@
     <Window.Resources>
         <ResourceDictionary Source="/Styles/BuildOverlay.xaml" />
     </Window.Resources>
-    <Grid x:Name="Overlay">
+    <Grid>
         <Grid x:Name="RatioDisplay" LayoutUpdated="RatioDisplay_LayoutUpdated">
             <Viewbox HorizontalAlignment="Left" VerticalAlignment="Bottom">
                 <Ellipse x:Name="BulbEllipse"
@@ -26,9 +26,13 @@
                 </Ellipse>
             </Viewbox>
             <Viewbox Margin="4" VerticalAlignment="Center" StretchDirection="DownOnly">
-                <Border Width="240"
-                        Padding="8,6"
-                        TextElement.Foreground="{Binding LifeForeground, FallbackValue=White, TargetNullValue=White}">
+                <!-- A layered window needs nonzero alpha for the entire quote to receive clicks. -->
+                <Button x:Name="OpenCurrencyPrices" Width="240" Padding="8,6"
+                        Background="#01000000"
+                        Style="{StaticResource BuildOverlay.IconButton}"
+                        AutomationProperties.Name="Open currency prices"
+                        ToolTip="Open currency prices"
+                        Foreground="{Binding LifeForeground, FallbackValue=White, TargetNullValue=White}">
                     <StackPanel>
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" TextElement.FontSize="32">
                             <Image Width="46" Height="46" Source="/Assets/Poe2/Divine.png" AutomationProperties.Name="One Divine Orb" />
@@ -52,7 +56,7 @@
                             </controls:Sparkline.Style>
                         </controls:Sparkline>
                     </StackPanel>
-                </Border>
+                </Button>
             </Viewbox>
         </Grid>
         <!-- The layered window needs a nonzero alpha for the gear's hit area. -->

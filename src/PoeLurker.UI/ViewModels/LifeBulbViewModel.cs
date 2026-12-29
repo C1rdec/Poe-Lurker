@@ -6,6 +6,7 @@
 
 namespace PoeLurker.UI.ViewModels;
 
+using System.Windows;
 using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
@@ -13,6 +14,7 @@ using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
+using PoeLurker.UI.Views;
 using ProcessLurker;
 
 /// <summary>
@@ -26,7 +28,9 @@ public class LifeBulbViewModel : BulbViewModelBase
     private const int QuoteWidth = 248;
     private readonly IEventAggregator _eventAggregator;
     private readonly SettingsViewModel _settings;
+    private readonly IWindowManager _windowManager;
     private GameSession _session;
+    private volatile CurrencyPricesViewModel _currencyPrices;
 
     #endregion
 
@@ -41,17 +45,20 @@ public class LifeBulbViewModel : BulbViewModelBase
     /// <param name="settingsService">The settings service.</param>
     /// <param name="eventAggregator">The event aggregator.</param>
     /// <param name="settings">The settings view model.</param>
+    /// <param name="windowManager">The window manager.</param>
     public LifeBulbViewModel(
         DockingHelper dockingHelper,
         ProcessService processLurker,
         ClientLurker clientLurker,
         SettingsService settingsService,
         IEventAggregator eventAggregator,
-        SettingsViewModel settings)
+        SettingsViewModel settings,
+        IWindowManager windowManager)
         : base(dockingHelper, processLurker, settingsService, clientLurker)
     {
         _eventAggregator = eventAggregator;
         _settings = settings;
+        _windowManager = windowManager;
     }
 
     #endregion
@@ -89,11 +96,66 @@ public class LifeBulbViewModel : BulbViewModelBase
         return _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 
+    public async Task OpenCurrencyPrices()
+    {
+        if (_session?.Poe2Ninja is not { } ninja || _currencyPrices != null)
+        {
+            return;
+        }
+
+        var prices = new CurrencyPricesViewModel(ninja);
+        _currencyPrices = prices;
+        prices.Deactivated += (_, args) =>
+        {
+            if (args.WasClosed)
+            {
+                ClearCurrencyPrices();
+            }
+
+            return Task.CompletedTask;
+        };
+
+        (View as LifeBulbView)?.SetClickThrough(true);
+        try
+        {
+            await _windowManager.ShowWindowAsync(prices, settings: GameCenteredWindow.CreateSettings(DockingHelper));
+        }
+        catch
+        {
+            ClearCurrencyPrices();
+            throw;
+        }
+    }
+
+    private void ClearCurrencyPrices()
+    {
+        _currencyPrices = null;
+        (View as LifeBulbView)?.SetClickThrough(false);
+    }
+
+    private void GameMouseButtonDown(object sender, IntPtr window)
+    {
+        var prices = _currencyPrices;
+        if (prices == null || !DockingHelper.IsGameWindow(window))
+        {
+            return;
+        }
+
+        Execute.BeginOnUIThread(() =>
+        {
+            if (ReferenceEquals(_currencyPrices, prices) && prices.GetView() is Window { IsVisible: true } view)
+            {
+                view.Close();
+            }
+        });
+    }
+
     internal void AttachSession(GameSession session)
     {
         _session = session;
         session.HideoutOrTownChanged += Session_HideoutOrTownChanged;
         session.DivineCurrencyLineChanged += Session_DivineCurrencyLineChanged;
+        session.Mouse.MouseButtonDown += GameMouseButtonDown;
     }
 
     protected override void OnViewLoaded(object view)
@@ -124,16 +186,22 @@ public class LifeBulbViewModel : BulbViewModelBase
         });
     }
 
-    protected override Task OnDeactivateAsync(bool close, CancellationToken cancellationToken)
+    protected override async Task OnDeactivateAsync(bool close, CancellationToken cancellationToken)
     {
         if (close && _session != null)
         {
             _session.HideoutOrTownChanged -= Session_HideoutOrTownChanged;
             _session.DivineCurrencyLineChanged -= Session_DivineCurrencyLineChanged;
+            _session.Mouse.MouseButtonDown -= GameMouseButtonDown;
             _session = null;
+
+            if (_currencyPrices is { } prices)
+            {
+                await prices.TryCloseAsync();
+            }
         }
 
-        return base.OnDeactivateAsync(close, cancellationToken);
+        await base.OnDeactivateAsync(close, cancellationToken);
     }
 
     /// <summary>

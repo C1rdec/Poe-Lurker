@@ -80,6 +80,7 @@ internal sealed class GameSession : IDisposable
     public ClientLurker Client { get; }
     public PlayerService Player { get; }
     public ItemFilterService ItemFilter { get; }
+    public Poe2NinjaService Poe2Ninja => _poe2Ninja;
 
     /// <summary>Gets the latest PoE 2 Divine Orb quote cached for this session.</summary>
     public CurrencyLine DivineCurrencyLine => _divineCurrencyLine;

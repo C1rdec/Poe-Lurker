@@ -70,19 +70,10 @@ public sealed class FactionWarViewModel : BulbViewModelBase
             }
             return Task.CompletedTask;
         };
-        var settings = new Dictionary<string, object>
-        {
-            [nameof(FactionWarMapView.GameWindowHandle)] = DockingHelper.GameWindowHandle,
-        };
-        if (DockingHelper.TryGetWindowBounds(out var bounds))
-        {
-            settings[nameof(Window.WindowStartupLocation)] = WindowStartupLocation.Manual;
-            settings[nameof(FactionWarMapView.GameBounds)] = bounds;
-        }
         try
         {
             _manaBulb?.SetClickThrough(true);
-            await _windowManager.ShowWindowAsync(map, settings: settings);
+            await _windowManager.ShowWindowAsync(map, settings: GameCenteredWindow.CreateSettings(DockingHelper));
             if (ReferenceEquals(_map, map))
             {
                 FocusOpenMap();
