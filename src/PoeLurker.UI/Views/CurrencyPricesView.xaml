@@ -63,7 +63,7 @@
                                     <ColumnDefinition Width="3*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="Name" Margin="16,0" Style="{StaticResource CurrencyHeader}" />
-                                <TextBlock Grid.Column="1" Text="Value" HorizontalAlignment="Right" Margin="0,0,14,0"
+                                <TextBlock Grid.Column="1" Text="Value" HorizontalAlignment="Center"
                                            Style="{StaticResource CurrencyHeader}" />
                                 <TextBlock Grid.Column="2" Text="7-day trend" HorizontalAlignment="Right" Margin="0,0,22,0"
                                            Style="{StaticResource CurrencyHeader}" ToolTip="poe.ninja’s highest-volume trading pair for each currency" />
@@ -101,23 +101,20 @@
                                                                 VerticalAlignment="Center" Margin="0,0,14,0">
                                                         <TextBlock Text="{Binding Value}" FontSize="21" VerticalAlignment="Center"
                                                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                                        <Image Source="{Binding UnitIcon}" ToolTip="{Binding UnitName}" Width="24" Height="24" Margin="7,0,0,0">
-                                                            <Image.Style>
-                                                                <Style TargetType="Image">
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding UnitIcon}" Value="{x:Null}">
-                                                                            <Setter Property="Visibility" Value="Collapsed" />
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </Image.Style>
-                                                        </Image>
+                                                        <Image Source="{Binding UnitIcon}" ToolTip="{Binding UnitName}" Width="32" Height="32"
+                                                               Margin="8,0,9,0" />
+                                                        <TextBlock Text="{Binding UnitLabel}" Width="48" FontSize="15" VerticalAlignment="Center"
+                                                                   Foreground="#92897B" />
                                                     </StackPanel>
                                                     <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
                                                                 VerticalAlignment="Center" Margin="0,0,22,0" ToolTip="{Binding TrendTooltip}">
-                                                        <Polyline Points="{Binding Sparkline}" Width="80" Height="22" Margin="0,0,12,0"
-                                                                  Stroke="{StaticResource BuildOverlay.Brushes.Gold}" StrokeThickness="1.5"
-                                                                  Visibility="{Binding HasTrend, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                                        <Grid Width="80" Height="22" Margin="0,0,12,0"
+                                                              Visibility="{Binding HasTrend, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                            <Path Data="{Binding Sparkline}" Fill="{StaticResource BuildOverlay.Brushes.Gold}"
+                                                                  Opacity="0.2" IsHitTestVisible="False" />
+                                                            <Path Data="{Binding Sparkline}" Stroke="{StaticResource BuildOverlay.Brushes.Gold}"
+                                                                  StrokeThickness="1.5" />
+                                                        </Grid>
                                                         <TextBlock Text="{Binding Trend}" Foreground="{Binding TrendBrush}" MinWidth="68"
                                                                    TextAlignment="Right" FontSize="17" VerticalAlignment="Center" />
                                                     </StackPanel>
