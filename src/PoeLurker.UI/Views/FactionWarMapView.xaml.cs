@@ -2,15 +2,17 @@ namespace PoeLurker.UI.Views;
 
 using System.Windows;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
 using PoeLurker.Core.Models;
 
 public partial class FactionWarMapView : GameCenteredWindow
 {
     private FrameworkElement _highlightedCaptureRow;
 
-    public FactionWarMapView() => InitializeComponent();
+    public FactionWarMapView()
+    {
+        InitializeComponent();
+        AnimateEntranceOnLoad(MapPanel, verticalOffset: 8, initialOpacity: .7, slideMilliseconds: 160, fadeMilliseconds: 90);
+    }
 
     private void HighlightCapture(object sender, MouseEventArgs e)
     {
@@ -47,26 +49,5 @@ public partial class FactionWarMapView : GameCenteredWindow
     {
         base.OnActivated(e);
         Keyboard.Focus(CastleMap);
-    }
-
-    private void AnimateEntrance(object sender, RoutedEventArgs e)
-    {
-        Loaded -= AnimateEntrance;
-        if (!SystemParameters.ClientAreaAnimation)
-        {
-            return;
-        }
-
-        var offset = new TranslateTransform();
-        MapPanel.RenderTransform = offset;
-        offset.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(8, 0, TimeSpan.FromMilliseconds(160))
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            FillBehavior = FillBehavior.Stop,
-        });
-        MapPanel.BeginAnimation(OpacityProperty, new DoubleAnimation(.7, 1, TimeSpan.FromMilliseconds(90))
-        {
-            FillBehavior = FillBehavior.Stop,
-        });
     }
 }

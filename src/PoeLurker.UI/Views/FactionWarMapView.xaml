@@ -7,7 +7,7 @@
         WindowStyle="None" ResizeMode="CanResize" Topmost="True" WindowStartupLocation="CenterScreen" Background="#0E0E0D"
         Foreground="{DynamicResource BuildOverlay.Brushes.Text}" ShowActivated="True"
         FocusManager.FocusedElement="{Binding ElementName=CastleMap}"
-        FontFamily="pack://application:,,,/Assets/#Fontin" UseLayoutRounding="True" Loaded="AnimateEntrance">
+        FontFamily="pack://application:,,,/Assets/#Fontin" UseLayoutRounding="True">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6" />
     </WindowChrome.WindowChrome>

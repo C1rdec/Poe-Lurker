@@ -23,7 +23,7 @@
             </Style>
         </ResourceDictionary>
     </views:GameCenteredWindow.Resources>
-    <Border BorderThickness="1.5" CornerRadius="6" BorderBrush="{StaticResource BuildOverlay.Brushes.Frame}"
+    <Border x:Name="PricesPanel" BorderThickness="1.5" CornerRadius="6" BorderBrush="{StaticResource BuildOverlay.Brushes.Frame}"
             Background="{StaticResource BuildOverlay.Brushes.Panel}">
         <Border Margin="4" Padding="16,0" BorderThickness="1" CornerRadius="4"
                 BorderBrush="{StaticResource BuildOverlay.Brushes.CardBorder}">
