@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-29T21:23:07.914968+00:00",
+  "updatedAtUtc": "2026-12-29T22:23:00.160569+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -19689,6 +19689,85 @@
       },
       "lines": [
         {
+          "id": 232,
+          "itemId": "Temporalis Silk Robe",
+          "detailsId": "temporalis-silk-robe",
+          "name": "Temporalis",
+          "baseType": "Silk Robe",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1BpbGdyaW1zSW1hZ2UiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/69db95b9aa/PilgrimsImage.png",
+          "flavourText": "The final element the tale-women\r\nmastered was Time itself.",
+          "levelRequired": 64,
+          "category": "Body Armour",
+          "primaryValue": 6448,
+          "listingCount": 64,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 194.4,
+            "data": [
+              0,
+              22.37,
+              17.12,
+              19.96,
+              52.51,
+              57.76,
+              194.4
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(100-150) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "+(10-20)% to all [ElementalDamage|Elemental] [Resistances]",
+              "optional": false,
+              "statIds": [
+                "base_resist_all_elements_%"
+              ]
+            },
+            {
+              "text": "(5-30)% of Damage taken [Recoup|Recouped] as Life",
+              "optional": false,
+              "statIds": [
+                "damage_taken_goes_to_life_over_4_seconds_%"
+              ]
+            },
+            {
+              "text": "(5-30)% of Damage taken [Recoup|Recouped] as Mana",
+              "optional": false,
+              "statIds": [
+                "damage_taken_goes_to_mana_%"
+              ]
+            },
+            {
+              "text": "Skills have -(2-1.01) seconds to Cooldown",
+              "optional": false,
+              "statIds": [
+                "unique_cooldown_modifier_ms"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (164-294)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 64",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 37",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 728,
           "itemId": "Temporalis Runemastered Silk Robe",
           "detailsId": "temporalis-runemastered-silk-robe",
@@ -19767,85 +19846,6 @@
             },
             {
               "text": "[Intelligence|Int]: 61",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 232,
-          "itemId": "Temporalis Silk Robe",
-          "detailsId": "temporalis-silk-robe",
-          "name": "Temporalis",
-          "baseType": "Silk Robe",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1BpbGdyaW1zSW1hZ2UiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/69db95b9aa/PilgrimsImage.png",
-          "flavourText": "The final element the tale-women\r\nmastered was Time itself.",
-          "levelRequired": 64,
-          "category": "Body Armour",
-          "primaryValue": 3950,
-          "listingCount": 37,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 80.35,
-            "data": [
-              0,
-              22.37,
-              17.12,
-              19.96,
-              52.51,
-              57.76,
-              80.35
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(100-150) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "+(10-20)% to all [ElementalDamage|Elemental] [Resistances]",
-              "optional": false,
-              "statIds": [
-                "base_resist_all_elements_%"
-              ]
-            },
-            {
-              "text": "(5-30)% of Damage taken [Recoup|Recouped] as Life",
-              "optional": false,
-              "statIds": [
-                "damage_taken_goes_to_life_over_4_seconds_%"
-              ]
-            },
-            {
-              "text": "(5-30)% of Damage taken [Recoup|Recouped] as Mana",
-              "optional": false,
-              "statIds": [
-                "damage_taken_goes_to_mana_%"
-              ]
-            },
-            {
-              "text": "Skills have -(2-1.01) seconds to Cooldown",
-              "optional": false,
-              "statIds": [
-                "unique_cooldown_modifier_ms"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (164-294)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 64",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 37",
               "optional": false
             }
           ]
@@ -37236,6 +37236,138 @@
           ]
         },
         {
+          "id": 240,
+          "itemId": "Hand of Wisdom and Action Spiral Wraps",
+          "detailsId": "hand-of-wisdom-and-action-spiral-wraps",
+          "name": "Hand of Wisdom and Action",
+          "baseType": "Spiral Wraps",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9IYW5kT2ZXaXNkb21BbmRBY3Rpb24iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4445974994/HandOfWisdomAndAction.png",
+          "flavourText": "She thinks and we act.\r\nShe acts and we think.\r\nFragments of the whole that washes clean the skies.",
+          "levelRequired": 33,
+          "category": "Gloves",
+          "primaryValue": 0.1221,
+          "listingCount": 949,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 24.77,
+            "data": [
+              0,
+              -15.06,
+              24.13,
+              -17.98,
+              -12.63,
+              55.18,
+              24.77
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(15-25) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "+(15-25) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "1% increased [Attack] Speed per 20 [Dexterity]",
+              "optional": false,
+              "statIds": [
+                "attack_speed_+%_per_20_dex"
+              ]
+            },
+            {
+              "text": "Adds 1 to 10 Lightning Damage to [Attack|Attacks] per 20 [Intelligence]",
+              "optional": false,
+              "statIds": [
+                "minimum_added_lightning_damage_to_attacks_per_20_intelligence",
+                "maximum_added_lightning_damage_to_attacks_per_20_intelligence"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: 43",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: 15",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 33",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 24",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 241,
+          "itemId": "Thrillsteel Spired Greathelm",
+          "detailsId": "thrillsteel-spired-greathelm",
+          "name": "Thrillsteel",
+          "baseType": "Spired Greathelm",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvVGhyaWxsc3RlZWwiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5356ecced3/Thrillsteel.png",
+          "flavourText": "We may fight, and we may die, but in these\r\nmoments of blood and battle, we truly live.",
+          "levelRequired": 27,
+          "category": "Helmet",
+          "primaryValue": 0.1221,
+          "listingCount": 1921,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 64.6,
+            "data": [
+              0,
+              68.08,
+              63.75,
+              8.2,
+              15.26,
+              36.48,
+              64.6
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "[Onslaught]",
+              "optional": false,
+              "statIds": [
+                "base_should_have_onslaught_from_stat"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (149-176)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (27-30)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 40",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 478,
           "itemId": "Edyrn's Tusks Runemastered Iron Cuirass",
           "detailsId": "edyrns-tusks-runemastered-iron-cuirass",
@@ -38824,6 +38956,86 @@
           ]
         },
         {
+          "id": 231,
+          "itemId": "Cloak of Flame Silk Robe",
+          "detailsId": "cloak-of-flame-silk-robe",
+          "name": "Cloak of Flame",
+          "baseType": "Silk Robe",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0Nsb2FrT2ZGbGFtZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3f662adf6/CloakOfFlame.png",
+          "flavourText": "He who sows an ember shall reap an inferno.",
+          "levelRequired": 22,
+          "category": "Body Armour",
+          "primaryValue": 0.116,
+          "listingCount": 2795,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 137.1,
+            "data": [
+              0,
+              -15.06,
+              -17.25,
+              -17.98,
+              -12.63,
+              3.45,
+              137.1
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(30-50) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "+(30-49)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(30-50)% reduced [Ignite|Ignite] Duration on you",
+              "optional": false,
+              "statIds": [
+                "base_self_ignite_duration_-%"
+              ]
+            },
+            {
+              "text": "50% of [Physical|Physical] Damage taken as [Fire|Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "physical_hit_and_dot_damage_%_taken_as_fire"
+              ]
+            },
+            {
+              "text": "25 to 35 [Fire|Fire] [Thorns|Thorns] damage",
+              "optional": false,
+              "statIds": [
+                "thorns_minimum_base_fire_damage",
+                "thorns_maximum_base_fire_damage"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (94-140)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (22-30)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 37",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 635,
           "itemId": "Silverthorne Runemastered Spiked Buckler",
           "detailsId": "silverthorne-runemastered-spiked-buckler",
@@ -38990,138 +39202,6 @@
             },
             {
               "text": "[Intelligence|Int]: 31",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 240,
-          "itemId": "Hand of Wisdom and Action Spiral Wraps",
-          "detailsId": "hand-of-wisdom-and-action-spiral-wraps",
-          "name": "Hand of Wisdom and Action",
-          "baseType": "Spiral Wraps",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9IYW5kT2ZXaXNkb21BbmRBY3Rpb24iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/4445974994/HandOfWisdomAndAction.png",
-          "flavourText": "She thinks and we act.\r\nShe acts and we think.\r\nFragments of the whole that washes clean the skies.",
-          "levelRequired": 33,
-          "category": "Gloves",
-          "primaryValue": 0.106,
-          "listingCount": 762,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 8.3,
-            "data": [
-              0,
-              -15.06,
-              24.13,
-              -17.98,
-              -12.63,
-              55.18,
-              8.3
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(15-25) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "+(15-25) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "1% increased [Attack] Speed per 20 [Dexterity]",
-              "optional": false,
-              "statIds": [
-                "attack_speed_+%_per_20_dex"
-              ]
-            },
-            {
-              "text": "Adds 1 to 10 Lightning Damage to [Attack|Attacks] per 20 [Intelligence]",
-              "optional": false,
-              "statIds": [
-                "minimum_added_lightning_damage_to_attacks_per_20_intelligence",
-                "maximum_added_lightning_damage_to_attacks_per_20_intelligence"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: 43",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: 15",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 33",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 24",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 24",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 241,
-          "itemId": "Thrillsteel Spired Greathelm",
-          "detailsId": "thrillsteel-spired-greathelm",
-          "name": "Thrillsteel",
-          "baseType": "Spired Greathelm",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvVGhyaWxsc3RlZWwiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5356ecced3/Thrillsteel.png",
-          "flavourText": "We may fight, and we may die, but in these\r\nmoments of blood and battle, we truly live.",
-          "levelRequired": 27,
-          "category": "Helmet",
-          "primaryValue": 0.106,
-          "listingCount": 1696,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 42.87,
-            "data": [
-              0,
-              68.08,
-              63.75,
-              8.2,
-              15.26,
-              36.48,
-              42.87
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "[Onslaught]",
-              "optional": false,
-              "statIds": [
-                "base_should_have_onslaught_from_stat"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (149-176)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (27-30)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 40",
               "optional": false
             }
           ]
@@ -43498,178 +43578,6 @@
           ]
         },
         {
-          "id": 231,
-          "itemId": "Cloak of Flame Silk Robe",
-          "detailsId": "cloak-of-flame-silk-robe",
-          "name": "Cloak of Flame",
-          "baseType": "Silk Robe",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0Nsb2FrT2ZGbGFtZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c3f662adf6/CloakOfFlame.png",
-          "flavourText": "He who sows an ember shall reap an inferno.",
-          "levelRequired": 22,
-          "category": "Body Armour",
-          "primaryValue": 0.05299,
-          "listingCount": 2579,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 8.3,
-            "data": [
-              0,
-              -15.06,
-              -17.25,
-              -17.98,
-              -12.63,
-              3.45,
-              8.3
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(30-50) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "+(30-49)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(30-50)% reduced [Ignite|Ignite] Duration on you",
-              "optional": false,
-              "statIds": [
-                "base_self_ignite_duration_-%"
-              ]
-            },
-            {
-              "text": "50% of [Physical|Physical] Damage taken as [Fire|Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "physical_hit_and_dot_damage_%_taken_as_fire"
-              ]
-            },
-            {
-              "text": "25 to 35 [Fire|Fire] [Thorns|Thorns] damage",
-              "optional": false,
-              "statIds": [
-                "thorns_minimum_base_fire_damage",
-                "thorns_maximum_base_fire_damage"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (94-140)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (22-30)",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 37",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 237,
-          "itemId": "Candlemaker Sombre Gloves",
-          "detailsId": "candlemaker-sombre-gloves",
-          "name": "Candlemaker",
-          "baseType": "Sombre Gloves",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9DYW5kbGVtYWtlciIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c4ecb2c1cc/Candlemaker.png",
-          "flavourText": "You can be the wick or the wax. Either way, your light goes out and mine goes on.",
-          "levelRequired": 12,
-          "category": "Gloves",
-          "primaryValue": 0.05299,
-          "listingCount": 8360,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -52.38,
-            "data": [
-              0,
-              -76.72,
-              -63.61,
-              -63.93,
-              -82.63,
-              -86.99,
-              -52.38
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(50-80)% increased [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "(30-50)% increased [Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "fire_damage_+%"
-              ]
-            },
-            {
-              "text": "(10-20)% reduced [Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "cold_damage_+%"
-              ]
-            },
-            {
-              "text": "+(20-40)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "-(20-10)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "[Flammability] [BuffMagnitude|Magnitude] is doubled",
-              "optional": false,
-              "statIds": [
-                "chance_to_ignite_is_doubled"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (22-30)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (12-30)",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 17",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (4-19) Candlemaker's Incinerate",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 520,
           "itemId": "Facebreaker Stocky Mitts",
           "detailsId": "facebreaker-stocky-mitts",
@@ -45566,6 +45474,98 @@
           ]
         },
         {
+          "id": 237,
+          "itemId": "Candlemaker Sombre Gloves",
+          "detailsId": "candlemaker-sombre-gloves",
+          "name": "Candlemaker",
+          "baseType": "Sombre Gloves",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9DYW5kbGVtYWtlciIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c4ecb2c1cc/Candlemaker.png",
+          "flavourText": "You can be the wick or the wax. Either way, your light goes out and mine goes on.",
+          "levelRequired": 12,
+          "category": "Gloves",
+          "primaryValue": 0.02429,
+          "listingCount": 8718,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -78.17,
+            "data": [
+              0,
+              -76.72,
+              -63.61,
+              -63.93,
+              -82.63,
+              -86.99,
+              -78.17
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(50-80)% increased [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "(30-50)% increased [Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "fire_damage_+%"
+              ]
+            },
+            {
+              "text": "(10-20)% reduced [Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "cold_damage_+%"
+              ]
+            },
+            {
+              "text": "+(20-40)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "-(20-10)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "[Flammability] [BuffMagnitude|Magnitude] is doubled",
+              "optional": false,
+              "statIds": [
+                "chance_to_ignite_is_doubled"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (22-30)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (12-30)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 17",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (4-19) Candlemaker's Incinerate",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 137,
           "itemId": "Essentia Sanguis Furtive Wraps",
           "detailsId": "essentia-sanguis-furtive-wraps",
@@ -46639,6 +46639,85 @@
           ]
         },
         {
+          "id": 239,
+          "itemId": "Snakebite Spined Bracers",
+          "detailsId": "snakebite-spined-bracers",
+          "name": "Snakebite",
+          "baseType": "Spined Bracers",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9TbmFrZWJpdGUiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/363ad81979/Snakebite.png",
+          "flavourText": "As the serpent shuns thought,\r\nIt shuns fear.\r\nIt strikes with the speed of wrath\r\nAnd the skill of compulsion.",
+          "levelRequired": 33,
+          "category": "Gloves",
+          "primaryValue": 0.0135,
+          "listingCount": 4009,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 37.9,
+            "data": [
+              0,
+              35.65,
+              -5.62,
+              11.64,
+              41.06,
+              -11.24,
+              37.9
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(40-60)% increased [Evasion|Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_evasion_rating_+%"
+              ]
+            },
+            {
+              "text": "+(7-17)% to [Resistances|Chaos Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_chaos_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(6-10) Life Regeneration per second",
+              "optional": false,
+              "statIds": [
+                "base_life_regeneration_rate_per_minute"
+              ]
+            },
+            {
+              "text": "(20-30)% chance to [Poison|Poison] on [Hit]",
+              "optional": false,
+              "statIds": [
+                "base_chance_to_poison_on_hit_%"
+              ]
+            },
+            {
+              "text": "Targets can be affected by +1 of your [Poison|Poisons] at the same time",
+              "optional": false,
+              "statIds": [
+                "number_of_additional_poison_stacks"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (110-139)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 33",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 42",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 407,
           "itemId": "Reverie Shaman Mantle",
           "detailsId": "reverie-shaman-mantle",
@@ -47120,85 +47199,6 @@
           ]
         },
         {
-          "id": 234,
-          "itemId": "Queen of the Forest Smuggler Coat",
-          "detailsId": "queen-of-the-forest-smuggler-coat",
-          "name": "Queen of the Forest",
-          "baseType": "Smuggler Coat",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1F1ZWVuT2ZUaGVGb3Jlc3QiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b55d425217/QueenOfTheForest.png",
-          "flavourText": "Shedding away her regal past,\r\nshe forged a new destiny.\r\nSacrificing the ephemeral joys of man,\r\nshe embraced the eternal grasp of nature.\r\nSeizing her one true wish,\r\nshe found peace at last.",
-          "levelRequired": 51,
-          "category": "Body Armour",
-          "primaryValue": 0.01096,
-          "listingCount": 1807,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -32.8,
-            "data": [
-              0,
-              -18.58,
-              -21.89,
-              -49.72,
-              -49.17,
-              -46.72,
-              -32.8
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(250-296)% increased [Evasion|Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_evasion_rating_+%"
-              ]
-            },
-            {
-              "text": "-(15-10)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(25-30)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(10-15)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "Increases Movement Speed by 25%, plus 1% per 600 [Evasion] Rating, up to [MaximumTotal|a maximum of 75]%\nOther Modifiers to Movement Speed except for [Sprint|Sprinting] do not apply",
-              "optional": false,
-              "statIds": [
-                "movement_speed_is_only_base_+1%_per_x_evasion_rating"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (1256-1422)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 51",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 82",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 251,
           "itemId": "Northpaw Suede Bracers",
           "detailsId": "northpaw-suede-bracers",
@@ -47645,85 +47645,6 @@
             {
               "text": "[Intelligence|Int]: 107",
               "optional": true
-            }
-          ]
-        },
-        {
-          "id": 239,
-          "itemId": "Snakebite Spined Bracers",
-          "detailsId": "snakebite-spined-bracers",
-          "name": "Snakebite",
-          "baseType": "Spined Bracers",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9TbmFrZWJpdGUiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/363ad81979/Snakebite.png",
-          "flavourText": "As the serpent shuns thought,\r\nIt shuns fear.\r\nIt strikes with the speed of wrath\r\nAnd the skill of compulsion.",
-          "levelRequired": 33,
-          "category": "Gloves",
-          "primaryValue": 0.00822,
-          "listingCount": 3835,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -16.04,
-            "data": [
-              0,
-              35.65,
-              -5.62,
-              11.64,
-              41.06,
-              -11.24,
-              -16.04
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(40-60)% increased [Evasion|Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_evasion_rating_+%"
-              ]
-            },
-            {
-              "text": "+(7-17)% to [Resistances|Chaos Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_chaos_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(6-10) Life Regeneration per second",
-              "optional": false,
-              "statIds": [
-                "base_life_regeneration_rate_per_minute"
-              ]
-            },
-            {
-              "text": "(20-30)% chance to [Poison|Poison] on [Hit]",
-              "optional": false,
-              "statIds": [
-                "base_chance_to_poison_on_hit_%"
-              ]
-            },
-            {
-              "text": "Targets can be affected by +1 of your [Poison|Poisons] at the same time",
-              "optional": false,
-              "statIds": [
-                "number_of_additional_poison_stacks"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (110-139)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 33",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 42",
-              "optional": false
             }
           ]
         },
@@ -48261,6 +48182,165 @@
           ]
         },
         {
+          "id": 234,
+          "itemId": "Queen of the Forest Smuggler Coat",
+          "detailsId": "queen-of-the-forest-smuggler-coat",
+          "name": "Queen of the Forest",
+          "baseType": "Smuggler Coat",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1F1ZWVuT2ZUaGVGb3Jlc3QiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b55d425217/QueenOfTheForest.png",
+          "flavourText": "Shedding away her regal past,\r\nshe forged a new destiny.\r\nSacrificing the ephemeral joys of man,\r\nshe embraced the eternal grasp of nature.\r\nSeizing her one true wish,\r\nshe found peace at last.",
+          "levelRequired": 51,
+          "category": "Body Armour",
+          "primaryValue": 0.0081,
+          "listingCount": 1811,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -50.34,
+            "data": [
+              0,
+              -18.58,
+              -21.89,
+              -49.72,
+              -49.17,
+              -46.72,
+              -50.34
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(250-299)% increased [Evasion|Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_evasion_rating_+%"
+              ]
+            },
+            {
+              "text": "-(15-10)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(25-30)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(10-15)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "Increases Movement Speed by 25%, plus 1% per 600 [Evasion] Rating, up to [MaximumTotal|a maximum of 75]%\nOther Modifiers to Movement Speed except for [Sprint|Sprinting] do not apply",
+              "optional": false,
+              "statIds": [
+                "movement_speed_is_only_base_+1%_per_x_evasion_rating"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (1256-1432)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 51",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 82",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 242,
+          "itemId": "Keeper of the Arc Spiritbone Crown",
+          "detailsId": "keeper-of-the-arc-spiritbone-crown",
+          "name": "Keeper of the Arc",
+          "baseType": "Spiritbone Crown",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvS2VlcGVyT2ZUaGVBcmMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8325686753/KeeperOfTheArc.png",
+          "flavourText": "The priests of the Kalguur keep faith through numbers\r\nand calculation, not unprovable promises.",
+          "levelRequired": 62,
+          "category": "Helmet",
+          "primaryValue": 0.0081,
+          "listingCount": 2545,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 24.23,
+            "data": [
+              0,
+              1.84,
+              46.63,
+              25.77,
+              -15.34,
+              33.28,
+              24.23
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(240-337)% increased [Armour|Armour] and [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_armour_and_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "(15-24.9) Life Regeneration per second",
+              "optional": false,
+              "statIds": [
+                "base_life_regeneration_rate_per_minute"
+              ]
+            },
+            {
+              "text": "(15-25)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "[RunicInflux|Runic Influx]",
+              "optional": false,
+              "statIds": [
+                "has_alternating_damage_taken_+%_final"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (435-559)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (126-162)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 62",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 36",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 36",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 695,
           "itemId": "Dionadair Runemastered Splintered Tower Shield",
           "detailsId": "dionadair-runemastered-splintered-tower-shield",
@@ -48524,86 +48604,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (13-19) Curtain Call",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 242,
-          "itemId": "Keeper of the Arc Spiritbone Crown",
-          "detailsId": "keeper-of-the-arc-spiritbone-crown",
-          "name": "Keeper of the Arc",
-          "baseType": "Spiritbone Crown",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvS2VlcGVyT2ZUaGVBcmMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8325686753/KeeperOfTheArc.png",
-          "flavourText": "The priests of the Kalguur keep faith through numbers\r\nand calculation, not unprovable promises.",
-          "levelRequired": 62,
-          "category": "Helmet",
-          "primaryValue": 0.00795,
-          "listingCount": 2418,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 21.93,
-            "data": [
-              0,
-              1.84,
-              46.63,
-              25.77,
-              -15.34,
-              33.28,
-              21.93
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(240-337)% increased [Armour|Armour] and [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_armour_and_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "(15-24.9) Life Regeneration per second",
-              "optional": false,
-              "statIds": [
-                "base_life_regeneration_rate_per_minute"
-              ]
-            },
-            {
-              "text": "(15-25)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "[RunicInflux|Runic Influx]",
-              "optional": false,
-              "statIds": [
-                "has_alternating_damage_taken_+%_final"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (435-559)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (126-162)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 62",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 36",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 36",
               "optional": false
             }
           ]
@@ -51134,106 +51134,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (5-19) Beetle Swarm",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 814,
-          "itemId": "Dreamer's Benediction Spiral Wraps",
-          "detailsId": "dreamers-benediction-spiral-wraps",
-          "name": "Dreamer's Benediction",
-          "baseType": "Spiral Wraps",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9IYW5kT2ZUaGVMb3JkcyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ecf8e206ad/HandOfTheLords.png",
-          "flavourText": "Her feet seemed to move of their own accord as many hands\r\nbeckoned her forward. In their twisted grasp, a bargain was made,\r\nand the young woman coursed with newfound power. She could not know \r\nthe price she had paid... that her soul was no longer her own.",
-          "levelRequired": 55,
-          "category": "Gloves",
-          "primaryValue": 0.00274,
-          "listingCount": 8975,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -15.95,
-            "data": [
-              0,
-              1.84,
-              -2.45,
-              -16.26,
-              -15.34,
-              -11.04,
-              -15.95
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(40-70) to [Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_base_evasion_rating"
-              ]
-            },
-            {
-              "text": "+(30-50) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "100% increased [Attributes|Attribute] Requirements",
-              "optional": false,
-              "statIds": [
-                "local_attribute_requirements_+%"
-              ]
-            },
-            {
-              "text": "(10-15)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            },
-            {
-              "text": "(40-60)% increased Mana Cost [Efficiency] of [Curse|Curses]",
-              "optional": false,
-              "statIds": [
-                "base_mana_cost_efficiency_+%_of_curse_skills"
-              ]
-            },
-            {
-              "text": "[Curse] Skills have (30-50)% increased Skill Effect Duration",
-              "optional": false,
-              "statIds": [
-                "curse_skill_effect_duration_+%"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (83-125)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (45-66)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 55",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 48",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 48",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (9-19) Chayula's Grasp",
               "optional": false
             }
           ]
@@ -54562,36 +54462,36 @@
           ]
         },
         {
-          "id": 233,
-          "itemId": "Wondertrap Silk Slippers",
-          "detailsId": "wondertrap-silk-slippers",
-          "name": "Wondertrap",
-          "baseType": "Silk Slippers",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1dvbmRlcnRyYXAiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f646d327d6/Wondertrap.png",
-          "flavourText": "Wonders abound at death's door.",
-          "levelRequired": 27,
-          "category": "Boots",
-          "primaryValue": 0.00247,
-          "listingCount": 6506,
+          "id": 814,
+          "itemId": "Dreamer's Benediction Spiral Wraps",
+          "detailsId": "dreamers-benediction-spiral-wraps",
+          "name": "Dreamer's Benediction",
+          "baseType": "Spiral Wraps",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9IYW5kT2ZUaGVMb3JkcyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ecf8e206ad/HandOfTheLords.png",
+          "flavourText": "Her feet seemed to move of their own accord as many hands\r\nbeckoned her forward. In their twisted grasp, a bargain was made,\r\nand the young woman coursed with newfound power. She could not know \r\nthe price she had paid... that her soul was no longer her own.",
+          "levelRequired": 55,
+          "category": "Gloves",
+          "primaryValue": 0.0027,
+          "listingCount": 9340,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -10.51,
+            "totalChange": -17.18,
             "data": [
               0,
-              7.97,
-              1.81,
-              0,
-              -15.94,
-              -7.97,
-              -10.51
+              1.84,
+              -2.45,
+              -16.26,
+              -15.34,
+              -11.04,
+              -17.18
             ]
           },
           "explicitModifiers": [
             {
-              "text": "(10-19)% increased Movement Speed",
+              "text": "+(40-70) to [Evasion] Rating",
               "optional": false,
               "statIds": [
-                "base_movement_velocity_+%"
+                "local_base_evasion_rating"
               ]
             },
             {
@@ -54602,47 +54502,61 @@
               ]
             },
             {
-              "text": "+(10-20) to [Strength|Strength]",
+              "text": "100% increased [Attributes|Attribute] Requirements",
               "optional": false,
               "statIds": [
-                "additional_strength"
+                "local_attribute_requirements_+%"
               ]
             },
             {
-              "text": "+(10-20) to [Dexterity|Dexterity]",
+              "text": "(10-15)% increased Cast Speed",
               "optional": false,
               "statIds": [
-                "additional_dexterity"
+                "base_cast_speed_+%"
               ]
             },
             {
-              "text": "+(10-20) to [Intelligence|Intelligence]",
+              "text": "(40-60)% increased Mana Cost [Efficiency] of [Curse|Curses]",
               "optional": false,
               "statIds": [
-                "additional_intelligence"
+                "base_mana_cost_efficiency_+%_of_curse_skills"
               ]
             },
             {
-              "text": "50% increased [ItemRarity|Rarity] of Items found when on [LowLife|Low Life]",
+              "text": "[Curse] Skills have (30-50)% increased Skill Effect Duration",
               "optional": false,
               "statIds": [
-                "item_found_rarity_+%_when_on_low_life"
+                "curse_skill_effect_duration_+%"
               ]
             }
           ],
           "propertyModifiers": [
             {
-              "text": "[EnergyShield|Energy Shield]: (66-86)",
+              "text": "[Evasion|Evasion Rating]: (83-125)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (45-66)",
               "optional": false
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: (27-30)",
+              "text": "Level: 55",
               "optional": false
             },
             {
-              "text": "[Intelligence|Int]: 38",
+              "text": "[Dexterity|Dex]: 48",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 48",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (9-19) Chayula's Grasp",
               "optional": false
             }
           ]
@@ -56910,6 +56824,92 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (9-18) Idle Hands",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 233,
+          "itemId": "Wondertrap Silk Slippers",
+          "detailsId": "wondertrap-silk-slippers",
+          "name": "Wondertrap",
+          "baseType": "Silk Slippers",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1dvbmRlcnRyYXAiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f646d327d6/Wondertrap.png",
+          "flavourText": "Wonders abound at death's door.",
+          "levelRequired": 27,
+          "category": "Boots",
+          "primaryValue": 0.00246,
+          "listingCount": 6736,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -10.87,
+            "data": [
+              0,
+              7.97,
+              1.81,
+              0,
+              -15.94,
+              -7.97,
+              -10.87
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(10-19)% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            },
+            {
+              "text": "+(30-50) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "50% increased [ItemRarity|Rarity] of Items found when on [LowLife|Low Life]",
+              "optional": false,
+              "statIds": [
+                "item_found_rarity_+%_when_on_low_life"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (66-86)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (27-50)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 38",
               "optional": false
             }
           ]
@@ -60536,7 +60536,7 @@
           "levelRequired": 7,
           "category": "[CrestShield|Crest Shield]",
           "primaryValue": 0.00074,
-          "listingCount": 8205,
+          "listingCount": 8323,
           "corrupted": false,
           "sparkLine": {
             "totalChange": -73.19,
@@ -60620,7 +60620,7 @@
           "levelRequired": 12,
           "category": "Helmet",
           "primaryValue": 0.00074,
-          "listingCount": 9819,
+          "listingCount": 9876,
           "corrupted": false,
           "sparkLine": {
             "totalChange": -73.19,
@@ -60696,6 +60696,93 @@
           ]
         },
         {
+          "id": 236,
+          "itemId": "The Three Dragons Solid Mask",
+          "detailsId": "the-three-dragons-solid-mask",
+          "name": "The Three Dragons",
+          "baseType": "Solid Mask",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvVGhlVGhyZWVEcmFnb25zIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/42dce91438/TheThreeDragons.png",
+          "flavourText": "\"The ice seared his naked feet\r\nAs the lightning stilled his heart,\r\nBut it was the flames upon his lover's face\r\nThat roused him to vengeance.\"\r\n- From 'The Three Dragons' by Victario of Sarn",
+          "levelRequired": 45,
+          "category": "Helmet",
+          "primaryValue": 0.00074,
+          "listingCount": 6517,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -73.19,
+            "data": [
+              0,
+              7.97,
+              1.81,
+              0,
+              -47.46,
+              -71.01,
+              -73.19
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(40-60)% increased [Evasion] and [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_evasion_and_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "+(10-20)% to all [ElementalDamage|Elemental] [Resistances]",
+              "optional": false,
+              "statIds": [
+                "base_resist_all_elements_%"
+              ]
+            },
+            {
+              "text": "[Fire] Damage from [Hit|Hits] [Contributes|Contributes] to [Shock] Chance instead of [Flammability] and [Ignite] [BuffMagnitude|Magnitudes]",
+              "optional": false,
+              "statIds": [
+                "unique_fire_damage_shocks"
+              ]
+            },
+            {
+              "text": "[Cold] Damage from [Hit|Hits] [Contributes|Contributes] to [Flammability] and [Ignite] [BuffMagnitude|Magnitudes] instead of [Chill] Magnitude or [Freeze] Buildup",
+              "optional": false,
+              "statIds": [
+                "unique_cold_damage_ignites"
+              ]
+            },
+            {
+              "text": "[Lightning] Damage from [Hit|Hits] [Contributes|Contributes] to [Freeze] Buildup instead of [Shock] Chance",
+              "optional": false,
+              "statIds": [
+                "unique_lightning_damage_freezes"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (161-184)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (51-59)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 45",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 36",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 36",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 238,
           "itemId": "Silverthorne Spiked Buckler",
           "detailsId": "silverthorne-spiked-buckler",
@@ -60706,7 +60793,7 @@
           "levelRequired": 26,
           "category": "[Buckler]",
           "primaryValue": 0.00074,
-          "listingCount": 6381,
+          "listingCount": 6469,
           "corrupted": false,
           "sparkLine": {
             "totalChange": -73.19,
@@ -60782,7 +60869,7 @@
           "levelRequired": 0,
           "category": "[TowerShield|Tower Shield]",
           "primaryValue": 0.00074,
-          "listingCount": 6635,
+          "listingCount": 6740,
           "corrupted": false,
           "sparkLine": {
             "totalChange": -73.19,
@@ -62165,93 +62252,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (8-19) Dancing Mirages",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 236,
-          "itemId": "The Three Dragons Solid Mask",
-          "detailsId": "the-three-dragons-solid-mask",
-          "name": "The Three Dragons",
-          "baseType": "Solid Mask",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvVGhlVGhyZWVEcmFnb25zIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/42dce91438/TheThreeDragons.png",
-          "flavourText": "\"The ice seared his naked feet\r\nAs the lightning stilled his heart,\r\nBut it was the flames upon his lover's face\r\nThat roused him to vengeance.\"\r\n- From 'The Three Dragons' by Victario of Sarn",
-          "levelRequired": 45,
-          "category": "Helmet",
-          "primaryValue": 0.00067,
-          "listingCount": 6427,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -75.72,
-            "data": [
-              0,
-              7.97,
-              1.81,
-              0,
-              -47.46,
-              -71.01,
-              -75.72
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(40-60)% increased [Evasion] and [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_evasion_and_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "+(10-20)% to all [ElementalDamage|Elemental] [Resistances]",
-              "optional": false,
-              "statIds": [
-                "base_resist_all_elements_%"
-              ]
-            },
-            {
-              "text": "[Fire] Damage from [Hit|Hits] [Contributes|Contributes] to [Shock] Chance instead of [Flammability] and [Ignite] [BuffMagnitude|Magnitudes]",
-              "optional": false,
-              "statIds": [
-                "unique_fire_damage_shocks"
-              ]
-            },
-            {
-              "text": "[Cold] Damage from [Hit|Hits] [Contributes|Contributes] to [Flammability] and [Ignite] [BuffMagnitude|Magnitudes] instead of [Chill] Magnitude or [Freeze] Buildup",
-              "optional": false,
-              "statIds": [
-                "unique_cold_damage_ignites"
-              ]
-            },
-            {
-              "text": "[Lightning] Damage from [Hit|Hits] [Contributes|Contributes] to [Freeze] Buildup instead of [Shock] Chance",
-              "optional": false,
-              "statIds": [
-                "unique_lightning_damage_freezes"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (161-184)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (51-59)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 45",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 36",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 36",
               "optional": false
             }
           ]
