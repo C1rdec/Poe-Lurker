@@ -392,33 +392,32 @@
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
-                                    <RowDefinition Height="42" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="160" />
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="50" />
                                 </Grid.ColumnDefinitions>
-                                <Grid Grid.ColumnSpan="3">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="160" />
-                                        <ColumnDefinition />
-                                        <ColumnDefinition Width="160" />
-                                        <ColumnDefinition Width="80" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Divine Ratio (PoE 2)" />
-                                    <Controls:ToggleSwitch Grid.Column="1"
-                                                           AutomationProperties.Name="Divine Ratio (PoE 2)"
-                                                           IsOn="{Binding DivineRatioEnabled}"
-                                                           Style="{StaticResource Settings.Switch}" />
-                                    <TextBlock Grid.Column="2"
-                                               Style="{StaticResource BuildOverlay.RowLabel}"
-                                               Text="Faction War (PoE 2)" />
-                                    <Controls:ToggleSwitch Grid.Column="3"
-                                                           AutomationProperties.Name="Faction War (PoE 2)"
-                                                           IsOn="{Binding FactionWarEnabled}"
-                                                           Style="{StaticResource Settings.Switch}" />
-                                </Grid>
+                                <Viewbox Grid.ColumnSpan="3" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Divine Ratio (PoE 2)" />
+                                        <Controls:ToggleSwitch Margin="8,0,14,0"
+                                                               AutomationProperties.Name="Divine Ratio (PoE 2)"
+                                                               IsOn="{Binding DivineRatioEnabled}"
+                                                               Style="{StaticResource Settings.Switch}" />
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Faction War (PoE 2)" />
+                                        <Controls:ToggleSwitch Margin="8,0,14,0"
+                                                               AutomationProperties.Name="Faction War (PoE 2)"
+                                                               IsOn="{Binding FactionWarEnabled}"
+                                                               Style="{StaticResource Settings.Switch}" />
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Always visible" />
+                                        <Controls:ToggleSwitch Margin="8,0,0,0"
+                                                               AutomationProperties.Name="Show life and mana overlays in all areas"
+                                                               ToolTip="Show life and mana overlays in all areas"
+                                                               IsOn="{Binding ShowBulbOverlaysInAllAreas}"
+                                                               Style="{StaticResource Settings.Switch}" />
+                                    </StackPanel>
+                                </Viewbox>
                                 <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
 
                                 <TextBlock Grid.Row="1" Style="{StaticResource BuildOverlay.RowLabel}" Text="Life Foreground" />
@@ -453,16 +452,6 @@
                                            Grid.Column="2"
                                            Style="{StaticResource BuildOverlay.Value}"
                                            Text="{Binding TradebarScaling, StringFormat={}{0:0.0}x}" />
-                                <Rectangle Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-                                <TextBlock Grid.Row="3"
-                                           Grid.ColumnSpan="2"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Show life and mana overlays outside town and hideout" />
-                                <Controls:ToggleSwitch Grid.Row="3"
-                                                       Grid.Column="2"
-                                                       AutomationProperties.Name="Show life and mana overlays outside town and hideout"
-                                                       IsOn="{Binding ShowBulbOverlaysInAllAreas}"
-                                                       Style="{StaticResource Settings.Switch}" />
                             </Grid>
                         </Border>
 
