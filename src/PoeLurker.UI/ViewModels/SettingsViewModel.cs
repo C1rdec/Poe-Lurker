@@ -291,6 +291,16 @@ public class SettingsViewModel : Screen
         }
     }
 
+    public bool ShowBulbOverlaysInAllAreas
+    {
+        get => _settingService.ShowBulbOverlaysInAllAreas;
+        set
+        {
+            _settingService.ShowBulbOverlaysInAllAreas = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
     /// <summary>
     /// Gets or sets the color of the lifebar.
     /// </summary>

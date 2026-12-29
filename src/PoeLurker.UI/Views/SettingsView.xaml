@@ -392,6 +392,7 @@
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
+                                    <RowDefinition Height="42" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="160" />
@@ -452,6 +453,16 @@
                                            Grid.Column="2"
                                            Style="{StaticResource BuildOverlay.Value}"
                                            Text="{Binding TradebarScaling, StringFormat={}{0:0.0}x}" />
+                                <Rectangle Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+                                <TextBlock Grid.Row="3"
+                                           Grid.ColumnSpan="2"
+                                           Style="{StaticResource BuildOverlay.RowLabel}"
+                                           Text="Show life and mana overlays outside town and hideout" />
+                                <Controls:ToggleSwitch Grid.Row="3"
+                                                       Grid.Column="2"
+                                                       AutomationProperties.Name="Show life and mana overlays outside town and hideout"
+                                                       IsOn="{Binding ShowBulbOverlaysInAllAreas}"
+                                                       Style="{StaticResource Settings.Switch}" />
                             </Grid>
                         </Border>
 

@@ -222,6 +222,8 @@ public sealed class Settings
 
     public bool FactionWarEnabled { get; set; }
 
+    public bool ShowBulbOverlaysInAllAreas { get; set; }
+
     /// <summary>
     /// Gets or sets the life foreground.
     /// </summary>

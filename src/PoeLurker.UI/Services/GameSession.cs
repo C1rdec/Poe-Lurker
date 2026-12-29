@@ -74,6 +74,7 @@ internal sealed class GameSession : IDisposable
 
         _overlayRefreshTimer.Tick += OnOverlayRefreshTick;
         RefreshDivineCurrencyLine();
+        UpdateBulbOverlayRefresh();
     }
 
     public ClientLurker Client { get; }
@@ -86,6 +87,8 @@ internal sealed class GameSession : IDisposable
     public FactionWarStandings FactionWarStandings { get; private set; }
 
     public bool IsInHideoutOrTown => _inHideout || _inTown;
+
+    public bool CanShowBulbOverlays => !_disposed && (IsInHideoutOrTown || _settingsService.ShowBulbOverlaysInAllAreas);
 
     public event EventHandler HideoutOrTownChanged;
     public event EventHandler DivineCurrencyLineChanged;
@@ -189,9 +192,15 @@ internal sealed class GameSession : IDisposable
         }
     }
 
+    public void UpdateBulbOverlayRefresh()
+    {
+        _overlayRefreshTimer.IsEnabled = !_disposed && _githubService != null && (_inHideout || _settingsService.ShowBulbOverlaysInAllAreas);
+        RefreshFactionWarStandings();
+    }
+
     private void RefreshFactionWarStandings()
     {
-        if (!_disposed && _settingsService.FactionWarEnabled && IsInHideoutOrTown && _githubService != null && _factionWarLoad.IsCompleted
+        if (CanShowBulbOverlays && _settingsService.FactionWarEnabled && _githubService != null && _factionWarLoad.IsCompleted
             && DateTimeOffset.UtcNow - _lastFactionWarRefresh >= OverlayRefreshInterval)
         {
             _lastFactionWarRefresh = DateTimeOffset.UtcNow;
@@ -226,7 +235,7 @@ internal sealed class GameSession : IDisposable
 
     private void OnOverlayRefreshTick(object sender, EventArgs e)
     {
-        if (!_disposed && _inHideout)
+        if (!_disposed && (_inHideout || _settingsService.ShowBulbOverlaysInAllAreas))
         {
             RefreshDivineCurrencyLine();
             RefreshFactionWarStandings();
@@ -266,17 +275,18 @@ internal sealed class GameSession : IDisposable
             return;
         }
 
-        _overlayRefreshTimer.Stop();
+        if (!_settingsService.ShowBulbOverlaysInAllAreas)
+        {
+            _overlayRefreshTimer.Stop();
+        }
+
         var wasInHideoutOrTown = IsInHideoutOrTown;
         _inHideout = area?.StartsWith("Hideout", StringComparison.Ordinal) == true;
         _inTown = area?.EndsWith("_town", StringComparison.Ordinal) == true;
         _areaLoaded = false;
         _awaitingAreaLoad = IsInHideoutOrTown;
 
-        if (IsInHideoutOrTown)
-        {
-            RefreshFactionWarStandings();
-        }
+        UpdateBulbOverlayRefresh();
 
         if (IsInHideoutOrTown != wasInHideoutOrTown)
         {
@@ -285,11 +295,6 @@ internal sealed class GameSession : IDisposable
             {
                 RefreshDivineCurrencyLine();
             }
-        }
-
-        if (_inHideout && _githubService != null)
-        {
-            _overlayRefreshTimer.Start();
         }
     }
 

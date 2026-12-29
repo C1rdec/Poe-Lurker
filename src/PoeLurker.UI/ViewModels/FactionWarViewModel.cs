@@ -129,7 +129,7 @@ public sealed class FactionWarViewModel : BulbViewModelBase
         });
     }
 
-    private bool CanShow => SettingsService.FactionWarEnabled && _session?.IsInHideoutOrTown == true && Standings != null
+    private bool CanShow => SettingsService.FactionWarEnabled && _session?.CanShowBulbOverlays == true && Standings != null
         && (_manaBulb?.ActionView == null || _manaBulb.ActionView is LeagueViewModel { Animate: false });
 
     internal void AttachSession(GameSession session, ManaBulbViewModel manaBulb)
@@ -162,7 +162,11 @@ public sealed class FactionWarViewModel : BulbViewModelBase
     protected override void OnSettingsSaved(object sender, EventArgs e)
     {
         base.OnSettingsSaved(sender, e);
-        Execute.BeginOnUIThread(UpdateVisibility);
+        Execute.BeginOnUIThread(() =>
+        {
+            _session?.UpdateBulbOverlayRefresh();
+            UpdateVisibility();
+        });
     }
 
     protected override async Task OnDeactivateAsync(bool close, CancellationToken token)

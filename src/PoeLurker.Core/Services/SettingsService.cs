@@ -588,6 +588,12 @@ public class SettingsService
         set => _settings.FactionWarEnabled = value;
     }
 
+    public bool ShowBulbOverlaysInAllAreas
+    {
+        get => _settings.ShowBulbOverlaysInAllAreas;
+        set => _settings.ShowBulbOverlaysInAllAreas = value;
+    }
+
     /// <summary>
     /// Gets or sets the life foreground.
     /// </summary>

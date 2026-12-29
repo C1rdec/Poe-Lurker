@@ -74,7 +74,7 @@ public class LifeBulbViewModel : BulbViewModelBase
         }
     }
 
-    private bool CanShowDivineRatio => SettingsService.DivineRatioEnabled && _session?.IsInHideoutOrTown == true;
+    private bool CanShowDivineRatio => SettingsService.DivineRatioEnabled && _session?.CanShowBulbOverlays == true;
 
     #endregion
 

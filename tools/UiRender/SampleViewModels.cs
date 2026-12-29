@@ -200,6 +200,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool DivineRatioEnabled { get; set; } = true;
     public bool FactionWarEnabled { get; set; } = true;
+    public bool ShowBulbOverlaysInAllAreas { get; set; }
 
     public Color LifebarColor { get; set; } = Color.FromRgb(0xC1, 0x1B, 0x17);
 
