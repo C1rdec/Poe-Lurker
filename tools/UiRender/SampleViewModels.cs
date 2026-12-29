@@ -21,7 +21,10 @@ public static class SampleViewModels
     {
         return viewName switch
         {
-            "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab)),
+            "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab))
+            {
+                IncomingTradeEnabled = sample == "incoming-trade-enabled",
+            },
             "BuildView" => new BuildSampleViewModel(sample),
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
             "PlayerView" => new PlayerSampleViewModel(),
@@ -227,7 +230,13 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool DivineRatioEnabled { get; set; } = true;
     public bool IncomingTradeEnabled { get; set; }
     public bool OutgoingTradeEnabled { get; set; }
+    public bool AutoWhisperEnabled { get; set; } = new Settings().AutoWhisperEnabled;
     public string TradeTestStatus => "Check the incoming trade bar for the test whisper to ExampleCharacter.";
+
+    public string BusyMessage { get; set; } = new Settings().BusyMessage;
+    public string StillInterestedMessage { get; set; } = new Settings().StillInterestedMessage;
+    public string SoldMessage { get; set; } = new Settings().SoldMessage;
+    public string ThankYouMessage { get; set; } = new Settings().ThankYouMessage;
 
     public void TestTradeBar()
     {

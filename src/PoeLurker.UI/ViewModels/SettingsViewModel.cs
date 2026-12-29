@@ -302,6 +302,16 @@ public class SettingsViewModel : Screen
         }
     }
 
+    public bool AutoWhisperEnabled
+    {
+        get => _settingService.AutoWhisperEnabled;
+        set
+        {
+            _settingService.AutoWhisperEnabled = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
     internal Func<Task<string>> SendTradeTestWhisper { get; set; }
 
     public bool CanTestTradeBar => !_sendingTradeTestWhisper;
@@ -490,6 +500,36 @@ public class SettingsViewModel : Screen
         }
     }
 
+    public string BusyMessage
+    {
+        get => _settingService.BusyMessage;
+        set
+        {
+            _settingService.BusyMessage = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
+    public string StillInterestedMessage
+    {
+        get => _settingService.StillInterestedMessage;
+        set
+        {
+            _settingService.StillInterestedMessage = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
+    public string SoldMessage
+    {
+        get => _settingService.SoldMessage;
+        set
+        {
+            _settingService.SoldMessage = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
     /// <summary>
     /// Gets or sets the thank you message.
     /// </summary>
@@ -508,7 +548,7 @@ public class SettingsViewModel : Screen
         }
     }
 
-    public bool IsThankYouDifferent => !ThankYouMessage.Equals(PoweredThankYou, StringComparison.InvariantCultureIgnoreCase);
+    public bool IsThankYouDifferent => !string.Equals(ThankYouMessage, PoweredThankYou, StringComparison.InvariantCultureIgnoreCase);
 
     /// <summary>
     /// Gets or sets a value indicating whether [alert enabled].

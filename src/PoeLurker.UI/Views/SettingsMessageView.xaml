@@ -1,0 +1,66 @@
+<UserControl x:Class="PoeLurker.UI.Views.SettingsMessageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:helpers="clr-namespace:PoeLurker.Core.Helpers;assembly=PoeLurker.Core">
+    <StackPanel>
+        <DockPanel LastChildFill="False">
+            <ContentControl Content="Messages" Style="{DynamicResource BuildOverlay.PageHeader}" />
+            <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <Button Click="InsertToken"
+                        CommandParameter="{x:Static helpers:TokenHelper.ItemName}"
+                        Content="Item Name"
+                        Style="{DynamicResource BuildOverlay.Chip}" />
+                <Button Margin="6,0,0,0"
+                        Click="InsertToken"
+                        CommandParameter="{x:Static helpers:TokenHelper.BuyerName}"
+                        Content="Buyer Name"
+                        Style="{DynamicResource BuildOverlay.Chip}" />
+                <Button Margin="6,0,0,0"
+                        Click="InsertToken"
+                        CommandParameter="{x:Static helpers:TokenHelper.Price}"
+                        Content="Price"
+                        Style="{DynamicResource BuildOverlay.Chip}" />
+                <Button Margin="6,0,0,0"
+                        Click="InsertToken"
+                        CommandParameter="{x:Static helpers:TokenHelper.Location}"
+                        Content="Location"
+                        Style="{DynamicResource BuildOverlay.Chip}" />
+            </StackPanel>
+        </DockPanel>
+        <Border Margin="0,8,0,0"
+                Padding="16,2,16,12"
+                Style="{DynamicResource BuildOverlay.Card}">
+            <StackPanel>
+                <TextBlock x:Name="BusyLabel" Style="{DynamicResource Settings.FieldLabel}" Text="Busy" />
+                <TextBox x:Name="BusyEditor"
+                         AutomationProperties.LabeledBy="{Binding ElementName=BusyLabel}"
+                         GotKeyboardFocus="RememberMessageEditor"
+                         Style="{DynamicResource Settings.FieldTextBox}"
+                         Text="{Binding BusyMessage, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="StillInterestedLabel" Style="{DynamicResource Settings.FieldLabel}" Text="Still Interested" />
+                    <TextBlock Style="{DynamicResource Settings.FieldHint}" Text="(Ctrl + Shift)" />
+                </StackPanel>
+                <TextBox AutomationProperties.LabeledBy="{Binding ElementName=StillInterestedLabel}"
+                         GotKeyboardFocus="RememberMessageEditor"
+                         Style="{DynamicResource Settings.FieldTextBox}"
+                         Text="{Binding StillInterestedMessage, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="SoldLabel" Style="{DynamicResource Settings.FieldLabel}" Text="Sold" />
+                    <TextBlock Style="{DynamicResource Settings.FieldHint}" Text="(Ctrl)" />
+                </StackPanel>
+                <TextBox AutomationProperties.LabeledBy="{Binding ElementName=SoldLabel}"
+                         GotKeyboardFocus="RememberMessageEditor"
+                         Style="{DynamicResource Settings.FieldTextBox}"
+                         Text="{Binding SoldMessage, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock x:Name="ThankYouLabel" Style="{DynamicResource Settings.FieldLabel}" Text="Thank you" />
+                <TextBox AutomationProperties.LabeledBy="{Binding ElementName=ThankYouLabel}"
+                         Controls:TextBoxHelper.Watermark="No whisper"
+                         GotKeyboardFocus="RememberMessageEditor"
+                         Style="{DynamicResource Settings.FieldTextBox}"
+                         Text="{Binding ThankYouMessage, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
