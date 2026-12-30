@@ -15,29 +15,13 @@ public sealed class ItemInspectionViewModel(
     MouseLurker mouseLurker) : PoeOverlayBase(dockingHelper, processService, settingsService)
 {
     private const double PanelMargin = 24;
-    private EventHandler<(PoeItem Item, string ClipboardText)> _selectionHandler;
     private bool _onRight;
-    private IReadOnlyList<ItemInspectionAffix> _affixes = [];
 
-    public string ItemName { get; private set; }
-    public Rarity Rarity { get; private set; }
-    public IEnumerable<ItemInspectionAffixGroup> AffixGroups => ItemInspectionAffixes.GetGroups(_affixes);
+    public ItemInspectionContent Inspection { get; } = new();
 
     public void Inspect(PoeItem item, string clipboardText, int clickX)
     {
-        StopObservingSelection();
-        var baseType = ItemInspectionAffixes.GetBaseType(clipboardText, item.BaseType);
-        EventHandler<(PoeItem Item, string ClipboardText)> selectionHandler = null;
-        selectionHandler = (_, capture) => Execute.BeginOnUIThread(() =>
-        {
-            if (_selectionHandler == selectionHandler)
-            {
-                RefreshSelection(baseType, capture.Item, capture.ClipboardText);
-            }
-        });
-        _selectionHandler = selectionHandler;
-        mouseLurker.InspectionItemSelected += selectionHandler;
-        UpdateItem(item, clipboardText, GetAffixes(item, clipboardText));
+        Inspection.Inspect(mouseLurker, item, clipboardText, HideView);
         if (DockingHelper.WindowInformation is { } bounds)
         {
             _onRight = clickX < bounds.Position.Left + bounds.Width / 2;
@@ -49,7 +33,7 @@ public sealed class ItemInspectionViewModel(
 
     public void Dismiss()
     {
-        StopObservingSelection();
+        Inspection.StopObserving();
         HideView();
     }
 
@@ -57,7 +41,7 @@ public sealed class ItemInspectionViewModel(
     {
         if (close)
         {
-            StopObservingSelection();
+            Inspection.StopObserving();
         }
 
         return base.OnDeactivateAsync(close, cancellationToken);
@@ -65,48 +49,19 @@ public sealed class ItemInspectionViewModel(
 
     protected override void ShowView()
     {
-        if (_selectionHandler != null && DockingHelper.CanShowOverlay)
+        if (Inspection.IsObserving && CanShowOverlay)
         {
             base.ShowView();
         }
     }
 
-    private void StopObservingSelection()
-    {
-        mouseLurker.InspectionItemSelected -= _selectionHandler;
-        _selectionHandler = null;
-    }
-
-    private void RefreshSelection(string previousBaseType, PoeItem item, string clipboardText)
-    {
-        var baseType = ItemInspectionAffixes.GetBaseType(clipboardText, item.BaseType);
-        if (!ItemInspectionAffixes.TryRefresh(previousBaseType, _affixes, baseType, GetAffixes(item, clipboardText), out var refreshed))
-        {
-            Dismiss();
-            return;
-        }
-
-        UpdateItem(item, clipboardText, refreshed);
-    }
-
-    private void UpdateItem(PoeItem item, string clipboardText, IReadOnlyList<ItemInspectionAffix> affixes)
-    {
-        ItemName = ItemInspectionAffixes.GetItemTitle(clipboardText, item.Name ?? item.BaseType);
-        Rarity = item.Rarity;
-        _affixes = affixes;
-
-        NotifyOfPropertyChange(nameof(ItemName));
-        NotifyOfPropertyChange(nameof(Rarity));
-        NotifyOfPropertyChange(nameof(AffixGroups));
-    }
-
-    private static IReadOnlyList<ItemInspectionAffix> GetAffixes(PoeItem item, string clipboardText) =>
-        ItemInspectionAffixes.GetAffixes(clipboardText, item.Affixes?.Select(affix => affix.ActualValue) ?? []);
+    private bool CanShowOverlay => SettingsService.AffixLensEnabled && !SettingsService.AffixLensStreamerMode
+        && DockingHelper.CanShowOverlay;
 
     protected override void OnViewLoaded(object view)
     {
         base.OnViewLoaded(view);
-        if (!DockingHelper.CanShowOverlay)
+        if (!CanShowOverlay)
         {
             HideView();
         }

@@ -563,6 +563,19 @@ public class SettingsViewModel : Screen
         }
     }
 
+    public bool AffixLensStreamerMode
+    {
+        get => _settingService.AffixLensStreamerMode;
+        set
+        {
+            if (_settingService.AffixLensStreamerMode != value)
+            {
+                _settingService.AffixLensStreamerMode = value;
+                NotifyOfPropertyChange();
+            }
+        }
+    }
+
     /// <summary>
     /// Gets or sets a value indicating whether [alert enabled].
     /// </summary>
@@ -1194,6 +1207,7 @@ public class SettingsViewModel : Screen
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
         NotifyOfPropertyChange(nameof(AffixLensEnabled));
+        NotifyOfPropertyChange(nameof(AffixLensStreamerMode));
         NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
         NotifyOfPropertyChange(nameof(ItemAlertResistanceThreshold));
         NotifyOfPropertyChange(nameof(ItemAlertLifeThreshold));

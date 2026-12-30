@@ -1,0 +1,34 @@
+<mah:MetroWindow x:Class="PoeLurker.UI.Views.ItemInspectionStreamView"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:controls="clr-namespace:PoeLurker.UI.Controls"
+                 xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+                 Title="Affix Lens Poe Lurker"
+                 Width="760"
+                 Height="520"
+                 MinWidth="420"
+                 MinHeight="300"
+                 Background="#0C0B0E"
+                 BorderBrush="#383747"
+                 NonActiveBorderBrush="#383747"
+                 OverrideDefaultWindowCommandsBrush="#D5CDE8"
+                 ShowActivated="False"
+                 ShowMinButton="False"
+                 ShowTitleBar="False"
+                 WindowButtonCommandsOverlayBehavior="HiddenTitleBar"
+                 WindowStartupLocation="CenterScreen"
+                 WindowStyle="None">
+    <mah:MetroWindow.WindowButtonCommands>
+        <mah:WindowButtonCommands Background="#15151D"
+                                  Visibility="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=mah:MetroWindow}, Converter={StaticResource BooleanToVisibilityConverter}}" />
+    </mah:MetroWindow.WindowButtonCommands>
+    <Grid Background="Transparent">
+        <controls:ItemInspectionCard DataContext="{Binding Inspection}"
+                                     Visibility="{Binding HasItem, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <Border Height="30"
+                Margin="6,6,100,0"
+                VerticalAlignment="Top"
+                Background="Transparent"
+                MouseLeftButtonDown="DragArea_MouseLeftButtonDown" />
+    </Grid>
+</mah:MetroWindow>

@@ -329,7 +329,11 @@
                     <Border Margin="0,14,0,0"
                             Padding="16,2"
                             Style="{StaticResource BuildOverlay.Card}">
-                        <Grid Height="46">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="46" />
+                                <RowDefinition Height="64" />
+                            </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition />
                                 <ColumnDefinition Width="80" />
@@ -338,6 +342,20 @@
                             <Controls:ToggleSwitch Grid.Column="1"
                                                    AutomationProperties.Name="Enable Affix Lens"
                                                    IsOn="{Binding AffixLensEnabled}"
+                                                   Style="{StaticResource Settings.Switch}" />
+                            <Rectangle Grid.ColumnSpan="2" Style="{StaticResource RowDivider}" />
+                            <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Streamer Mode" />
+                                <TextBlock Style="{StaticResource BuildOverlay.Hint}"
+                                           Text="In OBS, add “Affix Lens Poe Lurker” as a Window Capture." />
+                                <TextBlock Style="{StaticResource BuildOverlay.Hint}"
+                                           Text="Press Esc in the stream window to clear the item." />
+                            </StackPanel>
+                            <Controls:ToggleSwitch Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   AutomationProperties.Name="Streamer Mode"
+                                                   IsEnabled="{Binding AffixLensEnabled}"
+                                                   IsOn="{Binding AffixLensStreamerMode}"
                                                    Style="{StaticResource Settings.Switch}" />
                         </Grid>
                     </Border>
@@ -361,7 +379,7 @@
                                 <TextBlock Margin="0,10,0,0"
                                            Style="{StaticResource BuildOverlay.RowLabel}"
                                            Text="Esc or plain left-click" />
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Close the lens." />
+                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Close the in-game lens." />
                             </StackPanel>
                             <Border Grid.Column="2"
                                     VerticalAlignment="Center"

@@ -21,16 +21,18 @@ public static class SampleViewModels
     {
         return viewName switch
         {
+            "ShellView" => new { NeedUpdate = false },
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab))
             {
                 IncomingTradeEnabled = sample == "incoming-trade-enabled",
-                AffixLensEnabled = sample == "affix-lens-enabled",
+                AffixLensEnabled = sample is "affix-lens-enabled" or "streamer-mode",
+                AffixLensStreamerMode = sample == "streamer-mode",
             },
             "BuildView" => new BuildSampleViewModel(sample),
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
             "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
-            "ItemInspectionView" => new ItemInspectionSampleViewModel(sample),
+            "ItemInspectionView" or "ItemInspectionStreamView" => new ItemInspectionSampleViewModel(sample),
             "FactionWarView" => new FactionWarSampleViewModel(sample),
             "FactionWarMapView" => CreateFactionWarMapSample(sample),
             "CurrencyPricesView" => new CurrencyPricesSampleViewModel(sample),
@@ -59,14 +61,31 @@ public static class SampleViewModels
 
     private sealed class ItemInspectionSampleViewModel(string sample)
     {
-        public string ItemName { get; set; } = sample == "hybrid" ? $"Blood Crown{Environment.NewLine}Feathered Tiara" : "Heavy Giant Maul of Raging";
-        public Rarity Rarity => sample == "hybrid" ? Rarity.Rare : Rarity.Magique;
+        public ItemInspectionSampleViewModel Inspection => this;
+        public bool HasItem => sample != "empty";
+        public string ItemName { get; set; } = sample switch
+        {
+            "hybrid" => $"Blood Crown{Environment.NewLine}Feathered Tiara",
+            "stream-resize" => $"Hypnotic Cowl{Environment.NewLine}Velvet Cap",
+            _ => "Heavy Giant Maul of Raging",
+        };
+        public Rarity Rarity => sample is "hybrid" or "stream-resize" ? Rarity.Rare : Rarity.Magique;
         public IEnumerable<ItemInspectionAffixGroup> AffixGroups => ItemInspectionAffixes.GetGroups(Affixes);
 
         private IReadOnlyList<ItemInspectionAffix> Affixes => sample switch
         {
             "overflow" => Enumerable.Range(0, 20).Select(index => new ItemInspectionAffix(
                 "Gain 17% of Damage as Extra Lightning Damage against Shocked Enemies", index == 0 ? "Prefix" : "", "T3")).ToArray(),
+            "stream-resize" =>
+            [
+                new("28(27–32)% increased Evasion Rating", "Prefix", "T3", ModifierIndex: 1),
+                new("+26(26–32) to maximum Life", ModifierIndex: 1),
+                new("+25(20–29) to maximum Life", Tier: "T9"),
+                new("+128(117–146) to Evasion Rating", Tier: "T3"),
+                new("15% reduced Attribute Requirements", "Suffix", "T5"),
+                new("+23(21–24) to Dexterity", Tier: "T4"),
+                new("+27(26–30)% to Cold Resistance", Tier: "T4"),
+            ],
             "hybrid" =>
             [
                 new("54(43–55)% increased Energy Shield", "Prefix", "T5"),
@@ -232,6 +251,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool ItemAlertEnabled { get; set; } = true;
 
     public bool AffixLensEnabled { get; set; }
+    public bool AffixLensStreamerMode { get; set; }
 
     public bool IsItemAlertDisabled => !ItemAlertEnabled;
 

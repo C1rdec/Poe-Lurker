@@ -3,6 +3,7 @@
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,6 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Caliburn.Micro;
+using Hardcodet.Wpf.TaskbarNotification;
 using MahApps.Metro.Controls.Dialogs;
 using PoeLurker.Core;
 using PoeLurker.UI.Controls;
@@ -109,6 +111,36 @@ public static class Program
         }
         window.Show();
         Pump(TimeSpan.FromMilliseconds(options.WaitMilliseconds));
+        if (window is ShellView shell)
+        {
+            const long visibleWindowStyle = 0x10000000;
+            var handle = new WindowInteropHelper(shell).Handle;
+            var nativeStyle = Native.GetWindowLong(handle, (int)Native.GWL.GWL_STYLE).ToInt64();
+            var trayIcon = (TaskbarIcon)shell.FindName("myNotifyIcon");
+            if (handle == IntPtr.Zero || shell.IsVisible || (nativeStyle & visibleWindowStyle) != 0 ||
+                trayIcon.IsDisposed || trayIcon.Visibility != Visibility.Visible || trayIcon.IconSource == null)
+            {
+                throw new InvalidOperationException("The shell should be hidden with its tray icon still configured.");
+            }
+
+            Console.WriteLine("The native shell window is hidden and the tray icon is configured.");
+            shell.Close();
+            application.Shutdown();
+            return;
+        }
+
+        if (options.Sample == "stream-controls" && window is ItemInspectionStreamView stream)
+        {
+            // Preview the buttons without moving the desktop pointer to the offscreen window.
+            stream.WindowButtonCommands.SetCurrentValue(UIElement.VisibilityProperty, Visibility.Visible);
+            window.UpdateLayout();
+        }
+
+        if (options.Sample == "stream-resize" && window is ItemInspectionStreamView resizingStream)
+        {
+            CheckStreamResize(resizingStream);
+        }
+
         if (checkMapPlacement)
         {
             var bounds = new Native.Rect();
@@ -426,6 +458,65 @@ public static class Program
     private static string ScaleSuffix(double scale)
     {
         return scale == 1 ? string.Empty : $"@{scale.ToString("0.##", CultureInfo.InvariantCulture)}x";
+    }
+
+    private static void CheckStreamResize(ItemInspectionStreamView stream)
+    {
+        const BindingFlags viewMembers = BindingFlags.Instance | BindingFlags.NonPublic;
+        var card = FindVisuals<ItemInspectionCard>(stream).Single();
+        var originalSize = card.RenderSize;
+        var handle = new WindowInteropHelper(stream).Handle;
+        var original = GetWindowBounds(handle);
+        var start = new Point(original.Left, original.Bottom);
+        var pointParam = new IntPtr(unchecked((int)((uint)(ushort)(int)start.X | ((uint)(ushort)(int)start.Y << 16))));
+        var viewType = typeof(ItemInspectionStreamView);
+        var update = viewType.GetMethod("UpdateResizeOutline", viewMembers)!.CreateDelegate<Action<Point>>(stream);
+        var finish = viewType.GetMethod("FinishResize", viewMembers)!.CreateDelegate<Action<bool, Point>>(stream);
+        var outlineField = viewType.GetField("_resizeOutline", viewMembers)!;
+
+        SendMessage(handle, 0x00A1, new IntPtr(16), pointParam); // WM_NCLBUTTONDOWN, HTBOTTOMLEFT
+        if (outlineField.GetValue(stream) is not HwndSource outline)
+        {
+            throw new InvalidOperationException("Dragging the bottom-left corner should open an outline.");
+        }
+
+        for (var step = 1; step <= 30; step++)
+        {
+            var cursor = new Point(start.X + step * 8, start.Y - step * 5);
+            update(cursor);
+            stream.UpdateLayout();
+            var preview = GetWindowBounds(outline.Handle);
+            if (!GetWindowBounds(handle).Equals(original) || card.RenderSize != originalSize ||
+                preview.Left != cursor.X || preview.Bottom != cursor.Y || preview.Right != original.Right || preview.Top != original.Top)
+            {
+                throw new InvalidOperationException("Only the outline should move while dragging.");
+            }
+        }
+
+        var proposed = GetWindowBounds(outline.Handle);
+        finish(true, new Point(proposed.Left, proposed.Bottom));
+        stream.UpdateLayout();
+        if (!GetWindowBounds(handle).Equals(proposed) || card.RenderSize == originalSize ||
+            outlineField.GetValue(stream) != null || stream.IsMouseCaptured)
+        {
+            throw new InvalidOperationException("Release should apply the outline bounds and close the preview.");
+        }
+
+        Console.WriteLine("Only the outline moved through 30 drag steps. The stream window resized on release.");
+    }
+
+    [DllImport("user32.dll", EntryPoint = "SendMessageW")]
+    private static extern IntPtr SendMessage(IntPtr handle, int message, IntPtr wParam, IntPtr lParam);
+
+    private static Native.Rect GetWindowBounds(IntPtr handle)
+    {
+        var bounds = new Native.Rect();
+        if (!Native.GetWindowRect(handle, ref bounds))
+        {
+            throw new InvalidOperationException("Could not read the window bounds.");
+        }
+
+        return bounds;
     }
 
     // Pack URIs such as pack://application:,,,/Assets/#Fontin resolve against the entry assembly; point them at PoeLurker.

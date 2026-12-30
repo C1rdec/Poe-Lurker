@@ -72,6 +72,8 @@ public class SettingsService
 
     public event EventHandler AffixLensEnabledChanged;
 
+    public event EventHandler AffixLensStreamerModeChanged;
+
     #endregion
 
     #region Properties
@@ -264,6 +266,21 @@ public class SettingsService
 
             _settings.AffixLensEnabled = value;
             AffixLensEnabledChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    public bool AffixLensStreamerMode
+    {
+        get => _settings.AffixLensStreamerMode;
+        set
+        {
+            if (_settings.AffixLensStreamerMode == value)
+            {
+                return;
+            }
+
+            _settings.AffixLensStreamerMode = value;
+            AffixLensStreamerModeChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 

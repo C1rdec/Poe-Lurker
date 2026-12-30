@@ -66,7 +66,7 @@ public class MouseLurker : IDisposable
     public event EventHandler<(PoeItem Item, string ClipboardText, int X)> ItemInspected;
 
     /// <summary>Receives Shift-click item selections while the inspector is open.</summary>
-    public event EventHandler<(PoeItem Item, string ClipboardText)> InspectionItemSelected;
+    public event EventHandler<InspectionSelectionEventArgs> InspectionItemSelected;
 
     /// <summary>
     /// Occurs when [mouse mouve].
@@ -181,9 +181,18 @@ public class MouseLurker : IDisposable
             }
 
             var selection = await ClipboardHelper.GetItemWithClipboardText(_processId);
-            if (!_disposed && _settingsService.AffixLensEnabled && selection.Item != null)
+            if (_disposed || !_settingsService.AffixLensEnabled || selection.Item == null)
             {
-                inspectionSelection(this, selection);
+                return;
+            }
+
+            var args = new InspectionSelectionEventArgs(selection.Item, selection.Text);
+            inspectionSelection(this, args);
+            if (_settingsService.AffixLensStreamerMode && !args.Handled &&
+                selection.Item.Identified && selection.Item.ItemClass != ItemClass.Unknown &&
+                (_settingsService.MapEnabled || _settingsService.SearchEnabled || _settingsService.ItemAlertEnabled))
+            {
+                ItemIdentified?.Invoke(this, selection);
             }
 
             return;
@@ -262,4 +271,11 @@ public class MouseLurker : IDisposable
     }
 
     #endregion
+
+    public sealed class InspectionSelectionEventArgs(PoeItem item, string clipboardText) : EventArgs
+    {
+        public PoeItem Item { get; } = item;
+        public string ClipboardText { get; } = clipboardText;
+        public bool Handled { get; set; }
+    }
 }

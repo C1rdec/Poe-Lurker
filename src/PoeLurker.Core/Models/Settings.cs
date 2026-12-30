@@ -118,6 +118,8 @@ public sealed class Settings
 
     public bool AffixLensEnabled { get; set; }
 
+    public bool AffixLensStreamerMode { get; set; }
+
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>

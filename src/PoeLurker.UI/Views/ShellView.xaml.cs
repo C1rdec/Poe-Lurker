@@ -21,5 +21,8 @@ public partial class ShellView : Window
     public ShellView()
     {
         InitializeComponent();
+
+        // Let the tray icon load, then keep the shell out of window pickers.
+        Loaded += (_, _) => Hide();
     }
 }

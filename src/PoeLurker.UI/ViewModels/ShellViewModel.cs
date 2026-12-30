@@ -29,7 +29,6 @@ using PoeLurker.Patreon.Services;
 using PoeLurker.UI.Helpers;
 using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
-using PoeLurker.UI.Views;
 using ProcessLurker;
 using Winook;
 
@@ -41,7 +40,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     #region Fields
 
     private readonly PoeLurkerPatreonService PatreonService = new();
-    private Window _parent;
     private readonly PoeLurkerUpdateManager _updateManager;
     private readonly ILogger<ShellViewModel> _logger;
     private readonly WinookService _winookService;
@@ -58,6 +56,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private readonly SemaphoreSlim _tradeBarRefresh = new(1);
     private PopupViewModel _popup;
     private ItemInspectionViewModel _itemInspection;
+    private ItemInspectionStreamViewModel _itemInspectionStream;
     private ManaBulbViewModel _manaBulbOverlay;
     private HideoutViewModel _hideoutOverlay;
     private readonly SettingsService _settingsService;
@@ -69,7 +68,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private readonly IEventAggregator _eventAggregator;
     private bool _startWithWindows;
     private bool _needUpdate;
-    private bool _showInTaskBar;
     private bool _showUpdateSuccess;
     private bool _closing;
     private bool _isUpdating;
@@ -122,10 +120,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _openingTask = WaitForPoe();
         _ = ObserveAsync(pathOfBuildingService.InitializeAsync(), "initialize the build planner");
         StartWithWindows = File.Exists(ShortcutFilePath);
-        ShowInTaskBar = true;
         _settingsService.OnSave += SettingsService_OnSave;
         _settingsService.MapEnabledChanged += SettingsService_MapEnabledChanged;
-        _settingsService.AffixLensEnabledChanged += SettingsService_AffixLensEnabledChanged;
+        _settingsService.AffixLensEnabledChanged += SettingsService_AffixLensSettingsChanged;
+        _settingsService.AffixLensStreamerModeChanged += SettingsService_AffixLensSettingsChanged;
         if (settingsService.FirstLaunch)
         {
             if (StartWithWindows)
@@ -166,23 +164,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _logger.LogError(ex, "Could not open settings.");
         }
     });
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [show in task bar].
-    /// </summary>
-    public bool ShowInTaskBar
-    {
-        get
-        {
-            return _showInTaskBar;
-        }
-
-        set
-        {
-            _showInTaskBar = value;
-            NotifyOfPropertyChange();
-        }
-    }
 
     /// <summary>
     /// Gets or sets a value indicating whether [start with windows].
@@ -253,32 +234,13 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             await Task.Delay(200);
             await _winookService.InstallAsync();
-            ShowInTaskBar = false;
-            HideFromAltTab(view as ShellView);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Could not initialize the shell window or settings hotkey hook.");
+            _logger.LogError(ex, "Could not initialize the settings hotkey hook.");
         }
-    }
 
-    private void HideFromAltTab(Window view)
-    {
-        _parent = new Window
-        {
-            Top = -100,
-            Left = -100,
-            Width = 1,
-            Height = 1,
-
-            // Set window style as ToolWindow to avoid its icon in AltTab
-            WindowStyle = System.Windows.WindowStyle.ToolWindow,
-            ShowInTaskbar = false,
-        };
-
-        _parent.Show();
-        view.Owner = _parent;
-        _parent.Hide();
+        await ObserveAsync(RefreshItemInspectionModeAsync(), "open the Affix Lens stream window");
     }
 
     /// <summary>
@@ -345,7 +307,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             {
                 _closing = true;
                 CleanUp();
-                ShowInTaskBar = false;
             });
         }
         finally
@@ -624,12 +585,18 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _closing = true;
             _settingsService.OnSave -= SettingsService_OnSave;
             _settingsService.MapEnabledChanged -= SettingsService_MapEnabledChanged;
-            _settingsService.AffixLensEnabledChanged -= SettingsService_AffixLensEnabledChanged;
+            _settingsService.AffixLensEnabledChanged -= SettingsService_AffixLensSettingsChanged;
+            _settingsService.AffixLensStreamerModeChanged -= SettingsService_AffixLensSettingsChanged;
             _eventAggregator.Unsubscribe(this);
         }
 
         try
         {
+            if (close)
+            {
+                await ObserveAsync(CloseItemInspectionStreamAsync(), "close the Affix Lens stream window");
+            }
+
             await base.OnDeactivateAsync(close, token);
         }
         finally
@@ -644,6 +611,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private void CleanUp()
     {
         _buildViewModel = null;
+        _itemInspectionStream?.Inspection.StopObserving();
         if (_session != null)
         {
             _session.Player.PlayerChanged -= RefreshMapLurker;
@@ -922,14 +890,84 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             }
         });
 
-    private void SettingsService_AffixLensEnabledChanged(object sender, EventArgs e)
-        => Execute.OnUIThread(() =>
+    private bool IsItemInspectionStreaming => _settingsService.AffixLensEnabled && _settingsService.AffixLensStreamerMode;
+
+    private void SettingsService_AffixLensSettingsChanged(object sender, EventArgs e)
+        => _ = ObserveAsync(Execute.OnUIThreadAsync(RefreshItemInspectionModeAsync), "switch Affix Lens display mode");
+
+    private Task RefreshItemInspectionModeAsync()
+    {
+        if (_closing)
         {
-            if (!_settingsService.AffixLensEnabled)
+            return Task.CompletedTask;
+        }
+
+        if (!_settingsService.AffixLensEnabled || IsItemInspectionStreaming)
+        {
+            _itemInspection?.Dismiss();
+        }
+
+        return IsItemInspectionStreaming ? ShowItemInspectionStreamAsync() : CloseItemInspectionStreamAsync();
+    }
+
+    private async Task ShowItemInspectionStreamAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null)
+    {
+        if (_itemInspectionStream is { } open)
+        {
+            if (mouse != null)
             {
-                _itemInspection?.Dismiss();
+                open.Inspection.Inspect(mouse, item, clipboardText);
             }
-        });
+
+            return;
+        }
+
+        var stream = new ItemInspectionStreamViewModel();
+        _itemInspectionStream = stream;
+        stream.Deactivated += (_, args) =>
+        {
+            if (args.WasClosed && _itemInspectionStream == stream)
+            {
+                _itemInspectionStream = null;
+            }
+
+            return Task.CompletedTask;
+        };
+
+        try
+        {
+            if (mouse != null)
+            {
+                stream.Inspection.Inspect(mouse, item, clipboardText);
+            }
+
+            await _windowManager.ShowWindowAsync(stream, settings: new Dictionary<string, object> { [nameof(Window.Owner)] = null });
+            if (_itemInspectionStream != stream && stream.IsActive)
+            {
+                await stream.TryCloseAsync();
+            }
+        }
+        catch
+        {
+            stream.Inspection.StopObserving();
+            if (_itemInspectionStream == stream)
+            {
+                _itemInspectionStream = null;
+            }
+
+            throw;
+        }
+    }
+
+    private async Task CloseItemInspectionStreamAsync()
+    {
+        if (_itemInspectionStream is { } stream)
+        {
+            _itemInspectionStream = null;
+            stream.Inspection.StopObserving();
+            await stream.TryCloseAsync();
+        }
+    }
 
     private void DismissItemInspection(object sender, EventArgs e)
     {
@@ -953,6 +991,12 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             if (_closing || !_overlaysStarted || !_settingsService.AffixLensEnabled || _session?.Mouse != sender)
             {
+                return;
+            }
+
+            if (IsItemInspectionStreaming)
+            {
+                await ShowItemInspectionStreamAsync(_session.Mouse, capture.Item, capture.ClipboardText);
                 return;
             }
 
@@ -980,7 +1024,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
                 throw;
             }
-        }), "show the item inspection overlay");
+        }), "show the item inspection");
 
     /// <summary>
     /// Handles the specified screen.
