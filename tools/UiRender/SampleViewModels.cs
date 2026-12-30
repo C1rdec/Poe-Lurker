@@ -24,11 +24,13 @@ public static class SampleViewModels
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab))
             {
                 IncomingTradeEnabled = sample == "incoming-trade-enabled",
+                AffixLensEnabled = sample == "affix-lens-enabled",
             },
             "BuildView" => new BuildSampleViewModel(sample),
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
             "PlayerView" => new PlayerSampleViewModel(),
             "LifeBulbView" => new LifeBulbSampleViewModel(),
+            "ItemInspectionView" => new ItemInspectionSampleViewModel(sample),
             "FactionWarView" => new FactionWarSampleViewModel(sample),
             "FactionWarMapView" => CreateFactionWarMapSample(sample),
             "CurrencyPricesView" => new CurrencyPricesSampleViewModel(sample),
@@ -53,6 +55,40 @@ public static class SampleViewModels
             "WaystoneView" => new WaystoneSampleViewModel(),
             _ => null,
         };
+    }
+
+    private sealed class ItemInspectionSampleViewModel(string sample)
+    {
+        public string ItemName { get; set; } = sample == "hybrid" ? $"Blood Crown{Environment.NewLine}Feathered Tiara" : "Heavy Giant Maul of Raging";
+        public Rarity Rarity => sample == "hybrid" ? Rarity.Rare : Rarity.Magique;
+        public IEnumerable<ItemInspectionAffixGroup> AffixGroups => ItemInspectionAffixes.GetGroups(Affixes);
+
+        private IReadOnlyList<ItemInspectionAffix> Affixes => sample switch
+        {
+            "overflow" => Enumerable.Range(0, 20).Select(index => new ItemInspectionAffix(
+                "Gain 17% of Damage as Extra Lightning Damage against Shocked Enemies", index == 0 ? "Prefix" : "", "T3")).ToArray(),
+            "hybrid" =>
+            [
+                new("54(43–55)% increased Energy Shield", "Prefix", "T5"),
+                new("40(39–42)% increased Energy Shield", Tier: "T1", ModifierIndex: 1),
+                new("+47(42–49) to maximum Life", ModifierIndex: 1),
+                new("+22(20–29) to maximum Life", Tier: "T9"),
+                new("+42(41–45)% to Cold Resistance", "Suffix", "T1"),
+                new("20.4(18.1–23) Life Regeneration per second", Tier: "T1"),
+                new("+24(24–27)% to Chaos Resistance", Tier: "T1"),
+            ],
+            _ =>
+            [
+                new("42(40–49)% increased Physical Damage", "Prefix", "T8"),
+                new("Adds 12 to 26 Fire Damage", Tier: "T5"),
+                new("+11(8–12) to Maximum Rage", "Suffix", "T2"),
+                new("10% increased Attack Speed", Tier: "T4", IsNew: sample == "new-affix"),
+            ],
+        };
+
+        public void Dismiss()
+        {
+        }
     }
 
     private sealed class CurrencyPricesSampleViewModel(string sample) : PropertyChangedBase
@@ -198,6 +234,8 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool NotPledging { get; set; } = true;
 
     public bool ItemAlertEnabled { get; set; } = true;
+
+    public bool AffixLensEnabled { get; set; }
 
     public bool IsItemAlertDisabled => !ItemAlertEnabled;
 

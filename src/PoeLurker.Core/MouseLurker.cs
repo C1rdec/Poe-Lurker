@@ -22,6 +22,7 @@ public class MouseLurker : IDisposable
     #region Fields
 
     private readonly SettingsService _settingsService;
+    private readonly int _processId;
     private readonly MouseHook _mouseHook;
     private bool _disposed = false;
     private int _x;
@@ -38,6 +39,7 @@ public class MouseLurker : IDisposable
     /// <param name="settingsService">The settings service.</param>
     public MouseLurker(int processId, SettingsService settingsService)
     {
+        _processId = processId;
         _settingsService = settingsService;
         _mouseHook = new MouseHook(processId, MouseMessageTypes.All);
 
@@ -60,10 +62,11 @@ public class MouseLurker : IDisposable
     /// </summary>
     public event EventHandler<(PoeItem Item, string ClipboardText)> ItemIdentified;
 
-    /// <summary>
-    /// Occurs when a new item is in the clipboard.
-    /// </summary>
-    public event EventHandler<PoeItem> ItemDetails;
+    /// <summary>Occurs when Alt + right-click captures and parses an item from the game.</summary>
+    public event EventHandler<(PoeItem Item, string ClipboardText, int X)> ItemInspected;
+
+    /// <summary>Receives Shift-click item selections while the inspector is open.</summary>
+    public event EventHandler<(PoeItem Item, string ClipboardText)> InspectionItemSelected;
 
     /// <summary>
     /// Occurs when [mouse mouve].
@@ -118,6 +121,7 @@ public class MouseLurker : IDisposable
                     _mouseHook.MiddleButtonDown -= MouseHook_ButtonDown;
                     _mouseHook.XButtonDown -= MouseHook_ButtonDown;
                     _mouseHook.LeftButtonUp -= MouseHook_LeftButtonUp;
+                    _mouseHook.RightButtonUp -= MouseHook_RightButtonUp;
                     _mouseHook.RemoveAllHandlers();
                 }
                 catch
@@ -156,13 +160,35 @@ public class MouseLurker : IDisposable
     {
         MouseLeftButtonUp?.Invoke(this, e);
 
-        // Item Alert scores the Shift+Click copy of the item text, so the copy also runs when only Item Alert is on.
-        if (e.Control || !e.Shift || (!_settingsService.MapEnabled && !_settingsService.SearchEnabled && !_settingsService.ItemAlertEnabled))
+        var inspectionSelection = _settingsService.AffixLensEnabled ? InspectionItemSelected : null;
+        if (e.Control || !e.Shift || (inspectionSelection == null &&
+            !_settingsService.MapEnabled && !_settingsService.SearchEnabled && !_settingsService.ItemAlertEnabled))
         {
             return;
         }
 
         await Task.Delay(100);
+        if (_disposed)
+        {
+            return;
+        }
+
+        if (inspectionSelection != null)
+        {
+            if (!_settingsService.AffixLensEnabled)
+            {
+                return;
+            }
+
+            var selection = await ClipboardHelper.GetItemWithClipboardText(_processId);
+            if (!_disposed && _settingsService.AffixLensEnabled && selection.Item != null)
+            {
+                inspectionSelection(this, selection);
+            }
+
+            return;
+        }
+
         var copy = await ParseItem();
         if (copy.Item != null)
         {
@@ -179,16 +205,22 @@ public class MouseLurker : IDisposable
     /// <param name="e">The <see cref="MouseMessageEventArgs"/> instance containing the event data.</param>
     private async void MouseHook_RightButtonUp(object sender, MouseMessageEventArgs e)
     {
-        if (e.Alt && _settingsService.SearchEnabled)
+        if (!e.Alt || !_settingsService.AffixLensEnabled)
         {
-            await Task.Delay(100);
-            var (item, _) = await ParseItem();
-            if (item != null)
-            {
-                ItemDetails?.Invoke(this, item);
-            }
+            return;
+        }
 
-            ClipboardHelper.ClearClipboard();
+        // Give the game time to process the click before sending its copy shortcut.
+        await Task.Delay(100);
+        if (_disposed || !_settingsService.AffixLensEnabled)
+        {
+            return;
+        }
+
+        var (item, clipboardText) = await ClipboardHelper.GetItemWithClipboardText(_processId);
+        if (!_disposed && _settingsService.AffixLensEnabled && item != null && item.Rarity != Rarity.Unknown)
+        {
+            ItemInspected?.Invoke(this, (item, clipboardText, e.X));
         }
     }
 

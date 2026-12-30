@@ -70,6 +70,8 @@ public class SettingsService
 
     public event EventHandler MapEnabledChanged;
 
+    public event EventHandler AffixLensEnabledChanged;
+
     #endregion
 
     #region Properties
@@ -248,6 +250,21 @@ public class SettingsService
         }
 
         MapEnabledChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public bool AffixLensEnabled
+    {
+        get => _settings.AffixLensEnabled;
+        set
+        {
+            if (_settings.AffixLensEnabled == value)
+            {
+                return;
+            }
+
+            _settings.AffixLensEnabled = value;
+            AffixLensEnabledChanged?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     /// <summary>

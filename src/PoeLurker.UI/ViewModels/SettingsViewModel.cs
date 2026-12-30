@@ -550,6 +550,19 @@ public class SettingsViewModel : Screen
 
     public bool IsThankYouDifferent => !string.Equals(ThankYouMessage, PoweredThankYou, StringComparison.InvariantCultureIgnoreCase);
 
+    public bool AffixLensEnabled
+    {
+        get => _settingService.AffixLensEnabled;
+        set
+        {
+            if (_settingService.AffixLensEnabled != value)
+            {
+                _settingService.AffixLensEnabled = value;
+                NotifyOfPropertyChange();
+            }
+        }
+    }
+
     /// <summary>
     /// Gets or sets a value indicating whether [alert enabled].
     /// </summary>
@@ -1180,6 +1193,7 @@ public class SettingsViewModel : Screen
         NotifyOfPropertyChange(nameof(HasCustomItemSound));
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
+        NotifyOfPropertyChange(nameof(AffixLensEnabled));
         NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
         NotifyOfPropertyChange(nameof(ItemAlertResistanceThreshold));
         NotifyOfPropertyChange(nameof(ItemAlertLifeThreshold));

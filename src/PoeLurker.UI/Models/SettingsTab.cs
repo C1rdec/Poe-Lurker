@@ -34,4 +34,9 @@ public enum SettingsTab
     /// The Trade tab.
     /// </summary>
     Trade,
+
+    /// <summary>
+    /// The Affix Lens tab.
+    /// </summary>
+    AffixLens,
 }

@@ -77,6 +77,9 @@ public static class Native
     internal static extern uint GetClipboardSequenceNumber();
 
     [DllImport("user32.dll")]
+    internal static extern IntPtr GetClipboardOwner();
+
+    [DllImport("user32.dll")]
     public static extern bool GetWindowRect(IntPtr hwnd, ref Rect rectangle);
 
     [DllImport("user32.dll", SetLastError = true)]

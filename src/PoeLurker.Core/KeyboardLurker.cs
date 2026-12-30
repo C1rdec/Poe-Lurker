@@ -81,6 +81,9 @@ public class KeyboardLurker
     /// </summary>
     public event EventHandler<Hotkey> BuildToggled;
 
+    /// <summary>Occurs when Escape is released in the game.</summary>
+    public event EventHandler EscapePressed;
+
     /// <summary>
     /// Occurs when [invite pressed].
     /// </summary>
@@ -297,6 +300,11 @@ public class KeyboardLurker
     private async void KeyboardHook_MessageReceived(object sender, KeyboardMessageEventArgs e)
     {
         var keyCode = (KeyCode)e.KeyValue;
+        if (keyCode == KeyCode.Escape && e.Direction == KeyDirection.Up)
+        {
+            EscapePressed?.Invoke(this, EventArgs.Empty);
+        }
+
         if (!_disabled && keyCode == KeyCode.Enter)
         {
             _disabled = true;

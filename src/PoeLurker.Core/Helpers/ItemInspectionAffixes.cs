@@ -1,0 +1,193 @@
+namespace PoeLurker.Core.Helpers;
+
+using System.Text.RegularExpressions;
+using PoeLurker.Patreon.Extensions;
+using PoeLurker.Patreon.Services;
+
+public sealed record ItemInspectionAffix(string Text, string Kind = "", string Tier = "", bool IsNew = false, int? ModifierIndex = null);
+
+public sealed record ItemInspectionAffixGroup(IReadOnlyList<ItemInspectionAffix> Lines, string Tier);
+
+public static class ItemInspectionAffixes
+{
+    private static readonly Regex KindPattern = new(@"^\{\s*(?:\w+\s+)*(Prefix|Suffix) Modifier\b(?:\s+""([^""]+)"")?");
+    private static readonly Regex TierPattern = new(@"\(Tier:\s*(\d+)\)");
+    private static readonly Regex RollPattern = new(@"\d+(?:[.,]\d+)?(?:\([^)]*\))?");
+
+    public static string GetBaseType(string clipboardText, string fallback)
+    {
+        var itemLines = GetItemHeader(clipboardText);
+        if (itemLines.Length < 2)
+        {
+            return fallback;
+        }
+
+        var baseType = itemLines[^1];
+        if (itemLines.Length != 2 || itemLines[0] != "Rarity: Magic")
+        {
+            return baseType;
+        }
+
+        // Magic items may include their modifier names in the only name line.
+        foreach (var line in clipboardText.GetLines())
+        {
+            var modifier = KindPattern.Match(line.Trim());
+            var name = modifier.Groups[2].Value;
+            if (name.Length == 0)
+            {
+                continue;
+            }
+
+            if (modifier.Groups[1].Value == "Prefix" && baseType.StartsWith(name + " ", StringComparison.Ordinal))
+            {
+                baseType = baseType[(name.Length + 1)..];
+            }
+            else if (modifier.Groups[1].Value == "Suffix" && baseType.EndsWith(" " + name, StringComparison.Ordinal))
+            {
+                baseType = baseType[..^(name.Length + 1)];
+            }
+        }
+
+        return baseType;
+    }
+
+    public static string GetItemTitle(string clipboardText, string fallback)
+    {
+        var header = GetItemHeader(clipboardText);
+        return header.Length < 2 ? fallback : string.Join(Environment.NewLine, header.Skip(1).Take(2));
+    }
+
+    private static string[] GetItemHeader(string clipboardText) =>
+        clipboardText.GetLines().Select(line => line.Trim()).TakeWhile(line => line != "--------")
+            .SkipWhile(line => !line.StartsWith("Rarity: ", StringComparison.Ordinal)).Where(line => line.Length > 0).ToArray();
+
+    public static bool TryRefresh(
+        string previousBaseType,
+        IReadOnlyList<ItemInspectionAffix> previous,
+        string currentBaseType,
+        IReadOnlyList<ItemInspectionAffix> current,
+        out IReadOnlyList<ItemInspectionAffix> refreshed)
+    {
+        refreshed = [];
+        if (string.IsNullOrWhiteSpace(previousBaseType) || previousBaseType != currentBaseType)
+        {
+            return false;
+        }
+
+        var remaining = previous.GroupBy(GetModifierKey)
+            .ToDictionary(group => group.Key, group => new Queue<ItemInspectionAffix>(group));
+        var hasDetails = current.Any(affix => affix.Kind.Length > 0 || affix.Tier.Length > 0);
+        var result = new List<ItemInspectionAffix>(current.Count);
+        foreach (var affix in current)
+        {
+            var key = GetModifierKey(affix);
+            if (remaining.TryGetValue(key, out var matches) && matches.TryDequeue(out var previousAffix))
+            {
+                result.Add(hasDetails
+                    ? affix with { IsNew = false }
+                    : affix with
+                    {
+                        Kind = previousAffix.Kind,
+                        Tier = previousAffix.Tier,
+                        ModifierIndex = previousAffix.ModifierIndex,
+                        IsNew = false,
+                    });
+            }
+            else
+            {
+                result.Add(affix with { IsNew = true });
+            }
+        }
+
+        if (remaining.Values.Any(matches => matches.Count > 0))
+        {
+            return false;
+        }
+
+        refreshed = result;
+        return true;
+    }
+
+    private static string GetModifierKey(ItemInspectionAffix affix) => RollPattern.Replace(affix.Text, "#");
+
+    public static IReadOnlyList<ItemInspectionAffix> GetAffixes(string clipboardText, IEnumerable<string> parsedModifierLines)
+    {
+        var details = GetDetails(clipboardText)
+            .GroupBy(affix => affix.Text, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => new Queue<ItemInspectionAffix>(group), StringComparer.Ordinal);
+        var displayedKinds = new HashSet<string>(StringComparer.Ordinal);
+        var affixes = new List<ItemInspectionAffix>();
+        foreach (var line in parsedModifierLines.Select(line => line.Trim()).Where(IsExplicit))
+        {
+            var text = AffixService.SimplifyText(line);
+            if (details.TryGetValue(line, out var matches) && matches.TryDequeue(out var match))
+            {
+                var kind = displayedKinds.Add(match.Kind) ? match.Kind : string.Empty;
+                affixes.Add(match with { Text = text, Kind = kind });
+            }
+            else
+            {
+                affixes.Add(new ItemInspectionAffix(text));
+            }
+        }
+
+        return affixes;
+    }
+
+    public static IEnumerable<ItemInspectionAffixGroup> GetGroups(IReadOnlyList<ItemInspectionAffix> affixes)
+    {
+        for (var start = 0; start < affixes.Count;)
+        {
+            var first = affixes[start];
+            var end = start + 1;
+            while (end < affixes.Count && first.ModifierIndex.HasValue && affixes[end].ModifierIndex == first.ModifierIndex)
+            {
+                end++;
+            }
+
+            yield return new ItemInspectionAffixGroup(affixes.Skip(start).Take(end - start).ToArray(), first.Tier);
+            start = end;
+        }
+    }
+
+    private static IEnumerable<ItemInspectionAffix> GetDetails(string clipboardText)
+    {
+        var inModifier = false;
+        var modifierIndex = 0;
+        var kind = string.Empty;
+        var tier = string.Empty;
+        foreach (var rawLine in clipboardText.GetLines())
+        {
+            var line = rawLine.Trim();
+            if (line == "--------" || line.StartsWith('{'))
+            {
+                var kindMatch = KindPattern.Match(line);
+                var tierMatch = TierPattern.Match(line);
+                inModifier = kindMatch.Success;
+                if (inModifier)
+                {
+                    modifierIndex++;
+                }
+
+                kind = kindMatch.Groups[1].Value;
+                tier = tierMatch.Success ? $"T{tierMatch.Groups[1].Value}" : string.Empty;
+                continue;
+            }
+
+            if (inModifier && IsExplicit(line))
+            {
+                yield return new ItemInspectionAffix(line, kind, tier, ModifierIndex: modifierIndex);
+                // A hybrid modifier has one kind and tier shared by all its stat lines.
+                kind = string.Empty;
+                tier = string.Empty;
+            }
+        }
+    }
+
+    private static bool IsExplicit(string line) =>
+        line.Length > 0
+        && !line.EndsWith(AffixService.ImplicitMarker, StringComparison.Ordinal)
+        && !line.EndsWith(" (rune)", StringComparison.Ordinal)
+        && !line.StartsWith("Grants Skill: ", StringComparison.Ordinal)
+        && !line.StartsWith("Item Level: ", StringComparison.Ordinal);
+}

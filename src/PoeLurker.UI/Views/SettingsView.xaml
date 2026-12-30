@@ -323,6 +323,101 @@
                     </Button>
                 </Grid>
             </TabItem>
+            <TabItem Header="Affix Lens" Tag="{x:Static models:SettingsTab.AffixLens}">
+                <StackPanel Margin="24,10,24,12">
+                    <ContentControl Content="Affix Lens" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <Border Margin="0,14,0,0"
+                            Padding="16,2"
+                            Style="{StaticResource BuildOverlay.Card}">
+                        <Grid Height="46">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="80" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Enable Affix Lens" />
+                            <Controls:ToggleSwitch Grid.Column="1"
+                                                   AutomationProperties.Name="Enable Affix Lens"
+                                                   IsOn="{Binding AffixLensEnabled}"
+                                                   Style="{StaticResource Settings.Switch}" />
+                        </Grid>
+                    </Border>
+                    <Border Margin="0,12,0,0"
+                            Padding="16,14"
+                            Style="{StaticResource BuildOverlay.Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="240" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Alt + right-click" />
+                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Inspect an item." />
+                                <TextBlock Margin="0,10,0,0"
+                                           Style="{StaticResource BuildOverlay.RowLabel}"
+                                           Text="Shift + left-click" />
+                                <TextBlock Style="{StaticResource BuildOverlay.Hint}"
+                                           Text="Refresh the same item and highlight new affixes." />
+                                <TextBlock Margin="0,10,0,0"
+                                           Style="{StaticResource BuildOverlay.RowLabel}"
+                                           Text="Esc or plain left-click" />
+                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Close the lens." />
+                            </StackPanel>
+                            <Border Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Background="#0C0B0E"
+                                    BorderBrush="#58607A"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    TextElement.FontFamily="pack://application:,,,/Assets/#Fontin">
+                                <StackPanel>
+                                    <Border Background="#191A26"
+                                            BorderBrush="#58607A"
+                                            BorderThickness="0,0,0,1"
+                                            CornerRadius="4,4,0,0"
+                                            Padding="6,5">
+                                        <TextBlock FontSize="16"
+                                                   Foreground="#F4DD8C"
+                                                   Text="Blood Crown"
+                                                   TextAlignment="Center" />
+                                    </Border>
+                                    <Grid Margin="8,6">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="24" />
+                                            <RowDefinition Height="24" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="42" />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition Width="25" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.Resources>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontSize" Value="12" />
+                                                <Setter Property="Foreground" Value="#C7BFC0" />
+                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                            </Style>
+                                        </Grid.Resources>
+                                        <TextBlock Text="Prefix" />
+                                        <TextBlock Grid.Column="1"
+                                                   Foreground="#D1C9FF"
+                                                   Text="40% increased Energy Shield"
+                                                   TextAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="T3" TextAlignment="Right" />
+                                        <TextBlock Grid.Row="1" Text="Suffix" />
+                                        <TextBlock Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Foreground="#9DE6B0"
+                                                   Text="+42% to Cold Resistance"
+                                                   TextAlignment="Center" />
+                                        <TextBlock Grid.Row="1" Grid.Column="2" Text="T1" TextAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </TabItem>
             <TabItem Header="Hotkey" Tag="{x:Static models:SettingsTab.Hotkey}">
                 <StackPanel Margin="24,10,24,12">
                     <ContentControl Content="Hotkey" Style="{StaticResource BuildOverlay.PageHeader}" />

@@ -141,20 +141,77 @@ public static class ClipboardHelper
     public static async Task<PoeItem> GetItemInClipboard()
         => (await GetItemWithClipboardText()).Item;
 
-    internal static async Task<(PoeItem Item, string Text)> GetItemWithClipboardText()
+    internal static async Task<(PoeItem Item, string Text)> GetItemWithClipboardText(int? sourceProcessId = null)
     {
+        await ClipboardAccess.WaitAsync();
         try
         {
+            var sequence = Native.GetClipboardSequenceNumber();
+            if (sourceProcessId is int processId && !IsOwnedBy(Native.GetForegroundWindow(), processId))
+            {
+                return default;
+            }
+
             Robot.CombineKeys(Key.Control, Key.C);
             await Task.Delay(100);
+
+            var copiedSequence = Native.GetClipboardSequenceNumber();
+            if (sourceProcessId is int source)
+            {
+                // The game may take a few frames to populate the clipboard.
+                for (var attempt = 0; copiedSequence == sequence && attempt < 4; attempt++)
+                {
+                    await Task.Delay(50);
+                    copiedSequence = Native.GetClipboardSequenceNumber();
+                }
+
+                if (copiedSequence == sequence)
+                {
+                    Logger.Debug("Item inspection did not receive a fresh clipboard copy.");
+                    return default;
+                }
+
+                // Some clipboard writes have no owning window. When one is available, check its process.
+                var owner = Native.GetClipboardOwner();
+                if (owner != IntPtr.Zero && !IsOwnedBy(owner, source))
+                {
+                    Logger.Debug("Item inspection received a clipboard copy from another process.");
+                    return default;
+                }
+            }
+
             var text = GetClipboardText();
-            return (ItemParser.Parse(text), text);
+            if (sourceProcessId.HasValue && Native.GetClipboardSequenceNumber() != copiedSequence)
+            {
+                return default;
+            }
+
+            var item = ItemParser.Parse(text);
+            if (sourceProcessId.HasValue && (item == null || item.Rarity == Rarity.Unknown))
+            {
+                Logger.Debug("Item inspection did not recognize the new clipboard text as an item.");
+                return default;
+            }
+
+            return (item, text);
         }
-        catch
+        catch (Exception ex)
         {
+            if (sourceProcessId.HasValue)
+            {
+                Logger.Debug(ex, "Could not capture an item for inspection.");
+            }
+
             return default;
         }
+        finally
+        {
+            ClipboardAccess.Release();
+        }
     }
+
+    private static bool IsOwnedBy(IntPtr window, int processId) =>
+        window != IntPtr.Zero && Native.GetWindowThreadProcessId(window, out var owner) != 0 && owner == processId;
 
     /// <summary>
     /// Checks the pledge asynchronous.

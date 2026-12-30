@@ -279,11 +279,33 @@ public class ServiceTests
         Assert.Equal(0.25, service.AlertVolume);
         Assert.False(service.IncomingTradeEnabled);
         Assert.False(service.OutgoingTradeEnabled);
+        Assert.False(service.AffixLensEnabled);
         Assert.True(service.DivineRatioEnabled);
         Assert.True(service.FactionWarEnabled);
         service.Save();
         service.Save(raiseEvent: false);
         Assert.Equal(new[] { "persist", "notify", "persist" }, calls);
+    }
+
+    [Fact]
+    public void AffixLensIsOptInAndPersistsToggleChanges()
+    {
+        var settings = new Settings { UserId = "saved-id" };
+        var saves = new List<string>();
+        var service = new SettingsService(settings, () => saves.Add(JsonSerializer.Serialize(settings)));
+        var notifications = new List<bool>();
+        service.AffixLensEnabledChanged += (_, _) => notifications.Add(service.AffixLensEnabled);
+
+        Assert.False(service.AffixLensEnabled);
+        service.AffixLensEnabled = true;
+        service.AffixLensEnabled = true;
+        service.Save();
+        service.AffixLensEnabled = false;
+        service.Save();
+
+        Assert.Equal([true, false], notifications);
+        Assert.True(JsonSerializer.Deserialize<Settings>(saves[0])!.AffixLensEnabled);
+        Assert.False(JsonSerializer.Deserialize<Settings>(saves[1])!.AffixLensEnabled);
     }
 
     [Theory]

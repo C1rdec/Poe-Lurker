@@ -116,6 +116,8 @@ public sealed class Settings
     /// </summary>
     public bool MapEnabled { get; set; }
 
+    public bool AffixLensEnabled { get; set; }
+
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>

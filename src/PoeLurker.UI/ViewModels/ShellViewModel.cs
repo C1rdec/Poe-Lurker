@@ -31,6 +31,7 @@ using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
 using PoeLurker.UI.Views;
 using ProcessLurker;
+using Winook;
 
 /// <summary>
 /// Represents the SHellViewModel.
@@ -56,6 +57,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private OutgoingbarViewModel _outgoingTradeBarOverlay;
     private readonly SemaphoreSlim _tradeBarRefresh = new(1);
     private PopupViewModel _popup;
+    private ItemInspectionViewModel _itemInspection;
     private ManaBulbViewModel _manaBulbOverlay;
     private HideoutViewModel _hideoutOverlay;
     private readonly SettingsService _settingsService;
@@ -123,6 +125,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         ShowInTaskBar = true;
         _settingsService.OnSave += SettingsService_OnSave;
         _settingsService.MapEnabledChanged += SettingsService_MapEnabledChanged;
+        _settingsService.AffixLensEnabledChanged += SettingsService_AffixLensEnabledChanged;
         if (settingsService.FirstLaunch)
         {
             if (StartWithWindows)
@@ -506,8 +509,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             _session.Attach(_processLurker, _settingsService, _keyCodeService);
             _session.Keyboard.BuildToggled += KeyboardLurker_BuildToggled;
-            _session.Mouse.ItemDetails += ShowItemDetails;
+            _session.Keyboard.EscapePressed += DismissItemInspection;
+            _session.Mouse.ItemInspected += ShowItemInspection;
             _session.Mouse.ItemIdentified += ItemIdentified;
+            _session.Mouse.MouseLeftButtonUp += DismissItemInspection;
             _session.Player.PlayerChanged += RefreshMapLurker;
 
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
@@ -619,6 +624,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _closing = true;
             _settingsService.OnSave -= SettingsService_OnSave;
             _settingsService.MapEnabledChanged -= SettingsService_MapEnabledChanged;
+            _settingsService.AffixLensEnabledChanged -= SettingsService_AffixLensEnabledChanged;
             _eventAggregator.Unsubscribe(this);
         }
 
@@ -645,13 +651,15 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _session.Client.LeagueChanged -= CurrentLurker_LeagueChanged;
             if (_session.Mouse != null)
             {
-                _session.Mouse.ItemDetails -= ShowItemDetails;
+                _session.Mouse.ItemInspected -= ShowItemInspection;
                 _session.Mouse.ItemIdentified -= ItemIdentified;
+                _session.Mouse.MouseLeftButtonUp -= DismissItemInspection;
             }
 
             if (_session.Keyboard != null)
             {
                 _session.Keyboard.BuildToggled -= KeyboardLurker_BuildToggled;
+                _session.Keyboard.EscapePressed -= DismissItemInspection;
             }
 
             _session.Dispose();
@@ -659,6 +667,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         }
 
         _overlaysStarted = false;
+        _itemInspection = null;
         _incomingTradeBarOverlay = null;
         _outgoingTradeBarOverlay = null;
 
@@ -913,32 +922,65 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             }
         });
 
-    /// <summary>
-    /// Clipboards the lurker newitem.
-    /// </summary>
-    /// <param name="sender">The sender.</param>
-    /// <param name="item">The item.</param>
-    private async void ShowItemDetails(object sender, PoeItem item)
-    {
-        if (!_popup.IsActive)
+    private void SettingsService_AffixLensEnabledChanged(object sender, EventArgs e)
+        => Execute.OnUIThread(() =>
         {
-            await Execute.OnUIThreadAsync(() => _windowManager.ShowWindowAsync(_popup));
-            await Execute.OnUIThreadAsync(() => ActivateItemAsync(_popup));
-        }
+            if (!_settingsService.AffixLensEnabled)
+            {
+                _itemInspection?.Dismiss();
+            }
+        });
 
-        if (item is Map || item.Rarity == Rarity.Currency || item.Rarity == Rarity.Unique)
+    private void DismissItemInspection(object sender, EventArgs e)
+    {
+        if (e is MouseMessageEventArgs click && (click.Shift || click.Alt || click.Control))
         {
             return;
         }
-        else if (item is WeaponBase weapon)
+
+        Execute.BeginOnUIThread(() =>
         {
-            _popup.Open(new WeaponViewModel(weapon));
-        }
-        else
-        {
-            _popup.Open(new ItemOverlayViewModel(item, _settingsService.ItemScoreOptions));
-        }
+            if (!_closing && _session is { } session &&
+                (session.Keyboard == sender || session.Mouse == sender) && session.Docking.IsWindowInForeground)
+            {
+                _itemInspection?.Dismiss();
+            }
+        });
     }
+
+    private void ShowItemInspection(object sender, (PoeItem Item, string ClipboardText, int X) capture)
+        => _ = ObserveAsync(Execute.OnUIThreadAsync(async () =>
+        {
+            if (_closing || !_overlaysStarted || !_settingsService.AffixLensEnabled || _session?.Mouse != sender)
+            {
+                return;
+            }
+
+            if (_itemInspection is { } open)
+            {
+                open.Inspect(capture.Item, capture.ClipboardText, capture.X);
+                return;
+            }
+
+            var overlay = _container.GetInstance<ItemInspectionViewModel>();
+            _itemInspection = overlay;
+            try
+            {
+                overlay.Inspect(capture.Item, capture.ClipboardText, capture.X);
+                await _windowManager.ShowWindowAsync(overlay);
+                await ActivateItemAsync(overlay);
+            }
+            catch
+            {
+                overlay.Dismiss();
+                if (_itemInspection == overlay)
+                {
+                    _itemInspection = null;
+                }
+
+                throw;
+            }
+        }), "show the item inspection overlay");
 
     /// <summary>
     /// Handles the specified screen.
