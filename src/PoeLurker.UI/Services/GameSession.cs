@@ -60,7 +60,8 @@ internal sealed class GameSession : IAsyncDisposable
             _container.RegisterInstance(typeof(PlayerService), null, Player);
             _container.RegisterInstance(typeof(ItemFilterService), null, ItemFilter);
             Client.PlayerJoined += OnPlayerJoined;
-            _itemInspection = new ItemInspectionController(settingsService, _container.GetInstance<IWindowManager>());
+            _itemInspection = new ItemInspectionController(settingsService, _container.GetInstance<IWindowManager>(),
+                _container.GetInstance<ItemInspectionWindowService>());
         }
         catch
         {

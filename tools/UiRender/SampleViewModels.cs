@@ -254,6 +254,10 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool AffixLensEnabled { get; set; }
     public bool AffixLensStreamerMode { get; set; }
 
+    public void ShowAndResetItemInspector()
+    {
+    }
+
     public int ItemAlertResistanceThreshold { get; set; }
 
     public int ItemAlertLifeThreshold { get; set; }

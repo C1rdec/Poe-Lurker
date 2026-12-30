@@ -1,6 +1,5 @@
 namespace PoeLurker.UI.Services;
 
-using System.Windows;
 using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
@@ -15,19 +14,20 @@ internal sealed class ItemInspectionController : IAsyncDisposable
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private readonly SettingsService _settings;
     private readonly IWindowManager _windowManager;
+    private readonly ItemInspectionWindowService _desktopWindow;
     private readonly SemaphoreSlim _windowGate = new(1);
     private MouseLurker _mouse;
     private KeyboardLurker _keyboard;
     private DockingHelper _docking;
     private ProcessService _process;
     private ItemInspectionViewModel _overlay;
-    private ItemInspectionStreamViewModel _stream;
     private bool _disposed;
 
-    public ItemInspectionController(SettingsService settings, IWindowManager windowManager)
+    public ItemInspectionController(SettingsService settings, IWindowManager windowManager, ItemInspectionWindowService desktopWindow)
     {
         _settings = settings;
         _windowManager = windowManager;
+        _desktopWindow = desktopWindow;
         _settings.AffixLensEnabledChanged += OnSettingsChanged;
         _settings.AffixLensStreamerModeChanged += OnSettingsChanged;
     }
@@ -65,11 +65,18 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         }
 
         _overlay?.Inspection.StopObserving();
-        _stream?.Inspection.StopObserving();
         await _windowGate.WaitAsync();
         try
         {
-            await CloseStreamAsync();
+            try
+            {
+                await _desktopWindow.CloseAsync();
+            }
+            catch (Exception ex)
+            {
+                Logger.Warn(ex, "Could not close the Affix Lens desktop window.");
+            }
+
             await CloseWindowAsync(_overlay);
             _overlay = null;
         }
@@ -90,11 +97,11 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
         if (IsStreaming)
         {
-            await ShowStreamAsync();
+            await _desktopWindow.ShowAsync();
         }
         else
         {
-            await CloseStreamAsync();
+            await _desktopWindow.CloseAsync();
         }
     });
 
@@ -124,7 +131,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
             if (IsStreaming)
             {
-                await ShowStreamAsync(capture.Item, capture.ClipboardText);
+                await _desktopWindow.ShowAsync(_mouse, capture.Item, capture.ClipboardText);
                 return;
             }
 
@@ -158,54 +165,6 @@ internal sealed class ItemInspectionController : IAsyncDisposable
                 throw;
             }
         });
-
-    private async Task ShowStreamAsync(PoeItem item = null, string clipboardText = null)
-    {
-        if (_stream is { } open)
-        {
-            if (item != null)
-            {
-                open.Inspection.Inspect(_mouse, item, clipboardText);
-            }
-
-            return;
-        }
-
-        var stream = new ItemInspectionStreamViewModel();
-        _stream = stream;
-        stream.Deactivated += (_, args) =>
-        {
-            if (args.WasClosed && _stream == stream)
-            {
-                _stream = null;
-            }
-
-            return Task.CompletedTask;
-        };
-
-        try
-        {
-            if (item != null)
-            {
-                stream.Inspection.Inspect(_mouse, item, clipboardText);
-            }
-
-            await _windowManager.ShowWindowAsync(stream, settings: new Dictionary<string, object> { [nameof(Window.Owner)] = null });
-        }
-        catch
-        {
-            await CloseStreamAsync();
-            throw;
-        }
-    }
-
-    private async Task CloseStreamAsync()
-    {
-        var stream = _stream;
-        _stream = null;
-        stream?.Inspection.StopObserving();
-        await CloseWindowAsync(stream);
-    }
 
     private static async Task CloseWindowAsync(Screen window)
     {

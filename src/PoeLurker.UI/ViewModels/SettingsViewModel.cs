@@ -44,6 +44,7 @@ public class SettingsViewModel : Screen
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly string LottieFileName = "LurckerIconSettings.json";
     private readonly SettingsService _settingService;
+    private readonly ItemInspectionWindowService _itemInspectionWindow;
     private readonly HotkeyService _hotkeyService;
     private bool _modified;
     private string _blessingtext;
@@ -93,13 +94,15 @@ public class SettingsViewModel : Screen
         WinookService winookService,
         PoeLurkerPatreonService patreonService,
         PoeLurkerUpdateManager updateManager,
-        HttpClient httpClient)
+        HttpClient httpClient,
+        ItemInspectionWindowService itemInspectionWindow)
     {
         _currentPatreonService = patreonService;
         _updateManager = updateManager;
         _httpClient = httpClient;
         _winookService = winookService;
         _settingService = settingsService;
+        _itemInspectionWindow = itemInspectionWindow;
         _hotkeyService = hotkeyService;
         _soundService = soundService;
         DisplayName = "Settings";
@@ -563,17 +566,12 @@ public class SettingsViewModel : Screen
         }
     }
 
+    public Task ShowAndResetItemInspector() => _itemInspectionWindow.ShowAsync(resetPosition: true);
+
     public bool AffixLensStreamerMode
     {
         get => _settingService.AffixLensStreamerMode;
-        set
-        {
-            if (_settingService.AffixLensStreamerMode != value)
-            {
-                _settingService.AffixLensStreamerMode = value;
-                NotifyOfPropertyChange();
-            }
-        }
+        set => _settingService.AffixLensStreamerMode = value;
     }
 
     /// <summary>
@@ -1176,6 +1174,7 @@ public class SettingsViewModel : Screen
     protected override async Task OnDeactivateAsync(bool close, CancellationToken token)
     {
         ItemDataLoader.Default.CatalogChanged -= OnItemCatalogChanged;
+        _settingService.AffixLensStreamerModeChanged -= OnAffixLensStreamerModeChanged;
         _soundPreview.Stop();
         if (close)
         {
@@ -1197,6 +1196,7 @@ public class SettingsViewModel : Screen
     /// </summary>
     protected override async Task OnActivatedAsync(CancellationToken token)
     {
+        _settingService.AffixLensStreamerModeChanged += OnAffixLensStreamerModeChanged;
         NotifyOfPropertyChange(nameof(HasCustomItemSound));
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
@@ -1240,6 +1240,9 @@ public class SettingsViewModel : Screen
         ItemDataLoader.Default.CatalogChanged += OnItemCatalogChanged;
         NotifyOfPropertyChange(nameof(ItemCatalogStatus));
     }
+
+    private void OnAffixLensStreamerModeChanged(object sender, EventArgs e) =>
+        NotifyOfPropertyChange(nameof(AffixLensStreamerMode));
 
     private static int ToPercent(double value)
     {

@@ -77,6 +77,7 @@ public class AppBootstrapper : BootstrapperBase
         _container.Singleton<KeyboardHelper, KeyboardHelper>();
         _container.Singleton<PoeNinjaService, PoeNinjaService>();
         _container.Singleton<SettingsService, SettingsService>();
+        _container.Singleton<ItemInspectionWindowService, ItemInspectionWindowService>();
         _container.Singleton<HotkeyService, HotkeyService>();
         _container.Singleton<StashTabService, StashTabService>();
         _container.Singleton<BuildService, BuildService>();

@@ -120,6 +120,8 @@ public sealed class Settings
 
     public bool AffixLensStreamerMode { get; set; }
 
+    public ItemInspectionWindowBounds ItemInspectionWindowBounds { get; set; }
+
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>

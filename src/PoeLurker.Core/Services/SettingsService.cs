@@ -284,6 +284,30 @@ public class SettingsService
         }
     }
 
+    public ItemInspectionWindowBounds ItemInspectionWindowBounds
+    {
+        get => _settings.ItemInspectionWindowBounds;
+        set
+        {
+            if (_settings.ItemInspectionWindowBounds == value)
+            {
+                return;
+            }
+
+            var previous = _settings.ItemInspectionWindowBounds;
+            _settings.ItemInspectionWindowBounds = value;
+            try
+            {
+                Save(raiseEvent: false);
+            }
+            catch
+            {
+                _settings.ItemInspectionWindowBounds = previous;
+                throw;
+            }
+        }
+    }
+
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>
