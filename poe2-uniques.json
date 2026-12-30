@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-30T09:24:40.808520+00:00",
+  "updatedAtUtc": "2026-12-30T10:23:46.280262+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -8579,6 +8579,112 @@
           ]
         },
         {
+          "id": 28,
+          "itemId": "Saitha's Spear Barbed Spear",
+          "detailsId": "saithas-spear-barbed-spear",
+          "name": "Saitha's Spear",
+          "baseType": "Barbed Spear",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU2FpdGhhc1NwZWFyIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6f2b36d0bc/SaithasSpear.png",
+          "flavourText": "Born in a star of man's own make,\r\nfused to her hand by her last mistake.",
+          "levelRequired": 33,
+          "category": "[Spear]",
+          "primaryValue": 0.0741,
+          "listingCount": 2739,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 444.0,
+            "data": [
+              0,
+              15.86,
+              0.73,
+              -0.37,
+              175.6,
+              322.5,
+              444.0
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[Bleeding] you inflict deals damage (10-20)% faster",
+              "optional": false,
+              "statIds": [
+                "faster_bleed_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (14-26) to (27-32) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "Adds (33-41) to (47-53) [Fire|Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_fire_damage",
+                "local_maximum_added_fire_damage"
+              ]
+            },
+            {
+              "text": "(15-25)% chance to inflict [Bleeding|Bleeding] on [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_chance_to_bleed_on_hit_%"
+              ]
+            },
+            {
+              "text": "[LocalOnAggravateBleeding|Aggravating any Bleeding] with this Weapon also [AggravateIgnite|Aggravates all Ignites] on the target",
+              "optional": false,
+              "statIds": [
+                "local_aggravating_bleeds_also_causes_you_to_aggravate_ignites"
+              ]
+            },
+            {
+              "text": "(25-40)% chance to [Aggravate] [Bleeding] on [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_aggravate_bleeding_on_hit_chance_%"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (34-53)-(65-81)",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: (33-41)-(47-53)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 6%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.5",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 33",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 20",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 47",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 817,
           "itemId": "Collapsing Horizon Aeonic Quarterstaff",
           "detailsId": "collapsing-horizon-aeonic-quarterstaff",
@@ -8779,112 +8885,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (18-20) Azmerian Swarms",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 28,
-          "itemId": "Saitha's Spear Barbed Spear",
-          "detailsId": "saithas-spear-barbed-spear",
-          "name": "Saitha's Spear",
-          "baseType": "Barbed Spear",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kU3BlYXJzL1VuaXF1ZXMvU2FpdGhhc1NwZWFyIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6f2b36d0bc/SaithasSpear.png",
-          "flavourText": "Born in a star of man's own make,\r\nfused to her hand by her last mistake.",
-          "levelRequired": 33,
-          "category": "[Spear]",
-          "primaryValue": 0.05755,
-          "listingCount": 2911,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 322.5,
-            "data": [
-              0,
-              15.86,
-              0.73,
-              -0.37,
-              175.6,
-              322.5,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[Bleeding] you inflict deals damage (10-20)% faster",
-              "optional": false,
-              "statIds": [
-                "faster_bleed_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (14-26) to (27-32) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "Adds (33-41) to (47-53) [Fire|Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_fire_damage",
-                "local_maximum_added_fire_damage"
-              ]
-            },
-            {
-              "text": "(15-25)% chance to inflict [Bleeding|Bleeding] on [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_chance_to_bleed_on_hit_%"
-              ]
-            },
-            {
-              "text": "[LocalOnAggravateBleeding|Aggravating any Bleeding] with this Weapon also [AggravateIgnite|Aggravates all Ignites] on the target",
-              "optional": false,
-              "statIds": [
-                "local_aggravating_bleeds_also_causes_you_to_aggravate_ignites"
-              ]
-            },
-            {
-              "text": "(25-40)% chance to [Aggravate] [Bleeding] on [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_aggravate_bleeding_on_hit_chance_%"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (34-53)-(65-81)",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: (33-41)-(47-53)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 6%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.5",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 33",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 20",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 47",
               "optional": false
             }
           ]
@@ -12214,120 +12214,6 @@
           ]
         },
         {
-          "id": 779,
-          "itemId": "Viper's Pledge Bloodletting Dagger",
-          "detailsId": "vipers-pledge-bloodletting-dagger",
-          "name": "Viper's Pledge",
-          "baseType": "Bloodletting Dagger",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvVGhlUml2ZXIiLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/817a177f39/TheRiver.png",
-          "flavourText": "The blade wove a river through her flesh, \r\nand with each serpentine twist, Napuatzi relished the pain.\r\nThere could be no clearer sign of her devotion to the Queen.",
-          "levelRequired": 39,
-          "category": "[Dagger]",
-          "primaryValue": 0.01394,
-          "listingCount": 6407,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -31.77,
-            "data": [
-              0,
-              -22.76,
-              -4.06,
-              -33.58,
-              -15.22,
-              -31.77,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[Ambushing] [Hit|Hits] with this Weapon inflict [CorruptedBlood|Corrupted Blood] on\n[Hit] equal to (21-37)% of Damage dealt",
-              "optional": false,
-              "statIds": [
-                "local_ambushing_strikes_inflict_corrupted_blood_%_damage_dealt"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(120-140)% increased [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_+%",
-                "local_weapon_no_physical_damage"
-              ]
-            },
-            {
-              "text": "+(3-6)% to [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_chance"
-              ]
-            },
-            {
-              "text": "Regenerate 0.33 Life per second per 10 [CorruptedBlood|Corrupted Blood] removed by your [Hit|Hits] [Recently]",
-              "optional": false,
-              "statIds": [
-                "life_regeneration_per_minute_per_10_corrupted_blood_removed_by_hits_recently"
-              ]
-            },
-            {
-              "text": "(30-60)% increased [Presence|Presence] Area of Effect",
-              "optional": false,
-              "statIds": [
-                "presence_area_+%"
-              ]
-            },
-            {
-              "text": "50% chance to inflict [Bleeding|Bleeding] on [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_chance_to_bleed_on_hit_%"
-              ]
-            },
-            {
-              "text": "[Projectile|Projectiles] from [Dagger] Skills can [Chain] from any number of [Bleeding] targets",
-              "optional": false,
-              "statIds": [
-                "dagger_skill_projectiles_always_chain_from_bleeding_enemies"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (29-31)-(75-82)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: (18-21)%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.7",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 39",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 46",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 33",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (10-19) Blood Sacrifice",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 829,
           "itemId": "Ashcaller Searing Wand",
           "detailsId": "ashcaller-searing-wand",
@@ -12528,6 +12414,120 @@
             },
             {
               "text": "[Strength|Str]: 65",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 779,
+          "itemId": "Viper's Pledge Bloodletting Dagger",
+          "detailsId": "vipers-pledge-bloodletting-dagger",
+          "name": "Viper's Pledge",
+          "baseType": "Bloodletting Dagger",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvVGhlUml2ZXIiLCJ3IjoxLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/817a177f39/TheRiver.png",
+          "flavourText": "The blade wove a river through her flesh, \r\nand with each serpentine twist, Napuatzi relished the pain.\r\nThere could be no clearer sign of her devotion to the Queen.",
+          "levelRequired": 39,
+          "category": "[Dagger]",
+          "primaryValue": 0.01354,
+          "listingCount": 6688,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -33.72,
+            "data": [
+              0,
+              -22.76,
+              -4.06,
+              -33.58,
+              -15.22,
+              -31.77,
+              -33.72
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[Ambushing] [Hit|Hits] with this Weapon inflict [CorruptedBlood|Corrupted Blood] on\n[Hit] equal to (21-37)% of Damage dealt",
+              "optional": false,
+              "statIds": [
+                "local_ambushing_strikes_inflict_corrupted_blood_%_damage_dealt"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(120-140)% increased [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_+%",
+                "local_weapon_no_physical_damage"
+              ]
+            },
+            {
+              "text": "+(3-6)% to [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_chance"
+              ]
+            },
+            {
+              "text": "Regenerate 0.33 Life per second per 10 [CorruptedBlood|Corrupted Blood] removed by your [Hit|Hits] [Recently]",
+              "optional": false,
+              "statIds": [
+                "life_regeneration_per_minute_per_10_corrupted_blood_removed_by_hits_recently"
+              ]
+            },
+            {
+              "text": "(30-60)% increased [Presence|Presence] Area of Effect",
+              "optional": false,
+              "statIds": [
+                "presence_area_+%"
+              ]
+            },
+            {
+              "text": "50% chance to inflict [Bleeding|Bleeding] on [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_chance_to_bleed_on_hit_%"
+              ]
+            },
+            {
+              "text": "[Projectile|Projectiles] from [Dagger] Skills can [Chain] from any number of [Bleeding] targets",
+              "optional": false,
+              "statIds": [
+                "dagger_skill_projectiles_always_chain_from_bleeding_enemies"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (29-31)-(75-82)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: (18-21)%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.7",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 39",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 46",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 33",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (10-19) Blood Sacrifice",
               "optional": false
             }
           ]
@@ -14167,84 +14167,6 @@
           ]
         },
         {
-          "id": 30,
-          "itemId": "Amor Mandragora Changeling Talisman",
-          "detailsId": "amor-mandragora-changeling-talisman",
-          "name": "Amor Mandragora",
-          "baseType": "Changeling Talisman",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9BbW9yTWFuZHJhZ29yYSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/98113cdc0a/AmorMandragora.png",
-          "flavourText": "A sensitive few among the first settlers of Ezomyr\r\nfollowed the wisps by canoe. On a misty forested\r\nisland, Cirel of Tarth stood waiting to greet them.",
-          "levelRequired": 0,
-          "category": "[Talisman]",
-          "primaryValue": 0.00279,
-          "listingCount": 8582,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -17.94,
-            "data": [
-              0,
-              -7.06,
-              -17.65,
-              -32.35,
-              -24.41,
-              -17.94,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Adds (16-20) to (23-27) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "+(8-15) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "(10-15)% increased Skill Effect Duration",
-              "optional": false,
-              "statIds": [
-                "skill_effect_duration_+%"
-              ]
-            },
-            {
-              "text": "Enemies in your [Presence] are [Hinder|Hindered]",
-              "optional": false,
-              "statIds": [
-                "base_enemies_in_your_presence_are_hindered"
-              ]
-            },
-            {
-              "text": "Gain 1 [DruidicProwess|Druidic Prowess] for every 20 total Rage spent",
-              "optional": false,
-              "statIds": [
-                "gain_druidic_prowess_per_X_rage_spent"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (24-28)-(36-40)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 8%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.25",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 33,
           "itemId": "Matsya Crescent Quarterstaff",
           "detailsId": "matsya-crescent-quarterstaff",
@@ -15476,6 +15398,270 @@
           ]
         },
         {
+          "id": 824,
+          "itemId": "Hand of Weeping Black Rattling Sceptre",
+          "detailsId": "hand-of-weeping-black-rattling-sceptre",
+          "name": "Hand of Weeping Black",
+          "baseType": "Rattling Sceptre",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0FybU9mU2FyZXNoIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/084b7bd7d4/ArmOfSaresh.png",
+          "flavourText": "\"I have defied death, bent it to my command.\r\nYou think me cursed? No. It is you who are plagued\r\nby a pathetic impermanence that will one day betray you.\"\r\n- Saresh",
+          "levelRequired": 26,
+          "category": "[Sceptre]",
+          "primaryValue": 0.00279,
+          "listingCount": 893,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -72.7,
+            "data": [
+              0,
+              -38.26,
+              -17.81,
+              -46.87,
+              -43.54,
+              -72.7,
+              null
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Has No Spirit",
+              "optional": false,
+              "statIds": [
+                "local_cannot_give_spirit"
+              ]
+            },
+            {
+              "text": "[Allies|Allies] in your [Presence|Presence] deal (6-10) to (12-17) added [Attack|Attack] [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "allies_in_presence_attack_minimum_added_physical_damage",
+                "allies_in_presence_attack_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "Raise Zombie does not [Consume] a [Corpse] or [Charges|Power Charge]",
+              "optional": false,
+              "statIds": [
+                "raise_zombie_does_not_consume_corpse_or_power_charge"
+              ]
+            },
+            {
+              "text": "Take [Physical] Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie",
+              "optional": false,
+              "statIds": [
+                "raise_zombie_self_physical_damage_%_of_maximum_life_and_energy_shield"
+              ]
+            },
+            {
+              "text": "Raised Zombies are always empowered",
+              "optional": false,
+              "statIds": [
+                "raised_zombies_are_always_empowered"
+              ]
+            },
+            {
+              "text": "Raised Zombies have infinite Duration",
+              "optional": false,
+              "statIds": [
+                "raised_zombies_have_infinite_duration"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 26",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (5-19) Skeletal Warrior Minion",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "itemId": "Amor Mandragora Changeling Talisman",
+          "detailsId": "amor-mandragora-changeling-talisman",
+          "name": "Amor Mandragora",
+          "baseType": "Changeling Talisman",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9UYWxpc21hbnMvVW5pcXVlcy9BbW9yTWFuZHJhZ29yYSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/98113cdc0a/AmorMandragora.png",
+          "flavourText": "A sensitive few among the first settlers of Ezomyr\r\nfollowed the wisps by canoe. On a misty forested\r\nisland, Cirel of Tarth stood waiting to greet them.",
+          "levelRequired": 0,
+          "category": "[Talisman]",
+          "primaryValue": 0.00276,
+          "listingCount": 8870,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -18.82,
+            "data": [
+              0,
+              -7.06,
+              -17.65,
+              -32.35,
+              -24.41,
+              -17.94,
+              -18.82
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Adds (16-20) to (23-27) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+(8-15) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "(10-15)% increased Skill Effect Duration",
+              "optional": false,
+              "statIds": [
+                "skill_effect_duration_+%"
+              ]
+            },
+            {
+              "text": "Enemies in your [Presence] are [Hinder|Hindered]",
+              "optional": false,
+              "statIds": [
+                "base_enemies_in_your_presence_are_hindered"
+              ]
+            },
+            {
+              "text": "Gain 1 [DruidicProwess|Druidic Prowess] for every 20 total Rage spent",
+              "optional": false,
+              "statIds": [
+                "gain_druidic_prowess_per_X_rage_spent"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (24-28)-(36-40)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 8%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.25",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 772,
+          "itemId": "Shiversting Bastard Sword",
+          "detailsId": "shiversting-bastard-sword",
+          "name": "Shiversting",
+          "baseType": "Bastard Sword",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9TaGl2ZXJzdGluZyIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/45e601d0c2/Shiversting.png",
+          "flavourText": "Hrimnor swung wildly, his blade carving chasms\r\nout of flesh. Blood bloomed where it had struck, \r\nbut the rivulets soon hardened to ice, a deathly\r\nfrost that would not thaw.",
+          "levelRequired": 5,
+          "category": "[Sword|Two Hand Sword]",
+          "primaryValue": 0.00276,
+          "listingCount": 10154,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -18.82,
+            "data": [
+              0,
+              -11.47,
+              -17.65,
+              -79.41,
+              -24.41,
+              -77.94,
+              -18.82
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(60-89)% increased [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_+%",
+                "local_weapon_no_physical_damage"
+              ]
+            },
+            {
+              "text": "Adds (15-20) to (30-40) [Cold|Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_cold_damage",
+                "local_maximum_added_cold_damage"
+              ]
+            },
+            {
+              "text": "[ManaLeech|Leeches] (8-10)% of [Physical|Physical] Damage as Mana",
+              "optional": false,
+              "statIds": [
+                "local_mana_leech_from_physical_damage_permyriad"
+              ]
+            },
+            {
+              "text": "50% increased [Freeze|Freeze] Buildup",
+              "optional": false,
+              "statIds": [
+                "hit_damage_freeze_multiplier_+%"
+              ]
+            },
+            {
+              "text": "Cannot be [Frozen]",
+              "optional": false,
+              "statIds": [
+                "base_cannot_be_frozen"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (19-23)-(35-42)",
+              "optional": false
+            },
+            {
+              "text": "[Cold|Cold] Damage: (15-22)-(30-41)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.25",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (5-30)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 9",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 8",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (2-19) Arctic Cyclone",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 818,
           "itemId": "Ako's Answer Barrier Quarterstaff",
           "detailsId": "akos-answer-barrier-quarterstaff",
@@ -15485,11 +15671,11 @@
           "flavourText": "At Atziri's behest, Ako created his singular instrument\r\nof war. A cascade of tuned bells, capable of carrying the \r\nsound of command farther than sense would deem possible.",
           "levelRequired": 37,
           "category": "[Quarterstaff]",
-          "primaryValue": 0.00279,
-          "listingCount": 1796,
+          "primaryValue": 0.00276,
+          "listingCount": 1849,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.94,
+            "totalChange": -18.82,
             "data": [
               0,
               -7.06,
@@ -15497,7 +15683,7 @@
               -20.29,
               -15,
               -17.94,
-              null
+              -18.82
             ]
           },
           "implicitModifiers": [
@@ -15598,89 +15784,6 @@
             },
             {
               "text": "[Intelligence|Int]: 22",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 824,
-          "itemId": "Hand of Weeping Black Rattling Sceptre",
-          "detailsId": "hand-of-weeping-black-rattling-sceptre",
-          "name": "Hand of Weeping Black",
-          "baseType": "Rattling Sceptre",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9TY2VwdGVycy9VbmlxdWVzL0FybU9mU2FyZXNoIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/084b7bd7d4/ArmOfSaresh.png",
-          "flavourText": "\"I have defied death, bent it to my command.\r\nYou think me cursed? No. It is you who are plagued\r\nby a pathetic impermanence that will one day betray you.\"\r\n- Saresh",
-          "levelRequired": 26,
-          "category": "[Sceptre]",
-          "primaryValue": 0.00279,
-          "listingCount": 893,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -72.7,
-            "data": [
-              0,
-              -38.26,
-              -17.81,
-              -46.87,
-              -43.54,
-              -72.7,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Has No Spirit",
-              "optional": false,
-              "statIds": [
-                "local_cannot_give_spirit"
-              ]
-            },
-            {
-              "text": "[Allies|Allies] in your [Presence|Presence] deal (6-10) to (12-17) added [Attack|Attack] [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "allies_in_presence_attack_minimum_added_physical_damage",
-                "allies_in_presence_attack_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "Raise Zombie does not [Consume] a [Corpse] or [Charges|Power Charge]",
-              "optional": false,
-              "statIds": [
-                "raise_zombie_does_not_consume_corpse_or_power_charge"
-              ]
-            },
-            {
-              "text": "Take [Physical] Damage equal to 20% of your maximum Life plus maximum Energy Shield when you Raise a Zombie",
-              "optional": false,
-              "statIds": [
-                "raise_zombie_self_physical_damage_%_of_maximum_life_and_energy_shield"
-              ]
-            },
-            {
-              "text": "Raised Zombies are always empowered",
-              "optional": false,
-              "statIds": [
-                "raised_zombies_are_always_empowered"
-              ]
-            },
-            {
-              "text": "Raised Zombies have infinite Duration",
-              "optional": false,
-              "statIds": [
-                "raised_zombies_have_infinite_duration"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 26",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (5-19) Skeletal Warrior Minion",
               "optional": false
             }
           ]
@@ -17492,11 +17595,11 @@
           "flavourText": "One way or another, it will find what it seeks.",
           "levelRequired": 52,
           "category": "[Wand]",
-          "primaryValue": 0.00075,
-          "listingCount": 6244,
+          "primaryValue": 0.00076,
+          "listingCount": 6474,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -77.48,
+            "totalChange": -77.18,
             "data": [
               0,
               -74.47,
@@ -17504,7 +17607,7 @@
               -78.98,
               -75.68,
               -77.48,
-              null
+              -77.18
             ]
           },
           "explicitModifiers": [
@@ -17535,6 +17638,12 @@
               "statIds": [
                 "spells_cost_life_instead_of_mana_%"
               ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 30",
+              "optional": true
             }
           ],
           "grantedSkillModifiers": [
@@ -19039,109 +19148,6 @@
             {
               "text": "Level: 30",
               "optional": true
-            }
-          ]
-        },
-        {
-          "id": 772,
-          "itemId": "Shiversting Bastard Sword",
-          "detailsId": "shiversting-bastard-sword",
-          "name": "Shiversting",
-          "baseType": "Bastard Sword",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9TaGl2ZXJzdGluZyIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/45e601d0c2/Shiversting.png",
-          "flavourText": "Hrimnor swung wildly, his blade carving chasms\r\nout of flesh. Blood bloomed where it had struck, \r\nbut the rivulets soon hardened to ice, a deathly\r\nfrost that would not thaw.",
-          "levelRequired": 5,
-          "category": "[Sword|Two Hand Sword]",
-          "primaryValue": 0.00075,
-          "listingCount": 9844,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -77.94,
-            "data": [
-              0,
-              -11.47,
-              -17.65,
-              -79.41,
-              -24.41,
-              -77.94,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(60-89)% increased [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_+%",
-                "local_weapon_no_physical_damage"
-              ]
-            },
-            {
-              "text": "Adds (15-20) to (30-40) [Cold|Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_cold_damage",
-                "local_maximum_added_cold_damage"
-              ]
-            },
-            {
-              "text": "[ManaLeech|Leeches] (8-10)% of [Physical|Physical] Damage as Mana",
-              "optional": false,
-              "statIds": [
-                "local_mana_leech_from_physical_damage_permyriad"
-              ]
-            },
-            {
-              "text": "50% increased [Freeze|Freeze] Buildup",
-              "optional": false,
-              "statIds": [
-                "hit_damage_freeze_multiplier_+%"
-              ]
-            },
-            {
-              "text": "Cannot be [Frozen]",
-              "optional": false,
-              "statIds": [
-                "base_cannot_be_frozen"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (19-23)-(35-42)",
-              "optional": false
-            },
-            {
-              "text": "[Cold|Cold] Damage: (15-22)-(30-41)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.25",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (5-30)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 9",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 8",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (2-19) Arctic Cyclone",
-              "optional": false
             }
           ]
         },
