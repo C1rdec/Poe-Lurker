@@ -103,7 +103,6 @@ public class AppBootstrapper : BootstrapperBase
         _container.PerRequest<StashTabGridViewModel, StashTabGridViewModel>();
         _container.PerRequest<TradebarViewModel, TradebarViewModel>();
         _container.PerRequest<PopupViewModel, PopupViewModel>();
-        _container.PerRequest<ItemInspectionViewModel, ItemInspectionViewModel>();
         _container.PerRequest<BuildTimelineViewModel, BuildTimelineViewModel>();
         _container.PerRequest<BuildViewModel, BuildViewModel>();
         _container.PerRequest<OutgoingbarViewModel, OutgoingbarViewModel>();

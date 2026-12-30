@@ -49,8 +49,9 @@ public class PoeLurkerUpdateManager
     /// Updates this instance.
     /// </summary>
     /// <param name="progress">Optional download progress callback (0-100).</param>
+    /// <param name="beforeRestart">Optional cleanup to finish before restarting.</param>
     /// <returns>The task awaiter.</returns>
-    public async Task Update(Action<int> progress = null, Action beforeRestart = null)
+    public async Task Update(Action<int> progress = null, Func<Task> beforeRestart = null)
     {
         if (!await _updateGate.WaitAsync(0))
         {
@@ -68,7 +69,10 @@ public class PoeLurkerUpdateManager
             await _updateManager.DownloadUpdatesAsync(newVersion, progress);
             _settingsService.FirstLaunch = true;
             _settingsService.Save(false);
-            beforeRestart?.Invoke();
+            if (beforeRestart != null)
+            {
+                await beforeRestart();
+            }
             _updateManager.ApplyUpdatesAndRestart(newVersion);
         }
         catch (Exception ex)

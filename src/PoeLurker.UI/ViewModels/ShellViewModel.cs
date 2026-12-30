@@ -30,7 +30,6 @@ using PoeLurker.UI.Helpers;
 using PoeLurker.UI.Models;
 using PoeLurker.UI.Services;
 using ProcessLurker;
-using Winook;
 
 /// <summary>
 /// Represents the SHellViewModel.
@@ -47,6 +46,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private readonly SimpleContainer _container;
     private ProcessService _processLurker;
     private GameSession _session;
+    private bool _gameSessionClosing;
     private readonly ItemFilterFiles _filterFiles;
     private readonly BuildService _buildService;
     private bool _overlaysStarted;
@@ -55,8 +55,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     private OutgoingbarViewModel _outgoingTradeBarOverlay;
     private readonly SemaphoreSlim _tradeBarRefresh = new(1);
     private PopupViewModel _popup;
-    private ItemInspectionViewModel _itemInspection;
-    private ItemInspectionStreamViewModel _itemInspectionStream;
     private ManaBulbViewModel _manaBulbOverlay;
     private HideoutViewModel _hideoutOverlay;
     private readonly SettingsService _settingsService;
@@ -122,8 +120,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         StartWithWindows = File.Exists(ShortcutFilePath);
         _settingsService.OnSave += SettingsService_OnSave;
         _settingsService.MapEnabledChanged += SettingsService_MapEnabledChanged;
-        _settingsService.AffixLensEnabledChanged += SettingsService_AffixLensSettingsChanged;
-        _settingsService.AffixLensStreamerModeChanged += SettingsService_AffixLensSettingsChanged;
         if (settingsService.FirstLaunch)
         {
             if (StartWithWindows)
@@ -239,8 +235,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             _logger.LogError(ex, "Could not initialize the settings hotkey hook.");
         }
-
-        await ObserveAsync(RefreshItemInspectionModeAsync(), "open the Affix Lens stream window");
     }
 
     /// <summary>
@@ -303,10 +297,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
         try
         {
-            await _updateManager.Update(updateWindow.ReportProgress, () =>
+            await _updateManager.Update(updateWindow.ReportProgress, async () =>
             {
                 _closing = true;
-                CleanUp();
+                await CleanUpAsync();
             });
         }
         finally
@@ -470,10 +464,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             _session.Attach(_processLurker, _settingsService, _keyCodeService);
             _session.Keyboard.BuildToggled += KeyboardLurker_BuildToggled;
-            _session.Keyboard.EscapePressed += DismissItemInspection;
-            _session.Mouse.ItemInspected += ShowItemInspection;
             _session.Mouse.ItemIdentified += ItemIdentified;
-            _session.Mouse.MouseLeftButtonUp += DismissItemInspection;
             _session.Player.PlayerChanged += RefreshMapLurker;
 
             _skillTimelineOverlay = _container.GetInstance<BuildTimelineViewModel>();
@@ -549,11 +540,12 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
     private async Task HandleProcessClosedAsync()
     {
-        if (_closing)
+        if (_closing || _gameSessionClosing)
         {
             return;
         }
 
+        _gameSessionClosing = true;
         if (_openingTask != null)
         {
             await _openingTask;
@@ -571,8 +563,12 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             return;
         }
 
-        CleanUp();
-        _openingTask = WaitForPoe();
+        await CleanUpAsync();
+        if (!_closing)
+        {
+            _gameSessionClosing = false;
+            _openingTask = WaitForPoe();
+        }
     }
 
     /// <summary>
@@ -585,69 +581,68 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             _closing = true;
             _settingsService.OnSave -= SettingsService_OnSave;
             _settingsService.MapEnabledChanged -= SettingsService_MapEnabledChanged;
-            _settingsService.AffixLensEnabledChanged -= SettingsService_AffixLensSettingsChanged;
-            _settingsService.AffixLensStreamerModeChanged -= SettingsService_AffixLensSettingsChanged;
             _eventAggregator.Unsubscribe(this);
         }
 
         try
         {
-            if (close)
-            {
-                await ObserveAsync(CloseItemInspectionStreamAsync(), "close the Affix Lens stream window");
-            }
-
             await base.OnDeactivateAsync(close, token);
         }
         finally
         {
             if (close)
             {
-                CleanUp();
+                await CleanUpAsync();
             }
         }
     }
 
-    private void CleanUp()
+    private async Task CleanUpAsync()
     {
         _buildViewModel = null;
-        _itemInspectionStream?.Inspection.StopObserving();
-        if (_session != null)
+        var session = _session;
+        _session = null;
+        if (session != null)
         {
-            _session.Player.PlayerChanged -= RefreshMapLurker;
-            _session.Client.AdminRequested -= CurrentLurker_AdminRequested;
-            _session.Client.LeagueChanged -= CurrentLurker_LeagueChanged;
-            if (_session.Mouse != null)
+            session.Player.PlayerChanged -= RefreshMapLurker;
+            session.Client.AdminRequested -= CurrentLurker_AdminRequested;
+            session.Client.LeagueChanged -= CurrentLurker_LeagueChanged;
+            if (session.Mouse != null)
             {
-                _session.Mouse.ItemInspected -= ShowItemInspection;
-                _session.Mouse.ItemIdentified -= ItemIdentified;
-                _session.Mouse.MouseLeftButtonUp -= DismissItemInspection;
+                session.Mouse.ItemIdentified -= ItemIdentified;
             }
 
-            if (_session.Keyboard != null)
+            if (session.Keyboard != null)
             {
-                _session.Keyboard.BuildToggled -= KeyboardLurker_BuildToggled;
-                _session.Keyboard.EscapePressed -= DismissItemInspection;
+                session.Keyboard.BuildToggled -= KeyboardLurker_BuildToggled;
             }
-
-            _session.Dispose();
-            _session = null;
         }
 
         _overlaysStarted = false;
-        _itemInspection = null;
         _incomingTradeBarOverlay = null;
         _outgoingTradeBarOverlay = null;
 
-        if (_processLurker != null)
+        var process = _processLurker;
+        _processLurker = null;
+        if (process != null)
         {
-            _processLurker.ProcessClosed -= PoeClosed;
-            _processLurker.Dispose();
-            _processLurker = null;
+            process.ProcessClosed -= PoeClosed;
         }
 
-        _afkService?.Dispose();
+        var afkService = _afkService;
         _afkService = null;
+        try
+        {
+            if (session != null)
+            {
+                await session.DisposeAsync();
+            }
+        }
+        finally
+        {
+            process?.Dispose();
+            afkService?.Dispose();
+        }
     }
 
     /// <summary>
@@ -661,7 +656,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         _processLurker.ProcessClosed += PoeClosed;
         var processId = await _processLurker.WaitForProcess(waitForExit: true, waitForWindowHandle: true, timeout: 0);
 
-        if (_closing)
+        if (_closing || _gameSessionClosing)
         {
             return;
         }
@@ -708,6 +703,8 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             client.LocationChanged += handler;
             client.GeneratingLevel += poe2Handler;
         }
+
+        await _session.InitializeAsync();
     }
 
     private async Task UpdateItemFilterAsync(ItemFilterService itemFilterService)
@@ -742,7 +739,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 
     private async Task StartAsync(ClientLurker client)
     {
-        if (_closing || _overlaysStarted || _session?.Client != client)
+        if (_closing || _gameSessionClosing || _overlaysStarted || _session?.Client != client)
         {
             return;
         }
@@ -889,142 +886,6 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
                 _popup.ClearContent();
             }
         });
-
-    private bool IsItemInspectionStreaming => _settingsService.AffixLensEnabled && _settingsService.AffixLensStreamerMode;
-
-    private void SettingsService_AffixLensSettingsChanged(object sender, EventArgs e)
-        => _ = ObserveAsync(Execute.OnUIThreadAsync(RefreshItemInspectionModeAsync), "switch Affix Lens display mode");
-
-    private Task RefreshItemInspectionModeAsync()
-    {
-        if (_closing)
-        {
-            return Task.CompletedTask;
-        }
-
-        if (!_settingsService.AffixLensEnabled || IsItemInspectionStreaming)
-        {
-            _itemInspection?.Dismiss();
-        }
-
-        return IsItemInspectionStreaming ? ShowItemInspectionStreamAsync() : CloseItemInspectionStreamAsync();
-    }
-
-    private async Task ShowItemInspectionStreamAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null)
-    {
-        if (_itemInspectionStream is { } open)
-        {
-            if (mouse != null)
-            {
-                open.Inspection.Inspect(mouse, item, clipboardText);
-            }
-
-            return;
-        }
-
-        var stream = new ItemInspectionStreamViewModel();
-        _itemInspectionStream = stream;
-        stream.Deactivated += (_, args) =>
-        {
-            if (args.WasClosed && _itemInspectionStream == stream)
-            {
-                _itemInspectionStream = null;
-            }
-
-            return Task.CompletedTask;
-        };
-
-        try
-        {
-            if (mouse != null)
-            {
-                stream.Inspection.Inspect(mouse, item, clipboardText);
-            }
-
-            await _windowManager.ShowWindowAsync(stream, settings: new Dictionary<string, object> { [nameof(Window.Owner)] = null });
-            if (_itemInspectionStream != stream && stream.IsActive)
-            {
-                await stream.TryCloseAsync();
-            }
-        }
-        catch
-        {
-            stream.Inspection.StopObserving();
-            if (_itemInspectionStream == stream)
-            {
-                _itemInspectionStream = null;
-            }
-
-            throw;
-        }
-    }
-
-    private async Task CloseItemInspectionStreamAsync()
-    {
-        if (_itemInspectionStream is { } stream)
-        {
-            _itemInspectionStream = null;
-            stream.Inspection.StopObserving();
-            await stream.TryCloseAsync();
-        }
-    }
-
-    private void DismissItemInspection(object sender, EventArgs e)
-    {
-        if (e is MouseMessageEventArgs click && (click.Shift || click.Alt || click.Control))
-        {
-            return;
-        }
-
-        Execute.BeginOnUIThread(() =>
-        {
-            if (!_closing && _session is { } session &&
-                (session.Keyboard == sender || session.Mouse == sender) && session.Docking.IsWindowInForeground)
-            {
-                _itemInspection?.Dismiss();
-            }
-        });
-    }
-
-    private void ShowItemInspection(object sender, (PoeItem Item, string ClipboardText, int X) capture)
-        => _ = ObserveAsync(Execute.OnUIThreadAsync(async () =>
-        {
-            if (_closing || !_overlaysStarted || !_settingsService.AffixLensEnabled || _session?.Mouse != sender)
-            {
-                return;
-            }
-
-            if (IsItemInspectionStreaming)
-            {
-                await ShowItemInspectionStreamAsync(_session.Mouse, capture.Item, capture.ClipboardText);
-                return;
-            }
-
-            if (_itemInspection is { } open)
-            {
-                open.Inspect(capture.Item, capture.ClipboardText, capture.X);
-                return;
-            }
-
-            var overlay = _container.GetInstance<ItemInspectionViewModel>();
-            _itemInspection = overlay;
-            try
-            {
-                overlay.Inspect(capture.Item, capture.ClipboardText, capture.X);
-                await _windowManager.ShowWindowAsync(overlay);
-                await ActivateItemAsync(overlay);
-            }
-            catch
-            {
-                overlay.Dismiss();
-                if (_itemInspection == overlay)
-                {
-                    _itemInspection = null;
-                }
-
-                throw;
-            }
-        }), "show the item inspection");
 
     /// <summary>
     /// Handles the specified screen.

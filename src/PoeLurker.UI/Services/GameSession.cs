@@ -11,7 +11,7 @@ using PoeLurker.Patreon.Services;
 using ProcessLurker;
 using System.Windows.Threading;
 
-internal sealed class GameSession : IDisposable
+internal sealed class GameSession : IAsyncDisposable
 {
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly TimeSpan FilterRefreshInterval = TimeSpan.FromHours(1);
@@ -20,6 +20,7 @@ internal sealed class GameSession : IDisposable
     private readonly int _processId;
     private readonly SettingsService _settingsService;
     private readonly SoundService _soundService;
+    private readonly ItemInspectionController _itemInspection;
     private readonly CancellationTokenSource _lifetime = new();
     private readonly Poe2NinjaService _poe2Ninja;
     private readonly GithubService _githubService;
@@ -59,6 +60,7 @@ internal sealed class GameSession : IDisposable
             _container.RegisterInstance(typeof(PlayerService), null, Player);
             _container.RegisterInstance(typeof(ItemFilterService), null, ItemFilter);
             Client.PlayerJoined += OnPlayerJoined;
+            _itemInspection = new ItemInspectionController(settingsService, _container.GetInstance<IWindowManager>());
         }
         catch
         {
@@ -101,6 +103,8 @@ internal sealed class GameSession : IDisposable
     public MouseLurker Mouse { get; private set; }
     private ClipboardLurker Clipboard { get; set; }
 
+    public Task InitializeAsync() => _itemInspection.InitializeAsync();
+
     public void Attach(ProcessService process, SettingsService settings, HotkeyService hotkeys)
     {
         Docking = new DockingHelper(_processId, settings);
@@ -117,11 +121,12 @@ internal sealed class GameSession : IDisposable
         _container.RegisterInstance(typeof(KeyboardLurker), null, Keyboard);
         _container.RegisterInstance(typeof(MouseLurker), null, Mouse);
         _container.RegisterInstance(typeof(ClipboardLurker), null, Clipboard);
+        _itemInspection.Attach(Mouse, Keyboard, Docking, process);
 
         _ = RefreshItemFilterOnEntryAsync();
     }
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
         if (_disposed)
         {
@@ -129,6 +134,7 @@ internal sealed class GameSession : IDisposable
         }
 
         _disposed = true;
+        await _itemInspection.DisposeAsync();
         _overlayRefreshTimer.Stop();
         _overlayRefreshTimer.Tick -= OnOverlayRefreshTick;
         FactionWarStandings = null;
