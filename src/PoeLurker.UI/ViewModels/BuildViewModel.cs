@@ -803,7 +803,7 @@ public class BuildViewModel : PoeOverlayBase
     public void OpenApplicationSettings()
     {
         IsPlannerSettingsOpen = false;
-        _settings.SelectedTab = SettingsTab.Audio;
+        _settings.SelectedTab = SettingsTab.AffixLens;
         _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 

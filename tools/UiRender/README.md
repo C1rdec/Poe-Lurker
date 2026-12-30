@@ -3,7 +3,7 @@
 Renders a `PoeLurker.UI` view offscreen to PNG with `RenderTargetBitmap`, so UI changes can be checked without Path of Exile or a visible window. App styles (MahApps Dark.Crimson, Fontin) are loaded from `src/PoeLurker.UI/App.xaml` without starting the Caliburn bootstrapper.
 
 ```powershell
-dotnet run --project tools/UiRender -c Release -- --view SettingsView --tab ItemAlerts --crop "Resistance threshold"
+dotnet run --project tools/UiRender -c Release -- --view SettingsView --tab Audio --crop "Resistance threshold"
 ```
 
 PNGs are written to `tools/UiRender/output/` (git-ignored) as `<View>-<Tab>.png` and `<View>-<Tab>@2x.png`.

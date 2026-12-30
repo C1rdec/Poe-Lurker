@@ -25,6 +25,7 @@ public static class SampleViewModels
             "SettingsView" => new SettingsSampleViewModel(ParseSettingsTab(tab))
             {
                 IncomingTradeEnabled = sample == "incoming-trade-enabled",
+                ItemAlertEnabled = sample != "item-alert-disabled",
                 AffixLensEnabled = sample is "affix-lens-enabled" or "streamer-mode",
                 AffixLensStreamerMode = sample == "streamer-mode",
             },
@@ -159,7 +160,7 @@ public static class SampleViewModels
 
     public static string DefaultTab(string viewName)
     {
-        return viewName == "SettingsView" ? nameof(SettingsTab.ItemAlerts) : null;
+        return viewName == "SettingsView" ? nameof(SettingsTab.AffixLens) : null;
     }
 
     private static FactionWarMapViewModel CreateFactionWarMapSample(string sample)
@@ -217,10 +218,10 @@ public static class SampleViewModels
     {
         if (string.IsNullOrEmpty(tab))
         {
-            return SettingsTab.ItemAlerts;
+            return SettingsTab.AffixLens;
         }
 
-        return Enum.TryParse<SettingsTab>(tab.Replace(" ", string.Empty), true, out var value) ? value : SettingsTab.ItemAlerts;
+        return Enum.TryParse<SettingsTab>(tab.Replace(" ", string.Empty), true, out var value) ? value : SettingsTab.AffixLens;
     }
 }
 
@@ -252,8 +253,6 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool AffixLensEnabled { get; set; }
     public bool AffixLensStreamerMode { get; set; }
-
-    public bool IsItemAlertDisabled => !ItemAlertEnabled;
 
     public int ItemAlertResistanceThreshold { get; set; }
 

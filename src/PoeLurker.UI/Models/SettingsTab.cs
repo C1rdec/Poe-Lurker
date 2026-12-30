@@ -11,11 +11,6 @@ public enum SettingsTab
     Audio,
 
     /// <summary>
-    /// The Item Alerts tab.
-    /// </summary>
-    ItemAlerts,
-
-    /// <summary>
     /// The Hotkey tab.
     /// </summary>
     Hotkey,

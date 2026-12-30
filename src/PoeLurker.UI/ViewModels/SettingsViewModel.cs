@@ -50,7 +50,7 @@ public class SettingsViewModel : Screen
     private bool _needsUpdate;
     private bool _pledging;
     private bool _activated;
-    private SettingsTab _selectedTab = SettingsTab.Audio;
+    private SettingsTab _selectedTab = SettingsTab.AffixLens;
     private int _itemAlertVolume;
     private int _joinHideoutVolume;
     private readonly PoeLurkerPatreonService _currentPatreonService;
@@ -590,14 +590,8 @@ public class SettingsViewModel : Screen
         {
             _settingService.ItemAlertEnabled = value;
             NotifyOfPropertyChange();
-            NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
         }
     }
-
-    /// <summary>
-    /// Gets a value indicating whether the item alert is disabled.
-    /// </summary>
-    public bool IsItemAlertDisabled => !ItemAlertEnabled;
 
     /// <summary>
     /// Gets or sets the item alert resistance threshold in percent.
@@ -1191,7 +1185,7 @@ public class SettingsViewModel : Screen
             Refresh();
             _settingService.Save();
             OnClose?.Invoke(this, EventArgs.Empty);
-            SelectedTab = SettingsTab.Audio;
+            SelectedTab = SettingsTab.AffixLens;
             Modified = false;
         }
 
@@ -1208,7 +1202,6 @@ public class SettingsViewModel : Screen
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
         NotifyOfPropertyChange(nameof(AffixLensEnabled));
         NotifyOfPropertyChange(nameof(AffixLensStreamerMode));
-        NotifyOfPropertyChange(nameof(IsItemAlertDisabled));
         NotifyOfPropertyChange(nameof(ItemAlertResistanceThreshold));
         NotifyOfPropertyChange(nameof(ItemAlertLifeThreshold));
         NotifyOfPropertyChange(nameof(CanResetItemAlertThresholds));

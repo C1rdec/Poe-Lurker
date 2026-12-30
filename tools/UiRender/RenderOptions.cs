@@ -34,7 +34,7 @@ public sealed class RenderOptions
         Usage: UiRender [options]
 
           --view <Name>     View type in PoeLurker.UI.Views (default: SettingsView)
-          --tab <Name>      Tab to select, by SettingsTab value, Tag or Header (SettingsView default: ItemAlerts)
+          --tab <Name>      Tab to select, by SettingsTab value, Tag or Header (SettingsView default: AffixLens)
           --sample <Name>   BuildView sample (no-build, no-build-hidden-tip, no-build-advanced,
                             no-build-attribute-picker, no-build-attributes-selected, or selector)
           --out <Dir>       Output folder (default: tools/UiRender/output)

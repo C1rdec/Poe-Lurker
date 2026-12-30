@@ -115,214 +115,6 @@
                                           SelectedValue="{Binding SelectedTab}"
                                           SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
-            <TabItem Header="Audio" Tag="{x:Static models:SettingsTab.Audio}">
-                <Grid Margin="24,10,24,12">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-                    <ContentControl Content="Audio" Style="{StaticResource BuildOverlay.PageHeader}" />
-                    <Border Grid.Row="1"
-                            Margin="0,14,0,0"
-                            Padding="16,2"
-                            Style="{StaticResource BuildOverlay.Card}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="46" />
-                                <RowDefinition Height="46" />
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="140" />
-                                <ColumnDefinition Width="80" />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
-                                       Text="Join Hideout" />
-                            <Controls:ToggleSwitch Grid.Column="1"
-                                                   IsOn="{Binding JoinHideoutEnabled}"
-                                                   Style="{StaticResource Settings.Switch}" />
-                            <Grid Grid.Column="2"
-                                  Visibility="{Binding JoinHideoutEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition />
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition Width="46" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
-                                <Slider Grid.Column="1"
-                                        Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                        Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                        AutoToolTipPlacement="TopLeft"
-                                        LargeChange="10"
-                                        Maximum="100"
-                                        Minimum="0"
-                                        Orientation="Horizontal"
-                                        SmallChange="1"
-                                        Value="{Binding JoinHideoutVolume}"
-                                        Style="{StaticResource Settings.Slider}" />
-                                <TextBlock Grid.Column="2"
-                                           Style="{StaticResource BuildOverlay.Value}"
-                                           Text="{Binding JoinHideoutVolume, StringFormat={}{0}%}" />
-                            </Grid>
-                            <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-
-                            <TextBlock Grid.Row="1"
-                                       Style="{StaticResource BuildOverlay.RowLabel}"
-                                       Text="Item Alert" />
-                            <Controls:ToggleSwitch Grid.Row="1"
-                                                   Grid.Column="1"
-                                                   IsOn="{Binding ItemAlertEnabled}"
-                                                   Style="{StaticResource Settings.Switch}" />
-                            <Grid Grid.Row="1"
-                                  Grid.Column="2"
-                                  Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition />
-                                    <ColumnDefinition Width="56" />
-                                    <ColumnDefinition Width="46" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
-                                <Slider Grid.Column="1"
-                                        Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                        Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                        AutoToolTipPlacement="TopLeft"
-                                        LargeChange="10"
-                                        Maximum="100"
-                                        Minimum="0"
-                                        Orientation="Horizontal"
-                                        SmallChange="1"
-                                        Value="{Binding ItemAlertVolume}"
-                                        Style="{StaticResource Settings.Slider}" />
-                                <TextBlock Grid.Column="2"
-                                           Style="{StaticResource BuildOverlay.Value}"
-                                           Text="{Binding ItemAlertVolume, StringFormat={}{0}%}" />
-                                <ToggleButton x:Name="SelectItemSound"
-                                              Grid.Column="3"
-                                              IsChecked="{Binding HasCustomItemSound, Mode=OneWay}"
-                                              Style="{StaticResource BuildOverlay.CustomSoundToggle}" />
-                            </Grid>
-                        </Grid>
-                    </Border>
-                    <Image Grid.Row="2"
-                           Height="30"
-                           Margin="0,0,0,4"
-                           HorizontalAlignment="Right"
-                           VerticalAlignment="Bottom"
-                           cal:Message.Attach="[Event MouseUp] = [Action OpenLurkerPro]"
-                           Cursor="Hand"
-                           Source="https://user-images.githubusercontent.com/5436436/88303508-1a537980-ccd5-11ea-9e27-9139f994101a.png"
-                           Visibility="{Binding NotPledging, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                </Grid>
-            </TabItem>
-            <TabItem Header="Item Alerts" Tag="{x:Static models:SettingsTab.ItemAlerts}">
-                <Grid Margin="24,10,24,12">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="auto" />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-                    <ContentControl Content="Item Alerts" Style="{StaticResource BuildOverlay.PageHeader}" />
-                    <TextBlock Grid.Row="1"
-                               Margin="0,12,0,0"
-                               FontFamily="pack://application:,,,/Assets/#Fontin"
-                               FontSize="15"
-                               Foreground="#E0A75A"
-                               TextWrapping="Wrap"
-                               Visibility="{Binding IsItemAlertDisabled, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        Item Alert is off. These thresholds only affect the item overlay highlight. Turn on Item Alert in the Audio tab to hear alerts.
-                    </TextBlock>
-                    <TextBlock Grid.Row="2"
-                               Margin="0,10,0,0"
-                               FontSize="15"
-                               LineHeight="22"
-                               LineStackingStrategy="BlockLineHeight"
-                               Style="{StaticResource BuildOverlay.Hint}">
-                        Plays a sound when you identify a good item. An item is good when its resistances and life both reach the thresholds below, or when its resistances do and it still has room to add life. Lower thresholds mean more alerts.
-                    </TextBlock>
-                    <Border Grid.Row="3"
-                            Margin="0,14,0,0"
-                            Padding="16,2"
-                            Style="{StaticResource BuildOverlay.Card}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="200" />
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="50" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="46" />
-                                <RowDefinition Height="46" />
-                            </Grid.RowDefinitions>
-                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
-                                       Text="Resistance threshold"
-                                       ToolTip="Percent of the best resistances an item of its level can roll." />
-                            <Slider x:Name="ItemAlertResistanceThreshold"
-                                    Grid.Column="1"
-                                    Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                    Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                    AutoToolTipPlacement="TopLeft"
-                                    IsSnapToTickEnabled="True"
-                                    LargeChange="10"
-                                    Maximum="100"
-                                    Minimum="0"
-                                    Orientation="Horizontal"
-                                    SmallChange="5"
-                                    TickFrequency="5"
-                                    Style="{StaticResource Settings.Slider}" />
-                            <TextBlock Grid.Column="2"
-                                       Style="{StaticResource BuildOverlay.Value}"
-                                       Text="{Binding ItemAlertResistanceThreshold, StringFormat={}{0}%}" />
-                            <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-                            <TextBlock Grid.Row="1"
-                                       Style="{StaticResource BuildOverlay.RowLabel}"
-                                       Text="Life threshold"
-                                       ToolTip="Percent of the best life an item of its level can roll." />
-                            <Slider x:Name="ItemAlertLifeThreshold"
-                                    Grid.Row="1"
-                                    Grid.Column="1"
-                                    Controls:SliderHelper.ChangeValueBy="SmallChange"
-                                    Controls:SliderHelper.EnableMouseWheel="MouseHover"
-                                    AutoToolTipPlacement="TopLeft"
-                                    IsSnapToTickEnabled="True"
-                                    LargeChange="10"
-                                    Maximum="100"
-                                    Minimum="0"
-                                    Orientation="Horizontal"
-                                    SmallChange="5"
-                                    TickFrequency="5"
-                                    Style="{StaticResource Settings.Slider}" />
-                            <TextBlock Grid.Row="1"
-                                       Grid.Column="2"
-                                       Style="{StaticResource BuildOverlay.Value}"
-                                       Text="{Binding ItemAlertLifeThreshold, StringFormat={}{0}%}" />
-                        </Grid>
-                    </Border>
-                    <Button x:Name="ResetItemAlertThresholds"
-                            Grid.Row="4"
-                            Margin="0,12,0,0"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Top"
-                            FontFamily="pack://application:,,,/Assets/#Fontin"
-                            FontSize="15"
-                            MinHeight="30"
-                            Style="{StaticResource BuildOverlay.BevelButton}">
-                        <StackPanel Orientation="Horizontal">
-                            <Path Width="14"
-                                  Height="14"
-                                  Margin="0,0,8,0"
-                                  Data="{StaticResource BuildOverlay.Icons.Refresh}"
-                                  Style="{StaticResource BuildOverlay.Icon}" />
-                            <TextBlock VerticalAlignment="Center" Text="Reset to defaults" />
-                        </StackPanel>
-                    </Button>
-                </Grid>
-            </TabItem>
             <TabItem Header="Affix Lens" Tag="{x:Static models:SettingsTab.AffixLens}">
                 <StackPanel Margin="24,10,24,12">
                     <ContentControl Content="Affix Lens" Style="{StaticResource BuildOverlay.PageHeader}" />
@@ -435,6 +227,193 @@
                         </Grid>
                     </Border>
                 </StackPanel>
+            </TabItem>
+            <TabItem Header="Audio" Tag="{x:Static models:SettingsTab.Audio}">
+                <Grid Margin="24,10,24,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+                    <ContentControl Content="Audio" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <ScrollViewer Grid.Row="1" Style="{StaticResource BuildOverlay.PopupScrollViewer}">
+                        <Border Margin="0,14,0,0"
+                                VerticalAlignment="Top"
+                                Padding="16,2"
+                                Style="{StaticResource BuildOverlay.Card}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="40" />
+                                    <RowDefinition Height="40" />
+                                    <RowDefinition Height="auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140" />
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
+                                           Text="Join Hideout" />
+                                <Controls:ToggleSwitch Grid.Column="1"
+                                                       IsOn="{Binding JoinHideoutEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                                <Grid Grid.Column="2"
+                                      Visibility="{Binding JoinHideoutEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="46" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
+                                    <Slider Grid.Column="1"
+                                            Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                            Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                            AutoToolTipPlacement="TopLeft"
+                                            LargeChange="10"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            Orientation="Horizontal"
+                                            SmallChange="1"
+                                            Value="{Binding JoinHideoutVolume}"
+                                            Style="{StaticResource Settings.Slider}" />
+                                    <TextBlock Grid.Column="2"
+                                               Style="{StaticResource BuildOverlay.Value}"
+                                               Text="{Binding JoinHideoutVolume, StringFormat={}{0}%}" />
+                                </Grid>
+                                <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+
+                                <TextBlock Grid.Row="1"
+                                           Style="{StaticResource BuildOverlay.RowLabel}"
+                                           Text="Item Alert" />
+                                <Controls:ToggleSwitch Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       IsOn="{Binding ItemAlertEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                                <Grid Grid.Row="1"
+                                      Grid.Column="2"
+                                      Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="56" />
+                                        <ColumnDefinition Width="46" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Volume" />
+                                    <Slider Grid.Column="1"
+                                            Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                            Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                            AutoToolTipPlacement="TopLeft"
+                                            LargeChange="10"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            Orientation="Horizontal"
+                                            SmallChange="1"
+                                            Value="{Binding ItemAlertVolume}"
+                                            Style="{StaticResource Settings.Slider}" />
+                                    <TextBlock Grid.Column="2"
+                                               Style="{StaticResource BuildOverlay.Value}"
+                                               Text="{Binding ItemAlertVolume, StringFormat={}{0}%}" />
+                                    <ToggleButton x:Name="SelectItemSound"
+                                                  Grid.Column="3"
+                                                  IsChecked="{Binding HasCustomItemSound, Mode=OneWay}"
+                                                  Style="{StaticResource BuildOverlay.CustomSoundToggle}" />
+                                </Grid>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="3"
+                                            Visibility="{Binding ItemAlertEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <Rectangle Style="{StaticResource RowDivider}" />
+                                    <TextBlock Margin="0,6,0,0"
+                                               FontSize="15"
+                                               LineHeight="20"
+                                               LineStackingStrategy="BlockLineHeight"
+                                               Style="{StaticResource BuildOverlay.Hint}">
+                                        Meet the resistance threshold, plus the life threshold or room to add life.
+                                    </TextBlock>
+                                    <Grid Margin="0,4,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition />
+                                            <ColumnDefinition Width="50" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="40" />
+                                            <RowDefinition Height="40" />
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
+                                                   Text="Resistance threshold"
+                                                   ToolTip="Percent of the best resistances an item of its level can roll." />
+                                        <Slider x:Name="ItemAlertResistanceThreshold"
+                                                Grid.Column="1"
+                                                Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                                Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                                AutoToolTipPlacement="TopLeft"
+                                                IsSnapToTickEnabled="True"
+                                                LargeChange="10"
+                                                Maximum="100"
+                                                Minimum="0"
+                                                Orientation="Horizontal"
+                                                SmallChange="5"
+                                                TickFrequency="5"
+                                                Style="{StaticResource Settings.Slider}" />
+                                        <TextBlock Grid.Column="2"
+                                                   Style="{StaticResource BuildOverlay.Value}"
+                                                   Text="{Binding ItemAlertResistanceThreshold, StringFormat={}{0}%}" />
+                                        <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+                                        <TextBlock Grid.Row="1"
+                                                   Style="{StaticResource BuildOverlay.RowLabel}"
+                                                   Text="Life threshold"
+                                                   ToolTip="Percent of the best life an item of its level can roll." />
+                                        <Slider x:Name="ItemAlertLifeThreshold"
+                                                Grid.Row="1"
+                                                Grid.Column="1"
+                                                Controls:SliderHelper.ChangeValueBy="SmallChange"
+                                                Controls:SliderHelper.EnableMouseWheel="MouseHover"
+                                                AutoToolTipPlacement="TopLeft"
+                                                IsSnapToTickEnabled="True"
+                                                LargeChange="10"
+                                                Maximum="100"
+                                                Minimum="0"
+                                                Orientation="Horizontal"
+                                                SmallChange="5"
+                                                TickFrequency="5"
+                                                Style="{StaticResource Settings.Slider}" />
+                                        <TextBlock Grid.Row="1"
+                                                   Grid.Column="2"
+                                                   Style="{StaticResource BuildOverlay.Value}"
+                                                   Text="{Binding ItemAlertLifeThreshold, StringFormat={}{0}%}" />
+                                    </Grid>
+                                    <Button x:Name="ResetItemAlertThresholds"
+                                            Margin="0,4,0,8"
+                                            HorizontalAlignment="Right"
+                                            FontFamily="pack://application:,,,/Assets/#Fontin"
+                                            FontSize="15"
+                                            MinHeight="30"
+                                            Style="{StaticResource BuildOverlay.BevelButton}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Width="14"
+                                                  Height="14"
+                                                  Margin="0,0,8,0"
+                                                  Data="{StaticResource BuildOverlay.Icons.Refresh}"
+                                                  Style="{StaticResource BuildOverlay.Icon}" />
+                                            <TextBlock VerticalAlignment="Center" Text="Reset to defaults" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </ScrollViewer>
+                    <Image Grid.Row="2"
+                           Height="30"
+                           Margin="0,6,0,4"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"
+                           cal:Message.Attach="[Event MouseUp] = [Action OpenLurkerPro]"
+                           Cursor="Hand"
+                           Source="https://user-images.githubusercontent.com/5436436/88303508-1a537980-ccd5-11ea-9e27-9139f994101a.png"
+                           Visibility="{Binding NotPledging, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                </Grid>
             </TabItem>
             <TabItem Header="Hotkey" Tag="{x:Static models:SettingsTab.Hotkey}">
                 <StackPanel Margin="24,10,24,12">
