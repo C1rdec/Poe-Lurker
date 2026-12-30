@@ -37,7 +37,7 @@ public partial class SessionTestWindow : Window
         var name = $"Session Test Ring {number}";
         var modifier = $"+{20 + number % 40} to maximum Life";
         var clipboard = $"Item Class: Rings\nRarity: Rare\n{name}\nIron Ring\n--------\nItem Level: 60\n--------\n{modifier}";
-        var game = _session.Snapshot?.Item.Game ?? "poe2";
+        var game = _session.Snapshot?.Item?.Game ?? "poe2";
         _session.Submit(new SharedInspectionItem(
             1, game, "clipboard-1", "Iron Ring", 60, "Rare", clipboard, $"{name}\nIron Ring",
             [new ItemInspectionAffix(modifier, "Prefix")]), "replace");
@@ -60,8 +60,8 @@ public partial class SessionTestWindow : Window
         }
 
         _displayed = current;
-        ItemTitle.Text = current?.Item.Title;
-        Snapshot.Text = current?.Item.ClipboardText;
+        ItemTitle.Text = current?.Item?.Title;
+        Snapshot.Text = current?.Item?.ClipboardText;
         Craft.Text = current?.CraftResult is { } result ? $"{result.Action}: {result.Summary}" : null;
     }
 

@@ -30,7 +30,7 @@ export class SessionRoom extends DurableObject<Env> {
 		this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
 	}
 
-	async initialize(roomId: string, deadline: number, expires: number, item: Item) {
+	async initialize(roomId: string, deadline: number, expires: number, item: Item | null) {
 		const state = this.state();
 		if (state) {
 			return state.idle > Date.now();
@@ -142,6 +142,10 @@ export class SessionRoom extends DurableObject<Env> {
 			this.send(socket, { type: "conflict", updateId: update.updateId, snapshot });
 			return;
 		}
+		if (snapshot.item === null && update.kind !== "replace") {
+			this.send(socket, { type: "error", code: "invalid_update", updateId: update.updateId });
+			return;
+		}
 		const writes = state.window === second ? state.writes : 0;
 		if (
 			writes >= this.env.LIMITS.roomWritesPerSecond ||
@@ -156,10 +160,11 @@ export class SessionRoom extends DurableObject<Env> {
 			item: update.item,
 			craftResult: update.kind === "craft" ? (update.craftResult ?? null) : null,
 		};
+		const serializedSnapshot = JSON.stringify(next);
 		this.ctx.storage.transactionSync(() => {
 			this.sql.exec(
 				"UPDATE room SET snapshot = ?, idle = ?, window = ?, writes = ? WHERE id = 1",
-				JSON.stringify(next),
+				serializedSnapshot,
 				Math.min(state.expires, now + this.env.LIMITS.idleMs),
 				second,
 				writes + 1,
@@ -173,9 +178,10 @@ export class SessionRoom extends DurableObject<Env> {
 			revision: next.revision,
 			snapshot: next,
 		});
+		const broadcast = `{"type":"snapshot","snapshot":${serializedSnapshot}}`;
 		for (const peer of this.ctx.getWebSockets()) {
 			if (peer !== socket) {
-				this.send(peer, { type: "snapshot", snapshot: next });
+				this.send(peer, broadcast);
 			}
 		}
 		console.log("session_write_accepted");
@@ -216,10 +222,10 @@ export class SessionRoom extends DurableObject<Env> {
 		);
 	}
 
-	private send(socket: WebSocket, message: object) {
+	private send(socket: WebSocket, message: object | string) {
 		if (socket.readyState === WebSocket.OPEN) {
 			try {
-				socket.send(JSON.stringify(message));
+				socket.send(typeof message === "string" ? message : JSON.stringify(message));
 			} catch {
 				// The connection can close between the state check and the send.
 			}

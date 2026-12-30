@@ -153,7 +153,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
             var overlay = new ItemInspectionViewModel(_docking, _process, _settings, _mouse);
             _overlay = overlay;
-            overlay.Inspection.AttachSession(_session);
+            overlay.Inspection.AttachSession(_session, _desktopWindow);
             overlay.Deactivated += (_, args) =>
             {
                 if (args.WasClosed && _overlay == overlay)

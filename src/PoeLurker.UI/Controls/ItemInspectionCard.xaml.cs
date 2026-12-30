@@ -2,6 +2,8 @@ namespace PoeLurker.UI.Controls;
 
 using System.Windows;
 using System.Windows.Controls;
+using PoeLurker.UI.ViewModels;
+using PoeLurker.UI.Views;
 
 public partial class ItemInspectionCard : UserControl
 {
@@ -10,13 +12,37 @@ public partial class ItemInspectionCard : UserControl
         InitializeComponent();
     }
 
-    internal bool IsUsingSessionControls => ShareButton.IsMouseOver || SessionButton.IsMouseOver
-        || SessionButton.ContextMenu.IsOpen;
+    internal bool IsUsingSessionControls => SessionButton.IsMouseOver || SessionButton.ContextMenu.IsOpen;
 
     private void OpenSessionMenu(object sender, RoutedEventArgs e)
     {
         SessionButton.ContextMenu.PlacementTarget = SessionButton;
         SessionButton.ContextMenu.IsOpen = true;
+    }
+
+    private void RefreshSessionMenu(object sender, RoutedEventArgs e)
+    {
+        (DataContext as ItemInspectionContent)?.RefreshSessionActions();
+    }
+
+    private async void ShowJoinSessionDialog(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not ItemInspectionContent { CanJoinSession: true } inspection)
+        {
+            return;
+        }
+
+        var dialog = new ItemInspectionJoinDialog();
+        if (Window.GetWindow(this) is ItemInspectionStreamView desktopWindow)
+        {
+            dialog.Owner = desktopWindow;
+            dialog.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        }
+
+        if (dialog.ShowDialog() == true)
+        {
+            await inspection.JoinSession(dialog.JoinCode);
+        }
     }
 
     protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)

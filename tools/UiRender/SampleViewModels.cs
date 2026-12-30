@@ -28,7 +28,6 @@ public static class SampleViewModels
                 ItemAlertEnabled = sample != "item-alert-disabled",
                 AffixLensEnabled = sample is "affix-lens-enabled" or "streamer-mode",
                 AffixLensStreamerMode = sample == "streamer-mode",
-                AffixLensSessionsConfigured = sample == "shared-session",
             },
             "BuildView" => new BuildSampleViewModel(sample),
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
@@ -64,11 +63,24 @@ public static class SampleViewModels
     private sealed class ItemInspectionSampleViewModel(string sample)
     {
         public ItemInspectionSampleViewModel Inspection => this;
-        public bool HasItem => sample != "empty";
-        public bool HasSession => sample is "shared-session" or "reconnecting-session";
-        public bool CanShareSession => HasItem && !HasSession;
-        public string SessionStatus => sample == "reconnecting-session" ? "Reconnecting…" : "Session connected";
-        public string SessionFeedback => null;
+        public bool HasItem => sample is not ("empty" or "streamer-empty" or "streamer-empty-session" or "connecting-session");
+        public bool HasSession => sample is "shared-session" or "streamer-connected" or "streamer-empty-session"
+            or "connecting-session" or "reconnecting-session" or "join-code-copied";
+        public bool IsStreamerMode => sample is "streamer-empty" or "streamer-connected" or "streamer-empty-session" or "streamer-patron"
+            or "creating-session" or "stream-resize" or "stream-controls";
+        public bool ShowSessionMenu => IsStreamerMode || HasSession;
+        public bool CanJoinSession => IsStreamerMode && sample != "creating-session";
+        public bool ShowShareSession => sample is "streamer-empty" or "streamer-patron" or "creating-session";
+        public bool CanShareSession => sample is "streamer-empty" or "streamer-patron";
+        public string SessionStatus => sample switch
+        {
+            "shared-session" or "streamer-connected" or "streamer-empty-session" or "join-code-copied" => "Session connected",
+            "connecting-session" => "Connecting…",
+            "reconnecting-session" => "Reconnecting…",
+            "creating-session" => "Creating session…",
+            _ => null,
+        };
+        public string SessionFeedback => sample == "join-code-copied" ? "Join code copied" : null;
         public string ItemName { get; set; } = sample switch
         {
             "hybrid" => $"Blood Crown{Environment.NewLine}Feathered Tiara",
@@ -80,6 +92,7 @@ public static class SampleViewModels
 
         private IReadOnlyList<ItemInspectionAffix> Affixes => sample switch
         {
+            "empty" or "streamer-empty" or "streamer-empty-session" or "connecting-session" => [],
             "overflow" => Enumerable.Range(0, 20).Select(index => new ItemInspectionAffix(
                 "Gain 17% of Damage as Extra Lightning Damage against Shocked Enemies", index == 0 ? "Prefix" : "", "T3")).ToArray(),
             "stream-resize" =>
@@ -258,9 +271,6 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool AffixLensEnabled { get; set; }
     public bool AffixLensStreamerMode { get; set; }
-    public bool AffixLensSessionsConfigured { get; set; }
-    public string AffixLensJoinCode { get; set; }
-    public string AffixLensJoinFeedback => null;
 
     public void ShowAndResetItemInspector()
     {

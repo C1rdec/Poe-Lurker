@@ -24,9 +24,6 @@ public sealed class ItemInspectionWindowService
         _session = session;
     }
 
-    internal string JoinFeedback => _session.Feedback;
-    internal bool SessionsConfigured => _session.Configured;
-
     internal async Task JoinAsync(string code)
     {
         if (_session.Join(code))
@@ -56,7 +53,7 @@ public sealed class ItemInspectionWindowService
             var stream = open ?? new ItemInspectionStreamViewModel(_settings, resetPosition);
             if (open == null)
             {
-                stream.Inspection.AttachSession(_session);
+                stream.Inspection.AttachSession(_session, this);
                 _stream = stream;
                 stream.Deactivated += (_, args) =>
                 {

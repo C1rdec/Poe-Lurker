@@ -52,7 +52,7 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-async function create(requestId: string = crypto.randomUUID(), initial = item) {
+async function create(requestId: string = crypto.randomUUID(), initial: Item | null = item) {
 	return fetchWorker(host + "/sessions", {
 		method: "POST",
 		headers: { Authorization: "Bearer test-oauth", "CF-Connecting-IP": crypto.randomUUID() },
@@ -60,9 +60,9 @@ async function create(requestId: string = crypto.randomUUID(), initial = item) {
 	});
 }
 
-async function createRoom(id: string) {
+async function createRoom(id: string, initial: Item | null = item) {
 	identity(id);
-	const response = await create();
+	const response = await create(undefined, initial);
 	expect(response.status).toBe(200);
 	return response.json<{ roomId: string; code: string; invite: string }>();
 }
@@ -166,6 +166,32 @@ it("reuses a single reservation across concurrent creation and preserves its see
 	const client = await connect(rooms[0]);
 	expect((await client.next()).snapshot?.item).toEqual(item);
 	client.socket.close();
+});
+
+it("starts with an empty snapshot and broadcasts the first inspected item", async () => {
+	const room = await createRoom("120", null);
+	const a = await connect(room);
+	const b = await connect(room);
+	const empty = { revision: 0, item: null, craftResult: null };
+	expect(await a.next()).toMatchObject({ type: "snapshot", snapshot: empty });
+	expect(await b.next()).toMatchObject({ type: "snapshot", snapshot: empty });
+
+	const update: Update = {
+		version: 1,
+		updateId: crypto.randomUUID(),
+		expectedRevision: 0,
+		kind: "replace",
+		item,
+	};
+	a.socket.send(JSON.stringify({ ...update, updateId: crypto.randomUUID(), kind: "edit" }));
+	expect(await a.next()).toMatchObject({ type: "error" });
+
+	a.socket.send(JSON.stringify(update));
+	const populated = { revision: 1, item, craftResult: null };
+	expect(await a.next()).toMatchObject({ type: "ack", snapshot: populated });
+	expect(await b.next()).toMatchObject({ type: "snapshot", snapshot: populated });
+	a.socket.close();
+	b.socket.close();
 });
 
 it("commits one racing update and acknowledges replay after reconnect and eviction", async () => {

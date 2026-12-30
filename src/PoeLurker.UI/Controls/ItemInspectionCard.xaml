@@ -29,6 +29,52 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
+        <Style x:Key="SessionMenuButton" TargetType="Button">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#A7A8AF" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="17">
+                            <Grid>
+                                <icons:IconPack x:Name="MenuIcon" Width="16" Height="16"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                Data="{x:Static icons:IconPackData.DotsMenu}"
+                                                Foreground="{TemplateBinding Foreground}" />
+                                <Ellipse x:Name="SessionDot" Width="8" Height="8" Fill="{TemplateBinding Foreground}"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsStreamerMode}" Value="True">
+                                <Setter TargetName="MenuIcon" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="SessionDot" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
+                                <Setter TargetName="SessionDot" Property="Fill" Value="#9DE6B0" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ShowSessionMenu}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding SessionStatus}" Value="Connecting…">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#545660" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
     <Border Background="#0C0B0E" BorderBrush="#58607A" BorderThickness="1" CornerRadius="8" Padding="3">
         <Border BorderBrush="#2D3042" BorderThickness="1" CornerRadius="5">
@@ -38,7 +84,8 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Border BorderBrush="#565E80" BorderThickness="1" CornerRadius="4,4,0,0">
+                <Border BorderBrush="#565E80" BorderThickness="1" CornerRadius="4,4,0,0"
+                        Visibility="{Binding HasItem, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                             <GradientStop Offset="0" Color="#222436" />
@@ -107,66 +154,87 @@
                         </ItemsControl>
                     </Viewbox>
                 </Grid>
-                <StackPanel Grid.Row="2"
-                            Margin="12,8,12,12"
-                            HorizontalAlignment="Center"
-                            Orientation="Horizontal">
-                    <icons:IconPack Width="26"
-                                    Height="26"
-                                    Margin="0,0,8,0"
-                                    Data="{x:Static icons:IconPackData.PoeLurker}"
-                                    Foreground="#C7BFC0" />
-                    <TextBlock VerticalAlignment="Center"
-                               FontSize="18"
-                               Foreground="#C7BFC0"
-                               Text="Provided by Poe Lurker" />
-                </StackPanel>
-                <Grid Grid.Row="2" Margin="0,0,6,5" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                      cal:Action.TargetWithoutContext="{Binding}">
-                    <Button x:Name="ShareButton" Content="Share session" Padding="3,2" FontSize="10"
-                            Visibility="{Binding CanShareSession, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            ToolTip="{Binding SessionFeedback}"
-                            cal:Message.Attach="[Event Click] = [Action ShareSession]" />
-                    <Button x:Name="SessionButton" Width="30" Height="24" Padding="0"
-                            AutomationProperties.Name="{Binding SessionStatus}"
-                            Visibility="{Binding HasSession, Converter={StaticResource BooleanToVisibilityConverter}}"
-                            ToolTip="{Binding SessionStatus}" Click="OpenSessionMenu">
-                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Text" Value="…" />
-                                    <Setter Property="Foreground" Value="#F4DD8C" />
+                <Grid Grid.Row="2" Margin="10,8,10,10" MinHeight="34">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <icons:IconPack Width="20"
+                                        Height="20"
+                                        Margin="0,0,6,0"
+                                        Data="{x:Static icons:IconPackData.PoeLurker}"
+                                        Foreground="#C7BFC0" />
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="15"
+                                   Foreground="#C7BFC0"
+                                   Text="Provided by Poe Lurker"
+                                   TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <DockPanel Grid.Column="2">
+                        <Button x:Name="SessionButton" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                Style="{StaticResource SessionMenuButton}"
+                                AutomationProperties.Name="Session actions"
+                                AutomationProperties.ItemStatus="{Binding SessionStatus}"
+                                ToolTip="Session actions" Click="OpenSessionMenu">
+                            <Button.ContextMenu>
+                                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                                             cal:Action.TargetWithoutContext="{Binding}" Placement="Top"
+                                             Opened="RefreshSessionMenu">
+                                    <MenuItem Header="Join Session" IsEnabled="{Binding CanJoinSession}" Click="ShowJoinSessionDialog"
+                                              Visibility="{Binding IsStreamerMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <MenuItem Header="Share Session"
+                                              Visibility="{Binding ShowShareSession, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                              cal:Message.Attach="[Event Click] = [Action ShareSession]" />
+                                    <MenuItem Header="Copy join code" cal:Message.Attach="[Event Click] = [Action CopyJoinCode]"
+                                              Visibility="{Binding HasSession, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <Separator Visibility="{Binding HasSession, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <MenuItem Header="Leave session" cal:Message.Attach="[Event Click] = [Action LeaveSession]"
+                                              Visibility="{Binding HasSession, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                        <StackPanel Margin="0,0,5,0" MaxWidth="175"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
-                                            <Setter Property="Text" Value="●" />
-                                            <Setter Property="Foreground" Value="#9DE6B0" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Session expired">
-                                            <Setter Property="Text" Value="×" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Invalid invite">
-                                            <Setter Property="Text" Value="×" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Incompatible session">
-                                            <Setter Property="Text" Value="×" />
+                                        <DataTrigger Binding="{Binding SessionStatus}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
-                        <Button.ContextMenu>
-                            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
-                                         cal:Action.TargetWithoutContext="{Binding}">
-                                <MenuItem Header="Copy join code" cal:Message.Attach="[Event Click] = [Action CopyJoinCode]" />
-                                <MenuItem Header="Copy invite link" cal:Message.Attach="[Event Click] = [Action CopyInvite]" />
-                                <MenuItem Header="Leave session" cal:Message.Attach="[Event Click] = [Action LeaveSession]" />
-                            </ContextMenu>
-                        </Button.ContextMenu>
-                    </Button>
+                            </StackPanel.Style>
+                            <TextBlock Text="{Binding SessionStatus}" Foreground="#E0DBD1" FontSize="13"
+                                       TextWrapping="Wrap" TextAlignment="Right"
+                                       AutomationProperties.LiveSetting="Polite">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding SessionFeedback}" Foreground="#F4DD8C" FontSize="12"
+                                       TextWrapping="Wrap" TextAlignment="Right"
+                                       AutomationProperties.LiveSetting="Polite">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SessionFeedback}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </DockPanel>
                 </Grid>
-                <TextBlock Grid.Row="0" Margin="12,3" MaxWidth="310" HorizontalAlignment="Right" VerticalAlignment="Top"
-                           Text="{Binding SessionFeedback}" TextWrapping="Wrap" Foreground="#F4DD8C"
-                           FontSize="12" IsHitTestVisible="False" AutomationProperties.LiveSetting="Polite" />
             </Grid>
         </Border>
     </Border>

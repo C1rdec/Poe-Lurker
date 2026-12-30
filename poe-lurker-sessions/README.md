@@ -16,10 +16,11 @@ SQLite-backed Durable Objects and the Workers rate-limit binding.
    when building or set `POE_LURKER_SESSIONS_URL` before launching. Use the same
    origin on host and guest installations.
 
-A host can select **Share session** from an inspected item and copy the join code
-or invite link from the session menu. Guests can paste either in **Settings →
-Affix Lens** or open the invite link with Poe Lurker. Membership verification
-only runs when hosting.
+In Streamer Mode, a Patron can select **Share Session** from the Item Inspector's
+session menu, even with an empty inspector. Poe Lurker copies the join code and
+also offers **Copy join code** in the menu. Guests can select **Join Session**
+from the same menu and paste the code. Existing invite links also join through
+Poe Lurker when Streamer Mode is enabled. Membership verification runs when hosting.
 
 The `LIMITS` binding controls new allocations, connection limits, and retention.
 Set `creationPaused` to pause new allocations while allowing existing rooms to

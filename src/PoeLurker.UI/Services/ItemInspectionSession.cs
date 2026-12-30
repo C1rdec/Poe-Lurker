@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using PoeLurker.Core.Helpers;
+using PoeLurker.Core.Services;
 
 internal sealed record SharedInspectionItem(
     int SchemaVersion, string Game, string DataVersion, string BaseType, int ItemLevel,
@@ -32,18 +33,21 @@ public sealed class ItemInspectionSession
         Timeout = TimeSpan.FromSeconds(20),
     };
     private readonly PoeLurkerPatreonService _patreon;
+    private readonly SettingsService _settings;
     private readonly Uri _origin;
     private CancellationTokenSource _lifetime;
     private ClientWebSocket _socket;
     private Update _pending;
+    private SharedInspectionItem _queuedReplacement;
     private volatile string _code;
     private Guid _creationId;
     private bool _creating;
 
-    public ItemInspectionSession(PoeLurkerPatreonService patreon)
+    public ItemInspectionSession(PoeLurkerPatreonService patreon, SettingsService settings)
         : this()
     {
         _patreon = patreon;
+        _settings = settings;
     }
 
     internal ItemInspectionSession()
@@ -61,20 +65,27 @@ public sealed class ItemInspectionSession
     internal event System.Action Changed;
 
     internal InspectionSnapshot Snapshot { get; private set; }
+    internal SharedInspectionItem DisplayItem => Status is "Session connected" or "Reconnecting…"
+        ? _queuedReplacement ?? (_pending is { Kind: "replace" } replacement ? replacement.Item : Snapshot?.Item)
+        : Snapshot?.Item;
     internal string Status { get; private set; }
     internal string Feedback { get; private set; }
     internal bool Configured => _origin != null;
     internal bool InSession => _code != null;
     internal string JoinCode => _code;
     internal bool CanWrite => Status == "Session connected" && _pending == null;
-    internal bool CanCreate => _patreon != null && _origin != null && !InSession && !_creating;
-    internal string Invite => InSession ? new Uri(_origin, "/invite#" + _code).AbsoluteUri : null;
+    internal bool CanJoin => Configured && StreamerSessionsEnabled && !_creating;
+    internal bool CanShare => Configured && StreamerSessionsEnabled && (_patreon?.Pledging == true || _settings?.ConnectedToPatreon == true);
+    internal bool CanCreate => CanShare && !InSession && !_creating;
 
-    internal async Task ShareAsync(SharedInspectionItem item)
+    // The standalone SessionTest client has no app settings.
+    private bool StreamerSessionsEnabled => _settings == null || _settings is { AffixLensEnabled: true, AffixLensStreamerMode: true };
+
+    internal async Task<string> ShareAsync(SharedInspectionItem item)
     {
-        if (!CanCreate || item == null)
+        if (!CanCreate)
         {
-            return;
+            return null;
         }
 
         _creating = true;
@@ -92,7 +103,7 @@ public sealed class ItemInspectionSession
                 if (string.IsNullOrEmpty(token))
                 {
                     SetFeedback("Sign in to Patreon to share a session.");
-                    return;
+                    return null;
                 }
 
                 using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(_origin, "/sessions"))
@@ -104,12 +115,19 @@ public sealed class ItemInspectionSession
                 if (response.IsSuccessStatusCode)
                 {
                     var room = await response.Content.ReadFromJsonAsync<Created>(Json);
+                    if (!StreamerSessionsEnabled)
+                    {
+                        SetFeedback(null);
+                        return null;
+                    }
+
                     if (!InSession && room?.Code != null && Join(room.Code))
                     {
                         _creationId = Guid.Empty;
+                        return JoinCode;
                     }
 
-                    return;
+                    return null;
                 }
 
                 var error = await response.Content.ReadFromJsonAsync<Failure>(Json);
@@ -136,7 +154,7 @@ public sealed class ItemInspectionSession
                     "expired" => "That creation attempt expired. Select Share session again.",
                     _ => "Could not create the session. Try again shortly.",
                 });
-                return;
+                return null;
             }
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException or JsonException or InvalidOperationException)
@@ -148,10 +166,17 @@ public sealed class ItemInspectionSession
             _creating = false;
             Changed?.Invoke();
         }
+
+        return null;
     }
 
     internal bool Join(string input)
     {
+        if (!StreamerSessionsEnabled)
+        {
+            return false;
+        }
+
         var code = input?.Trim();
         if (code != null && Uri.TryCreate(code, UriKind.Absolute, out var uri))
         {
@@ -187,6 +212,7 @@ public sealed class ItemInspectionSession
         _lifetime = null;
         _socket = null;
         _pending = null;
+        _queuedReplacement = null;
         _code = null;
         Snapshot = null;
         SetStatus(null);
@@ -194,6 +220,30 @@ public sealed class ItemInspectionSession
 
     internal bool Submit(SharedInspectionItem item, string kind, SharedCraftResult craftResult = null)
     {
+        if (kind == "replace" && (SameCapturedItem(item, Snapshot?.Item)
+            || (_pending is { Kind: "replace" } pending && SameCapturedItem(item, pending.Item))))
+        {
+            if (_queuedReplacement != null)
+            {
+                _queuedReplacement = null;
+                Changed?.Invoke();
+            }
+
+            return true;
+        }
+
+        if (kind == "replace" && SameCapturedItem(item, _queuedReplacement))
+        {
+            return true;
+        }
+
+        if (kind == "replace" && _pending is { Kind: "replace" } && Status == "Session connected")
+        {
+            _queuedReplacement = item;
+            Changed?.Invoke();
+            return true;
+        }
+
         if (!CanWrite || _socket == null || Snapshot == null)
         {
             SetFeedback("Wait for the session to synchronize before trying again.");
@@ -214,10 +264,20 @@ public sealed class ItemInspectionSession
         return true;
     }
 
+    // The advanced clipboard text represents the item even when its affix highlights change.
+    internal static bool SameCapturedItem(SharedInspectionItem item, SharedInspectionItem other) =>
+        item != null && other != null
+        && item.SchemaVersion == other.SchemaVersion
+        && item.Game == other.Game
+        && item.DataVersion == other.DataVersion
+        && item.ClipboardText == other.ClipboardText;
+
     private async Task ConnectAsync(string roomId, string credential, CancellationTokenSource lifetime)
     {
         var cancellation = lifetime.Token;
         var retrySeconds = 1;
+        var receiveBuffer = new byte[8192];
+        using var fragments = new MemoryStream();
         try
         {
             while (!cancellation.IsCancellationRequested)
@@ -237,7 +297,7 @@ public sealed class ItemInspectionSession
                     var first = true;
                     while (socket.State == WebSocketState.Open)
                     {
-                        var incoming = await ReadAsync(socket, first ? handshake.Token : cancellation);
+                        var incoming = await ReadAsync(socket, receiveBuffer, fragments, first ? handshake.Token : cancellation);
                         cancellation.ThrowIfCancellationRequested();
                         if (incoming == null)
                         {
@@ -262,19 +322,7 @@ public sealed class ItemInspectionSession
                             Snapshot = current;
                         }
 
-                        if (_pending is { } pending && incoming.UpdateId == pending.UpdateId)
-                        {
-                            _pending = null;
-                            if (incoming.Type == "conflict")
-                            {
-                                _ = ShowConflictAsync(cancellation);
-                            }
-                            else if (incoming.Type == "error")
-                            {
-                                SetFeedback(incoming.Code == "room_write_limit"
-                                    ? "The room is limiting updates. Try again shortly." : "The room rejected the update.");
-                            }
-                        }
+                        CompleteUpdate(incoming, cancellation);
 
                         if (first && incoming.Type == "snapshot" && Snapshot != null)
                         {
@@ -353,35 +401,80 @@ public sealed class ItemInspectionSession
         }
     }
 
-    private static async Task<Incoming> ReadAsync(ClientWebSocket socket, CancellationToken cancellation)
+    private void CompleteUpdate(Incoming incoming, CancellationToken cancellation)
     {
-        var buffer = new byte[8192];
-        using var stream = new MemoryStream();
-        ValueWebSocketReceiveResult result;
-        do
+        if (_pending is not { } pending || incoming.UpdateId != pending.UpdateId)
         {
-            result = await socket.ReceiveAsync(buffer.AsMemory(), cancellation);
+            return;
+        }
+
+        var queued = _queuedReplacement;
+        _pending = null;
+        _queuedReplacement = null;
+        if (pending.Kind == "replace" && SameCapturedItem(queued ?? pending.Item, Snapshot?.Item))
+        {
+            return;
+        }
+
+        if (incoming.Type == "conflict")
+        {
+            _ = ShowConflictAsync(cancellation);
+        }
+        else if (incoming.Type == "error")
+        {
+            SetFeedback(incoming.Code == "room_write_limit"
+                ? "The room is limiting updates. Try again shortly." : "The room rejected the update.");
+        }
+        else if (incoming.Type == "ack" && queued != null)
+        {
+            // A replay acknowledgement can refer to a revision that another participant has already replaced.
+            if (Snapshot is { } snapshot && incoming.Revision == snapshot.Revision)
+            {
+                Submit(queued, "replace");
+            }
+            else
+            {
+                _ = ShowConflictAsync(cancellation);
+            }
+        }
+    }
+
+    private static async Task<Incoming> ReadAsync(ClientWebSocket socket, byte[] buffer, MemoryStream fragments, CancellationToken cancellation)
+    {
+        fragments.SetLength(0);
+        while (true)
+        {
+            var result = await socket.ReceiveAsync(buffer.AsMemory(), cancellation);
             if (result.MessageType == WebSocketMessageType.Close)
             {
                 return null;
             }
 
-            if (result.MessageType != WebSocketMessageType.Text || stream.Length + result.Count > MaxPayload + 2048)
+            if (result.MessageType != WebSocketMessageType.Text || fragments.Length + result.Count > MaxPayload + 2048)
             {
                 throw new IOException("Invalid session frame.");
             }
 
-            stream.Write(buffer, 0, result.Count);
-        }
-        while (!result.EndOfMessage);
+            if (result.EndOfMessage && fragments.Length == 0)
+            {
+                return ParseIncoming(buffer.AsSpan(0, result.Count));
+            }
 
-        return JsonSerializer.Deserialize<Incoming>(stream.GetBuffer().AsSpan(0, (int)stream.Length), Json)
-            ?? throw new JsonException("Missing session frame.");
+            fragments.Write(buffer, 0, result.Count);
+            if (result.EndOfMessage)
+            {
+                return ParseIncoming(fragments.GetBuffer().AsSpan(0, (int)fragments.Length));
+            }
+        }
     }
+
+    private static Incoming ParseIncoming(ReadOnlySpan<byte> payload) =>
+        JsonSerializer.Deserialize<Incoming>(payload, Json) ?? throw new JsonException("Missing session frame.");
 
     private static bool CanRead(InspectionSnapshot snapshot) =>
         snapshot.Version == Protocol && snapshot.Revision >= 0
-            && snapshot.Item is { SchemaVersion: 1, DataVersion: "clipboard-1", Game: "poe1" or "poe2", Affixes: not null };
+            && (snapshot is { Revision: 0, Item: null, CraftResult: null }
+                || snapshot.Item is { SchemaVersion: 1, DataVersion: "clipboard-1", Game: "poe1" or "poe2", Affixes: not null });
 
     private async Task ShowConflictAsync(CancellationToken cancellation)
     {
@@ -415,7 +508,7 @@ public sealed class ItemInspectionSession
     private sealed record Update(int Version, Guid UpdateId, long ExpectedRevision, string Kind,
         SharedInspectionItem Item, SharedCraftResult CraftResult);
 
-    private sealed record Incoming(string Type, string Code, Guid? UpdateId, InspectionSnapshot Snapshot);
+    private sealed record Incoming(string Type, string Code, Guid? UpdateId, long? Revision, InspectionSnapshot Snapshot);
     private sealed record Created(string Code);
     private sealed record Failure(string Code);
 }

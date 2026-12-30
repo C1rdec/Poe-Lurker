@@ -23,21 +23,7 @@
                                   Visibility="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=mah:MetroWindow}, Converter={StaticResource BooleanToVisibilityConverter}}" />
     </mah:MetroWindow.WindowButtonCommands>
     <Grid Background="Transparent">
-        <controls:ItemInspectionCard DataContext="{Binding Inspection}">
-            <controls:ItemInspectionCard.Style>
-                <Style TargetType="controls:ItemInspectionCard">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding HasItem}" Value="True">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding HasSession}" Value="True">
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </controls:ItemInspectionCard.Style>
-        </controls:ItemInspectionCard>
+        <controls:ItemInspectionCard DataContext="{Binding Inspection}" />
         <Border Height="30"
                 Margin="6,6,100,0"
                 VerticalAlignment="Top"

@@ -568,25 +568,6 @@ public class SettingsViewModel : Screen
 
     public Task ShowAndResetItemInspector() => _itemInspectionWindow.ShowAsync(resetPosition: true);
 
-    public bool AffixLensSessionsConfigured => _itemInspectionWindow.SessionsConfigured;
-
-    public string AffixLensJoinCode { get; set; }
-
-    public string AffixLensJoinFeedback { get; private set; }
-
-    public async Task JoinAffixLensSession()
-    {
-        await _itemInspectionWindow.JoinAsync(AffixLensJoinCode);
-        AffixLensJoinFeedback = _itemInspectionWindow.JoinFeedback;
-        if (string.IsNullOrEmpty(AffixLensJoinFeedback))
-        {
-            AffixLensJoinCode = string.Empty;
-            NotifyOfPropertyChange(nameof(AffixLensJoinCode));
-        }
-
-        NotifyOfPropertyChange(nameof(AffixLensJoinFeedback));
-    }
-
     public bool AffixLensStreamerMode
     {
         get => _settingService.AffixLensStreamerMode;

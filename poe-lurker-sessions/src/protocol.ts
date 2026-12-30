@@ -30,7 +30,7 @@ export interface Snapshot {
 	version: number;
 	roomId: string;
 	revision: number;
-	item: Item;
+	item: Item | null;
 	craftResult: CraftResult | null;
 }
 
@@ -46,7 +46,7 @@ export interface Update {
 interface CreateRequest {
 	version: number;
 	requestId: string;
-	item: Item;
+	item: Item | null;
 }
 
 type WireKey =
@@ -126,8 +126,9 @@ export function validSnapshot(value: unknown): value is Snapshot {
 		typeof value.roomId === "string" &&
 		uuid.test(value.roomId) &&
 		integer(value.revision, Number.MAX_SAFE_INTEGER) &&
-		validItem(value.item) &&
-		(value.craftResult === null || validCraftResult(value.craftResult))
+		((value.item === null && value.revision === 0 && value.craftResult === null) ||
+			(validItem(value.item) &&
+				(value.craftResult === null || validCraftResult(value.craftResult))))
 	);
 }
 
@@ -153,7 +154,7 @@ export async function readCreateRequest(request: Request): Promise<CreateRequest
 					body.version !== version ||
 					typeof body.requestId !== "string" ||
 					!uuid.test(body.requestId) ||
-					!validItem(body.item)
+					(body.item !== null && !validItem(body.item))
 				) {
 					return null;
 				}

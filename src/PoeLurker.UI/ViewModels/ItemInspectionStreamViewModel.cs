@@ -17,6 +17,14 @@ public sealed class ItemInspectionStreamViewModel : Screen
 
     public ItemInspectionContent Inspection { get; } = new();
 
+    protected override Task OnActivatedAsync(CancellationToken cancellationToken)
+    {
+        _settings.AffixLensEnabledChanged += OnModeChanged;
+        _settings.AffixLensStreamerModeChanged += OnModeChanged;
+        OnModeChanged(this, EventArgs.Empty);
+        return base.OnActivatedAsync(cancellationToken);
+    }
+
     protected override void OnViewAttached(object view, object context)
     {
         base.OnViewAttached(view, context);
@@ -28,6 +36,8 @@ public sealed class ItemInspectionStreamViewModel : Screen
 
     protected override Task OnDeactivateAsync(bool close, CancellationToken cancellationToken)
     {
+        _settings.AffixLensEnabledChanged -= OnModeChanged;
+        _settings.AffixLensStreamerModeChanged -= OnModeChanged;
         if (close)
         {
             Inspection.DetachSession();
@@ -36,4 +46,7 @@ public sealed class ItemInspectionStreamViewModel : Screen
 
         return base.OnDeactivateAsync(close, cancellationToken);
     }
+
+    private void OnModeChanged(object sender, EventArgs e) => Execute.OnUIThread(() =>
+        Inspection.IsStreamerMode = _settings.AffixLensEnabled && _settings.AffixLensStreamerMode);
 }
