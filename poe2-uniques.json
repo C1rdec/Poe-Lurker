@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-30T13:23:51.131842+00:00",
+  "updatedAtUtc": "2026-12-30T14:25:09.949313+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -62314,8 +62314,8 @@
           }
         ],
         "rates": {
-          "exalted": 350.7,
-          "chaos": 13.34
+          "exalted": 347.6,
+          "chaos": 13.35
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -64290,51 +64290,79 @@
           ]
         },
         {
-          "id": 352,
-          "itemId": "Strugglescream Stellar Amulet",
-          "detailsId": "strugglescream-stellar-amulet",
-          "name": "Strugglescream",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0RlbGlyaXVtQW11bGV0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9e8a23019a/DeliriumAmulet.png",
-          "flavourText": "There is no light at the end of this inner strife,\r\nbut the shadows eventually become home.",
-          "levelRequired": 52,
-          "category": "Amulet",
-          "primaryValue": 0.05897,
-          "listingCount": 512,
+          "id": 332,
+          "itemId": "Ryslatha's Coil Ornate Belt",
+          "detailsId": "ryslathas-coil-ornate-belt",
+          "name": "Ryslatha's Coil",
+          "baseType": "Ornate Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9SeXNsYXRoYXNDb2lsIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/09d92223e5/RyslathasCoil.png",
+          "flavourText": "All creatures have the potential for greatness or unequivocal failure.",
+          "levelRequired": 31,
+          "category": "Belt",
+          "primaryValue": 0.08517,
+          "listingCount": 7875,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 114.4,
+            "totalChange": 103.3,
             "data": [
               0,
-              50,
-              -9.2,
-              -22.8,
-              2.76,
-              114.4,
-              null
+              -63.25,
+              -79.69,
+              -36.66,
+              -32.55,
+              -74.51,
+              103.3
             ]
           },
           "implicitModifiers": [
             {
-              "text": "+(5-7) to all [Attributes|Attributes]",
+              "text": "Has (1-2) [Charm] Slots",
               "optional": false,
               "statIds": [
-                "additional_all_attributes"
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(10-15)% reduced [Charm] Charges used",
+              "optional": false,
+              "statIds": [
+                "charm_charges_used_+%"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "Can have 3 additional [DistilledEmotion|Instilled] Modifiers",
+              "text": "+(80-100) to maximum Life",
               "optional": false,
               "statIds": [
-                "local_item_can_have_x_additional_enchantments"
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "(30-50)% increased [Flask] Life Recovery rate",
+              "optional": false,
+              "statIds": [
+                "flask_life_recovery_rate_+%"
+              ]
+            },
+            {
+              "text": "(30-39)% more maximum [Physical] [Attack] Damage",
+              "optional": false,
+              "statIds": [
+                "unique_ryslathas_coil_maximum_physical_attack_damage_+%_final"
+              ]
+            },
+            {
+              "text": "30% less minimum [Physical] [Attack] Damage",
+              "optional": false,
+              "statIds": [
+                "unique_ryslathas_coil_minimum_physical_attack_damage_+%_final"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 52",
+              "text": "Level: 31",
               "optional": false
             }
           ]
@@ -64349,11 +64377,11 @@
           "flavourText": "\"When we first saw the Sun, our eyes were not above,\r\nbut on her. She was the burning heart of fury, and the\r\ndead turned to flee. We drove them beneath for all time.\"",
           "levelRequired": 45,
           "category": "Belt",
-          "primaryValue": 0.05897,
-          "listingCount": 10000,
+          "primaryValue": 0.07491,
+          "listingCount": 12709,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -29.63,
+            "totalChange": -10.61,
             "data": [
               0,
               -50.78,
@@ -64361,7 +64389,7 @@
               -52.32,
               -39.76,
               -29.63,
-              null
+              -10.61
             ]
           },
           "implicitModifiers": [
@@ -64419,6 +64447,148 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (12-19) Blazing Glare",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 335,
+          "itemId": "Snakepit Pearl Ring",
+          "detailsId": "snakepit-pearl-ring",
+          "name": "Snakepit",
+          "baseType": "Pearl Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9TbmFrZXBpdCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b272f3e194/Snakepit.png",
+          "flavourText": "They wrap around you until your blood turns as cold as theirs.",
+          "levelRequired": 32,
+          "category": "Ring",
+          "primaryValue": 0.07106,
+          "listingCount": 3148,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 589.2,
+            "data": [
+              0,
+              49.37,
+              37.63,
+              80.21,
+              174.1,
+              112.5,
+              589.2
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(7-10)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "base_cast_speed_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(20-30)% increased [Spell] Damage",
+              "optional": false,
+              "statIds": [
+                "spell_damage_+%"
+              ]
+            },
+            {
+              "text": "(10-15)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "base_cast_speed_+%"
+              ]
+            },
+            {
+              "text": "Left ring slot: [Projectile|Projectiles] from [Spell|Spells] cannot [Chain]",
+              "optional": false,
+              "statIds": [
+                "local_left_ring_slot_projectiles_from_spells_cannot_chain"
+              ]
+            },
+            {
+              "text": "Left ring slot: [Projectile|Projectiles] from [Spell|Spells] [Fork]",
+              "optional": false,
+              "statIds": [
+                "local_left_ring_slot_projectiles_from_spells_fork"
+              ]
+            },
+            {
+              "text": "Right ring slot: [Projectile|Projectiles] from [Spell|Spells] [Chain] +1 times",
+              "optional": false,
+              "statIds": [
+                "local_right_ring_slot_number_of_additional_chains_for_spell_projectiles"
+              ]
+            },
+            {
+              "text": "Right ring slot: [Projectile|Projectiles] from [Spell|Spells] cannot [Fork]",
+              "optional": false,
+              "statIds": [
+                "local_right_ring_slot_projectiles_from_spells_cannot_fork"
+              ]
+            },
+            {
+              "text": "[Projectile|Projectiles] from [Spell|Spells] cannot [Pierce]",
+              "optional": false,
+              "statIds": [
+                "projectiles_from_spells_cannot_pierce"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 32",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 352,
+          "itemId": "Strugglescream Stellar Amulet",
+          "detailsId": "strugglescream-stellar-amulet",
+          "name": "Strugglescream",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0RlbGlyaXVtQW11bGV0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9e8a23019a/DeliriumAmulet.png",
+          "flavourText": "There is no light at the end of this inner strife,\r\nbut the shadows eventually become home.",
+          "levelRequired": 52,
+          "category": "Amulet",
+          "primaryValue": 0.05897,
+          "listingCount": 512,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 114.4,
+            "data": [
+              0,
+              50,
+              -9.2,
+              -22.8,
+              2.76,
+              114.4,
+              null
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(5-7) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Can have 3 additional [DistilledEmotion|Instilled] Modifiers",
+              "optional": false,
+              "statIds": [
+                "local_item_can_have_x_additional_enchantments"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 52",
               "optional": false
             }
           ]
@@ -64682,98 +64852,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 30",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 335,
-          "itemId": "Snakepit Pearl Ring",
-          "detailsId": "snakepit-pearl-ring",
-          "name": "Snakepit",
-          "baseType": "Pearl Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9TbmFrZXBpdCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b272f3e194/Snakepit.png",
-          "flavourText": "They wrap around you until your blood turns as cold as theirs.",
-          "levelRequired": 32,
-          "category": "Ring",
-          "primaryValue": 0.02191,
-          "listingCount": 3115,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 112.5,
-            "data": [
-              0,
-              49.37,
-              37.63,
-              80.21,
-              174.1,
-              112.5,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(7-10)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(20-30)% increased [Spell] Damage",
-              "optional": false,
-              "statIds": [
-                "spell_damage_+%"
-              ]
-            },
-            {
-              "text": "(10-15)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            },
-            {
-              "text": "Left ring slot: [Projectile|Projectiles] from [Spell|Spells] cannot [Chain]",
-              "optional": false,
-              "statIds": [
-                "local_left_ring_slot_projectiles_from_spells_cannot_chain"
-              ]
-            },
-            {
-              "text": "Left ring slot: [Projectile|Projectiles] from [Spell|Spells] [Fork]",
-              "optional": false,
-              "statIds": [
-                "local_left_ring_slot_projectiles_from_spells_fork"
-              ]
-            },
-            {
-              "text": "Right ring slot: [Projectile|Projectiles] from [Spell|Spells] [Chain] +1 times",
-              "optional": false,
-              "statIds": [
-                "local_right_ring_slot_number_of_additional_chains_for_spell_projectiles"
-              ]
-            },
-            {
-              "text": "Right ring slot: [Projectile|Projectiles] from [Spell|Spells] cannot [Fork]",
-              "optional": false,
-              "statIds": [
-                "local_right_ring_slot_projectiles_from_spells_cannot_fork"
-              ]
-            },
-            {
-              "text": "[Projectile|Projectiles] from [Spell|Spells] cannot [Pierce]",
-              "optional": false,
-              "statIds": [
-                "projectiles_from_spells_cannot_pierce"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 32",
               "optional": false
             }
           ]
@@ -65494,79 +65572,93 @@
           ]
         },
         {
-          "id": 332,
-          "itemId": "Ryslatha's Coil Ornate Belt",
-          "detailsId": "ryslathas-coil-ornate-belt",
-          "name": "Ryslatha's Coil",
-          "baseType": "Ornate Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9SeXNsYXRoYXNDb2lsIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/09d92223e5/RyslathasCoil.png",
-          "flavourText": "All creatures have the potential for greatness or unequivocal failure.",
-          "levelRequired": 31,
+          "id": 783,
+          "itemId": "Molten Tenet Plate Belt",
+          "detailsId": "molten-tenet-plate-belt",
+          "name": "Molten Tenet",
+          "baseType": "Plate Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9JbmZlcm5vY2xhc3AiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8b588f973c/Infernoclasp.png",
+          "flavourText": "\"Forged in their flame, tempered by our sands. Through that flux, the\r\nPact was drawn. All who are bound wear a piece of its promise.\"\r\n- The Molten Sekhema",
+          "levelRequired": 24,
           "category": "Belt",
-          "primaryValue": 0.01068,
-          "listingCount": 7756,
+          "primaryValue": 0.00863,
+          "listingCount": 13011,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -74.51,
+            "totalChange": -79.4,
             "data": [
               0,
-              -63.25,
-              -79.69,
-              -36.66,
-              -32.55,
-              -74.51,
-              null
+              -70,
+              -66.13,
+              -75.3,
+              -79.76,
+              -86.92,
+              -79.4
             ]
           },
           "implicitModifiers": [
+            {
+              "text": "+(140-179) to [Armour]",
+              "optional": false,
+              "statIds": [
+                "base_physical_damage_reduction_rating"
+              ]
+            },
             {
               "text": "Has (1-2) [Charm] Slots",
               "optional": false,
               "statIds": [
                 "local_charm_slots"
               ]
-            },
-            {
-              "text": "(10-15)% reduced [Charm] Charges used",
-              "optional": false,
-              "statIds": [
-                "charm_charges_used_+%"
-              ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "+(80-100) to maximum Life",
+              "text": "[Gain] 10% of [Physical] Damage as Extra [Fire] Damage",
               "optional": false,
               "statIds": [
-                "base_maximum_life"
+                "non_skill_base_physical_damage_%_to_gain_as_fire"
               ]
             },
             {
-              "text": "(30-50)% increased [Flask] Life Recovery rate",
+              "text": "+(10-20) to [Strength|Strength]",
               "optional": false,
               "statIds": [
-                "flask_life_recovery_rate_+%"
+                "additional_strength"
               ]
             },
             {
-              "text": "(30-38)% more maximum [Physical] [Attack] Damage",
+              "text": "+(25-49)% to [Resistances|Fire Resistance]",
               "optional": false,
               "statIds": [
-                "unique_ryslathas_coil_maximum_physical_attack_damage_+%_final"
+                "base_fire_damage_resistance_%"
               ]
             },
             {
-              "text": "30% less minimum [Physical] [Attack] Damage",
+              "text": "+(25-49)% of [Armour] also applies to [Fire|Fire Damage]",
               "optional": false,
               "statIds": [
-                "unique_ryslathas_coil_minimum_physical_attack_damage_+%_final"
+                "base_armour_%_applies_to_fire_damage"
+              ]
+            },
+            {
+              "text": "Enemies in your [Presence] [Gain] 10% of their [Physical] Damage as [Gain|Extra] [Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "enemies_in_presence_physical_damage_%_to_gain_as_fire"
+              ]
+            },
+            {
+              "text": "10% of [Fire] Damage prevented [Recoup|Recouped] as Life",
+              "optional": false,
+              "statIds": [
+                "fire_damage_prevented_recouped_as_life_%"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 31",
+              "text": "Level: 24",
               "optional": false
             }
           ]
@@ -66031,98 +66123,6 @@
           ]
         },
         {
-          "id": 783,
-          "itemId": "Molten Tenet Plate Belt",
-          "detailsId": "molten-tenet-plate-belt",
-          "name": "Molten Tenet",
-          "baseType": "Plate Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9JbmZlcm5vY2xhc3AiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8b588f973c/Infernoclasp.png",
-          "flavourText": "\"Forged in their flame, tempered by our sands. Through that flux, the\r\nPact was drawn. All who are bound wear a piece of its promise.\"\r\n- The Molten Sekhema",
-          "levelRequired": 24,
-          "category": "Belt",
-          "primaryValue": 0.00548,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -86.92,
-            "data": [
-              0,
-              -70,
-              -66.13,
-              -75.3,
-              -79.76,
-              -86.92,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(140-179) to [Armour]",
-              "optional": false,
-              "statIds": [
-                "base_physical_damage_reduction_rating"
-              ]
-            },
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "[Gain] 10% of [Physical] Damage as Extra [Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_physical_damage_%_to_gain_as_fire"
-              ]
-            },
-            {
-              "text": "+(10-20) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "+(25-49)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(25-49)% of [Armour] also applies to [Fire|Fire Damage]",
-              "optional": false,
-              "statIds": [
-                "base_armour_%_applies_to_fire_damage"
-              ]
-            },
-            {
-              "text": "Enemies in your [Presence] [Gain] 10% of their [Physical] Damage as [Gain|Extra] [Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "enemies_in_presence_physical_damage_%_to_gain_as_fire"
-              ]
-            },
-            {
-              "text": "10% of [Fire] Damage prevented [Recoup|Recouped] as Life",
-              "optional": false,
-              "statIds": [
-                "fire_damage_prevented_recouped_as_life_%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 24",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 300,
           "itemId": "Bijouborne Double Belt",
           "detailsId": "bijouborne-double-belt",
@@ -66209,6 +66209,226 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (11-19) Cast on Charm Use",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 333,
+          "itemId": "Evergrasping Ring Pearl Ring",
+          "detailsId": "evergrasping-ring-pearl-ring",
+          "name": "Evergrasping Ring",
+          "baseType": "Pearl Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9FdmVyZ3Jhc3BpbmdSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2e75de4433/EvergraspingRing.png",
+          "flavourText": "Power comes to those who seek\r\nDeath comes to those who reach",
+          "levelRequired": 32,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 8016,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              -17.44,
+              -23.26,
+              -26.16,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(7-10)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "base_cast_speed_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(60-100) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "[Allies|Allies] in your [Presence|Presence] [Gain] (15-24)% of Damage as Extra [Chaos] Damage",
+              "optional": false,
+              "statIds": [
+                "allies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos"
+              ]
+            },
+            {
+              "text": "Enemies in your [Presence|Presence] [Gain] (6-12)% of Damage as Extra [Chaos] Damage",
+              "optional": false,
+              "statIds": [
+                "enemies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 32",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 334,
+          "itemId": "Heartbound Loop Pearl Ring",
+          "detailsId": "heartbound-loop-pearl-ring",
+          "name": "Heartbound Loop",
+          "baseType": "Pearl Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9IZWFydGJvdW5kTG9vcCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dff515495d/HeartboundLoop.png",
+          "flavourText": "When the axe finally fell, Seryl shared his pain,\r\nand the last thought that flickered through his\r\nfading mind was her broken, shattered scream.",
+          "levelRequired": 32,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 5822,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -11.63,
+              -17.44,
+              -22.97,
+              -26.16,
+              -21.22,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(7-10)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "base_cast_speed_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "[Minion|Minions] have (10-15)% increased maximum Life",
+              "optional": false,
+              "statIds": [
+                "minion_maximum_life_+%"
+              ]
+            },
+            {
+              "text": "(10-15) Life Regeneration per second",
+              "optional": false,
+              "statIds": [
+                "base_life_regeneration_rate_per_minute"
+              ]
+            },
+            {
+              "text": "(20-40)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "300 [Physical] Damage taken on [Minion] Death",
+              "optional": false,
+              "statIds": [
+                "physical_damage_taken_on_minion_death"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] [Reviving|Revive] (10-15)% faster",
+              "optional": false,
+              "statIds": [
+                "minion_resummon_speed_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 32",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 336,
+          "itemId": "Goregirdle Plate Belt",
+          "detailsId": "goregirdle-plate-belt",
+          "name": "Goregirdle",
+          "baseType": "Plate Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9Hb3JlZ2lyZGxlIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fbe737d02a/Goregirdle.png",
+          "flavourText": "Bleeding just means you're still alive.",
+          "levelRequired": 24,
+          "category": "Belt",
+          "primaryValue": 0.00288,
+          "listingCount": 2889,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -58.08,
+            "data": [
+              0,
+              -8.59,
+              -58.66,
+              -61.43,
+              -17.76,
+              -60.12,
+              -58.08
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(140-180) to [Armour]",
+              "optional": false,
+              "statIds": [
+                "base_physical_damage_reduction_rating"
+              ]
+            },
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(20-30) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "(10-20) Life Regeneration per second",
+              "optional": false,
+              "statIds": [
+                "base_life_regeneration_rate_per_minute"
+              ]
+            },
+            {
+              "text": "Defend with 200% of [Armour|Armour]",
+              "optional": false,
+              "statIds": [
+                "double_armour_effect"
+              ]
+            },
+            {
+              "text": "Maximum [Physical|Physical Damage] Reduction is 50%",
+              "optional": false,
+              "statIds": [
+                "maximum_physical_damage_reduction_is_50%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 24",
               "optional": false
             }
           ]
@@ -67848,148 +68068,6 @@
           ]
         },
         {
-          "id": 333,
-          "itemId": "Evergrasping Ring Pearl Ring",
-          "detailsId": "evergrasping-ring-pearl-ring",
-          "name": "Evergrasping Ring",
-          "baseType": "Pearl Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9FdmVyZ3Jhc3BpbmdSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2e75de4433/EvergraspingRing.png",
-          "flavourText": "Power comes to those who seek\r\nDeath comes to those who reach",
-          "levelRequired": 32,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 8187,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              -17.44,
-              -23.26,
-              -26.16,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(7-10)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(60-100) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "[Allies|Allies] in your [Presence|Presence] [Gain] (15-24)% of Damage as Extra [Chaos] Damage",
-              "optional": false,
-              "statIds": [
-                "allies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos"
-              ]
-            },
-            {
-              "text": "Enemies in your [Presence|Presence] [Gain] (6-12)% of Damage as Extra [Chaos] Damage",
-              "optional": false,
-              "statIds": [
-                "enemies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 32",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 336,
-          "itemId": "Goregirdle Plate Belt",
-          "detailsId": "goregirdle-plate-belt",
-          "name": "Goregirdle",
-          "baseType": "Plate Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9Hb3JlZ2lyZGxlIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/fbe737d02a/Goregirdle.png",
-          "flavourText": "Bleeding just means you're still alive.",
-          "levelRequired": 24,
-          "category": "Belt",
-          "primaryValue": 0.00274,
-          "listingCount": 2843,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -60.12,
-            "data": [
-              0,
-              -8.59,
-              -58.66,
-              -61.43,
-              -17.76,
-              -60.12,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(140-180) to [Armour]",
-              "optional": false,
-              "statIds": [
-                "base_physical_damage_reduction_rating"
-              ]
-            },
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(20-30) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "(10-20) Life Regeneration per second",
-              "optional": false,
-              "statIds": [
-                "base_life_regeneration_rate_per_minute"
-              ]
-            },
-            {
-              "text": "Defend with 200% of [Armour|Armour]",
-              "optional": false,
-              "statIds": [
-                "double_armour_effect"
-              ]
-            },
-            {
-              "text": "Maximum [Physical|Physical Damage] Reduction is 50%",
-              "optional": false,
-              "statIds": [
-                "maximum_physical_damage_reduction_is_50%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 24",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 337,
           "itemId": "Gifts from Above Prismatic Ring",
           "detailsId": "gifts-from-above-prismatic-ring",
@@ -68678,84 +68756,6 @@
           ]
         },
         {
-          "id": 334,
-          "itemId": "Heartbound Loop Pearl Ring",
-          "detailsId": "heartbound-loop-pearl-ring",
-          "name": "Heartbound Loop",
-          "baseType": "Pearl Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9IZWFydGJvdW5kTG9vcCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/dff515495d/HeartboundLoop.png",
-          "flavourText": "When the axe finally fell, Seryl shared his pain,\r\nand the last thought that flickered through his\r\nfading mind was her broken, shattered scream.",
-          "levelRequired": 32,
-          "category": "Ring",
-          "primaryValue": 0.00271,
-          "listingCount": 5679,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -21.22,
-            "data": [
-              0,
-              -11.63,
-              -17.44,
-              -22.97,
-              -26.16,
-              -21.22,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(7-10)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "[Minion|Minions] have (10-15)% increased maximum Life",
-              "optional": false,
-              "statIds": [
-                "minion_maximum_life_+%"
-              ]
-            },
-            {
-              "text": "(10-15) Life Regeneration per second",
-              "optional": false,
-              "statIds": [
-                "base_life_regeneration_rate_per_minute"
-              ]
-            },
-            {
-              "text": "(20-40)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "300 [Physical] Damage taken on [Minion] Death",
-              "optional": false,
-              "statIds": [
-                "physical_damage_taken_on_minion_death"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] [Reviving|Revive] (10-15)% faster",
-              "optional": false,
-              "statIds": [
-                "minion_resummon_speed_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 32",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 342,
           "itemId": "Blistering Bond Ruby Ring",
           "detailsId": "blistering-bond-ruby-ring",
@@ -69149,97 +69149,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 55",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 786,
-          "itemId": "Siegebreaker Ornate Belt",
-          "detailsId": "siegebreaker-ornate-belt",
-          "name": "Siegebreaker",
-          "baseType": "Ornate Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9TaWVnZWJyZWFrZXIiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/67c4839f80/Siegebreaker.png",
-          "flavourText": "\"The Ezomytes will break under the weight of Eternal supremacy.\r\nVictory shall be ours... by any means necessary.\"\r\n- Gaius Sentari",
-          "levelRequired": 50,
-          "category": "Belt",
-          "primaryValue": 0.00245,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -29.6,
-            "data": [
-              0,
-              -12.64,
-              -21.26,
-              -29.02,
-              -27.01,
-              -29.6,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(10-15)% reduced [Charm] Charges used",
-              "optional": false,
-              "statIds": [
-                "charm_charges_used_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(60-100) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(20-30) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] have (20-30)% increased maximum Life",
-              "optional": false,
-              "statIds": [
-                "minion_maximum_life_+%"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] Regenerate (1-2)% of maximum Life per second",
-              "optional": false,
-              "statIds": [
-                "minion_life_regeneration_rate_per_minute_%"
-              ]
-            },
-            {
-              "text": "-1.5 seconds to [Minion] [Reviving|Revival] timer when you cast Bunkerbuster",
-              "optional": false,
-              "statIds": [
-                "minion_resummon_time_ms_removed_on_bunkerbuster_use"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 50",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (9-19) Bunkerbuster",
               "optional": false
             }
           ]
@@ -69878,6 +69787,97 @@
           "requirementModifiers": [
             {
               "text": "Level: 53",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 786,
+          "itemId": "Siegebreaker Ornate Belt",
+          "detailsId": "siegebreaker-ornate-belt",
+          "name": "Siegebreaker",
+          "baseType": "Ornate Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9TaWVnZWJyZWFrZXIiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/67c4839f80/Siegebreaker.png",
+          "flavourText": "\"The Ezomytes will break under the weight of Eternal supremacy.\r\nVictory shall be ours... by any means necessary.\"\r\n- Gaius Sentari",
+          "levelRequired": 50,
+          "category": "Belt",
+          "primaryValue": 0.00076,
+          "listingCount": 19178,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -78.16,
+            "data": [
+              0,
+              -12.64,
+              -21.26,
+              -29.02,
+              -27.01,
+              -29.6,
+              -78.16
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(10-15)% reduced [Charm] Charges used",
+              "optional": false,
+              "statIds": [
+                "charm_charges_used_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(60-100) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] have (20-30)% increased maximum Life",
+              "optional": false,
+              "statIds": [
+                "minion_maximum_life_+%"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] Regenerate (1-2)% of maximum Life per second",
+              "optional": false,
+              "statIds": [
+                "minion_life_regeneration_rate_per_minute_%"
+              ]
+            },
+            {
+              "text": "-1.5 seconds to [Minion] [Reviving|Revival] timer when you cast Bunkerbuster",
+              "optional": false,
+              "statIds": [
+                "minion_resummon_time_ms_removed_on_bunkerbuster_use"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 50",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (9-19) Bunkerbuster",
               "optional": false
             }
           ]
