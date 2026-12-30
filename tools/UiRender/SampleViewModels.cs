@@ -85,10 +85,6 @@ public static class SampleViewModels
                 new("10% increased Attack Speed", Tier: "T4", IsNew: sample == "new-affix"),
             ],
         };
-
-        public void Dismiss()
-        {
-        }
     }
 
     private sealed class CurrencyPricesSampleViewModel(string sample) : PropertyChangedBase

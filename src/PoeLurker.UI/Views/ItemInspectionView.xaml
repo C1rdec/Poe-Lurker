@@ -54,29 +54,13 @@
                             <GradientStop Offset="1" Color="#0A090D" />
                         </LinearGradientBrush>
                     </Border.Background>
-                    <Grid>
-                        <TextBlock x:Name="ItemName"
-                                   Margin="50,14"
-                                   FontSize="38"
-                                   Style="{StaticResource ItemTitle}"
-                                   TextAlignment="Center"
-                                   TextWrapping="Wrap"
-                                   Typography.Capitals="SmallCaps" />
-                        <Button x:Name="Dismiss"
-                                Width="32"
-                                Height="32"
-                                Margin="0,8,8,0"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Top"
-                                AutomationProperties.Name="Close Affix Lens"
-                                Background="#151521"
-                                BorderBrush="#525A79"
-                                Content="×"
-                                Focusable="False"
-                                FontSize="20"
-                                Padding="0"
-                                ToolTip="Close Affix Lens" />
-                    </Grid>
+                    <TextBlock x:Name="ItemName"
+                               Margin="50,14"
+                               FontSize="38"
+                               Style="{StaticResource ItemTitle}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Typography.Capitals="SmallCaps" />
                 </Border>
                 <Grid x:Name="AffixArea" Grid.Row="1" SizeChanged="AffixAreaSizeChanged">
                     <Viewbox x:Name="AffixScale"
