@@ -7,9 +7,28 @@
              UseLayoutRounding="True"
              FontFamily="pack://application:,,,/Assets/#Fontin">
     <UserControl.Resources>
+        <SolidColorBrush x:Key="CraftedAffixBrush" Color="#BCE4F7" />
+        <LinearGradientBrush x:Key="DesecratedAffixBackground" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="#62465613" />
+            <GradientStop Offset="0.23" Color="#00465613" />
+            <GradientStop Offset="0.77" Color="#00465613" />
+            <GradientStop Offset="1" Color="#62465613" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="DesecratedAffixBorder" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="#A16F7D26" />
+            <GradientStop Offset="0.21" Color="#006F7D26" />
+            <GradientStop Offset="0.79" Color="#006F7D26" />
+            <GradientStop Offset="1" Color="#A16F7D26" />
+        </LinearGradientBrush>
         <Style x:Key="AffixText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#D1C9FF" />
+            <Setter Property="Foreground" Value="#A4A3FF" />
             <Style.Triggers>
+                <DataTrigger Binding="{Binding Origin}" Value="Crafted">
+                    <Setter Property="Foreground" Value="{StaticResource CraftedAffixBrush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Origin}" Value="Fractured">
+                    <Setter Property="Foreground" Value="#B7A46D" />
+                </DataTrigger>
                 <DataTrigger Binding="{Binding IsNew}" Value="True">
                     <Setter Property="Foreground" Value="#9DE6B0" />
                 </DataTrigger>
@@ -117,6 +136,23 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="104" />
                                         </Grid.ColumnDefinitions>
+                                        <Border Grid.ColumnSpan="2"
+                                                Margin="-12,2"
+                                                Background="{StaticResource DesecratedAffixBackground}"
+                                                BorderBrush="{StaticResource DesecratedAffixBorder}"
+                                                BorderThickness="1"
+                                                IsHitTestVisible="False">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Lines[0].Origin}" Value="Desecrated">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                        </Border>
                                         <ItemsControl ItemsSource="{Binding Lines}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>

@@ -27,8 +27,8 @@ public sealed class ItemInspectionAffixesTests
     {
         ItemInspectionAffix[] previous =
         [
-            new("20(18-22)% increased Spell Damage", "Prefix", "T3", ModifierIndex: 1),
-            new("+35 to maximum Mana", ModifierIndex: 1),
+            new("20(18-22)% increased Spell Damage", "Prefix", "T3", ModifierIndex: 1, Origin: "Crafted"),
+            new("+35 to maximum Mana", ModifierIndex: 1, Origin: "Crafted"),
         ];
         ItemInspectionAffix[] current =
         [
@@ -41,6 +41,7 @@ public sealed class ItemInspectionAffixesTests
         var groups = ItemInspectionAffixes.GetGroups(refreshed).ToArray();
         Assert.Equal("T3", groups[0].Tier);
         Assert.Equal(["20% increased Spell Damage", "+35 to maximum Mana"], groups[0].Lines.Select(line => line.Text));
+        Assert.All(groups[0].Lines, line => Assert.Equal("Crafted", line.Origin));
         Assert.Equal(new ItemInspectionAffix("+81 to Accuracy Rating", IsNew: true), Assert.Single(groups[1].Lines));
         Assert.Equal(2, groups.Length);
     }
@@ -124,11 +125,11 @@ public sealed class ItemInspectionAffixesTests
         [
             new("+5 to Level of all Chaos Spell Skills", "Prefix", "T1", ModifierIndex: 1),
             new("+136(129-158) to maximum Mana", Tier: "T6", ModifierIndex: 2),
-            new("69(67-76)% more Spell Damage", Tier: "T3", ModifierIndex: 3),
-            new("Trigger Accelerated Growth when you Drench an enemy — Unscalable Value", "Suffix", "T1", ModifierIndex: 4),
-            new("19(18-22)% increased Mana Regeneration Rate", Tier: "T1", ModifierIndex: 5),
-            new("15% increased Light Radius", ModifierIndex: 5),
-            new("34(25-35)% of Spell Mana Cost Converted to Life Cost", Tier: "T1", ModifierIndex: 6),
+            new("69(67-76)% more Spell Damage", Tier: "T3", ModifierIndex: 3, Origin: "Crafted"),
+            new("Trigger Accelerated Growth when you Drench an enemy — Unscalable Value", "Suffix", "T1", ModifierIndex: 4, Origin: "Fractured"),
+            new("19(18-22)% increased Mana Regeneration Rate", Tier: "T1", ModifierIndex: 5, Origin: "Fractured"),
+            new("15% increased Light Radius", ModifierIndex: 5, Origin: "Fractured"),
+            new("34(25-35)% of Spell Mana Cost Converted to Life Cost", Tier: "T1", ModifierIndex: 6, Origin: "Desecrated"),
         ];
         var clipboardLines = staff.Split('\n').Where(line => detailed || !line.TrimStart().StartsWith('{'));
         string[] parsedModifiers =
@@ -144,5 +145,17 @@ public sealed class ItemInspectionAffixesTests
         var groups = ItemInspectionAffixes.GetGroups(affixes).ToArray();
         Assert.Equal(detailed ? 6 : 7, groups.Length);
         Assert.Equal(detailed ? 2 : 1, groups[4].Lines.Count);
+    }
+
+    [Theory]
+    [InlineData("crafted", "Crafted")]
+    [InlineData("desecrated", "Desecrated")]
+    [InlineData("fractured", "Fractured")]
+    public void UsesModifierMarkersFromBasicCopies(string marker, string origin)
+    {
+        var line = $"+59 to Spirit ({marker})";
+
+        Assert.Equal(new ItemInspectionAffix("+59 to Spirit", Origin: origin),
+            Assert.Single(ItemInspectionAffixes.GetAffixes(line, [line])));
     }
 }

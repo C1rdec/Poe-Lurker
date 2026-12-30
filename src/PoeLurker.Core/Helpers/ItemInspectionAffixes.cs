@@ -4,13 +4,15 @@ using System.Text.RegularExpressions;
 using PoeLurker.Patreon.Extensions;
 using PoeLurker.Patreon.Services;
 
-public sealed record ItemInspectionAffix(string Text, string Kind = "", string Tier = "", bool IsNew = false, int? ModifierIndex = null);
+public sealed record ItemInspectionAffix(
+    string Text, string Kind = "", string Tier = "", bool IsNew = false, int? ModifierIndex = null, string Origin = "");
 
 public sealed record ItemInspectionAffixGroup(IReadOnlyList<ItemInspectionAffix> Lines, string Tier);
 
 public static class ItemInspectionAffixes
 {
-    private static readonly Regex KindPattern = new(@"^\{\s*(?:\w+\s+)*(Prefix|Suffix) Modifier\b(?:\s+""([^""]+)"")?");
+    private static readonly Regex KindPattern = new(@"^\{\s*(?:(?:(?<origin>Crafted|Desecrated|Fractured)|\w+)\s+)*(Prefix|Suffix) Modifier\b(?:\s+""([^""]+)"")?");
+    private static readonly Regex OriginMarkerPattern = new(@" \((crafted|desecrated|fractured)\)$");
     private static readonly Regex TierPattern = new(@"\(Tier:\s*(\d+)\)");
     private static readonly Regex RollPattern = new(@"\d+(?:[.,]\d+)?(?:\([^)]*\))?");
 
@@ -90,6 +92,7 @@ public static class ItemInspectionAffixes
                         Kind = previousAffix.Kind,
                         Tier = previousAffix.Tier,
                         ModifierIndex = previousAffix.ModifierIndex,
+                        Origin = affix.Origin.Length > 0 ? affix.Origin : previousAffix.Origin,
                         IsNew = false,
                     });
             }
@@ -119,15 +122,22 @@ public static class ItemInspectionAffixes
         var affixes = new List<ItemInspectionAffix>();
         foreach (var line in parsedModifierLines.Select(line => line.Trim()).Where(IsExplicit))
         {
-            var text = AffixService.SimplifyText(line);
+            var marker = OriginMarkerPattern.Match(line);
+            var text = AffixService.SimplifyText(marker.Success ? line[..marker.Index] : line);
+            var origin = marker.Groups[1].Value;
+            if (origin.Length > 0)
+            {
+                origin = char.ToUpperInvariant(origin[0]) + origin[1..];
+            }
+
             if (details.TryGetValue(line, out var matches) && matches.TryDequeue(out var match))
             {
                 var kind = displayedKinds.Add(match.Kind) ? match.Kind : string.Empty;
-                affixes.Add(match with { Text = text, Kind = kind });
+                affixes.Add(match with { Text = text, Kind = kind, Origin = match.Origin.Length > 0 ? match.Origin : origin });
             }
             else
             {
-                affixes.Add(new ItemInspectionAffix(text));
+                affixes.Add(new ItemInspectionAffix(text, Origin: origin));
             }
         }
 
@@ -156,6 +166,7 @@ public static class ItemInspectionAffixes
         var modifierIndex = 0;
         var kind = string.Empty;
         var tier = string.Empty;
+        var origin = string.Empty;
         foreach (var rawLine in clipboardText.GetLines())
         {
             var line = rawLine.Trim();
@@ -170,13 +181,14 @@ public static class ItemInspectionAffixes
                 }
 
                 kind = kindMatch.Groups[1].Value;
+                origin = kindMatch.Groups["origin"].Value;
                 tier = tierMatch.Success ? $"T{tierMatch.Groups[1].Value}" : string.Empty;
                 continue;
             }
 
             if (inModifier && IsExplicit(line))
             {
-                yield return new ItemInspectionAffix(line, kind, tier, ModifierIndex: modifierIndex);
+                yield return new ItemInspectionAffix(line, kind, tier, ModifierIndex: modifierIndex, Origin: origin);
                 // A hybrid modifier has one kind and tier shared by all its stat lines.
                 kind = string.Empty;
                 tier = string.Empty;
