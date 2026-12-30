@@ -30,6 +30,7 @@ public sealed class ItemInspectionStreamViewModel : Screen
     {
         if (close)
         {
+            Inspection.DetachSession();
             Inspection.Clear();
         }
 

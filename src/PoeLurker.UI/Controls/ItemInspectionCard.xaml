@@ -2,6 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="clr-namespace:PoeLurker.UI"
+             xmlns:cal="http://www.caliburnproject.org"
              xmlns:models="clr-namespace:PoeLurker.Patreon.Models;assembly=PoeLurker.Patreon"
              UseLayoutRounding="True"
              FontFamily="pack://application:,,,/Assets/#Fontin">
@@ -120,6 +121,52 @@
                                Foreground="#C7BFC0"
                                Text="Provided by Poe Lurker" />
                 </StackPanel>
+                <Grid Grid.Row="2" Margin="0,0,6,5" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                      cal:Action.TargetWithoutContext="{Binding}">
+                    <Button x:Name="ShareButton" Content="Share session" Padding="3,2" FontSize="10"
+                            Visibility="{Binding CanShareSession, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            ToolTip="{Binding SessionFeedback}"
+                            cal:Message.Attach="[Event Click] = [Action ShareSession]" />
+                    <Button x:Name="SessionButton" Width="30" Height="24" Padding="0"
+                            AutomationProperties.Name="{Binding SessionStatus}"
+                            Visibility="{Binding HasSession, Converter={StaticResource BooleanToVisibilityConverter}}"
+                            ToolTip="{Binding SessionStatus}" Click="OpenSessionMenu">
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="…" />
+                                    <Setter Property="Foreground" Value="#F4DD8C" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
+                                            <Setter Property="Text" Value="●" />
+                                            <Setter Property="Foreground" Value="#9DE6B0" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Session expired">
+                                            <Setter Property="Text" Value="×" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Invalid invite">
+                                            <Setter Property="Text" Value="×" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SessionStatus}" Value="Incompatible session">
+                                            <Setter Property="Text" Value="×" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Button.ContextMenu>
+                            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                                         cal:Action.TargetWithoutContext="{Binding}">
+                                <MenuItem Header="Copy join code" cal:Message.Attach="[Event Click] = [Action CopyJoinCode]" />
+                                <MenuItem Header="Copy invite link" cal:Message.Attach="[Event Click] = [Action CopyInvite]" />
+                                <MenuItem Header="Leave session" cal:Message.Attach="[Event Click] = [Action LeaveSession]" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </Grid>
+                <TextBlock Grid.Row="0" Margin="12,3" MaxWidth="310" HorizontalAlignment="Right" VerticalAlignment="Top"
+                           Text="{Binding SessionFeedback}" TextWrapping="Wrap" Foreground="#F4DD8C"
+                           FontSize="12" IsHitTestVisible="False" AutomationProperties.LiveSetting="Polite" />
             </Grid>
         </Border>
     </Border>

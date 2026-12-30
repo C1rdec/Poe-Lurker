@@ -77,6 +77,7 @@ public class AppBootstrapper : BootstrapperBase
         _container.Singleton<KeyboardHelper, KeyboardHelper>();
         _container.Singleton<PoeNinjaService, PoeNinjaService>();
         _container.Singleton<SettingsService, SettingsService>();
+        _container.Singleton<ItemInspectionSession, ItemInspectionSession>();
         _container.Singleton<ItemInspectionWindowService, ItemInspectionWindowService>();
         _container.Singleton<HotkeyService, HotkeyService>();
         _container.Singleton<StashTabService, StashTabService>();
@@ -157,9 +158,15 @@ public class AppBootstrapper : BootstrapperBase
     /// <param name="e">The args.</param>
     protected override async void OnStartup(object sender, System.Windows.StartupEventArgs e)
     {
+        var invite = e.Args.FirstOrDefault(ItemInspectionActivation.IsInvite);
         _instance = new Mutex(false, @"Local\PoeLurker", out var firstInstance);
         if (!firstInstance)
         {
+            if (invite != null)
+            {
+                await ItemInspectionActivation.ForwardAsync(invite);
+            }
+
             _instance.Dispose();
             System.Windows.Application.Current.Shutdown();
             return;
@@ -195,6 +202,17 @@ public class AppBootstrapper : BootstrapperBase
         }
 
         await DisplayRootViewForAsync<ShellViewModel>();
+        var activation = new ItemInspectionActivation(_container.GetInstance<ItemInspectionWindowService>());
+        System.Windows.Application.Current.Exit += (_, _) =>
+        {
+            activation.Dispose();
+            _container.GetInstance<ItemInspectionSession>().Leave();
+        };
+        activation.Start();
+        if (invite != null)
+        {
+            await _container.GetInstance<ItemInspectionWindowService>().JoinAsync(invite);
+        }
 
         if (System.Windows.Application.Current?.MainWindow?.DataContext is ShellViewModel shell)
         {

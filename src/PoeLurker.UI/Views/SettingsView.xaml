@@ -116,6 +116,7 @@
                                           SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
             <TabItem Header="Affix Lens" Tag="{x:Static models:SettingsTab.AffixLens}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="24,10,24,12">
                     <ContentControl Content="Affix Lens" Style="{StaticResource BuildOverlay.PageHeader}" />
                     <Border Margin="0,14,0,0"
@@ -162,6 +163,19 @@
                                     Visibility="{Binding AffixLensStreamerMode, Converter={StaticResource BooleanToVisibilityConverter}}"
                                     Style="{StaticResource BuildOverlay.BevelButton}" />
                         </Grid>
+                    </Border>
+                    <Border Margin="0,10,0,0" Padding="16,8" Style="{StaticResource BuildOverlay.Card}"
+                            Visibility="{Binding AffixLensSessionsConfigured, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <Label Content="Join code or invite link" Target="{Binding ElementName=AffixLensJoinCode}" />
+                            <DockPanel>
+                                <Button x:Name="JoinAffixLensSession" DockPanel.Dock="Right" Margin="8,0,0,0"
+                                        Content="Join session" Style="{StaticResource BuildOverlay.BevelButton}" />
+                                <TextBox x:Name="AffixLensJoinCode" MaxLength="300"
+                                         Text="{Binding AffixLensJoinCode, UpdateSourceTrigger=PropertyChanged}" />
+                            </DockPanel>
+                            <TextBlock Text="{Binding AffixLensJoinFeedback}" TextWrapping="Wrap" />
+                        </StackPanel>
                     </Border>
                     <Border Margin="0,10,0,0"
                             Padding="16,8"
@@ -239,6 +253,7 @@
                         </Grid>
                     </Border>
                 </StackPanel>
+                </ScrollViewer>
             </TabItem>
             <TabItem Header="Audio" Tag="{x:Static models:SettingsTab.Audio}">
                 <Grid Margin="24,10,24,12">

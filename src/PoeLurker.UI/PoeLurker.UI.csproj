@@ -6,6 +6,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <ItemInspectionSessionsUrl Condition="'$(ItemInspectionSessionsUrl)' == ''">https://poe-lurker-sessions.cedric-lampron.workers.dev</ItemInspectionSessionsUrl>
     <StartupObject>PoeLurker.UI.Program</StartupObject>
     <ApplicationIcon>..\..\TrayIcon.ico</ApplicationIcon>
 	<Version>2.3.28</Version>
@@ -102,7 +103,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="PoeLurker.SessionTest" />
     <ProjectReference Include="..\PoeLurker.Core\PoeLurker.Core.csproj" />
+    <AssemblyMetadata Include="ItemInspectionSessionsUrl" Value="$(ItemInspectionSessionsUrl)"
+                      Condition="'$(ItemInspectionSessionsUrl)' != ''" />
   </ItemGroup>
 
   <ItemGroup>

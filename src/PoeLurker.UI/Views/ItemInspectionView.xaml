@@ -13,5 +13,5 @@
         WindowStartupLocation="Manual"
         UseLayoutRounding="True"
         FontFamily="pack://application:,,,/Assets/#Fontin">
-    <controls:ItemInspectionCard DataContext="{Binding Inspection}" />
+    <controls:ItemInspectionCard x:Name="Card" DataContext="{Binding Inspection}" />
 </Window>

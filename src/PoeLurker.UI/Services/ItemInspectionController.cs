@@ -15,6 +15,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
     private readonly SettingsService _settings;
     private readonly IWindowManager _windowManager;
     private readonly ItemInspectionWindowService _desktopWindow;
+    private readonly ItemInspectionSession _session;
     private readonly SemaphoreSlim _windowGate = new(1);
     private MouseLurker _mouse;
     private KeyboardLurker _keyboard;
@@ -23,11 +24,12 @@ internal sealed class ItemInspectionController : IAsyncDisposable
     private ItemInspectionViewModel _overlay;
     private bool _disposed;
 
-    public ItemInspectionController(SettingsService settings, IWindowManager windowManager, ItemInspectionWindowService desktopWindow)
+    public ItemInspectionController(SettingsService settings, IWindowManager windowManager, ItemInspectionWindowService desktopWindow, ItemInspectionSession session)
     {
         _settings = settings;
         _windowManager = windowManager;
         _desktopWindow = desktopWindow;
+        _session = session;
         _settings.AffixLensEnabledChanged += OnSettingsChanged;
         _settings.AffixLensStreamerModeChanged += OnSettingsChanged;
     }
@@ -42,6 +44,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         _keyboard = keyboard;
         _docking = docking;
         _process = process;
+        _mouse.HasSharedInspectionSession = () => _session.InSession;
         _mouse.ItemInspected += OnItemInspected;
         _mouse.MouseLeftButtonUp += OnDismissRequested;
         _keyboard.EscapePressed += OnDismissRequested;
@@ -59,6 +62,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         _settings.AffixLensStreamerModeChanged -= OnSettingsChanged;
         if (_mouse != null)
         {
+            _mouse.HasSharedInspectionSession = null;
             _mouse.ItemInspected -= OnItemInspected;
             _mouse.MouseLeftButtonUp -= OnDismissRequested;
             _keyboard.EscapePressed -= OnDismissRequested;
@@ -79,6 +83,10 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
             await CloseWindowAsync(_overlay);
             _overlay = null;
+            if (System.Windows.Application.Current is { Dispatcher.HasShutdownStarted: false })
+            {
+                await _desktopWindow.ShowSessionFallbackAsync();
+            }
         }
         finally
         {
@@ -99,7 +107,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         {
             await _desktopWindow.ShowAsync();
         }
-        else
+        else if (!_session.InSession)
         {
             await _desktopWindow.CloseAsync();
         }
@@ -114,7 +122,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
         Execute.BeginOnUIThread(() =>
         {
-            if (!_disposed && _docking.IsWindowInForeground)
+            if (!_disposed && _docking.IsWindowInForeground && _overlay?.IsUsingSessionControls != true)
             {
                 _overlay?.Dismiss();
             }
@@ -124,17 +132,19 @@ internal sealed class ItemInspectionController : IAsyncDisposable
     private void OnItemInspected(object sender, (PoeItem Item, string ClipboardText, int X) capture)
         => _ = RunWindowOperationAsync(async () =>
         {
-            if (!_settings.AffixLensEnabled)
+            if (!_settings.AffixLensEnabled && !_session.InSession)
             {
                 return;
             }
 
-            if (IsStreaming)
+            if (IsStreaming || (_session.InSession && !_docking.CanShowOverlay))
             {
+                _overlay?.Dismiss();
                 await _desktopWindow.ShowAsync(_mouse, capture.Item, capture.ClipboardText);
                 return;
             }
 
+            await _desktopWindow.CloseAsync();
             if (_overlay is { } open)
             {
                 open.Inspect(capture.Item, capture.ClipboardText, capture.X);
@@ -143,6 +153,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
             var overlay = new ItemInspectionViewModel(_docking, _process, _settings, _mouse);
             _overlay = overlay;
+            overlay.Inspection.AttachSession(_session);
             overlay.Deactivated += (_, args) =>
             {
                 if (args.WasClosed && _overlay == overlay)
@@ -160,6 +171,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
             catch
             {
                 overlay.Dismiss();
+                overlay.Inspection.DetachSession();
                 _overlay = null;
                 await CloseWindowAsync(overlay);
                 throw;

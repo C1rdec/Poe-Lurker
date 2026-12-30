@@ -969,9 +969,6 @@
                                   Margin="0,0,0,4"
                                   VerticalScrollBarVisibility="Auto"
                                   Visibility="{Binding AdvancedFilterOptionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <ScrollViewer.Resources>
-                            <Style TargetType="ScrollBar" BasedOn="{StaticResource BuildOverlay.PopupScrollBar}" />
-                        </ScrollViewer.Resources>
                         <StackPanel>
                             <Border Style="{StaticResource FilterSectionCard}">
                                 <StackPanel>
@@ -1443,11 +1440,7 @@
                                                       LineNumbersForeground="#808080"
                                                       ShowLineNumbers="True"
                                                       VerticalScrollBarVisibility="Auto"
-                                                      WordWrap="False">
-                                <local:BindableTextEditor.Resources>
-                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource BuildOverlay.PopupScrollBar}" />
-                                </local:BindableTextEditor.Resources>
-                            </local:BindableTextEditor>
+                                                      WordWrap="False" />
                             <Grid>
                                 <StackPanel Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <StackPanel.Style>

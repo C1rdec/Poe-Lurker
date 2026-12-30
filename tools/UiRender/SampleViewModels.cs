@@ -28,6 +28,7 @@ public static class SampleViewModels
                 ItemAlertEnabled = sample != "item-alert-disabled",
                 AffixLensEnabled = sample is "affix-lens-enabled" or "streamer-mode",
                 AffixLensStreamerMode = sample == "streamer-mode",
+                AffixLensSessionsConfigured = sample == "shared-session",
             },
             "BuildView" => new BuildSampleViewModel(sample),
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
@@ -64,6 +65,10 @@ public static class SampleViewModels
     {
         public ItemInspectionSampleViewModel Inspection => this;
         public bool HasItem => sample != "empty";
+        public bool HasSession => sample is "shared-session" or "reconnecting-session";
+        public bool CanShareSession => HasItem && !HasSession;
+        public string SessionStatus => sample == "reconnecting-session" ? "Reconnecting…" : "Session connected";
+        public string SessionFeedback => null;
         public string ItemName { get; set; } = sample switch
         {
             "hybrid" => $"Blood Crown{Environment.NewLine}Feathered Tiara",
@@ -253,6 +258,9 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool AffixLensEnabled { get; set; }
     public bool AffixLensStreamerMode { get; set; }
+    public bool AffixLensSessionsConfigured { get; set; }
+    public string AffixLensJoinCode { get; set; }
+    public string AffixLensJoinFeedback => null;
 
     public void ShowAndResetItemInspector()
     {

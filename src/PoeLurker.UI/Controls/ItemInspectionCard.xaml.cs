@@ -10,6 +10,15 @@ public partial class ItemInspectionCard : UserControl
         InitializeComponent();
     }
 
+    internal bool IsUsingSessionControls => ShareButton.IsMouseOver || SessionButton.IsMouseOver
+        || SessionButton.ContextMenu.IsOpen;
+
+    private void OpenSessionMenu(object sender, RoutedEventArgs e)
+    {
+        SessionButton.ContextMenu.PlacementTarget = SessionButton;
+        SessionButton.ContextMenu.IsOpen = true;
+    }
+
     protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
     {
         base.OnRenderSizeChanged(sizeInfo);

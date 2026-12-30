@@ -95,6 +95,10 @@ public class MouseLurker : IDisposable
     /// </summary>
     public int Y => _y;
 
+    public Func<bool> HasSharedInspectionSession { private get; set; }
+
+    private bool CanInspectItems => _settingsService.AffixLensEnabled || HasSharedInspectionSession?.Invoke() == true;
+
     #endregion
 
     #region Methods
@@ -160,7 +164,7 @@ public class MouseLurker : IDisposable
     {
         MouseLeftButtonUp?.Invoke(this, e);
 
-        var inspectionSelection = _settingsService.AffixLensEnabled ? InspectionItemSelected : null;
+        var inspectionSelection = CanInspectItems ? InspectionItemSelected : null;
         if (e.Control || !e.Shift || (inspectionSelection == null &&
             !_settingsService.MapEnabled && !_settingsService.SearchEnabled && !_settingsService.ItemAlertEnabled))
         {
@@ -175,13 +179,13 @@ public class MouseLurker : IDisposable
 
         if (inspectionSelection != null)
         {
-            if (!_settingsService.AffixLensEnabled)
+            if (!CanInspectItems)
             {
                 return;
             }
 
             var selection = await ClipboardHelper.GetItemWithClipboardText(_processId);
-            if (_disposed || !_settingsService.AffixLensEnabled || selection.Item == null)
+            if (_disposed || !CanInspectItems || selection.Item == null)
             {
                 return;
             }
@@ -214,20 +218,20 @@ public class MouseLurker : IDisposable
     /// <param name="e">The <see cref="MouseMessageEventArgs"/> instance containing the event data.</param>
     private async void MouseHook_RightButtonUp(object sender, MouseMessageEventArgs e)
     {
-        if (!e.Alt || !_settingsService.AffixLensEnabled)
+        if (!e.Alt || !CanInspectItems)
         {
             return;
         }
 
         // Give the game time to process the click before sending its copy shortcut.
         await Task.Delay(100);
-        if (_disposed || !_settingsService.AffixLensEnabled)
+        if (_disposed || !CanInspectItems)
         {
             return;
         }
 
         var (item, clipboardText) = await ClipboardHelper.GetItemWithClipboardText(_processId);
-        if (!_disposed && _settingsService.AffixLensEnabled && item != null && item.Rarity != Rarity.Unknown)
+        if (!_disposed && CanInspectItems && item != null && item.Rarity != Rarity.Unknown)
         {
             ItemInspected?.Invoke(this, (item, clipboardText, e.X));
         }

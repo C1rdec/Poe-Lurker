@@ -19,6 +19,8 @@ public sealed class ItemInspectionViewModel(
 
     public ItemInspectionContent Inspection { get; } = new();
 
+    internal bool IsUsingSessionControls => View is PoeLurker.UI.Views.ItemInspectionView window && window.IsUsingSessionControls;
+
     public void Inspect(PoeItem item, string clipboardText, int clickX)
     {
         Inspection.Inspect(mouseLurker, item, clipboardText, HideView);
@@ -42,6 +44,7 @@ public sealed class ItemInspectionViewModel(
         if (close)
         {
             Inspection.StopObserving();
+            Inspection.DetachSession();
         }
 
         return base.OnDeactivateAsync(close, cancellationToken);
@@ -55,7 +58,7 @@ public sealed class ItemInspectionViewModel(
         }
     }
 
-    private bool CanShowOverlay => SettingsService.AffixLensEnabled && !SettingsService.AffixLensStreamerMode
+    private bool CanShowOverlay => (SettingsService.AffixLensEnabled || Inspection.HasSession) && !SettingsService.AffixLensStreamerMode
         && DockingHelper.CanShowOverlay;
 
     protected override void OnViewLoaded(object view)

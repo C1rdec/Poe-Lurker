@@ -13,13 +13,38 @@ public sealed class ItemInspectionWindowService
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private readonly SettingsService _settings;
     private readonly IWindowManager _windowManager;
+    private readonly ItemInspectionSession _session;
     private readonly SemaphoreSlim _windowGate = new(1);
     private ItemInspectionStreamViewModel _stream;
 
-    public ItemInspectionWindowService(SettingsService settings, IWindowManager windowManager)
+    public ItemInspectionWindowService(SettingsService settings, IWindowManager windowManager, ItemInspectionSession session)
     {
         _settings = settings;
         _windowManager = windowManager;
+        _session = session;
+    }
+
+    internal string JoinFeedback => _session.Feedback;
+    internal bool SessionsConfigured => _session.Configured;
+
+    internal async Task JoinAsync(string code)
+    {
+        if (_session.Join(code))
+        {
+            await ShowSessionFallbackAsync();
+            if (_stream?.GetView() is Window window)
+            {
+                window.Activate();
+            }
+        }
+    }
+
+    internal async Task ShowSessionFallbackAsync()
+    {
+        if (_session.InSession)
+        {
+            await ShowAsync();
+        }
     }
 
     internal async Task ShowAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null, bool resetPosition = false)
@@ -29,13 +54,9 @@ public sealed class ItemInspectionWindowService
         {
             var open = _stream;
             var stream = open ?? new ItemInspectionStreamViewModel(_settings, resetPosition);
-            if (item != null)
-            {
-                stream.Inspection.Inspect(mouse, item, clipboardText);
-            }
-
             if (open == null)
             {
+                stream.Inspection.AttachSession(_session);
                 _stream = stream;
                 stream.Deactivated += (_, args) =>
                 {
@@ -47,16 +68,28 @@ public sealed class ItemInspectionWindowService
 
                     return Task.CompletedTask;
                 };
+            }
 
-                try
+            try
+            {
+                if (item != null)
+                {
+                    stream.Inspection.Inspect(mouse, item, clipboardText);
+                }
+
+                if (open == null)
                 {
                     await _windowManager.ShowWindowAsync(stream, settings: new Dictionary<string, object> { [nameof(Window.Owner)] = null });
                 }
-                catch
+            }
+            catch
+            {
+                if (open == null)
                 {
                     await CloseCoreAsync();
-                    throw;
                 }
+
+                throw;
             }
 
             if (resetPosition && stream.GetView() is ItemInspectionStreamView view)
@@ -106,6 +139,7 @@ public sealed class ItemInspectionWindowService
         var stream = _stream;
         _stream = null;
         stream?.Inspection.StopObserving();
+        stream?.Inspection.DetachSession();
         if (stream is { IsActive: true })
         {
             await stream.TryCloseAsync();

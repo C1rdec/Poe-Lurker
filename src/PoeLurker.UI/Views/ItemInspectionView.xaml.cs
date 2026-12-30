@@ -11,6 +11,8 @@ public partial class ItemInspectionView : Window
         InitializeComponent();
     }
 
+    internal bool IsUsingSessionControls => Card.IsUsingSessionControls;
+
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);

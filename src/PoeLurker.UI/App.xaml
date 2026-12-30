@@ -55,6 +55,7 @@
                         <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Dark.Crimson.xaml" />
                     </ResourceDictionary.MergedDictionaries>
                 </ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/PoeLurker;component/Styles/ScrollBar.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <Style BasedOn="{StaticResource PackIconStyle}" TargetType="{x:Type local:IconPack}" />
             <Style x:Key="LabelHeaderStyle"

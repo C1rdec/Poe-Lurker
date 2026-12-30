@@ -3,16 +3,18 @@
                     xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
                     xmlns:icons="clr-namespace:PoeLurker.UI">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Palette.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <!--  Palette  -->
     <SolidColorBrush x:Key="BuildOverlay.Brushes.Text" Color="#E8DCC4" />
-    <SolidColorBrush x:Key="BuildOverlay.Brushes.Gold" Color="#D9B77A" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.Bronze" Color="#A8763E" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.Muted" Color="#857A6A" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.CardBorder" Color="#3B3127" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.CardBorderDisabled" Color="#2A2A2A" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.ControlBorder" Color="#6B5234" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.ControlBorderHover" Color="#B08548" />
-    <SolidColorBrush x:Key="BuildOverlay.Brushes.Inset" Color="#121211" />
     <SolidColorBrush x:Key="BuildOverlay.Brushes.Popup" Color="#1A1918" />
 
     <Style x:Key="OverlayToolTip" TargetType="ToolTip">
@@ -64,10 +66,6 @@
         <GradientStop Offset="0" Color="#00A8763E" />
         <GradientStop Offset="0.5" Color="#A8763E" />
         <GradientStop Offset="1" Color="#00A8763E" />
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="BuildOverlay.Brushes.Fill" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#B9844A" />
-        <GradientStop Offset="1" Color="#7E5428" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="BuildOverlay.Brushes.Knob" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#F4E2BE" />
@@ -374,75 +372,6 @@
         <Setter Property="Padding" Value="10,6" />
     </Style>
 
-    <Style x:Key="BuildOverlay.PopupScrollBar" TargetType="ScrollBar">
-        <Setter Property="Width" Value="8" />
-        <Setter Property="MinWidth" Value="0" />
-        <Setter Property="MinHeight" Value="0" />
-        <Setter Property="Focusable" Value="False" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ScrollBar">
-                    <ControlTemplate.Resources>
-                        <Style TargetType="RepeatButton">
-                            <Setter Property="Focusable" Value="False" />
-                            <Setter Property="Template">
-                                <Setter.Value>
-                                    <ControlTemplate TargetType="RepeatButton">
-                                        <Border Background="Transparent" />
-                                    </ControlTemplate>
-                                </Setter.Value>
-                            </Setter>
-                        </Style>
-                    </ControlTemplate.Resources>
-                    <Border x:Name="TrackBorder" Margin="1,0,0,0" Background="{StaticResource BuildOverlay.Brushes.Inset}" CornerRadius="3">
-                        <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton x:Name="DecreaseButton" Command="ScrollBar.PageUpCommand" />
-                            </Track.DecreaseRepeatButton>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton x:Name="IncreaseButton" Command="ScrollBar.PageDownCommand" />
-                            </Track.IncreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb>
-                                    <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
-                                            <Border x:Name="ThumbBorder"
-                                                    Margin="1"
-                                                    Background="{StaticResource BuildOverlay.Brushes.Fill}"
-                                                    CornerRadius="3" />
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                                </Trigger>
-                                                <Trigger Property="IsDragging" Value="True">
-                                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Thumb.Template>
-                                </Thumb>
-                            </Track.Thumb>
-                        </Track>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="Orientation" Value="Horizontal">
-                            <Setter TargetName="TrackBorder" Property="Margin" Value="0,1,0,0" />
-                            <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False" />
-                            <Setter TargetName="DecreaseButton" Property="Command" Value="ScrollBar.PageLeftCommand" />
-                            <Setter TargetName="IncreaseButton" Property="Command" Value="ScrollBar.PageRightCommand" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-        <Style.Triggers>
-            <Trigger Property="Orientation" Value="Horizontal">
-                <Setter Property="Width" Value="Auto" />
-                <Setter Property="Height" Value="8" />
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
     <Style x:Key="BuildOverlay.PopupScrollViewer" TargetType="ScrollViewer">
         <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
@@ -462,7 +391,6 @@
                                    Grid.Column="1"
                                    Maximum="{TemplateBinding ScrollableHeight}"
                                    Orientation="Vertical"
-                                   Style="{StaticResource BuildOverlay.PopupScrollBar}"
                                    Value="{Binding VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                                    ViewportSize="{TemplateBinding ViewportHeight}"
                                    Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
