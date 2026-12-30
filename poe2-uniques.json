@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-30T14:25:09.949313+00:00",
+  "updatedAtUtc": "2026-12-30T15:24:28.488083+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -62331,11 +62331,11 @@
           "flavourText": "Rivers of power coursed through their veins.\r\nNow, that power is yours, for good or ill.",
           "levelRequired": 55,
           "category": "Belt",
-          "primaryValue": 560.2,
-          "listingCount": 3630,
+          "primaryValue": 600.0,
+          "listingCount": 3810,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 36.63,
+            "totalChange": 46.34,
             "data": [
               0,
               7.32,
@@ -62343,7 +62343,7 @@
               13.41,
               31.71,
               36.63,
-              null
+              46.34
             ]
           },
           "implicitModifiers": [
@@ -62519,11 +62519,11 @@
           "flavourText": "\"Ghorr knows only hunger, only ravenous feasting.\r\nIt will consume all that lives, and more!\"\r\n- Rantings of a Templar prisoner, page fourteen",
           "levelRequired": 60,
           "category": "Belt",
-          "primaryValue": 179.0,
-          "listingCount": 20,
+          "primaryValue": 177.8,
+          "listingCount": 15,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -47.35,
+            "totalChange": -47.71,
             "data": [
               0,
               -36.94,
@@ -62531,7 +62531,7 @@
               -33.21,
               -46.94,
               -47.35,
-              null
+              -47.71
             ]
           },
           "implicitModifiers": [
@@ -62597,11 +62597,11 @@
           "flavourText": "Power is a matter of perspective.",
           "levelRequired": 0,
           "category": "Ring",
-          "primaryValue": 56.02,
-          "listingCount": 205,
+          "primaryValue": 67.34,
+          "listingCount": 409,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -6.63,
+            "totalChange": 12.24,
             "data": [
               0,
               -16.67,
@@ -62609,7 +62609,7 @@
               -18.33,
               -10.44,
               -6.63,
-              null
+              12.24
             ]
           },
           "explicitModifiers": [
@@ -62632,11 +62632,11 @@
           "flavourText": "The Vaal protected those who integrated into their \r\nculture. Many neighbours became one. Sekhema Safrin \r\nvowed the Maraketh identity would remain resolute.",
           "levelRequired": 40,
           "category": "Ring",
-          "primaryValue": 20.9,
-          "listingCount": 50,
+          "primaryValue": 20.0,
+          "listingCount": 67,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 318,
+            "totalChange": 300,
             "data": [
               0,
               32,
@@ -62644,7 +62644,7 @@
               0,
               200,
               318,
-              null
+              300
             ]
           },
           "explicitModifiers": [
@@ -62694,11 +62694,11 @@
           "flavourText": "\"All Beidat desires is a foothold, a grip on your flesh,\r\non the world... he will offer you anything to get it...\"\r\n- Rantings of a Templar prisoner, page thirty",
           "levelRequired": 60,
           "category": "Ring",
-          "primaryValue": 7.0,
-          "listingCount": 75,
+          "primaryValue": 9.0,
+          "listingCount": 47,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 40,
+            "totalChange": 80,
             "data": [
               0,
               20,
@@ -62706,7 +62706,7 @@
               60,
               60,
               40,
-              null
+              80
             ]
           },
           "implicitModifiers": [
@@ -62765,11 +62765,11 @@
           "flavourText": "\"Moon after moon did Berek make fools\r\nOf the great and Untamed Three\r\nUntil malice for a Brother\r\nSlew the hatred of the Other\r\nAnd Berek did hunt\r\nAlone and free.\"\r\n- Berek and the Untamed",
           "levelRequired": 42,
           "category": "Ring",
-          "primaryValue": 3.0,
-          "listingCount": 1846,
+          "primaryValue": 2.62,
+          "listingCount": 2059,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 50.08,
+            "totalChange": 31.09,
             "data": [
               0,
               48.09,
@@ -62777,7 +62777,7 @@
               79.82,
               59.01,
               50.08,
-              null
+              31.09
             ]
           },
           "implicitModifiers": [
@@ -62822,6 +62822,63 @@
           ]
         },
         {
+          "id": 349,
+          "itemId": "Astramentis Stellar Amulet",
+          "detailsId": "astramentis-stellar-amulet",
+          "name": "Astramentis",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0FzdHJhbWVudGlzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/541d1c98f9/Astramentis.png",
+          "flavourText": "Mindless rage will shake the world,\r\nCunning lies will bend it.\r\nReckless haste will break the world,\r\nAnd into darkness send it.",
+          "levelRequired": 24,
+          "category": "Amulet",
+          "primaryValue": 1.2,
+          "listingCount": 4382,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -7.72,
+            "data": [
+              0,
+              21.99,
+              -19.39,
+              -23.09,
+              -3.23,
+              -9.2,
+              -7.72
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(5-7) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(50-97) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            },
+            {
+              "text": "-4 [Physical] Damage taken from [Attack] Hits",
+              "optional": false,
+              "statIds": [
+                "physical_attack_damage_taken_+"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 549,
           "itemId": "Eshtera's Path Ring",
           "detailsId": "eshteras-path-ring",
@@ -62831,11 +62888,11 @@
           "flavourText": "During the Winter of the World, her akhara began\r\nshepherding jingakh across the harsh Vastiri. Sekhema\r\nEshtera planted the seeds of Maraketh diplomacy.",
           "levelRequired": 40,
           "category": "Ring",
-          "primaryValue": 1.63,
-          "listingCount": 228,
+          "primaryValue": 1.0,
+          "listingCount": 255,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -67.33,
+            "totalChange": -80,
             "data": [
               0,
               0,
@@ -62843,7 +62900,7 @@
               -40,
               -60,
               -67.33,
-              null
+              -80
             ]
           },
           "explicitModifiers": [
@@ -62884,58 +62941,114 @@
           ]
         },
         {
-          "id": 349,
-          "itemId": "Astramentis Stellar Amulet",
-          "detailsId": "astramentis-stellar-amulet",
-          "name": "Astramentis",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0FzdHJhbWVudGlzIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/541d1c98f9/Astramentis.png",
-          "flavourText": "Mindless rage will shake the world,\r\nCunning lies will bend it.\r\nReckless haste will break the world,\r\nAnd into darkness send it.",
-          "levelRequired": 24,
-          "category": "Amulet",
-          "primaryValue": 1.18,
-          "listingCount": 3868,
+          "id": 721,
+          "itemId": "Waistgate Runemastered Heavy Belt",
+          "detailsId": "waistgate-runemastered-heavy-belt",
+          "name": "Waistgate",
+          "baseType": "Runemastered Heavy Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9XYWlzdGdhdGUiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/02bb2a2fb4/Waistgate.png",
+          "flavourText": "Clever artifice is not always complex.",
+          "levelRequired": 50,
+          "category": "Belt",
+          "primaryValue": 1.0,
+          "listingCount": 98,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -9.2,
+            "totalChange": 65.74,
             "data": [
               0,
-              21.99,
-              -19.39,
-              -23.09,
-              -3.23,
-              -9.2,
-              null
+              -24.8,
+              -27.25,
+              -21.19,
+              -16.34,
+              15.33,
+              65.74
             ]
           },
           "implicitModifiers": [
             {
-              "text": "+(5-7) to all [Attributes|Attributes]",
+              "text": "Has (1-2) [Charm] Slots",
               "optional": false,
               "statIds": [
-                "additional_all_attributes"
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [StunThreshold|Stun Threshold]",
+              "optional": false,
+              "statIds": [
+                "stun_threshold_+%"
+              ]
+            },
+            {
+              "text": "[Ward|Runic Ward] recovery can [Overflow] maximum [Ward|Runic Ward]",
+              "optional": true,
+              "statIds": [
+                "ward_can_overcap"
+              ]
+            },
+            {
+              "text": "(20-40)% increased [Ward|Runic Ward] Regeneration Rate",
+              "optional": true,
+              "statIds": [
+                "ward_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "(15-25)% Life Recovery from [Flask|Flasks] also applies to [Ward|Runic Ward]",
+              "optional": true,
+              "statIds": [
+                "life_recovery_from_flasks_also_recovers_ward_%"
+              ]
+            },
+            {
+              "text": "[Flask|Flasks] gain (0.63-1) charges per Second",
+              "optional": true,
+              "statIds": [
+                "generate_x_charges_for_any_flask_per_minute"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "+(50-97) to all [Attributes|Attributes]",
+              "text": "+(50-80) to maximum Life",
               "optional": false,
               "statIds": [
-                "additional_all_attributes"
+                "base_maximum_life"
               ]
             },
             {
-              "text": "-4 [Physical] Damage taken from [Attack] Hits",
+              "text": "+(50-80) to maximum Mana",
               "optional": false,
               "statIds": [
-                "physical_attack_damage_taken_+"
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask] Life Recovery rate",
+              "optional": false,
+              "statIds": [
+                "flask_life_recovery_rate_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask] Mana Recovery rate",
+              "optional": false,
+              "statIds": [
+                "flask_mana_recovery_rate_+%"
+              ]
+            },
+            {
+              "text": "Life and Mana [Flask|Flasks] can be equipped in either slot",
+              "optional": false,
+              "statIds": [
+                "life_and_mana_flasks_can_be_equipped_in_either_slot"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 24",
+              "text": "Level: 50",
               "optional": false
             }
           ]
@@ -62950,11 +63063,11 @@
           "flavourText": "The relative peace under the fledgling Empire saw\r\nthe first Sekhema to choose, in her resplendent age and\r\nwisdom, to step down. The role of Zaitema was born.",
           "levelRequired": 40,
           "category": "Ring",
-          "primaryValue": 1.0,
-          "listingCount": 180,
+          "primaryValue": 0.7491,
+          "listingCount": 202,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -50,
+            "totalChange": -62.54,
             "data": [
               0,
               0,
@@ -62962,7 +63075,7 @@
               -50.4,
               -50,
               -50,
-              null
+              -62.54
             ]
           },
           "explicitModifiers": [
@@ -63067,114 +63180,138 @@
           ]
         },
         {
-          "id": 721,
-          "itemId": "Waistgate Runemastered Heavy Belt",
-          "detailsId": "waistgate-runemastered-heavy-belt",
-          "name": "Waistgate",
-          "baseType": "Runemastered Heavy Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9XYWlzdGdhdGUiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/02bb2a2fb4/Waistgate.png",
-          "flavourText": "Clever artifice is not always complex.",
-          "levelRequired": 50,
-          "category": "Belt",
-          "primaryValue": 0.6958,
-          "listingCount": 83,
+          "id": 523,
+          "itemId": "Berek's Grip Two-Stone Ring",
+          "detailsId": "bereks-grip-two-stone-ring",
+          "name": "Berek's Grip",
+          "baseType": "Two-Stone Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CZXJla3NHcmlwIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/696e998ff9/BereksGrip.png",
+          "flavourText": "\"Berek hid from Storm's lightning wrath\r\nIn the embrace of oblivious Frost\r\nRepelled by ice, blinded by blizzards\r\nStorm raged in vain\r\nWhile Berek slept.\"\r\n- Berek and the Untamed",
+          "levelRequired": 42,
+          "category": "Ring",
+          "primaryValue": 0.3746,
+          "listingCount": 4752,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 15.33,
+            "totalChange": 27.7,
             "data": [
               0,
-              -24.8,
-              -27.25,
-              -21.19,
-              -16.34,
-              15.33,
-              null
+              -15.62,
+              -3.89,
+              -4.63,
+              3.27,
+              0.53,
+              27.7
             ]
           },
           "implicitModifiers": [
             {
-              "text": "Has (1-2) [Charm] Slots",
+              "text": "+(12-16)% to Cold and Lightning Resistances",
               "optional": false,
               "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [StunThreshold|Stun Threshold]",
-              "optional": false,
-              "statIds": [
-                "stun_threshold_+%"
-              ]
-            },
-            {
-              "text": "[Ward|Runic Ward] recovery can [Overflow] maximum [Ward|Runic Ward]",
-              "optional": true,
-              "statIds": [
-                "ward_can_overcap"
-              ]
-            },
-            {
-              "text": "(20-40)% increased [Ward|Runic Ward] Regeneration Rate",
-              "optional": true,
-              "statIds": [
-                "ward_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "(15-25)% Life Recovery from [Flask|Flasks] also applies to [Ward|Runic Ward]",
-              "optional": true,
-              "statIds": [
-                "life_recovery_from_flasks_also_recovers_ward_%"
-              ]
-            },
-            {
-              "text": "[Flask|Flasks] gain (0.63-1) charges per Second",
-              "optional": true,
-              "statIds": [
-                "generate_x_charges_for_any_flask_per_minute"
+                "cold_and_lightning_damage_resistance_%"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "+(50-80) to maximum Life",
+              "text": "+(10-20) to [Dexterity|Dexterity] and [Intelligence|Intelligence]",
               "optional": false,
               "statIds": [
-                "base_maximum_life"
+                "additional_dexterity_and_intelligence"
               ]
             },
             {
-              "text": "+(50-80) to maximum Mana",
+              "text": "+(10-20)% to Cold and Lightning Resistances",
               "optional": false,
               "statIds": [
-                "base_maximum_mana"
+                "cold_and_lightning_damage_resistance_%"
               ]
             },
             {
-              "text": "(20-30)% increased [Flask] Life Recovery rate",
+              "text": "[Hit|Hits] against you have (35-50)% reduced [Critical|Critical Hit Chance] while you are [Chill|Chilled]",
               "optional": false,
               "statIds": [
-                "flask_life_recovery_rate_+%"
+                "enemy_hit_critical_strike_chance_+%_against_self_while_chilled"
               ]
             },
             {
-              "text": "(20-30)% increased [Flask] Mana Recovery rate",
+              "text": "[Wind|Wind Skills] which can be boosted by [ElementalGround|Elemental Ground Surfaces] count\nas being boosted by [ShockedGround|Shocked Ground]",
               "optional": false,
               "statIds": [
-                "flask_mana_recovery_rate_+%"
-              ]
-            },
-            {
-              "text": "Life and Mana [Flask|Flasks] can be equipped in either slot",
-              "optional": false,
-              "statIds": [
-                "life_and_mana_flasks_can_be_equipped_in_either_slot"
+                "wind_skills_count_as_empowered_by_chilled_ground",
+                "wind_skills_count_as_empowered_by_ignited_ground",
+                "wind_skills_count_as_empowered_by_shocked_ground"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 50",
+              "text": "Level: 42",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 344,
+          "itemId": "Dream Fragments Sapphire Ring",
+          "detailsId": "dream-fragments-sapphire-ring",
+          "name": "Dream Fragments",
+          "baseType": "Sapphire Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9EcmVhbUZyYWdtZW50cyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9cec05becb/DreamFragments.png",
+          "flavourText": "Doryani stumbled into a realm of madness\r\nAnd awoke its Master.",
+          "levelRequired": 12,
+          "category": "Ring",
+          "primaryValue": 0.2996,
+          "listingCount": 2437,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 138.4,
+            "data": [
+              0,
+              96.9,
+              217.2,
+              58.95,
+              141.0,
+              117.9,
+              138.4
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(10-15)% increased maximum Mana",
+              "optional": false,
+              "statIds": [
+                "maximum_mana_+%"
+              ]
+            },
+            {
+              "text": "(30-50)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "You cannot be [Chill|Chilled] or [Frozen]",
+              "optional": false,
+              "statIds": [
+                "base_cannot_be_chilled_or_frozen"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 12",
               "optional": false
             }
           ]
@@ -63246,228 +63383,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 56",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 523,
-          "itemId": "Berek's Grip Two-Stone Ring",
-          "detailsId": "bereks-grip-two-stone-ring",
-          "name": "Berek's Grip",
-          "baseType": "Two-Stone Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CZXJla3NHcmlwIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/696e998ff9/BereksGrip.png",
-          "flavourText": "\"Berek hid from Storm's lightning wrath\r\nIn the embrace of oblivious Frost\r\nRepelled by ice, blinded by blizzards\r\nStorm raged in vain\r\nWhile Berek slept.\"\r\n- Berek and the Untamed",
-          "levelRequired": 42,
-          "category": "Ring",
-          "primaryValue": 0.2948,
-          "listingCount": 4507,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 0.53,
-            "data": [
-              0,
-              -15.62,
-              -3.89,
-              -4.63,
-              3.27,
-              0.53,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(12-16)% to Cold and Lightning Resistances",
-              "optional": false,
-              "statIds": [
-                "cold_and_lightning_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(10-20) to [Dexterity|Dexterity] and [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity_and_intelligence"
-              ]
-            },
-            {
-              "text": "+(10-20)% to Cold and Lightning Resistances",
-              "optional": false,
-              "statIds": [
-                "cold_and_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "[Hit|Hits] against you have (35-50)% reduced [Critical|Critical Hit Chance] while you are [Chill|Chilled]",
-              "optional": false,
-              "statIds": [
-                "enemy_hit_critical_strike_chance_+%_against_self_while_chilled"
-              ]
-            },
-            {
-              "text": "[Wind|Wind Skills] which can be boosted by [ElementalGround|Elemental Ground Surfaces] count\nas being boosted by [ShockedGround|Shocked Ground]",
-              "optional": false,
-              "statIds": [
-                "wind_skills_count_as_empowered_by_chilled_ground",
-                "wind_skills_count_as_empowered_by_ignited_ground",
-                "wind_skills_count_as_empowered_by_shocked_ground"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 42",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 344,
-          "itemId": "Dream Fragments Sapphire Ring",
-          "detailsId": "dream-fragments-sapphire-ring",
-          "name": "Dream Fragments",
-          "baseType": "Sapphire Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9EcmVhbUZyYWdtZW50cyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/9cec05becb/DreamFragments.png",
-          "flavourText": "Doryani stumbled into a realm of madness\r\nAnd awoke its Master.",
-          "levelRequired": 12,
-          "category": "Ring",
-          "primaryValue": 0.2739,
-          "listingCount": 2133,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 117.9,
-            "data": [
-              0,
-              96.9,
-              217.2,
-              58.95,
-              141.0,
-              117.9,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(10-15)% increased maximum Mana",
-              "optional": false,
-              "statIds": [
-                "maximum_mana_+%"
-              ]
-            },
-            {
-              "text": "(30-50)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "You cannot be [Chill|Chilled] or [Frozen]",
-              "optional": false,
-              "statIds": [
-                "base_cannot_be_chilled_or_frozen"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 12",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 847,
-          "itemId": "Hinekora's Will Stellar Amulet",
-          "detailsId": "hinekoras-will-stellar-amulet",
-          "name": "Hinekora's Will",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0hpbmVrb3Jhc0ZhcnNpZ2h0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a6cb501f7/HinekorasFarsight.png",
-          "flavourText": "Unravel the past, weave the future.",
-          "levelRequired": 44,
-          "category": "Amulet",
-          "primaryValue": 0.2359,
-          "listingCount": 477,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 40.74,
-            "data": [
-              0,
-              -26.16,
-              -3.89,
-              -4.63,
-              -17.55,
-              40.74,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(5-7) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+1 to Level of all [Spell|Spell] Skills",
-              "optional": false,
-              "statIds": [
-                "spell_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "(20-30)% of Damage taken [Recoup|Recouped] as Life",
-              "optional": false,
-              "statIds": [
-                "damage_taken_goes_to_life_over_4_seconds_%"
-              ]
-            },
-            {
-              "text": "(20-30)% of Damage taken [Recoup|Recouped] as Mana",
-              "optional": false,
-              "statIds": [
-                "damage_taken_goes_to_mana_%"
-              ]
-            },
-            {
-              "text": "Skills have 33% chance to not expend their Cooldowns when used",
-              "optional": false,
-              "statIds": [
-                "base_chance_to_avoid_cooldown_%"
-              ]
-            },
-            {
-              "text": "33% chance for [Recoup|Recouped] Life or Mana to have 1000% increased [Recoup] Speed",
-              "optional": false,
-              "statIds": [
-                "chance_%_for_life_mana_recoup_speed_+%_from_stat",
-                "life_mana_recoup_speed_+%_from_chance"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 44",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (14-18) Future-Past",
               "optional": false
             }
           ]
@@ -63631,11 +63546,11 @@
           "flavourText": "Tale-women in training drink of a painful desert fruit.\r\nFire, they learn, springs from agony.",
           "levelRequired": 52,
           "category": "Amulet",
-          "primaryValue": 0.1769,
-          "listingCount": 5279,
+          "primaryValue": 0.1718,
+          "listingCount": 5794,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 5.55,
+            "totalChange": 2.48,
             "data": [
               0,
               -3.03,
@@ -63643,7 +63558,7 @@
               19.21,
               -12.66,
               5.55,
-              null
+              2.48
             ]
           },
           "implicitModifiers": [
@@ -63693,6 +63608,111 @@
           ]
         },
         {
+          "id": 359,
+          "itemId": "Byrnabas Wide Belt",
+          "detailsId": "byrnabas-wide-belt",
+          "name": "Byrnabas",
+          "baseType": "Wide Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CeXJuYWJhcyIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4ee3256e9/Byrnabas.png",
+          "flavourText": "The Brinerot sail without fear of storms.",
+          "levelRequired": 14,
+          "category": "Belt",
+          "primaryValue": 0.1498,
+          "listingCount": 8992,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 257.6,
+            "data": [
+              0,
+              96.9,
+              92.22,
+              182.8,
+              141.0,
+              181.5,
+              257.6
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask|Flask] Charges gained",
+              "optional": false,
+              "statIds": [
+                "flask_charges_gained_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(40-60) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "+(30-39)% to [Resistances|Cold Resistance]",
+              "optional": true,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(30-40)% to [Resistances|Lightning Resistance]",
+              "optional": true,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(7-12) Life Regeneration per second",
+              "optional": false,
+              "statIds": [
+                "base_life_regeneration_rate_per_minute"
+              ]
+            },
+            {
+              "text": "Cannot be [Shock|Shocked]",
+              "optional": true,
+              "statIds": [
+                "base_cannot_be_shocked"
+              ]
+            },
+            {
+              "text": "Cannot be Chilled",
+              "optional": true,
+              "statIds": [
+                "base_cannot_be_chilled"
+              ]
+            },
+            {
+              "text": "[Storm] Skills have +1 to [Limit]",
+              "optional": false,
+              "statIds": [
+                "storm_skill_limit_+"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 14",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (5-18) Storm Caster",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 698,
           "itemId": "Eventide Petals Runemastered Veridical Chain",
           "detailsId": "eventide-petals-runemastered-veridical-chain",
@@ -63702,11 +63722,11 @@
           "flavourText": "Dannig sculpted the Verisium to evoke the\r\nnight-blooming lotus of Middengard's stygian peaks,\r\nwhich grow only where ash meets the snow and stars.",
           "levelRequired": 58,
           "category": "Amulet",
-          "primaryValue": 0.171,
-          "listingCount": 977,
+          "primaryValue": 0.1498,
+          "listingCount": 1078,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -18.37,
+            "totalChange": -28.49,
             "data": [
               0,
               -23.21,
@@ -63714,7 +63734,7 @@
               -4.63,
               -6.03,
               -18.37,
-              null
+              -28.49
             ]
           },
           "implicitModifiers": [
@@ -64039,106 +64059,86 @@
           ]
         },
         {
-          "id": 359,
-          "itemId": "Byrnabas Wide Belt",
-          "detailsId": "byrnabas-wide-belt",
-          "name": "Byrnabas",
-          "baseType": "Wide Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CeXJuYWJhcyIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4ee3256e9/Byrnabas.png",
-          "flavourText": "The Brinerot sail without fear of storms.",
-          "levelRequired": 14,
-          "category": "Belt",
-          "primaryValue": 0.1179,
-          "listingCount": 8333,
+          "id": 847,
+          "itemId": "Hinekora's Will Stellar Amulet",
+          "detailsId": "hinekoras-will-stellar-amulet",
+          "name": "Hinekora's Will",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0hpbmVrb3Jhc0ZhcnNpZ2h0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a6cb501f7/HinekorasFarsight.png",
+          "flavourText": "Unravel the past, weave the future.",
+          "levelRequired": 44,
+          "category": "Amulet",
+          "primaryValue": 0.1492,
+          "listingCount": 544,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 181.5,
+            "totalChange": -10.97,
             "data": [
               0,
-              96.9,
-              92.22,
-              182.8,
-              141.0,
-              181.5,
-              null
+              -26.16,
+              -3.89,
+              -4.63,
+              -17.55,
+              40.74,
+              -10.97
             ]
           },
           "implicitModifiers": [
             {
-              "text": "Has (1-2) [Charm] Slots",
+              "text": "+(5-7) to all [Attributes|Attributes]",
               "optional": false,
               "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Flask|Flask] Charges gained",
-              "optional": false,
-              "statIds": [
-                "flask_charges_gained_+%"
+                "additional_all_attributes"
               ]
             }
           ],
           "explicitModifiers": [
             {
-              "text": "+(40-60) to maximum Mana",
+              "text": "+1 to Level of all [Spell|Spell] Skills",
               "optional": false,
               "statIds": [
-                "base_maximum_mana"
+                "spell_skill_gem_level_+"
               ]
             },
             {
-              "text": "+(30-39)% to [Resistances|Cold Resistance]",
-              "optional": true,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(30-40)% to [Resistances|Lightning Resistance]",
-              "optional": true,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(7-12) Life Regeneration per second",
+              "text": "(20-30)% of Damage taken [Recoup|Recouped] as Life",
               "optional": false,
               "statIds": [
-                "base_life_regeneration_rate_per_minute"
+                "damage_taken_goes_to_life_over_4_seconds_%"
               ]
             },
             {
-              "text": "Cannot be [Shock|Shocked]",
-              "optional": true,
-              "statIds": [
-                "base_cannot_be_shocked"
-              ]
-            },
-            {
-              "text": "Cannot be Chilled",
-              "optional": true,
-              "statIds": [
-                "base_cannot_be_chilled"
-              ]
-            },
-            {
-              "text": "[Storm] Skills have +1 to [Limit]",
+              "text": "(20-30)% of Damage taken [Recoup|Recouped] as Mana",
               "optional": false,
               "statIds": [
-                "storm_skill_limit_+"
+                "damage_taken_goes_to_mana_%"
+              ]
+            },
+            {
+              "text": "Skills have 33% chance to not expend their Cooldowns when used",
+              "optional": false,
+              "statIds": [
+                "base_chance_to_avoid_cooldown_%"
+              ]
+            },
+            {
+              "text": "33% chance for [Recoup|Recouped] Life or Mana to have 1000% increased [Recoup] Speed",
+              "optional": false,
+              "statIds": [
+                "chance_%_for_life_mana_recoup_speed_+%_from_stat",
+                "life_mana_recoup_speed_+%_from_chance"
               ]
             }
           ],
           "requirementModifiers": [
             {
-              "text": "Level: 14",
+              "text": "Level: 44",
               "optional": false
             }
           ],
           "grantedSkillModifiers": [
             {
-              "text": "Level (5-18) Storm Caster",
+              "text": "Level (14-18) Future-Past",
               "optional": false
             }
           ]
@@ -64153,11 +64153,11 @@
           "flavourText": "\"From Frost's ice-bound pass\r\nBerek taunted and jeered\r\nUntil furious Flame scaled the mountain\r\nBerek escaped through the thaw\r\nAnd Frost's tortured moans.\"\r\n- Berek and the Untamed",
           "levelRequired": 42,
           "category": "Ring",
-          "primaryValue": 0.1179,
-          "listingCount": 2990,
+          "primaryValue": 0.1007,
+          "listingCount": 3230,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 40.74,
+            "totalChange": 20.17,
             "data": [
               0,
               -1.55,
@@ -64165,7 +64165,7 @@
               -14.08,
               20.48,
               40.74,
-              null
+              20.17
             ]
           },
           "implicitModifiers": [
@@ -64201,79 +64201,6 @@
             },
             {
               "text": "[Wind|Wind Skills] which can be boosted by [ElementalGround|Elemental Ground Surfaces] count\nas being boosted by [ChilledGround|Chilled Ground]",
-              "optional": false,
-              "statIds": [
-                "wind_skills_count_as_empowered_by_chilled_ground",
-                "wind_skills_count_as_empowered_by_ignited_ground",
-                "wind_skills_count_as_empowered_by_shocked_ground"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 42",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 525,
-          "itemId": "Berek's Respite Two-Stone Ring",
-          "detailsId": "bereks-respite-two-stone-ring",
-          "name": "Berek's Respite",
-          "baseType": "Two-Stone Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CZXJla3NSZXNwaXRlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a88600dfb/BereksRespite.png",
-          "flavourText": "\"With Flame licking at his heels\r\nBerek berated the clouds\r\nUntil vengeful Storm spewed forth his rains\r\nAnd Berek held on tight\r\nAs Fire screamed and steamed\r\nAnd fled.\"\r\n- Berek and the Untamed",
-          "levelRequired": 42,
-          "category": "Ring",
-          "primaryValue": 0.1179,
-          "listingCount": 3191,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 71.57,
-            "data": [
-              0,
-              20.02,
-              17.17,
-              4.74,
-              46.87,
-              71.57,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(12-16)% to Fire and Lightning Resistances",
-              "optional": false,
-              "statIds": [
-                "fire_and_lightning_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(10-20) to [Strength|Strength] and [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_strength_and_dexterity"
-              ]
-            },
-            {
-              "text": "+(10-20)% to Fire and Lightning Resistances",
-              "optional": false,
-              "statIds": [
-                "fire_and_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(15-25)% increased [CriticalDamageBonus|Critical Damage Bonus] while [Shock|Shocked]",
-              "optional": false,
-              "statIds": [
-                "critical_bonus_+%_final_while_shocked"
-              ]
-            },
-            {
-              "text": "[Wind|Wind Skills] which can be boosted by [ElementalGround|Elemental Ground Surfaces] count\nas being boosted by [IgnitedGround|Ignited Ground]",
               "optional": false,
               "statIds": [
                 "wind_skills_count_as_empowered_by_chilled_ground",
@@ -64363,6 +64290,129 @@
           "requirementModifiers": [
             {
               "text": "Level: 31",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 352,
+          "itemId": "Strugglescream Stellar Amulet",
+          "detailsId": "strugglescream-stellar-amulet",
+          "name": "Strugglescream",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0RlbGlyaXVtQW11bGV0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9e8a23019a/DeliriumAmulet.png",
+          "flavourText": "There is no light at the end of this inner strife,\r\nbut the shadows eventually become home.",
+          "levelRequired": 52,
+          "category": "Amulet",
+          "primaryValue": 0.07491,
+          "listingCount": 241,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 172.4,
+            "data": [
+              0,
+              50,
+              -9.2,
+              -22.8,
+              2.76,
+              114.4,
+              172.4
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(5-7) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Can have 3 additional [DistilledEmotion|Instilled] Modifiers",
+              "optional": false,
+              "statIds": [
+                "local_item_can_have_x_additional_enchantments"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 52",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 525,
+          "itemId": "Berek's Respite Two-Stone Ring",
+          "detailsId": "bereks-respite-two-stone-ring",
+          "name": "Berek's Respite",
+          "baseType": "Two-Stone Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CZXJla3NSZXNwaXRlIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5a88600dfb/BereksRespite.png",
+          "flavourText": "\"With Flame licking at his heels\r\nBerek berated the clouds\r\nUntil vengeful Storm spewed forth his rains\r\nAnd Berek held on tight\r\nAs Fire screamed and steamed\r\nAnd fled.\"\r\n- Berek and the Untamed",
+          "levelRequired": 42,
+          "category": "Ring",
+          "primaryValue": 0.07491,
+          "listingCount": 3464,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 8.98,
+            "data": [
+              0,
+              20.02,
+              17.17,
+              4.74,
+              46.87,
+              71.57,
+              8.98
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(12-16)% to Fire and Lightning Resistances",
+              "optional": false,
+              "statIds": [
+                "fire_and_lightning_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(10-20) to [Strength|Strength] and [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_strength_and_dexterity"
+              ]
+            },
+            {
+              "text": "+(10-20)% to Fire and Lightning Resistances",
+              "optional": false,
+              "statIds": [
+                "fire_and_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(15-25)% increased [CriticalDamageBonus|Critical Damage Bonus] while [Shock|Shocked]",
+              "optional": false,
+              "statIds": [
+                "critical_bonus_+%_final_while_shocked"
+              ]
+            },
+            {
+              "text": "[Wind|Wind Skills] which can be boosted by [ElementalGround|Elemental Ground Surfaces] count\nas being boosted by [IgnitedGround|Ignited Ground]",
+              "optional": false,
+              "statIds": [
+                "wind_skills_count_as_empowered_by_chilled_ground",
+                "wind_skills_count_as_empowered_by_ignited_ground",
+                "wind_skills_count_as_empowered_by_shocked_ground"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 42",
               "optional": false
             }
           ]
@@ -64544,56 +64594,6 @@
           ]
         },
         {
-          "id": 352,
-          "itemId": "Strugglescream Stellar Amulet",
-          "detailsId": "strugglescream-stellar-amulet",
-          "name": "Strugglescream",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0RlbGlyaXVtQW11bGV0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9e8a23019a/DeliriumAmulet.png",
-          "flavourText": "There is no light at the end of this inner strife,\r\nbut the shadows eventually become home.",
-          "levelRequired": 52,
-          "category": "Amulet",
-          "primaryValue": 0.05897,
-          "listingCount": 512,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 114.4,
-            "data": [
-              0,
-              50,
-              -9.2,
-              -22.8,
-              2.76,
-              114.4,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(5-7) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Can have 3 additional [DistilledEmotion|Instilled] Modifiers",
-              "optional": false,
-              "statIds": [
-                "local_item_can_have_x_additional_enchantments"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 52",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 320,
           "itemId": "Surefooted Sigil Jade Amulet",
           "detailsId": "surefooted-sigil-jade-amulet",
@@ -64672,106 +64672,6 @@
           ]
         },
         {
-          "id": 836,
-          "itemId": "Fellflight Stellar Amulet",
-          "detailsId": "fellflight-stellar-amulet",
-          "name": "Fellflight",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0ZlbGxmbGlnaHQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9150bbfdc2/Fellflight.png",
-          "flavourText": "\"Come, honoured guests, and eat your fill. Saqawal\r\nteaches us that we are all one – a people united. And so,\r\nshould any man go hungry, the whole village starves.\"\r\n- Varric, the First Thane",
-          "levelRequired": 42,
-          "category": "Amulet",
-          "primaryValue": 0.03533,
-          "listingCount": 5649,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -15.68,
-            "data": [
-              0,
-              -1.55,
-              -39.05,
-              -68.33,
-              -39.98,
-              -15.68,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(5-7) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (5-8) to (11-15) [Fire] damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_fire_damage",
-                "attack_maximum_added_fire_damage"
-              ]
-            },
-            {
-              "text": "Adds 1 to (17-21) [Lightning] damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_lightning_damage",
-                "attack_maximum_added_lightning_damage"
-              ]
-            },
-            {
-              "text": "(30-40)% increased [Flammability] [BuffMagnitude|Magnitude]",
-              "optional": false,
-              "statIds": [
-                "ignite_chance_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased chance to [Shock]",
-              "optional": false,
-              "statIds": [
-                "shock_chance_+%"
-              ]
-            },
-            {
-              "text": "Gain a [Charges|Power Charge] every 3 seconds while [Sprint|Sprinting]",
-              "optional": false,
-              "statIds": [
-                "gain_a_power_charge_every_x_ms_while_sprinting"
-              ]
-            },
-            {
-              "text": "Gain 2 [Rage] per second while [Sprint|Sprinting]",
-              "optional": false,
-              "statIds": [
-                "gain_x_rage_per_minute_while_sprinting"
-              ]
-            },
-            {
-              "text": "[Feral]",
-              "optional": false,
-              "statIds": [
-                "keystone_feral"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 42",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (11-19) Rend",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 657,
           "itemId": "Immaculate Adherence Solar Amulet",
           "detailsId": "immaculate-adherence-solar-amulet",
@@ -64781,11 +64681,11 @@
           "flavourText": "To stray is to condemn this world to sin.",
           "levelRequired": 30,
           "category": "Amulet",
-          "primaryValue": 0.02739,
-          "listingCount": 1077,
+          "primaryValue": 0.04258,
+          "listingCount": 1107,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -34.63,
+            "totalChange": 1.62,
             "data": [
               0,
               -3.03,
@@ -64793,7 +64693,7 @@
               -49.33,
               -46.71,
               -34.63,
-              null
+              1.62
             ]
           },
           "implicitModifiers": [
@@ -64922,6 +64822,161 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (18-19) Heart of Ice",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 351,
+          "itemId": "Hinekora's Sight Stellar Amulet",
+          "detailsId": "hinekoras-sight-stellar-amulet",
+          "name": "Hinekora's Sight",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0hpbmVrb3Jhc1NpZ2h0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6fc968aceb/HinekorasSight.png",
+          "flavourText": "Remember the past, anticipate the future.",
+          "levelRequired": 78,
+          "category": "Amulet",
+          "primaryValue": 0.01438,
+          "listingCount": 8679,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -40.23,
+            "data": [
+              0,
+              -21.65,
+              -41.02,
+              -22.78,
+              -41.27,
+              -43.06,
+              -40.23
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(5-7) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(500-991) to [Accuracy|Accuracy] Rating",
+              "optional": false,
+              "statIds": [
+                "accuracy_rating"
+              ]
+            },
+            {
+              "text": "+(501-995) to [Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "base_evasion_rating"
+              ]
+            },
+            {
+              "text": "Cannot be [Blind|Blinded]",
+              "optional": false,
+              "statIds": [
+                "cannot_be_blinded"
+              ]
+            },
+            {
+              "text": "[InevitableCriticalHits|Inevitable Attack Critical Hits]",
+              "optional": false,
+              "statIds": [
+                "attack_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 658,
+          "itemId": "Eventide Petals Veridical Chain",
+          "detailsId": "eventide-petals-veridical-chain",
+          "name": "Eventide Petals",
+          "baseType": "Veridical Chain",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL05hdHRibG9tIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e20be52a4b/Nattblom.png",
+          "flavourText": "Dannig sculpted the Verisium to evoke the\r\nnight-blooming lotus of Middengard's stygian peaks,\r\nwhich grow only where ash meets the snow and stars.",
+          "levelRequired": 58,
+          "category": "Amulet",
+          "primaryValue": 0.01438,
+          "listingCount": 7962,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -46.36,
+            "data": [
+              0,
+              -6.23,
+              50.21,
+              16.82,
+              -37.82,
+              -59.12,
+              -46.36
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(30-40) to maximum [Ward|Runic Ward]",
+              "optional": false,
+              "statIds": [
+                "base_maximum_ward"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(30-49)% increased [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "+(25-35) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "(30-50)% increased [LightRadius|Light Radius]",
+              "optional": false,
+              "statIds": [
+                "light_radius_+%"
+              ]
+            },
+            {
+              "text": "[IceCrystals|Ice Crystals] have (1-3)% reduced maximum Life per 5% [Resistances|Cold Resistance] you have",
+              "optional": true,
+              "statIds": [
+                "ice_crystal_maximum_life_+%_per_5%_cold_resistance"
+              ]
+            },
+            {
+              "text": "[IceCrystals|Ice Crystals] have (1-3)% increased maximum Life per 5% [Resistances|Cold Resistance] you have",
+              "optional": true,
+              "statIds": [
+                "ice_crystal_maximum_life_+%_per_5%_cold_resistance"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 55",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (18-20) Midnight Zenith",
               "optional": false
             }
           ]
@@ -65078,77 +65133,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 62",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 351,
-          "itemId": "Hinekora's Sight Stellar Amulet",
-          "detailsId": "hinekoras-sight-stellar-amulet",
-          "name": "Hinekora's Sight",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0hpbmVrb3Jhc1NpZ2h0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/6fc968aceb/HinekorasSight.png",
-          "flavourText": "Remember the past, anticipate the future.",
-          "levelRequired": 78,
-          "category": "Amulet",
-          "primaryValue": 0.0137,
-          "listingCount": 8452,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -43.06,
-            "data": [
-              0,
-              -21.65,
-              -41.02,
-              -22.78,
-              -41.27,
-              -43.06,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(5-7) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(500-991) to [Accuracy|Accuracy] Rating",
-              "optional": false,
-              "statIds": [
-                "accuracy_rating"
-              ]
-            },
-            {
-              "text": "+(501-995) to [Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "base_evasion_rating"
-              ]
-            },
-            {
-              "text": "Cannot be [Blind|Blinded]",
-              "optional": false,
-              "statIds": [
-                "cannot_be_blinded"
-              ]
-            },
-            {
-              "text": "[InevitableCriticalHits|Inevitable Attack Critical Hits]",
-              "optional": false,
-              "statIds": [
-                "attack_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 24",
               "optional": false
             }
           ]
@@ -65488,90 +65472,6 @@
           ]
         },
         {
-          "id": 658,
-          "itemId": "Eventide Petals Veridical Chain",
-          "detailsId": "eventide-petals-veridical-chain",
-          "name": "Eventide Petals",
-          "baseType": "Veridical Chain",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL05hdHRibG9tIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e20be52a4b/Nattblom.png",
-          "flavourText": "Dannig sculpted the Verisium to evoke the\r\nnight-blooming lotus of Middengard's stygian peaks,\r\nwhich grow only where ash meets the snow and stars.",
-          "levelRequired": 58,
-          "category": "Amulet",
-          "primaryValue": 0.01096,
-          "listingCount": 7322,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -59.12,
-            "data": [
-              0,
-              -6.23,
-              50.21,
-              16.82,
-              -37.82,
-              -59.12,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(30-40) to maximum [Ward|Runic Ward]",
-              "optional": false,
-              "statIds": [
-                "base_maximum_ward"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(30-49)% increased [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "+(25-35) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "(30-50)% increased [LightRadius|Light Radius]",
-              "optional": false,
-              "statIds": [
-                "light_radius_+%"
-              ]
-            },
-            {
-              "text": "[IceCrystals|Ice Crystals] have (1-3)% reduced maximum Life per 5% [Resistances|Cold Resistance] you have",
-              "optional": true,
-              "statIds": [
-                "ice_crystal_maximum_life_+%_per_5%_cold_resistance"
-              ]
-            },
-            {
-              "text": "[IceCrystals|Ice Crystals] have (1-3)% increased maximum Life per 5% [Resistances|Cold Resistance] you have",
-              "optional": true,
-              "statIds": [
-                "ice_crystal_maximum_life_+%_per_5%_cold_resistance"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 55",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (18-20) Midnight Zenith",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 783,
           "itemId": "Molten Tenet Plate Belt",
           "detailsId": "molten-tenet-plate-belt",
@@ -65888,6 +65788,169 @@
           ]
         },
         {
+          "id": 354,
+          "itemId": "Levinstone Topaz Ring",
+          "detailsId": "levinstone-topaz-ring",
+          "name": "Levinstone",
+          "baseType": "Topaz Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9TdG9uZU9mT25kYXIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c79d385052/StoneOfOndar.png",
+          "flavourText": "Highgate held other secrets.",
+          "levelRequired": 16,
+          "category": "Ring",
+          "primaryValue": 0.00575,
+          "listingCount": 2170,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.3,
+            "data": [
+              0,
+              -13.1,
+              -17.32,
+              12.08,
+              60.41,
+              -60.12,
+              -16.3
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(40-60) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "(10-20)% increased chance to [Shock]",
+              "optional": false,
+              "statIds": [
+                "shock_chance_+%"
+              ]
+            },
+            {
+              "text": "Lightning Skills [Chain] +1 times",
+              "optional": false,
+              "statIds": [
+                "lightning_skill_additional_chains"
+              ]
+            },
+            {
+              "text": "(10-20)% increased [BuffMagnitude|Magnitude] of [Shock|Shock] you inflict",
+              "optional": false,
+              "statIds": [
+                "shock_effect_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 16",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 357,
+          "itemId": "Ingenuity Utility Belt",
+          "detailsId": "ingenuity-utility-belt",
+          "name": "Ingenuity",
+          "baseType": "Utility Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9XaWRvd21ha2VyIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/394f71de07/Widowmaker.png",
+          "flavourText": "Experiments with geomancy taught\r\nthe Maji more than they ever expected.",
+          "levelRequired": 55,
+          "category": "Belt",
+          "primaryValue": 0.00575,
+          "listingCount": 17863,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -66.53,
+            "data": [
+              0,
+              -81.72,
+              -66.94,
+              -69.09,
+              -83.53,
+              -68.1,
+              -66.53
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "20% of [Flask|Flask] Recovery applied Instantly",
+              "optional": false,
+              "statIds": [
+                "flask_recovery_amount_%_to_recover_instantly"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(1-20)% increased [Charm] Charges gained",
+              "optional": true,
+              "statIds": [
+                "charm_charges_gained_+%"
+              ]
+            },
+            {
+              "text": "(1-20)% reduced [Charm] Charges gained",
+              "optional": true,
+              "statIds": [
+                "charm_charges_gained_+%"
+              ]
+            },
+            {
+              "text": "(1-10)% increased [Charm] Charges used",
+              "optional": true,
+              "statIds": [
+                "charm_charges_used_+%"
+              ]
+            },
+            {
+              "text": "(1-10)% reduced [Charm] Charges used",
+              "optional": true,
+              "statIds": [
+                "charm_charges_used_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased bonuses gained from left Equipped Ring",
+              "optional": false,
+              "statIds": [
+                "equipped_ring1_effect_of_bonuses_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased bonuses gained from right Equipped Ring",
+              "optional": false,
+              "statIds": [
+                "equipped_ring2_effect_of_bonuses_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 55",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 302,
           "itemId": "Thief's Torment Emerald Ring",
           "detailsId": "thiefs-torment-emerald-ring",
@@ -66027,98 +66090,6 @@
               "statIds": [
                 "number_of_additional_curses_allowed"
               ]
-            }
-          ]
-        },
-        {
-          "id": 357,
-          "itemId": "Ingenuity Utility Belt",
-          "detailsId": "ingenuity-utility-belt",
-          "name": "Ingenuity",
-          "baseType": "Utility Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9XaWRvd21ha2VyIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/394f71de07/Widowmaker.png",
-          "flavourText": "Experiments with geomancy taught\r\nthe Maji more than they ever expected.",
-          "levelRequired": 55,
-          "category": "Belt",
-          "primaryValue": 0.00548,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -68.1,
-            "data": [
-              0,
-              -81.72,
-              -66.94,
-              -69.09,
-              -83.53,
-              -68.1,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "20% of [Flask|Flask] Recovery applied Instantly",
-              "optional": false,
-              "statIds": [
-                "flask_recovery_amount_%_to_recover_instantly"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(1-20)% increased [Charm] Charges gained",
-              "optional": true,
-              "statIds": [
-                "charm_charges_gained_+%"
-              ]
-            },
-            {
-              "text": "(1-20)% reduced [Charm] Charges gained",
-              "optional": true,
-              "statIds": [
-                "charm_charges_gained_+%"
-              ]
-            },
-            {
-              "text": "(1-10)% increased [Charm] Charges used",
-              "optional": true,
-              "statIds": [
-                "charm_charges_used_+%"
-              ]
-            },
-            {
-              "text": "(1-10)% reduced [Charm] Charges used",
-              "optional": true,
-              "statIds": [
-                "charm_charges_used_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased bonuses gained from left Equipped Ring",
-              "optional": false,
-              "statIds": [
-                "equipped_ring1_effect_of_bonuses_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased bonuses gained from right Equipped Ring",
-              "optional": false,
-              "statIds": [
-                "equipped_ring2_effect_of_bonuses_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 55",
-              "optional": false
             }
           ]
         },
@@ -66429,6 +66400,879 @@
           "requirementModifiers": [
             {
               "text": "Level: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 337,
+          "itemId": "Gifts from Above Prismatic Ring",
+          "detailsId": "gifts-from-above-prismatic-ring",
+          "name": "Gifts from Above",
+          "baseType": "Prismatic Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9HaWZ0c0Zyb21BYm92ZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4397e88f74/GiftsFromAbove.png",
+          "flavourText": "God blesses those who bless themselves.",
+          "levelRequired": 35,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 6926,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              -17.44,
+              -22.97,
+              -17.73,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(7-10)% to all [ElementalDamage|Elemental] [Resistances]",
+              "optional": false,
+              "statIds": [
+                "base_resist_all_elements_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(20-30)% increased [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [LightRadius|Light Radius]",
+              "optional": false,
+              "statIds": [
+                "light_radius_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [ItemRarity|Rarity of Items] Dropped by Enemies killed with a [Critical|Critical Hit]",
+              "optional": false,
+              "statIds": [
+                "killed_monster_dropped_item_rarity_+%_on_crit"
+              ]
+            },
+            {
+              "text": "You have [ConsecratedGround|Consecrated Ground] around you while stationary",
+              "optional": false,
+              "statIds": [
+                "gifts_from_above_consecrated_ground_while_stationary"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 35",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 338,
+          "itemId": "Meginord's Girdle Rawhide Belt",
+          "detailsId": "meginords-girdle-rawhide-belt",
+          "name": "Meginord's Girdle",
+          "baseType": "Rawhide Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9NZWdpbm9yZHNHaXJkbGUiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2feba3dafb/MeginordsGirdle.png",
+          "flavourText": "Kaom's strength was rivaled only by\r\nthe great Meginord of the north.",
+          "levelRequired": 0,
+          "category": "Belt",
+          "primaryValue": 0.00288,
+          "listingCount": 16933,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              -17.44,
+              -22.97,
+              -17.73,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(30-40)% increased Life Recovery from [Flask|Flasks]",
+              "optional": false,
+              "statIds": [
+                "flask_life_to_recover_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(40-50) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "+(30-45)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "50% increased [Flask|Flask] Charges used",
+              "optional": false,
+              "statIds": [
+                "flask_charges_used_+%"
+              ]
+            },
+            {
+              "text": "100% increased [Flask|Flask] Charges gained",
+              "optional": false,
+              "statIds": [
+                "flask_charges_gained_+%"
+              ]
+            },
+            {
+              "text": "Gain (5-30) [Rage] when any Life [Flask] effect ends if you have at least 200 [Strength]",
+              "optional": false,
+              "statIds": [
+                "gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength"
+              ]
+            },
+            {
+              "text": "Skills which require [Glory] generate 10 [Glory] every\nsecond if you have used a Life [Flask] [Recently]",
+              "optional": false,
+              "statIds": [
+                "glory_skills_generate_x_glory_per_second_if_you_have_used_a_life_flask_recently"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 40",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 342,
+          "itemId": "Blistering Bond Ruby Ring",
+          "detailsId": "blistering-bond-ruby-ring",
+          "name": "Blistering Bond",
+          "baseType": "Ruby Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CbGlzdGVyaW5nQm9uZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/624abc8043/BlisteringBond.png",
+          "flavourText": "\"The Brotherhood of Silence does not set out to torture our targets.\r\nExcruciating pain is simply a byproduct of certain... necessary methods.\"",
+          "levelRequired": 8,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 4317,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -11.63,
+              -17.44,
+              -23.26,
+              -26.16,
+              -28.78,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(40-60) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(20-30)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "-(15-10)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "You take [Fire] Damage instead of [Physical] Damage from [Bleeding]",
+              "optional": false,
+              "statIds": [
+                "bleeding_damage_on_self_taken_as_fire_instead"
+              ]
+            },
+            {
+              "text": "[Fire|Fire Damage] also [Contributes] to [Bleeding|Bleeding] [BuffMagnitude|Magnitude]",
+              "optional": false,
+              "statIds": [
+                "fire_damage_can_inflict_bleeding"
+              ]
+            },
+            {
+              "text": "[Bleeding] you inflict deals [Fire|Fire Damage] instead of [Physical|Physical Damage]",
+              "optional": false,
+              "statIds": [
+                "bleed_damage_applies_as_fire_instead_of_physical"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 8",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 343,
+          "itemId": "Cracklecreep Ruby Ring",
+          "detailsId": "cracklecreep-ruby-ring",
+          "name": "Cracklecreep",
+          "baseType": "Ruby Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9DcmFja2xlY3JlZXAiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8d67f6a770/Cracklecreep.png",
+          "flavourText": "Fear the fire that spreads like a plague.",
+          "levelRequired": 8,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 11094,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -55.9,
+            "data": [
+              0,
+              -51.91,
+              -56.51,
+              -59.42,
+              -56.66,
+              -58.04,
+              -55.9
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(20-30)% increased [Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "fire_damage_+%"
+              ]
+            },
+            {
+              "text": "(3.1-6) Life Regeneration per second",
+              "optional": false,
+              "statIds": [
+                "base_life_regeneration_rate_per_minute"
+              ]
+            },
+            {
+              "text": "(20-30)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "[Ignite|Ignites] you inflict [AilmentSpread|spread] to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
+              "optional": false,
+              "statIds": [
+                "ignite_proliferation_radius_15"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 8",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 345,
+          "itemId": "Polcirkeln Sapphire Ring",
+          "detailsId": "polcirkeln-sapphire-ring",
+          "name": "Polcirkeln",
+          "baseType": "Sapphire Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9Qb2xjaXJrZWxuIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dc74bcffd7/Polcirkeln.png",
+          "flavourText": "I rule the north\r\nA legacy earned\r\nTime and time again\r\nSing Meginord's song!",
+          "levelRequired": 12,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 11008,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              -17.44,
+              -22.97,
+              -17.73,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(20-30)% increased [Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "cold_damage_+%"
+              ]
+            },
+            {
+              "text": "+(40-60) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "+(10-15) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "Enemies [Chill|Chilled] by your [Hit|Hits] can be [Shatter|Shattered] as though [Frozen]",
+              "optional": false,
+              "statIds": [
+                "chills_from_your_hits_cause_shattering"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 12",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 346,
+          "itemId": "Whisper of the Brotherhood Sapphire Ring",
+          "detailsId": "whisper-of-the-brotherhood-sapphire-ring",
+          "name": "Whisper of the Brotherhood",
+          "baseType": "Sapphire Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9XaGlzcGVyT2ZUaGVCcm90aGVyaG9vZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4f026422fc/WhisperOfTheBrotherhood.png",
+          "flavourText": "Forged by the last remaining brother\r\nto return all that was once given.",
+          "levelRequired": 32,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 5616,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              -17.44,
+              -22.97,
+              -26.16,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(5-10)% increased [SkillSpeed|Skill Speed]",
+              "optional": false,
+              "statIds": [
+                "skill_speed_+%"
+              ]
+            },
+            {
+              "text": "100% of [Cold] Damage [Conversion|Converted] to [Lightning] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_cold_damage_%_to_convert_to_lightning"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "(25-35)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 32",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 350,
+          "itemId": "Fixation of Yix Stellar Amulet",
+          "detailsId": "fixation-of-yix-stellar-amulet",
+          "name": "Fixation of Yix",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0ZpeGF0aW9uT2ZZaXgiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9ecf97e35/FixationOfYix.png",
+          "flavourText": "He knew not why he was changing, only\r\nthat he wanted to hold his family close...",
+          "levelRequired": 24,
+          "category": "Amulet",
+          "primaryValue": 0.00288,
+          "listingCount": 13985,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              65.12,
+              -22.97,
+              -17.73,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(5-7) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+100 to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "[Allies|Allies] in your [Presence|Presence] have (30-50)% increased [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "allies_in_presence_critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "[Allies] in your [Presence] have (30-50)% increased [CriticalDamageBonus|Critical Damage Bonus]",
+              "optional": false,
+              "statIds": [
+                "allies_in_presence_critical_strike_multiplier_+"
+              ]
+            },
+            {
+              "text": "[Allies|Allies] in your [Presence|Presence] have (10-20)% increased [Attack|Attack] Speed",
+              "optional": false,
+              "statIds": [
+                "allies_in_presence_attack_speed_+%"
+              ]
+            },
+            {
+              "text": "[Allies|Allies] in your [Presence|Presence] have (10-20)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "allies_in_presence_cast_speed_+%"
+              ]
+            },
+            {
+              "text": "50% reduced [Presence|Presence] Area of Effect",
+              "optional": false,
+              "statIds": [
+                "presence_area_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 353,
+          "itemId": "Call of the Brotherhood Topaz Ring",
+          "detailsId": "call-of-the-brotherhood-topaz-ring",
+          "name": "Call of the Brotherhood",
+          "baseType": "Topaz Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9DYWxsT2ZUaGVCcm90aGVyaG9vZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/217e78da44/CallOfTheBrotherhood.png",
+          "flavourText": "Forged by three brothers\r\nso that they may recognize each other\r\nacross any distance of time or travel.",
+          "levelRequired": 32,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 8577,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -8.72,
+              -17.44,
+              -22.97,
+              -26.16,
+              -20.35,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "100% of [Lightning] Damage [Conversion|Converted] to [Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_lightning_damage_%_to_convert_to_cold"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "(25-35)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Freeze|Freeze] Buildup",
+              "optional": false,
+              "statIds": [
+                "hit_damage_freeze_multiplier_+%"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 32",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 355,
+          "itemId": "The Burrower Topaz Ring",
+          "detailsId": "the-burrower-topaz-ring",
+          "name": "The Burrower",
+          "baseType": "Topaz Ring",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9UaGVCdXJyb3dlciIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/27fc2ce96e/TheBurrower.png",
+          "flavourText": "It coils deeper and deeper\r\nIt slithers between thoughts\r\nIt lies beneath the valley\r\nIt lies in our minds",
+          "levelRequired": 16,
+          "category": "Ring",
+          "primaryValue": 0.00288,
+          "listingCount": 4061,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.28,
+            "data": [
+              0,
+              -11.63,
+              -17.44,
+              -22.97,
+              -26.16,
+              -28.78,
+              -16.28
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "-10% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "(30-50)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "[Lightning] Damage of Enemies [Hit|Hitting] you is [Unlucky]",
+              "optional": false,
+              "statIds": [
+                "enemies_extra_damage_rolls_with_lightning_damage"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 16",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 836,
+          "itemId": "Fellflight Stellar Amulet",
+          "detailsId": "fellflight-stellar-amulet",
+          "name": "Fellflight",
+          "baseType": "Stellar Amulet",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0ZlbGxmbGlnaHQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9150bbfdc2/Fellflight.png",
+          "flavourText": "\"Come, honoured guests, and eat your fill. Saqawal\r\nteaches us that we are all one – a people united. And so,\r\nshould any man go hungry, the whole village starves.\"\r\n- Varric, the First Thane",
+          "levelRequired": 42,
+          "category": "Amulet",
+          "primaryValue": 0.00288,
+          "listingCount": 6221,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -93.13,
+            "data": [
+              0,
+              -1.55,
+              -39.05,
+              -68.33,
+              -39.98,
+              -15.68,
+              -93.13
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "+(5-7) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (5-8) to (11-15) [Fire] damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_fire_damage",
+                "attack_maximum_added_fire_damage"
+              ]
+            },
+            {
+              "text": "Adds 1 to (17-21) [Lightning] damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_lightning_damage",
+                "attack_maximum_added_lightning_damage"
+              ]
+            },
+            {
+              "text": "(30-40)% increased [Flammability] [BuffMagnitude|Magnitude]",
+              "optional": false,
+              "statIds": [
+                "ignite_chance_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased chance to [Shock]",
+              "optional": false,
+              "statIds": [
+                "shock_chance_+%"
+              ]
+            },
+            {
+              "text": "Gain a [Charges|Power Charge] every 3 seconds while [Sprint|Sprinting]",
+              "optional": false,
+              "statIds": [
+                "gain_a_power_charge_every_x_ms_while_sprinting"
+              ]
+            },
+            {
+              "text": "Gain 2 [Rage] per second while [Sprint|Sprinting]",
+              "optional": false,
+              "statIds": [
+                "gain_x_rage_per_minute_while_sprinting"
+              ]
+            },
+            {
+              "text": "[Feral]",
+              "optional": false,
+              "statIds": [
+                "keystone_feral"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 42",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (11-19) Rend",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 846,
+          "itemId": "Reins of the Lord Scarlet Pendant",
+          "detailsId": "reins-of-the-lord-scarlet-pendant",
+          "name": "Reins of the Lord",
+          "baseType": "Scarlet Pendant",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1JlaW5zT2ZUaGVMb3JkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4c8ba9fa57/ReinsOfTheLord.png",
+          "flavourText": "\"My wife, her sons, the city of Sarn – all deserve death. Let their ungrateful blood flow.\r\nLet the city burn. Drink your fill of their penance. Tonight, we begin anew.\"\r\n- Emperor Romira Phrecian",
+          "levelRequired": 60,
+          "category": "Amulet",
+          "primaryValue": 0.00288,
+          "listingCount": 6774,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -72.07,
+            "data": [
+              0,
+              -8.54,
+              -17.46,
+              -48.5,
+              -45.2,
+              -73.42,
+              -72.07
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "(15-25)% of Skill Mana Costs [StatConversion|Converted] to Life Costs",
+              "optional": false,
+              "statIds": [
+                "base_skill_cost_life_instead_of_mana_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(25-50)% increased [Armour]",
+              "optional": false,
+              "statIds": [
+                "physical_damage_reduction_rating_+%"
+              ]
+            },
+            {
+              "text": "+(175-225) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [BuffMagnitude|Magnitude] of [Bleeding|Bleeding] you inflict",
+              "optional": false,
+              "statIds": [
+                "base_bleeding_effect_+%"
+              ]
+            },
+            {
+              "text": "[LifeLoss|Losing Life] causes you to gain that much [CorruptedBlood|Corrupted Blood]",
+              "optional": false,
+              "statIds": [
+                "gain_corrupted_blood_equal_to_life_you_lose"
+              ]
+            },
+            {
+              "text": "(25-94)% reduced additional [LifeLoss|Life Loss] from [CorruptedBlood|Corrupted Blood]",
+              "optional": false,
+              "statIds": [
+                "extra_life_loss_+%_from_corrupted_blood"
+              ]
+            },
+            {
+              "text": "When [CorruptedBlood|Corrupted Blood] reaches half your maximum Life, remove it to gain [PetrifiedBlood|Petrified Blood]",
+              "optional": false,
+              "statIds": [
+                "remove_corrupted_blood_when_corrupted_blood_reaches_maximum_to_gain_petrified_blood"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 60",
               "optional": false
             }
           ]
@@ -68068,779 +68912,6 @@
           ]
         },
         {
-          "id": 337,
-          "itemId": "Gifts from Above Prismatic Ring",
-          "detailsId": "gifts-from-above-prismatic-ring",
-          "name": "Gifts from Above",
-          "baseType": "Prismatic Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9HaWZ0c0Zyb21BYm92ZSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4397e88f74/GiftsFromAbove.png",
-          "flavourText": "God blesses those who bless themselves.",
-          "levelRequired": 35,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 6575,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              -17.44,
-              -22.97,
-              -17.73,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(7-10)% to all [ElementalDamage|Elemental] [Resistances]",
-              "optional": false,
-              "statIds": [
-                "base_resist_all_elements_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(20-30)% increased [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [LightRadius|Light Radius]",
-              "optional": false,
-              "statIds": [
-                "light_radius_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [ItemRarity|Rarity of Items] Dropped by Enemies killed with a [Critical|Critical Hit]",
-              "optional": false,
-              "statIds": [
-                "killed_monster_dropped_item_rarity_+%_on_crit"
-              ]
-            },
-            {
-              "text": "You have [ConsecratedGround|Consecrated Ground] around you while stationary",
-              "optional": false,
-              "statIds": [
-                "gifts_from_above_consecrated_ground_while_stationary"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 35",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 338,
-          "itemId": "Meginord's Girdle Rawhide Belt",
-          "detailsId": "meginords-girdle-rawhide-belt",
-          "name": "Meginord's Girdle",
-          "baseType": "Rawhide Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9NZWdpbm9yZHNHaXJkbGUiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2feba3dafb/MeginordsGirdle.png",
-          "flavourText": "Kaom's strength was rivaled only by\r\nthe great Meginord of the north.",
-          "levelRequired": 0,
-          "category": "Belt",
-          "primaryValue": 0.00274,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              -17.44,
-              -22.97,
-              -17.73,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(30-40)% increased Life Recovery from [Flask|Flasks]",
-              "optional": false,
-              "statIds": [
-                "flask_life_to_recover_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(40-50) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "+(30-45)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "50% increased [Flask|Flask] Charges used",
-              "optional": false,
-              "statIds": [
-                "flask_charges_used_+%"
-              ]
-            },
-            {
-              "text": "100% increased [Flask|Flask] Charges gained",
-              "optional": false,
-              "statIds": [
-                "flask_charges_gained_+%"
-              ]
-            },
-            {
-              "text": "Gain (5-30) [Rage] when any Life [Flask] effect ends if you have at least 200 [Strength]",
-              "optional": false,
-              "statIds": [
-                "gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength"
-              ]
-            },
-            {
-              "text": "Skills which require [Glory] generate 10 [Glory] every\nsecond if you have used a Life [Flask] [Recently]",
-              "optional": false,
-              "statIds": [
-                "glory_skills_generate_x_glory_per_second_if_you_have_used_a_life_flask_recently"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 40",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 343,
-          "itemId": "Cracklecreep Ruby Ring",
-          "detailsId": "cracklecreep-ruby-ring",
-          "name": "Cracklecreep",
-          "baseType": "Ruby Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9DcmFja2xlY3JlZXAiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8d67f6a770/Cracklecreep.png",
-          "flavourText": "Fear the fire that spreads like a plague.",
-          "levelRequired": 8,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 9936,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -58.04,
-            "data": [
-              0,
-              -51.91,
-              -56.51,
-              -59.42,
-              -56.66,
-              -58.04,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(20-30)% increased [Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "fire_damage_+%"
-              ]
-            },
-            {
-              "text": "(3.1-6) Life Regeneration per second",
-              "optional": false,
-              "statIds": [
-                "base_life_regeneration_rate_per_minute"
-              ]
-            },
-            {
-              "text": "(20-30)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "[Ignite|Ignites] you inflict [AilmentSpread|spread] to other Enemies that\nstay within 1.5 metres for 0.5 seconds",
-              "optional": false,
-              "statIds": [
-                "ignite_proliferation_radius_15"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 8",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 345,
-          "itemId": "Polcirkeln Sapphire Ring",
-          "detailsId": "polcirkeln-sapphire-ring",
-          "name": "Polcirkeln",
-          "baseType": "Sapphire Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9Qb2xjaXJrZWxuIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/dc74bcffd7/Polcirkeln.png",
-          "flavourText": "I rule the north\r\nA legacy earned\r\nTime and time again\r\nSing Meginord's song!",
-          "levelRequired": 12,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 9918,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              -17.44,
-              -22.97,
-              -17.73,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(20-30)% increased [Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "cold_damage_+%"
-              ]
-            },
-            {
-              "text": "+(40-60) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "+(10-15) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "Enemies [Chill|Chilled] by your [Hit|Hits] can be [Shatter|Shattered] as though [Frozen]",
-              "optional": false,
-              "statIds": [
-                "chills_from_your_hits_cause_shattering"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 12",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 346,
-          "itemId": "Whisper of the Brotherhood Sapphire Ring",
-          "detailsId": "whisper-of-the-brotherhood-sapphire-ring",
-          "name": "Whisper of the Brotherhood",
-          "baseType": "Sapphire Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9XaGlzcGVyT2ZUaGVCcm90aGVyaG9vZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4f026422fc/WhisperOfTheBrotherhood.png",
-          "flavourText": "Forged by the last remaining brother\r\nto return all that was once given.",
-          "levelRequired": 32,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 5437,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              -17.44,
-              -22.97,
-              -26.16,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(5-10)% increased [SkillSpeed|Skill Speed]",
-              "optional": false,
-              "statIds": [
-                "skill_speed_+%"
-              ]
-            },
-            {
-              "text": "100% of [Cold] Damage [Conversion|Converted] to [Lightning] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_cold_damage_%_to_convert_to_lightning"
-              ]
-            },
-            {
-              "text": "+(10-20) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "(25-35)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 32",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 350,
-          "itemId": "Fixation of Yix Stellar Amulet",
-          "detailsId": "fixation-of-yix-stellar-amulet",
-          "name": "Fixation of Yix",
-          "baseType": "Stellar Amulet",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL0ZpeGF0aW9uT2ZZaXgiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a9ecf97e35/FixationOfYix.png",
-          "flavourText": "He knew not why he was changing, only\r\nthat he wanted to hold his family close...",
-          "levelRequired": 24,
-          "category": "Amulet",
-          "primaryValue": 0.00274,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              65.12,
-              -22.97,
-              -17.73,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(5-7) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+100 to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "[Allies|Allies] in your [Presence|Presence] have (30-50)% increased [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "allies_in_presence_critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "[Allies] in your [Presence] have (30-50)% increased [CriticalDamageBonus|Critical Damage Bonus]",
-              "optional": false,
-              "statIds": [
-                "allies_in_presence_critical_strike_multiplier_+"
-              ]
-            },
-            {
-              "text": "[Allies|Allies] in your [Presence|Presence] have (10-20)% increased [Attack|Attack] Speed",
-              "optional": false,
-              "statIds": [
-                "allies_in_presence_attack_speed_+%"
-              ]
-            },
-            {
-              "text": "[Allies|Allies] in your [Presence|Presence] have (10-20)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "allies_in_presence_cast_speed_+%"
-              ]
-            },
-            {
-              "text": "50% reduced [Presence|Presence] Area of Effect",
-              "optional": false,
-              "statIds": [
-                "presence_area_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 24",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 353,
-          "itemId": "Call of the Brotherhood Topaz Ring",
-          "detailsId": "call-of-the-brotherhood-topaz-ring",
-          "name": "Call of the Brotherhood",
-          "baseType": "Topaz Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9DYWxsT2ZUaGVCcm90aGVyaG9vZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/217e78da44/CallOfTheBrotherhood.png",
-          "flavourText": "Forged by three brothers\r\nso that they may recognize each other\r\nacross any distance of time or travel.",
-          "levelRequired": 32,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 8258,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -20.35,
-            "data": [
-              0,
-              -8.72,
-              -17.44,
-              -22.97,
-              -26.16,
-              -20.35,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "100% of [Lightning] Damage [Conversion|Converted] to [Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_lightning_damage_%_to_convert_to_cold"
-              ]
-            },
-            {
-              "text": "+(10-20) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "(25-35)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Freeze|Freeze] Buildup",
-              "optional": false,
-              "statIds": [
-                "hit_damage_freeze_multiplier_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 32",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 354,
-          "itemId": "Levinstone Topaz Ring",
-          "detailsId": "levinstone-topaz-ring",
-          "name": "Levinstone",
-          "baseType": "Topaz Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9TdG9uZU9mT25kYXIiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c79d385052/StoneOfOndar.png",
-          "flavourText": "Highgate held other secrets.",
-          "levelRequired": 16,
-          "category": "Ring",
-          "primaryValue": 0.00274,
-          "listingCount": 2109,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -60.12,
-            "data": [
-              0,
-              -13.1,
-              -17.32,
-              12.08,
-              60.41,
-              -60.12,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(40-60) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "(10-20)% increased chance to [Shock]",
-              "optional": false,
-              "statIds": [
-                "shock_chance_+%"
-              ]
-            },
-            {
-              "text": "Lightning Skills [Chain] +1 times",
-              "optional": false,
-              "statIds": [
-                "lightning_skill_additional_chains"
-              ]
-            },
-            {
-              "text": "(10-20)% increased [BuffMagnitude|Magnitude] of [Shock|Shock] you inflict",
-              "optional": false,
-              "statIds": [
-                "shock_effect_+%"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 16",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 846,
-          "itemId": "Reins of the Lord Scarlet Pendant",
-          "detailsId": "reins-of-the-lord-scarlet-pendant",
-          "name": "Reins of the Lord",
-          "baseType": "Scarlet Pendant",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9VbmlxdWVzL1JlaW5zT2ZUaGVMb3JkIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4c8ba9fa57/ReinsOfTheLord.png",
-          "flavourText": "\"My wife, her sons, the city of Sarn – all deserve death. Let their ungrateful blood flow.\r\nLet the city burn. Drink your fill of their penance. Tonight, we begin anew.\"\r\n- Emperor Romira Phrecian",
-          "levelRequired": 60,
-          "category": "Amulet",
-          "primaryValue": 0.00274,
-          "listingCount": 6585,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -73.42,
-            "data": [
-              0,
-              -8.54,
-              -17.46,
-              -48.5,
-              -45.2,
-              -73.42,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "(15-25)% of Skill Mana Costs [StatConversion|Converted] to Life Costs",
-              "optional": false,
-              "statIds": [
-                "base_skill_cost_life_instead_of_mana_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(25-50)% increased [Armour]",
-              "optional": false,
-              "statIds": [
-                "physical_damage_reduction_rating_+%"
-              ]
-            },
-            {
-              "text": "+(175-225) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [BuffMagnitude|Magnitude] of [Bleeding|Bleeding] you inflict",
-              "optional": false,
-              "statIds": [
-                "base_bleeding_effect_+%"
-              ]
-            },
-            {
-              "text": "[LifeLoss|Losing Life] causes you to gain that much [CorruptedBlood|Corrupted Blood]",
-              "optional": false,
-              "statIds": [
-                "gain_corrupted_blood_equal_to_life_you_lose"
-              ]
-            },
-            {
-              "text": "(25-94)% reduced additional [LifeLoss|Life Loss] from [CorruptedBlood|Corrupted Blood]",
-              "optional": false,
-              "statIds": [
-                "extra_life_loss_+%_from_corrupted_blood"
-              ]
-            },
-            {
-              "text": "When [CorruptedBlood|Corrupted Blood] reaches half your maximum Life, remove it to gain [PetrifiedBlood|Petrified Blood]",
-              "optional": false,
-              "statIds": [
-                "remove_corrupted_blood_when_corrupted_blood_reaches_maximum_to_gain_petrified_blood"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 60",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 342,
-          "itemId": "Blistering Bond Ruby Ring",
-          "detailsId": "blistering-bond-ruby-ring",
-          "name": "Blistering Bond",
-          "baseType": "Ruby Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9CbGlzdGVyaW5nQm9uZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/624abc8043/BlisteringBond.png",
-          "flavourText": "\"The Brotherhood of Silence does not set out to torture our targets.\r\nExcruciating pain is simply a byproduct of certain... necessary methods.\"",
-          "levelRequired": 8,
-          "category": "Ring",
-          "primaryValue": 0.00245,
-          "listingCount": 4284,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -28.78,
-            "data": [
-              0,
-              -11.63,
-              -17.44,
-              -23.26,
-              -26.16,
-              -28.78,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(40-60) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(20-30)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "-(15-10)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "You take [Fire] Damage instead of [Physical] Damage from [Bleeding]",
-              "optional": false,
-              "statIds": [
-                "bleeding_damage_on_self_taken_as_fire_instead"
-              ]
-            },
-            {
-              "text": "[Fire|Fire Damage] also [Contributes] to [Bleeding|Bleeding] [BuffMagnitude|Magnitude]",
-              "optional": false,
-              "statIds": [
-                "fire_damage_can_inflict_bleeding"
-              ]
-            },
-            {
-              "text": "[Bleeding] you inflict deals [Fire|Fire Damage] instead of [Physical|Physical Damage]",
-              "optional": false,
-              "statIds": [
-                "bleed_damage_applies_as_fire_instead_of_physical"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 8",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 347,
           "itemId": "Beacon of Azis Solar Amulet",
           "detailsId": "beacon-of-azis-solar-amulet",
@@ -68850,11 +68921,11 @@
           "flavourText": "The homeguard signalled for aid against a surprise attack,\r\nbut it was not their dekharas that responded.\r\nIt was Solerai herself.",
           "levelRequired": 30,
           "category": "Amulet",
-          "primaryValue": 0.00245,
-          "listingCount": 9208,
+          "primaryValue": 0.00234,
+          "listingCount": 9930,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -29.6,
+            "totalChange": -32.76,
             "data": [
               0,
               -12.64,
@@ -68862,7 +68933,7 @@
               -29.02,
               -77.01,
               -29.6,
-              null
+              -32.76
             ]
           },
           "implicitModifiers": [
@@ -68912,162 +68983,6 @@
           ]
         },
         {
-          "id": 355,
-          "itemId": "The Burrower Topaz Ring",
-          "detailsId": "the-burrower-topaz-ring",
-          "name": "The Burrower",
-          "baseType": "Topaz Ring",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvVW5pcXVlcy9UaGVCdXJyb3dlciIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/27fc2ce96e/TheBurrower.png",
-          "flavourText": "It coils deeper and deeper\r\nIt slithers between thoughts\r\nIt lies beneath the valley\r\nIt lies in our minds",
-          "levelRequired": 16,
-          "category": "Ring",
-          "primaryValue": 0.00245,
-          "listingCount": 3867,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -28.78,
-            "data": [
-              0,
-              -11.63,
-              -17.44,
-              -22.97,
-              -26.16,
-              -28.78,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "-10% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(20-30)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "(30-50)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "[Lightning] Damage of Enemies [Hit|Hitting] you is [Unlucky]",
-              "optional": false,
-              "statIds": [
-                "enemies_extra_damage_rolls_with_lightning_damage"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 16",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 358,
-          "itemId": "Birthright Buckle Wide Belt",
-          "detailsId": "birthright-buckle-wide-belt",
-          "name": "Birthright Buckle",
-          "baseType": "Wide Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CaXJ0aHJpZ2h0QnVja2xlIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5549f2f4ca/BirthrightBuckle.png",
-          "flavourText": "Some families have peculiar gifts...",
-          "levelRequired": 14,
-          "category": "Belt",
-          "primaryValue": 0.00245,
-          "listingCount": 10000,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -29.6,
-            "data": [
-              0,
-              -12.64,
-              -21.26,
-              -29.02,
-              -27.01,
-              -29.6,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Flask|Flask] Charges gained",
-              "optional": false,
-              "statIds": [
-                "flask_charges_gained_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(100-150) to [Armour]",
-              "optional": false,
-              "statIds": [
-                "base_physical_damage_reduction_rating"
-              ]
-            },
-            {
-              "text": "(10-15)% reduced [Flask|Flask] Charges used",
-              "optional": false,
-              "statIds": [
-                "flask_charges_used_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased [Flask|Flask] Charges gained",
-              "optional": false,
-              "statIds": [
-                "flask_charges_gained_+%"
-              ]
-            },
-            {
-              "text": "Life [Flask|Flasks] used while on [LowLife|Low Life] apply Recovery Instantly",
-              "optional": false,
-              "statIds": [
-                "life_flask_recovery_is_instant_while_on_low_life"
-              ]
-            },
-            {
-              "text": "Mana [Flask|Flasks] used while on [LowMana|Low Mana] apply Recovery Instantly",
-              "optional": false,
-              "statIds": [
-                "mana_flask_recovery_is_instant_while_on_low_mana"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 14",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 526,
           "itemId": "Cat O' Nine Tails Utility Belt",
           "detailsId": "cat-o-nine-tails-utility-belt",
@@ -69077,11 +68992,11 @@
           "flavourText": "A Templar thinks he's righteous for flogging\r\nhimself once for every ten lashings he gives.",
           "levelRequired": 55,
           "category": "Belt",
-          "primaryValue": 0.00245,
-          "listingCount": 3907,
+          "primaryValue": 0.00234,
+          "listingCount": 4012,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -28.78,
+            "totalChange": -31.98,
             "data": [
               0,
               -11.63,
@@ -69089,7 +69004,7 @@
               -28.2,
               -26.16,
               -28.78,
-              null
+              -31.98
             ]
           },
           "implicitModifiers": [
@@ -69792,6 +69707,183 @@
           ]
         },
         {
+          "id": 358,
+          "itemId": "Birthright Buckle Wide Belt",
+          "detailsId": "birthright-buckle-wide-belt",
+          "name": "Birthright Buckle",
+          "baseType": "Wide Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9CaXJ0aHJpZ2h0QnVja2xlIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5549f2f4ca/BirthrightBuckle.png",
+          "flavourText": "Some families have peculiar gifts...",
+          "levelRequired": 14,
+          "category": "Belt",
+          "primaryValue": 0.00076,
+          "listingCount": 20572,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -78.16,
+            "data": [
+              0,
+              -12.64,
+              -21.26,
+              -29.02,
+              -27.01,
+              -29.6,
+              -78.16
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask|Flask] Charges gained",
+              "optional": false,
+              "statIds": [
+                "flask_charges_gained_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(100-150) to [Armour]",
+              "optional": false,
+              "statIds": [
+                "base_physical_damage_reduction_rating"
+              ]
+            },
+            {
+              "text": "(10-15)% reduced [Flask|Flask] Charges used",
+              "optional": false,
+              "statIds": [
+                "flask_charges_used_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased [Flask|Flask] Charges gained",
+              "optional": false,
+              "statIds": [
+                "flask_charges_gained_+%"
+              ]
+            },
+            {
+              "text": "Life [Flask|Flasks] used while on [LowLife|Low Life] apply Recovery Instantly",
+              "optional": false,
+              "statIds": [
+                "life_flask_recovery_is_instant_while_on_low_life"
+              ]
+            },
+            {
+              "text": "Mana [Flask|Flasks] used while on [LowMana|Low Mana] apply Recovery Instantly",
+              "optional": false,
+              "statIds": [
+                "mana_flask_recovery_is_instant_while_on_low_mana"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 14",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 784,
+          "itemId": "Umbilicus Immortalis Rawhide Belt",
+          "detailsId": "umbilicus-immortalis-rawhide-belt",
+          "name": "Umbilicus Immortalis",
+          "baseType": "Rawhide Belt",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9VbWJpbGljdXNJbW1vcnRhbGlzIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72e5991990/UmbilicusImmortalis.png",
+          "flavourText": "\"The power of rebirth rivals that of immortality.\"\r\n- Icius Perandus, Antiquities Collection, Item 3",
+          "levelRequired": 24,
+          "category": "Belt",
+          "primaryValue": 0.00076,
+          "listingCount": 7630,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -78.16,
+            "data": [
+              0,
+              -12.64,
+              -78.74,
+              -80.17,
+              -77.59,
+              -79.02,
+              -78.16
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Has (1-2) [Charm] Slots",
+              "optional": false,
+              "statIds": [
+                "local_charm_slots"
+              ]
+            },
+            {
+              "text": "(30-40)% increased Life Recovery from [Flask|Flasks]",
+              "optional": false,
+              "statIds": [
+                "flask_life_to_recover_+%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(20-30) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] have (20-30)% increased maximum Life",
+              "optional": false,
+              "statIds": [
+                "minion_maximum_life_+%"
+              ]
+            },
+            {
+              "text": "Your Life [Flask] also applies to your [Minion|Minions]",
+              "optional": false,
+              "statIds": [
+                "your_life_flasks_also_apply_to_your_minions"
+              ]
+            },
+            {
+              "text": "Life [Flask|Flasks] gain 0.5 charges per Second",
+              "optional": false,
+              "statIds": [
+                "generate_x_charges_for_life_flasks_per_minute"
+              ]
+            },
+            {
+              "text": "[Undead] [Minion|Minions] cannot be killed",
+              "optional": false,
+              "statIds": [
+                "undead_minions_cannot_die"
+              ]
+            },
+            {
+              "text": "Undead Minions deal 5% less damage per 5% of maximum Life they have missing",
+              "optional": false,
+              "statIds": [
+                "undead_minions_damage_+%_final_per_5%_of_maximum_life_missing"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 24",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 786,
           "itemId": "Siegebreaker Ornate Belt",
           "detailsId": "siegebreaker-ornate-belt",
@@ -70100,98 +70192,6 @@
               "optional": false
             }
           ]
-        },
-        {
-          "id": 784,
-          "itemId": "Umbilicus Immortalis Rawhide Belt",
-          "detailsId": "umbilicus-immortalis-rawhide-belt",
-          "name": "Umbilicus Immortalis",
-          "baseType": "Rawhide Belt",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9VbWJpbGljdXNJbW1vcnRhbGlzIiwidyI6MiwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72e5991990/UmbilicusImmortalis.png",
-          "flavourText": "\"The power of rebirth rivals that of immortality.\"\r\n- Icius Perandus, Antiquities Collection, Item 3",
-          "levelRequired": 24,
-          "category": "Belt",
-          "primaryValue": 0.00073,
-          "listingCount": 7345,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -79.02,
-            "data": [
-              0,
-              -12.64,
-              -78.74,
-              -80.17,
-              -77.59,
-              -79.02,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Has (1-2) [Charm] Slots",
-              "optional": false,
-              "statIds": [
-                "local_charm_slots"
-              ]
-            },
-            {
-              "text": "(30-40)% increased Life Recovery from [Flask|Flasks]",
-              "optional": false,
-              "statIds": [
-                "flask_life_to_recover_+%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(20-30) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] have (20-30)% increased maximum Life",
-              "optional": false,
-              "statIds": [
-                "minion_maximum_life_+%"
-              ]
-            },
-            {
-              "text": "Your Life [Flask] also applies to your [Minion|Minions]",
-              "optional": false,
-              "statIds": [
-                "your_life_flasks_also_apply_to_your_minions"
-              ]
-            },
-            {
-              "text": "Life [Flask|Flasks] gain 0.5 charges per Second",
-              "optional": false,
-              "statIds": [
-                "generate_x_charges_for_life_flasks_per_minute"
-              ]
-            },
-            {
-              "text": "[Undead] [Minion|Minions] cannot be killed",
-              "optional": false,
-              "statIds": [
-                "undead_minions_cannot_die"
-              ]
-            },
-            {
-              "text": "Undead Minions deal 5% less damage per 5% of maximum Life they have missing",
-              "optional": false,
-              "statIds": [
-                "undead_minions_damage_+%_final_per_5%_of_maximum_life_missing"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 24",
-              "optional": false
-            }
-          ]
         }
       ]
     },
@@ -70221,8 +70221,8 @@
           }
         ],
         "rates": {
-          "exalted": 368.5,
-          "chaos": 16.74
+          "exalted": 345.5,
+          "chaos": 13.45
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -70238,19 +70238,19 @@
           "flavourText": "Her skin crawled at the sound of its cries. Something stirred\r\nwithin the basin. She opened a vein, blood streaming\r\ninto the hungry vial. In time, she too would be fed.",
           "levelRequired": 60,
           "category": "[Flask]",
-          "primaryValue": 1.67,
-          "listingCount": 4692,
+          "primaryValue": 1.49,
+          "listingCount": 5507,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -15.0,
+            "totalChange": -27.85,
             "data": [
               0,
-              4.76,
-              1.65,
-              -11.39,
-              -20.55,
-              -13.42,
-              -15.0
+              -2.97,
+              -15.41,
+              -24.16,
+              -17.36,
+              -18.86,
+              -27.85
             ]
           },
           "explicitModifiers": [
@@ -70320,19 +70320,19 @@
           "flavourText": "\"How do I cope with what I witnessed on Wraeclast?\r\nThank the Ancestors! My cup, it overflows.\"\r\n- Lavianga, former advisor to Kaom",
           "levelRequired": 49,
           "category": "[Flask]",
-          "primaryValue": 1.43,
-          "listingCount": 1581,
+          "primaryValue": 1.34,
+          "listingCount": 2181,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 39.53,
+            "totalChange": 44.34,
             "data": [
               0,
-              -9.36,
-              -19.52,
-              -9.04,
-              5.77,
-              17.04,
-              39.53
+              -11.2,
+              0.36,
+              16.7,
+              29.13,
+              53.95,
+              44.34
             ]
           },
           "explicitModifiers": [
@@ -70378,19 +70378,19 @@
           "flavourText": "Uhtred drank. Verisium burned through his veins.\r\nHe gazed at death's face. With all his strength,\r\nhe turned instead to the stars, and witnessed Truth.",
           "levelRequired": 50,
           "category": "[Flask]",
-          "primaryValue": 0.4778,
-          "listingCount": 3231,
+          "primaryValue": 0.5205,
+          "listingCount": 3568,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 203.6,
+            "totalChange": 147.0,
             "data": [
               0,
-              33.89,
-              56.94,
-              54.92,
-              52.78,
-              154.6,
-              203.6
+              17.21,
+              15.7,
+              14.11,
+              90.18,
+              126.7,
+              147.0
             ]
           },
           "explicitModifiers": [
@@ -70448,65 +70448,6 @@
           ]
         },
         {
-          "id": 375,
-          "itemId": "Olroth's Resolve Ultimate Life Flask",
-          "detailsId": "olroths-resolve-ultimate-life-flask",
-          "name": "Olroth's Resolve",
-          "baseType": "Ultimate Life Flask",
-          "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9PbHJvdGhzUmVzb2x2ZSIsInciOjEsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIiLCJsZXZlbCI6MX1d/8c4fbaeb37/OlrothsResolve.png",
-          "flavourText": "Olroth the Gallant,\r\ntireless and true,\r\nhe fights for me,\r\nhe fights for you!",
-          "levelRequired": 60,
-          "category": "[Flask]",
-          "primaryValue": 0.05973,
-          "listingCount": 963,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -24.1,
-            "data": [
-              0,
-              7.12,
-              4.63,
-              -48.36,
-              1.86,
-              27.32,
-              -24.1
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(100-150)% increased Charges per use",
-              "optional": false,
-              "statIds": [
-                "local_charges_used_+%",
-                "local_flask_consume_charges_used_+%_when_used"
-              ]
-            },
-            {
-              "text": "Lose 50% of current [Ward|Runic Ward] when Effect ends to gain\n200% of that amount as [Guard] for 10 seconds",
-              "optional": false,
-              "statIds": [
-                "local_flask_life_recovery_from_flasks_instead_recovers_ward"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "Recovers (920-1104) Life over 3 Seconds",
-              "optional": false
-            },
-            {
-              "text": "Consumes (20-25) of 75 Charges on use",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 60",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 376,
           "itemId": "Melting Maelstrom Ultimate Mana Flask",
           "detailsId": "melting-maelstrom-ultimate-mana-flask",
@@ -70516,19 +70457,19 @@
           "flavourText": "What is life, but a dreamlike spiral of panic?",
           "levelRequired": 60,
           "category": "[Flask]",
-          "primaryValue": 0.05973,
-          "listingCount": 1370,
+          "primaryValue": 0.1487,
+          "listingCount": 1372,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -24.1,
+            "totalChange": 76.42,
             "data": [
               0,
-              7.12,
-              -0.61,
-              3.28,
-              1.86,
-              27.32,
-              -24.1
+              -7.21,
+              -3.58,
+              -4.91,
+              18.86,
+              -29.15,
+              76.42
             ]
           },
           "explicitModifiers": [
@@ -70580,6 +70521,65 @@
           ]
         },
         {
+          "id": 375,
+          "itemId": "Olroth's Resolve Ultimate Life Flask",
+          "detailsId": "olroths-resolve-ultimate-life-flask",
+          "name": "Olroth's Resolve",
+          "baseType": "Ultimate Life Flask",
+          "icon": "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9PbHJvdGhzUmVzb2x2ZSIsInciOjEsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIiLCJsZXZlbCI6MX1d/8c4fbaeb37/OlrothsResolve.png",
+          "flavourText": "Olroth the Gallant,\r\ntireless and true,\r\nhe fights for me,\r\nhe fights for you!",
+          "levelRequired": 60,
+          "category": "[Flask]",
+          "primaryValue": 0.07436,
+          "listingCount": 1035,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -11.79,
+            "data": [
+              0,
+              -2.33,
+              -51.79,
+              -4.91,
+              18.86,
+              -29.15,
+              -11.79
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(100-150)% increased Charges per use",
+              "optional": false,
+              "statIds": [
+                "local_charges_used_+%",
+                "local_flask_consume_charges_used_+%_when_used"
+              ]
+            },
+            {
+              "text": "Lose 50% of current [Ward|Runic Ward] when Effect ends to gain\n200% of that amount as [Guard] for 10 seconds",
+              "optional": false,
+              "statIds": [
+                "local_flask_life_recovery_from_flasks_instead_recovers_ward"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "Recovers (920-1104) Life over 3 Seconds",
+              "optional": false
+            },
+            {
+              "text": "Consumes (20-25) of 75 Charges on use",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 60",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 529,
           "itemId": "Opportunity Ultimate Life Flask",
           "detailsId": "opportunity-ultimate-life-flask",
@@ -70589,19 +70589,19 @@
           "flavourText": "\"Calculations complete, and He is assembled.\r\nOur immaculate tactics are set in motion.\"",
           "levelRequired": 60,
           "category": "[Flask]",
-          "primaryValue": 0.03534,
-          "listingCount": 8216,
+          "primaryValue": 0.04341,
+          "listingCount": 8513,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 114.4,
+            "totalChange": 27.71,
             "data": [
               0,
-              106.2,
-              51.09,
-              59.16,
-              62.01,
-              70.02,
-              114.4
+              -26.74,
+              -22.83,
+              -21.45,
+              -17.56,
+              3.97,
+              27.71
             ]
           },
           "explicitModifiers": [
@@ -70683,19 +70683,19 @@
           "flavourText": "\"Tukohama may be asleep, but he still gives us his strength. A small\r\nneedle, an offering, and a vial... drink deeply, my son, and you\r\nwill more than survive the coming battle... you will thrive.\"",
           "levelRequired": 40,
           "category": "[Flask]",
-          "primaryValue": 0.00271,
-          "listingCount": 8141,
+          "primaryValue": 0.00289,
+          "listingCount": 8360,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.88,
+            "totalChange": -57.93,
             "data": [
               0,
-              108.2,
-              -5.76,
-              76.67,
-              223.6,
-              69.7,
-              -17.88
+              -54.73,
+              -15.14,
+              55.46,
+              -18.49,
+              -60.55,
+              -57.93
             ]
           },
           "explicitModifiers": [
@@ -70788,8 +70788,8 @@
           }
         ],
         "rates": {
-          "exalted": 368.5,
-          "chaos": 16.74
+          "exalted": 345.5,
+          "chaos": 13.45
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -70809,15 +70809,15 @@
           "listingCount": 396,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 6.51,
+            "totalChange": 13.92,
             "data": [
               0,
-              -6.51,
-              -5.33,
-              -3.55,
-              -2.96,
-              5.33,
-              6.51
+              1.27,
+              3.16,
+              3.8,
+              12.66,
+              13.92,
+              null
             ]
           },
           "implicitModifiers": [
@@ -70908,15 +70908,15 @@
           "listingCount": 1932,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -64.37,
+            "totalChange": -71.66,
             "data": [
               0,
-              25.72,
-              -42.69,
-              -36.97,
-              -36.24,
-              -60.23,
-              -64.37
+              -54.42,
+              -49.86,
+              -49.29,
+              -68.37,
+              -71.66,
+              null
             ]
           },
           "implicitModifiers": [
@@ -70974,15 +70974,15 @@
           "listingCount": 515,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 21.53,
+            "totalChange": 19.91,
             "data": [
               0,
-              1.36,
-              -1.0,
-              -7.83,
-              18.62,
-              39.01,
-              21.53
+              -2.33,
+              -9.06,
+              17.03,
+              37.15,
+              19.91,
+              null
             ]
           },
           "implicitModifiers": [
@@ -71040,15 +71040,15 @@
           "listingCount": 3840,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 2.0,
+            "totalChange": -5.53,
             "data": [
               0,
-              7.97,
-              5.46,
-              4.1,
-              -9.26,
-              28.33,
-              2.0
+              -2.33,
+              -3.58,
+              -15.96,
+              18.86,
+              -5.53,
+              null
             ]
           },
           "implicitModifiers": [
@@ -71109,19 +71109,19 @@
           "flavourText": "Among the Templars, a secret few ate the sins of others.\r\nThey bore this burden to empower their hidden Order.",
           "levelRequired": 40,
           "category": "Charm",
-          "primaryValue": 0.05973,
-          "listingCount": 2968,
+          "primaryValue": 0.03183,
+          "listingCount": 3651,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 51.02,
+            "totalChange": -24.48,
             "data": [
               0,
-              6.57,
-              4.1,
-              2.76,
-              -26.42,
-              26.68,
-              51.02
+              -2.33,
+              -3.58,
+              -30.96,
+              18.86,
+              41.71,
+              -24.48
             ]
           },
           "implicitModifiers": [
@@ -71186,15 +71186,15 @@
           "listingCount": 1693,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.69,
+            "totalChange": -19.6,
             "data": [
               0,
-              2.38,
-              -21.33,
-              -26.34,
-              -32.51,
-              -44.74,
-              -17.69
+              -23.16,
+              -28.05,
+              -34.07,
+              -46.02,
+              -19.6,
+              null
             ]
           },
           "implicitModifiers": [
@@ -71255,19 +71255,19 @@
           "flavourText": "They found a crying child tied to a frozen pyre.\r\nShe was clad in ice, but the village was ash.",
           "levelRequired": 32,
           "category": "Charm",
-          "primaryValue": 0.01357,
-          "listingCount": 5644,
+          "primaryValue": 0.01447,
+          "listingCount": 5396,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 2.96,
+            "totalChange": -28.54,
             "data": [
               0,
-              53.64,
-              39.38,
-              10.55,
-              21.55,
-              6.3,
-              2.96
+              -9.28,
+              -28.05,
+              -20.89,
+              -30.81,
+              -32.99,
+              -28.54
             ]
           },
           "implicitModifiers": [
@@ -71332,15 +71332,15 @@
           "listingCount": 4960,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.6,
+            "totalChange": 5.44,
             "data": [
               0,
-              -21.85,
-              -7.89,
-              -13.81,
-              -39.23,
-              -36.19,
-              -17.6
+              17.86,
+              10.29,
+              -22.23,
+              -18.35,
+              5.44,
+              null
             ]
           },
           "implicitModifiers": [
@@ -71405,15 +71405,15 @@
           "listingCount": 4081,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.6,
+            "totalChange": -47.28,
             "data": [
               0,
-              56.3,
-              -5.46,
-              -11.53,
-              -18.97,
-              -15.02,
-              -17.6
+              -39.51,
+              -43.4,
+              -48.16,
+              -45.63,
+              -47.28,
+              null
             ]
           },
           "implicitModifiers": [
@@ -71474,19 +71474,19 @@
           "flavourText": "Devotees of the Goddess of Lust\r\nneeded never fear her sting.",
           "levelRequired": 24,
           "category": "Charm",
-          "primaryValue": 0.00271,
-          "listingCount": 7111,
+          "primaryValue": 0.00289,
+          "listingCount": 7420,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -17.88,
+            "totalChange": -15.74,
             "data": [
               0,
-              3.94,
-              -5.76,
-              -11.82,
-              -19.09,
-              -15.15,
-              -17.88
+              -9.33,
+              -15.16,
+              -22.16,
+              -18.37,
+              -20.99,
+              -15.74
             ]
           },
           "implicitModifiers": [
@@ -71551,15 +71551,15 @@
           "listingCount": 7196,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -25.15,
+            "totalChange": -27.99,
             "data": [
               0,
-              3.94,
-              -6.06,
-              -13.94,
-              -26.36,
-              -24.85,
-              -25.15
+              -9.62,
+              -17.2,
+              -29.15,
+              -27.7,
+              -27.99,
+              null
             ]
           },
           "implicitModifiers": [
@@ -71625,15 +71625,15 @@
           "listingCount": 9001,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -25.15,
+            "totalChange": -27.99,
             "data": [
               0,
-              3.94,
-              -5.76,
-              -11.82,
-              -19.09,
-              -24.85,
-              -25.15
+              -9.33,
+              -15.16,
+              -22.16,
+              -27.7,
+              -27.99,
+              null
             ]
           },
           "implicitModifiers": [
