@@ -137,11 +137,6 @@ public class SettingsViewModel : Screen
     public string ItemCatalogStatus => _itemCatalogStatus ?? $"Catalog version {ItemDataLoader.Default.Current.GamePatch}";
 
     /// <summary>
-    /// Gets a value indicating whether HasHotkeys.
-    /// </summary>
-    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || HideoutHotkey.HasKeyCode || KingsmarchHotkey.HasKeyCode;
-
-    /// <summary>
     /// Gets the version.
     /// </summary>
     public string Version
@@ -926,22 +921,6 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Clears the shortcuts on the Overlays tab.
-    /// </summary>
-    public async Task ResetHotkeys()
-    {
-        var result = await ShowMessage("Reset hotkeys?", "This clears the shortcuts on this tab when you save.", MessageDialogStyle.AffirmativeAndNegative);
-        if (result != MessageDialogResult.Affirmative)
-        {
-            return;
-        }
-
-        BuildViewHotkey.Remove();
-        HideoutHotkey.Remove();
-        KingsmarchHotkey.Remove();
-    }
-
-    /// <summary>
     /// Set the tab index to lurker pro.
     /// </summary>
     public void OpenLurkerPro()
@@ -1332,7 +1311,6 @@ public class SettingsViewModel : Screen
         if (e.PropertyName is nameof(HotkeyViewModel.KeyCode) or nameof(HotkeyViewModel.Modifier))
         {
             _hotkeyDraftModified = true;
-            NotifyOfPropertyChange(() => HasHotkeys);
             Modified = true;
         }
     }

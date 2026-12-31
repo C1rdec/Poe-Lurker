@@ -547,6 +547,26 @@
                         </Border>
                     </Grid>
 
+                    <Border Margin="0,8,0,0" Padding="12,6" Style="{StaticResource Overlays.FeatureCard}">
+                        <Grid MinHeight="46">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="52" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Show in all areas" />
+                                <TextBlock Style="{StaticResource Overlays.FeatureHint}"
+                                           Text="Show life and mana overlays outside hideouts and towns."
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Controls:ToggleSwitch Grid.Column="1"
+                                                   HorizontalAlignment="Right"
+                                                   AutomationProperties.Name="Show life and mana overlays in all areas"
+                                                   IsOn="{Binding ShowBulbOverlaysInAllAreas}"
+                                                   Style="{StaticResource Settings.Switch}" />
+                        </Grid>
+                    </Border>
+
                     <TextBlock Margin="0,15,0,8" Style="{StaticResource Overlays.SectionHeading}" Text="Quick access" />
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -630,16 +650,6 @@
                             </StackPanel>
                         </Border>
                     </Grid>
-
-                    <Button x:Name="ResetHotkeys"
-                            Margin="0,10,0,0"
-                            HorizontalAlignment="Right"
-                            Content="Reset hotkeys"
-                            FontFamily="pack://application:,,,/Assets/#Fontin"
-                            FontSize="15"
-                            MinHeight="30"
-                            Style="{StaticResource BuildOverlay.BevelButton}"
-                            Visibility="{Binding HasHotkeys, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
             </TabItem>
             <TabItem Header="Trade" Tag="{x:Static models:SettingsTab.Trade}">
@@ -695,8 +705,8 @@
                             <TextBlock Margin="0,8,0,0"
                                        Text="{Binding TradeTestStatus}"
                                        Style="{StaticResource BuildOverlay.Hint}" />
+                            <views:SettingsMessageView Margin="0,16,0,0" />
                         </StackPanel>
-                        <views:SettingsMessageView Margin="0,16,0,0" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -719,24 +729,14 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="42" />
                                     <RowDefinition Height="42" />
-                                    <RowDefinition Height="42" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="160" />
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="50" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Always visible" />
-                                <Controls:ToggleSwitch Grid.Column="2"
-                                                       AutomationProperties.Name="Show life and mana overlays in all areas"
-                                                       ToolTip="Show life and mana overlays in all areas"
-                                                       IsOn="{Binding ShowBulbOverlaysInAllAreas}"
-                                                       Style="{StaticResource Settings.Switch}" />
-                                <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-
-                                <TextBlock Grid.Row="1" Style="{StaticResource BuildOverlay.RowLabel}" Text="Life Foreground" />
-                                <colorpicker:PortableColorPicker Grid.Row="1"
-                                                                 Grid.Column="1"
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Life Foreground" />
+                                <colorpicker:PortableColorPicker Grid.Column="1"
                                                                  Width="120"
                                                                  Height="28"
                                                                  Margin="8,0"
@@ -747,11 +747,11 @@
                                                                  ShowAlpha="False"
                                                                  ShowFractionalPart="False"
                                                                  Style="{StaticResource DefaultColorPickerStyle}" />
-                                <Rectangle Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
-                                <TextBlock Grid.Row="2"
+                                <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
+                                <TextBlock Grid.Row="1"
                                            Style="{StaticResource BuildOverlay.RowLabel}"
                                            Text="UI Scaling" />
-                                <Slider Grid.Row="2"
+                                <Slider Grid.Row="1"
                                         Grid.Column="1"
                                         Controls:SliderHelper.ChangeValueBy="SmallChange"
                                         Controls:SliderHelper.EnableMouseWheel="MouseHover"
@@ -762,7 +762,7 @@
                                         SmallChange="0.1"
                                         Value="{Binding TradebarScaling}"
                                         Style="{StaticResource Settings.Slider}" />
-                                <TextBlock Grid.Row="2"
+                                <TextBlock Grid.Row="1"
                                            Grid.Column="2"
                                            Style="{StaticResource BuildOverlay.Value}"
                                            Text="{Binding TradebarScaling, StringFormat={}{0:0.0}x}" />

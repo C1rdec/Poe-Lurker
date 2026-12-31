@@ -32,7 +32,7 @@ public sealed class Settings
         ToolTipEnabled = true;
         ClipboardEnabled = true;
         AutoKickEnabled = true;
-        AutoWhisperEnabled = true;
+        AutoWhisperEnabled = false;
         HideInBackground = true;
         HideoutEnabled = true;
         BuildViewEnabled = true;
@@ -51,7 +51,7 @@ public sealed class Settings
         ItemAlertLifeThreshold = ItemScoreOptions.DefaultLifeThreshold;
         TradebarScaling = DefaultTradebarScaling;
         DivineRatioEnabled = true;
-        FactionWarEnabled = true;
+        FactionWarEnabled = false;
         LifeForeground = "#FFFFFFFF";
         ToolTipDelay = 1000;
     }

@@ -279,9 +279,10 @@ public class ServiceTests
         Assert.Equal(0.25, service.AlertVolume);
         Assert.False(service.IncomingTradeEnabled);
         Assert.False(service.OutgoingTradeEnabled);
+        Assert.False(service.AutoWhisperEnabled);
         Assert.False(service.AffixLensEnabled);
         Assert.True(service.DivineRatioEnabled);
-        Assert.True(service.FactionWarEnabled);
+        Assert.False(service.FactionWarEnabled);
         Assert.True(service.BuildViewEnabled);
         service.Save();
         service.Save(raiseEvent: false);

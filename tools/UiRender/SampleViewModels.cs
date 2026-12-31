@@ -298,8 +298,6 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public HotkeySampleViewModel BuildViewHotkey { get; set; } = new("Build View", Modifiers.Control, KeyCode.F8);
 
-    public bool HasHotkeys => BuildViewHotkey.HasKeyCode || HideoutHotkey.HasKeyCode || KingsmarchHotkey.HasKeyCode;
-
     public bool HideoutEnabled { get; set; } = true;
 
     public bool BuildViewEnabled { get; set; } = true;
