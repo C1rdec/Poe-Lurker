@@ -156,6 +156,8 @@ public class BuildViewModel : PoeOverlayBase
 
     #region Properties
 
+    protected override bool IsOverlayEnabled => SettingsService.BuildViewEnabled;
+
     /// <summary>
     /// Gets the scale applied to the overlay content.
     /// </summary>
@@ -1045,7 +1047,6 @@ public class BuildViewModel : PoeOverlayBase
         _mouseLurker.MouseLeftButtonUp += MouseLurker_MouseLeftButtonUp;
         BuildSelector.BuildSelected += BuildSelector_BuildSelected;
         _playerService.PlayerChanged += PlayerService_PlayerChanged;
-        SettingsService.OnSave += SettingsService_OnSave;
         _settings.PropertyChanged += Settings_PropertyChanged;
         ItemDataLoader.Default.CatalogChanged += OnCatalogChanged;
         BuildDetails?.RefreshCatalog();
@@ -1111,12 +1112,28 @@ public class BuildViewModel : PoeOverlayBase
     }
 
     /// <summary>
-    /// Refreshes the Patreon card when the pledge state is saved.
+    /// Applies the saved overlay setting and refreshes the Patreon card.
     /// </summary>
-    private void SettingsService_OnSave(object sender, EventArgs e)
+    protected override void OnSettingsSaved(object sender, EventArgs e)
     {
-        BuildDetails?.RefreshSupportCard();
-        NotifyOfPropertyChange(nameof(PlayerHideoutAlertEnabled));
+        base.OnSettingsSaved(sender, e);
+        Execute.BeginOnUIThread(() =>
+        {
+            if (!IsActive)
+            {
+                return;
+            }
+
+            if (!IsOverlayEnabled)
+            {
+                IsOpen = false;
+                IsSkillTreeOpen = false;
+            }
+
+            RefreshOverlayVisibility();
+            BuildDetails?.RefreshSupportCard();
+            NotifyOfPropertyChange(nameof(PlayerHideoutAlertEnabled));
+        });
     }
 
     /// <summary>
@@ -1143,7 +1160,6 @@ public class BuildViewModel : PoeOverlayBase
         _mouseLurker.MouseLeftButtonUp -= MouseLurker_MouseLeftButtonUp;
         _playerService.PlayerChanged -= PlayerService_PlayerChanged;
         BuildSelector.BuildSelected -= BuildSelector_BuildSelected;
-        SettingsService.OnSave -= SettingsService_OnSave;
         _settings.PropertyChanged -= Settings_PropertyChanged;
         _buildWatcher.Dispose();
         _plannerConfigWatcher.Dispose();

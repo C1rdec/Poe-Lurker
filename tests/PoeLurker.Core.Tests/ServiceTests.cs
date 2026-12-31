@@ -282,9 +282,23 @@ public class ServiceTests
         Assert.False(service.AffixLensEnabled);
         Assert.True(service.DivineRatioEnabled);
         Assert.True(service.FactionWarEnabled);
+        Assert.True(service.BuildViewEnabled);
         service.Save();
         service.Save(raiseEvent: false);
         Assert.Equal(new[] { "persist", "notify", "persist" }, calls);
+    }
+
+    [Fact]
+    public void BuildViewCanBeDisabledInSavedSettings()
+    {
+        var settings = new Settings { UserId = "saved-id" };
+        string savedSettings = null;
+        var service = new SettingsService(settings, () => savedSettings = JsonSerializer.Serialize(settings));
+
+        service.BuildViewEnabled = false;
+        service.Save();
+
+        Assert.False(JsonSerializer.Deserialize<Settings>(savedSettings)!.BuildViewEnabled);
     }
 
     [Fact]

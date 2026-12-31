@@ -11,9 +11,9 @@ public enum SettingsTab
     Audio,
 
     /// <summary>
-    /// The Hotkey tab.
+    /// The Overlays tab.
     /// </summary>
-    Hotkey,
+    Overlays,
 
     /// <summary>
     /// The Advanced tab.

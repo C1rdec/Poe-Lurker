@@ -17,6 +17,8 @@ public sealed class ItemInspectionWindowService
     private readonly SemaphoreSlim _windowGate = new(1);
     private ItemInspectionStreamViewModel _stream;
 
+    internal event EventHandler OpenStateChanged;
+
     public ItemInspectionWindowService(SettingsService settings, IWindowManager windowManager, ItemInspectionSession session)
     {
         _settings = settings;
@@ -48,12 +50,30 @@ public sealed class ItemInspectionWindowService
 
     internal bool IsOpen => _stream != null;
 
-    internal Task ShowAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null, bool resetPosition = false) =>
-        UpdateWindowAsync(mouse, item, clipboardText, resetPosition, toggle: false);
+    internal bool CanResetPosition => _stream is { IsActive: true };
 
-    internal Task ToggleAsync() => UpdateWindowAsync(null, null, null, resetPosition: false, toggle: true);
+    internal Task ShowAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null) =>
+        UpdateWindowAsync(mouse, item, clipboardText, toggle: false);
 
-    private async Task UpdateWindowAsync(MouseLurker mouse, PoeItem item, string clipboardText, bool resetPosition, bool toggle)
+    internal Task ToggleAsync() => UpdateWindowAsync(null, null, null, toggle: true);
+
+    internal async Task ResetPositionAsync()
+    {
+        await _windowGate.WaitAsync();
+        try
+        {
+            if (_stream is { IsActive: true } stream && stream.GetView() is ItemInspectionStreamView view)
+            {
+                view.ShowAtDefaultPosition();
+            }
+        }
+        finally
+        {
+            _windowGate.Release();
+        }
+    }
+
+    private async Task UpdateWindowAsync(MouseLurker mouse, PoeItem item, string clipboardText, bool toggle)
     {
         await _windowGate.WaitAsync();
         try
@@ -65,7 +85,7 @@ public sealed class ItemInspectionWindowService
                 return;
             }
 
-            var stream = open ?? new ItemInspectionStreamViewModel(_settings, resetPosition);
+            var stream = open ?? new ItemInspectionStreamViewModel(_settings);
             if (open == null)
             {
                 stream.Inspection.AttachSession(_session, this);
@@ -75,6 +95,7 @@ public sealed class ItemInspectionWindowService
                     if (args.WasClosed && _stream == stream)
                     {
                         _stream = null;
+                        OpenStateChanged?.Invoke(this, EventArgs.Empty);
                         DisableStreamerMode();
                     }
 
@@ -104,9 +125,9 @@ public sealed class ItemInspectionWindowService
                 throw;
             }
 
-            if (resetPosition && stream.GetView() is ItemInspectionStreamView view)
+            if (open == null && _stream == stream)
             {
-                view.ShowAtDefaultPosition();
+                OpenStateChanged?.Invoke(this, EventArgs.Empty);
             }
         }
         finally
@@ -149,10 +170,16 @@ public sealed class ItemInspectionWindowService
     private async Task CloseCoreAsync()
     {
         var stream = _stream;
+        if (stream == null)
+        {
+            return;
+        }
+
         _stream = null;
-        stream?.Inspection.StopObserving();
-        stream?.Inspection.DetachSession();
-        if (stream is { IsActive: true })
+        OpenStateChanged?.Invoke(this, EventArgs.Empty);
+        stream.Inspection.StopObserving();
+        stream.Inspection.DetachSession();
+        if (stream.IsActive)
         {
             await stream.TryCloseAsync();
         }

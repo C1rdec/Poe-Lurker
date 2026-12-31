@@ -14,9 +14,9 @@ using System.Windows.Controls;
 /// </summary>
 public partial class HotkeyView : UserControl
 {
-    /// <summary>The dependency property for the compact settings layout.</summary>
-    public static readonly DependencyProperty IsCompactProperty =
-        DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(HotkeyView));
+    /// <summary>The dependency property for the unassigned shortcut button label.</summary>
+    public static readonly DependencyProperty SetShortcutLabelProperty =
+        DependencyProperty.Register(nameof(SetShortcutLabel), typeof(string), typeof(HotkeyView), new PropertyMetadata("Set shortcut"));
 
     /// <summary>
     /// Initializes a new instance of the <see cref="HotkeyView"/> class.
@@ -26,10 +26,10 @@ public partial class HotkeyView : UserControl
         InitializeComponent();
     }
 
-    /// <summary>Gets or sets whether the editor is displayed inside a settings card.</summary>
-    public bool IsCompact
+    /// <summary>Gets or sets the label shown when no shortcut is assigned.</summary>
+    public string SetShortcutLabel
     {
-        get => (bool)GetValue(IsCompactProperty);
-        set => SetValue(IsCompactProperty, value);
+        get => (string)GetValue(SetShortcutLabelProperty);
+        set => SetValue(SetShortcutLabelProperty, value);
     }
 }

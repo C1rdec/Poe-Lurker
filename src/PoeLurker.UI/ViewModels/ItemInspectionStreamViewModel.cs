@@ -7,12 +7,10 @@ using PoeLurker.UI.Views;
 public sealed class ItemInspectionStreamViewModel : Screen
 {
     private readonly SettingsService _settings;
-    private readonly bool _resetPosition;
 
-    public ItemInspectionStreamViewModel(SettingsService settings, bool resetPosition)
+    public ItemInspectionStreamViewModel(SettingsService settings)
     {
         _settings = settings;
-        _resetPosition = resetPosition;
     }
 
     public ItemInspectionContent Inspection { get; } = new();
@@ -29,7 +27,7 @@ public sealed class ItemInspectionStreamViewModel : Screen
         base.OnViewAttached(view, context);
         if (view is ItemInspectionStreamView window)
         {
-            window.RestorePlacement(_settings, _resetPosition);
+            window.RestorePlacement(_settings);
         }
     }
 

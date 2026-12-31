@@ -105,6 +105,8 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     /// </summary>
     protected DockingHelper DockingHelper { get; private set; }
 
+    protected virtual bool IsOverlayEnabled => true;
+
     #endregion
 
     #region Methods
@@ -162,12 +164,24 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     /// </summary>
     protected virtual void ShowView()
     {
-        if (_manualHide || View == null || !View.IsLoaded)
+        if (!IsOverlayEnabled || _manualHide || View == null || !View.IsLoaded)
         {
             return;
         }
 
         View?.Show();
+    }
+
+    protected void RefreshOverlayVisibility()
+    {
+        if (!IsOverlayEnabled)
+        {
+            HideView();
+        }
+        else if (DockingHelper.IsWindowInForeground)
+        {
+            ShowView();
+        }
     }
 
     /// <summary>
@@ -316,6 +330,10 @@ public abstract class PoeOverlayBase : Screen, IViewAware
     protected override void OnViewLoaded(object view)
     {
         View.ShowActivated = false;
+        if (!IsOverlayEnabled)
+        {
+            HideView();
+        }
     }
 
     /// <summary>

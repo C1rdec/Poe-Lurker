@@ -805,7 +805,6 @@
 
     <!--  Left navigation tab: muted Fontin label, gold with a bronze bar when selected.  -->
     <Style x:Key="BuildOverlay.NavTab" TargetType="TabItem">
-        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="FontFamily" Value="pack://application:,,,/Assets/#Fontin" />
         <Setter Property="FontSize" Value="21" />
@@ -814,7 +813,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <Grid x:Name="Root" Background="Transparent">
+                    <Grid x:Name="Root" Background="Transparent" Cursor="Hand">
                         <Border x:Name="Highlight"
                                 Margin="8,2,10,2"
                                 Background="{StaticResource BuildOverlay.Brushes.Bevel}"

@@ -35,6 +35,7 @@ public sealed class Settings
         AutoWhisperEnabled = true;
         HideInBackground = true;
         HideoutEnabled = true;
+        BuildViewEnabled = true;
         BuildAutoClose = true;
         ShowReleaseNote = true;
         SoldDetection = true;
@@ -269,6 +270,11 @@ public sealed class Settings
     /// Gets or sets a value indicating whether [build automatic close].
     /// </summary>
     public bool BuildAutoClose { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the Build View overlay is enabled.
+    /// </summary>
+    public bool BuildViewEnabled { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether [group by skill].

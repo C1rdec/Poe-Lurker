@@ -527,7 +527,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
     /// </summary>
     private void ToggleBuildHelper()
     {
-        if (_buildViewModel is { IsActive: true } buildView)
+        if (_settingsService.BuildViewEnabled && _buildViewModel is { IsActive: true } buildView)
         {
             buildView.IsOpen = !buildView.IsOpen;
         }

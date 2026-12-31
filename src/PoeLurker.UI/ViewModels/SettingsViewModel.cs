@@ -568,7 +568,9 @@ public class SettingsViewModel : Screen
         }
     }
 
-    public Task ShowAndResetItemInspector() => _itemInspectionWindow.ShowAsync(resetPosition: true);
+    public bool CanResetItemInspectorPosition => _itemInspectionWindow.CanResetPosition;
+
+    public Task ResetItemInspectorPosition() => _itemInspectionWindow.ResetPositionAsync();
 
     public bool AffixLensStreamerMode
     {
@@ -839,6 +841,19 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
+    /// Gets or sets whether the Build View overlay is enabled.
+    /// </summary>
+    public bool BuildViewEnabled
+    {
+        get => _settingService.BuildViewEnabled;
+        set
+        {
+            _settingService.BuildViewEnabled = value;
+            NotifyOfPropertyChange();
+        }
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [hideout enabled].
     /// </summary>
     public bool KingsmarchEnabled
@@ -911,7 +926,7 @@ public class SettingsViewModel : Screen
     }
 
     /// <summary>
-    /// Clears the shortcuts on the Hotkey tab.
+    /// Clears the shortcuts on the Overlays tab.
     /// </summary>
     public async Task ResetHotkeys()
     {
@@ -1177,6 +1192,7 @@ public class SettingsViewModel : Screen
     {
         ItemDataLoader.Default.CatalogChanged -= OnItemCatalogChanged;
         _settingService.AffixLensStreamerModeChanged -= OnAffixLensStreamerModeChanged;
+        _itemInspectionWindow.OpenStateChanged -= OnItemInspectorOpenStateChanged;
         _soundPreview.Stop();
         if (close)
         {
@@ -1199,11 +1215,13 @@ public class SettingsViewModel : Screen
     protected override async Task OnActivatedAsync(CancellationToken token)
     {
         _settingService.AffixLensStreamerModeChanged += OnAffixLensStreamerModeChanged;
+        _itemInspectionWindow.OpenStateChanged += OnItemInspectorOpenStateChanged;
         NotifyOfPropertyChange(nameof(HasCustomItemSound));
         ItemAlertVolume = (int)Math.Round(_settingService.ItemAlertVolume * 100);
         NotifyOfPropertyChange(nameof(ItemAlertEnabled));
         NotifyOfPropertyChange(nameof(AffixLensEnabled));
         NotifyOfPropertyChange(nameof(AffixLensStreamerMode));
+        NotifyOfPropertyChange(nameof(CanResetItemInspectorPosition));
         NotifyOfPropertyChange(nameof(ItemAlertResistanceThreshold));
         NotifyOfPropertyChange(nameof(ItemAlertLifeThreshold));
         NotifyOfPropertyChange(nameof(CanResetItemAlertThresholds));
@@ -1246,6 +1264,9 @@ public class SettingsViewModel : Screen
     private void OnAffixLensStreamerModeChanged(object sender, EventArgs e) =>
         NotifyOfPropertyChange(nameof(AffixLensStreamerMode));
 
+    private void OnItemInspectorOpenStateChanged(object sender, EventArgs e) =>
+        NotifyOfPropertyChange(nameof(CanResetItemInspectorPosition));
+
     private static int ToPercent(double value)
     {
         return (int)Math.Round(value * 100);
@@ -1273,6 +1294,7 @@ public class SettingsViewModel : Screen
             nameof(IsActive),
             nameof(NeedsUpdate),
             nameof(CanRefreshItemCatalog),
+            nameof(CanResetItemInspectorPosition),
             nameof(ItemCatalogStatus),
             nameof(CanTestTradeBar),
             nameof(TradeTestStatus),

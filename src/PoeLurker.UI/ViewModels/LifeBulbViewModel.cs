@@ -88,11 +88,11 @@ public class LifeBulbViewModel : BulbViewModelBase
     #region Methods
 
     /// <summary>
-    /// Opens Advanced settings, where the Divine Ratio overlay can be disabled.
+    /// Opens the Overlays settings tab for the Divine Ratio toggle.
     /// </summary>
     public Task OpenDivineRatioSettings()
     {
-        _settings.SelectedTab = SettingsTab.Advanced;
+        _settings.SelectedTab = SettingsTab.Overlays;
         return _eventAggregator.PublishOnUIThreadAsync(_settings);
     }
 

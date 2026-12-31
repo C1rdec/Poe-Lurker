@@ -28,7 +28,7 @@ public partial class ItemInspectionStreamView : MetroWindow
         WindowEntranceAnimation.PlayOnShow(this, Card);
     }
 
-    internal void RestorePlacement(SettingsService settings, bool resetPosition)
+    internal void RestorePlacement(SettingsService settings)
     {
         _settings = settings;
         if (settings.ItemInspectionWindowBounds is not { } bounds)
@@ -46,7 +46,7 @@ public partial class ItemInspectionStreamView : MetroWindow
             Height = bounds.Height;
         }
 
-        if (!resetPosition && double.IsFinite(bounds.Left) && double.IsFinite(bounds.Top))
+        if (double.IsFinite(bounds.Left) && double.IsFinite(bounds.Top))
         {
             WindowStartupLocation = WindowStartupLocation.Manual;
             Left = bounds.Left;

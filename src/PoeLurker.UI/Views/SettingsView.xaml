@@ -117,7 +117,7 @@
                                           TabStripPlacement="Left">
             <TabItem Header="Affix Lens" Tag="{x:Static models:SettingsTab.AffixLens}">
                 <ScrollViewer Style="{StaticResource BuildOverlay.PopupScrollViewer}">
-                    <StackPanel Margin="24,10,24,12">
+                    <StackPanel Margin="24,10,24,8">
                         <ContentControl Content="Affix Lens" Style="{StaticResource BuildOverlay.PageHeader}" />
                         <Border Margin="0,12,0,0"
                                 Padding="14,6"
@@ -140,7 +140,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="1.12*" />
+                                <ColumnDefinition Width="1.28*" />
                             </Grid.ColumnDefinitions>
                             <Border Padding="12,8"
                                     Style="{StaticResource BuildOverlay.Card}">
@@ -148,25 +148,28 @@
                                     <TextBlock Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
                                                Style="{StaticResource BuildOverlay.RowLabel}"
                                                Text="Craft with Affix Lens" />
-                                    <TextBlock Margin="0,6,0,0"
+                                    <TextBlock Margin="0,4,0,0"
                                                Style="{StaticResource BuildOverlay.RowLabel}"
                                                Text="1. Open the overlay" />
                                     <TextBlock Style="{StaticResource BuildOverlay.Hint}"
                                                Text="Alt + right-click the item." />
                                     <Rectangle Height="1"
-                                               Margin="0,5"
+                                               Margin="0,4"
                                                Fill="{StaticResource BuildOverlay.Brushes.CardBorder}" />
                                     <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
                                                Text="2. Highlight the new affix" />
                                     <TextBlock Style="{StaticResource BuildOverlay.Hint}"
                                                Text="Hold Shift while using currency on the same item." />
                                     <Rectangle Height="1"
-                                               Margin="0,6,0,4"
+                                               Margin="0,4"
                                                Fill="{StaticResource BuildOverlay.Brushes.CardBorder}" />
-                                    <ContentControl x:Name="ItemInspectorHotkey" Focusable="False">
+                                    <ContentControl x:Name="ItemInspectorHotkey"
+                                                    Margin="0,4,0,0"
+                                                    HorizontalAlignment="Center"
+                                                    Focusable="False">
                                         <ContentControl.Resources>
-                                            <Style TargetType="{x:Type views:HotkeyView}">
-                                                <Setter Property="IsCompact" Value="True" />
+                                            <Style TargetType="views:HotkeyView">
+                                                <Setter Property="SetShortcutLabel" Value="Set toggle shortcut" />
                                             </Style>
                                         </ContentControl.Resources>
                                     </ContentControl>
@@ -176,17 +179,12 @@
                             <Border Grid.Column="2"
                                     Padding="12,8"
                                     Style="{StaticResource BuildOverlay.Card}">
-                                <Grid>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
+                                <StackPanel>
                                     <TextBlock Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
                                                Style="{StaticResource BuildOverlay.RowLabel}"
                                                Text="Example" />
-                                    <Border Grid.Row="1"
-                                            VerticalAlignment="Center"
+                                    <Border Margin="0,8,0,0"
+                                            AutomationProperties.Name="Example popped-out inspector"
                                             Background="#0C0B0E"
                                             BorderBrush="#58607A"
                                             BorderThickness="1"
@@ -197,25 +195,25 @@
                                                     BorderBrush="#58607A"
                                                     BorderThickness="0,0,0,1"
                                                     CornerRadius="4,4,0,0"
-                                                    Padding="6,5">
-                                                <TextBlock FontSize="16"
+                                                    Padding="8,7">
+                                                <TextBlock FontSize="18"
                                                            Foreground="#F4DD8C"
                                                            Text="Blood Crown"
                                                            TextAlignment="Center" />
                                             </Border>
-                                            <Grid Margin="8,6">
+                                            <Grid Margin="10,6">
                                                 <Grid.RowDefinitions>
-                                                    <RowDefinition Height="24" />
-                                                    <RowDefinition Height="24" />
+                                                    <RowDefinition Height="Auto" MinHeight="27" />
+                                                    <RowDefinition Height="Auto" MinHeight="27" />
                                                 </Grid.RowDefinitions>
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="42" />
+                                                    <ColumnDefinition Width="45" />
                                                     <ColumnDefinition />
-                                                    <ColumnDefinition Width="25" />
+                                                    <ColumnDefinition Width="28" />
                                                 </Grid.ColumnDefinitions>
                                                 <Grid.Resources>
                                                     <Style TargetType="TextBlock">
-                                                        <Setter Property="FontSize" Value="12" />
+                                                        <Setter Property="FontSize" Value="14" />
                                                         <Setter Property="Foreground" Value="#C7BFC0" />
                                                         <Setter Property="VerticalAlignment" Value="Center" />
                                                     </Style>
@@ -224,28 +222,21 @@
                                                 <TextBlock Grid.Column="1"
                                                            Foreground="#D1C9FF"
                                                            Text="40% increased Energy Shield"
-                                                           TextAlignment="Center" />
+                                                           TextAlignment="Center"
+                                                           TextWrapping="Wrap" />
                                                 <TextBlock Grid.Column="2" Text="T3" TextAlignment="Right" />
                                                 <TextBlock Grid.Row="1" Text="Suffix" />
                                                 <TextBlock Grid.Row="1"
                                                            Grid.Column="1"
                                                            Foreground="#9DE6B0"
                                                            Text="+42% to Cold Resistance"
-                                                           TextAlignment="Center" />
+                                                           TextAlignment="Center"
+                                                           TextWrapping="Wrap" />
                                                 <TextBlock Grid.Row="1" Grid.Column="2" Text="T1" TextAlignment="Right" />
                                             </Grid>
                                         </StackPanel>
                                     </Border>
-                                    <Button x:Name="ShowAndResetItemInspector"
-                                            Grid.Row="2"
-                                            Style="{StaticResource BuildOverlay.BevelButton}">
-                                        <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
-                                                   FontSize="15"
-                                                   Text="Show inspector and reset position"
-                                                   TextAlignment="Center"
-                                                   TextWrapping="Wrap" />
-                                    </Button>
-                                </Grid>
+                                </StackPanel>
                             </Border>
                         </Grid>
 
@@ -258,6 +249,7 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <Path Width="21"
                                       Height="18"
@@ -269,14 +261,32 @@
                                       Stroke="{StaticResource BuildOverlay.Brushes.Gold}"
                                       StrokeLineJoin="Round"
                                       StrokeThickness="1.5" />
-                                <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                <StackPanel Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
-                                               Text="Streamer Mode" />
+                                               Text="Pop out the inspector" />
                                     <TextBlock Style="{StaticResource BuildOverlay.Hint}"
-                                               Text="In OBS, add “Affix Lens Poe Lurker” as a Window Capture." />
+                                               Text="Opens in a separate window." />
+                                    <TextBlock FontSize="13"
+                                               Style="{StaticResource BuildOverlay.Hint}"
+                                               Text="In OBS, capture “Affix Lens Poe Lurker”." />
                                 </StackPanel>
-                                <Controls:ToggleSwitch Grid.Column="2"
-                                                       AutomationProperties.Name="Streamer Mode"
+                                <Button x:Name="ResetItemInspectorPosition"
+                                        Grid.Column="2"
+                                        Width="36"
+                                        MinHeight="32"
+                                        Margin="0,0,12,0"
+                                        Padding="0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="Reset inspector position"
+                                        Style="{StaticResource BuildOverlay.BevelButton}"
+                                        ToolTip="Reset inspector position">
+                                    <local:IconPack Width="17"
+                                                    Height="17"
+                                                    Data="{x:Static local:IconPackData.Reset}"
+                                                    Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
+                                </Button>
+                                <Controls:ToggleSwitch Grid.Column="3"
+                                                       AutomationProperties.Name="Pop out the inspector"
                                                        IsOn="{Binding AffixLensStreamerMode}"
                                                        Style="{StaticResource Settings.Switch}" />
                             </Grid>
@@ -472,61 +482,164 @@
                            Visibility="{Binding NotPledging, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </Grid>
             </TabItem>
-            <TabItem Header="Hotkey" Tag="{x:Static models:SettingsTab.Hotkey}">
+            <TabItem Header="Overlays" Tag="{x:Static models:SettingsTab.Overlays}">
                 <StackPanel Margin="24,10,24,12">
-                    <ContentControl Content="Hotkey" Style="{StaticResource BuildOverlay.PageHeader}" />
-                    <Grid Margin="0,14,0,0">
+                    <StackPanel.Resources>
+                        <Style x:Key="Overlays.SectionHeading"
+                               BasedOn="{StaticResource BuildOverlay.RowLabel}"
+                               TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource BuildOverlay.Brushes.Gold}" />
+                        </Style>
+                        <Style x:Key="Overlays.FeatureCard"
+                               BasedOn="{StaticResource BuildOverlay.Card}"
+                               TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6" />
+                        </Style>
+                        <Style x:Key="Overlays.FeatureHint"
+                               BasedOn="{StaticResource BuildOverlay.Hint}"
+                               TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,3,0,0" />
+                            <Setter Property="Foreground" Value="#B4A48A" />
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <ContentControl Content="Overlays" Style="{StaticResource BuildOverlay.PageHeader}" />
+                    <TextBlock Margin="0,12,0,8" Style="{StaticResource Overlays.SectionHeading}" Text="PoE 2 overlays" />
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
-                            <ColumnDefinition Width="8" />
-                            <ColumnDefinition />
-                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="10" />
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
-                        <ContentControl x:Name="BuildViewHotkey" Focusable="False" />
-                        <ContentControl x:Name="HideoutHotkey"
-                                        Grid.Column="2"
-                                        Focusable="False" />
-                        <ContentControl x:Name="KingsmarchHotkey"
-                                        Grid.Column="4"
-                                        Focusable="False" />
+                        <Border Grid.Column="0" Padding="12,6" Style="{StaticResource Overlays.FeatureCard}">
+                            <Grid MinHeight="46">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Divine Ratio" />
+                                    <TextBlock Style="{StaticResource Overlays.FeatureHint}" Text="Currency exchange rates" />
+                                </StackPanel>
+                                <Controls:ToggleSwitch Grid.Column="1"
+                                                       HorizontalAlignment="Right"
+                                                       AutomationProperties.Name="Divine Ratio (PoE 2)"
+                                                       IsOn="{Binding DivineRatioEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                            </Grid>
+                        </Border>
+                        <Border Grid.Column="2" Padding="12,6" Style="{StaticResource Overlays.FeatureCard}">
+                            <Grid MinHeight="46">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="52" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Faction War" />
+                                    <TextBlock Style="{StaticResource Overlays.FeatureHint}" Text="Faction standings" />
+                                </StackPanel>
+                                <Controls:ToggleSwitch Grid.Column="1"
+                                                       HorizontalAlignment="Right"
+                                                       AutomationProperties.Name="Faction War (PoE 2)"
+                                                       IsOn="{Binding FactionWarEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                            </Grid>
+                        </Border>
                     </Grid>
-                    <Border Margin="0,10,0,0"
-                            Padding="16,2"
-                            Style="{StaticResource BuildOverlay.Card}">
-                        <Grid Height="38">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="80" />
-                                <ColumnDefinition Width="24" />
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="80" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Hideout overlay" />
-                            <Controls:ToggleSwitch Grid.Column="1" IsOn="{Binding HideoutEnabled}" Style="{StaticResource Settings.Switch}" />
-                            <TextBlock Grid.Column="3"
-                                       Style="{StaticResource BuildOverlay.RowLabel}"
-                                       Text="Kingsmarch button" />
-                            <Controls:ToggleSwitch Grid.Column="4" IsOn="{Binding KingsmarchEnabled}" Style="{StaticResource Settings.Switch}" />
-                        </Grid>
-                    </Border>
+
+                    <TextBlock Margin="0,15,0,8" Style="{StaticResource Overlays.SectionHeading}" Text="Quick access" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Padding="12,10" Style="{StaticResource Overlays.FeatureCard}">
+                            <StackPanel>
+                                <Grid Height="26">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="44" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Hideout" />
+                                    <Controls:ToggleSwitch Grid.Column="1"
+                                                           HorizontalAlignment="Right"
+                                                           AutomationProperties.Name="Hideout overlay"
+                                                           IsOn="{Binding HideoutEnabled}"
+                                                           Style="{StaticResource Settings.Switch}" />
+                                </Grid>
+                                <ContentControl x:Name="HideoutHotkey"
+                                                Margin="0,10,0,0"
+                                                HorizontalAlignment="Center"
+                                                Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2"
+                                Padding="12,10"
+                                Style="{StaticResource Overlays.FeatureCard}"
+                                Visibility="{Binding HideoutEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel>
+                                <Grid Height="26">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="44" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Kingsmarch" />
+                                    <Controls:ToggleSwitch Grid.Column="1"
+                                                           HorizontalAlignment="Right"
+                                                           AutomationProperties.Name="Kingsmarch button"
+                                                           IsOn="{Binding KingsmarchEnabled}"
+                                                           Style="{StaticResource Settings.Switch}" />
+                                </Grid>
+                                <ContentControl x:Name="KingsmarchHotkey"
+                                                Margin="0,10,0,0"
+                                                HorizontalAlignment="Center"
+                                                Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                        <Border Padding="12,10">
+                            <Border.Style>
+                                <Style TargetType="Border" BasedOn="{StaticResource Overlays.FeatureCard}">
+                                    <Setter Property="Grid.Column" Value="4" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HideoutEnabled}" Value="False">
+                                            <Setter Property="Grid.Column" Value="2" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <StackPanel>
+                                <Grid Height="26">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="44" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Build View" />
+                                    <Controls:ToggleSwitch Grid.Column="1"
+                                                           HorizontalAlignment="Right"
+                                                           AutomationProperties.Name="Build View"
+                                                           IsOn="{Binding BuildViewEnabled}"
+                                                           Style="{StaticResource Settings.Switch}" />
+                                </Grid>
+                                <ContentControl x:Name="BuildViewHotkey"
+                                                Margin="0,10,0,0"
+                                                HorizontalAlignment="Center"
+                                                Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
                     <Button x:Name="ResetHotkeys"
                             Margin="0,10,0,0"
                             HorizontalAlignment="Right"
+                            Content="Reset hotkeys"
                             FontFamily="pack://application:,,,/Assets/#Fontin"
                             FontSize="15"
                             MinHeight="30"
                             Style="{StaticResource BuildOverlay.BevelButton}"
-                            Visibility="{Binding HasHotkeys, Converter={StaticResource BooleanToVisibilityConverter}}">
-                        <StackPanel Orientation="Horizontal">
-                            <local:IconPack Width="16"
-                                            Height="16"
-                                            Margin="0,0,8,0"
-                                            Data="{x:Static local:IconPackData.Reset}"
-                                            Foreground="{StaticResource BuildOverlay.Brushes.Gold}" />
-                            <TextBlock VerticalAlignment="Center" Text="Reset" />
-                        </StackPanel>
-                    </Button>
+                            Visibility="{Binding HasHotkeys, Converter={StaticResource BooleanToVisibilityConverter}}" />
                 </StackPanel>
             </TabItem>
             <TabItem Header="Trade" Tag="{x:Static models:SettingsTab.Trade}">
@@ -613,26 +726,12 @@
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="50" />
                                 </Grid.ColumnDefinitions>
-                                <Viewbox Grid.ColumnSpan="3" StretchDirection="DownOnly" HorizontalAlignment="Left">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Divine Ratio (PoE 2)" />
-                                        <Controls:ToggleSwitch Margin="8,0,14,0"
-                                                               AutomationProperties.Name="Divine Ratio (PoE 2)"
-                                                               IsOn="{Binding DivineRatioEnabled}"
-                                                               Style="{StaticResource Settings.Switch}" />
-                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Faction War (PoE 2)" />
-                                        <Controls:ToggleSwitch Margin="8,0,14,0"
-                                                               AutomationProperties.Name="Faction War (PoE 2)"
-                                                               IsOn="{Binding FactionWarEnabled}"
-                                                               Style="{StaticResource Settings.Switch}" />
-                                        <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Always visible" />
-                                        <Controls:ToggleSwitch Margin="8,0,0,0"
-                                                               AutomationProperties.Name="Show life and mana overlays in all areas"
-                                                               ToolTip="Show life and mana overlays in all areas"
-                                                               IsOn="{Binding ShowBulbOverlaysInAllAreas}"
-                                                               Style="{StaticResource Settings.Switch}" />
-                                    </StackPanel>
-                                </Viewbox>
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Always visible" />
+                                <Controls:ToggleSwitch Grid.Column="2"
+                                                       AutomationProperties.Name="Show life and mana overlays in all areas"
+                                                       ToolTip="Show life and mana overlays in all areas"
+                                                       IsOn="{Binding ShowBulbOverlaysInAllAreas}"
+                                                       Style="{StaticResource Settings.Switch}" />
                                 <Rectangle Grid.ColumnSpan="3" Style="{StaticResource RowDivider}" />
 
                                 <TextBlock Grid.Row="1" Style="{StaticResource BuildOverlay.RowLabel}" Text="Life Foreground" />

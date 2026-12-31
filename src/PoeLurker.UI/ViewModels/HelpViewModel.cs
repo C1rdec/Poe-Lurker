@@ -6,6 +6,7 @@
 
 namespace PoeLurker.UI.ViewModels;
 
+using System;
 using Caliburn.Micro;
 using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
@@ -41,6 +42,8 @@ public class HelpViewModel : PoeOverlayBase
 
     #endregion
 
+    protected override bool IsOverlayEnabled => SettingsService.BuildViewEnabled;
+
     #region Methods
 
     public void Open()
@@ -55,6 +58,18 @@ public class HelpViewModel : PoeOverlayBase
     public void Initialize(System.Action onClick)
     {
         _onClick = onClick;
+    }
+
+    protected override void OnSettingsSaved(object sender, EventArgs e)
+    {
+        base.OnSettingsSaved(sender, e);
+        Execute.BeginOnUIThread(() =>
+        {
+            if (IsActive)
+            {
+                RefreshOverlayVisibility();
+            }
+        });
     }
 
     /// <summary>

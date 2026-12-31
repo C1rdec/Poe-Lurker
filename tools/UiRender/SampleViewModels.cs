@@ -28,6 +28,9 @@ public static class SampleViewModels
                 ItemAlertEnabled = sample != "item-alert-disabled",
                 AffixLensEnabled = sample is "affix-lens-enabled" or "streamer-mode",
                 AffixLensStreamerMode = sample == "streamer-mode",
+                CanResetItemInspectorPosition = sample == "streamer-mode",
+                HideoutEnabled = sample != "overlays-disabled",
+                BuildViewEnabled = sample != "overlays-disabled",
             },
             "BuildView" => new BuildSampleViewModel(sample),
             "BuildSelectorView" => new BuildSelectorSampleViewModel { IsImportPanelVisible = true },
@@ -273,7 +276,9 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool AffixLensStreamerMode { get; set; }
     public HotkeySampleViewModel ItemInspectorHotkey { get; set; } = new("Toggle Item Inspector", Modifiers.None, KeyCode.None);
 
-    public void ShowAndResetItemInspector()
+    public bool CanResetItemInspectorPosition { get; set; }
+
+    public void ResetItemInspectorPosition()
     {
     }
 
@@ -296,6 +301,8 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
     public bool HasHotkeys => BuildViewHotkey.HasKeyCode || HideoutHotkey.HasKeyCode || KingsmarchHotkey.HasKeyCode;
 
     public bool HideoutEnabled { get; set; } = true;
+
+    public bool BuildViewEnabled { get; set; } = true;
 
     public bool KingsmarchEnabled { get; set; }
 

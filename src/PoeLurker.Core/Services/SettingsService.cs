@@ -878,6 +878,15 @@ public class SettingsService
     }
 
     /// <summary>
+    /// Gets or sets whether the Build View overlay is enabled.
+    /// </summary>
+    public bool BuildViewEnabled
+    {
+        get => _settings.BuildViewEnabled;
+        set => _settings.BuildViewEnabled = value;
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [hideout enabled].
     /// </summary>
     public bool KingsmarchEnabled
