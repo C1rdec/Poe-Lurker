@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-31T21:22:57.897144+00:00",
+  "updatedAtUtc": "2026-12-31T22:22:58.889252+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -331,7 +331,7 @@
           "levelRequired": 65,
           "category": "[Sword|Two Hand Sword]",
           "primaryValue": 5.0,
-          "listingCount": 468,
+          "listingCount": 430,
           "corrupted": false,
           "sparkLine": {
             "totalChange": 25,
@@ -342,7 +342,7 @@
               0,
               25,
               25,
-              null
+              25
             ]
           },
           "implicitModifiers": [
@@ -427,12 +427,16 @@
               "optional": false
             },
             {
-              "text": "[Strength|Str]: 79",
+              "text": "[Strength|Str]: (47-79)",
               "optional": false
             },
             {
-              "text": "[Dexterity|Dex]: 57",
+              "text": "[Dexterity|Dex]: (34-57)",
               "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 54",
+              "optional": true
             }
           ],
           "grantedSkillModifiers": [
@@ -2031,6 +2035,128 @@
             },
             {
               "text": "[Intelligence|Int]: 52",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 842,
+          "itemId": "Sable Edge Covetous Blade",
+          "detailsId": "sable-edge-covetous-blade",
+          "name": "Sable Edge",
+          "baseType": "Covetous Blade",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9SZWFjaE9mTmlnaHQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2f16be5e28/ReachOfNight.png",
+          "flavourText": "\"The slightest caress ruptures the skin, so sharp is its bite.\r\nSuch wounds should elicit sanguine fountains... but the blade is greedy.\"\r\n- Rencliffe, Pale Sovereign",
+          "levelRequired": 65,
+          "category": "[Sword|Two Hand Sword]",
+          "primaryValue": 1.0,
+          "listingCount": 3677,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 142.5,
+            "data": [
+              0,
+              -2.67,
+              -38.06,
+              -38.07,
+              -44.17,
+              -10.14,
+              142.5
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[LifeLeech|Leeches] (15-19.97)% of [Physical|Physical] Damage as Life",
+              "optional": false,
+              "statIds": [
+                "local_life_leech_from_physical_damage_permyriad"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(250-348)% increased [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_+%",
+                "local_weapon_no_physical_damage"
+              ]
+            },
+            {
+              "text": "+(2-3) to Level of all [Melee|Melee] Skills",
+              "optional": false,
+              "statIds": [
+                "melee_skill_gem_level_+"
+              ]
+            },
+            {
+              "text": "+(20-30) to [Strength|Strength] and [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_strength_and_dexterity"
+              ]
+            },
+            {
+              "text": "[Bleeding] you inflict deals damage 100% faster",
+              "optional": false,
+              "statIds": [
+                "faster_bleed_%"
+              ]
+            },
+            {
+              "text": "25% increased [Attack] Speed while Leeching",
+              "optional": false,
+              "statIds": [
+                "attack_speed_+%_while_leeching"
+              ]
+            },
+            {
+              "text": "[LifeLeech|Life Leech] effects are not removed when [Reservation|Unreserved] Life is Filled",
+              "optional": false,
+              "statIds": [
+                "base_life_leech_does_not_stop_at_full_life"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (217-278)-(364-466)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.25",
+              "optional": false
+            },
+            {
+              "text": "[Cold|Cold] Damage: 9-15",
+              "optional": true
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 84",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 59",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (18-20) Feasting Blade",
               "optional": false
             }
           ]
@@ -5424,128 +5550,6 @@
           ]
         },
         {
-          "id": 842,
-          "itemId": "Sable Edge Covetous Blade",
-          "detailsId": "sable-edge-covetous-blade",
-          "name": "Sable Edge",
-          "baseType": "Covetous Blade",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kU3dvcmRzL1VuaXF1ZS9SZWFjaE9mTmlnaHQiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/2f16be5e28/ReachOfNight.png",
-          "flavourText": "\"The slightest caress ruptures the skin, so sharp is its bite.\r\nSuch wounds should elicit sanguine fountains... but the blade is greedy.\"\r\n- Rencliffe, Pale Sovereign",
-          "levelRequired": 65,
-          "category": "[Sword|Two Hand Sword]",
-          "primaryValue": 0.3705,
-          "listingCount": 6008,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -10.14,
-            "data": [
-              0,
-              -2.67,
-              -38.06,
-              -38.07,
-              -44.17,
-              -10.14,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[LifeLeech|Leeches] (15-19.97)% of [Physical|Physical] Damage as Life",
-              "optional": false,
-              "statIds": [
-                "local_life_leech_from_physical_damage_permyriad"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(250-348)% increased [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_+%",
-                "local_weapon_no_physical_damage"
-              ]
-            },
-            {
-              "text": "+(2-3) to Level of all [Melee|Melee] Skills",
-              "optional": false,
-              "statIds": [
-                "melee_skill_gem_level_+"
-              ]
-            },
-            {
-              "text": "+(20-30) to [Strength|Strength] and [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_strength_and_dexterity"
-              ]
-            },
-            {
-              "text": "[Bleeding] you inflict deals damage 100% faster",
-              "optional": false,
-              "statIds": [
-                "faster_bleed_%"
-              ]
-            },
-            {
-              "text": "25% increased [Attack] Speed while Leeching",
-              "optional": false,
-              "statIds": [
-                "attack_speed_+%_while_leeching"
-              ]
-            },
-            {
-              "text": "[LifeLeech|Life Leech] effects are not removed when [Reservation|Unreserved] Life is Filled",
-              "optional": false,
-              "statIds": [
-                "base_life_leech_does_not_stop_at_full_life"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (217-278)-(364-466)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.25",
-              "optional": false
-            },
-            {
-              "text": "[Cold|Cold] Damage: 9-15",
-              "optional": true
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 84",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 59",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (18-20) Feasting Blade",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 555,
           "itemId": "Widowhail Runeforged Crude Bow",
           "detailsId": "widowhail-runeforged-crude-bow",
@@ -5612,6 +5616,99 @@
             },
             {
               "text": "[Dexterity|Dex]: 97",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "itemId": "Doomfletch Composite Bow",
+          "detailsId": "doomfletch-composite-bow",
+          "name": "Doomfletch",
+          "baseType": "Composite Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRG9vbWZsZXRjaCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f284498c5/Doomfletch.png",
+          "flavourText": "\"Toasted or frozen\r\nOr twitching in the light\r\nI'm not fussy\r\nAnd neither is Death.\"\r\n- Koralus Doomfletch",
+          "levelRequired": 22,
+          "category": "[Bow]",
+          "primaryValue": 0.3255,
+          "listingCount": 1007,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 12.78,
+            "data": [
+              0,
+              -16.57,
+              -48.37,
+              41.56,
+              -0.3,
+              -22.98,
+              12.78
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Adds (5-7) to (10-12) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+10 to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "(30-50)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "[Attack|Attacks] with this Weapon [Gain] 100% of [Physical] damage as extra damage of each [ElementalDamage|Element]",
+              "optional": false,
+              "statIds": [
+                "local_non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_this_two_handed_hand_weapon"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (24-29)-(41-51)",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: (13-26)-(16-32)",
+              "optional": true
+            },
+            {
+              "text": "[Cold|Cold] Damage: 9-15",
+              "optional": true
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.2",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (22-50)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 41",
               "optional": false
             }
           ]
@@ -6872,99 +6969,6 @@
             },
             {
               "text": "[Dexterity|Dex]: 55",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 6,
-          "itemId": "Doomfletch Composite Bow",
-          "detailsId": "doomfletch-composite-bow",
-          "name": "Doomfletch",
-          "baseType": "Composite Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRG9vbWZsZXRjaCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f284498c5/Doomfletch.png",
-          "flavourText": "\"Toasted or frozen\r\nOr twitching in the light\r\nI'm not fussy\r\nAnd neither is Death.\"\r\n- Koralus Doomfletch",
-          "levelRequired": 22,
-          "category": "[Bow]",
-          "primaryValue": 0.2223,
-          "listingCount": 965,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -22.98,
-            "data": [
-              0,
-              -16.57,
-              -48.37,
-              41.56,
-              -0.3,
-              -22.98,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Adds (5-7) to (10-12) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "+10 to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "(30-50)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "[Attack|Attacks] with this Weapon [Gain] 100% of [Physical] damage as extra damage of each [ElementalDamage|Element]",
-              "optional": false,
-              "statIds": [
-                "local_non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_this_two_handed_hand_weapon"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (24-29)-(41-51)",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: (13-26)-(16-32)",
-              "optional": true
-            },
-            {
-              "text": "[Cold|Cold] Damage: 9-15",
-              "optional": true
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.2",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (22-50)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 41",
               "optional": false
             }
           ]
@@ -10636,11 +10640,11 @@
           "flavourText": "The subject lay whimpering on the table, begging for reprieve.\r\nIts skin was peeled back, its eyes gouged, its bones shattered.\r\nZalatl administered another dose, and the wholly reforged creature\r\nhowled with unbound ferocity, its veins coursing with Corruption.",
           "levelRequired": 61,
           "category": "[Talisman]",
-          "primaryValue": 0.04946,
-          "listingCount": 5114,
+          "primaryValue": 0.04479,
+          "listingCount": 4822,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -60.01,
+            "totalChange": -63.79,
             "data": [
               0,
               -35.11,
@@ -10648,7 +10652,7 @@
               -58.71,
               -53.47,
               -60.01,
-              null
+              -63.79
             ]
           },
           "implicitModifiers": [
@@ -11486,6 +11490,115 @@
           ]
         },
         {
+          "id": 841,
+          "itemId": "Penance Conscripted Instrument",
+          "detailsId": "penance-conscripted-instrument",
+          "name": "Penance",
+          "baseType": "Conscripted Instrument",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9WYW1waXJpY0Nyb3NzYm93IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8f6feccf19/VampiricCrossbow.png",
+          "flavourText": "\"In the name of Avella, Martyr of Dawn, I wield your sin against you!\r\nMine own soul be damned! I will do whatever it takes to find her.\"\r\n- Emile of the Dawn Crusade",
+          "levelRequired": 65,
+          "category": "[Crossbow]",
+          "primaryValue": 0.02986,
+          "listingCount": 2213,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -5.36,
+            "data": [
+              0,
+              -11.25,
+              -39.78,
+              -9.41,
+              -11.63,
+              -12.42,
+              -5.36
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(250-299)% increased [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_+%",
+                "local_weapon_no_physical_damage"
+              ]
+            },
+            {
+              "text": "(30-50)% increased [Projectile] Speed",
+              "optional": false,
+              "statIds": [
+                "base_projectile_speed_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% reduced [Attack] Speed",
+              "optional": false,
+              "statIds": [
+                "local_attack_speed_+%"
+              ]
+            },
+            {
+              "text": "You can apply +(10-15) Maximum [Impale|Impales] on targets",
+              "optional": false,
+              "statIds": [
+                "number_of_additional_maximum_impale_stacks"
+              ]
+            },
+            {
+              "text": "Inactive [Ammunition] Skills [Overload] a bolt every second",
+              "optional": false,
+              "statIds": [
+                "inactive_crossbow_ammo_skills_overload_a_bolt_every_X_ms"
+              ]
+            },
+            {
+              "text": "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as [Physical|Physical Damage] per [Impale] on them to targets within 2 metres",
+              "optional": false,
+              "statIds": [
+                "local_explode_on_kill_%_maximum_life_as_physical_damage_per_impale"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (98-118)-(336-403)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: (1.16-1.32)",
+              "optional": false
+            },
+            {
+              "text": "Reload Time: (0.88-1)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: (89-124)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: (53-89)",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (18-19) Load Graven Stakes",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 20,
           "itemId": "Adonia's Ego Siphoning Wand",
           "detailsId": "adonias-ego-siphoning-wand",
@@ -11648,115 +11761,6 @@
           ]
         },
         {
-          "id": 841,
-          "itemId": "Penance Conscripted Instrument",
-          "detailsId": "penance-conscripted-instrument",
-          "name": "Penance",
-          "baseType": "Conscripted Instrument",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9WYW1waXJpY0Nyb3NzYm93IiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/8f6feccf19/VampiricCrossbow.png",
-          "flavourText": "\"In the name of Avella, Martyr of Dawn, I wield your sin against you!\r\nMine own soul be damned! I will do whatever it takes to find her.\"\r\n- Emile of the Dawn Crusade",
-          "levelRequired": 65,
-          "category": "[Crossbow]",
-          "primaryValue": 0.02763,
-          "listingCount": 2079,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.42,
-            "data": [
-              0,
-              -11.25,
-              -39.78,
-              -9.41,
-              -11.63,
-              -12.42,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(250-299)% increased [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_+%",
-                "local_weapon_no_physical_damage"
-              ]
-            },
-            {
-              "text": "(30-50)% increased [Projectile] Speed",
-              "optional": false,
-              "statIds": [
-                "base_projectile_speed_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% reduced [Attack] Speed",
-              "optional": false,
-              "statIds": [
-                "local_attack_speed_+%"
-              ]
-            },
-            {
-              "text": "You can apply +(10-15) Maximum [Impale|Impales] on targets",
-              "optional": false,
-              "statIds": [
-                "number_of_additional_maximum_impale_stacks"
-              ]
-            },
-            {
-              "text": "Inactive [Ammunition] Skills [Overload] a bolt every second",
-              "optional": false,
-              "statIds": [
-                "inactive_crossbow_ammo_skills_overload_a_bolt_every_X_ms"
-              ]
-            },
-            {
-              "text": "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as [Physical|Physical Damage] per [Impale] on them to targets within 2 metres",
-              "optional": false,
-              "statIds": [
-                "local_explode_on_kill_%_maximum_life_as_physical_damage_per_impale"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (98-118)-(336-403)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: (1.16-1.32)",
-              "optional": false
-            },
-            {
-              "text": "Reload Time: (0.88-1)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: (89-124)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: (53-89)",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (18-19) Load Graven Stakes",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 21,
           "itemId": "Trenchtimbre Spiked Club",
           "detailsId": "trenchtimbre-spiked-club",
@@ -11868,11 +11872,11 @@
           "flavourText": "\"And here we shall remain... \r\ntrapped in our symphony of eternal anguish.\r\nArtist and Composer, their fates entwined for all of time.\"\r\n- Adamantia Brektov, the Composer\r\n",
           "levelRequired": 78,
           "category": "[Crossbow]",
-          "primaryValue": 0.01382,
-          "listingCount": 3110,
+          "primaryValue": 0.01493,
+          "listingCount": 3159,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 9.51,
+            "totalChange": 18.3,
             "data": [
               0,
               -33.44,
@@ -11880,7 +11884,7 @@
               -8.48,
               10.46,
               9.51,
-              null
+              18.3
             ]
           },
           "implicitModifiers": [
@@ -13043,6 +13047,128 @@
           ]
         },
         {
+          "id": 859,
+          "itemId": "Goldshaper Construct Hammer",
+          "detailsId": "goldshaper-construct-hammer",
+          "name": "Goldshaper",
+          "baseType": "Construct Hammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9Hb2xkc2hhcGVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/004e3601ab/Goldshaper.png",
+          "flavourText": "Would-be thieves line the vault, dripping gold,\r\nbearing the insignia of Kamasa.",
+          "levelRequired": 36,
+          "category": "[Mace|One Hand Mace]",
+          "primaryValue": 0.00896,
+          "listingCount": 5468,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 42.0,
+            "data": [
+              0,
+              -11.25,
+              29.0,
+              37.24,
+              120.9,
+              31.38,
+              42.0
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "25% chance for [Slam] Skills to create [JaggedGround|Jagged Ground]",
+              "optional": false,
+              "statIds": [
+                "slams_create_jagged_ground_chance_%"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(125-150)% increased [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_+%",
+                "local_weapon_no_physical_damage"
+              ]
+            },
+            {
+              "text": "[Attack|Attacks] [Gain] (10-20)% of Damage as Extra [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_all_damage_%_to_gain_as_physical_with_attacks"
+              ]
+            },
+            {
+              "text": "[Attack|Attacks] [Gain] (10-20)% of Damage as Extra [Fire|Fire] Damage",
+              "optional": false,
+              "statIds": [
+                "non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"
+              ]
+            },
+            {
+              "text": "+300 to [Armour]",
+              "optional": false,
+              "statIds": [
+                "base_physical_damage_reduction_rating"
+              ]
+            },
+            {
+              "text": "+(30-40)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "Causes (40-50)% increased [Stun|Stun] Buildup",
+              "optional": false,
+              "statIds": [
+                "local_hit_damage_stun_multiplier_+%"
+              ]
+            },
+            {
+              "text": "Inflicts [MoltenGold|Molten Gold] on [Hit] if you have [HeavyStun|Heavy Stunned] a target in the past 10 seconds",
+              "optional": false,
+              "statIds": [
+                "unique_goldshaper_apply_molten_gold_on_hit_if_heavy_stunned_an_enemy_in_past_10_seconds"
+              ]
+            },
+            {
+              "text": "You are [Unaffected] by [Ignite]",
+              "optional": false,
+              "statIds": [
+                "unaffected_by_ignite"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (83-93)-(101-113)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.3",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 36",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 65",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 51,
           "itemId": "Hrimnor's Hymn Oak Greathammer",
           "detailsId": "hrimnors-hymn-oak-greathammer",
@@ -13253,128 +13379,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (11-19) Anchor Drop",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 859,
-          "itemId": "Goldshaper Construct Hammer",
-          "detailsId": "goldshaper-construct-hammer",
-          "name": "Goldshaper",
-          "baseType": "Construct Hammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9Hb2xkc2hhcGVyIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/004e3601ab/Goldshaper.png",
-          "flavourText": "Would-be thieves line the vault, dripping gold,\r\nbearing the insignia of Kamasa.",
-          "levelRequired": 36,
-          "category": "[Mace|One Hand Mace]",
-          "primaryValue": 0.00829,
-          "listingCount": 5257,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 31.38,
-            "data": [
-              0,
-              -11.25,
-              29.0,
-              37.24,
-              120.9,
-              31.38,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "25% chance for [Slam] Skills to create [JaggedGround|Jagged Ground]",
-              "optional": false,
-              "statIds": [
-                "slams_create_jagged_ground_chance_%"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(125-150)% increased [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_+%",
-                "local_weapon_no_physical_damage"
-              ]
-            },
-            {
-              "text": "[Attack|Attacks] [Gain] (10-20)% of Damage as Extra [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_all_damage_%_to_gain_as_physical_with_attacks"
-              ]
-            },
-            {
-              "text": "[Attack|Attacks] [Gain] (10-20)% of Damage as Extra [Fire|Fire] Damage",
-              "optional": false,
-              "statIds": [
-                "non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"
-              ]
-            },
-            {
-              "text": "+300 to [Armour]",
-              "optional": false,
-              "statIds": [
-                "base_physical_damage_reduction_rating"
-              ]
-            },
-            {
-              "text": "+(30-40)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "Causes (40-50)% increased [Stun|Stun] Buildup",
-              "optional": false,
-              "statIds": [
-                "local_hit_damage_stun_multiplier_+%"
-              ]
-            },
-            {
-              "text": "Inflicts [MoltenGold|Molten Gold] on [Hit] if you have [HeavyStun|Heavy Stunned] a target in the past 10 seconds",
-              "optional": false,
-              "statIds": [
-                "unique_goldshaper_apply_molten_gold_on_hit_if_heavy_stunned_an_enemy_in_past_10_seconds"
-              ]
-            },
-            {
-              "text": "You are [Unaffected] by [Ignite]",
-              "optional": false,
-              "statIds": [
-                "unaffected_by_ignite"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (83-93)-(101-113)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.3",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 36",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 65",
               "optional": false
             }
           ]
@@ -13858,6 +13862,127 @@
           ]
         },
         {
+          "id": 33,
+          "itemId": "Matsya Crescent Quarterstaff",
+          "detailsId": "matsya-crescent-quarterstaff",
+          "name": "Matsya",
+          "baseType": "Crescent Quarterstaff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9NYXRzeWEiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8bdeb43831/Matsya.png",
+          "flavourText": "In our tales, and in our hearts, the rivers still flow.",
+          "levelRequired": 20,
+          "category": "[Quarterstaff]",
+          "primaryValue": 0.00394,
+          "listingCount": 1881,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 24.68,
+            "data": [
+              0,
+              -11.39,
+              -14.24,
+              -8.54,
+              -11.71,
+              -12.66,
+              24.68
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[Freeze] you inflict can be [Consume|Consumed] +1 times before being removed",
+              "optional": false,
+              "statIds": [
+                "freeze_consumptions_+"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (6-9) to (10-15) [Cold|Cold] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_cold_damage",
+                "local_maximum_added_cold_damage"
+              ]
+            },
+            {
+              "text": "Adds 1 to (19-29) [Lightning|Lightning] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_lightning_damage",
+                "local_maximum_added_lightning_damage"
+              ]
+            },
+            {
+              "text": "+(3-5)% to [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_chance"
+              ]
+            },
+            {
+              "text": "(15-20)% increased [Attack] Speed",
+              "optional": false,
+              "statIds": [
+                "local_attack_speed_+%"
+              ]
+            },
+            {
+              "text": "(25-40)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "Skills reserve 50% less [Spirit|Spirit]",
+              "optional": false,
+              "statIds": [
+                "unique_spirit_reservations_are_halved"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (18-24)-(38-52)",
+              "optional": false
+            },
+            {
+              "text": "[Cold|Cold] Damage: (6-18)-(10-29)",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: 13-16",
+              "optional": true
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: (1-2)-(19-54)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: (13-15)%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: (1.61-1.68)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (20-30)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 30",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 14",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 26,
           "itemId": "Dusk Vigil Ashen Staff",
           "detailsId": "dusk-vigil-ashen-staff",
@@ -14166,6 +14291,440 @@
           ]
         },
         {
+          "id": 9,
+          "itemId": "Quecholli Crumbling Maul",
+          "detailsId": "quecholli-crumbling-maul",
+          "name": "Quecholli",
+          "baseType": "Crumbling Maul",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9RdWVjaG9sbGkiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c44eb52be2/Quecholli.png",
+          "flavourText": "\"The finest prosperity grows from the direst\r\ncarnage. Such is the nature of progress.\"\r\n- Doryani of the Vaal",
+          "levelRequired": 38,
+          "category": "[Mace|Two Hand Mace]",
+          "primaryValue": 0.00299,
+          "listingCount": 1246,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -5.38,
+            "data": [
+              0,
+              -11.39,
+              -14.24,
+              -8.54,
+              -11.71,
+              -12.66,
+              -5.38
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Causes Enemies to Explode on [Critical] kill, for 10% of their Life as [Physical|Physical Damage]",
+              "optional": false,
+              "statIds": [
+                "local_explode_on_kill_with_crit_%_physical_damage_to_deal"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(100-148)% increased [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_physical_damage_+%",
+                "local_weapon_no_physical_damage"
+              ]
+            },
+            {
+              "text": "+(10-15) to all [Attributes|Attributes]",
+              "optional": false,
+              "statIds": [
+                "additional_all_attributes"
+              ]
+            },
+            {
+              "text": "Gain 30 Life per enemy killed",
+              "optional": false,
+              "statIds": [
+                "base_life_gained_on_enemy_death"
+              ]
+            },
+            {
+              "text": "Hits with this Weapon have no [CriticalDamageBonus|Critical Damage Bonus]",
+              "optional": false,
+              "statIds": [
+                "local_no_critical_strike_multiplier"
+              ]
+            },
+            {
+              "text": "This Weapon's [Critical|Critical Hit] Chance is 100%",
+              "optional": false,
+              "statIds": [
+                "local_weapon_base_crit_chance_permyriad_override"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (112-149)-(138-184)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 100%",
+              "optional": false
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: (1-2)-(30-60)",
+              "optional": true
+            },
+            {
+              "text": "[Cold|Cold] Damage: (9-18)-(15-30)",
+              "optional": true
+            },
+            {
+              "text": "[Fire|Fire] Damage: 13-16",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.1",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (38-45)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 68",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "itemId": "Death's Harp Dualstring Bow",
+          "detailsId": "deaths-harp-dualstring-bow",
+          "name": "Death's Harp",
+          "baseType": "Dualstring Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRGVhdGhzSGFycCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2205f4c8b2/DeathsHarp.png",
+          "flavourText": "The mournful music of the strings,\r\nThe creaking arch, the arrow sings.\r\nA choking cry, a rattled breath,\r\nThe Reaper's Song, the Harp of Death.",
+          "levelRequired": 28,
+          "category": "[Bow]",
+          "primaryValue": 0.00299,
+          "listingCount": 1965,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -5.38,
+            "data": [
+              0,
+              -11.39,
+              -14.24,
+              -8.54,
+              -11.71,
+              -12.66,
+              -5.38
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Bow [Attack|Attacks] have +50% [Surpassing] chance to fire an additional [Projectile]",
+              "optional": false,
+              "statIds": [
+                "chance_to_fire_1_additional_projectile_%_with_rollover_with_bow_attacks"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "+(20-25)% to [CriticalDamageBonus|Critical Damage Bonus]",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_multiplier_+"
+              ]
+            },
+            {
+              "text": "Gain (20-30) Life per enemy killed",
+              "optional": false,
+              "statIds": [
+                "base_life_gained_on_enemy_death"
+              ]
+            },
+            {
+              "text": "Gain (12-18) Mana per enemy killed",
+              "optional": false,
+              "statIds": [
+                "base_mana_gained_on_enemy_death"
+              ]
+            },
+            {
+              "text": "Bow [Attack|Attacks] have +(250-329)% [Surpassing] chance to fire an additional [Projectile]",
+              "optional": false,
+              "statIds": [
+                "chance_to_fire_1_additional_projectile_%_with_rollover_with_bow_attacks"
+              ]
+            },
+            {
+              "text": "[Projectile] [Attack|Attacks] with this weapon advance [DeathsChords|Death's Chords]",
+              "optional": false,
+              "statIds": [
+                "local_unique_projectile_attacks_advance_deaths_chords"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (19-22)-(35-41)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: 13-16",
+              "optional": true
+            },
+            {
+              "text": "[Cold|Cold] Damage: (9-18)-(15-30)",
+              "optional": true
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.15",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (28-30)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 52",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "itemId": "Nebuloch Execratus Hammer",
+          "detailsId": "nebuloch-execratus-hammer",
+          "name": "Nebuloch",
+          "baseType": "Execratus Hammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9OZWJ1bG9jaCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7ca484b375/Nebuloch.png",
+          "flavourText": "They hoped that, trapped in its prison,\r\nthe creature would age and perish.\r\nBut time would not touch the fiend.",
+          "levelRequired": 55,
+          "category": "[Mace|One Hand Mace]",
+          "primaryValue": 0.00299,
+          "listingCount": 2263,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -5.38,
+            "data": [
+              0,
+              -11.39,
+              -14.24,
+              -8.54,
+              -11.71,
+              -12.66,
+              -5.38
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Gain 1 [Reckoning] when [Hit] by an Enemy",
+              "optional": false,
+              "statIds": [
+                "gain_X_reckoning_when_hit"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (39-48) to (69-79) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+(20-30)% to [CriticalDamageBonus|Critical Damage Bonus]",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_multiplier_+"
+              ]
+            },
+            {
+              "text": "Adds (25-36) to (44-55) [Chaos] damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_chaos_damage",
+                "local_maximum_added_chaos_damage"
+              ]
+            },
+            {
+              "text": "(40-75)% increased [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "Damaging [Attack|Attacks] which do not already consume [Charges|Endurance Charges] consume an [Charges|Endurance Charges] if able to [Gain] 150% of damage as [Chaos] damage",
+              "optional": false,
+              "statIds": [
+                "attack_consume_endurance_charge_to_gain_%_of_damage_as_chaos"
+              ]
+            },
+            {
+              "text": "Take 100 [Chaos] damage per second per [Charges|Endurance Charge]",
+              "optional": false,
+              "statIds": [
+                "self_chaos_damage_taken_per_minute_per_endurance_charge"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (80-105)-(131-157)",
+              "optional": false
+            },
+            {
+              "text": "[Chaos] Damage: (25-36)-(44-55)",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: 13-16",
+              "optional": true
+            },
+            {
+              "text": "[Cold|Cold] Damage: 9-15",
+              "optional": true
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: (7-8.75)%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.45",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 57",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 101",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 770,
+          "itemId": "Seske's Spoon Crone Knife",
+          "detailsId": "seskes-spoon-crone-knife",
+          "name": "Seske's Spoon",
+          "baseType": "Crone Knife",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvSGVhZHNjcmFtYmxlciIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6535366ba2/Headscrambler.png",
+          "flavourText": "An eye peered up at Countess Seske from her soup.\r\nShe drove her spoon through the waiting girl's hand.\r\nA wicked curse escaped the girl's tongue. Then she\r\nand her kind were banished to the Grelwood forevermore.",
+          "levelRequired": 5,
+          "category": "[Dagger]",
+          "primaryValue": 0.00299,
+          "listingCount": 3264,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -5.38,
+            "data": [
+              0,
+              -11.39,
+              -14.24,
+              -8.54,
+              -11.71,
+              -12.66,
+              -5.38
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "Adds (6-9) to (11-16) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+8% to [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_chance"
+              ]
+            },
+            {
+              "text": "100% increased [Critical|Critical Hit] chance with [Ambushing] Skills",
+              "optional": false,
+              "statIds": [
+                "ambushing_skill_critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "[Hit|Hits] [Daze] enemies that are on full life",
+              "optional": false,
+              "statIds": [
+                "daze_on_hit_vs_enemies_at_full_life"
+              ]
+            },
+            {
+              "text": "Recover (22-33) Mana when you Kill an Enemy with a [Critical|Critical Hit]",
+              "optional": false,
+              "statIds": [
+                "recover_X_mana_on_killing_blows_which_are_critical_hits"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (10-13)-(20-25)",
+              "optional": false
+            },
+            {
+              "text": "[Cold|Cold] Damage: 1-3",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 25%",
+              "optional": false
+            },
+            {
+              "text": "Attacks per Second: 1.8",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (5-30)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 9",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 8",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 772,
           "itemId": "Shiversting Bastard Sword",
           "detailsId": "shiversting-bastard-sword",
@@ -14361,6 +14920,114 @@
           ]
         },
         {
+          "id": 781,
+          "itemId": "Ervig's Cane Druidic Staff",
+          "detailsId": "ervigs-cane-druidic-staff",
+          "name": "Ervig's Cane",
+          "baseType": "Druidic Staff",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9FcnZpZ3NSdWluIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b34fdd864/ErvigsRuin.png",
+          "flavourText": "For three centuries, the Wayward Druid returned each\r\nspring to bless the lands of Ogham. None knew from\r\nwhence he came, or where he went, but he was loved.",
+          "levelRequired": 11,
+          "category": "[Staff]",
+          "primaryValue": 0.00299,
+          "listingCount": 3125,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -4.78,
+            "data": [
+              0,
+              -10.83,
+              -13.69,
+              -7.96,
+              -11.15,
+              -12.1,
+              -4.78
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+20 [Strength] Requirement",
+              "optional": false,
+              "statIds": [
+                "local_strength_requirement_+"
+              ]
+            },
+            {
+              "text": "(49-61)% more [Spell] [Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "staff_mod_physical_spell_damage_+%_final"
+              ]
+            },
+            {
+              "text": "(5-10)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "base_cast_speed_+%"
+              ]
+            },
+            {
+              "text": "(70-100)% increased [Stun] Buildup",
+              "optional": false,
+              "statIds": [
+                "hit_damage_stun_multiplier_+%"
+              ]
+            },
+            {
+              "text": "(10-20)% increased Area of Effect",
+              "optional": false,
+              "statIds": [
+                "base_skill_area_of_effect_+%"
+              ]
+            },
+            {
+              "text": "Cannot be [LightStun|Light Stunned] while Channeling",
+              "optional": false,
+              "statIds": [
+                "cannot_be_light_stunned_while_channelling"
+              ]
+            },
+            {
+              "text": "Enemies you [HeavyStun|Heavy Stun] are permanently [Crushed]",
+              "optional": false,
+              "statIds": [
+                "enemies_you_heavy_stun_are_permanently_crushed"
+              ]
+            },
+            {
+              "text": "Enemies you [Hinder] are [Daze|Dazed]",
+              "optional": false,
+              "statIds": [
+                "enemies_you_hinder_are_dazed"
+              ]
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 11",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 20",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 23",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (4-19) Crushing Earth",
+              "optional": false
+            },
+            {
+              "text": "Level (4-19) Fungal Terrain",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 818,
           "itemId": "Ako's Answer Barrier Quarterstaff",
           "detailsId": "akos-answer-barrier-quarterstaff",
@@ -14483,115 +15150,6 @@
             },
             {
               "text": "[Intelligence|Int]: 22",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 9,
-          "itemId": "Quecholli Crumbling Maul",
-          "detailsId": "quecholli-crumbling-maul",
-          "name": "Quecholli",
-          "baseType": "Crumbling Maul",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9RdWVjaG9sbGkiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c44eb52be2/Quecholli.png",
-          "flavourText": "\"The finest prosperity grows from the direst\r\ncarnage. Such is the nature of progress.\"\r\n- Doryani of the Vaal",
-          "levelRequired": 38,
-          "category": "[Mace|Two Hand Mace]",
-          "primaryValue": 0.00276,
-          "listingCount": 1183,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.66,
-            "data": [
-              0,
-              -11.39,
-              -14.24,
-              -8.54,
-              -11.71,
-              -12.66,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Causes Enemies to Explode on [Critical] kill, for 10% of their Life as [Physical|Physical Damage]",
-              "optional": false,
-              "statIds": [
-                "local_explode_on_kill_with_crit_%_physical_damage_to_deal"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(100-148)% increased [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_physical_damage_+%",
-                "local_weapon_no_physical_damage"
-              ]
-            },
-            {
-              "text": "+(10-15) to all [Attributes|Attributes]",
-              "optional": false,
-              "statIds": [
-                "additional_all_attributes"
-              ]
-            },
-            {
-              "text": "Gain 30 Life per enemy killed",
-              "optional": false,
-              "statIds": [
-                "base_life_gained_on_enemy_death"
-              ]
-            },
-            {
-              "text": "Hits with this Weapon have no [CriticalDamageBonus|Critical Damage Bonus]",
-              "optional": false,
-              "statIds": [
-                "local_no_critical_strike_multiplier"
-              ]
-            },
-            {
-              "text": "This Weapon's [Critical|Critical Hit] Chance is 100%",
-              "optional": false,
-              "statIds": [
-                "local_weapon_base_crit_chance_permyriad_override"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (112-149)-(138-184)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 100%",
-              "optional": false
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: (1-2)-(30-60)",
-              "optional": true
-            },
-            {
-              "text": "[Cold|Cold] Damage: (9-18)-(15-30)",
-              "optional": true
-            },
-            {
-              "text": "[Fire|Fire] Damage: 13-16",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.1",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (38-45)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 68",
               "optional": false
             }
           ]
@@ -14764,356 +15322,6 @@
             },
             {
               "text": "[Dexterity|Dex]: 25",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 33,
-          "itemId": "Matsya Crescent Quarterstaff",
-          "detailsId": "matsya-crescent-quarterstaff",
-          "name": "Matsya",
-          "baseType": "Crescent Quarterstaff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9XYXJTdGF2ZXMvVW5pcXVlcy9NYXRzeWEiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8bdeb43831/Matsya.png",
-          "flavourText": "In our tales, and in our hearts, the rivers still flow.",
-          "levelRequired": 20,
-          "category": "[Quarterstaff]",
-          "primaryValue": 0.00276,
-          "listingCount": 1743,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.66,
-            "data": [
-              0,
-              -11.39,
-              -14.24,
-              -8.54,
-              -11.71,
-              -12.66,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[Freeze] you inflict can be [Consume|Consumed] +1 times before being removed",
-              "optional": false,
-              "statIds": [
-                "freeze_consumptions_+"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (6-9) to (10-15) [Cold|Cold] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_cold_damage",
-                "local_maximum_added_cold_damage"
-              ]
-            },
-            {
-              "text": "Adds 1 to (19-29) [Lightning|Lightning] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_lightning_damage",
-                "local_maximum_added_lightning_damage"
-              ]
-            },
-            {
-              "text": "+(3-5)% to [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_chance"
-              ]
-            },
-            {
-              "text": "(15-20)% increased [Attack] Speed",
-              "optional": false,
-              "statIds": [
-                "local_attack_speed_+%"
-              ]
-            },
-            {
-              "text": "(25-40)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "Skills reserve 50% less [Spirit|Spirit]",
-              "optional": false,
-              "statIds": [
-                "unique_spirit_reservations_are_halved"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (18-24)-(38-52)",
-              "optional": false
-            },
-            {
-              "text": "[Cold|Cold] Damage: (6-18)-(10-29)",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: 13-16",
-              "optional": true
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: (1-2)-(19-54)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: (13-15)%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: (1.61-1.68)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (20-30)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 30",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 14",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 35,
-          "itemId": "Death's Harp Dualstring Bow",
-          "detailsId": "deaths-harp-dualstring-bow",
-          "name": "Death's Harp",
-          "baseType": "Dualstring Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvRGVhdGhzSGFycCIsInciOjIsImgiOjQsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2205f4c8b2/DeathsHarp.png",
-          "flavourText": "The mournful music of the strings,\r\nThe creaking arch, the arrow sings.\r\nA choking cry, a rattled breath,\r\nThe Reaper's Song, the Harp of Death.",
-          "levelRequired": 28,
-          "category": "[Bow]",
-          "primaryValue": 0.00276,
-          "listingCount": 1826,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.66,
-            "data": [
-              0,
-              -11.39,
-              -14.24,
-              -8.54,
-              -11.71,
-              -12.66,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Bow [Attack|Attacks] have +50% [Surpassing] chance to fire an additional [Projectile]",
-              "optional": false,
-              "statIds": [
-                "chance_to_fire_1_additional_projectile_%_with_rollover_with_bow_attacks"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "+(20-25)% to [CriticalDamageBonus|Critical Damage Bonus]",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_multiplier_+"
-              ]
-            },
-            {
-              "text": "Gain (20-30) Life per enemy killed",
-              "optional": false,
-              "statIds": [
-                "base_life_gained_on_enemy_death"
-              ]
-            },
-            {
-              "text": "Gain (12-18) Mana per enemy killed",
-              "optional": false,
-              "statIds": [
-                "base_mana_gained_on_enemy_death"
-              ]
-            },
-            {
-              "text": "Bow [Attack|Attacks] have +(250-329)% [Surpassing] chance to fire an additional [Projectile]",
-              "optional": false,
-              "statIds": [
-                "chance_to_fire_1_additional_projectile_%_with_rollover_with_bow_attacks"
-              ]
-            },
-            {
-              "text": "[Projectile] [Attack|Attacks] with this weapon advance [DeathsChords|Death's Chords]",
-              "optional": false,
-              "statIds": [
-                "local_unique_projectile_attacks_advance_deaths_chords"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (19-22)-(35-41)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: 13-16",
-              "optional": true
-            },
-            {
-              "text": "[Cold|Cold] Damage: (9-18)-(15-30)",
-              "optional": true
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.15",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (28-30)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 52",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 37,
-          "itemId": "Nebuloch Execratus Hammer",
-          "detailsId": "nebuloch-execratus-hammer",
-          "name": "Nebuloch",
-          "baseType": "Execratus Hammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9PbmVIYW5kTWFjZXMvVW5pcXVlcy9OZWJ1bG9jaCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7ca484b375/Nebuloch.png",
-          "flavourText": "They hoped that, trapped in its prison,\r\nthe creature would age and perish.\r\nBut time would not touch the fiend.",
-          "levelRequired": 55,
-          "category": "[Mace|One Hand Mace]",
-          "primaryValue": 0.00276,
-          "listingCount": 2278,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.66,
-            "data": [
-              0,
-              -11.39,
-              -14.24,
-              -8.54,
-              -11.71,
-              -12.66,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Gain 1 [Reckoning] when [Hit] by an Enemy",
-              "optional": false,
-              "statIds": [
-                "gain_X_reckoning_when_hit"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (39-48) to (69-79) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "+(20-30)% to [CriticalDamageBonus|Critical Damage Bonus]",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_multiplier_+"
-              ]
-            },
-            {
-              "text": "Adds (25-36) to (44-55) [Chaos] damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_chaos_damage",
-                "local_maximum_added_chaos_damage"
-              ]
-            },
-            {
-              "text": "(40-75)% increased [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "Damaging [Attack|Attacks] which do not already consume [Charges|Endurance Charges] consume an [Charges|Endurance Charges] if able to [Gain] 150% of damage as [Chaos] damage",
-              "optional": false,
-              "statIds": [
-                "attack_consume_endurance_charge_to_gain_%_of_damage_as_chaos"
-              ]
-            },
-            {
-              "text": "Take 100 [Chaos] damage per second per [Charges|Endurance Charge]",
-              "optional": false,
-              "statIds": [
-                "self_chaos_damage_taken_per_minute_per_endurance_charge"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (80-105)-(131-157)",
-              "optional": false
-            },
-            {
-              "text": "[Chaos] Damage: (25-36)-(44-55)",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: 13-16",
-              "optional": true
-            },
-            {
-              "text": "[Cold|Cold] Damage: 9-15",
-              "optional": true
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: (7-8.75)%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.45",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 57",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 101",
               "optional": false
             }
           ]
@@ -16130,102 +16338,6 @@
           ]
         },
         {
-          "id": 770,
-          "itemId": "Seske's Spoon Crone Knife",
-          "detailsId": "seskes-spoon-crone-knife",
-          "name": "Seske's Spoon",
-          "baseType": "Crone Knife",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvSGVhZHNjcmFtYmxlciIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6535366ba2/Headscrambler.png",
-          "flavourText": "An eye peered up at Countess Seske from her soup.\r\nShe drove her spoon through the waiting girl's hand.\r\nA wicked curse escaped the girl's tongue. Then she\r\nand her kind were banished to the Grelwood forevermore.",
-          "levelRequired": 5,
-          "category": "[Dagger]",
-          "primaryValue": 0.00276,
-          "listingCount": 3105,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.66,
-            "data": [
-              0,
-              -11.39,
-              -14.24,
-              -8.54,
-              -11.71,
-              -12.66,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "Adds (6-9) to (11-16) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "+8% to [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_chance"
-              ]
-            },
-            {
-              "text": "100% increased [Critical|Critical Hit] chance with [Ambushing] Skills",
-              "optional": false,
-              "statIds": [
-                "ambushing_skill_critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "[Hit|Hits] [Daze] enemies that are on full life",
-              "optional": false,
-              "statIds": [
-                "daze_on_hit_vs_enemies_at_full_life"
-              ]
-            },
-            {
-              "text": "Recover (22-33) Mana when you Kill an Enemy with a [Critical|Critical Hit]",
-              "optional": false,
-              "statIds": [
-                "recover_X_mana_on_killing_blows_which_are_critical_hits"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (10-13)-(20-25)",
-              "optional": false
-            },
-            {
-              "text": "[Cold|Cold] Damage: 1-3",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 25%",
-              "optional": false
-            },
-            {
-              "text": "Attacks per Second: 1.8",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (5-30)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 9",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 8",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 774,
           "itemId": "Elysium Sickle Sword",
           "detailsId": "elysium-sickle-sword",
@@ -16439,114 +16551,6 @@
             },
             {
               "text": "Level (12-19) Eternal Screams",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 781,
-          "itemId": "Ervig's Cane Druidic Staff",
-          "detailsId": "ervigs-cane-druidic-staff",
-          "name": "Ervig's Cane",
-          "baseType": "Druidic Staff",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvVW5pcXVlcy9FcnZpZ3NSdWluIiwidyI6MSwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9b34fdd864/ErvigsRuin.png",
-          "flavourText": "For three centuries, the Wayward Druid returned each\r\nspring to bless the lands of Ogham. None knew from\r\nwhence he came, or where he went, but he was loved.",
-          "levelRequired": 11,
-          "category": "[Staff]",
-          "primaryValue": 0.00276,
-          "listingCount": 3060,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.1,
-            "data": [
-              0,
-              -10.83,
-              -13.69,
-              -7.96,
-              -11.15,
-              -12.1,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+20 [Strength] Requirement",
-              "optional": false,
-              "statIds": [
-                "local_strength_requirement_+"
-              ]
-            },
-            {
-              "text": "(49-61)% more [Spell] [Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "staff_mod_physical_spell_damage_+%_final"
-              ]
-            },
-            {
-              "text": "(5-10)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "base_cast_speed_+%"
-              ]
-            },
-            {
-              "text": "(70-100)% increased [Stun] Buildup",
-              "optional": false,
-              "statIds": [
-                "hit_damage_stun_multiplier_+%"
-              ]
-            },
-            {
-              "text": "(10-20)% increased Area of Effect",
-              "optional": false,
-              "statIds": [
-                "base_skill_area_of_effect_+%"
-              ]
-            },
-            {
-              "text": "Cannot be [LightStun|Light Stunned] while Channeling",
-              "optional": false,
-              "statIds": [
-                "cannot_be_light_stunned_while_channelling"
-              ]
-            },
-            {
-              "text": "Enemies you [HeavyStun|Heavy Stun] are permanently [Crushed]",
-              "optional": false,
-              "statIds": [
-                "enemies_you_heavy_stun_are_permanently_crushed"
-              ]
-            },
-            {
-              "text": "Enemies you [Hinder] are [Daze|Dazed]",
-              "optional": false,
-              "statIds": [
-                "enemies_you_hinder_are_dazed"
-              ]
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 11",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 20",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 23",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (4-19) Crushing Earth",
-              "optional": false
-            },
-            {
-              "text": "Level (4-19) Fungal Terrain",
               "optional": false
             }
           ]
@@ -17731,299 +17735,6 @@
             },
             {
               "text": "[Dexterity|Dex]: 38",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 8,
-          "itemId": "Widowhail Crude Bow",
-          "detailsId": "widowhail-crude-bow",
-          "name": "Widowhail",
-          "baseType": "Crude Bow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvV2lkb3doYWlsIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2003f478c3/Widowhail.png",
-          "flavourText": "\"I loosed a volley of arrows into the heart of the man\r\nwho slew my beloved. There was no satisfaction, no\r\nhealing, no revenge. There was only... emptiness.\"",
-          "levelRequired": 0,
-          "category": "[Bow]",
-          "primaryValue": 0.00076,
-          "listingCount": 18566,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -74.75,
-            "data": [
-              0,
-              -6.98,
-              -23.59,
-              -14.62,
-              -15.28,
-              -74.75,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(150-240)% increased bonuses gained from Equipped [Quiver]",
-              "optional": false,
-              "statIds": [
-                "quiver_mod_effect_+%"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (6-8)-(9-12)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: 13-16",
-              "optional": true
-            },
-            {
-              "text": "[Cold|Cold] Damage: 9-15",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.2",
-              "optional": false
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: (1-2)-(30-60)",
-              "optional": true
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 30",
-              "optional": true
-            }
-          ]
-        },
-        {
-          "id": 34,
-          "itemId": "The Empty Roar Cultist Greathammer",
-          "detailsId": "the-empty-roar-cultist-greathammer",
-          "name": "The Empty Roar",
-          "baseType": "Cultist Greathammer",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UaGVFbXB0eVJvYXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9e06f9572b/TheEmptyRoar.png",
-          "flavourText": "Secrecy and silence are powers all their own.",
-          "levelRequired": 22,
-          "category": "[Mace|Two Hand Mace]",
-          "primaryValue": 0.00076,
-          "listingCount": 5010,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -10.59,
-            "data": [
-              0,
-              -11.76,
-              -21.18,
-              -4.71,
-              -11.76,
-              -10.59,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "[Strike|Strikes] deal [MeleeSplash|Splash Damage]",
-              "optional": false,
-              "statIds": [
-                "melee_splash"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (25-35) to (40-50) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "[LifeLeech|Leeches] 10% of [Physical|Physical] Damage as Life",
-              "optional": false,
-              "statIds": [
-                "local_life_leech_from_physical_damage_permyriad"
-              ]
-            },
-            {
-              "text": "(10-20)% chance to inflict [Bleeding|Bleeding] on [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_chance_to_bleed_on_hit_%"
-              ]
-            },
-            {
-              "text": "All Attacks count as [Empowered|Empowered Attacks]",
-              "optional": false,
-              "statIds": [
-                "all_attacks_count_as_exerted"
-              ]
-            },
-            {
-              "text": "Cannot use [Warcry|Warcries]",
-              "optional": false,
-              "statIds": [
-                "cannot_use_warcries"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (60-71)-(88-114)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 5%",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: (13-26)-(16-32)",
-              "optional": true
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.05",
-              "optional": false
-            },
-            {
-              "text": "[Cold|Cold] Damage: 9-15",
-              "optional": true
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (22-30)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 41",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 36,
-          "itemId": "Double Vision Dyad Crossbow",
-          "detailsId": "double-vision-dyad-crossbow",
-          "name": "Double Vision",
-          "baseType": "Dyad Crossbow",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9Eb3VibGVWaXNpb24iLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7522fc1dfa/DoubleVision.png",
-          "flavourText": "For those without a home in the Vastiri, the\r\nhot day is harsh, but the chill night is far worse.",
-          "levelRequired": 78,
-          "category": "[Crossbow]",
-          "primaryValue": 0.00076,
-          "listingCount": 10301,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -10.59,
-            "data": [
-              0,
-              -11.76,
-              -21.18,
-              -4.71,
-              -11.76,
-              -10.59,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Rain Skills fire an additional [Projectile|Projectile]",
-              "optional": false,
-              "statIds": [
-                "rain_skills_fire_X_additional_projectiles"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "Adds (14-21) to (25-37) [Physical|Physical] Damage",
-              "optional": false,
-              "statIds": [
-                "local_minimum_added_physical_damage",
-                "local_maximum_added_physical_damage"
-              ]
-            },
-            {
-              "text": "+5% to [Critical|Critical Hit] Chance",
-              "optional": false,
-              "statIds": [
-                "local_critical_strike_chance"
-              ]
-            },
-            {
-              "text": "(15-25)% increased [Reload] speed",
-              "optional": false,
-              "statIds": [
-                "local_reload_speed_+%"
-              ]
-            },
-            {
-              "text": "When you [Reload], triggers Gemini Surge to alternately\ngain (2-6) [Surge|Cold Surges] or (2-6) [Surge|Fire Surges]",
-              "optional": false,
-              "statIds": [
-                "gain_X_instilling_cold_on_reload",
-                "gain_X_instilling_fire_on_reload"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Physical] Damage: (24-33)-(64-86)",
-              "optional": false
-            },
-            {
-              "text": "[Critical|Critical Hit] Chance: 10%",
-              "optional": false
-            },
-            {
-              "text": "[Fire|Fire] Damage: 13-16",
-              "optional": true
-            },
-            {
-              "text": "[Lightning|Lightning] Damage: 1-30",
-              "optional": true
-            },
-            {
-              "text": "Attacks per Second: 1.55",
-              "optional": false
-            },
-            {
-              "text": "[Cold|Cold] Damage: 9-15",
-              "optional": true
-            },
-            {
-              "text": "Reload Time: (0.64-0.69)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (20-30)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 22",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 22",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (6-19) Gemini Surge",
               "optional": false
             }
           ]
@@ -19346,6 +19057,73 @@
           ]
         },
         {
+          "id": 8,
+          "itemId": "Widowhail Crude Bow",
+          "detailsId": "widowhail-crude-bow",
+          "name": "Widowhail",
+          "baseType": "Crude Bow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Cb3dzL1VuaXF1ZXMvV2lkb3doYWlsIiwidyI6MiwiaCI6NCwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2003f478c3/Widowhail.png",
+          "flavourText": "\"I loosed a volley of arrows into the heart of the man\r\nwho slew my beloved. There was no satisfaction, no\r\nhealing, no revenge. There was only... emptiness.\"",
+          "levelRequired": 0,
+          "category": "[Bow]",
+          "primaryValue": 0.00071,
+          "listingCount": 19345,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -76.41,
+            "data": [
+              0,
+              -6.98,
+              -23.59,
+              -14.62,
+              -15.28,
+              -74.75,
+              -76.41
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(150-240)% increased bonuses gained from Equipped [Quiver]",
+              "optional": false,
+              "statIds": [
+                "quiver_mod_effect_+%"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (6-8)-(9-12)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: 13-16",
+              "optional": true
+            },
+            {
+              "text": "[Cold|Cold] Damage: 9-15",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.2",
+              "optional": false
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: (1-2)-(30-60)",
+              "optional": true
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 30",
+              "optional": true
+            }
+          ]
+        },
+        {
           "id": 25,
           "itemId": "Fairgraves' Curse Artillery Bow",
           "detailsId": "fairgraves-curse-artillery-bow",
@@ -19679,6 +19457,232 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (7-19) Sigil of Power",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "itemId": "The Empty Roar Cultist Greathammer",
+          "detailsId": "the-empty-roar-cultist-greathammer",
+          "name": "The Empty Roar",
+          "baseType": "Cultist Greathammer",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Ud29IYW5kTWFjZXMvVW5pcXVlcy9UaGVFbXB0eVJvYXIiLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/9e06f9572b/TheEmptyRoar.png",
+          "flavourText": "Secrecy and silence are powers all their own.",
+          "levelRequired": 22,
+          "category": "[Mace|Two Hand Mace]",
+          "primaryValue": 0.00071,
+          "listingCount": 5074,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.47,
+            "data": [
+              0,
+              -11.76,
+              -21.18,
+              -4.71,
+              -11.76,
+              -10.59,
+              -16.47
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "[Strike|Strikes] deal [MeleeSplash|Splash Damage]",
+              "optional": false,
+              "statIds": [
+                "melee_splash"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (25-35) to (40-50) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "[LifeLeech|Leeches] 10% of [Physical|Physical] Damage as Life",
+              "optional": false,
+              "statIds": [
+                "local_life_leech_from_physical_damage_permyriad"
+              ]
+            },
+            {
+              "text": "(10-20)% chance to inflict [Bleeding|Bleeding] on [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_chance_to_bleed_on_hit_%"
+              ]
+            },
+            {
+              "text": "All Attacks count as [Empowered|Empowered Attacks]",
+              "optional": false,
+              "statIds": [
+                "all_attacks_count_as_exerted"
+              ]
+            },
+            {
+              "text": "Cannot use [Warcry|Warcries]",
+              "optional": false,
+              "statIds": [
+                "cannot_use_warcries"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (60-90)-(88-120)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 5%",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: (13-26)-(16-32)",
+              "optional": true
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.05",
+              "optional": false
+            },
+            {
+              "text": "[Cold|Cold] Damage: 9-15",
+              "optional": true
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (22-30)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 41",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "itemId": "Double Vision Dyad Crossbow",
+          "detailsId": "double-vision-dyad-crossbow",
+          "name": "Double Vision",
+          "baseType": "Dyad Crossbow",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9Dcm9zc2Jvd3MvVW5pcXVlcy9Eb3VibGVWaXNpb24iLCJ3IjoyLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7522fc1dfa/DoubleVision.png",
+          "flavourText": "For those without a home in the Vastiri, the\r\nhot day is harsh, but the chill night is far worse.",
+          "levelRequired": 78,
+          "category": "[Crossbow]",
+          "primaryValue": 0.00071,
+          "listingCount": 10616,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -16.47,
+            "data": [
+              0,
+              -11.76,
+              -21.18,
+              -4.71,
+              -11.76,
+              -10.59,
+              -16.47
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Rain Skills fire an additional [Projectile|Projectile]",
+              "optional": false,
+              "statIds": [
+                "rain_skills_fire_X_additional_projectiles"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "Adds (14-21) to (25-37) [Physical|Physical] Damage",
+              "optional": false,
+              "statIds": [
+                "local_minimum_added_physical_damage",
+                "local_maximum_added_physical_damage"
+              ]
+            },
+            {
+              "text": "+5% to [Critical|Critical Hit] Chance",
+              "optional": false,
+              "statIds": [
+                "local_critical_strike_chance"
+              ]
+            },
+            {
+              "text": "(15-25)% increased [Reload] speed",
+              "optional": false,
+              "statIds": [
+                "local_reload_speed_+%"
+              ]
+            },
+            {
+              "text": "When you [Reload], triggers Gemini Surge to alternately\ngain (2-6) [Surge|Cold Surges] or (2-6) [Surge|Fire Surges]",
+              "optional": false,
+              "statIds": [
+                "gain_X_instilling_cold_on_reload",
+                "gain_X_instilling_fire_on_reload"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Physical] Damage: (24-33)-(64-86)",
+              "optional": false
+            },
+            {
+              "text": "[Critical|Critical Hit] Chance: 10%",
+              "optional": false
+            },
+            {
+              "text": "[Fire|Fire] Damage: 13-16",
+              "optional": true
+            },
+            {
+              "text": "[Lightning|Lightning] Damage: 1-30",
+              "optional": true
+            },
+            {
+              "text": "Attacks per Second: 1.55",
+              "optional": false
+            },
+            {
+              "text": "[Cold|Cold] Damage: 9-15",
+              "optional": true
+            },
+            {
+              "text": "Reload Time: (0.64-0.69)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (20-30)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 22",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 22",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (6-19) Gemini Surge",
               "optional": false
             }
           ]
