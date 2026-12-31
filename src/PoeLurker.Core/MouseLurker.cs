@@ -65,7 +65,7 @@ public class MouseLurker : IDisposable
     /// <summary>Occurs when Alt + right-click captures and parses an item from the game.</summary>
     public event EventHandler<(PoeItem Item, string ClipboardText, int X)> ItemInspected;
 
-    /// <summary>Receives Shift-click item selections while the inspector is open.</summary>
+    /// <summary>Receives Shift-click item selections during item inspection.</summary>
     public event EventHandler<InspectionSelectionEventArgs> InspectionItemSelected;
 
     /// <summary>
@@ -192,11 +192,15 @@ public class MouseLurker : IDisposable
 
             var args = new InspectionSelectionEventArgs(selection.Item, selection.Text);
             inspectionSelection(this, args);
-            if (_settingsService.AffixLensStreamerMode && !args.Handled &&
+            if ((_settingsService.AffixLensStreamerMode || args.AllowItemIdentified) && !args.Handled &&
                 selection.Item.Identified && selection.Item.ItemClass != ItemClass.Unknown &&
                 (_settingsService.MapEnabled || _settingsService.SearchEnabled || _settingsService.ItemAlertEnabled))
             {
                 ItemIdentified?.Invoke(this, selection);
+                if (args.AllowItemIdentified)
+                {
+                    ClipboardHelper.ClearClipboard();
+                }
             }
 
             return;
@@ -281,5 +285,6 @@ public class MouseLurker : IDisposable
         public PoeItem Item { get; } = item;
         public string ClipboardText { get; } = clipboardText;
         public bool Handled { get; set; }
+        public bool AllowItemIdentified { get; set; }
     }
 }

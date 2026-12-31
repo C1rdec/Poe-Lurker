@@ -121,12 +121,8 @@ public sealed class ItemInspectionContent : PropertyChangedBase
                 return;
             }
 
-            var currentBaseType = ItemInspectionAffixes.GetBaseType(capture.ClipboardText, capture.Item.BaseType);
-            var current = GetAffixes(capture.Item, capture.ClipboardText);
-            var baseType = HasSession ? _item?.BaseType : _soloBaseType;
-            if (baseType != null && ItemInspectionAffixes.TryRefresh(baseType, _affixes, currentBaseType, current, out var refreshed))
+            if (TryRefresh(capture.Item, capture.ClipboardText))
             {
-                UpdateItem(capture.Item, capture.ClipboardText, refreshed);
                 capture.Handled = true;
             }
             else if (onSelectionEnded != null)
@@ -149,6 +145,26 @@ public sealed class ItemInspectionContent : PropertyChangedBase
             _mouse = null;
             _selectionHandler = null;
         }
+    }
+
+    internal bool TryRefreshDismissedItem(PoeItem item, string clipboardText) =>
+        _item != null && ItemInspectionAffixes.MatchesCraftingItem(
+            _item.ItemLevel, Rarity, _item.Title,
+            item.ItemLevel, item.Rarity, ItemInspectionAffixes.GetItemTitle(clipboardText, item.Name ?? item.BaseType))
+        && TryRefresh(item, clipboardText, matchRolls: Rarity is not (Rarity.Rare or Rarity.Unique));
+
+    private bool TryRefresh(PoeItem item, string clipboardText, bool matchRolls = false)
+    {
+        var baseType = HasSession ? _item?.BaseType : _soloBaseType;
+        var currentBaseType = ItemInspectionAffixes.GetBaseType(clipboardText, item.BaseType);
+        if (!ItemInspectionAffixes.TryRefresh(
+            baseType, _affixes, currentBaseType, GetAffixes(item, clipboardText), out var refreshed, matchRolls))
+        {
+            return false;
+        }
+
+        UpdateItem(item, clipboardText, refreshed);
+        return true;
     }
 
     public void Clear()

@@ -24,6 +24,8 @@ public sealed class ItemInspectionViewModel(
 
     internal bool IsVisible => View?.IsVisible == true;
 
+    internal bool IsOnRight => _onRight;
+
     internal bool IsUsingSessionControls => View is ItemInspectionView window && window.IsUsingSessionControls;
 
     public void Inspect(PoeItem item, string clipboardText, int clickX)
@@ -39,9 +41,9 @@ public sealed class ItemInspectionViewModel(
         ShowView();
     }
 
-    internal void Open()
+    internal void Open(bool onRight = false)
     {
-        _onRight = false;
+        _onRight = onRight;
         SetWindowPosition(DockingHelper.WindowInformation);
 
         if (Inspection.HasItem)

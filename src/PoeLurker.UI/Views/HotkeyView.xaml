@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="PoeLurker.UI.Views.HotkeyView"
+<UserControl x:Class="PoeLurker.UI.Views.HotkeyView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:Converters="clr-namespace:PoeLurker.UI.Converters"
@@ -21,97 +21,165 @@
             <Setter Property="Foreground" Value="{DynamicResource BuildOverlay.Brushes.Gold}" />
         </Style>
     </UserControl.Resources>
-    <Border Height="80"
-            Focusable="False"
-            Style="{DynamicResource BuildOverlay.Card}">
+    <Grid>
         <Grid>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Border Height="80" Style="{DynamicResource BuildOverlay.Card}" />
+        </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
             <TextBlock x:Name="NameValue"
-                       Margin="6,4,22,0"
-                       HorizontalAlignment="Center"
                        FontFamily="pack://application:,,,/Assets/#Fontin"
                        FontSize="17"
-                       Foreground="{DynamicResource BuildOverlay.Brushes.Gold}"
-                       TextTrimming="CharacterEllipsis" />
+                       Foreground="{DynamicResource BuildOverlay.Brushes.Gold}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Grid.ColumnSpan" Value="3" />
+                        <Setter Property="Margin" Value="6,4,22,0" />
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True">
+                                <Setter Property="Grid.ColumnSpan" Value="2" />
+                                <Setter Property="Margin" Value="0,0,6,0" />
+                                <Setter Property="HorizontalAlignment" Value="Left" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True" />
+                                    <Condition Binding="{Binding NotDefined}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Grid.ColumnSpan" Value="1" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
 
-            <StackPanel Grid.Row="1"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal">
-                <Border Width="54"
-                        Height="32"
-                        Background="{DynamicResource BuildOverlay.Brushes.Bevel}"
-                        BorderBrush="{DynamicResource BuildOverlay.Brushes.ControlBorder}"
-                        BorderThickness="1"
-                        CornerRadius="4"
-                        Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <Grid>
-                        <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Alt}}">
-                            Alt
-                        </TextBlock>
-                        <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Control}}">
-                            Ctrl
-                        </TextBlock>
-                        <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Shift}}">
-                            Shift
-                        </TextBlock>
-                    </Grid>
-                </Border>
-                <TextBlock Margin="6,0"
-                           VerticalAlignment="Center"
-                           FontFamily="pack://application:,,,/Assets/#Fontin"
-                           FontSize="20"
-                           Foreground="{DynamicResource BuildOverlay.Brushes.Muted}"
-                           Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    ➞
-                </TextBlock>
-                <Button MinWidth="54"
-                        Height="32"
-                        MinHeight="32"
-                        Padding="8,0"
-                        AutomationProperties.Name="Change shortcut"
-                        cal:Message.Attach="[Event Click] = [Action SetKeyCode]"
-                        Focusable="True"
-                        Style="{DynamicResource BuildOverlay.BevelButton}"
-                        ToolTip="Change shortcut"
-                        Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <TextBlock x:Name="KeyCode"
-                               HorizontalAlignment="Center"
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Grid.Row" Value="1" />
+                        <Setter Property="Grid.ColumnSpan" Value="3" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True">
+                                <Setter Property="Margin" Value="0,4,0,0" />
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True" />
+                                    <Condition Binding="{Binding NotDefined}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Grid.Row" Value="0" />
+                                <Setter Property="Grid.Column" Value="1" />
+                                <Setter Property="Grid.ColumnSpan" Value="1" />
+                                <Setter Property="Margin" Value="0" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                    <Border Width="54"
+                            Height="32"
+                            Background="{DynamicResource BuildOverlay.Brushes.Bevel}"
+                            BorderBrush="{DynamicResource BuildOverlay.Brushes.ControlBorder}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Grid>
+                            <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Alt}}">
+                                Alt
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Control}}">
+                                Ctrl
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource ModifierText}" Visibility="{Binding Modifier, Converter={Converters:ModifierConverter}, ConverterParameter={x:Static Winook:Modifiers.Shift}}">
+                                Shift
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                    <TextBlock Margin="6,0"
                                VerticalAlignment="Center"
                                FontFamily="pack://application:,,,/Assets/#Fontin"
-                               FontSize="14"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource BuildOverlay.Brushes.Gold}" />
-                </Button>
-            </StackPanel>
-            <Button x:Name="SetKeyCode"
-                    Grid.Row="1"
-                    Width="36"
-                    Height="32"
-                    MinHeight="32"
-                    Padding="0"
-                    AutomationProperties.Name="Assign shortcut"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Focusable="True"
-                    Style="{DynamicResource BuildOverlay.BevelButton}"
-                    ToolTip="Assign shortcut"
-                    Visibility="{Binding NotDefined, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <Button.Content>
-                    <TextBlock Margin="0,-3,0,0"
-                               FontFamily="pack://application:,,,/Assets/#Fontin"
-                               FontSize="22"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource BuildOverlay.Brushes.Gold}">
-                        +
+                               FontSize="20"
+                               Foreground="{DynamicResource BuildOverlay.Brushes.Muted}"
+                               Visibility="{Binding HasModifier, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        ➞
                     </TextBlock>
-                </Button.Content>
-            </Button>
+                    <Button MinWidth="54"
+                            Height="32"
+                            MinHeight="32"
+                            Padding="8,0"
+                            AutomationProperties.Name="Change shortcut"
+                            cal:Message.Attach="[Event Click] = [Action SetKeyCode]"
+                            Focusable="True"
+                            Style="{DynamicResource BuildOverlay.BevelButton}"
+                            ToolTip="Change shortcut"
+                            Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock x:Name="KeyCode"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource BuildOverlay.Brushes.Gold}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True">
+                                            <Setter Property="MaxWidth" Value="125" />
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                            <Setter Property="ToolTip" Value="{Binding KeyCode}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+                <Button x:Name="SetKeyCode"
+                        Width="36"
+                        Height="32"
+                        MinHeight="32"
+                        Padding="0"
+                        AutomationProperties.Name="Assign shortcut"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Focusable="True"
+                        Style="{DynamicResource BuildOverlay.BevelButton}"
+                        ToolTip="Assign shortcut"
+                        Visibility="{Binding NotDefined, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Button.Content>
+                        <TextBlock Margin="0,-3,0,0"
+                                   FontFamily="pack://application:,,,/Assets/#Fontin"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource BuildOverlay.Brushes.Gold}">
+                            +
+                        </TextBlock>
+                    </Button.Content>
+                </Button>
+            </Grid>
             <Button x:Name="Remove"
-                    Grid.RowSpan="2"
                     Width="24"
                     Height="24"
                     HorizontalAlignment="Right"
@@ -122,6 +190,8 @@
                     Visibility="{Binding HasKeyCode, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <Button.Style>
                     <Style TargetType="Button">
+                        <Setter Property="Grid.ColumnSpan" Value="3" />
+                        <Setter Property="Grid.RowSpan" Value="2" />
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="Button">
@@ -149,9 +219,18 @@
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=local:HotkeyView}}" Value="True">
+                                <Setter Property="Grid.Column" Value="2" />
+                                <Setter Property="Grid.ColumnSpan" Value="1" />
+                                <Setter Property="Grid.RowSpan" Value="1" />
+                                <Setter Property="Margin" Value="4,0,0,0" />
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </DataTrigger>
+                        </Style.Triggers>
                     </Style>
                 </Button.Style>
             </Button>
         </Grid>
-    </Border>
+    </Grid>
 </UserControl>

@@ -1,6 +1,7 @@
 namespace PoeLurker.Core.Tests;
 
 using PoeLurker.Core.Helpers;
+using PoeLurker.Patreon.Models;
 using Xunit;
 
 public sealed class ItemInspectionAffixesTests
@@ -53,6 +54,43 @@ public sealed class ItemInspectionAffixesTests
     {
         Assert.False(ItemInspectionAffixes.TryRefresh(
             "Rending Staff", [new("20% increased Spell Damage")], baseType, [new(affix)], out _));
+    }
+
+    [Theory]
+    [InlineData(82, Rarity.Rare, "Tempest Call", true)]
+    [InlineData(82, Rarity.Rare, "Storm Bane", false)]
+    [InlineData(81, Rarity.Rare, "Tempest Call", false)]
+    [InlineData(82, Rarity.Magique, "Heavy Rending Staff", false)]
+    public void DismissedRareItemRequiresTheSameLevelAndName(
+        int level, Rarity rarity, string title, bool matches)
+    {
+        Assert.Equal(matches, ItemInspectionAffixes.MatchesCraftingItem(
+            82, Rarity.Rare, "Tempest Call", level, rarity, title));
+    }
+
+    [Theory]
+    [InlineData(Rarity.Normal, Rarity.Magique)]
+    [InlineData(Rarity.Normal, Rarity.Rare)]
+    [InlineData(Rarity.Magique, Rarity.Rare)]
+    [InlineData(Rarity.Magique, Rarity.Magique)]
+    public void DismissedItemMayGainANameOrRarityWhenCrafting(Rarity previous, Rarity current)
+    {
+        Assert.True(ItemInspectionAffixes.MatchesCraftingItem(
+            82, previous, "Rending Staff", 82, current, "New Name"));
+    }
+
+    [Theory]
+    [InlineData("20% increased Spell Damage", true)]
+    [InlineData("21% increased Spell Damage", false)]
+    public void MatchingAnUnnamedCraftingItemAllowsNewAffixesButRequiresExistingRolls(string existing, bool matches)
+    {
+        Assert.Equal(matches, ItemInspectionAffixes.TryRefresh(
+            "Rending Staff", [new("20(18-22)% increased Spell Damage")],
+            "Rending Staff", [new(existing), new("+35 to maximum Mana")], out var refreshed, matchRolls: true));
+        if (matches)
+        {
+            Assert.Equal("+35 to maximum Mana", Assert.Single(refreshed, affix => affix.IsNew).Text);
+        }
     }
 
     [Fact]

@@ -2,6 +2,7 @@ namespace PoeLurker.Core.Helpers;
 
 using System.Text.RegularExpressions;
 using PoeLurker.Patreon.Extensions;
+using PoeLurker.Patreon.Models;
 using PoeLurker.Patreon.Services;
 
 public sealed record ItemInspectionAffix(
@@ -63,12 +64,21 @@ public static class ItemInspectionAffixes
         clipboardText.GetLines().Select(line => line.Trim()).TakeWhile(line => line != "--------")
             .SkipWhile(line => !line.StartsWith("Rarity: ", StringComparison.Ordinal)).Where(line => line.Length > 0).ToArray();
 
+    public static bool MatchesCraftingItem(
+        int previousLevel, Rarity previousRarity, string previousTitle,
+        int currentLevel, Rarity currentRarity, string currentTitle) =>
+        previousLevel == currentLevel
+        && (previousRarity == currentRarity
+            ? previousRarity is not (Rarity.Rare or Rarity.Unique) || previousTitle == currentTitle
+            : (previousRarity, currentRarity) is (Rarity.Normal, Rarity.Magique or Rarity.Rare) or (Rarity.Magique, Rarity.Rare));
+
     public static bool TryRefresh(
         string previousBaseType,
         IReadOnlyList<ItemInspectionAffix> previous,
         string currentBaseType,
         IReadOnlyList<ItemInspectionAffix> current,
-        out IReadOnlyList<ItemInspectionAffix> refreshed)
+        out IReadOnlyList<ItemInspectionAffix> refreshed,
+        bool matchRolls = false)
     {
         refreshed = [];
         if (string.IsNullOrWhiteSpace(previousBaseType) || previousBaseType != currentBaseType)
@@ -76,13 +86,13 @@ public static class ItemInspectionAffixes
             return false;
         }
 
-        var remaining = previous.GroupBy(GetModifierKey)
+        var remaining = previous.GroupBy(affix => GetModifierKey(affix, matchRolls))
             .ToDictionary(group => group.Key, group => new Queue<ItemInspectionAffix>(group));
         var hasDetails = current.Any(affix => affix.Kind.Length > 0 || affix.Tier.Length > 0);
         var result = new List<ItemInspectionAffix>(current.Count);
         foreach (var affix in current)
         {
-            var key = GetModifierKey(affix);
+            var key = GetModifierKey(affix, matchRolls);
             if (remaining.TryGetValue(key, out var matches) && matches.TryDequeue(out var previousAffix))
             {
                 result.Add(hasDetails
@@ -111,7 +121,9 @@ public static class ItemInspectionAffixes
         return true;
     }
 
-    private static string GetModifierKey(ItemInspectionAffix affix) => RollPattern.Replace(affix.Text, "#");
+    private static string GetModifierKey(ItemInspectionAffix affix, bool matchRolls) => matchRolls
+        ? RollPattern.Replace(affix.Text, match => match.Value.Split('(', 2)[0])
+        : RollPattern.Replace(affix.Text, "#");
 
     public static IReadOnlyList<ItemInspectionAffix> GetAffixes(string clipboardText, IEnumerable<string> parsedModifierLines)
     {

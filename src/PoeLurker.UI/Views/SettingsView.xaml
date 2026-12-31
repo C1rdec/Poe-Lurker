@@ -1,4 +1,4 @@
-﻿<Controls:MetroWindow x:Class="PoeLurker.UI.Views.SettingsView"
+<Controls:MetroWindow x:Class="PoeLurker.UI.Views.SettingsView"
                       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
@@ -116,133 +116,175 @@
                                           SelectedValuePath="Tag"
                                           TabStripPlacement="Left">
             <TabItem Header="Affix Lens" Tag="{x:Static models:SettingsTab.AffixLens}">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="24,10,24,12">
-                    <ContentControl Content="Affix Lens" Style="{StaticResource BuildOverlay.PageHeader}" />
-                    <Border Margin="0,14,0,0"
-                            Padding="16,2"
-                            Style="{StaticResource BuildOverlay.Card}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="46" />
-                                <RowDefinition Height="54" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
+                <ScrollViewer Style="{StaticResource BuildOverlay.PopupScrollViewer}">
+                    <StackPanel Margin="24,10,24,12">
+                        <ContentControl Content="Affix Lens" Style="{StaticResource BuildOverlay.PageHeader}" />
+                        <Border Margin="0,12,0,0"
+                                Padding="14,6"
+                                Style="{StaticResource BuildOverlay.Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Enable Affix Lens" />
+                                <Controls:ToggleSwitch Grid.Column="1"
+                                                       AutomationProperties.Name="Enable Affix Lens"
+                                                       IsOn="{Binding AffixLensEnabled}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                            </Grid>
+                        </Border>
+
+                        <Grid Margin="0,8,0,0"
+                              Visibility="{Binding AffixLensEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="1.12*" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Enable Affix Lens" />
-                            <Controls:ToggleSwitch Grid.Column="1"
-                                                   AutomationProperties.Name="Enable Affix Lens"
-                                                   IsOn="{Binding AffixLensEnabled}"
-                                                   Style="{StaticResource Settings.Switch}" />
-                            <Rectangle Grid.ColumnSpan="2" Style="{StaticResource RowDivider}" />
-                            <StackPanel Grid.Row="1" VerticalAlignment="Center">
-                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Streamer Mode" />
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}"
-                                           Text="In OBS, add “Affix Lens Poe Lurker” as a Window Capture." />
-                            </StackPanel>
-                            <Controls:ToggleSwitch Grid.Row="1"
-                                                   Grid.Column="1"
-                                                   AutomationProperties.Name="Streamer Mode"
-                                                   IsEnabled="{Binding AffixLensEnabled}"
-                                                   IsOn="{Binding AffixLensStreamerMode}"
-                                                   Style="{StaticResource Settings.Switch}" />
-                            <Rectangle Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource RowDivider}" />
-                            <Button x:Name="ShowAndResetItemInspector"
-                                    Grid.Row="2"
-                                    Grid.ColumnSpan="2"
-                                    Margin="0,8"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Center"
-                                    Content="Show Item Inspector and reset position"
-                                    Style="{StaticResource BuildOverlay.BevelButton}" />
-                        </Grid>
-                    </Border>
-                    <ContentControl x:Name="ItemInspectorHotkey"
-                                    Width="240"
-                                    Margin="0,10,0,0"
-                                    HorizontalAlignment="Left"
-                                    Focusable="False" />
-                    <Border Margin="0,10,0,0"
-                            Padding="16,8"
-                            Style="{StaticResource BuildOverlay.Card}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="16" />
-                                <ColumnDefinition Width="240" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource BuildOverlay.RowLabel}" Text="Alt + right-click" />
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Inspect an item." />
-                                <TextBlock Margin="0,8,0,0"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Shift + left-click" />
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}"
-                                           Text="Refresh the same item and highlight new affixes." />
-                                <TextBlock Margin="0,8,0,0"
-                                           Style="{StaticResource BuildOverlay.RowLabel}"
-                                           Text="Esc or plain left-click" />
-                                <TextBlock Style="{StaticResource BuildOverlay.Hint}" Text="Close the in-game lens." />
-                            </StackPanel>
-                            <Border Grid.Column="2"
-                                    VerticalAlignment="Center"
-                                    Background="#0C0B0E"
-                                    BorderBrush="#58607A"
-                                    BorderThickness="1"
-                                    CornerRadius="5"
-                                    TextElement.FontFamily="pack://application:,,,/Assets/#Fontin">
+                            <Border Padding="12,8"
+                                    Style="{StaticResource BuildOverlay.Card}">
                                 <StackPanel>
-                                    <Border Background="#191A26"
-                                            BorderBrush="#58607A"
-                                            BorderThickness="0,0,0,1"
-                                            CornerRadius="4,4,0,0"
-                                            Padding="6,5">
-                                        <TextBlock FontSize="16"
-                                                   Foreground="#F4DD8C"
-                                                   Text="Blood Crown"
-                                                   TextAlignment="Center" />
-                                    </Border>
-                                    <Grid Margin="8,6">
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="24" />
-                                            <RowDefinition Height="24" />
-                                        </Grid.RowDefinitions>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="42" />
-                                            <ColumnDefinition />
-                                            <ColumnDefinition Width="25" />
-                                        </Grid.ColumnDefinitions>
-                                        <Grid.Resources>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="FontSize" Value="12" />
-                                                <Setter Property="Foreground" Value="#C7BFC0" />
-                                                <Setter Property="VerticalAlignment" Value="Center" />
+                                    <TextBlock Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                               Style="{StaticResource BuildOverlay.RowLabel}"
+                                               Text="Craft with Affix Lens" />
+                                    <TextBlock Margin="0,6,0,0"
+                                               Style="{StaticResource BuildOverlay.RowLabel}"
+                                               Text="1. Open the overlay" />
+                                    <TextBlock Style="{StaticResource BuildOverlay.Hint}"
+                                               Text="Alt + right-click the item." />
+                                    <Rectangle Height="1"
+                                               Margin="0,5"
+                                               Fill="{StaticResource BuildOverlay.Brushes.CardBorder}" />
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
+                                               Text="2. Highlight the new affix" />
+                                    <TextBlock Style="{StaticResource BuildOverlay.Hint}"
+                                               Text="Hold Shift while using currency on the same item." />
+                                    <Rectangle Height="1"
+                                               Margin="0,6,0,4"
+                                               Fill="{StaticResource BuildOverlay.Brushes.CardBorder}" />
+                                    <ContentControl x:Name="ItemInspectorHotkey" Focusable="False">
+                                        <ContentControl.Resources>
+                                            <Style TargetType="{x:Type views:HotkeyView}">
+                                                <Setter Property="IsCompact" Value="True" />
                                             </Style>
-                                        </Grid.Resources>
-                                        <TextBlock Text="Prefix" />
-                                        <TextBlock Grid.Column="1"
-                                                   Foreground="#D1C9FF"
-                                                   Text="40% increased Energy Shield"
-                                                   TextAlignment="Center" />
-                                        <TextBlock Grid.Column="2" Text="T3" TextAlignment="Right" />
-                                        <TextBlock Grid.Row="1" Text="Suffix" />
-                                        <TextBlock Grid.Row="1"
-                                                   Grid.Column="1"
-                                                   Foreground="#9DE6B0"
-                                                   Text="+42% to Cold Resistance"
-                                                   TextAlignment="Center" />
-                                        <TextBlock Grid.Row="1" Grid.Column="2" Text="T1" TextAlignment="Right" />
-                                    </Grid>
+                                        </ContentControl.Resources>
+                                    </ContentControl>
                                 </StackPanel>
                             </Border>
+
+                            <Border Grid.Column="2"
+                                    Padding="12,8"
+                                    Style="{StaticResource BuildOverlay.Card}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Foreground="{StaticResource BuildOverlay.Brushes.Gold}"
+                                               Style="{StaticResource BuildOverlay.RowLabel}"
+                                               Text="Example" />
+                                    <Border Grid.Row="1"
+                                            VerticalAlignment="Center"
+                                            Background="#0C0B0E"
+                                            BorderBrush="#58607A"
+                                            BorderThickness="1"
+                                            CornerRadius="5"
+                                            TextElement.FontFamily="pack://application:,,,/Assets/#Fontin">
+                                        <StackPanel>
+                                            <Border Background="#191A26"
+                                                    BorderBrush="#58607A"
+                                                    BorderThickness="0,0,0,1"
+                                                    CornerRadius="4,4,0,0"
+                                                    Padding="6,5">
+                                                <TextBlock FontSize="16"
+                                                           Foreground="#F4DD8C"
+                                                           Text="Blood Crown"
+                                                           TextAlignment="Center" />
+                                            </Border>
+                                            <Grid Margin="8,6">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="24" />
+                                                    <RowDefinition Height="24" />
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="42" />
+                                                    <ColumnDefinition />
+                                                    <ColumnDefinition Width="25" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.Resources>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="FontSize" Value="12" />
+                                                        <Setter Property="Foreground" Value="#C7BFC0" />
+                                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                                    </Style>
+                                                </Grid.Resources>
+                                                <TextBlock Text="Prefix" />
+                                                <TextBlock Grid.Column="1"
+                                                           Foreground="#D1C9FF"
+                                                           Text="40% increased Energy Shield"
+                                                           TextAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="T3" TextAlignment="Right" />
+                                                <TextBlock Grid.Row="1" Text="Suffix" />
+                                                <TextBlock Grid.Row="1"
+                                                           Grid.Column="1"
+                                                           Foreground="#9DE6B0"
+                                                           Text="+42% to Cold Resistance"
+                                                           TextAlignment="Center" />
+                                                <TextBlock Grid.Row="1" Grid.Column="2" Text="T1" TextAlignment="Right" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                    <Button x:Name="ShowAndResetItemInspector"
+                                            Grid.Row="2"
+                                            Style="{StaticResource BuildOverlay.BevelButton}">
+                                        <TextBlock FontFamily="pack://application:,,,/Assets/#Fontin"
+                                                   FontSize="15"
+                                                   Text="Show inspector and reset position"
+                                                   TextAlignment="Center"
+                                                   TextWrapping="Wrap" />
+                                    </Button>
+                                </Grid>
+                            </Border>
                         </Grid>
-                    </Border>
-                </StackPanel>
+
+                        <Border Margin="0,8,0,0"
+                                Padding="14,7"
+                                Style="{StaticResource BuildOverlay.Card}"
+                                Visibility="{Binding AffixLensEnabled, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Path Width="21"
+                                      Height="18"
+                                      Margin="0,0,13,0"
+                                      VerticalAlignment="Center"
+                                      Data="M1,1 H21 V14 H1 Z M11,14 V18 M7,18 H15"
+                                      IsHitTestVisible="False"
+                                      Stretch="Uniform"
+                                      Stroke="{StaticResource BuildOverlay.Brushes.Gold}"
+                                      StrokeLineJoin="Round"
+                                      StrokeThickness="1.5" />
+                                <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                    <TextBlock Style="{StaticResource BuildOverlay.RowLabel}"
+                                               Text="Streamer Mode" />
+                                    <TextBlock Style="{StaticResource BuildOverlay.Hint}"
+                                               Text="In OBS, add “Affix Lens Poe Lurker” as a Window Capture." />
+                                </StackPanel>
+                                <Controls:ToggleSwitch Grid.Column="2"
+                                                       AutomationProperties.Name="Streamer Mode"
+                                                       IsOn="{Binding AffixLensStreamerMode}"
+                                                       Style="{StaticResource Settings.Switch}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
+
             <TabItem Header="Audio" Tag="{x:Static models:SettingsTab.Audio}">
                 <Grid Margin="24,10,24,12">
                     <Grid.RowDefinitions>

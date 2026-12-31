@@ -23,6 +23,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
     private DockingHelper _docking;
     private ProcessService _process;
     private ItemInspectionViewModel _overlay;
+    private ItemInspectionViewModel _dismissedOverlay;
     private bool _disposed;
 
     public ItemInspectionController(SettingsService settings, IWindowManager windowManager, ItemInspectionWindowService desktopWindow, ItemInspectionSession session)
@@ -62,6 +63,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         _disposed = true;
         _settings.AffixLensEnabledChanged -= OnSettingsChanged;
         _settings.AffixLensStreamerModeChanged -= OnSettingsChanged;
+        StopWatchingDismissedOverlay();
         if (_mouse != null)
         {
             _mouse.HasSharedInspectionSession = null;
@@ -86,10 +88,6 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
             await CloseWindowAsync(_overlay);
             _overlay = null;
-            if (System.Windows.Application.Current is { Dispatcher.HasShutdownStarted: false })
-            {
-                await _desktopWindow.ShowSessionFallbackAsync();
-            }
         }
         finally
         {
@@ -104,6 +102,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         _overlay?.Inspection.RefreshSessionActions();
         if (!_settings.AffixLensEnabled || IsStreaming)
         {
+            StopWatchingDismissedOverlay();
             _overlay?.Dismiss();
         }
 
@@ -128,14 +127,64 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         {
             if (!_disposed && _docking.IsWindowInForeground && _overlay?.IsUsingSessionControls != true)
             {
+                if (e is MouseMessageEventArgs && _settings.AffixLensEnabled && !IsStreaming
+                    && _overlay is { IsVisible: true, Inspection.HasItem: true } overlay)
+                {
+                    StopWatchingDismissedOverlay();
+                    overlay.Dismiss();
+                    _dismissedOverlay = overlay;
+                    _mouse.InspectionItemSelected += OnDismissedItemSelected;
+                    return;
+                }
+
+                if (e is not MouseMessageEventArgs)
+                {
+                    StopWatchingDismissedOverlay();
+                }
+
                 _overlay?.Dismiss();
             }
         });
     }
 
+    private void StopWatchingDismissedOverlay()
+    {
+        if (_dismissedOverlay != null)
+        {
+            _mouse.InspectionItemSelected -= OnDismissedItemSelected;
+            _dismissedOverlay = null;
+        }
+    }
+
+    private void OnDismissedItemSelected(object sender, MouseLurker.InspectionSelectionEventArgs capture) =>
+        Execute.OnUIThread(() =>
+        {
+            capture.AllowItemIdentified = true;
+            if (capture.Handled || _disposed || !_settings.AffixLensEnabled || IsStreaming || !_docking.IsWindowInForeground
+                || _dismissedOverlay is not { IsVisible: false } dismissed || dismissed != _overlay
+                || !dismissed.Inspection.TryRefreshDismissedItem(capture.Item, capture.ClipboardText))
+            {
+                return;
+            }
+
+            capture.Handled = true;
+            _ = RunWindowOperationAsync(async () =>
+            {
+                if (_dismissedOverlay != dismissed || !_settings.AffixLensEnabled || IsStreaming || !_docking.IsWindowInForeground)
+                {
+                    return;
+                }
+
+                StopWatchingDismissedOverlay();
+                await CloseWindowAsync(dismissed);
+                await OpenOverlayAsync(overlay => overlay.Open(dismissed.IsOnRight), dismissed.Inspection);
+            });
+        });
+
     private void OnItemInspected(object sender, (PoeItem Item, string ClipboardText, int X) capture)
         => _ = RunWindowOperationAsync(async () =>
         {
+            StopWatchingDismissedOverlay();
             if (!_settings.AffixLensEnabled && !_session.InSession)
             {
                 return;
@@ -168,6 +217,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
                 return;
             }
 
+            StopWatchingDismissedOverlay();
             if (_overlay is { IsVisible: true })
             {
                 _overlay.Dismiss();
@@ -202,6 +252,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         {
             if (args.WasClosed && _overlay == overlay)
             {
+                StopWatchingDismissedOverlay();
                 _overlay = null;
             }
 
