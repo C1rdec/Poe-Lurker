@@ -24,15 +24,17 @@ public sealed class ItemInspectionWindowService
         _session = session;
     }
 
-    internal async Task JoinAsync(string code)
+    internal async Task JoinAsync(string code, bool fromOverlay = false)
     {
-        if (_session.Join(code))
+        if (!_session.Join(code) || (fromOverlay && !_settings.AffixLensStreamerMode))
         {
-            await ShowSessionFallbackAsync();
-            if (_stream?.GetView() is Window window)
-            {
-                window.Activate();
-            }
+            return;
+        }
+
+        await ShowSessionFallbackAsync();
+        if (_stream?.GetView() is Window window)
+        {
+            window.Activate();
         }
     }
 

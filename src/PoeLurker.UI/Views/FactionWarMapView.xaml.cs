@@ -11,7 +11,7 @@ public partial class FactionWarMapView : GameCenteredWindow
     public FactionWarMapView()
     {
         InitializeComponent();
-        AnimateEntranceOnLoad(MapPanel, verticalOffset: 8, initialOpacity: .7, slideMilliseconds: 160, fadeMilliseconds: 90);
+        WindowEntranceAnimation.PlayOnLoad(this, MapPanel, verticalOffset: 8, initialOpacity: .7, slideMilliseconds: 160, fadeMilliseconds: 90);
     }
 
     private void HighlightCapture(object sender, MouseEventArgs e)

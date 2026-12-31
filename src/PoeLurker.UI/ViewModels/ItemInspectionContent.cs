@@ -18,24 +18,11 @@ public sealed class ItemInspectionContent : PropertyChangedBase
     private string _soloBaseType;
     private string _clipboardNotice;
     private int _clipboardNoticeVersion;
-    private bool _isStreamerMode;
 
     public string ItemName { get; private set; }
     public Rarity Rarity { get; private set; }
     public bool HasItem => ItemName != null;
     public bool IsObserving => _selectionHandler != null;
-
-    public bool IsStreamerMode
-    {
-        get => _isStreamerMode;
-        internal set
-        {
-            if (Set(ref _isStreamerMode, value))
-            {
-                RefreshSessionActions();
-            }
-        }
-    }
 
     public IEnumerable<ItemInspectionAffixGroup> AffixGroups => ItemInspectionAffixes.GetGroups(_affixes);
     public string SessionStatus => _session?.Status ?? _session?.Feedback;
@@ -43,16 +30,17 @@ public sealed class ItemInspectionContent : PropertyChangedBase
     public bool ShowSessionProgress => IsSessionConnecting || _session?.IsCreating == true;
     public string SessionFeedback => _session?.Status != null ? _session.Feedback ?? _clipboardNotice : null;
     public bool HasSession => _session?.InSession == true;
-    public bool ShowSessionMenu => IsStreamerMode || HasSession;
-    public bool CanJoinSession => IsStreamerMode && _session?.CanJoin == true;
-    public bool ShowShareSession => IsStreamerMode && _session?.CanShare == true && !HasSession;
-    public bool CanShareSession => IsStreamerMode && _session?.CanCreate == true;
+    public bool ShowSessionMenu => _session?.SessionsAvailable == true || HasSession;
+    public bool CanJoinSession => _session?.CanJoin == true;
+    public bool ShowShareSession => _session?.CanShare == true && !HasSession;
+    public bool CanShareSession => _session?.CanCreate == true;
     public bool CanCopyJoinCode => HasSession;
 
     internal string LastSuccessfulJoinCode => _session?.LastSuccessfulJoinCode;
 
-    public Task JoinSession(string code) => CanJoinSession ? _windowService.JoinAsync(code) : Task.CompletedTask;
-    public void LeaveSession() => _session?.Leave();
+    internal Task JoinSession(string code, bool fromOverlay) =>
+        CanJoinSession ? _windowService.JoinAsync(code, fromOverlay) : Task.CompletedTask;
+    public Task LeaveSession() => _session?.LeaveAsync() ?? Task.CompletedTask;
 
     public async Task ShareSession()
     {

@@ -98,6 +98,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
     private Task RefreshModeAsync() => RunWindowOperationAsync(async () =>
     {
+        _overlay?.Inspection.RefreshSessionActions();
         if (!_settings.AffixLensEnabled || IsStreaming)
         {
             _overlay?.Dismiss();
@@ -145,11 +146,14 @@ internal sealed class ItemInspectionController : IAsyncDisposable
             }
 
             await _desktopWindow.CloseAsync();
-            if (_overlay is { } open)
+            if (_overlay is { IsVisible: true } open)
             {
                 open.Inspect(capture.Item, capture.ClipboardText, capture.X);
                 return;
             }
+
+            // Re-showing a hidden transparent window can briefly display its old rendered frame.
+            await CloseWindowAsync(_overlay);
 
             var overlay = new ItemInspectionViewModel(_docking, _process, _settings, _mouse);
             _overlay = overlay;

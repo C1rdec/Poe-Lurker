@@ -38,8 +38,8 @@ public sealed class ItemInspectionSession
     private readonly PoeLurkerPatreonService _patreon;
     private readonly SettingsService _settings;
     private readonly Uri _origin;
-    private CancellationTokenSource _lifetime;
-    private ClientWebSocket _socket;
+    private Connection _connection;
+    private Task _leaving = Task.CompletedTask;
     private Update _pending;
     private SharedInspectionItem _queuedReplacement;
     private volatile string _code;
@@ -79,12 +79,13 @@ public sealed class ItemInspectionSession
     internal string LastSuccessfulJoinCode { get; private set; }
     internal bool CanWrite => Status == "Session connected" && _pending == null;
     internal bool IsCreating { get; private set; }
-    internal bool CanJoin => Configured && StreamerSessionsEnabled && !IsCreating;
-    internal bool CanShare => Configured && StreamerSessionsEnabled && _patreon?.Pledging == true;
+    internal bool SessionsAvailable => Configured && AffixLensEnabled;
+    internal bool CanJoin => SessionsAvailable && !IsCreating;
+    internal bool CanShare => SessionsAvailable && _patreon?.Pledging == true;
     internal bool CanCreate => CanShare && !InSession && !IsCreating;
 
     // The standalone SessionTest client has no app settings.
-    private bool StreamerSessionsEnabled => _settings == null || _settings is { AffixLensEnabled: true, AffixLensStreamerMode: true };
+    private bool AffixLensEnabled => _settings?.AffixLensEnabled ?? true;
 
     internal async Task<string> ShareAsync(SharedInspectionItem item)
     {
@@ -120,7 +121,7 @@ public sealed class ItemInspectionSession
                 if (response.IsSuccessStatusCode)
                 {
                     var room = await response.Content.ReadFromJsonAsync<Created>(Json);
-                    if (!StreamerSessionsEnabled)
+                    if (!AffixLensEnabled)
                     {
                         SetFeedback(null);
                         return null;
@@ -156,7 +157,7 @@ public sealed class ItemInspectionSession
                     "rate_limited" => "Too many attempts. Try again in a minute.",
                     "patreon_unavailable" => "Patreon is temporarily unavailable. Try again shortly.",
                     "invalid_request" => "This item cannot be shared.",
-                    "expired" => "That creation attempt expired. Select Share session again.",
+                    "expired" => "That creation attempt expired. Select Create Session again.",
                     _ => "Could not create the session. Try again shortly.",
                 });
                 return null;
@@ -177,7 +178,7 @@ public sealed class ItemInspectionSession
 
     internal bool Join(string input)
     {
-        if (!StreamerSessionsEnabled)
+        if (!AffixLensEnabled)
         {
             return false;
         }
@@ -202,25 +203,29 @@ public sealed class ItemInspectionSession
             return false;
         }
 
-        Leave();
+        _ = LeaveAsync();
         _code = code;
-        var lifetime = new CancellationTokenSource();
-        _lifetime = lifetime;
+        var connection = new Connection();
+        _connection = connection;
         SetStatus("Connecting…");
-        _ = ConnectAsync(code, match.Groups["room"].Value, match.Groups["credential"].Value, lifetime);
+        _ = ConnectAsync(code, match.Groups["room"].Value, match.Groups["credential"].Value, connection);
         return true;
     }
 
-    internal void Leave()
+    internal Task LeaveAsync()
     {
-        _lifetime?.Cancel();
-        _lifetime = null;
-        _socket = null;
+        if (_connection is { } connection)
+        {
+            _connection = null;
+            _leaving = Task.WhenAll(_leaving, connection.LeaveAsync());
+        }
+
         _pending = null;
         _queuedReplacement = null;
         _code = null;
         Snapshot = null;
         SetStatus(null);
+        return _leaving;
     }
 
     internal bool Submit(SharedInspectionItem item, string kind, SharedCraftResult craftResult = null)
@@ -249,7 +254,7 @@ public sealed class ItemInspectionSession
             return true;
         }
 
-        if (!CanWrite || _socket == null || Snapshot == null)
+        if (!CanWrite || _connection is not { Socket: { } socket } connection || Snapshot == null)
         {
             SetFeedback("Wait for the session to synchronize before trying again.");
             return false;
@@ -265,7 +270,7 @@ public sealed class ItemInspectionSession
 
         _pending = update;
         SetFeedback(null);
-        _ = SendAsync(_socket, payload, _lifetime.Token);
+        _ = connection.SendAsync(socket, payload, connection.Lifetime.Token);
         return true;
     }
 
@@ -277,22 +282,22 @@ public sealed class ItemInspectionSession
         && item.DataVersion == other.DataVersion
         && item.ClipboardText == other.ClipboardText;
 
-    private async Task ConnectAsync(string code, string roomId, string credential, CancellationTokenSource lifetime)
+    private async Task ConnectAsync(string code, string roomId, string credential, Connection connection)
     {
-        var cancellation = lifetime.Token;
+        var cancellation = connection.Lifetime.Token;
         var retrySeconds = 1;
         var receiveBuffer = new byte[8192];
         using var fragments = new MemoryStream();
         try
         {
-            while (!cancellation.IsCancellationRequested)
+            while (_connection == connection)
             {
                 using var socket = new ClientWebSocket();
                 socket.Options.CollectHttpResponseDetails = true;
                 socket.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
                 socket.Options.KeepAliveTimeout = TimeSpan.FromSeconds(10);
                 socket.Options.SetRequestHeader("Authorization", "Bearer " + credential);
-                _socket = socket;
+                connection.Socket = socket;
                 try
                 {
                     using var handshake = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
@@ -303,9 +308,19 @@ public sealed class ItemInspectionSession
                     while (socket.State == WebSocketState.Open)
                     {
                         var incoming = await ReadAsync(socket, receiveBuffer, fragments, first ? handshake.Token : cancellation);
-                        cancellation.ThrowIfCancellationRequested();
+                        if (_connection != connection)
+                        {
+                            return;
+                        }
+
                         if (incoming == null)
                         {
+                            await connection.CloseSocketAsync(socket, socket.CloseStatus ?? WebSocketCloseStatus.NormalClosure);
+                            if (_connection != connection)
+                            {
+                                return;
+                            }
+
                             if ((int?)socket.CloseStatus is 4001 or 4002)
                             {
                                 if ((int?)socket.CloseStatus == 4001)
@@ -342,7 +357,7 @@ public sealed class ItemInspectionSession
                             SetStatus("Session connected");
                             if (_pending is { } retry)
                             {
-                                await SendAsync(socket, JsonSerializer.SerializeToUtf8Bytes(retry, Json), cancellation);
+                                await connection.SendAsync(socket, JsonSerializer.SerializeToUtf8Bytes(retry, Json), cancellation);
                             }
                         }
                         else
@@ -353,7 +368,7 @@ public sealed class ItemInspectionSession
                 }
                 catch (Exception ex) when (ex is WebSocketException or IOException or OperationCanceledException or JsonException)
                 {
-                    if (cancellation.IsCancellationRequested)
+                    if (_connection != connection)
                     {
                         return;
                     }
@@ -370,10 +385,15 @@ public sealed class ItemInspectionSession
                         SetStatus("Incompatible session");
                         return;
                     }
-
+                }
+                finally
+                {
+                    // A detached connection still owns its socket until the close handshake finishes.
+                    await connection.Closing;
+                    connection.Socket = null;
                 }
 
-                if (!cancellation.IsCancellationRequested)
+                if (_connection == connection)
                 {
                     SetStatus("Reconnecting…");
                     if (socket.HttpStatusCode == HttpStatusCode.TooManyRequests)
@@ -391,13 +411,13 @@ public sealed class ItemInspectionSession
         }
         finally
         {
-            if (_lifetime == lifetime)
+            if (_connection == connection)
             {
-                _socket = null;
-                _lifetime = null;
+                _connection = null;
             }
 
-            lifetime.Dispose();
+            await connection.Closing;
+            connection.Lifetime.Dispose();
         }
     }
 
@@ -445,18 +465,6 @@ public sealed class ItemInspectionSession
         catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException)
         {
             Logger.Warn("Could not save the Affix Lens join code.");
-        }
-    }
-
-    private static async Task SendAsync(ClientWebSocket socket, byte[] payload, CancellationToken cancellation)
-    {
-        try
-        {
-            await socket.SendAsync(payload.AsMemory(), WebSocketMessageType.Text, true, cancellation);
-        }
-        catch (Exception ex) when (ex is WebSocketException or InvalidOperationException or OperationCanceledException)
-        {
-            socket.Abort();
         }
     }
 
@@ -562,6 +570,81 @@ public sealed class ItemInspectionSession
     {
         Feedback = feedback;
         Changed?.Invoke();
+    }
+
+    private sealed class Connection
+    {
+        private readonly SemaphoreSlim _sendGate = new(1);
+
+        public CancellationTokenSource Lifetime { get; } = new();
+        public ClientWebSocket Socket { get; set; }
+        public Task Closing { get; private set; } = Task.CompletedTask;
+
+        public Task LeaveAsync() => Closing = LeaveCoreAsync();
+
+        private async Task LeaveCoreAsync()
+        {
+            try
+            {
+                await CloseSocketAsync(Socket, WebSocketCloseStatus.NormalClosure).ConfigureAwait(false);
+            }
+            finally
+            {
+                Lifetime.Cancel();
+            }
+        }
+
+        public async Task CloseSocketAsync(ClientWebSocket socket, WebSocketCloseStatus status)
+        {
+            if (socket?.State is not (WebSocketState.Open or WebSocketState.CloseReceived))
+            {
+                return;
+            }
+
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+            try
+            {
+                await _sendGate.WaitAsync(timeout.Token).ConfigureAwait(false);
+                try
+                {
+                    if (socket.State is WebSocketState.Open or WebSocketState.CloseReceived)
+                    {
+                        await socket.CloseAsync(status, null, timeout.Token).ConfigureAwait(false);
+                    }
+                }
+                finally
+                {
+                    _sendGate.Release();
+                }
+            }
+            catch (Exception ex) when (ex is WebSocketException or IOException or InvalidOperationException or OperationCanceledException)
+            {
+                socket.Abort();
+            }
+        }
+
+        public async Task SendAsync(ClientWebSocket socket, byte[] payload, CancellationToken cancellation)
+        {
+            try
+            {
+                await _sendGate.WaitAsync(cancellation).ConfigureAwait(false);
+                try
+                {
+                    if (socket.State == WebSocketState.Open)
+                    {
+                        await socket.SendAsync(payload.AsMemory(), WebSocketMessageType.Text, true, cancellation).ConfigureAwait(false);
+                    }
+                }
+                finally
+                {
+                    _sendGate.Release();
+                }
+            }
+            catch (Exception ex) when (ex is WebSocketException or InvalidOperationException or OperationCanceledException)
+            {
+                socket.Abort();
+            }
+        }
     }
 
     private sealed record Update(int Version, Guid UpdateId, long ExpectedRevision, string Kind,

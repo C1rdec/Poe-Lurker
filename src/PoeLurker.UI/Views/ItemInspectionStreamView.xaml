@@ -17,13 +17,14 @@
                  ShowTitleBar="False"
                  WindowButtonCommandsOverlayBehavior="HiddenTitleBar"
                  WindowStartupLocation="CenterScreen"
+                 WindowTransitionsEnabled="False"
                  WindowStyle="None">
     <mah:MetroWindow.WindowButtonCommands>
         <mah:WindowButtonCommands Background="#15151D"
                                   Visibility="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=mah:MetroWindow}, Converter={StaticResource BooleanToVisibilityConverter}}" />
     </mah:MetroWindow.WindowButtonCommands>
     <Grid Background="Transparent">
-        <controls:ItemInspectionCard DataContext="{Binding Inspection}" />
+        <controls:ItemInspectionCard x:Name="Card" DataContext="{Binding Inspection}" />
         <Border Height="30"
                 Margin="6,6,100,0"
                 VerticalAlignment="Top"

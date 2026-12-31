@@ -206,7 +206,7 @@ public class AppBootstrapper : BootstrapperBase
         System.Windows.Application.Current.Exit += (_, _) =>
         {
             activation.Dispose();
-            _container.GetInstance<ItemInspectionSession>().Leave();
+            _container.GetInstance<ItemInspectionSession>().LeaveAsync().GetAwaiter().GetResult();
         };
         activation.Start();
         if (invite != null)

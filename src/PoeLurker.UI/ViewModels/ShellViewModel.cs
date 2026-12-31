@@ -302,6 +302,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
             await _updateManager.Update(updateWindow.ReportProgress, async () =>
             {
                 _closing = true;
+                await _container.GetInstance<ItemInspectionSession>().LeaveAsync();
                 await CleanUpAsync();
             });
         }

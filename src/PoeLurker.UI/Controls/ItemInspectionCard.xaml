@@ -62,12 +62,8 @@
                                 BorderThickness="1"
                                 CornerRadius="17">
                             <Grid>
-                                <icons:IconPack x:Name="MenuIcon" Width="16" Height="16"
-                                                HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                Data="{x:Static icons:IconPackData.DotsMenu}"
-                                                Foreground="{TemplateBinding Foreground}" />
                                 <Ellipse x:Name="SessionDot" Width="8" Height="8" Fill="{TemplateBinding Foreground}"
-                                         HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                                         HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 <Grid x:Name="ConnectionRing" Width="22" Height="22"
                                       HorizontalAlignment="Center" VerticalAlignment="Center"
                                       IsHitTestVisible="False" Visibility="Collapsed">
@@ -84,10 +80,6 @@
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <DataTrigger Binding="{Binding IsStreamerMode}" Value="True">
-                                <Setter TargetName="MenuIcon" Property="Visibility" Value="Collapsed" />
-                                <Setter TargetName="SessionDot" Property="Visibility" Value="Visible" />
-                            </DataTrigger>
                             <DataTrigger Binding="{Binding ShowSessionProgress}" Value="True">
                                 <DataTrigger.EnterActions>
                                     <BeginStoryboard Name="RotateConnectionRing">
@@ -101,8 +93,6 @@
                                 <DataTrigger.ExitActions>
                                     <RemoveStoryboard BeginStoryboardName="RotateConnectionRing" />
                                 </DataTrigger.ExitActions>
-                                <Setter TargetName="MenuIcon" Property="Visibility" Value="Collapsed" />
-                                <Setter TargetName="SessionDot" Property="Visibility" Value="Visible" />
                                 <Setter TargetName="ConnectionRing" Property="Visibility" Value="Visible" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
@@ -245,9 +235,8 @@
                                 <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
                                              cal:Action.TargetWithoutContext="{Binding}" Placement="Top"
                                              Opened="RefreshSessionMenu">
-                                    <MenuItem Header="Join Session" IsEnabled="{Binding CanJoinSession}" Click="ShowJoinSessionDialog"
-                                              Visibility="{Binding IsStreamerMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                    <MenuItem Header="Share Session"
+                                    <MenuItem Header="Join Session" IsEnabled="{Binding CanJoinSession}" Click="ShowJoinSessionDialog" />
+                                    <MenuItem Header="Create Session"
                                               Visibility="{Binding ShowShareSession, Converter={StaticResource BooleanToVisibilityConverter}}"
                                               cal:Message.Attach="[Event Click] = [Action ShareSession]" />
                                     <MenuItem Header="Copy join code" cal:Message.Attach="[Event Click] = [Action CopyJoinCode]"

@@ -19,6 +19,8 @@ public sealed class ItemInspectionViewModel(
 
     public ItemInspectionContent Inspection { get; } = new();
 
+    internal bool IsVisible => View?.IsVisible == true;
+
     internal bool IsUsingSessionControls => View is PoeLurker.UI.Views.ItemInspectionView window && window.IsUsingSessionControls;
 
     public void Inspect(PoeItem item, string clipboardText, int clickX)

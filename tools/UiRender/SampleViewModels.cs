@@ -66,12 +66,10 @@ public static class SampleViewModels
         public bool HasItem => sample is not ("empty" or "streamer-empty" or "streamer-empty-session" or "connecting-session");
         public bool HasSession => sample is "shared-session" or "streamer-connected" or "streamer-empty-session"
             or "connecting-session" or "reconnecting-session" or "join-code-copied";
-        public bool IsStreamerMode => sample is "streamer-empty" or "streamer-connected" or "streamer-empty-session" or "streamer-patron"
-            or "creating-session" or "stream-resize" or "stream-controls";
-        public bool ShowSessionMenu => IsStreamerMode || HasSession;
-        public bool CanJoinSession => IsStreamerMode && sample != "creating-session";
-        public bool ShowShareSession => sample is "streamer-empty" or "streamer-patron" or "creating-session";
-        public bool CanShareSession => sample is "streamer-empty" or "streamer-patron";
+        public bool ShowSessionMenu => true;
+        public bool CanJoinSession => sample != "creating-session";
+        public bool ShowShareSession => sample is "overlay-patron" or "streamer-empty" or "streamer-patron" or "creating-session";
+        public bool CanShareSession => ShowShareSession && sample != "creating-session";
         public bool IsSessionConnecting => sample is "connecting-session" or "reconnecting-session";
         public bool ShowSessionProgress => IsSessionConnecting || sample == "creating-session";
         public string SessionStatus => sample switch

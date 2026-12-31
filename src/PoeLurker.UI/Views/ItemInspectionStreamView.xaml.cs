@@ -25,6 +25,7 @@ public partial class ItemInspectionStreamView : MetroWindow
     public ItemInspectionStreamView()
     {
         InitializeComponent();
+        WindowEntranceAnimation.PlayOnShow(this, Card);
     }
 
     internal void RestorePlacement(SettingsService settings, bool resetPosition)

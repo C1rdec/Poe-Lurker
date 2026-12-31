@@ -33,7 +33,8 @@ public partial class ItemInspectionCard : UserControl
         }
 
         var dialog = new ItemInspectionJoinDialog(inspection.LastSuccessfulJoinCode);
-        if (Window.GetWindow(this) is ItemInspectionStreamView desktopWindow)
+        var inspectorWindow = Window.GetWindow(this);
+        if (inspectorWindow is ItemInspectionStreamView desktopWindow)
         {
             dialog.Owner = desktopWindow;
             dialog.WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -41,7 +42,7 @@ public partial class ItemInspectionCard : UserControl
 
         if (dialog.ShowDialog() == true)
         {
-            await inspection.JoinSession(dialog.JoinCode);
+            await inspection.JoinSession(dialog.JoinCode, fromOverlay: inspectorWindow is ItemInspectionView { IsLoaded: true });
         }
     }
 

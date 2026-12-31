@@ -21,7 +21,7 @@ public partial class SessionTestWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         _session.Changed -= Refresh;
-        _session.Leave();
+        _session.LeaveAsync().GetAwaiter().GetResult();
         base.OnClosed(e);
     }
 
@@ -29,7 +29,7 @@ public partial class SessionTestWindow : Window
 
     private void JoinSession(object sender, RoutedEventArgs e) => _session.Join(Invite.Text);
 
-    private void LeaveSession(object sender, RoutedEventArgs e) => _session.Leave();
+    private async void LeaveSession(object sender, RoutedEventArgs e) => await _session.LeaveAsync();
 
     private void SendSample(object sender, RoutedEventArgs e)
     {

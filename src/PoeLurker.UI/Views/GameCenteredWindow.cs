@@ -4,8 +4,6 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
@@ -18,33 +16,6 @@ public abstract class GameCenteredWindow : Window
     public Native.Rect? GameBounds { get; set; }
 
     public IntPtr GameWindowHandle { get; set; }
-
-    protected void AnimateEntranceOnLoad(
-        FrameworkElement panel, double verticalOffset, double initialOpacity, int slideMilliseconds, int fadeMilliseconds)
-    {
-        Loaded += AnimateEntrance;
-
-        void AnimateEntrance(object sender, RoutedEventArgs e)
-        {
-            Loaded -= AnimateEntrance;
-            if (!SystemParameters.ClientAreaAnimation)
-            {
-                return;
-            }
-
-            var offset = new TranslateTransform();
-            panel.RenderTransform = offset;
-            offset.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(verticalOffset, 0, TimeSpan.FromMilliseconds(slideMilliseconds))
-            {
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                FillBehavior = FillBehavior.Stop,
-            });
-            panel.BeginAnimation(OpacityProperty, new DoubleAnimation(initialOpacity, 1, TimeSpan.FromMilliseconds(fadeMilliseconds))
-            {
-                FillBehavior = FillBehavior.Stop,
-            });
-        }
-    }
 
     internal static Dictionary<string, object> CreateSettings(DockingHelper docking)
     {
