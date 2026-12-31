@@ -271,6 +271,7 @@ public sealed class SettingsSampleViewModel : PropertyChangedBase
 
     public bool AffixLensEnabled { get; set; }
     public bool AffixLensStreamerMode { get; set; }
+    public HotkeySampleViewModel ItemInspectorHotkey { get; set; } = new("Toggle Item Inspector", Modifiers.None, KeyCode.None);
 
     public void ShowAndResetItemInspector()
     {

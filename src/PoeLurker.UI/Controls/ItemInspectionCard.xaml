@@ -139,6 +139,20 @@
                                Typography.Capitals="SmallCaps" />
                 </Border>
                 <Grid x:Name="AffixArea" Grid.Row="1">
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#C7BFC0"
+                               Text="Alt + right-click an item to inspect it.">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasItem}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                     <Viewbox VerticalAlignment="Center"
                              Stretch="Uniform"
                              StretchDirection="DownOnly">

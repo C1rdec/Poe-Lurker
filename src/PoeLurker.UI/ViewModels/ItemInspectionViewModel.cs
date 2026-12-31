@@ -6,37 +6,56 @@ using PoeLurker.Core.Helpers;
 using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Models;
+using PoeLurker.UI.Views;
 using ProcessLurker;
 
 public sealed class ItemInspectionViewModel(
     DockingHelper dockingHelper,
     ProcessService processService,
     SettingsService settingsService,
-    MouseLurker mouseLurker) : PoeOverlayBase(dockingHelper, processService, settingsService)
+    MouseLurker mouseLurker,
+    ItemInspectionContent inspection = null) : PoeOverlayBase(dockingHelper, processService, settingsService)
 {
     private const double PanelMargin = 24;
     private bool _onRight;
+    private bool _showRequested;
 
-    public ItemInspectionContent Inspection { get; } = new();
+    public ItemInspectionContent Inspection { get; } = inspection ?? new();
 
     internal bool IsVisible => View?.IsVisible == true;
 
-    internal bool IsUsingSessionControls => View is PoeLurker.UI.Views.ItemInspectionView window && window.IsUsingSessionControls;
+    internal bool IsUsingSessionControls => View is ItemInspectionView window && window.IsUsingSessionControls;
 
     public void Inspect(PoeItem item, string clipboardText, int clickX)
     {
-        Inspection.Inspect(mouseLurker, item, clipboardText, HideView);
+        Inspection.Inspect(mouseLurker, item, clipboardText, Dismiss);
         if (DockingHelper.WindowInformation is { } bounds)
         {
             _onRight = clickX < bounds.Position.Left + bounds.Width / 2;
             SetWindowPosition(bounds);
         }
 
+        _showRequested = true;
+        ShowView();
+    }
+
+    internal void Open()
+    {
+        _onRight = false;
+        SetWindowPosition(DockingHelper.WindowInformation);
+
+        if (Inspection.HasItem)
+        {
+            Inspection.Observe(mouseLurker, Dismiss);
+        }
+
+        _showRequested = true;
         ShowView();
     }
 
     public void Dismiss()
     {
+        _showRequested = false;
         Inspection.StopObserving();
         HideView();
     }
@@ -54,7 +73,7 @@ public sealed class ItemInspectionViewModel(
 
     protected override void ShowView()
     {
-        if (Inspection.IsObserving && CanShowOverlay)
+        if (_showRequested && CanShowOverlay)
         {
             base.ShowView();
         }

@@ -178,6 +178,8 @@ public class SettingsViewModel : Screen
 
     public HotkeyViewModel BuildViewHotkey { get; private set; }
 
+    public HotkeyViewModel ItemInspectorHotkey { get; private set; }
+
     /// <summary>
     /// Gets or sets the main hot key.
     /// </summary>
@@ -1286,6 +1288,7 @@ public class SettingsViewModel : Screen
         _hotkeyDraftModified = false;
         var draft = _hotkeyDraft;
         BuildViewHotkey = CreateHotkeyEditor("Build View", draft.BuildView);
+        ItemInspectorHotkey = CreateHotkeyEditor("Toggle Item Inspector", draft.ItemInspector);
         KingsmarchHotkey = CreateHotkeyEditor("Kingsmarch", draft.JoinKingsmarch);
         HideoutHotkey = CreateHotkeyEditor("Hideout", draft.JoinHideout);
     }

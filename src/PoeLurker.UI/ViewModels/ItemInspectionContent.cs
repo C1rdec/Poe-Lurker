@@ -22,7 +22,6 @@ public sealed class ItemInspectionContent : PropertyChangedBase
     public string ItemName { get; private set; }
     public Rarity Rarity { get; private set; }
     public bool HasItem => ItemName != null;
-    public bool IsObserving => _selectionHandler != null;
 
     public IEnumerable<ItemInspectionAffixGroup> AffixGroups => ItemInspectionAffixes.GetGroups(_affixes);
     public string SessionStatus => _session?.Status ?? _session?.Feedback;
@@ -106,8 +105,14 @@ public sealed class ItemInspectionContent : PropertyChangedBase
 
     public void Inspect(MouseLurker mouse, PoeItem item, string clipboardText, System.Action onSelectionEnded = null)
     {
-        StopObserving();
         _soloBaseType = ItemInspectionAffixes.GetBaseType(clipboardText, item.BaseType);
+        Observe(mouse, onSelectionEnded);
+        UpdateItem(item, clipboardText, GetAffixes(item, clipboardText));
+    }
+
+    internal void Observe(MouseLurker mouse, System.Action onSelectionEnded)
+    {
+        StopObserving();
         EventHandler<MouseLurker.InspectionSelectionEventArgs> selectionHandler = null;
         selectionHandler = (_, capture) => Execute.OnUIThread(() =>
         {
@@ -134,7 +139,6 @@ public sealed class ItemInspectionContent : PropertyChangedBase
         _mouse = mouse;
         _selectionHandler = selectionHandler;
         _mouse.InspectionItemSelected += selectionHandler;
-        UpdateItem(item, clipboardText, GetAffixes(item, clipboardText));
     }
 
     public void StopObserving()

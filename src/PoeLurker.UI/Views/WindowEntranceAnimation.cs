@@ -13,14 +13,19 @@ internal static class WindowEntranceAnimation
 
     internal static void PlayOnLoad(
         Window window, FrameworkElement panel, double verticalOffset = DefaultOffset, double initialOpacity = DefaultOpacity,
-        int slideMilliseconds = DefaultSlideMilliseconds, int fadeMilliseconds = DefaultFadeMilliseconds)
+        int slideMilliseconds = DefaultSlideMilliseconds, int fadeMilliseconds = DefaultFadeMilliseconds, bool startHidden = false)
     {
+        if (startHidden && SystemParameters.ClientAreaAnimation)
+        {
+            panel.Opacity = 0;
+        }
+
         window.Loaded += AnimateEntrance;
 
         void AnimateEntrance(object sender, RoutedEventArgs e)
         {
             window.Loaded -= AnimateEntrance;
-            Play(panel, verticalOffset, initialOpacity, slideMilliseconds, fadeMilliseconds);
+            Play(panel, verticalOffset, initialOpacity, slideMilliseconds, fadeMilliseconds, startHidden);
         }
     }
 
@@ -36,10 +41,16 @@ internal static class WindowEntranceAnimation
     }
 
     private static void Play(
-        FrameworkElement panel, double verticalOffset, double initialOpacity, int slideMilliseconds, int fadeMilliseconds)
+        FrameworkElement panel, double verticalOffset, double initialOpacity, int slideMilliseconds, int fadeMilliseconds,
+        bool startHidden = false)
     {
         if (!SystemParameters.ClientAreaAnimation)
         {
+            if (startHidden)
+            {
+                panel.Opacity = 1;
+            }
+
             return;
         }
 
@@ -50,9 +61,19 @@ internal static class WindowEntranceAnimation
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
             FillBehavior = FillBehavior.Stop,
         });
-        panel.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(initialOpacity, 1, TimeSpan.FromMilliseconds(fadeMilliseconds))
+        var fade = new DoubleAnimation(initialOpacity, 1, TimeSpan.FromMilliseconds(fadeMilliseconds))
         {
-            FillBehavior = FillBehavior.Stop,
-        });
+            FillBehavior = startHidden ? FillBehavior.HoldEnd : FillBehavior.Stop,
+        };
+        if (startHidden)
+        {
+            fade.Completed += (_, _) =>
+            {
+                panel.Opacity = 1;
+                panel.BeginAnimation(UIElement.OpacityProperty, null);
+            };
+        }
+
+        panel.BeginAnimation(UIElement.OpacityProperty, fade);
     }
 }

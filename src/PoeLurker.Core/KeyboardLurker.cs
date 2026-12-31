@@ -81,6 +81,8 @@ public class KeyboardLurker
     /// </summary>
     public event EventHandler<Hotkey> BuildToggled;
 
+    public event EventHandler<Hotkey> ItemInspectorToggled;
+
     /// <summary>Occurs when Escape is released in the game.</summary>
     public event EventHandler EscapePressed;
 
@@ -129,13 +131,26 @@ public class KeyboardLurker
 
     public bool IsCurrentBuildHotkey(Hotkey hotkey) => ReferenceEquals(Volatile.Read(ref _installedHotkeys)?.BuildView, hotkey);
 
+    public bool IsCurrentItemInspectorHotkey(Hotkey hotkey) =>
+        ReferenceEquals(Volatile.Read(ref _installedHotkeys)?.ItemInspector, hotkey);
+
+    private bool IsGameProcessInForeground() =>
+        Native.GetWindowThreadProcessId(Native.GetForegroundWindow(), out var foregroundProcess) != 0 &&
+        foregroundProcess == _processId;
+
     private void ToggleBuild(Hotkey hotkey)
     {
-        if (IsCurrentBuildHotkey(hotkey) &&
-            Native.GetWindowThreadProcessId(Native.GetForegroundWindow(), out var foregroundProcess) != 0 &&
-            foregroundProcess == _processId)
+        if (IsCurrentBuildHotkey(hotkey) && IsGameProcessInForeground())
         {
             BuildToggled?.Invoke(this, hotkey);
+        }
+    }
+
+    private void ToggleItemInspector(Hotkey hotkey)
+    {
+        if (IsCurrentItemInspectorHotkey(hotkey) && IsGameProcessInForeground())
+        {
+            ItemInspectorToggled?.Invoke(this, hotkey);
         }
     }
 
@@ -271,6 +286,7 @@ public class KeyboardLurker
             hotkeys.SearchItem.Install(_keyboardHook, ignored => _ = ObserveAsync(SearchItem()));
             hotkeys.PoeTrade.Install(_keyboardHook, ignored => _ = ObserveAsync(OpenPoeTrade()));
             hotkeys.BuildView.Install(_keyboardHook, ignored => ToggleBuild(hotkeys.BuildView));
+            hotkeys.ItemInspector.Install(_keyboardHook, ignored => ToggleItemInspector(hotkeys.ItemInspector));
             Volatile.Write(ref _installedHotkeys, hotkeys);
         }
     }
@@ -328,6 +344,7 @@ public class KeyboardLurker
         _keyboardHook.RemoveHandler(KeyCode.Delete, Modifiers.None, KeyDirection.Up, DeleteItem);
 
         hotkeys.BuildView.Uninstall();
+        hotkeys.ItemInspector.Uninstall();
         hotkeys.Main.Uninstall();
         hotkeys.Whisper.Uninstall();
         hotkeys.SearchItem.Uninstall();

@@ -3,6 +3,7 @@ namespace PoeLurker.UI.Services;
 using Caliburn.Micro;
 using PoeLurker.Core;
 using PoeLurker.Core.Helpers;
+using PoeLurker.Core.Models;
 using PoeLurker.Core.Services;
 using PoeLurker.Patreon.Models;
 using PoeLurker.UI.ViewModels;
@@ -48,6 +49,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
         _mouse.ItemInspected += OnItemInspected;
         _mouse.MouseLeftButtonUp += OnDismissRequested;
         _keyboard.EscapePressed += OnDismissRequested;
+        _keyboard.ItemInspectorToggled += OnToggleRequested;
     }
 
     public async ValueTask DisposeAsync()
@@ -66,6 +68,7 @@ internal sealed class ItemInspectionController : IAsyncDisposable
             _mouse.ItemInspected -= OnItemInspected;
             _mouse.MouseLeftButtonUp -= OnDismissRequested;
             _keyboard.EscapePressed -= OnDismissRequested;
+            _keyboard.ItemInspectorToggled -= OnToggleRequested;
         }
 
         _overlay?.Inspection.StopObserving();
@@ -154,33 +157,70 @@ internal sealed class ItemInspectionController : IAsyncDisposable
 
             // Re-showing a hidden transparent window can briefly display its old rendered frame.
             await CloseWindowAsync(_overlay);
+            await OpenOverlayAsync(overlay => overlay.Inspect(capture.Item, capture.ClipboardText, capture.X));
+        });
 
-            var overlay = new ItemInspectionViewModel(_docking, _process, _settings, _mouse);
-            _overlay = overlay;
-            overlay.Inspection.AttachSession(_session, _desktopWindow);
-            overlay.Deactivated += (_, args) =>
+    private void OnToggleRequested(object sender, Hotkey hotkey)
+        => _ = RunWindowOperationAsync(async () =>
+        {
+            if (!_keyboard.IsCurrentItemInspectorHotkey(hotkey) || !_docking.IsWindowInForeground)
             {
-                if (args.WasClosed && _overlay == overlay)
+                return;
+            }
+
+            if (_overlay is { IsVisible: true })
+            {
+                _overlay.Dismiss();
+            }
+            else if (IsStreaming)
+            {
+                await _desktopWindow.ToggleAsync();
+            }
+            else if (_desktopWindow.IsOpen)
+            {
+                await _desktopWindow.CloseAsync();
+            }
+            else if (_settings.AffixLensEnabled || _session.InSession)
+            {
+                var inspection = _overlay?.Inspection;
+                if (_overlay != null)
                 {
-                    _overlay = null;
+                    // A hidden layered window can briefly show its previous frame when reopened.
+                    await _overlay.TryCloseAsync();
                 }
 
-                return Task.CompletedTask;
-            };
-            try
-            {
-                overlay.Inspect(capture.Item, capture.ClipboardText, capture.X);
-                await _windowManager.ShowWindowAsync(overlay);
-            }
-            catch
-            {
-                overlay.Dismiss();
-                overlay.Inspection.DetachSession();
-                _overlay = null;
-                await CloseWindowAsync(overlay);
-                throw;
+                await OpenOverlayAsync(overlay => overlay.Open(), inspection);
             }
         });
+
+    private async Task OpenOverlayAsync(Action<ItemInspectionViewModel> open, ItemInspectionContent inspection = null)
+    {
+        var overlay = new ItemInspectionViewModel(_docking, _process, _settings, _mouse, inspection);
+        _overlay = overlay;
+        overlay.Inspection.AttachSession(_session, _desktopWindow);
+        overlay.Deactivated += (_, args) =>
+        {
+            if (args.WasClosed && _overlay == overlay)
+            {
+                _overlay = null;
+            }
+
+            return Task.CompletedTask;
+        };
+        try
+        {
+            open(overlay);
+            await _windowManager.ShowWindowAsync(overlay);
+        }
+        catch
+        {
+            overlay.Dismiss();
+            overlay.Inspection.DetachSession();
+            _overlay = null;
+            await CloseWindowAsync(overlay);
+            throw;
+        }
+    }
 
     private static async Task CloseWindowAsync(Screen window)
     {

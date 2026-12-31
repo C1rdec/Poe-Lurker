@@ -29,6 +29,7 @@ public sealed class HotkeySettings
         SearchItem = new();
         RemainingMonster = new();
         PoeTrade = new();
+        ItemInspector = new();
     }
 
     #region Properties
@@ -98,6 +99,8 @@ public sealed class HotkeySettings
 
     public Hotkey PoeTrade { get; set; }
 
+    public Hotkey ItemInspector { get; set; }
+
     /// <summary>
     /// Gets or sets the open wiki.
     /// </summary>
@@ -108,7 +111,7 @@ public sealed class HotkeySettings
     public Hotkey FindConflict(Hotkey edited, KeyCode key, Modifiers modifier)
     {
         Hotkey[] actions = [BuildView, Main, Busy, Whisper, Dismiss, OpenWiki, JoinKingsmarch,
-            JoinHideout, SearchItem, RemainingMonster, PoeTrade];
+            JoinHideout, SearchItem, RemainingMonster, PoeTrade, ItemInspector];
         return Array.Find(actions, action => action != null && action != edited &&
             action.IsDefined() && action.KeyCode == key && action.Modifier == modifier);
     }
@@ -128,6 +131,7 @@ public sealed class HotkeySettings
         SearchItem = CopyHotkey(SearchItem),
         RemainingMonster = CopyHotkey(RemainingMonster),
         PoeTrade = CopyHotkey(PoeTrade),
+        ItemInspector = CopyHotkey(ItemInspector),
     };
 
     private static Hotkey CopyHotkey(Hotkey hotkey) => new()

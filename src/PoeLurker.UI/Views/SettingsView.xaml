@@ -160,6 +160,11 @@
                                     Style="{StaticResource BuildOverlay.BevelButton}" />
                         </Grid>
                     </Border>
+                    <ContentControl x:Name="ItemInspectorHotkey"
+                                    Width="240"
+                                    Margin="0,10,0,0"
+                                    HorizontalAlignment="Left"
+                                    Focusable="False" />
                     <Border Margin="0,10,0,0"
                             Padding="16,8"
                             Style="{StaticResource BuildOverlay.Card}">

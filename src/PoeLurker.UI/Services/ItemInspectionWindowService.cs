@@ -46,12 +46,25 @@ public sealed class ItemInspectionWindowService
         }
     }
 
-    internal async Task ShowAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null, bool resetPosition = false)
+    internal bool IsOpen => _stream != null;
+
+    internal Task ShowAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null, bool resetPosition = false) =>
+        UpdateWindowAsync(mouse, item, clipboardText, resetPosition, toggle: false);
+
+    internal Task ToggleAsync() => UpdateWindowAsync(null, null, null, resetPosition: false, toggle: true);
+
+    private async Task UpdateWindowAsync(MouseLurker mouse, PoeItem item, string clipboardText, bool resetPosition, bool toggle)
     {
         await _windowGate.WaitAsync();
         try
         {
             var open = _stream;
+            if (toggle && open != null)
+            {
+                await CloseCoreAsync();
+                return;
+            }
+
             var stream = open ?? new ItemInspectionStreamViewModel(_settings, resetPosition);
             if (open == null)
             {

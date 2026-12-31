@@ -9,7 +9,7 @@ public partial class ItemInspectionView : Window
     public ItemInspectionView()
     {
         InitializeComponent();
-        WindowEntranceAnimation.PlayOnLoad(this, Card);
+        WindowEntranceAnimation.PlayOnLoad(this, Card, startHidden: true);
     }
 
     internal bool IsUsingSessionControls => Card.IsUsingSessionControls;

@@ -110,6 +110,26 @@ public sealed class HotkeyTests : IDisposable
         Assert.Null(draft.FindConflict(draft.Main, KeyCode.F8, Modifiers.Shift));
     }
 
+    [Fact]
+    public void ItemInspectorShortcutDefaultsToUnassignedAndUsesTheSharedHotkeySettings()
+    {
+        File.WriteAllText(SettingsPath, """{"BuildView":{"KeyCode":"f8","Modifier":"control"}}""");
+        var service = LoadHotkeys(buildHelper: false);
+        var draft = service.CreateDraft();
+        Assert.False(draft.ItemInspector.IsDefined());
+        Assert.Same(draft.BuildView, draft.FindConflict(draft.ItemInspector, KeyCode.F8, Modifiers.Control));
+
+        draft.ItemInspector.KeyCode = KeyCode.F9;
+        draft.ItemInspector.Modifier = Modifiers.Alt;
+        Assert.Same(draft.ItemInspector, draft.FindConflict(draft.BuildView, KeyCode.F9, Modifiers.Alt));
+        Assert.False(service.CreateDraft().ItemInspector.IsDefined());
+        service.Save(draft);
+
+        var saved = LoadHotkeys(buildHelper: false).CreateDraft().ItemInspector;
+        Assert.Equal(KeyCode.F9, saved.KeyCode);
+        Assert.Equal(Modifiers.Alt, saved.Modifier);
+    }
+
     [Theory]
     [InlineData(KeyCode.LControlKey, Modifiers.None, false)]
     [InlineData(KeyCode.F8, Modifiers.ControlShift, false)]
