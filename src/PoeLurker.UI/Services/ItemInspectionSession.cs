@@ -41,7 +41,6 @@ public sealed class ItemInspectionSession
     private SharedInspectionItem _queuedReplacement;
     private volatile string _code;
     private Guid _creationId;
-    private bool _creating;
 
     public ItemInspectionSession(PoeLurkerPatreonService patreon, SettingsService settings)
         : this()
@@ -74,9 +73,10 @@ public sealed class ItemInspectionSession
     internal bool InSession => _code != null;
     internal string JoinCode => _code;
     internal bool CanWrite => Status == "Session connected" && _pending == null;
-    internal bool CanJoin => Configured && StreamerSessionsEnabled && !_creating;
-    internal bool CanShare => Configured && StreamerSessionsEnabled && (_patreon?.Pledging == true || _settings?.ConnectedToPatreon == true);
-    internal bool CanCreate => CanShare && !InSession && !_creating;
+    internal bool IsCreating { get; private set; }
+    internal bool CanJoin => Configured && StreamerSessionsEnabled && !IsCreating;
+    internal bool CanShare => Configured && StreamerSessionsEnabled && _patreon?.Pledging == true;
+    internal bool CanCreate => CanShare && !InSession && !IsCreating;
 
     // The standalone SessionTest client has no app settings.
     private bool StreamerSessionsEnabled => _settings == null || _settings is { AffixLensEnabled: true, AffixLensStreamerMode: true };
@@ -88,7 +88,7 @@ public sealed class ItemInspectionSession
             return null;
         }
 
-        _creating = true;
+        IsCreating = true;
         SetFeedback("Creating session…");
         if (_creationId == Guid.Empty)
         {
@@ -163,7 +163,7 @@ public sealed class ItemInspectionSession
         }
         finally
         {
-            _creating = false;
+            IsCreating = false;
             Changed?.Invoke();
         }
 

@@ -72,6 +72,8 @@ public static class SampleViewModels
         public bool CanJoinSession => IsStreamerMode && sample != "creating-session";
         public bool ShowShareSession => sample is "streamer-empty" or "streamer-patron" or "creating-session";
         public bool CanShareSession => sample is "streamer-empty" or "streamer-patron";
+        public bool IsSessionConnecting => sample is "connecting-session" or "reconnecting-session";
+        public bool ShowSessionProgress => IsSessionConnecting || sample == "creating-session";
         public string SessionStatus => sample switch
         {
             "shared-session" or "streamer-connected" or "streamer-empty-session" or "join-code-copied" => "Session connected",
@@ -80,7 +82,7 @@ public static class SampleViewModels
             "creating-session" => "Creating session…",
             _ => null,
         };
-        public string SessionFeedback => sample == "join-code-copied" ? "Join code copied" : null;
+        public string SessionFeedback => sample is "connecting-session" or "join-code-copied" ? "Join code copied" : null;
         public string ItemName { get; set; } = sample switch
         {
             "hybrid" => $"Blood Crown{Environment.NewLine}Feathered Tiara",

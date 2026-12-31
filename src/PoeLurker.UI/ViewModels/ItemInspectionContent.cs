@@ -39,6 +39,8 @@ public sealed class ItemInspectionContent : PropertyChangedBase
 
     public IEnumerable<ItemInspectionAffixGroup> AffixGroups => ItemInspectionAffixes.GetGroups(_affixes);
     public string SessionStatus => _session?.Status ?? _session?.Feedback;
+    public bool IsSessionConnecting => _session?.Status is "Connecting…" or "Reconnecting…";
+    public bool ShowSessionProgress => IsSessionConnecting || _session?.IsCreating == true;
     public string SessionFeedback => _session?.Status != null ? _session.Feedback ?? _clipboardNotice : null;
     public bool HasSession => _session?.InSession == true;
     public bool ShowSessionMenu => IsStreamerMode || HasSession;
@@ -196,6 +198,8 @@ public sealed class ItemInspectionContent : PropertyChangedBase
         }
 
         NotifyOfPropertyChange(nameof(SessionStatus));
+        NotifyOfPropertyChange(nameof(IsSessionConnecting));
+        NotifyOfPropertyChange(nameof(ShowSessionProgress));
         NotifyOfPropertyChange(nameof(SessionFeedback));
         NotifyOfPropertyChange(nameof(HasSession));
         RefreshSessionActions();

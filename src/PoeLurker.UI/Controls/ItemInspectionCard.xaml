@@ -68,12 +68,42 @@
                                                 Foreground="{TemplateBinding Foreground}" />
                                 <Ellipse x:Name="SessionDot" Width="8" Height="8" Fill="{TemplateBinding Foreground}"
                                          HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                                <Grid x:Name="ConnectionRing" Width="22" Height="22"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      IsHitTestVisible="False" Visibility="Collapsed">
+                                    <Ellipse Width="20" Height="20" Stroke="#545660" StrokeThickness="2" />
+                                    <Path x:Name="ConnectionArc" Data="M 11,2 A 9,9 0 0 1 17.364,17.364"
+                                          Stroke="#E0DBD1" StrokeThickness="2"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform />
+                                        </Path.RenderTransform>
+                                    </Path>
+                                </Grid>
                             </Grid>
                         </Border>
                         <ControlTemplate.Triggers>
                             <DataTrigger Binding="{Binding IsStreamerMode}" Value="True">
                                 <Setter TargetName="MenuIcon" Property="Visibility" Value="Collapsed" />
                                 <Setter TargetName="SessionDot" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ShowSessionProgress}" Value="True">
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard Name="RotateConnectionRing">
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ConnectionArc"
+                                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                             From="0" To="360" Duration="0:0:0.9" RepeatBehavior="Forever" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                                <DataTrigger.ExitActions>
+                                    <RemoveStoryboard BeginStoryboardName="RotateConnectionRing" />
+                                </DataTrigger.ExitActions>
+                                <Setter TargetName="MenuIcon" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="SessionDot" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="ConnectionRing" Property="Visibility" Value="Visible" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
                                 <Setter TargetName="SessionDot" Property="Fill" Value="#9DE6B0" />
@@ -84,9 +114,6 @@
             </Setter>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding ShowSessionMenu}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding SessionStatus}" Value="Connecting…">
                     <Setter Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
                 <Trigger Property="IsMouseOver" Value="True">
@@ -249,6 +276,9 @@
                                     <Style TargetType="TextBlock">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding SessionStatus}" Value="Session connected">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsSessionConnecting}" Value="True">
                                                 <Setter Property="Visibility" Value="Collapsed" />
                                             </DataTrigger>
                                         </Style.Triggers>

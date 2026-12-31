@@ -38,7 +38,7 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
 {
     #region Fields
 
-    private readonly PoeLurkerPatreonService PatreonService = new();
+    private readonly PoeLurkerPatreonService _patreonService;
     private readonly PoeLurkerUpdateManager _updateManager;
     private readonly ILogger<ShellViewModel> _logger;
     private readonly WinookService _winookService;
@@ -99,8 +99,10 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         PoeLurkerUpdateManager updateManager,
         ItemFilterFiles filterFiles,
         BuildService buildService,
-        ILoggerFactory loggerFactory)
+        ILoggerFactory loggerFactory,
+        PoeLurkerPatreonService patreonService)
     {
+        _patreonService = patreonService;
         _windowManager = windowManager;
         _updateManager = updateManager;
         _filterFiles = filterFiles;
@@ -813,11 +815,14 @@ public class ShellViewModel : Conductor<Screen>.Collection.AllActive, IViewAware
         {
             _showUpdateSuccess = false;
             await _eventAggregator.PublishOnUIThreadAsync(new ManaBulbMessage() { IsUpdate = true, View = new UpdateViewModel(UpdateState.Success), DisplayTime = TimeSpan.FromSeconds(5) });
+            if (_settingsService.ConnectedToPatreon)
+            {
+                await ObserveAsync(_patreonService.CheckPledgeStatus(), "check Patreon pledge status");
+            }
         }
         else
         {
-
-            await _eventAggregator.PublishOnUIThreadAsync(new ManaBulbMessage() { View = new SplashscreenViewModel(_settingsViewModel, _windowManager, PatreonService), DisplayTime = TimeSpan.FromSeconds(10) });
+            await _eventAggregator.PublishOnUIThreadAsync(new ManaBulbMessage() { View = new SplashscreenViewModel(_settingsViewModel, _windowManager, _patreonService), DisplayTime = TimeSpan.FromSeconds(10) });
         }
     }
 
