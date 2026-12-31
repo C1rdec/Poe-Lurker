@@ -40,6 +40,9 @@
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="ButtonFrame" Property="Opacity" Value="0.75" />
                             </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonFrame" Property="Opacity" Value="0.55" />
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -88,23 +91,45 @@
                             <TextBlock Text="Join Session" Foreground="#E0DBD1" FontSize="24"
                                        Margin="18,12,54,12" />
                         </Border>
-                        <Button Content="×" AutomationProperties.Name="Close" Click="CancelDialog"
+                        <Button Content="×" AutomationProperties.Name="Close" IsCancel="True"
                                 Style="{StaticResource DialogButton}" Background="Transparent" BorderBrush="Transparent"
                                 Width="30" MinHeight="30" FontSize="21" Padding="0" Margin="0,0,10,0"
                                 HorizontalAlignment="Right" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
                 <StackPanel Margin="18,14,18,16">
+                    <StackPanel x:Name="RejoinSection" Visibility="Collapsed">
+                        <Button Content="Rejoin Last Session" Click="RejoinLastSession" MinHeight="40"
+                                Style="{StaticResource DialogButton}" Background="#414668" BorderBrush="#707A9F" />
+                        <Grid Margin="0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Height="1" Background="#43485F" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="or" Foreground="#C7BFC0" FontSize="15" Margin="14,0" />
+                            <Border Grid.Column="2" Height="1" Background="#43485F" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
                     <Label Content="Join code or invite link" Target="{Binding ElementName=Invite}"
                            Foreground="#C7BFC0" FontSize="15" Padding="0" Margin="0,0,0,6" />
                     <TextBox x:Name="Invite" MaxLength="300" MinHeight="38" Style="{StaticResource InviteInput}"
                              AutomationProperties.Name="Join code or invite link" />
-                    <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button Content="Cancel" IsCancel="True" MinWidth="78" Margin="0,0,8,0"
-                                Style="{StaticResource DialogButton}" />
-                        <Button Content="Join Session" IsDefault="True" Click="AcceptInvite"
-                                Style="{StaticResource DialogButton}" Background="#353B56" BorderBrush="#707A9F" />
-                    </StackPanel>
+                    <Button x:Name="JoinButton" Content="Join Session" IsDefault="True" IsEnabled="False"
+                            Click="AcceptInvite" Margin="0,16,0,0" HorizontalAlignment="Right"
+                            BorderBrush="#707A9F">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource DialogButton}">
+                                <Setter Property="Background" Value="#353B56" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Visibility, ElementName=RejoinSection}" Value="Visible">
+                                        <Setter Property="Background" Value="Transparent" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
                 </StackPanel>
             </StackPanel>
         </Border>

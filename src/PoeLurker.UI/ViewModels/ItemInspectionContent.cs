@@ -49,6 +49,8 @@ public sealed class ItemInspectionContent : PropertyChangedBase
     public bool CanShareSession => IsStreamerMode && _session?.CanCreate == true;
     public bool CanCopyJoinCode => HasSession;
 
+    internal string LastSuccessfulJoinCode => _session?.LastSuccessfulJoinCode;
+
     public Task JoinSession(string code) => CanJoinSession ? _windowService.JoinAsync(code) : Task.CompletedTask;
     public void LeaveSession() => _session?.Leave();
 

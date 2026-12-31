@@ -7,6 +7,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Net.WebSockets;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using PoeLurker.Core.Helpers;
@@ -25,6 +27,7 @@ public sealed class ItemInspectionSession
 {
     private const int Protocol = 1;
     private const int MaxPayload = 64 * 1024;
+    private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly Regex JoinCodePattern = new(
         @"\A(?<room>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(?<credential>[0-9]{13}\.[A-Za-z0-9_-]{43})\z");
@@ -47,6 +50,7 @@ public sealed class ItemInspectionSession
     {
         _patreon = patreon;
         _settings = settings;
+        LastSuccessfulJoinCode = LoadLastSuccessfulJoinCode();
     }
 
     internal ItemInspectionSession()
@@ -72,6 +76,7 @@ public sealed class ItemInspectionSession
     internal bool Configured => _origin != null;
     internal bool InSession => _code != null;
     internal string JoinCode => _code;
+    internal string LastSuccessfulJoinCode { get; private set; }
     internal bool CanWrite => Status == "Session connected" && _pending == null;
     internal bool IsCreating { get; private set; }
     internal bool CanJoin => Configured && StreamerSessionsEnabled && !IsCreating;
@@ -202,7 +207,7 @@ public sealed class ItemInspectionSession
         var lifetime = new CancellationTokenSource();
         _lifetime = lifetime;
         SetStatus("Connecting…");
-        _ = ConnectAsync(match.Groups["room"].Value, match.Groups["credential"].Value, lifetime);
+        _ = ConnectAsync(code, match.Groups["room"].Value, match.Groups["credential"].Value, lifetime);
         return true;
     }
 
@@ -272,7 +277,7 @@ public sealed class ItemInspectionSession
         && item.DataVersion == other.DataVersion
         && item.ClipboardText == other.ClipboardText;
 
-    private async Task ConnectAsync(string roomId, string credential, CancellationTokenSource lifetime)
+    private async Task ConnectAsync(string code, string roomId, string credential, CancellationTokenSource lifetime)
     {
         var cancellation = lifetime.Token;
         var retrySeconds = 1;
@@ -303,6 +308,11 @@ public sealed class ItemInspectionSession
                         {
                             if ((int?)socket.CloseStatus is 4001 or 4002)
                             {
+                                if ((int?)socket.CloseStatus == 4001)
+                                {
+                                    ForgetExpiredOrInvalidCode(code);
+                                }
+
                                 SetStatus((int?)socket.CloseStatus == 4001 ? "Session expired" : "Incompatible session");
                                 return;
                             }
@@ -324,10 +334,11 @@ public sealed class ItemInspectionSession
 
                         CompleteUpdate(incoming, cancellation);
 
-                        if (first && incoming.Type == "snapshot" && Snapshot != null)
+                        if (first && incoming.Type == "snapshot" && incoming.Snapshot != null)
                         {
                             first = false;
                             retrySeconds = 1;
+                            RememberJoinCode(code);
                             SetStatus("Session connected");
                             if (_pending is { } retry)
                             {
@@ -349,6 +360,7 @@ public sealed class ItemInspectionSession
 
                     if (socket.HttpStatusCode is HttpStatusCode.Gone or HttpStatusCode.Unauthorized)
                     {
+                        ForgetExpiredOrInvalidCode(code);
                         SetStatus(socket.HttpStatusCode == HttpStatusCode.Gone ? "Session expired" : "Invalid invite");
                         return;
                     }
@@ -386,6 +398,53 @@ public sealed class ItemInspectionSession
             }
 
             lifetime.Dispose();
+        }
+    }
+
+    private string LoadLastSuccessfulJoinCode()
+    {
+        if (_settings.ProtectedItemInspectionJoinCode is not { Length: > 0 } storedCode)
+        {
+            return null;
+        }
+
+        try
+        {
+            var bytes = ProtectedData.Unprotect(Convert.FromBase64String(storedCode), null, DataProtectionScope.CurrentUser);
+            var code = Encoding.UTF8.GetString(bytes);
+            return JoinCodePattern.IsMatch(code) ? code : null;
+        }
+        catch (Exception ex) when (ex is CryptographicException or FormatException)
+        {
+            Logger.Warn("Could not read the saved Affix Lens join code.");
+            return null;
+        }
+    }
+
+    private void ForgetExpiredOrInvalidCode(string code)
+    {
+        if (LastSuccessfulJoinCode == code)
+        {
+            RememberJoinCode(null);
+        }
+    }
+
+    private void RememberJoinCode(string code)
+    {
+        if (_settings == null || LastSuccessfulJoinCode == code)
+        {
+            return;
+        }
+
+        LastSuccessfulJoinCode = code;
+        try
+        {
+            _settings.ProtectedItemInspectionJoinCode = code == null ? null : Convert.ToBase64String(
+                ProtectedData.Protect(Encoding.UTF8.GetBytes(code), null, DataProtectionScope.CurrentUser));
+        }
+        catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException)
+        {
+            Logger.Warn("Could not save the Affix Lens join code.");
         }
     }
 

@@ -122,6 +122,8 @@ public sealed class Settings
 
     public ItemInspectionWindowBounds ItemInspectionWindowBounds { get; set; }
 
+    public string ProtectedItemInspectionJoinCode { get; set; }
+
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>

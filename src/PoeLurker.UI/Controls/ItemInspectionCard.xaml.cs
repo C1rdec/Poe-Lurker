@@ -32,7 +32,7 @@ public partial class ItemInspectionCard : UserControl
             return;
         }
 
-        var dialog = new ItemInspectionJoinDialog();
+        var dialog = new ItemInspectionJoinDialog(inspection.LastSuccessfulJoinCode);
         if (Window.GetWindow(this) is ItemInspectionStreamView desktopWindow)
         {
             dialog.Owner = desktopWindow;

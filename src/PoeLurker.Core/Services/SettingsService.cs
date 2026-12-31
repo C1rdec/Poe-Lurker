@@ -308,6 +308,33 @@ public class SettingsService
         }
     }
 
+    public string ProtectedItemInspectionJoinCode
+    {
+        get => _settings.ProtectedItemInspectionJoinCode;
+        set
+        {
+            lock (_saveLock)
+            {
+                var previous = _settings.ProtectedItemInspectionJoinCode;
+                if (previous == value)
+                {
+                    return;
+                }
+
+                _settings.ProtectedItemInspectionJoinCode = value;
+                try
+                {
+                    _persist();
+                }
+                catch
+                {
+                    _settings.ProtectedItemInspectionJoinCode = previous;
+                    throw;
+                }
+            }
+        }
+    }
+
     /// <summary>
     /// Gets or sets a value indicating whether [debug enabled].
     /// </summary>
