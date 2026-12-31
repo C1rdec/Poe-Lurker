@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2026-12-31T09:24:37.933307+00:00",
+  "updatedAtUtc": "2026-12-31T10:23:41.118716+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -179,7 +179,7 @@
       "name": "Azmeri Reliquary Key",
       "baseType": "Azmeri Reliquary Key",
       "detailsId": "azmeri-reliquary-key",
-      "divineValue": 261.9,
+      "divineValue": 257.4,
       "tier": "Exceptional"
     },
     {
@@ -257,7 +257,7 @@
       "name": "Tangmazu's Reliquary Key",
       "baseType": "Tangmazu's Reliquary Key",
       "detailsId": "tangmazus-reliquary-key",
-      "divineValue": 125.5,
+      "divineValue": 124.9,
       "tier": "Exceptional"
     },
     {
@@ -332,7 +332,7 @@
       "name": "Zarokh's Reliquary Key: Against the Darkness",
       "baseType": "Zarokh's Reliquary Key: Against the Darkness",
       "detailsId": "zarokhs-reliquary-key:-against-the-darkness",
-      "divineValue": 50.21,
+      "divineValue": 49.86,
       "tier": "Exceptional"
     },
     {
@@ -431,19 +431,19 @@
       "tier": "Exceptional"
     },
     {
+      "category": "Fragments",
+      "name": "The Trialmaster's Reliquary Key",
+      "baseType": "The Trialmaster's Reliquary Key",
+      "detailsId": "the-trialmasters-reliquary-key",
+      "divineValue": 30.93,
+      "tier": "Exceptional"
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Vorana's Siege",
       "baseType": "Vorana's Siege",
       "detailsId": "voranas-siege",
       "divineValue": 30.65,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "Fragments",
-      "name": "The Trialmaster's Reliquary Key",
-      "baseType": "The Trialmaster's Reliquary Key",
-      "detailsId": "the-trialmasters-reliquary-key",
-      "divineValue": 29.89,
       "tier": "Exceptional"
     },
     {
@@ -556,7 +556,7 @@
       "name": "The Arbiter's Reliquary Key",
       "baseType": "The Arbiter's Reliquary Key",
       "detailsId": "the-arbiters-reliquary-key",
-      "divineValue": 15.65,
+      "divineValue": 15.16,
       "tier": "Exceptional"
     },
     {
@@ -604,7 +604,7 @@
       "name": "Xesht's Reliquary Key",
       "baseType": "Xesht's Reliquary Key",
       "detailsId": "xeshts-reliquary-key",
-      "divineValue": 11.39,
+      "divineValue": 11.36,
       "tier": "Exceptional"
     },
     {
@@ -612,7 +612,7 @@
       "name": "Simulacrum",
       "baseType": "Simulacrum",
       "detailsId": "simulacrum",
-      "divineValue": 11.12,
+      "divineValue": 11.09,
       "tier": "Exceptional"
     },
     {
@@ -721,7 +721,7 @@
       "name": "Breachlord Sac",
       "baseType": "Breachlord Sac",
       "detailsId": "breachlord-sac",
-      "divineValue": 8.42
+      "divineValue": 8.36
     },
     {
       "category": "Ritual",
@@ -901,7 +901,7 @@
       "name": "Olroth's Reliquary Key",
       "baseType": "Olroth's Reliquary Key",
       "detailsId": "olroths-reliquary-key",
-      "divineValue": 5.45
+      "divineValue": 5.12
     },
     {
       "category": "Runes",
@@ -951,6 +951,13 @@
       "listingCount": 468
     },
     {
+      "category": "Fragments",
+      "name": "Ancient Crisis Fragment",
+      "baseType": "Ancient Crisis Fragment",
+      "detailsId": "ancient-crisis-fragment",
+      "divineValue": 4.71
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Mórrigan's Insight",
       "baseType": "Mórrigan's Insight",
@@ -959,17 +966,10 @@
     },
     {
       "category": "Fragments",
-      "name": "Ancient Crisis Fragment",
-      "baseType": "Ancient Crisis Fragment",
-      "detailsId": "ancient-crisis-fragment",
-      "divineValue": 4.63
-    },
-    {
-      "category": "Fragments",
       "name": "Sevira's Second Signet",
       "baseType": "Sevira's Second Signet",
       "detailsId": "seviras-second-signet",
-      "divineValue": 4.6
+      "divineValue": 4.62
     },
     {
       "category": "LineageSupportGems",
@@ -979,11 +979,18 @@
       "divineValue": 4.46
     },
     {
+      "category": "Delirium",
+      "name": "Potent Liquid Ferocity",
+      "baseType": "Potent Liquid Ferocity",
+      "detailsId": "potent-liquid-ferocity",
+      "divineValue": 4.31
+    },
+    {
       "category": "Fragments",
       "name": "Sevira's Third Signet",
       "baseType": "Sevira's Third Signet",
       "detailsId": "seviras-third-signet",
-      "divineValue": 4.31
+      "divineValue": 4.27
     },
     {
       "category": "LineageSupportGems",
@@ -991,13 +998,6 @@
       "baseType": "Zerphi's Infamy",
       "detailsId": "zerphis-infamy",
       "divineValue": 4.26
-    },
-    {
-      "category": "Delirium",
-      "name": "Potent Liquid Ferocity",
-      "baseType": "Potent Liquid Ferocity",
-      "detailsId": "potent-liquid-ferocity",
-      "divineValue": 4.16
     },
     {
       "category": "Fragments",
@@ -1072,23 +1072,23 @@
     },
     {
       "category": "Fragments",
+      "name": "Weathered Crisis Fragment",
+      "baseType": "Weathered Crisis Fragment",
+      "detailsId": "weathered-crisis-fragment",
+      "divineValue": 3.87
+    },
+    {
+      "category": "Fragments",
       "name": "Origin Core",
       "baseType": "Origin Core",
       "detailsId": "origin-core",
-      "divineValue": 3.88
+      "divineValue": 3.86
     },
     {
       "category": "Fragments",
       "name": "Raven's Reflection",
       "baseType": "Raven's Reflection",
       "detailsId": "ravens-reflection",
-      "divineValue": 3.87
-    },
-    {
-      "category": "Fragments",
-      "name": "Weathered Crisis Fragment",
-      "baseType": "Weathered Crisis Fragment",
-      "detailsId": "weathered-crisis-fragment",
       "divineValue": 3.86
     },
     {
@@ -1096,14 +1096,14 @@
       "name": "Faded Crisis Fragment",
       "baseType": "Faded Crisis Fragment",
       "detailsId": "faded-crisis-fragment",
-      "divineValue": 3.82
+      "divineValue": 3.81
     },
     {
       "category": "Delirium",
       "name": "Concentrated Liquid Isolation",
       "baseType": "Concentrated Liquid Isolation",
       "detailsId": "concentrated-liquid-isolation",
-      "divineValue": 3.75
+      "divineValue": 3.72
     },
     {
       "category": "Currency",
@@ -1124,7 +1124,7 @@
       "name": "Kulemak's Invitation",
       "baseType": "Kulemak's Invitation",
       "detailsId": "kulemaks-invitation",
-      "divineValue": 3.55
+      "divineValue": 3.57
     },
     {
       "category": "SoulCores",
@@ -1309,14 +1309,14 @@
       "name": "Origin Spark",
       "baseType": "Origin Spark",
       "detailsId": "origin-spark",
-      "divineValue": 2.43
+      "divineValue": 2.45
     },
     {
       "category": "Delirium",
       "name": "Ancient Potent Liquid Contempt",
       "baseType": "Ancient Potent Liquid Contempt",
       "detailsId": "ancient-potent-liquid-contempt",
-      "divineValue": 2.35
+      "divineValue": 2.39
     },
     {
       "category": "Currency",
@@ -1865,6 +1865,13 @@
       "listingCount": 4492
     },
     {
+      "category": "Fragments",
+      "name": "Sevira's First Signet",
+      "baseType": "Sevira's First Signet",
+      "detailsId": "seviras-first-signet",
+      "divineValue": 1.03
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 8)",
       "baseType": "Uncut Spirit Gem (Level 8)",
@@ -2290,13 +2297,6 @@
       "listingCount": 131
     },
     {
-      "category": "Fragments",
-      "name": "Ritualistic Reliquary Key",
-      "baseType": "Ritualistic Reliquary Key",
-      "detailsId": "ritualistic-reliquary-key",
-      "divineValue": 0.9905
-    },
-    {
       "category": "UniqueArmours",
       "name": "Heatshiver",
       "baseType": "Runemastered Velvet Cap",
@@ -2365,10 +2365,10 @@
     },
     {
       "category": "Fragments",
-      "name": "Sevira's First Signet",
-      "baseType": "Sevira's First Signet",
-      "detailsId": "seviras-first-signet",
-      "divineValue": 0.9392
+      "name": "Ritualistic Reliquary Key",
+      "baseType": "Ritualistic Reliquary Key",
+      "detailsId": "ritualistic-reliquary-key",
+      "divineValue": 0.9442
     },
     {
       "category": "Breach",
@@ -2465,13 +2465,6 @@
       "divineValue": 0.8796
     },
     {
-      "category": "Fragments",
-      "name": "Origin Cradle",
-      "baseType": "Origin Cradle",
-      "detailsId": "origin-cradle",
-      "divineValue": 0.8793
-    },
-    {
       "category": "Forgemarks",
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
@@ -2487,6 +2480,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 92
+    },
+    {
+      "category": "Fragments",
+      "name": "Origin Cradle",
+      "baseType": "Origin Cradle",
+      "detailsId": "origin-cradle",
+      "divineValue": 0.851
     },
     {
       "category": "UniqueArmours",
@@ -3213,18 +3213,18 @@
       "listingCount": 50
     },
     {
+      "category": "Fragments",
+      "name": "An Audience with the King",
+      "baseType": "An Audience with the King",
+      "detailsId": "an-audience-with-the-king",
+      "divineValue": 0.463
+    },
+    {
       "category": "Currency",
       "name": "Crystallised Corruption",
       "baseType": "Crystallised Corruption",
       "detailsId": "crystallised-corruption",
       "divineValue": 0.4511
-    },
-    {
-      "category": "Fragments",
-      "name": "An Audience with the King",
-      "baseType": "An Audience with the King",
-      "detailsId": "an-audience-with-the-king",
-      "divineValue": 0.4479
     },
     {
       "category": "Currency",
@@ -3375,7 +3375,7 @@
       "name": "Concentrated Liquid Fear",
       "baseType": "Concentrated Liquid Fear",
       "detailsId": "concentrated-liquid-fear",
-      "divineValue": 0.3976
+      "divineValue": 0.395
     },
     {
       "category": "LineageSupportGems",
@@ -3574,25 +3574,11 @@
       "divineValue": 0.3089
     },
     {
-      "category": "Fragments",
-      "name": "Victorious Fate",
-      "baseType": "Victorious Fate",
-      "detailsId": "victorious-fate",
-      "divineValue": 0.3077
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Prototype Seventeen",
       "baseType": "Prototype Seventeen",
       "detailsId": "prototype-seventeen",
       "divineValue": 0.3063
-    },
-    {
-      "category": "Fragments",
-      "name": "Deadly Fate",
-      "baseType": "Deadly Fate",
-      "detailsId": "deadly-fate",
-      "divineValue": 0.3058
     },
     {
       "category": "UniqueArmours",
@@ -3723,6 +3709,20 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 23
+    },
+    {
+      "category": "Fragments",
+      "name": "Victorious Fate",
+      "baseType": "Victorious Fate",
+      "detailsId": "victorious-fate",
+      "divineValue": 0.3021
+    },
+    {
+      "category": "Fragments",
+      "name": "Deadly Fate",
+      "baseType": "Deadly Fate",
+      "detailsId": "deadly-fate",
+      "divineValue": 0.3
     },
     {
       "category": "UniqueAccessories",
@@ -4033,13 +4033,6 @@
       "listingCount": 14
     },
     {
-      "category": "Fragments",
-      "name": "Cowardly Fate",
-      "baseType": "Cowardly Fate",
-      "detailsId": "cowardly-fate",
-      "divineValue": 0.2462
-    },
-    {
       "category": "UniqueArmours",
       "name": "Birth of Fury",
       "baseType": "Runemastered Stone Greaves",
@@ -4115,6 +4108,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 46
+    },
+    {
+      "category": "Fragments",
+      "name": "Cowardly Fate",
+      "baseType": "Cowardly Fate",
+      "detailsId": "cowardly-fate",
+      "divineValue": 0.239
     },
     {
       "category": "Runes",
@@ -4375,6 +4375,13 @@
       "divineValue": 0.1914
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Concentrated Liquid Isolation",
+      "baseType": "Ancient Concentrated Liquid Isolation",
+      "detailsId": "ancient-concentrated-liquid-isolation",
+      "divineValue": 0.1909
+    },
+    {
       "category": "Currency",
       "name": "Cryptic Key",
       "baseType": "Cryptic Key",
@@ -4408,13 +4415,6 @@
       "baseType": "Omen of the Blessed",
       "detailsId": "omen-of-the-blessed",
       "divineValue": 0.1861
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Concentrated Liquid Isolation",
-      "baseType": "Ancient Concentrated Liquid Isolation",
-      "detailsId": "ancient-concentrated-liquid-isolation",
-      "divineValue": 0.1857
     },
     {
       "category": "UniqueWeapons",
@@ -4684,20 +4684,6 @@
       "divineValue": 0.1687
     },
     {
-      "category": "Fragments",
-      "name": "The Triskelion Reforged",
-      "baseType": "The Triskelion Reforged",
-      "detailsId": "the-triskelion-reforged",
-      "divineValue": 0.1686
-    },
-    {
-      "category": "Delirium",
-      "name": "Potent Liquid Contempt",
-      "baseType": "Potent Liquid Contempt",
-      "detailsId": "potent-liquid-contempt",
-      "divineValue": 0.1671
-    },
-    {
       "category": "UniqueArmours",
       "name": "Vow of Naoma",
       "baseType": "Runemastered Wayfarer Jacket",
@@ -4722,11 +4708,25 @@
       "divineValue": 0.1602
     },
     {
+      "category": "Fragments",
+      "name": "The Triskelion Reforged",
+      "baseType": "The Triskelion Reforged",
+      "detailsId": "the-triskelion-reforged",
+      "divineValue": 0.1598
+    },
+    {
       "category": "Breach",
       "name": "Sibilant Catalyst",
       "baseType": "Sibilant Catalyst",
       "detailsId": "sibilant-catalyst",
       "divineValue": 0.1573
+    },
+    {
+      "category": "Delirium",
+      "name": "Potent Liquid Contempt",
+      "baseType": "Potent Liquid Contempt",
+      "detailsId": "potent-liquid-contempt",
+      "divineValue": 0.1569
     },
     {
       "category": "Idols",
@@ -4976,13 +4976,6 @@
       "listingCount": 8205
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Concentrated Liquid Suffering",
-      "baseType": "Ancient Concentrated Liquid Suffering",
-      "detailsId": "ancient-concentrated-liquid-suffering",
-      "divineValue": 0.1437
-    },
-    {
       "category": "SoulCores",
       "name": "Jiquani's Soul Core of Abundance",
       "baseType": "Jiquani's Soul Core of Abundance",
@@ -5061,6 +5054,13 @@
       "divineValue": 0.1358
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Concentrated Liquid Suffering",
+      "baseType": "Ancient Concentrated Liquid Suffering",
+      "detailsId": "ancient-concentrated-liquid-suffering",
+      "divineValue": 0.1355
+    },
+    {
       "category": "UniqueArmours",
       "name": "Leopold's Applause",
       "baseType": "Embroidered Gloves",
@@ -5119,18 +5119,18 @@
       "divineValue": 0.1321
     },
     {
-      "category": "Delirium",
-      "name": "Liquid Despair",
-      "baseType": "Liquid Despair",
-      "detailsId": "liquid-despair",
-      "divineValue": 0.1319
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Ixchel's Torment",
       "baseType": "Ixchel's Torment",
       "detailsId": "ixchels-torment",
       "divineValue": 0.1318
+    },
+    {
+      "category": "Delirium",
+      "name": "Liquid Despair",
+      "baseType": "Liquid Despair",
+      "detailsId": "liquid-despair",
+      "divineValue": 0.131
     },
     {
       "category": "Forgemarks",
@@ -5155,13 +5155,6 @@
       "baseType": "Kaom's Madness",
       "detailsId": "kaoms-madness",
       "divineValue": 0.1267
-    },
-    {
-      "category": "Fragments",
-      "name": "Shattered Triskelion",
-      "baseType": "Shattered Triskelion",
-      "detailsId": "shattered-triskelion",
-      "divineValue": 0.1264
     },
     {
       "category": "LineageSupportGems",
@@ -5481,6 +5474,13 @@
       "baseType": "Atziri's Soul Core of Inoculation",
       "detailsId": "atziris-soul-core-of-inoculation",
       "divineValue": 0.1114
+    },
+    {
+      "category": "Fragments",
+      "name": "Shattered Triskelion",
+      "baseType": "Shattered Triskelion",
+      "detailsId": "shattered-triskelion",
+      "divineValue": 0.111
     },
     {
       "category": "Essences",
@@ -6145,13 +6145,6 @@
       "listingCount": 38
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Concentrated Liquid Fear",
-      "baseType": "Ancient Concentrated Liquid Fear",
-      "detailsId": "ancient-concentrated-liquid-fear",
-      "divineValue": 0.06803
-    },
-    {
       "category": "UniqueArmours",
       "name": "Dustbloom",
       "baseType": "Runemastered Studded Vest",
@@ -6190,6 +6183,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1985
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Concentrated Liquid Fear",
+      "baseType": "Ancient Concentrated Liquid Fear",
+      "detailsId": "ancient-concentrated-liquid-fear",
+      "divineValue": 0.06646
     },
     {
       "category": "UniqueArmours",
@@ -6564,10 +6564,10 @@
     },
     {
       "category": "Delirium",
-      "name": "Ancient Potent Liquid Ferocity",
-      "baseType": "Ancient Potent Liquid Ferocity",
-      "detailsId": "ancient-potent-liquid-ferocity",
-      "divineValue": 0.05773
+      "name": "Ancient Potent Liquid Melancholy",
+      "baseType": "Ancient Potent Liquid Melancholy",
+      "detailsId": "ancient-potent-liquid-melancholy",
+      "divineValue": 0.05799
     },
     {
       "category": "Runes",
@@ -6662,13 +6662,6 @@
       "divineValue": 0.05484
     },
     {
-      "category": "Fragments",
-      "name": "Twilight Reliquary Key",
-      "baseType": "Twilight Reliquary Key",
-      "detailsId": "twilight-reliquary-key",
-      "divineValue": 0.05475
-    },
-    {
       "category": "UniqueWeapons",
       "name": "The Raven's Flock",
       "baseType": "Perching Staff",
@@ -6756,13 +6749,6 @@
       "listingCount": 17
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Potent Liquid Melancholy",
-      "baseType": "Ancient Potent Liquid Melancholy",
-      "detailsId": "ancient-potent-liquid-melancholy",
-      "divineValue": 0.05263
-    },
-    {
       "category": "Essences",
       "name": "Lesser Essence of Abrasion",
       "baseType": "Lesser Essence of Abrasion",
@@ -6775,6 +6761,13 @@
       "baseType": "Zarokh's Revolt",
       "detailsId": "zarokhs-revolt",
       "divineValue": 0.05188
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Potent Liquid Ferocity",
+      "baseType": "Ancient Potent Liquid Ferocity",
+      "detailsId": "ancient-potent-liquid-ferocity",
+      "divineValue": 0.05186
     },
     {
       "category": "Idols",
@@ -7058,6 +7051,13 @@
       "listingCount": 6
     },
     {
+      "category": "Delirium",
+      "name": "Liquid Disgust",
+      "baseType": "Liquid Disgust",
+      "detailsId": "liquid-disgust",
+      "divineValue": 0.04041
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Darktongue's Reproach",
       "baseType": "Darktongue's Reproach",
@@ -7070,13 +7070,6 @@
       "baseType": "Rune of Accumulation",
       "detailsId": "rune-of-accumulation",
       "divineValue": 0.04036
-    },
-    {
-      "category": "Delirium",
-      "name": "Liquid Disgust",
-      "baseType": "Liquid Disgust",
-      "detailsId": "liquid-disgust",
-      "divineValue": 0.04004
     },
     {
       "category": "Idols",
@@ -7151,18 +7144,18 @@
       "divineValue": 0.03523
     },
     {
+      "category": "Fragments",
+      "name": "Simulacrum Splinter",
+      "baseType": "Simulacrum Splinter",
+      "detailsId": "simulacrum-splinter",
+      "divineValue": 0.035
+    },
+    {
       "category": "Breach",
       "name": "Refined Flesh Catalyst",
       "baseType": "Refined Flesh Catalyst",
       "detailsId": "refined-flesh-catalyst",
       "divineValue": 0.03492
-    },
-    {
-      "category": "Fragments",
-      "name": "Simulacrum Splinter",
-      "baseType": "Simulacrum Splinter",
-      "detailsId": "simulacrum-splinter",
-      "divineValue": 0.03491
     },
     {
       "category": "Breach",
@@ -7266,13 +7259,6 @@
       "divineValue": 0.03353
     },
     {
-      "category": "Delirium",
-      "name": "Potent Liquid Melancholy",
-      "baseType": "Potent Liquid Melancholy",
-      "detailsId": "potent-liquid-melancholy",
-      "divineValue": 0.0332
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Liminal Coil",
       "baseType": "Twisted Wand",
@@ -7321,6 +7307,13 @@
       "divineValue": 0.03258
     },
     {
+      "category": "Fragments",
+      "name": "Call of the Shadows",
+      "baseType": "Call of the Shadows",
+      "detailsId": "call-of-the-shadows",
+      "divineValue": 0.03255
+    },
+    {
       "category": "Idols",
       "name": "Idol of Thruldana",
       "baseType": "Idol of Thruldana",
@@ -7329,10 +7322,10 @@
     },
     {
       "category": "Fragments",
-      "name": "Call of the Shadows",
-      "baseType": "Call of the Shadows",
-      "detailsId": "call-of-the-shadows",
-      "divineValue": 0.03219
+      "name": "Twilight Reliquary Key",
+      "baseType": "Twilight Reliquary Key",
+      "detailsId": "twilight-reliquary-key",
+      "divineValue": 0.03189
     },
     {
       "category": "UniqueArmours",
@@ -7456,6 +7449,13 @@
       "baseType": "Lesser Essence of Battle",
       "detailsId": "lesser-essence-of-battle",
       "divineValue": 0.03056
+    },
+    {
+      "category": "Delirium",
+      "name": "Potent Liquid Melancholy",
+      "baseType": "Potent Liquid Melancholy",
+      "detailsId": "potent-liquid-melancholy",
+      "divineValue": 0.03054
     },
     {
       "category": "Breach",
@@ -7737,6 +7737,13 @@
       "divineValue": 0.02595
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Liquid Despair",
+      "baseType": "Ancient Liquid Despair",
+      "detailsId": "ancient-liquid-despair",
+      "divineValue": 0.02492
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 13)",
       "baseType": "Uncut Spirit Gem (Level 13)",
@@ -7773,13 +7780,6 @@
       "baseType": "Idol of Kraityn",
       "detailsId": "idol-of-kraityn",
       "divineValue": 0.02455
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Despair",
-      "baseType": "Ancient Liquid Despair",
-      "detailsId": "ancient-liquid-despair",
-      "divineValue": 0.02447
     },
     {
       "category": "Verisium",
@@ -8017,7 +8017,7 @@
       "name": "Liquid Paranoia",
       "baseType": "Liquid Paranoia",
       "detailsId": "liquid-paranoia",
-      "divineValue": 0.0209
+      "divineValue": 0.02075
     },
     {
       "category": "Runes",
@@ -8965,7 +8965,7 @@
       "name": "Liquid Envy",
       "baseType": "Liquid Envy",
       "detailsId": "liquid-envy",
-      "divineValue": 0.01007
+      "divineValue": 0.009781
     },
     {
       "category": "Essences",
@@ -9365,6 +9365,13 @@
       "divineValue": 0.007658
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Liquid Paranoia",
+      "baseType": "Ancient Liquid Paranoia",
+      "detailsId": "ancient-liquid-paranoia",
+      "divineValue": 0.007394
+    },
+    {
       "category": "Essences",
       "name": "Essence of Thawing",
       "baseType": "Essence of Thawing",
@@ -9384,13 +9391,6 @@
       "baseType": "Kurgal's Leash",
       "detailsId": "kurgals-leash",
       "divineValue": 0.007228
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Paranoia",
-      "baseType": "Ancient Liquid Paranoia",
-      "detailsId": "ancient-liquid-paranoia",
-      "divineValue": 0.007205
     },
     {
       "category": "Currency",
@@ -9421,6 +9421,13 @@
       "divineValue": 0.006816
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Liquid Disgust",
+      "baseType": "Ancient Liquid Disgust",
+      "detailsId": "ancient-liquid-disgust",
+      "divineValue": 0.00681
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Arakaali's Lust",
       "baseType": "Arakaali's Lust",
@@ -9440,13 +9447,6 @@
       "baseType": "Revered Starlit Ore",
       "detailsId": "revered-starlit-ore",
       "divineValue": 0.006495
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Disgust",
-      "baseType": "Ancient Liquid Disgust",
-      "detailsId": "ancient-liquid-disgust",
-      "divineValue": 0.006459
     },
     {
       "category": "Expedition",
@@ -9891,13 +9891,6 @@
       "divineValue": 0.004552
     },
     {
-      "category": "Delirium",
-      "name": "Diluted Liquid Greed",
-      "baseType": "Diluted Liquid Greed",
-      "detailsId": "diluted-liquid-greed",
-      "divineValue": 0.004505
-    },
-    {
       "category": "Forgemarks",
       "name": "Scarlet Hide",
       "baseType": "Scarlet Hide",
@@ -9917,6 +9910,13 @@
       "baseType": "Thane Leld's Rune of Spring",
       "detailsId": "thane-lelds-rune-of-spring",
       "divineValue": 0.00449
+    },
+    {
+      "category": "Delirium",
+      "name": "Diluted Liquid Greed",
+      "baseType": "Diluted Liquid Greed",
+      "detailsId": "diluted-liquid-greed",
+      "divineValue": 0.004461
     },
     {
       "category": "Idols",
@@ -9973,13 +9973,6 @@
       "baseType": "Stag Idol",
       "detailsId": "stag-idol",
       "divineValue": 0.003848
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Envy",
-      "baseType": "Ancient Liquid Envy",
-      "detailsId": "ancient-liquid-envy",
-      "divineValue": 0.003792
     },
     {
       "category": "LineageSupportGems",
@@ -10211,6 +10204,13 @@
       "baseType": "Helbrym's Hide",
       "detailsId": "helbryms-hide",
       "divineValue": 0.002974
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Liquid Envy",
+      "baseType": "Ancient Liquid Envy",
+      "detailsId": "ancient-liquid-envy",
+      "divineValue": 0.00297
     },
     {
       "category": "Expedition",
@@ -10899,13 +10899,6 @@
       "listingCount": 48566
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Diluted Liquid Guilt",
-      "baseType": "Ancient Diluted Liquid Guilt",
-      "detailsId": "ancient-diluted-liquid-guilt",
-      "divineValue": 0.002725
-    },
-    {
       "category": "UniqueArmours",
       "name": "Apep's Supremacy",
       "baseType": "Voodoo Focus",
@@ -11463,6 +11456,13 @@
       "divineValue": 0.002684
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Diluted Liquid Guilt",
+      "baseType": "Ancient Diluted Liquid Guilt",
+      "detailsId": "ancient-diluted-liquid-guilt",
+      "divineValue": 0.002666
+    },
+    {
       "category": "Expedition",
       "name": "Thaumaturgic Flux (Level 16)",
       "baseType": "Thaumaturgic Flux (Level 16)",
@@ -11482,6 +11482,13 @@
       "baseType": "Rune of Vital Flame",
       "detailsId": "rune-of-vital-flame",
       "divineValue": 0.002541
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Diluted Liquid Greed",
+      "baseType": "Ancient Diluted Liquid Greed",
+      "detailsId": "ancient-diluted-liquid-greed",
+      "divineValue": 0.002516
     },
     {
       "category": "UniqueArmours",
@@ -11852,13 +11859,6 @@
       "baseType": "Vruun's Aftermath",
       "detailsId": "vruuns-aftermath",
       "divineValue": 0.002263
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Diluted Liquid Greed",
-      "baseType": "Ancient Diluted Liquid Greed",
-      "detailsId": "ancient-diluted-liquid-greed",
-      "divineValue": 0.002261
     },
     {
       "category": "UncutGems",
@@ -12276,6 +12276,13 @@
       "divineValue": 0.001732
     },
     {
+      "category": "Delirium",
+      "name": "Diluted Liquid Guilt",
+      "baseType": "Diluted Liquid Guilt",
+      "detailsId": "diluted-liquid-guilt",
+      "divineValue": 0.001668
+    },
+    {
       "category": "Runes",
       "name": "Mind Rune",
       "baseType": "Mind Rune",
@@ -12302,13 +12309,6 @@
       "baseType": "Greater Essence of Electricity",
       "detailsId": "greater-essence-of-electricity",
       "divineValue": 0.00159
-    },
-    {
-      "category": "Delirium",
-      "name": "Diluted Liquid Guilt",
-      "baseType": "Diluted Liquid Guilt",
-      "detailsId": "diluted-liquid-guilt",
-      "divineValue": 0.00158
     },
     {
       "category": "Runes",
@@ -12491,7 +12491,7 @@
       "name": "Diluted Liquid Ire",
       "baseType": "Diluted Liquid Ire",
       "detailsId": "diluted-liquid-ire",
-      "divineValue": 0.0007674
+      "divineValue": 0.0007733
     },
     {
       "category": "UniqueAccessories",
@@ -13329,18 +13329,18 @@
       "divineValue": 0.0006278
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Diluted Liquid Ire",
-      "baseType": "Ancient Diluted Liquid Ire",
-      "detailsId": "ancient-diluted-liquid-ire",
-      "divineValue": 0.0006184
-    },
-    {
       "category": "Verisium",
       "name": "Medved's Crest of the Circle",
       "baseType": "Medved's Crest of the Circle",
       "detailsId": "medveds-crest-of-the-circle",
       "divineValue": 0.0006121
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Diluted Liquid Ire",
+      "baseType": "Ancient Diluted Liquid Ire",
+      "detailsId": "ancient-diluted-liquid-ire",
+      "divineValue": 0.0005727
     },
     {
       "category": "Currency",
@@ -13438,7 +13438,7 @@
     "UniqueTablets": "W/511b63b3fca7a82c4bacf26141aa0c85",
     "PrecursorTablets": "W/6ba7ff4697291cadf54e135b2029718c",
     "Currency": "W/5fd21f60953a1f49f4aa3c0599d10244",
-    "Fragments": "W/01319191e1b53f4480726f95c5d9ca50",
+    "Fragments": "W/6e3f128248d8aa8a337e574cb8556ae9",
     "Abyss": "W/84f5755d227cfe334c0186720c7a5342",
     "UncutGems": "W/f9ad23665449de1a44b2c44db1d36313",
     "LineageSupportGems": "W/61877f62bbade42090d24677b68d810e",
@@ -13448,7 +13448,7 @@
     "Runes": "W/de6861c47095d585aed5d2fbc77ad7ac",
     "Ritual": "W/a6d7ef83b6f41f492c51927f7313b195",
     "Expedition": "W/06646e719f48287ea709ed0062130e34",
-    "Delirium": "W/d6c56650080e6bb13a6705044d85431b",
+    "Delirium": "W/95e5df80c8ff8238deb09d5cc95e2e12",
     "Breach": "W/967858385a3380d24c089e1c3d5f014c",
     "Verisium": "W/23cfdae7aa6c4064c0b5034a62e932cd",
     "Forgemarks": "W/b321bd18d1ddc539fe34d242fb1599c0"
