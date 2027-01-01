@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2027-01-01T13:23:25.892399+00:00",
+  "updatedAtUtc": "2027-01-01T14:23:12.718063+00:00",
   "tiers": [
     {
       "name": "Exceptional",
@@ -174,7 +174,7 @@
       "name": "Azmeri Reliquary Key",
       "baseType": "Azmeri Reliquary Key",
       "detailsId": "azmeri-reliquary-key",
-      "divineValue": 271.8,
+      "divineValue": 271,
       "tier": "Exceptional"
     },
     {
@@ -249,7 +249,7 @@
       "name": "Tangmazu's Reliquary Key",
       "baseType": "Tangmazu's Reliquary Key",
       "detailsId": "tangmazus-reliquary-key",
-      "divineValue": 146.8,
+      "divineValue": 150.3,
       "tier": "Exceptional"
     },
     {
@@ -308,7 +308,7 @@
       "name": "Zarokh's Reliquary Key: Against the Darkness",
       "baseType": "Zarokh's Reliquary Key: Against the Darkness",
       "detailsId": "zarokhs-reliquary-key:-against-the-darkness",
-      "divineValue": 56,
+      "divineValue": 54.93,
       "tier": "Exceptional"
     },
     {
@@ -405,7 +405,7 @@
       "name": "The Trialmaster's Reliquary Key",
       "baseType": "The Trialmaster's Reliquary Key",
       "detailsId": "the-trialmasters-reliquary-key",
-      "divineValue": 29.95,
+      "divineValue": 29.53,
       "tier": "Exceptional"
     },
     {
@@ -436,19 +436,19 @@
       "tier": "Exceptional"
     },
     {
-      "category": "Idols",
-      "name": "Carved Majesty",
-      "baseType": "Carved Majesty",
-      "detailsId": "carved-majesty",
-      "divineValue": 26.37,
-      "tier": "Exceptional"
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Xoph's Pyre",
       "baseType": "Xoph's Pyre",
       "detailsId": "xophs-pyre",
       "divineValue": 26.25,
+      "tier": "Exceptional"
+    },
+    {
+      "category": "Idols",
+      "name": "Carved Majesty",
+      "baseType": "Carved Majesty",
+      "detailsId": "carved-majesty",
+      "divineValue": 26.04,
       "tier": "Exceptional"
     },
     {
@@ -486,7 +486,7 @@
       "name": "Idol of Ralakesh",
       "baseType": "Idol of Ralakesh",
       "detailsId": "idol-of-ralakesh",
-      "divineValue": 23.44,
+      "divineValue": 23.39,
       "tier": "Exceptional"
     },
     {
@@ -604,19 +604,19 @@
       "tier": "Exceptional"
     },
     {
+      "category": "Fragments",
+      "name": "The Arbiter's Reliquary Key",
+      "baseType": "The Arbiter's Reliquary Key",
+      "detailsId": "the-arbiters-reliquary-key",
+      "divineValue": 13.69,
+      "tier": "Exceptional"
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Esh's Radiance",
       "baseType": "Esh's Radiance",
       "detailsId": "eshs-radiance",
       "divineValue": 13.65,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "Fragments",
-      "name": "The Arbiter's Reliquary Key",
-      "baseType": "The Arbiter's Reliquary Key",
-      "detailsId": "the-arbiters-reliquary-key",
-      "divineValue": 13.45,
       "tier": "Exceptional"
     },
     {
@@ -643,7 +643,7 @@
       "name": "Simulacrum",
       "baseType": "Simulacrum",
       "detailsId": "simulacrum",
-      "divineValue": 11.8,
+      "divineValue": 11.81,
       "tier": "Exceptional"
     },
     {
@@ -666,6 +666,14 @@
       "tier": "Exceptional"
     },
     {
+      "category": "Fragments",
+      "name": "Xesht's Reliquary Key",
+      "baseType": "Xesht's Reliquary Key",
+      "detailsId": "xeshts-reliquary-key",
+      "divineValue": 10.49,
+      "tier": "Exceptional"
+    },
+    {
       "category": "UniqueArmours",
       "name": "The Vertex",
       "baseType": "Runemastered Tribal Mask",
@@ -674,14 +682,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 25,
-      "tier": "Exceptional"
-    },
-    {
-      "category": "Fragments",
-      "name": "Xesht's Reliquary Key",
-      "baseType": "Xesht's Reliquary Key",
-      "detailsId": "xeshts-reliquary-key",
-      "divineValue": 10.26,
       "tier": "Exceptional"
     },
     {
@@ -713,18 +713,18 @@
       "listingCount": 28
     },
     {
+      "category": "Idols",
+      "name": "Idol of Greust",
+      "baseType": "Idol of Greust",
+      "detailsId": "idol-of-greust",
+      "divineValue": 9.39
+    },
+    {
       "category": "Runes",
       "name": "Emergent Possibility",
       "baseType": "Emergent Possibility",
       "detailsId": "emergent-possibility",
       "divineValue": 9.34
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Greust",
-      "baseType": "Idol of Greust",
-      "detailsId": "idol-of-greust",
-      "divineValue": 9.32
     },
     {
       "category": "SoulCores",
@@ -810,18 +810,18 @@
       "divineValue": 6.71
     },
     {
-      "category": "Fragments",
-      "name": "Breachlord Sac",
-      "baseType": "Breachlord Sac",
-      "detailsId": "breachlord-sac",
-      "divineValue": 6.58
-    },
-    {
       "category": "LineageSupportGems",
       "name": "Lundara's Gale",
       "baseType": "Lundara's Gale",
       "detailsId": "lundaras-gale",
       "divineValue": 6.55
+    },
+    {
+      "category": "Fragments",
+      "name": "Breachlord Sac",
+      "baseType": "Breachlord Sac",
+      "detailsId": "breachlord-sac",
+      "divineValue": 6.53
     },
     {
       "category": "UniqueWeapons",
@@ -900,7 +900,7 @@
       "name": "Bat Idol",
       "baseType": "Bat Idol",
       "detailsId": "bat-idol",
-      "divineValue": 5.18
+      "divineValue": 5.44
     },
     {
       "category": "UniqueArmours",
@@ -947,7 +947,7 @@
       "name": "Sevira's Second Signet",
       "baseType": "Sevira's Second Signet",
       "detailsId": "seviras-second-signet",
-      "divineValue": 4.44
+      "divineValue": 4.41
     },
     {
       "category": "UniqueArmours",
@@ -968,31 +968,24 @@
     },
     {
       "category": "Fragments",
-      "name": "Ancient Crisis Fragment",
-      "baseType": "Ancient Crisis Fragment",
-      "detailsId": "ancient-crisis-fragment",
-      "divineValue": 4.13
+      "name": "Olroth's Reliquary Key",
+      "baseType": "Olroth's Reliquary Key",
+      "detailsId": "olroths-reliquary-key",
+      "divineValue": 4.2
     },
     {
       "category": "Delirium",
       "name": "Potent Liquid Ferocity",
       "baseType": "Potent Liquid Ferocity",
       "detailsId": "potent-liquid-ferocity",
-      "divineValue": 4.06
+      "divineValue": 4.08
     },
     {
       "category": "Fragments",
-      "name": "Olroth's Reliquary Key",
-      "baseType": "Olroth's Reliquary Key",
-      "detailsId": "olroths-reliquary-key",
-      "divineValue": 4.06
-    },
-    {
-      "category": "Fragments",
-      "name": "Kulemak's Invitation",
-      "baseType": "Kulemak's Invitation",
-      "detailsId": "kulemaks-invitation",
-      "divineValue": 4.0
+      "name": "Ancient Crisis Fragment",
+      "baseType": "Ancient Crisis Fragment",
+      "detailsId": "ancient-crisis-fragment",
+      "divineValue": 4.07
     },
     {
       "category": "UniqueArmours",
@@ -1025,6 +1018,13 @@
       "listingCount": 833
     },
     {
+      "category": "Fragments",
+      "name": "Kulemak's Invitation",
+      "baseType": "Kulemak's Invitation",
+      "detailsId": "kulemaks-invitation",
+      "divineValue": 3.99
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 20)",
       "baseType": "Uncut Spirit Gem (Level 20)",
@@ -1050,28 +1050,28 @@
       "name": "Faded Crisis Fragment",
       "baseType": "Faded Crisis Fragment",
       "detailsId": "faded-crisis-fragment",
-      "divineValue": 3.83
+      "divineValue": 3.84
     },
     {
       "category": "Fragments",
       "name": "Raven's Reflection",
       "baseType": "Raven's Reflection",
       "detailsId": "ravens-reflection",
-      "divineValue": 3.81
+      "divineValue": 3.8
     },
     {
       "category": "Fragments",
       "name": "Head of the King",
       "baseType": "Head of the King",
       "detailsId": "head-of-the-king",
-      "divineValue": 3.79
+      "divineValue": 3.75
     },
     {
       "category": "Fragments",
       "name": "Sevira's Third Signet",
       "baseType": "Sevira's Third Signet",
       "detailsId": "seviras-third-signet",
-      "divineValue": 3.61
+      "divineValue": 3.6
     },
     {
       "category": "UniqueArmours",
@@ -1088,7 +1088,7 @@
       "name": "Origin Core",
       "baseType": "Origin Core",
       "detailsId": "origin-core",
-      "divineValue": 3.53
+      "divineValue": 3.49
     },
     {
       "category": "UniqueTablets",
@@ -1108,11 +1108,11 @@
       "divineValue": 3.43
     },
     {
-      "category": "Idols",
-      "name": "Primate Idol",
-      "baseType": "Primate Idol",
-      "detailsId": "primate-idol",
-      "divineValue": 3.37
+      "category": "Fragments",
+      "name": "Weathered Crisis Fragment",
+      "baseType": "Weathered Crisis Fragment",
+      "detailsId": "weathered-crisis-fragment",
+      "divineValue": 3.36
     },
     {
       "category": "UniqueArmours",
@@ -1123,6 +1123,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 34
+    },
+    {
+      "category": "Idols",
+      "name": "Primate Idol",
+      "baseType": "Primate Idol",
+      "detailsId": "primate-idol",
+      "divineValue": 3.27
     },
     {
       "category": "LineageSupportGems",
@@ -1139,18 +1146,11 @@
       "divineValue": 3.22
     },
     {
-      "category": "Fragments",
-      "name": "Weathered Crisis Fragment",
-      "baseType": "Weathered Crisis Fragment",
-      "detailsId": "weathered-crisis-fragment",
-      "divineValue": 3.17
-    },
-    {
       "category": "Delirium",
       "name": "Ancient Potent Liquid Contempt",
       "baseType": "Ancient Potent Liquid Contempt",
       "detailsId": "ancient-potent-liquid-contempt",
-      "divineValue": 3.01
+      "divineValue": 3.13
     },
     {
       "category": "UniqueArmours",
@@ -1338,13 +1338,6 @@
       "divineValue": 2.23
     },
     {
-      "category": "Fragments",
-      "name": "Origin Spark",
-      "baseType": "Origin Spark",
-      "detailsId": "origin-spark",
-      "divineValue": 2.22
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Guiding Palm of the Eye",
       "baseType": "Shrine Sceptre",
@@ -1360,6 +1353,13 @@
       "baseType": "Soul Core of Azcapa",
       "detailsId": "soul-core-of-azcapa",
       "divineValue": 2.2
+    },
+    {
+      "category": "Fragments",
+      "name": "Origin Spark",
+      "baseType": "Origin Spark",
+      "detailsId": "origin-spark",
+      "divineValue": 2.19
     },
     {
       "category": "Runes",
@@ -1718,6 +1718,13 @@
       "divineValue": 1.26
     },
     {
+      "category": "Fragments",
+      "name": "Sevira's First Signet",
+      "baseType": "Sevira's First Signet",
+      "detailsId": "seviras-first-signet",
+      "divineValue": 1.24
+    },
+    {
       "category": "UniqueWeapons",
       "name": "Tidebreaker",
       "baseType": "Runeforged Pointed Maul",
@@ -1726,13 +1733,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 351
-    },
-    {
-      "category": "Fragments",
-      "name": "Sevira's First Signet",
-      "baseType": "Sevira's First Signet",
-      "detailsId": "seviras-first-signet",
-      "divineValue": 1.22
     },
     {
       "category": "UniqueArmours",
@@ -2118,11 +2118,11 @@
       "listingCount": 20
     },
     {
-      "category": "Idols",
-      "name": "Carved Tenacity",
-      "baseType": "Carved Tenacity",
-      "detailsId": "carved-tenacity",
-      "divineValue": 0.9924
+      "category": "Delirium",
+      "name": "Concentrated Liquid Suffering",
+      "baseType": "Concentrated Liquid Suffering",
+      "detailsId": "concentrated-liquid-suffering",
+      "divineValue": 0.9916
     },
     {
       "category": "UniqueArmours",
@@ -2153,13 +2153,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 132
-    },
-    {
-      "category": "Delirium",
-      "name": "Concentrated Liquid Suffering",
-      "baseType": "Concentrated Liquid Suffering",
-      "detailsId": "concentrated-liquid-suffering",
-      "divineValue": 0.9898
     },
     {
       "category": "UniqueWeapons",
@@ -2212,6 +2205,13 @@
       "listingCount": 75
     },
     {
+      "category": "Idols",
+      "name": "Carved Tenacity",
+      "baseType": "Carved Tenacity",
+      "detailsId": "carved-tenacity",
+      "divineValue": 0.9457
+    },
+    {
       "category": "Forgemarks",
       "name": "Sanguine Iron",
       "baseType": "Sanguine Iron",
@@ -2249,13 +2249,6 @@
       "listingCount": 42
     },
     {
-      "category": "Idols",
-      "name": "Idol of Sirrius",
-      "baseType": "Idol of Sirrius",
-      "detailsId": "idol-of-sirrius",
-      "divineValue": 0.8839
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Benevolence",
       "baseType": "Commander Sword",
@@ -2264,6 +2257,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8091
+    },
+    {
+      "category": "Idols",
+      "name": "Idol of Sirrius",
+      "baseType": "Idol of Sirrius",
+      "detailsId": "idol-of-sirrius",
+      "divineValue": 0.8607
     },
     {
       "category": "UniqueArmours",
@@ -2357,14 +2357,7 @@
       "name": "Carved Cunning",
       "baseType": "Carved Cunning",
       "detailsId": "carved-cunning",
-      "divineValue": 0.8066
-    },
-    {
-      "category": "Verisium",
-      "name": "Celestial Alloy",
-      "baseType": "Celestial Alloy",
-      "detailsId": "celestial-alloy",
-      "divineValue": 0.7959
+      "divineValue": 0.7994
     },
     {
       "category": "Abyss",
@@ -2372,6 +2365,13 @@
       "baseType": "Altered Collarbone",
       "detailsId": "altered-collarbone",
       "divineValue": 0.7915
+    },
+    {
+      "category": "Verisium",
+      "name": "Celestial Alloy",
+      "baseType": "Celestial Alloy",
+      "detailsId": "celestial-alloy",
+      "divineValue": 0.7892
     },
     {
       "category": "UncutGems",
@@ -2402,7 +2402,7 @@
       "name": "Origin Cradle",
       "baseType": "Origin Cradle",
       "detailsId": "origin-cradle",
-      "divineValue": 0.7627
+      "divineValue": 0.7561
     },
     {
       "category": "Essences",
@@ -2466,6 +2466,13 @@
       "listingCount": 34
     },
     {
+      "category": "Fragments",
+      "name": "Ritualistic Reliquary Key",
+      "baseType": "Ritualistic Reliquary Key",
+      "detailsId": "ritualistic-reliquary-key",
+      "divineValue": 0.692
+    },
+    {
       "category": "UniqueArmours",
       "name": "Irongrasp",
       "baseType": "Runemastered Knight Armour",
@@ -2491,13 +2498,6 @@
       "baseType": "Olroth's Saga",
       "detailsId": "olroths-saga",
       "divineValue": 0.6783
-    },
-    {
-      "category": "Fragments",
-      "name": "Ritualistic Reliquary Key",
-      "baseType": "Ritualistic Reliquary Key",
-      "detailsId": "ritualistic-reliquary-key",
-      "divineValue": 0.6709
     },
     {
       "category": "Ritual",
@@ -2802,6 +2802,13 @@
       "listingCount": 38
     },
     {
+      "category": "Fragments",
+      "name": "An Audience with the King",
+      "baseType": "An Audience with the King",
+      "detailsId": "an-audience-with-the-king",
+      "divineValue": 0.4989
+    },
+    {
       "category": "Runes",
       "name": "Masterwork Rune",
       "baseType": "Masterwork Rune",
@@ -2911,13 +2918,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 66
-    },
-    {
-      "category": "Fragments",
-      "name": "An Audience with the King",
-      "baseType": "An Audience with the King",
-      "detailsId": "an-audience-with-the-king",
-      "divineValue": 0.485
     },
     {
       "category": "UniqueWeapons",
@@ -3211,7 +3211,7 @@
       "name": "Concentrated Liquid Fear",
       "baseType": "Concentrated Liquid Fear",
       "detailsId": "concentrated-liquid-fear",
-      "divineValue": 0.3446
+      "divineValue": 0.3402
     },
     {
       "category": "LineageSupportGems",
@@ -3726,13 +3726,6 @@
       "divineValue": 0.265
     },
     {
-      "category": "Idols",
-      "name": "Rabbit Idol",
-      "baseType": "Rabbit Idol",
-      "detailsId": "rabbit-idol",
-      "divineValue": 0.2607
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Dextral Crystallisation",
       "baseType": "Omen of Dextral Crystallisation",
@@ -3740,18 +3733,18 @@
       "divineValue": 0.2553
     },
     {
-      "category": "Fragments",
-      "name": "Deadly Fate",
-      "baseType": "Deadly Fate",
-      "detailsId": "deadly-fate",
-      "divineValue": 0.2535
-    },
-    {
       "category": "Verisium",
       "name": "Transcendent Alloy",
       "baseType": "Transcendent Alloy",
       "detailsId": "transcendent-alloy",
-      "divineValue": 0.2511
+      "divineValue": 0.2525
+    },
+    {
+      "category": "Idols",
+      "name": "Rabbit Idol",
+      "baseType": "Rabbit Idol",
+      "detailsId": "rabbit-idol",
+      "divineValue": 0.2517
     },
     {
       "category": "Essences",
@@ -3762,10 +3755,10 @@
     },
     {
       "category": "Fragments",
-      "name": "Victorious Fate",
-      "baseType": "Victorious Fate",
-      "detailsId": "victorious-fate",
-      "divineValue": 0.2482
+      "name": "Deadly Fate",
+      "baseType": "Deadly Fate",
+      "detailsId": "deadly-fate",
+      "divineValue": 0.2484
     },
     {
       "category": "LineageSupportGems",
@@ -3773,6 +3766,13 @@
       "baseType": "Styrn's Ferocity",
       "detailsId": "styrns-ferocity",
       "divineValue": 0.2447
+    },
+    {
+      "category": "Fragments",
+      "name": "Victorious Fate",
+      "baseType": "Victorious Fate",
+      "detailsId": "victorious-fate",
+      "divineValue": 0.2429
     },
     {
       "category": "UniqueArmours",
@@ -4044,13 +4044,6 @@
       "listingCount": 776
     },
     {
-      "category": "Verisium",
-      "name": "Sovereign Alloy",
-      "baseType": "Sovereign Alloy",
-      "detailsId": "sovereign-alloy",
-      "divineValue": 0.2149
-    },
-    {
       "category": "UniqueAccessories",
       "name": "Dream Fragments",
       "baseType": "Sapphire Ring",
@@ -4160,6 +4153,13 @@
       "divineValue": 0.2026
     },
     {
+      "category": "Verisium",
+      "name": "Warding Starlit Ore",
+      "baseType": "Warding Starlit Ore",
+      "detailsId": "warding-starlit-ore",
+      "divineValue": 0.2012
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Zarokh's Revolt",
       "baseType": "Zarokh's Revolt",
@@ -4184,24 +4184,17 @@
       "divineValue": 0.1996
     },
     {
-      "category": "Fragments",
-      "name": "Cowardly Fate",
-      "baseType": "Cowardly Fate",
-      "detailsId": "cowardly-fate",
-      "divineValue": 0.1989
+      "category": "Verisium",
+      "name": "Sovereign Alloy",
+      "baseType": "Sovereign Alloy",
+      "detailsId": "sovereign-alloy",
+      "divineValue": 0.1991
     },
     {
       "category": "Runes",
       "name": "Greater Rune of Tithing",
       "baseType": "Greater Rune of Tithing",
       "detailsId": "greater-rune-of-tithing",
-      "divineValue": 0.1973
-    },
-    {
-      "category": "Verisium",
-      "name": "Warding Starlit Ore",
-      "baseType": "Warding Starlit Ore",
-      "detailsId": "warding-starlit-ore",
       "divineValue": 0.1973
     },
     {
@@ -4227,6 +4220,13 @@
       "baseType": "Refined Sibilant Catalyst",
       "detailsId": "refined-sibilant-catalyst",
       "divineValue": 0.1944
+    },
+    {
+      "category": "Fragments",
+      "name": "Cowardly Fate",
+      "baseType": "Cowardly Fate",
+      "detailsId": "cowardly-fate",
+      "divineValue": 0.1933
     },
     {
       "category": "Runes",
@@ -4359,13 +4359,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 2608
-    },
-    {
-      "category": "Idols",
-      "name": "Fox Idol",
-      "baseType": "Fox Idol",
-      "detailsId": "fox-idol",
-      "divineValue": 0.1672
     },
     {
       "category": "Currency",
@@ -4555,18 +4548,18 @@
       "listingCount": 45
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Concentrated Liquid Suffering",
-      "baseType": "Ancient Concentrated Liquid Suffering",
-      "detailsId": "ancient-concentrated-liquid-suffering",
-      "divineValue": 0.1622
+      "category": "Idols",
+      "name": "Fox Idol",
+      "baseType": "Fox Idol",
+      "detailsId": "fox-idol",
+      "divineValue": 0.161
     },
     {
       "category": "Idols",
       "name": "Idol of Maxarius",
       "baseType": "Idol of Maxarius",
       "detailsId": "idol-of-maxarius",
-      "divineValue": 0.1618
+      "divineValue": 0.1606
     },
     {
       "category": "LineageSupportGems",
@@ -4672,7 +4665,7 @@
       "name": "Ancient Concentrated Liquid Isolation",
       "baseType": "Ancient Concentrated Liquid Isolation",
       "detailsId": "ancient-concentrated-liquid-isolation",
-      "divineValue": 0.146
+      "divineValue": 0.1446
     },
     {
       "category": "SoulCores",
@@ -4687,13 +4680,6 @@
       "baseType": "Uncut Spirit Gem (Level 4)",
       "detailsId": "uncut-spirit-gem-level-4",
       "divineValue": 0.1436
-    },
-    {
-      "category": "Delirium",
-      "name": "Potent Liquid Contempt",
-      "baseType": "Potent Liquid Contempt",
-      "detailsId": "potent-liquid-contempt",
-      "divineValue": 0.1424
     },
     {
       "category": "SoulCores",
@@ -4727,11 +4713,18 @@
       "divineValue": 0.1386
     },
     {
+      "category": "Delirium",
+      "name": "Potent Liquid Contempt",
+      "baseType": "Potent Liquid Contempt",
+      "detailsId": "potent-liquid-contempt",
+      "divineValue": 0.1384
+    },
+    {
       "category": "Idols",
       "name": "Idol of Eeshta",
       "baseType": "Idol of Eeshta",
       "detailsId": "idol-of-eeshta",
-      "divineValue": 0.1351
+      "divineValue": 0.1362
     },
     {
       "category": "Essences",
@@ -4751,18 +4744,18 @@
       "listingCount": 37
     },
     {
-      "category": "Fragments",
-      "name": "The Triskelion Reforged",
-      "baseType": "The Triskelion Reforged",
-      "detailsId": "the-triskelion-reforged",
-      "divineValue": 0.132
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Sinistral Crystallisation",
       "baseType": "Omen of Sinistral Crystallisation",
       "detailsId": "omen-of-sinistral-crystallisation",
       "divineValue": 0.1308
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Concentrated Liquid Suffering",
+      "baseType": "Ancient Concentrated Liquid Suffering",
+      "detailsId": "ancient-concentrated-liquid-suffering",
+      "divineValue": 0.1305
     },
     {
       "category": "UncutGems",
@@ -4777,6 +4770,13 @@
       "baseType": "Hedgewitch Assandra's Rune of Wisdom",
       "detailsId": "hedgewitch-assandras-rune-of-wisdom",
       "divineValue": 0.1277
+    },
+    {
+      "category": "Fragments",
+      "name": "The Triskelion Reforged",
+      "baseType": "The Triskelion Reforged",
+      "detailsId": "the-triskelion-reforged",
+      "divineValue": 0.1274
     },
     {
       "category": "LineageSupportGems",
@@ -4798,13 +4798,6 @@
       "baseType": "Kaom's Madness",
       "detailsId": "kaoms-madness",
       "divineValue": 0.1261
-    },
-    {
-      "category": "Verisium",
-      "name": "The Runebinder's Alloy",
-      "baseType": "The Runebinder's Alloy",
-      "detailsId": "the-runebinders-alloy",
-      "divineValue": 0.1221
     },
     {
       "category": "UniqueArmours",
@@ -5017,6 +5010,13 @@
       "listingCount": 186
     },
     {
+      "category": "Verisium",
+      "name": "The Runebinder's Alloy",
+      "baseType": "The Runebinder's Alloy",
+      "detailsId": "the-runebinders-alloy",
+      "divineValue": 0.1191
+    },
+    {
       "category": "UniqueArmours",
       "name": "The Infinite Pursuit",
       "baseType": "Runemastered Bronze Greaves",
@@ -5090,6 +5090,13 @@
       "baseType": "Void Flux",
       "detailsId": "void-flux",
       "divineValue": 0.1151
+    },
+    {
+      "category": "Idols",
+      "name": "Carved Mischief",
+      "baseType": "Carved Mischief",
+      "detailsId": "carved-mischief",
+      "divineValue": 0.1135
     },
     {
       "category": "SoulCores",
@@ -5357,6 +5364,13 @@
       "listingCount": 262
     },
     {
+      "category": "Delirium",
+      "name": "Liquid Despair",
+      "baseType": "Liquid Despair",
+      "detailsId": "liquid-despair",
+      "divineValue": 0.1065
+    },
+    {
       "category": "UniqueAccessories",
       "name": "Solerai's Radiance",
       "baseType": "Plate Belt",
@@ -5379,13 +5393,6 @@
       "baseType": "Soul Core of Zalatl",
       "detailsId": "soul-core-of-zalatl",
       "divineValue": 0.1053
-    },
-    {
-      "category": "Delirium",
-      "name": "Liquid Despair",
-      "baseType": "Liquid Despair",
-      "detailsId": "liquid-despair",
-      "divineValue": 0.104
     },
     {
       "category": "UniqueAccessories",
@@ -5432,13 +5439,6 @@
       "listingCount": 56
     },
     {
-      "category": "Idols",
-      "name": "Idol of Egrin",
-      "baseType": "Idol of Egrin",
-      "detailsId": "idol-of-egrin",
-      "divineValue": 0.09897
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Amelioration",
       "baseType": "Omen of Amelioration",
@@ -5458,6 +5458,13 @@
       "baseType": "Soul Core of Atmohua",
       "detailsId": "soul-core-of-atmohua",
       "divineValue": 0.0931
+    },
+    {
+      "category": "Idols",
+      "name": "Idol of Egrin",
+      "baseType": "Idol of Egrin",
+      "detailsId": "idol-of-egrin",
+      "divineValue": 0.09308
     },
     {
       "category": "Breach",
@@ -5549,13 +5556,6 @@
       "divineValue": 0.08601
     },
     {
-      "category": "Idols",
-      "name": "Carved Mischief",
-      "baseType": "Carved Mischief",
-      "detailsId": "carved-mischief",
-      "divineValue": 0.08567
-    },
-    {
       "category": "SoulCores",
       "name": "Soul Core of Topotante",
       "baseType": "Soul Core of Topotante",
@@ -5571,13 +5571,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 75
-    },
-    {
-      "category": "Fragments",
-      "name": "Shattered Triskelion",
-      "baseType": "Shattered Triskelion",
-      "detailsId": "shattered-triskelion",
-      "divineValue": 0.08407
     },
     {
       "category": "UniqueArmours",
@@ -5600,13 +5593,6 @@
       "listingCount": 64
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Potent Liquid Ferocity",
-      "baseType": "Ancient Potent Liquid Ferocity",
-      "detailsId": "ancient-potent-liquid-ferocity",
-      "divineValue": 0.08377
-    },
-    {
       "category": "Runes",
       "name": "Betrayal of Aldur",
       "baseType": "Betrayal of Aldur",
@@ -5621,11 +5607,18 @@
       "divineValue": 0.08312
     },
     {
-      "category": "Verisium",
-      "name": "The Runefather's Alloy",
-      "baseType": "The Runefather's Alloy",
-      "detailsId": "the-runefathers-alloy",
-      "divineValue": 0.08105
+      "category": "Fragments",
+      "name": "Shattered Triskelion",
+      "baseType": "Shattered Triskelion",
+      "detailsId": "shattered-triskelion",
+      "divineValue": 0.0831
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Potent Liquid Ferocity",
+      "baseType": "Ancient Potent Liquid Ferocity",
+      "detailsId": "ancient-potent-liquid-ferocity",
+      "divineValue": 0.08193
     },
     {
       "category": "Essences",
@@ -5645,6 +5638,13 @@
       "listingCount": 2443
     },
     {
+      "category": "Verisium",
+      "name": "The Runefather's Alloy",
+      "baseType": "The Runefather's Alloy",
+      "detailsId": "the-runefathers-alloy",
+      "divineValue": 0.07979
+    },
+    {
       "category": "LineageSupportGems",
       "name": "Dominus' Grasp",
       "baseType": "Dominus' Grasp",
@@ -5652,18 +5652,18 @@
       "divineValue": 0.07906
     },
     {
+      "category": "Idols",
+      "name": "Idol of the Sycophant",
+      "baseType": "Idol of the Sycophant",
+      "detailsId": "idol-of-the-sycophant",
+      "divineValue": 0.07889
+    },
+    {
       "category": "Breach",
       "name": "Refined Carapace Catalyst",
       "baseType": "Refined Carapace Catalyst",
       "detailsId": "refined-carapace-catalyst",
       "divineValue": 0.07842
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of the Sycophant",
-      "baseType": "Idol of the Sycophant",
-      "detailsId": "idol-of-the-sycophant",
-      "divineValue": 0.07815
     },
     {
       "category": "UniqueWeapons",
@@ -5767,13 +5767,6 @@
       "listingCount": 24
     },
     {
-      "category": "Idols",
-      "name": "Idol of Eramir",
-      "baseType": "Idol of Eramir",
-      "detailsId": "idol-of-eramir",
-      "divineValue": 0.07439
-    },
-    {
       "category": "Runes",
       "name": "Saqawal's Rune of the Sky",
       "baseType": "Saqawal's Rune of the Sky",
@@ -5829,13 +5822,6 @@
       "divineValue": 0.06936
     },
     {
-      "category": "Verisium",
-      "name": "Liquid Verisium",
-      "baseType": "Liquid Verisium",
-      "detailsId": "liquid-verisium",
-      "divineValue": 0.06782
-    },
-    {
       "category": "Abyss",
       "name": "Preserved Collarbone",
       "baseType": "Preserved Collarbone",
@@ -5847,7 +5833,14 @@
       "name": "Olroth's Crest of the Sun",
       "baseType": "Olroth's Crest of the Sun",
       "detailsId": "olroths-crest-of-the-sun",
-      "divineValue": 0.06752
+      "divineValue": 0.06709
+    },
+    {
+      "category": "Verisium",
+      "name": "Liquid Verisium",
+      "baseType": "Liquid Verisium",
+      "detailsId": "liquid-verisium",
+      "divineValue": 0.06708
     },
     {
       "category": "Breach",
@@ -6169,6 +6162,13 @@
       "divineValue": 0.06048
     },
     {
+      "category": "Idols",
+      "name": "Idol of Eramir",
+      "baseType": "Idol of Eramir",
+      "detailsId": "idol-of-eramir",
+      "divineValue": 0.05985
+    },
+    {
       "category": "UniqueArmours",
       "name": "Leer Cast",
       "baseType": "Runemastered Hooded Mask",
@@ -6250,7 +6250,7 @@
       "name": "Protective Alloy",
       "baseType": "Protective Alloy",
       "detailsId": "protective-alloy",
-      "divineValue": 0.05706
+      "divineValue": 0.05677
     },
     {
       "category": "Expedition",
@@ -6315,6 +6315,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 10405
+    },
+    {
+      "category": "Idols",
+      "name": "Hawk Idol",
+      "baseType": "Hawk Idol",
+      "detailsId": "hawk-idol",
+      "divineValue": 0.05468
     },
     {
       "category": "UncutGems",
@@ -6575,13 +6582,6 @@
       "divineValue": 0.05299
     },
     {
-      "category": "Verisium",
-      "name": "Prismatic Alloy",
-      "baseType": "Prismatic Alloy",
-      "detailsId": "prismatic-alloy",
-      "divineValue": 0.05265
-    },
-    {
       "category": "Currency",
       "name": "Chaos Orb",
       "baseType": "Chaos Orb",
@@ -6662,6 +6662,20 @@
       "divineValue": 0.05093
     },
     {
+      "category": "Verisium",
+      "name": "Prismatic Alloy",
+      "baseType": "Prismatic Alloy",
+      "detailsId": "prismatic-alloy",
+      "divineValue": 0.04981
+    },
+    {
+      "category": "Idols",
+      "name": "Idol of the Martyr",
+      "baseType": "Idol of the Martyr",
+      "detailsId": "idol-of-the-martyr",
+      "divineValue": 0.04939
+    },
+    {
       "category": "UniqueArmours",
       "name": "Kitoko's Current",
       "baseType": "Runemastered Jewelled Gloves",
@@ -6677,13 +6691,6 @@
       "baseType": "Refined Flesh Catalyst",
       "detailsId": "refined-flesh-catalyst",
       "divineValue": 0.04878
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of the Martyr",
-      "baseType": "Idol of the Martyr",
-      "detailsId": "idol-of-the-martyr",
-      "divineValue": 0.04849
     },
     {
       "category": "Runes",
@@ -6764,13 +6771,6 @@
       "listingCount": 40
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Potent Liquid Melancholy",
-      "baseType": "Ancient Potent Liquid Melancholy",
-      "detailsId": "ancient-potent-liquid-melancholy",
-      "divineValue": 0.04524
-    },
-    {
       "category": "UniqueWeapons",
       "name": "Zalatl's Ire",
       "baseType": "Condemned Talisman",
@@ -6808,6 +6808,13 @@
       "listingCount": 7
     },
     {
+      "category": "Idols",
+      "name": "Idol of Oak",
+      "baseType": "Idol of Oak",
+      "detailsId": "idol-of-oak",
+      "divineValue": 0.04456
+    },
+    {
       "category": "UniqueArmours",
       "name": "Essentia Sanguis",
       "baseType": "Furtive Wraps",
@@ -6816,20 +6823,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 4733
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Oak",
-      "baseType": "Idol of Oak",
-      "detailsId": "idol-of-oak",
-      "divineValue": 0.04385
-    },
-    {
-      "category": "Verisium",
-      "name": "Runic Alloy",
-      "baseType": "Runic Alloy",
-      "detailsId": "runic-alloy",
-      "divineValue": 0.04357
     },
     {
       "category": "Essences",
@@ -6860,6 +6853,20 @@
       "divineValue": 0.04294
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Potent Liquid Melancholy",
+      "baseType": "Ancient Potent Liquid Melancholy",
+      "detailsId": "ancient-potent-liquid-melancholy",
+      "divineValue": 0.04286
+    },
+    {
+      "category": "Verisium",
+      "name": "Runic Alloy",
+      "baseType": "Runic Alloy",
+      "detailsId": "runic-alloy",
+      "divineValue": 0.04246
+    },
+    {
       "category": "Currency",
       "name": "Yaomac's Orb of Sacrifice",
       "baseType": "Yaomac's Orb of Sacrifice",
@@ -6875,6 +6882,13 @@
       "variant": null,
       "corrupted": true,
       "listingCount": 14173
+    },
+    {
+      "category": "Verisium",
+      "name": "Revered Starlit Ore",
+      "baseType": "Revered Starlit Ore",
+      "detailsId": "revered-starlit-ore",
+      "divineValue": 0.04198
     },
     {
       "category": "UniqueWeapons",
@@ -6912,7 +6926,7 @@
       "name": "Ancient Concentrated Liquid Fear",
       "baseType": "Ancient Concentrated Liquid Fear",
       "detailsId": "ancient-concentrated-liquid-fear",
-      "divineValue": 0.04006
+      "divineValue": 0.04015
     },
     {
       "category": "Currency",
@@ -6963,25 +6977,11 @@
       "divineValue": 0.03867
     },
     {
-      "category": "Idols",
-      "name": "Idol of Alira",
-      "baseType": "Idol of Alira",
-      "detailsId": "idol-of-alira",
-      "divineValue": 0.03862
-    },
-    {
       "category": "Fragments",
       "name": "Twilight Reliquary Key",
       "baseType": "Twilight Reliquary Key",
       "detailsId": "twilight-reliquary-key",
-      "divineValue": 0.03845
-    },
-    {
-      "category": "Idols",
-      "name": "Stoat Idol",
-      "baseType": "Stoat Idol",
-      "detailsId": "stoat-idol",
-      "divineValue": 0.03734
+      "divineValue": 0.03859
     },
     {
       "category": "Runes",
@@ -7002,7 +7002,7 @@
       "name": "Simulacrum Splinter",
       "baseType": "Simulacrum Splinter",
       "detailsId": "simulacrum-splinter",
-      "divineValue": 0.0365
+      "divineValue": 0.03647
     },
     {
       "category": "Forgemarks",
@@ -7010,13 +7010,6 @@
       "baseType": "Sanguar Resin",
       "detailsId": "sanguar-resin",
       "divineValue": 0.03631
-    },
-    {
-      "category": "Verisium",
-      "name": "Revered Starlit Ore",
-      "baseType": "Revered Starlit Ore",
-      "detailsId": "revered-starlit-ore",
-      "divineValue": 0.03615
     },
     {
       "category": "UniqueAccessories",
@@ -7027,6 +7020,13 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 1136
+    },
+    {
+      "category": "Idols",
+      "name": "Idol of Alira",
+      "baseType": "Idol of Alira",
+      "detailsId": "idol-of-alira",
+      "divineValue": 0.03601
     },
     {
       "category": "UniqueCharms",
@@ -7046,6 +7046,13 @@
       "divineValue": 0.03554
     },
     {
+      "category": "Delirium",
+      "name": "Liquid Disgust",
+      "baseType": "Liquid Disgust",
+      "detailsId": "liquid-disgust",
+      "divineValue": 0.03545
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Spirit Gem (Level 18)",
       "baseType": "Uncut Spirit Gem (Level 18)",
@@ -7060,13 +7067,6 @@
       "divineValue": 0.03538
     },
     {
-      "category": "Idols",
-      "name": "Hawk Idol",
-      "baseType": "Hawk Idol",
-      "detailsId": "hawk-idol",
-      "divineValue": 0.03519
-    },
-    {
       "category": "UniqueArmours",
       "name": "Alkem Eira",
       "baseType": "Runemastered Blazon Crest Shield",
@@ -7077,11 +7077,11 @@
       "listingCount": 16
     },
     {
-      "category": "Delirium",
-      "name": "Liquid Disgust",
-      "baseType": "Liquid Disgust",
-      "detailsId": "liquid-disgust",
-      "divineValue": 0.03465
+      "category": "Idols",
+      "name": "Owl Idol",
+      "baseType": "Owl Idol",
+      "detailsId": "owl-idol",
+      "divineValue": 0.03435
     },
     {
       "category": "Breach",
@@ -7156,11 +7156,18 @@
       "listingCount": 6903
     },
     {
-      "category": "Fragments",
-      "name": "Call of the Shadows",
-      "baseType": "Call of the Shadows",
-      "detailsId": "call-of-the-shadows",
-      "divineValue": 0.03281
+      "category": "Idols",
+      "name": "Stoat Idol",
+      "baseType": "Stoat Idol",
+      "detailsId": "stoat-idol",
+      "divineValue": 0.03284
+    },
+    {
+      "category": "Idols",
+      "name": "Ox Idol",
+      "baseType": "Ox Idol",
+      "detailsId": "ox-idol",
+      "divineValue": 0.03263
     },
     {
       "category": "Breach",
@@ -7177,13 +7184,6 @@
       "divineValue": 0.03242
     },
     {
-      "category": "Idols",
-      "name": "Idol of Grold",
-      "baseType": "Idol of Grold",
-      "detailsId": "idol-of-grold",
-      "divineValue": 0.03241
-    },
-    {
       "category": "UniqueArmours",
       "name": "Crown of Thorns",
       "baseType": "Runemastered Twig Circlet",
@@ -7192,13 +7192,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 27
-    },
-    {
-      "category": "Idols",
-      "name": "Ox Idol",
-      "baseType": "Ox Idol",
-      "detailsId": "ox-idol",
-      "divineValue": 0.03212
     },
     {
       "category": "Abyss",
@@ -7352,6 +7345,13 @@
       "listingCount": 3955
     },
     {
+      "category": "Fragments",
+      "name": "Call of the Shadows",
+      "baseType": "Call of the Shadows",
+      "detailsId": "call-of-the-shadows",
+      "divineValue": 0.03116
+    },
+    {
       "category": "Runes",
       "name": "Farrul's Rune of the Hunt",
       "baseType": "Farrul's Rune of the Hunt",
@@ -7474,6 +7474,13 @@
       "listingCount": 4727
     },
     {
+      "category": "Idols",
+      "name": "Idol of Grold",
+      "baseType": "Idol of Grold",
+      "detailsId": "idol-of-grold",
+      "divineValue": 0.0297
+    },
+    {
       "category": "Runes",
       "name": "Lesser Robust Rune",
       "baseType": "Lesser Robust Rune",
@@ -7539,13 +7546,6 @@
       "divineValue": 0.02916
     },
     {
-      "category": "Idols",
-      "name": "Panther Idol",
-      "baseType": "Panther Idol",
-      "detailsId": "panther-idol",
-      "divineValue": 0.02913
-    },
-    {
       "category": "Essences",
       "name": "Essence of Haste",
       "baseType": "Essence of Haste",
@@ -7558,13 +7558,6 @@
       "baseType": "Greater Essence of Haste",
       "detailsId": "greater-essence-of-haste",
       "divineValue": 0.02895
-    },
-    {
-      "category": "Idols",
-      "name": "Bear Idol",
-      "baseType": "Bear Idol",
-      "detailsId": "bear-idol",
-      "divineValue": 0.0284
     },
     {
       "category": "UniqueArmours",
@@ -7582,6 +7575,20 @@
       "baseType": "Morgana's Tempest",
       "detailsId": "morganas-tempest",
       "divineValue": 0.02811
+    },
+    {
+      "category": "Idols",
+      "name": "Bear Idol",
+      "baseType": "Bear Idol",
+      "detailsId": "bear-idol",
+      "divineValue": 0.02806
+    },
+    {
+      "category": "Idols",
+      "name": "Panther Idol",
+      "baseType": "Panther Idol",
+      "detailsId": "panther-idol",
+      "divineValue": 0.02795
     },
     {
       "category": "UniqueArmours",
@@ -7686,18 +7693,18 @@
       "listingCount": 41
     },
     {
-      "category": "Idols",
-      "name": "Idol of Kraityn",
-      "baseType": "Idol of Kraityn",
-      "detailsId": "idol-of-kraityn",
-      "divineValue": 0.02672
-    },
-    {
       "category": "Ritual",
       "name": "Omen of Dextral Exaltation",
       "baseType": "Omen of Dextral Exaltation",
       "detailsId": "omen-of-dextral-exaltation",
       "divineValue": 0.02664
+    },
+    {
+      "category": "Verisium",
+      "name": "Venerable Starlit Ore",
+      "baseType": "Venerable Starlit Ore",
+      "detailsId": "venerable-starlit-ore",
+      "divineValue": 0.02627
     },
     {
       "category": "Runes",
@@ -7842,17 +7849,10 @@
     },
     {
       "category": "Verisium",
-      "name": "Adaptive Alloy",
-      "baseType": "Adaptive Alloy",
-      "detailsId": "adaptive-alloy",
-      "divineValue": 0.02369
-    },
-    {
-      "category": "Verisium",
       "name": "Swift Alloy",
       "baseType": "Swift Alloy",
       "detailsId": "swift-alloy",
-      "divineValue": 0.02358
+      "divineValue": 0.02384
     },
     {
       "category": "UniqueArmours",
@@ -7886,6 +7886,13 @@
       "divineValue": 0.02328
     },
     {
+      "category": "Idols",
+      "name": "Idol of Kraityn",
+      "baseType": "Idol of Kraityn",
+      "detailsId": "idol-of-kraityn",
+      "divineValue": 0.02323
+    },
+    {
       "category": "Runes",
       "name": "Ire of Aldur",
       "baseType": "Ire of Aldur",
@@ -7893,11 +7900,11 @@
       "divineValue": 0.02309
     },
     {
-      "category": "Idols",
-      "name": "Owl Idol",
-      "baseType": "Owl Idol",
-      "detailsId": "owl-idol",
-      "divineValue": 0.02263
+      "category": "Verisium",
+      "name": "Adaptive Alloy",
+      "baseType": "Adaptive Alloy",
+      "detailsId": "adaptive-alloy",
+      "divineValue": 0.02287
     },
     {
       "category": "SoulCores",
@@ -7905,13 +7912,6 @@
       "baseType": "Jiquani's Soul Core of Targeting",
       "detailsId": "jiquanis-soul-core-of-targeting",
       "divineValue": 0.0224
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Despair",
-      "baseType": "Ancient Liquid Despair",
-      "detailsId": "ancient-liquid-despair",
-      "divineValue": 0.02227
     },
     {
       "category": "Expedition",
@@ -7943,13 +7943,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 8395
-    },
-    {
-      "category": "Verisium",
-      "name": "Mystic Alloy",
-      "baseType": "Mystic Alloy",
-      "detailsId": "mystic-alloy",
-      "divineValue": 0.02164
     },
     {
       "category": "Runes",
@@ -7993,6 +7986,13 @@
       "divineValue": 0.02068
     },
     {
+      "category": "Verisium",
+      "name": "Mystic Alloy",
+      "baseType": "Mystic Alloy",
+      "detailsId": "mystic-alloy",
+      "divineValue": 0.02066
+    },
+    {
       "category": "Runes",
       "name": "Saqawal's Rune of Erosion",
       "baseType": "Saqawal's Rune of Erosion",
@@ -8014,18 +8014,32 @@
       "divineValue": 0.01974
     },
     {
-      "category": "Runes",
-      "name": "Warding Rune of Nourishment",
-      "baseType": "Warding Rune of Nourishment",
-      "detailsId": "warding-rune-of-nourishment",
-      "divineValue": 0.01935
+      "category": "Idols",
+      "name": "Idol of Yeena",
+      "baseType": "Idol of Yeena",
+      "detailsId": "idol-of-yeena",
+      "divineValue": 0.01961
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Liquid Despair",
+      "baseType": "Ancient Liquid Despair",
+      "detailsId": "ancient-liquid-despair",
+      "divineValue": 0.01944
     },
     {
       "category": "Delirium",
       "name": "Liquid Paranoia",
       "baseType": "Liquid Paranoia",
       "detailsId": "liquid-paranoia",
-      "divineValue": 0.01934
+      "divineValue": 0.01944
+    },
+    {
+      "category": "Runes",
+      "name": "Warding Rune of Nourishment",
+      "baseType": "Warding Rune of Nourishment",
+      "detailsId": "warding-rune-of-nourishment",
+      "divineValue": 0.01935
     },
     {
       "category": "Runes",
@@ -8062,18 +8076,18 @@
       "divineValue": 0.01861
     },
     {
-      "category": "Idols",
-      "name": "Idol of Thruldana",
-      "baseType": "Idol of Thruldana",
-      "detailsId": "idol-of-thruldana",
-      "divineValue": 0.01834
-    },
-    {
       "category": "SoulCores",
       "name": "Cholotl's Soul Core of War",
       "baseType": "Cholotl's Soul Core of War",
       "detailsId": "cholotls-soul-core-of-war",
       "divineValue": 0.01832
+    },
+    {
+      "category": "Delirium",
+      "name": "Potent Liquid Melancholy",
+      "baseType": "Potent Liquid Melancholy",
+      "detailsId": "potent-liquid-melancholy",
+      "divineValue": 0.01821
     },
     {
       "category": "UniqueArmours",
@@ -8093,11 +8107,11 @@
       "divineValue": 0.01818
     },
     {
-      "category": "Idols",
-      "name": "Idol of Silk",
-      "baseType": "Idol of Silk",
-      "detailsId": "idol-of-silk",
-      "divineValue": 0.01797
+      "category": "Verisium",
+      "name": "Cyclonic Alloy",
+      "baseType": "Cyclonic Alloy",
+      "detailsId": "cyclonic-alloy",
+      "divineValue": 0.01778
     },
     {
       "category": "UniqueAccessories",
@@ -8125,17 +8139,10 @@
     },
     {
       "category": "Idols",
-      "name": "Boar Idol",
-      "baseType": "Boar Idol",
-      "detailsId": "boar-idol",
-      "divineValue": 0.01742
-    },
-    {
-      "category": "Delirium",
-      "name": "Potent Liquid Melancholy",
-      "baseType": "Potent Liquid Melancholy",
-      "detailsId": "potent-liquid-melancholy",
-      "divineValue": 0.01738
+      "name": "Idol of Silk",
+      "baseType": "Idol of Silk",
+      "detailsId": "idol-of-silk",
+      "divineValue": 0.01731
     },
     {
       "category": "Runes",
@@ -8166,13 +8173,6 @@
       "divineValue": 0.01714
     },
     {
-      "category": "Verisium",
-      "name": "Cyclonic Alloy",
-      "baseType": "Cyclonic Alloy",
-      "detailsId": "cyclonic-alloy",
-      "divineValue": 0.01702
-    },
-    {
       "category": "Breach",
       "name": "Uul-Netol's Catalyst",
       "baseType": "Uul-Netol's Catalyst",
@@ -8201,6 +8201,13 @@
       "divineValue": 0.01663
     },
     {
+      "category": "Idols",
+      "name": "Boar Idol",
+      "baseType": "Boar Idol",
+      "detailsId": "boar-idol",
+      "divineValue": 0.01659
+    },
+    {
       "category": "Essences",
       "name": "Perfect Essence of Flames",
       "baseType": "Perfect Essence of Flames",
@@ -8215,6 +8222,13 @@
       "divineValue": 0.01618
     },
     {
+      "category": "Idols",
+      "name": "Idol of Thruldana",
+      "baseType": "Idol of Thruldana",
+      "detailsId": "idol-of-thruldana",
+      "divineValue": 0.01609
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of Witchcraft",
       "baseType": "Ancient Rune of Witchcraft",
@@ -8226,13 +8240,6 @@
       "name": "Perfect Essence of Electricity",
       "baseType": "Perfect Essence of Electricity",
       "detailsId": "perfect-essence-of-electricity",
-      "divineValue": 0.01606
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of Yeena",
-      "baseType": "Idol of Yeena",
-      "detailsId": "idol-of-yeena",
       "divineValue": 0.01606
     },
     {
@@ -8435,13 +8442,6 @@
       "baseType": "Carapace Catalyst",
       "detailsId": "carapace-catalyst",
       "divineValue": 0.01437
-    },
-    {
-      "category": "Idols",
-      "name": "Idol of the Pharisee",
-      "baseType": "Idol of the Pharisee",
-      "detailsId": "idol-of-the-pharisee",
-      "divineValue": 0.01428
     },
     {
       "category": "Runes",
@@ -8663,6 +8663,13 @@
       "divineValue": 0.01227
     },
     {
+      "category": "Idols",
+      "name": "Idol of the Pharisee",
+      "baseType": "Idol of the Pharisee",
+      "detailsId": "idol-of-the-pharisee",
+      "divineValue": 0.01226
+    },
+    {
       "category": "Currency",
       "name": "Gemcutter's Prism",
       "baseType": "Gemcutter's Prism",
@@ -8848,11 +8855,25 @@
       "listingCount": 2441
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Diluted Liquid Guilt",
+      "baseType": "Ancient Diluted Liquid Guilt",
+      "detailsId": "ancient-diluted-liquid-guilt",
+      "divineValue": 0.01161
+    },
+    {
       "category": "Currency",
       "name": "Vaal Orb",
       "baseType": "Vaal Orb",
       "detailsId": "vaal-orb",
       "divineValue": 0.01159
+    },
+    {
+      "category": "Delirium",
+      "name": "Liquid Envy",
+      "baseType": "Liquid Envy",
+      "detailsId": "liquid-envy",
+      "divineValue": 0.01152
     },
     {
       "category": "LineageSupportGems",
@@ -8874,20 +8895,6 @@
       "baseType": "Lesser Glacial Rune",
       "detailsId": "lesser-glacial-rune",
       "divineValue": 0.01095
-    },
-    {
-      "category": "Idols",
-      "name": "Snake Idol",
-      "baseType": "Snake Idol",
-      "detailsId": "snake-idol",
-      "divineValue": 0.01088
-    },
-    {
-      "category": "Delirium",
-      "name": "Liquid Envy",
-      "baseType": "Liquid Envy",
-      "detailsId": "liquid-envy",
-      "divineValue": 0.01072
     },
     {
       "category": "Essences",
@@ -8951,6 +8958,20 @@
       "baseType": "Daresso's Passion",
       "detailsId": "daressos-passion",
       "divineValue": 0.01014
+    },
+    {
+      "category": "Delirium",
+      "name": "Ancient Liquid Paranoia",
+      "baseType": "Ancient Liquid Paranoia",
+      "detailsId": "ancient-liquid-paranoia",
+      "divineValue": 0.01009
+    },
+    {
+      "category": "Idols",
+      "name": "Snake Idol",
+      "baseType": "Snake Idol",
+      "detailsId": "snake-idol",
+      "divineValue": 0.00993
     },
     {
       "category": "Essences",
@@ -9056,13 +9077,6 @@
       "variant": null,
       "corrupted": false,
       "listingCount": 7730
-    },
-    {
-      "category": "Idols",
-      "name": "Stag Idol",
-      "baseType": "Stag Idol",
-      "detailsId": "stag-idol",
-      "divineValue": 0.009363
     },
     {
       "category": "Runes",
@@ -9331,6 +9345,13 @@
       "divineValue": 0.008333
     },
     {
+      "category": "Idols",
+      "name": "Stag Idol",
+      "baseType": "Stag Idol",
+      "detailsId": "stag-idol",
+      "divineValue": 0.008223
+    },
+    {
       "category": "Abyss",
       "name": "Preserved Jawbone",
       "baseType": "Preserved Jawbone",
@@ -9387,18 +9408,18 @@
       "divineValue": 0.007541
     },
     {
+      "category": "Verisium",
+      "name": "Veridical Starlit Ore",
+      "baseType": "Veridical Starlit Ore",
+      "detailsId": "veridical-starlit-ore",
+      "divineValue": 0.006919
+    },
+    {
       "category": "Essences",
       "name": "Greater Essence of Command",
       "baseType": "Greater Essence of Command",
       "detailsId": "greater-essence-of-command",
       "divineValue": 0.006917
-    },
-    {
-      "category": "Verisium",
-      "name": "Veridical Starlit Ore",
-      "baseType": "Veridical Starlit Ore",
-      "detailsId": "veridical-starlit-ore",
-      "divineValue": 0.006895
     },
     {
       "category": "Runes",
@@ -9413,13 +9434,6 @@
       "baseType": "Essence of Grounding",
       "detailsId": "essence-of-grounding",
       "divineValue": 0.006815
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Paranoia",
-      "baseType": "Ancient Liquid Paranoia",
-      "detailsId": "ancient-liquid-paranoia",
-      "divineValue": 0.006794
     },
     {
       "category": "LineageSupportGems",
@@ -9836,6 +9850,13 @@
       "divineValue": 0.005813
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Liquid Envy",
+      "baseType": "Ancient Liquid Envy",
+      "detailsId": "ancient-liquid-envy",
+      "divineValue": 0.005764
+    },
+    {
       "category": "Runes",
       "name": "Ancient Rune of Detonation",
       "baseType": "Ancient Rune of Detonation",
@@ -9861,7 +9882,7 @@
       "name": "Uhtred's Crest of the Chalice",
       "baseType": "Uhtred's Crest of the Chalice",
       "detailsId": "uhtreds-crest-of-the-chalice",
-      "divineValue": 0.005399
+      "divineValue": 0.005428
     },
     {
       "category": "Essences",
@@ -9869,6 +9890,13 @@
       "baseType": "Perfect Essence of Ruin",
       "detailsId": "perfect-essence-of-ruin",
       "divineValue": 0.00532
+    },
+    {
+      "category": "Idols",
+      "name": "Cat Idol",
+      "baseType": "Cat Idol",
+      "detailsId": "cat-idol",
+      "divineValue": 0.005258
     },
     {
       "category": "Runes",
@@ -9885,32 +9913,11 @@
       "divineValue": 0.005234
     },
     {
-      "category": "Verisium",
-      "name": "Exceptional Verisium",
-      "baseType": "Exceptional Verisium",
-      "detailsId": "exceptional-verisium",
-      "divineValue": 0.00522
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Liquid Envy",
-      "baseType": "Ancient Liquid Envy",
-      "detailsId": "ancient-liquid-envy",
-      "divineValue": 0.005213
-    },
-    {
-      "category": "Idols",
-      "name": "Cat Idol",
-      "baseType": "Cat Idol",
-      "detailsId": "cat-idol",
-      "divineValue": 0.00519
-    },
-    {
       "category": "Delirium",
       "name": "Diluted Liquid Greed",
       "baseType": "Diluted Liquid Greed",
       "detailsId": "diluted-liquid-greed",
-      "divineValue": 0.005092
+      "divineValue": 0.005027
     },
     {
       "category": "Runes",
@@ -9925,6 +9932,13 @@
       "baseType": "Craiceann's Rune of Recovery",
       "detailsId": "craiceanns-rune-of-recovery",
       "divineValue": 0.004866
+    },
+    {
+      "category": "Verisium",
+      "name": "Exceptional Verisium",
+      "baseType": "Exceptional Verisium",
+      "detailsId": "exceptional-verisium",
+      "divineValue": 0.004862
     },
     {
       "category": "Runes",
@@ -10479,13 +10493,6 @@
       "divineValue": 0.003623
     },
     {
-      "category": "Delirium",
-      "name": "Ancient Liquid Disgust",
-      "baseType": "Ancient Liquid Disgust",
-      "detailsId": "ancient-liquid-disgust",
-      "divineValue": 0.003609
-    },
-    {
       "category": "Forgemarks",
       "name": "Scarlet Hide",
       "baseType": "Scarlet Hide",
@@ -10507,6 +10514,13 @@
       "divineValue": 0.003498
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Liquid Disgust",
+      "baseType": "Ancient Liquid Disgust",
+      "detailsId": "ancient-liquid-disgust",
+      "divineValue": 0.003387
+    },
+    {
       "category": "UncutGems",
       "name": "Uncut Skill Gem (Level 3)",
       "baseType": "Uncut Skill Gem (Level 3)",
@@ -10518,7 +10532,7 @@
       "name": "Wolf Idol",
       "baseType": "Wolf Idol",
       "detailsId": "wolf-idol",
-      "divineValue": 0.00329
+      "divineValue": 0.003313
     },
     {
       "category": "UniqueAccessories",
@@ -11725,13 +11739,6 @@
       "divineValue": 0.00293
     },
     {
-      "category": "Verisium",
-      "name": "Venerable Starlit Ore",
-      "baseType": "Venerable Starlit Ore",
-      "detailsId": "venerable-starlit-ore",
-      "divineValue": 0.002903
-    },
-    {
       "category": "Essences",
       "name": "Essence of Flames",
       "baseType": "Essence of Flames",
@@ -11774,6 +11781,13 @@
       "divineValue": 0.002819
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Diluted Liquid Greed",
+      "baseType": "Ancient Diluted Liquid Greed",
+      "detailsId": "ancient-diluted-liquid-greed",
+      "divineValue": 0.0028
+    },
+    {
       "category": "UniqueJewels",
       "name": "Prism of Belief",
       "baseType": "Diamond",
@@ -11803,13 +11817,6 @@
       "baseType": "Thaumaturgic Flux (Level 18)",
       "detailsId": "thaumaturgic-flux-level-18",
       "divineValue": 0.002778
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Diluted Liquid Greed",
-      "baseType": "Ancient Diluted Liquid Greed",
-      "detailsId": "ancient-diluted-liquid-greed",
-      "divineValue": 0.00277
     },
     {
       "category": "Ritual",
@@ -12272,6 +12279,13 @@
       "listingCount": 5993
     },
     {
+      "category": "Verisium",
+      "name": "Vorana's Crest of the Scythe",
+      "baseType": "Vorana's Crest of the Scythe",
+      "detailsId": "voranas-crest-of-the-scythe",
+      "divineValue": 0.002003
+    },
+    {
       "category": "Essences",
       "name": "Greater Essence of the Infinite",
       "baseType": "Greater Essence of the Infinite",
@@ -12314,13 +12328,6 @@
       "divineValue": 0.001807
     },
     {
-      "category": "Verisium",
-      "name": "Vorana's Crest of the Scythe",
-      "baseType": "Vorana's Crest of the Scythe",
-      "detailsId": "voranas-crest-of-the-scythe",
-      "divineValue": 0.001789
-    },
-    {
       "category": "Runes",
       "name": "Stone Rune",
       "baseType": "Stone Rune",
@@ -12349,6 +12356,13 @@
       "divineValue": 0.001653
     },
     {
+      "category": "Delirium",
+      "name": "Diluted Liquid Guilt",
+      "baseType": "Diluted Liquid Guilt",
+      "detailsId": "diluted-liquid-guilt",
+      "divineValue": 0.001645
+    },
+    {
       "category": "Runes",
       "name": "Greater Rebirth Rune",
       "baseType": "Greater Rebirth Rune",
@@ -12368,20 +12382,6 @@
       "baseType": "Rune of Vital Flame",
       "detailsId": "rune-of-vital-flame",
       "divineValue": 0.001623
-    },
-    {
-      "category": "Delirium",
-      "name": "Diluted Liquid Guilt",
-      "baseType": "Diluted Liquid Guilt",
-      "detailsId": "diluted-liquid-guilt",
-      "divineValue": 0.001558
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Diluted Liquid Guilt",
-      "baseType": "Ancient Diluted Liquid Guilt",
-      "detailsId": "ancient-diluted-liquid-guilt",
-      "divineValue": 0.001518
     },
     {
       "category": "Essences",
@@ -12406,13 +12406,6 @@
       "baseType": "Ancient Rune of Control",
       "detailsId": "ancient-rune-of-control",
       "divineValue": 0.001488
-    },
-    {
-      "category": "Delirium",
-      "name": "Ancient Diluted Liquid Ire",
-      "baseType": "Ancient Diluted Liquid Ire",
-      "detailsId": "ancient-diluted-liquid-ire",
-      "divineValue": 0.001445
     },
     {
       "category": "Essences",
@@ -12460,6 +12453,13 @@
       "divineValue": 0.001275
     },
     {
+      "category": "Delirium",
+      "name": "Ancient Diluted Liquid Ire",
+      "baseType": "Ancient Diluted Liquid Ire",
+      "detailsId": "ancient-diluted-liquid-ire",
+      "divineValue": 0.001265
+    },
+    {
       "category": "Essences",
       "name": "Lesser Essence of Insulation",
       "baseType": "Lesser Essence of Insulation",
@@ -12488,18 +12488,18 @@
       "divineValue": 0.001041
     },
     {
+      "category": "Delirium",
+      "name": "Diluted Liquid Ire",
+      "baseType": "Diluted Liquid Ire",
+      "detailsId": "diluted-liquid-ire",
+      "divineValue": 0.0009901
+    },
+    {
       "category": "Currency",
       "name": "Greater Orb of Augmentation",
       "baseType": "Greater Orb of Augmentation",
       "detailsId": "greater-orb-of-augmentation",
       "divineValue": 0.0009686
-    },
-    {
-      "category": "Delirium",
-      "name": "Diluted Liquid Ire",
-      "baseType": "Diluted Liquid Ire",
-      "detailsId": "diluted-liquid-ire",
-      "divineValue": 0.0009503
     },
     {
       "category": "Essences",
@@ -13323,7 +13323,7 @@
       "name": "Medved's Crest of the Circle",
       "baseType": "Medved's Crest of the Circle",
       "detailsId": "medveds-crest-of-the-circle",
-      "divineValue": 0.0005478
+      "divineValue": 0.0005171
     },
     {
       "category": "UniqueArmours",
@@ -13409,7 +13409,7 @@
       "name": "Verisium",
       "baseType": "Verisium",
       "detailsId": "verisium",
-      "divineValue": 8.234e-05
+      "divineValue": 8.221e-05
     },
     {
       "category": "Currency",
@@ -13430,19 +13430,19 @@
     "UniqueTablets": "W/6d9f568b1976653a0f5c9d26ee034416",
     "PrecursorTablets": "W/d2f000ad8a54a434dbd0369eecc5841c",
     "Currency": "W/2e5d9aec6eb22791799d39e7a069f588",
-    "Fragments": "W/d095e5af4890a73a0392d091bbe38747",
+    "Fragments": "W/fee0b0ad2c3e0d99c9cf49ea15c2b102",
     "Abyss": "W/03319d3ad0b38cf81c6a5e2eac0a7033",
     "UncutGems": "W/71ad12e861c0f72768bc1fe076537689",
     "LineageSupportGems": "W/c287d30f9284120a7d8ba5ec80097325",
     "Essences": "W/53ab09046dc83c6d2d5f37476c1f9edc",
     "SoulCores": "W/d71c16dd25d9e85aa553b0054c8d1f81",
-    "Idols": "W/3e680f13540252d25d1d545ebef58d71",
+    "Idols": "W/c6be346b898dde50e2daefc8e72f9f35",
     "Runes": "W/a09a6ef178285638d94d0553ced65cc2",
     "Ritual": "W/d962c38d9275ad5a6544655cc4094768",
     "Expedition": "W/c6458c66284d2905688274865ccd78b0",
-    "Delirium": "W/af403227118440f0213e13e98459890b",
+    "Delirium": "W/19097e3b960e3298fd3f8ff5b09f092c",
     "Breach": "W/5404d9b91d74d41a7ad6299710d19100",
-    "Verisium": "W/1a6c62abdffc28234e064f6f44212d77",
+    "Verisium": "W/a79b02da11bc824a57ca538cd407b151",
     "Forgemarks": "W/2ffe84c3026c6ee6e4fc2ad5b3441d43"
   }
 }
