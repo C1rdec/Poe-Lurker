@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2027-01-01T02:26:51.069340+00:00",
+  "updatedAtUtc": "2027-01-01T03:28:18.359028+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -70816,8 +70816,8 @@
           }
         ],
         "rates": {
-          "exalted": 345.5,
-          "chaos": 13.45
+          "exalted": 332.5,
+          "chaos": 18.04
         },
         "primary": "divine",
         "secondary": "chaos"
@@ -70833,19 +70833,19 @@
           "flavourText": "To become a warrior and a hunter, each young\r\nAzmeri must prove themselves before the Spirit.",
           "levelRequired": 50,
           "category": "Charm",
-          "primaryValue": 199.9,
-          "listingCount": 356,
+          "primaryValue": 210.0,
+          "listingCount": 602,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 26.52,
+            "totalChange": 28.83,
             "data": [
               0,
-              1.27,
-              3.16,
-              3.8,
-              12.66,
-              13.92,
-              26.52
+              0.61,
+              9.2,
+              10.43,
+              22.64,
+              null,
+              28.83
             ]
           },
           "implicitModifiers": [
@@ -70933,18 +70933,18 @@
           "levelRequired": 10,
           "category": "Charm",
           "primaryValue": 1.0,
-          "listingCount": 2065,
+          "listingCount": 2415,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -68.37,
+            "totalChange": -36.91,
             "data": [
               0,
-              -54.42,
-              -49.86,
-              -49.29,
-              -68.37,
-              -71.66,
-              -68.37
+              1.15,
+              -36.91,
+              -43.47,
+              -36.91,
+              null,
+              -36.91
             ]
           },
           "implicitModifiers": [
@@ -70998,19 +70998,19 @@
           "flavourText": "\"It may be centuries hence, but I still hold utmost faith.\r\nThe Saviour will rise, and mankind will be free.\"",
           "levelRequired": 8,
           "category": "Charm",
-          "primaryValue": 1.0,
-          "listingCount": 832,
+          "primaryValue": 0.8316,
+          "listingCount": 1209,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 82.5,
+            "totalChange": 66.89,
             "data": [
               0,
-              -2.33,
-              -9.06,
-              17.03,
-              37.15,
-              19.91,
-              82.5
+              28.7,
+              50.82,
+              31.86,
+              100.7,
+              null,
+              66.89
             ]
           },
           "implicitModifiers": [
@@ -71064,19 +71064,19 @@
           "flavourText": "\"Even in the face of the Winter of the World,\r\nlife found a way. The Spirit always provides.\"",
           "levelRequired": 12,
           "category": "Charm",
-          "primaryValue": 0.1483,
-          "listingCount": 4309,
+          "primaryValue": 0.1109,
+          "listingCount": 4618,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": 17.3,
+            "totalChange": -9.06,
             "data": [
               0,
-              -2.33,
-              -3.58,
-              -15.96,
-              18.86,
-              -5.53,
-              17.3
+              -12.84,
+              23.28,
+              -2.02,
+              21.65,
+              null,
+              -9.06
             ]
           },
           "implicitModifiers": [
@@ -71137,19 +71137,19 @@
           "flavourText": "Among the Templars, a secret few ate the sins of others.\r\nThey bore this burden to empower their hidden Order.",
           "levelRequired": 40,
           "category": "Charm",
-          "primaryValue": 0.03183,
-          "listingCount": 3651,
+          "primaryValue": 0.0358,
+          "listingCount": 3385,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -24.48,
+            "totalChange": -11.91,
             "data": [
               0,
-              -2.33,
-              -3.58,
-              -30.96,
-              18.86,
-              41.71,
-              -24.48
+              -28.4,
+              23.28,
+              46.97,
+              -21.68,
+              null,
+              -11.91
             ]
           },
           "implicitModifiers": [
@@ -71201,79 +71201,6 @@
           ]
         },
         {
-          "id": 367,
-          "itemId": "The Black Cat Grounding Charm",
-          "detailsId": "the-black-cat-grounding-charm",
-          "name": "The Black Cat",
-          "baseType": "Grounding Charm",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvR3JvdW5kaW5nVW5pcXVlQ2hhcm0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1abbdce909/GroundingUniqueCharm.png",
-          "flavourText": "The most beloved member of every Brinerot crew\r\nis the one that refuses to do any actual work.",
-          "levelRequired": 32,
-          "category": "Charm",
-          "primaryValue": 0.02026,
-          "listingCount": 1725,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 0.05,
-            "data": [
-              0,
-              -23.16,
-              -28.05,
-              -34.07,
-              -46.02,
-              -19.6,
-              0.05
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Used when you become [Shock|Shocked]",
-              "optional": false,
-              "statIds": [
-                "local_flask_use_on_affected_by_shock"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(10-20)% increased Duration",
-              "optional": false,
-              "statIds": [
-                "local_charm_duration_+%"
-              ]
-            },
-            {
-              "text": "[Lightning] Damage of Enemies [Hit|Hitting] you is [Unlucky] during effect",
-              "optional": false,
-              "statIds": [
-                "charm_enemies_extra_damage_rolls_with_lightning_damage_during_effect"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "Lasts (3.3-3.8) Seconds",
-              "optional": false
-            },
-            {
-              "text": "Consumes 30 of 40 Charges on use",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 32",
-              "optional": false
-            }
-          ],
-          "utilityModifiers": [
-            {
-              "text": "Grants Immunity to [Shock|Shock]",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 363,
           "itemId": "Beira's Anguish Dousing Charm",
           "detailsId": "beiras-anguish-dousing-charm",
@@ -71283,19 +71210,19 @@
           "flavourText": "They found a crying child tied to a frozen pyre.\r\nShe was clad in ice, but the village was ash.",
           "levelRequired": 32,
           "category": "Charm",
-          "primaryValue": 0.01447,
-          "listingCount": 5396,
+          "primaryValue": 0.01203,
+          "listingCount": 5717,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -28.54,
+            "totalChange": -17.43,
             "data": [
               0,
-              -9.28,
-              -28.05,
-              -20.89,
-              -30.81,
-              -32.99,
-              -28.54
+              9.95,
+              -3.84,
+              -6.86,
+              -0.69,
+              null,
+              -17.43
             ]
           },
           "implicitModifiers": [
@@ -71356,19 +71283,19 @@
           "flavourText": "Wraeclast has known too few true heroes.\r\nIt remembers those that stood in defiance.",
           "levelRequired": 18,
           "category": "Charm",
-          "primaryValue": 0.00868,
-          "listingCount": 4975,
+          "primaryValue": 0.01203,
+          "listingCount": 4987,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -15.73,
+            "totalChange": 5.9,
             "data": [
               0,
-              17.86,
-              10.29,
-              -22.23,
-              -18.35,
-              5.44,
-              -15.73
+              -29.49,
+              -25.97,
+              -4.4,
+              -23.59,
+              null,
+              5.9
             ]
           },
           "implicitModifiers": [
@@ -71420,6 +71347,79 @@
           ]
         },
         {
+          "id": 367,
+          "itemId": "The Black Cat Grounding Charm",
+          "detailsId": "the-black-cat-grounding-charm",
+          "name": "The Black Cat",
+          "baseType": "Grounding Charm",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvR3JvdW5kaW5nVW5pcXVlQ2hhcm0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1abbdce909/GroundingUniqueCharm.png",
+          "flavourText": "The most beloved member of every Brinerot crew\r\nis the one that refuses to do any actual work.",
+          "levelRequired": 32,
+          "category": "Charm",
+          "primaryValue": 0.00902,
+          "listingCount": 1813,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -38.09,
+            "data": [
+              0,
+              -8.37,
+              -24.98,
+              11.74,
+              39.05,
+              null,
+              -38.09
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Used when you become [Shock|Shocked]",
+              "optional": false,
+              "statIds": [
+                "local_flask_use_on_affected_by_shock"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(10-20)% increased Duration",
+              "optional": false,
+              "statIds": [
+                "local_charm_duration_+%"
+              ]
+            },
+            {
+              "text": "[Lightning] Damage of Enemies [Hit|Hitting] you is [Unlucky] during effect",
+              "optional": false,
+              "statIds": [
+                "charm_enemies_extra_damage_rolls_with_lightning_damage_during_effect"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "Lasts (3.3-3.8) Seconds",
+              "optional": false
+            },
+            {
+              "text": "Consumes 30 of 40 Charges on use",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 32",
+              "optional": false
+            }
+          ],
+          "utilityModifiers": [
+            {
+              "text": "Grants Immunity to [Shock|Shock]",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 362,
           "itemId": "Arakaali's Gift Antidote Charm",
           "detailsId": "arakaalis-gift-antidote-charm",
@@ -71429,19 +71429,19 @@
           "flavourText": "Devotees of the Goddess of Lust\r\nneeded never fear her sting.",
           "levelRequired": 24,
           "category": "Charm",
-          "primaryValue": 0.00289,
-          "listingCount": 7420,
+          "primaryValue": 0.00301,
+          "listingCount": 7904,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -15.74,
+            "totalChange": 3.44,
             "data": [
               0,
-              -9.33,
-              -15.16,
-              -22.16,
-              -18.37,
-              -20.99,
-              -15.74
+              -8.25,
+              -3.78,
+              -6.87,
+              -0.69,
+              null,
+              3.44
             ]
           },
           "implicitModifiers": [
@@ -71502,19 +71502,19 @@
           "flavourText": "Kaom was not known for his restraint.",
           "levelRequired": 5,
           "category": "Charm",
-          "primaryValue": 0.00289,
-          "listingCount": 4215,
+          "primaryValue": 0.00301,
+          "listingCount": 4535,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -71.94,
+            "totalChange": -48.37,
             "data": [
               0,
-              -39.51,
-              -43.4,
-              -48.16,
-              -45.63,
-              -47.28,
-              -71.94
+              -8.4,
+              -3.95,
+              -6.86,
+              -50.43,
+              null,
+              -48.37
             ]
           },
           "implicitModifiers": [
@@ -71566,79 +71566,6 @@
           ]
         },
         {
-          "id": 374,
-          "itemId": "Valako's Roar Topaz Charm",
-          "detailsId": "valakos-roar-topaz-charm",
-          "name": "Valako's Roar",
-          "baseType": "Topaz Charm",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvVG9wYXpVbmlxdWVDaGFybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4956985b3/TopazUniqueCharm.png",
-          "flavourText": "The sea swells, the sky thunders; two ships tilt at odds.\r\nFlashes of light show only swinging axes... and a grin.",
-          "levelRequired": 5,
-          "category": "Charm",
-          "primaryValue": 0.00289,
-          "listingCount": 9459,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -15.74,
-            "data": [
-              0,
-              -9.33,
-              -15.16,
-              -22.16,
-              -27.7,
-              -27.99,
-              -15.74
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Used when you take [Lightning] damage from a [Hit]",
-              "optional": false,
-              "statIds": [
-                "local_flask_use_on_lightning_damage_taken"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(30-40)% increased Charges gained",
-              "optional": false,
-              "statIds": [
-                "local_charges_added_+%"
-              ]
-            },
-            {
-              "text": "Grants a [Charges|Frenzy Charge] on use",
-              "optional": false,
-              "statIds": [
-                "charm_grants_frenzy_charge_when_used"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "Lasts (4-4.6) Seconds",
-              "optional": false
-            },
-            {
-              "text": "Consumes 20 of 40 Charges on use",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 5",
-              "optional": false
-            }
-          ],
-          "utilityModifiers": [
-            {
-              "text": "+25% to [Resistances|Lightning Resistance]",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 369,
           "itemId": "Breath of the Mountains Sapphire Charm",
           "detailsId": "breath-of-the-mountains-sapphire-charm",
@@ -71648,19 +71575,19 @@
           "flavourText": "\"To scrape the sky,\r\nto touch the clouds themselves,\r\nis to know true freedom.\"\r\n- Mutewind saying",
           "levelRequired": 5,
           "category": "Charm",
-          "primaryValue": 0.00232,
-          "listingCount": 7223,
+          "primaryValue": 0.00273,
+          "listingCount": 7780,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -32.36,
+            "totalChange": -3.87,
             "data": [
               0,
-              -9.62,
-              -17.2,
-              -29.15,
-              -27.7,
-              -27.99,
-              -32.36
+              -14.44,
+              -12.68,
+              -13.03,
+              -18.31,
+              null,
+              -3.87
             ]
           },
           "implicitModifiers": [
@@ -71708,6 +71635,79 @@
           "utilityModifiers": [
             {
               "text": "+25% to [Resistances|Cold Resistance]",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 374,
+          "itemId": "Valako's Roar Topaz Charm",
+          "detailsId": "valakos-roar-topaz-charm",
+          "name": "Valako's Roar",
+          "baseType": "Topaz Charm",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvVG9wYXpVbmlxdWVDaGFybSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f4956985b3/TopazUniqueCharm.png",
+          "flavourText": "The sea swells, the sky thunders; two ships tilt at odds.\r\nFlashes of light show only swinging axes... and a grin.",
+          "levelRequired": 5,
+          "category": "Charm",
+          "primaryValue": 0.00273,
+          "listingCount": 10726,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -6.19,
+            "data": [
+              0,
+              -8.25,
+              -14.78,
+              -15.12,
+              -0.69,
+              null,
+              -6.19
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Used when you take [Lightning] damage from a [Hit]",
+              "optional": false,
+              "statIds": [
+                "local_flask_use_on_lightning_damage_taken"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(30-40)% increased Charges gained",
+              "optional": false,
+              "statIds": [
+                "local_charges_added_+%"
+              ]
+            },
+            {
+              "text": "Grants a [Charges|Frenzy Charge] on use",
+              "optional": false,
+              "statIds": [
+                "charm_grants_frenzy_charge_when_used"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "Lasts (4-4.6) Seconds",
+              "optional": false
+            },
+            {
+              "text": "Consumes 20 of 40 Charges on use",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 5",
+              "optional": false
+            }
+          ],
+          "utilityModifiers": [
+            {
+              "text": "+25% to [Resistances|Lightning Resistance]",
               "optional": false
             }
           ]
