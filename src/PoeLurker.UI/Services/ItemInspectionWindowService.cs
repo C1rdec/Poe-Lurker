@@ -48,9 +48,14 @@ public sealed class ItemInspectionWindowService
         }
     }
 
-    internal bool IsOpen => _stream != null;
+    internal bool HasWindow => _stream != null;
 
-    internal bool CanResetPosition => _stream is { IsActive: true };
+    internal bool CanResetPosition => VisibleWindow != null;
+
+    private ItemInspectionStreamView VisibleWindow =>
+        _stream is { IsActive: true } stream && stream.GetView() is ItemInspectionStreamView { IsVisible: true } view
+            ? view
+            : null;
 
     internal Task ShowAsync(MouseLurker mouse = null, PoeItem item = null, string clipboardText = null) =>
         UpdateWindowAsync(mouse, item, clipboardText, toggle: false);
@@ -62,10 +67,7 @@ public sealed class ItemInspectionWindowService
         await _windowGate.WaitAsync();
         try
         {
-            if (_stream is { IsActive: true } stream && stream.GetView() is ItemInspectionStreamView view)
-            {
-                view.ShowAtDefaultPosition();
-            }
+            VisibleWindow?.ShowAtDefaultPosition();
         }
         finally
         {
@@ -79,9 +81,11 @@ public sealed class ItemInspectionWindowService
         try
         {
             var open = _stream;
-            if (toggle && open != null)
+            var window = open?.GetView() as Window;
+            if (toggle && window is { IsVisible: true })
             {
-                await CloseCoreAsync();
+                window.Hide();
+                OpenStateChanged?.Invoke(this, EventArgs.Empty);
                 return;
             }
 
@@ -113,6 +117,21 @@ public sealed class ItemInspectionWindowService
                 if (open == null)
                 {
                     await _windowManager.ShowWindowAsync(stream, settings: new Dictionary<string, object> { [nameof(Window.Owner)] = null });
+                }
+                else if (window is { IsVisible: false })
+                {
+                    window.Show();
+                    OpenStateChanged?.Invoke(this, EventArgs.Empty);
+                }
+
+                if (item != null && VisibleWindow is { } inspector)
+                {
+                    if (inspector.WindowState == WindowState.Minimized)
+                    {
+                        inspector.WindowState = WindowState.Normal;
+                    }
+
+                    inspector.Activate();
                 }
             }
             catch

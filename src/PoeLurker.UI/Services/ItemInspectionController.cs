@@ -222,13 +222,9 @@ internal sealed class ItemInspectionController : IAsyncDisposable
             {
                 _overlay.Dismiss();
             }
-            else if (IsStreaming)
+            else if (IsStreaming || _desktopWindow.HasWindow)
             {
                 await _desktopWindow.ToggleAsync();
-            }
-            else if (_desktopWindow.IsOpen)
-            {
-                await _desktopWindow.CloseAsync();
             }
             else if (_settings.AffixLensEnabled || _session.InSession)
             {
