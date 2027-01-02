@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAtUtc": "2027-01-02T09:23:07.962278+00:00",
+  "updatedAtUtc": "2027-01-02T10:23:18.907915+00:00",
   "categories": {
     "UniqueWeapons": {
       "core": {
@@ -23204,6 +23204,41 @@
           ]
         },
         {
+          "id": 797,
+          "itemId": "Seven-League Step Featherweight Boots",
+          "detailsId": "seven-league-step-featherweight-boots",
+          "name": "Seven-League Step",
+          "baseType": "Featherweight Boots",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1NldmVuTGVhZ3VlU3RlcCIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e9b4c7a81a/SevenLeagueStep.png",
+          "flavourText": "\"Death can be outrun with these, but beware!\r\nIn running from death, you may forget to live.\"\r\n- Icius Perandus, Antiquities Collection, Item 202",
+          "levelRequired": 0,
+          "category": "Socketless Boots",
+          "primaryValue": 1.32,
+          "listingCount": 1156,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 70.13,
+            "data": [
+              0,
+              19.72,
+              17.63,
+              null,
+              9.8,
+              null,
+              70.13
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "40% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            }
+          ]
+        },
+        {
           "id": 217,
           "itemId": "Rathpith Globe Sacred Focus",
           "detailsId": "rathpith-globe-sacred-focus",
@@ -26157,41 +26192,6 @@
             {
               "text": "[Dexterity|Dex]: 91",
               "optional": false
-            }
-          ]
-        },
-        {
-          "id": 797,
-          "itemId": "Seven-League Step Featherweight Boots",
-          "detailsId": "seven-league-step-featherweight-boots",
-          "name": "Seven-League Step",
-          "baseType": "Featherweight Boots",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1NldmVuTGVhZ3VlU3RlcCIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e9b4c7a81a/SevenLeagueStep.png",
-          "flavourText": "\"Death can be outrun with these, but beware!\r\nIn running from death, you may forget to live.\"\r\n- Icius Perandus, Antiquities Collection, Item 202",
-          "levelRequired": 0,
-          "category": "Socketless Boots",
-          "primaryValue": 0.8491,
-          "listingCount": 1150,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 9.8,
-            "data": [
-              0,
-              19.72,
-              17.63,
-              null,
-              9.8,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "40% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
             }
           ]
         },
@@ -30536,6 +30536,85 @@
           ]
         },
         {
+          "id": 121,
+          "itemId": "Leopold's Applause Embroidered Gloves",
+          "detailsId": "leopolds-applause-embroidered-gloves",
+          "name": "Leopold's Applause",
+          "baseType": "Embroidered Gloves",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9MZW9wb2xkc0FwcGxhdXNlIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5011a98cd5/LeopoldsApplause.png",
+          "flavourText": "\"Keep smiling. The deepest cut comes not from insults, but from false praise.\"",
+          "levelRequired": 52,
+          "category": "Gloves",
+          "primaryValue": 0.3588,
+          "listingCount": 2604,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 118.0,
+            "data": [
+              0,
+              12.5,
+              -18.0,
+              null,
+              47.41,
+              null,
+              118.0
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(60-100)% increased [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "+(60-100) to maximum Mana",
+              "optional": false,
+              "statIds": [
+                "base_maximum_mana"
+              ]
+            },
+            {
+              "text": "(10-15)% increased [ItemRarity|Rarity of Items] found",
+              "optional": false,
+              "statIds": [
+                "base_item_found_rarity_+%"
+              ]
+            },
+            {
+              "text": "Damage [Penetration|Penetrates] 10% [ElementalDamage|Elemental] [Resistances]",
+              "optional": false,
+              "statIds": [
+                "reduce_enemy_elemental_resistance_%"
+              ]
+            },
+            {
+              "text": "Your [Hit|Hits] can [Penetration|Penetrate] [ElementalDamage|Elemental] [Resistances] down to a minimum of -50%",
+              "optional": false,
+              "statIds": [
+                "elemental_penetration_can_go_down_to_override"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (62-83)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 54",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 67",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 668,
           "itemId": "Atziri's Disdain Runemastered Gold Circlet",
           "detailsId": "atziris-disdain-runemastered-gold-circlet",
@@ -32512,85 +32591,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (11-20) Thunderous Impact",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 121,
-          "itemId": "Leopold's Applause Embroidered Gloves",
-          "detailsId": "leopolds-applause-embroidered-gloves",
-          "name": "Leopold's Applause",
-          "baseType": "Embroidered Gloves",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9MZW9wb2xkc0FwcGxhdXNlIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5011a98cd5/LeopoldsApplause.png",
-          "flavourText": "\"Keep smiling. The deepest cut comes not from insults, but from false praise.\"",
-          "levelRequired": 52,
-          "category": "Gloves",
-          "primaryValue": 0.2426,
-          "listingCount": 2601,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 47.41,
-            "data": [
-              0,
-              12.5,
-              -18.0,
-              null,
-              47.41,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(60-100)% increased [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "+(60-100) to maximum Mana",
-              "optional": false,
-              "statIds": [
-                "base_maximum_mana"
-              ]
-            },
-            {
-              "text": "(10-15)% increased [ItemRarity|Rarity of Items] found",
-              "optional": false,
-              "statIds": [
-                "base_item_found_rarity_+%"
-              ]
-            },
-            {
-              "text": "Damage [Penetration|Penetrates] 10% [ElementalDamage|Elemental] [Resistances]",
-              "optional": false,
-              "statIds": [
-                "reduce_enemy_elemental_resistance_%"
-              ]
-            },
-            {
-              "text": "Your [Hit|Hits] can [Penetration|Penetrate] [ElementalDamage|Elemental] [Resistances] down to a minimum of -50%",
-              "optional": false,
-              "statIds": [
-                "elemental_penetration_can_go_down_to_override"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (62-83)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 54",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 67",
               "optional": false
             }
           ]
@@ -40794,103 +40794,6 @@
           ]
         },
         {
-          "id": 568,
-          "itemId": "Horror's Flight Engraved Bracers",
-          "detailsId": "horrors-flight-engraved-bracers",
-          "name": "Horror's Flight",
-          "baseType": "Engraved Bracers",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9DaG9raW5nTWlzdHMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d2084c1833/ChokingMists.png",
-          "flavourText": "If fear doesn't kill you, I will.",
-          "levelRequired": 84,
-          "category": "Gloves",
-          "primaryValue": 0.06065,
-          "listingCount": 3998,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 41.18,
-            "data": [
-              0,
-              115.5,
-              184.2,
-              null,
-              41.18,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(200-299)% increased [Evasion|Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_evasion_rating_+%"
-              ]
-            },
-            {
-              "text": "(7-17)% increased [Attack] Speed",
-              "optional": false,
-              "statIds": [
-                "attack_speed_+%"
-              ]
-            },
-            {
-              "text": "+(13-23) to [Dexterity|Dexterity]",
-              "optional": false,
-              "statIds": [
-                "additional_dexterity"
-              ]
-            },
-            {
-              "text": "Adds (19-23) to (31-37) [Chaos] Damage to [Attack|Attacks]",
-              "optional": false,
-              "statIds": [
-                "attack_minimum_added_chaos_damage",
-                "attack_maximum_added_chaos_damage"
-              ]
-            },
-            {
-              "text": "Gain 1 [FearIncarnate|Fear Incarnate] when you [CullingStrike|Cull] a target",
-              "optional": false,
-              "statIds": [
-                "grant_fear_incarnate_stack_on_culling_enemies"
-              ]
-            },
-            {
-              "text": "[RavenTouched|Raven-Touched]",
-              "optional": true,
-              "statIds": [
-                "local_item_can_be_instilled"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (417-555)",
-              "optional": false
-            },
-            {
-              "text": "[Ward|Runic Ward]: 30",
-              "optional": true
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 65",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 76",
-              "optional": false
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (18-20) Crushing Fear",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 587,
           "itemId": "Deidbell Runemastered Elite Greathelm",
           "detailsId": "deidbell-runemastered-elite-greathelm",
@@ -42020,6 +41923,103 @@
             },
             {
               "text": "[Intelligence|Int]: 56",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 568,
+          "itemId": "Horror's Flight Engraved Bracers",
+          "detailsId": "horrors-flight-engraved-bracers",
+          "name": "Horror's Flight",
+          "baseType": "Engraved Bracers",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9DaG9raW5nTWlzdHMiLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/d2084c1833/ChokingMists.png",
+          "flavourText": "If fear doesn't kill you, I will.",
+          "levelRequired": 84,
+          "category": "Gloves",
+          "primaryValue": 0.05513,
+          "listingCount": 4037,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 28.33,
+            "data": [
+              0,
+              115.5,
+              184.2,
+              null,
+              41.18,
+              null,
+              28.33
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(200-299)% increased [Evasion|Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_evasion_rating_+%"
+              ]
+            },
+            {
+              "text": "(7-17)% increased [Attack] Speed",
+              "optional": false,
+              "statIds": [
+                "attack_speed_+%"
+              ]
+            },
+            {
+              "text": "+(13-23) to [Dexterity|Dexterity]",
+              "optional": false,
+              "statIds": [
+                "additional_dexterity"
+              ]
+            },
+            {
+              "text": "Adds (19-23) to (31-37) [Chaos] Damage to [Attack|Attacks]",
+              "optional": false,
+              "statIds": [
+                "attack_minimum_added_chaos_damage",
+                "attack_maximum_added_chaos_damage"
+              ]
+            },
+            {
+              "text": "Gain 1 [FearIncarnate|Fear Incarnate] when you [CullingStrike|Cull] a target",
+              "optional": false,
+              "statIds": [
+                "grant_fear_incarnate_stack_on_culling_enemies"
+              ]
+            },
+            {
+              "text": "[RavenTouched|Raven-Touched]",
+              "optional": true,
+              "statIds": [
+                "local_item_can_be_instilled"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (417-555)",
+              "optional": false
+            },
+            {
+              "text": "[Ward|Runic Ward]: 30",
+              "optional": true
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 65",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 76",
+              "optional": false
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (18-20) Crushing Fear",
               "optional": false
             }
           ]
@@ -43832,92 +43832,6 @@
           ]
         },
         {
-          "id": 128,
-          "itemId": "Windscream Feathered Sandals",
-          "detailsId": "windscream-feathered-sandals",
-          "name": "Windscream",
-          "baseType": "Feathered Sandals",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1dpbmRzY3JlYW0iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/12efc65e3f/Windscream.png",
-          "flavourText": "The mocking wind, a shielding spell,\r\nThe haunting screams, a maddening hell",
-          "levelRequired": 33,
-          "category": "Boots",
-          "primaryValue": 0.03139,
-          "listingCount": 6211,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 128.8,
-            "data": [
-              0,
-              146.0,
-              -1.6,
-              null,
-              128.8,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(15-20)% increased Movement Speed",
-              "optional": false,
-              "statIds": [
-                "base_movement_velocity_+%"
-              ]
-            },
-            {
-              "text": "(50-100)% increased [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "+(10-20) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "[Curse] Skills have (10-20)% increased Cast Speed",
-              "optional": false,
-              "statIds": [
-                "curse_cast_speed_+%"
-              ]
-            },
-            {
-              "text": "[Curse|Curses] have no Activation Delay",
-              "optional": false,
-              "statIds": [
-                "unique_no_curse_delay"
-              ]
-            },
-            {
-              "text": "[HexMaster|Whispers of Doom]",
-              "optional": false,
-              "statIds": [
-                "keystone_hex_master"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (62-85)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (33-50)",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 45",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 130,
           "itemId": "Goldrim Felt Cap",
           "detailsId": "goldrim-felt-cap",
@@ -45419,6 +45333,92 @@
           ]
         },
         {
+          "id": 128,
+          "itemId": "Windscream Feathered Sandals",
+          "detailsId": "windscream-feathered-sandals",
+          "name": "Windscream",
+          "baseType": "Feathered Sandals",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9VbmlxdWVzL1dpbmRzY3JlYW0iLCJ3IjoyLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/12efc65e3f/Windscream.png",
+          "flavourText": "The mocking wind, a shielding spell,\r\nThe haunting screams, a maddening hell",
+          "levelRequired": 33,
+          "category": "Boots",
+          "primaryValue": 0.0264,
+          "listingCount": 6858,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 92.42,
+            "data": [
+              0,
+              146.0,
+              -1.6,
+              null,
+              128.8,
+              null,
+              92.42
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(15-20)% increased Movement Speed",
+              "optional": false,
+              "statIds": [
+                "base_movement_velocity_+%"
+              ]
+            },
+            {
+              "text": "(50-100)% increased [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "[Curse] Skills have (10-20)% increased Cast Speed",
+              "optional": false,
+              "statIds": [
+                "curse_cast_speed_+%"
+              ]
+            },
+            {
+              "text": "[Curse|Curses] have no Activation Delay",
+              "optional": false,
+              "statIds": [
+                "unique_no_curse_delay"
+              ]
+            },
+            {
+              "text": "[HexMaster|Whispers of Doom]",
+              "optional": false,
+              "statIds": [
+                "keystone_hex_master"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (62-85)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (33-50)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 45",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 788,
           "itemId": "Hyrri's Ire Adorned Coat",
           "detailsId": "hyrris-ire-adorned-coat",
@@ -46130,93 +46130,6 @@
             },
             {
               "text": "[Intelligence|Int]: 61",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 119,
-          "itemId": "Saffell's Frame Emblem Crest Shield",
-          "detailsId": "saffells-frame-emblem-crest-shield",
-          "name": "Saffell's Frame",
-          "baseType": "Emblem Crest Shield",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1VuaXF1ZXMvU2FmZmVsc0ZyYW1lIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b030222d54/SaffelsFrame.png",
-          "flavourText": "A swift mind solves problems before they occur.",
-          "levelRequired": 16,
-          "category": "[CrestShield|Crest Shield]",
-          "primaryValue": 0.0157,
-          "listingCount": 1853,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 460.7,
-            "data": [
-              0,
-              104.3,
-              2080,
-              null,
-              460.7,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(15-25)% to [Resistances|Fire Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_fire_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(15-25)% to [Resistances|Cold Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_cold_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "+(15-25)% to [Resistances|Lightning Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_lightning_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "Cannot Block",
-              "optional": false,
-              "statIds": [
-                "cannot_block"
-              ]
-            },
-            {
-              "text": "Modifiers to Maximum [Block] Chance instead apply to [MaximumResistances|Maximum Resistances]",
-              "optional": false,
-              "statIds": [
-                "maximum_block_modifiers_apply_to_maximum_resistances_instead"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: 34",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: 12",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (16-30)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 15",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 15",
               "optional": false
             }
           ]
@@ -47585,101 +47498,6 @@
           ]
         },
         {
-          "id": 124,
-          "itemId": "Belly of the Beast Explorer Armour",
-          "detailsId": "belly-of-the-beast-explorer-armour",
-          "name": "Belly of the Beast",
-          "baseType": "Explorer Armour",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0JlbGx5T2ZUaGVCZWFzdCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1db9bc2971/BellyOfTheBeast.png",
-          "flavourText": "There is no safer place\r\nThan the Belly of the Beast",
-          "levelRequired": 33,
-          "category": "Body Armour",
-          "primaryValue": 0.00942,
-          "listingCount": 5519,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 68.21,
-            "data": [
-              0,
-              2.14,
-              92.86,
-              null,
-              68.21,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(100-150)% increased [Armour|Armour] and [Evasion|Evasion]",
-              "optional": false,
-              "statIds": [
-                "local_armour_and_evasion_+%"
-              ]
-            },
-            {
-              "text": "+(100-150) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "+(100-150) to [StunThreshold|Stun Threshold]",
-              "optional": false,
-              "statIds": [
-                "stun_threshold_+"
-              ]
-            },
-            {
-              "text": "Life Recovery from [Flask|Flasks] can [Overflow|Overflow] Maximum Life",
-              "optional": false,
-              "statIds": [
-                "life_flask_recovery_can_overcap_life"
-              ]
-            },
-            {
-              "text": "Life Recovery from [Flask|Flasks] is instant",
-              "optional": false,
-              "statIds": [
-                "life_flask_recovery_is_instant"
-              ]
-            },
-            {
-              "text": "(25-30) to (35-40) [Physical|Physical] [Thorns|Thorns] damage",
-              "optional": false,
-              "statIds": [
-                "thorns_minimum_base_physical_damage",
-                "thorns_maximum_base_physical_damage"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Armour]: (298-375)",
-              "optional": false
-            },
-            {
-              "text": "[Evasion|Evasion Rating]: (264-333)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (33-50)",
-              "optional": false
-            },
-            {
-              "text": "[Strength|Str]: 31",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 31",
-              "optional": false
-            }
-          ]
-        },
-        {
           "id": 143,
           "itemId": "Blueflame Bracers Goldcast Cuffs",
           "detailsId": "blueflame-bracers-goldcast-cuffs",
@@ -48681,6 +48499,93 @@
           ]
         },
         {
+          "id": 119,
+          "itemId": "Saffell's Frame Emblem Crest Shield",
+          "detailsId": "saffells-frame-emblem-crest-shield",
+          "name": "Saffell's Frame",
+          "baseType": "Emblem Crest Shield",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9TaGllbGRzL1VuaXF1ZXMvU2FmZmVsc0ZyYW1lIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/b030222d54/SaffelsFrame.png",
+          "flavourText": "A swift mind solves problems before they occur.",
+          "levelRequired": 16,
+          "category": "[CrestShield|Crest Shield]",
+          "primaryValue": 0.0088,
+          "listingCount": 1993,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 214.3,
+            "data": [
+              0,
+              104.3,
+              2080,
+              null,
+              460.7,
+              null,
+              214.3
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(15-25)% to [Resistances|Fire Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_fire_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(15-25)% to [Resistances|Cold Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_cold_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "+(15-25)% to [Resistances|Lightning Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_lightning_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "Cannot Block",
+              "optional": false,
+              "statIds": [
+                "cannot_block"
+              ]
+            },
+            {
+              "text": "Modifiers to Maximum [Block] Chance instead apply to [MaximumResistances|Maximum Resistances]",
+              "optional": false,
+              "statIds": [
+                "maximum_block_modifiers_apply_to_maximum_resistances_instead"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: 34",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: 12",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (16-30)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 15",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 15",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 794,
           "itemId": "The Honoured Dead Closed Helm",
           "detailsId": "the-honoured-dead-closed-helm",
@@ -49296,111 +49201,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 55",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 454,
-          "itemId": "The Auspex Exquisite Vest",
-          "detailsId": "the-auspex-exquisite-vest",
-          "name": "The Auspex",
-          "baseType": "Exquisite Vest",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1RoZSBBdXNwZXgiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/98c20896b0/The%20Auspex.png",
-          "flavourText": "\"The boy is a bad omen,\" he cried. \"Ravens gather\r\nbefore him!\" That night, a new raven appeared, and\r\nshadowed the Auspex for the rest of his days.",
-          "levelRequired": 78,
-          "category": "Body Armour",
-          "primaryValue": 0.00628,
-          "listingCount": 2041,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 124.3,
-            "data": [
-              0,
-              104.3,
-              92.86,
-              null,
-              124.3,
-              null,
-              null
-            ]
-          },
-          "implicitModifiers": [
-            {
-              "text": "Ignore all [ArmourPenalties|Movement Penalties] from [EquipArmour|Armour]",
-              "optional": false,
-              "statIds": [
-                "ignore_armour_movement_penalties"
-              ]
-            }
-          ],
-          "explicitModifiers": [
-            {
-              "text": "(210-240)% increased [Evasion|Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_evasion_rating_+%"
-              ]
-            },
-            {
-              "text": "+(70-120) to maximum Life",
-              "optional": false,
-              "statIds": [
-                "base_maximum_life"
-              ]
-            },
-            {
-              "text": "100% increased [Attributes|Attribute] Requirements",
-              "optional": false,
-              "statIds": [
-                "local_attribute_requirements_+%"
-              ]
-            },
-            {
-              "text": "Chance to [Deflect] is [Lucky] while on [LowLife|Low Life]",
-              "optional": false,
-              "statIds": [
-                "deflect_chance_is_lucky_while_on_low_life"
-              ]
-            },
-            {
-              "text": "Enemies in your [Presence] gain 1 [GruellingMadness|Gruelling Madness] each second",
-              "optional": false,
-              "statIds": [
-                "enemies_in_your_presence_gain_a_stack_of_gruelling_madness_every_second"
-              ]
-            },
-            {
-              "text": "[RavenTouched|Raven-Touched]",
-              "optional": true,
-              "statIds": [
-                "local_item_can_be_instilled"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (1318-1530)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 61",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: (134-226)",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 90",
-              "optional": true
-            }
-          ],
-          "grantedSkillModifiers": [
-            {
-              "text": "Level (17-20) Mist Raven",
               "optional": false
             }
           ]
@@ -50343,6 +50143,101 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (16-19) Withering Presence",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "itemId": "Belly of the Beast Explorer Armour",
+          "detailsId": "belly-of-the-beast-explorer-armour",
+          "name": "Belly of the Beast",
+          "baseType": "Explorer Armour",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL0JlbGx5T2ZUaGVCZWFzdCIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1db9bc2971/BellyOfTheBeast.png",
+          "flavourText": "There is no safer place\r\nThan the Belly of the Beast",
+          "levelRequired": 33,
+          "category": "Body Armour",
+          "primaryValue": 0.00587,
+          "listingCount": 5715,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 4.82,
+            "data": [
+              0,
+              2.14,
+              92.86,
+              null,
+              68.21,
+              null,
+              4.82
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(100-150)% increased [Armour|Armour] and [Evasion|Evasion]",
+              "optional": false,
+              "statIds": [
+                "local_armour_and_evasion_+%"
+              ]
+            },
+            {
+              "text": "+(100-150) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "+(100-150) to [StunThreshold|Stun Threshold]",
+              "optional": false,
+              "statIds": [
+                "stun_threshold_+"
+              ]
+            },
+            {
+              "text": "Life Recovery from [Flask|Flasks] can [Overflow|Overflow] Maximum Life",
+              "optional": false,
+              "statIds": [
+                "life_flask_recovery_can_overcap_life"
+              ]
+            },
+            {
+              "text": "Life Recovery from [Flask|Flasks] is instant",
+              "optional": false,
+              "statIds": [
+                "life_flask_recovery_is_instant"
+              ]
+            },
+            {
+              "text": "(25-30) to (35-40) [Physical|Physical] [Thorns|Thorns] damage",
+              "optional": false,
+              "statIds": [
+                "thorns_minimum_base_physical_damage",
+                "thorns_maximum_base_physical_damage"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Armour]: (298-375)",
+              "optional": false
+            },
+            {
+              "text": "[Evasion|Evasion Rating]: (264-333)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (33-50)",
+              "optional": false
+            },
+            {
+              "text": "[Strength|Str]: 31",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 31",
               "optional": false
             }
           ]
@@ -51769,172 +51664,6 @@
           "requirementModifiers": [
             {
               "text": "Level: 64",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 126,
-          "itemId": "Mask of the Sanguimancer Face Mask",
-          "detailsId": "mask-of-the-sanguimancer-face-mask",
-          "name": "Mask of the Sanguimancer",
-          "baseType": "Face Mask",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvUGhhbnRvbUJsb29kIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/913957c654/PhantomBlood.png",
-          "flavourText": "A terror of ancient times, his identity\r\nremains lost... but his power does not.",
-          "levelRequired": 10,
-          "category": "Helmet",
-          "primaryValue": 0.00314,
-          "listingCount": 2671,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 12.14,
-            "data": [
-              0,
-              2.14,
-              -12.14,
-              null,
-              12.14,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(20-25) to [Evasion] Rating",
-              "optional": false,
-              "statIds": [
-                "local_base_evasion_rating"
-              ]
-            },
-            {
-              "text": "+(10-15) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "(20-40)% increased [Critical|Critical Hit Chance] for [Spell|Spells]",
-              "optional": false,
-              "statIds": [
-                "spell_critical_strike_chance_+%"
-              ]
-            },
-            {
-              "text": "+(10-20) to [Strength|Strength]",
-              "optional": false,
-              "statIds": [
-                "additional_strength"
-              ]
-            },
-            {
-              "text": "+(10-20) to [Intelligence|Intelligence]",
-              "optional": false,
-              "statIds": [
-                "additional_intelligence"
-              ]
-            },
-            {
-              "text": "[BloodMagic|Blood Magic]",
-              "optional": false,
-              "statIds": [
-                "keystone_blood_magic"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[Evasion|Evasion Rating]: (52-64)",
-              "optional": false
-            },
-            {
-              "text": "[EnergyShield|Energy Shield]: (26-35)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (10-30)",
-              "optional": false
-            },
-            {
-              "text": "[Dexterity|Dex]: 10",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 10",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 129,
-          "itemId": "Mask of the Stitched Demon Feathered Tiara",
-          "detailsId": "mask-of-the-stitched-demon-feathered-tiara",
-          "name": "Mask of the Stitched Demon",
-          "baseType": "Feathered Tiara",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvTWFza09mVGhlU3RpdGNoZWREZW1vbiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6848b807d5/MaskOfTheStitchedDemon.png",
-          "flavourText": "From the flesh of the gods, Xibaqua was born.\r\nFrom the carnage of Xibaqua, we were born.\r\nIt is our duty to return to the gods what was once theirs.",
-          "levelRequired": 33,
-          "category": "Helmet",
-          "primaryValue": 0.00314,
-          "listingCount": 1412,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": 12.14,
-            "data": [
-              0,
-              2.14,
-              -3.57,
-              null,
-              12.14,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "(120-160)% increased [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield_+%"
-              ]
-            },
-            {
-              "text": "+(17-23)% to [Resistances|Chaos Resistance]",
-              "optional": false,
-              "statIds": [
-                "base_chaos_damage_resistance_%"
-              ]
-            },
-            {
-              "text": "Cannot have [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "cannot_have_current_energy_shield"
-              ]
-            },
-            {
-              "text": "Regenerate 0.05 Life per second per Maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "life_regeneration_per_minute_per_maximum_energy_shield"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (119-140)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: 33",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 48",
               "optional": false
             }
           ]
@@ -55802,6 +55531,183 @@
           ]
         },
         {
+          "id": 129,
+          "itemId": "Mask of the Stitched Demon Feathered Tiara",
+          "detailsId": "mask-of-the-stitched-demon-feathered-tiara",
+          "name": "Mask of the Stitched Demon",
+          "baseType": "Feathered Tiara",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvTWFza09mVGhlU3RpdGNoZWREZW1vbiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/6848b807d5/MaskOfTheStitchedDemon.png",
+          "flavourText": "From the flesh of the gods, Xibaqua was born.\r\nFrom the carnage of Xibaqua, we were born.\r\nIt is our duty to return to the gods what was once theirs.",
+          "levelRequired": 33,
+          "category": "Helmet",
+          "primaryValue": 0.00293,
+          "listingCount": 1487,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 4.64,
+            "data": [
+              0,
+              2.14,
+              -3.57,
+              null,
+              12.14,
+              null,
+              4.64
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "(120-160)% increased [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield_+%"
+              ]
+            },
+            {
+              "text": "+(17-23)% to [Resistances|Chaos Resistance]",
+              "optional": false,
+              "statIds": [
+                "base_chaos_damage_resistance_%"
+              ]
+            },
+            {
+              "text": "Cannot have [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "cannot_have_current_energy_shield"
+              ]
+            },
+            {
+              "text": "Regenerate 0.05 Life per second per Maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "life_regeneration_per_minute_per_maximum_energy_shield"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (119-140)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 33",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 48",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 454,
+          "itemId": "The Auspex Exquisite Vest",
+          "detailsId": "the-auspex-exquisite-vest",
+          "name": "The Auspex",
+          "baseType": "Exquisite Vest",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9VbmlxdWVzL1RoZSBBdXNwZXgiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/98c20896b0/The%20Auspex.png",
+          "flavourText": "\"The boy is a bad omen,\" he cried. \"Ravens gather\r\nbefore him!\" That night, a new raven appeared, and\r\nshadowed the Auspex for the rest of his days.",
+          "levelRequired": 78,
+          "category": "Body Armour",
+          "primaryValue": 0.00293,
+          "listingCount": 2178,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 4.64,
+            "data": [
+              0,
+              104.3,
+              92.86,
+              null,
+              124.3,
+              null,
+              4.64
+            ]
+          },
+          "implicitModifiers": [
+            {
+              "text": "Ignore all [ArmourPenalties|Movement Penalties] from [EquipArmour|Armour]",
+              "optional": false,
+              "statIds": [
+                "ignore_armour_movement_penalties"
+              ]
+            }
+          ],
+          "explicitModifiers": [
+            {
+              "text": "(210-240)% increased [Evasion|Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_evasion_rating_+%"
+              ]
+            },
+            {
+              "text": "+(70-120) to maximum Life",
+              "optional": false,
+              "statIds": [
+                "base_maximum_life"
+              ]
+            },
+            {
+              "text": "100% increased [Attributes|Attribute] Requirements",
+              "optional": false,
+              "statIds": [
+                "local_attribute_requirements_+%"
+              ]
+            },
+            {
+              "text": "Chance to [Deflect] is [Lucky] while on [LowLife|Low Life]",
+              "optional": false,
+              "statIds": [
+                "deflect_chance_is_lucky_while_on_low_life"
+              ]
+            },
+            {
+              "text": "Enemies in your [Presence] gain 1 [GruellingMadness|Gruelling Madness] each second",
+              "optional": false,
+              "statIds": [
+                "enemies_in_your_presence_gain_a_stack_of_gruelling_madness_every_second"
+              ]
+            },
+            {
+              "text": "[RavenTouched|Raven-Touched]",
+              "optional": true,
+              "statIds": [
+                "local_item_can_be_instilled"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (1318-1530)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: 61",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: (134-226)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 90",
+              "optional": true
+            }
+          ],
+          "grantedSkillModifiers": [
+            {
+              "text": "Level (17-20) Mist Raven",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 790,
           "itemId": "Sorrowshroud Ascetic Garb",
           "detailsId": "sorrowshroud-ascetic-garb",
@@ -56459,6 +56365,179 @@
           ]
         },
         {
+          "id": 122,
+          "itemId": "Carrion Call Engraved Focus",
+          "detailsId": "carrion-call-engraved-focus",
+          "name": "Carrion Call",
+          "baseType": "Engraved Focus",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9Gb2NpL1VuaXF1ZXMvQ2FycmlvbkNhbGwiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cb9d0e127c/CarrionCall.png",
+          "flavourText": "Obedience stretches beyond the grave.",
+          "levelRequired": 16,
+          "category": "[Focus]",
+          "primaryValue": 0.00254,
+          "listingCount": 7205,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": 0.79,
+            "data": [
+              0,
+              -4.76,
+              -2.38,
+              null,
+              -12.3,
+              null,
+              0.79
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(30-40) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] have (20-30)% increased maximum Life",
+              "optional": false,
+              "statIds": [
+                "minion_maximum_life_+%"
+              ]
+            },
+            {
+              "text": "(20-30)% increased Mana Regeneration Rate",
+              "optional": false,
+              "statIds": [
+                "mana_regeneration_rate_+%"
+              ]
+            },
+            {
+              "text": "[Minion|Minions] deal (20-30)% increased Damage",
+              "optional": false,
+              "statIds": [
+                "minion_damage_+%"
+              ]
+            },
+            {
+              "text": "[Minion|Minions'] [Resistances] are equal to yours",
+              "optional": false,
+              "statIds": [
+                "minion_resistances_equal_yours"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[EnergyShield|Energy Shield]: (52-65)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (16-30)",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 25",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "id": 126,
+          "itemId": "Mask of the Sanguimancer Face Mask",
+          "detailsId": "mask-of-the-sanguimancer-face-mask",
+          "name": "Mask of the Sanguimancer",
+          "baseType": "Face Mask",
+          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvUGhhbnRvbUJsb29kIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/913957c654/PhantomBlood.png",
+          "flavourText": "A terror of ancient times, his identity\r\nremains lost... but his power does not.",
+          "levelRequired": 10,
+          "category": "Helmet",
+          "primaryValue": 0.00254,
+          "listingCount": 3060,
+          "corrupted": false,
+          "sparkLine": {
+            "totalChange": -9.29,
+            "data": [
+              0,
+              2.14,
+              -12.14,
+              null,
+              12.14,
+              null,
+              -9.29
+            ]
+          },
+          "explicitModifiers": [
+            {
+              "text": "+(20-25) to [Evasion] Rating",
+              "optional": false,
+              "statIds": [
+                "local_base_evasion_rating"
+              ]
+            },
+            {
+              "text": "+(10-15) to maximum [EnergyShield|Energy Shield]",
+              "optional": false,
+              "statIds": [
+                "local_energy_shield"
+              ]
+            },
+            {
+              "text": "(20-40)% increased [Critical|Critical Hit Chance] for [Spell|Spells]",
+              "optional": false,
+              "statIds": [
+                "spell_critical_strike_chance_+%"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Strength|Strength]",
+              "optional": false,
+              "statIds": [
+                "additional_strength"
+              ]
+            },
+            {
+              "text": "+(10-20) to [Intelligence|Intelligence]",
+              "optional": false,
+              "statIds": [
+                "additional_intelligence"
+              ]
+            },
+            {
+              "text": "[BloodMagic|Blood Magic]",
+              "optional": false,
+              "statIds": [
+                "keystone_blood_magic"
+              ]
+            }
+          ],
+          "propertyModifiers": [
+            {
+              "text": "[Evasion|Evasion Rating]: (52-64)",
+              "optional": false
+            },
+            {
+              "text": "[EnergyShield|Energy Shield]: (26-35)",
+              "optional": false
+            }
+          ],
+          "requirementModifiers": [
+            {
+              "text": "Level: (10-30)",
+              "optional": false
+            },
+            {
+              "text": "[Dexterity|Dex]: 10",
+              "optional": false
+            },
+            {
+              "text": "[Intelligence|Int]: 10",
+              "optional": false
+            }
+          ]
+        },
+        {
           "id": 791,
           "itemId": "Duskblight Bold Sabatons",
           "detailsId": "duskblight-bold-sabatons",
@@ -56726,85 +56805,6 @@
           "grantedSkillModifiers": [
             {
               "text": "Level (5-19) Bonespear Field",
-              "optional": false
-            }
-          ]
-        },
-        {
-          "id": 122,
-          "itemId": "Carrion Call Engraved Focus",
-          "detailsId": "carrion-call-engraved-focus",
-          "name": "Carrion Call",
-          "baseType": "Engraved Focus",
-          "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvT2ZmaGFuZC9Gb2NpL1VuaXF1ZXMvQ2FycmlvbkNhbGwiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cb9d0e127c/CarrionCall.png",
-          "flavourText": "Obedience stretches beyond the grave.",
-          "levelRequired": 16,
-          "category": "[Focus]",
-          "primaryValue": 0.00221,
-          "listingCount": 6662,
-          "corrupted": false,
-          "sparkLine": {
-            "totalChange": -12.3,
-            "data": [
-              0,
-              -4.76,
-              -2.38,
-              null,
-              -12.3,
-              null,
-              null
-            ]
-          },
-          "explicitModifiers": [
-            {
-              "text": "+(30-40) to maximum [EnergyShield|Energy Shield]",
-              "optional": false,
-              "statIds": [
-                "local_energy_shield"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] have (20-30)% increased maximum Life",
-              "optional": false,
-              "statIds": [
-                "minion_maximum_life_+%"
-              ]
-            },
-            {
-              "text": "(20-30)% increased Mana Regeneration Rate",
-              "optional": false,
-              "statIds": [
-                "mana_regeneration_rate_+%"
-              ]
-            },
-            {
-              "text": "[Minion|Minions] deal (20-30)% increased Damage",
-              "optional": false,
-              "statIds": [
-                "minion_damage_+%"
-              ]
-            },
-            {
-              "text": "[Minion|Minions'] [Resistances] are equal to yours",
-              "optional": false,
-              "statIds": [
-                "minion_resistances_equal_yours"
-              ]
-            }
-          ],
-          "propertyModifiers": [
-            {
-              "text": "[EnergyShield|Energy Shield]: (52-62)",
-              "optional": false
-            }
-          ],
-          "requirementModifiers": [
-            {
-              "text": "Level: (16-30)",
-              "optional": false
-            },
-            {
-              "text": "[Intelligence|Int]: 25",
               "optional": false
             }
           ]
@@ -58911,11 +58911,11 @@
           "flavourText": "The tale-women of old knew how to build anticipation.",
           "levelRequired": 45,
           "category": "Body Armour",
-          "primaryValue": 0.00067,
-          "listingCount": 6731,
+          "primaryValue": 0.00075,
+          "listingCount": 7318,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -9.46,
+            "totalChange": 1.35,
             "data": [
               0,
               -2.7,
@@ -58923,7 +58923,7 @@
               null,
               -9.46,
               null,
-              null
+              1.35
             ]
           },
           "explicitModifiers": [
@@ -58990,11 +58990,11 @@
           "flavourText": "May you never hear it toll.",
           "levelRequired": 33,
           "category": "Helmet",
-          "primaryValue": 0.00067,
-          "listingCount": 5817,
+          "primaryValue": 0.00075,
+          "listingCount": 6020,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -14.1,
+            "totalChange": -3.85,
             "data": [
               0,
               -11.54,
@@ -59002,7 +59002,7 @@
               null,
               -14.1,
               null,
-              null
+              -3.85
             ]
           },
           "explicitModifiers": [
@@ -59069,11 +59069,11 @@
           "flavourText": "All your tomorrows lie ahead of you,\r\nunknown and snarled to the very last.",
           "levelRequired": 16,
           "category": "Boots",
-          "primaryValue": 0.00067,
-          "listingCount": 6151,
+          "primaryValue": 0.00075,
+          "listingCount": 6515,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -9.46,
+            "totalChange": 1.35,
             "data": [
               0,
               -6.76,
@@ -59081,7 +59081,7 @@
               null,
               -9.46,
               null,
-              null
+              1.35
             ]
           },
           "explicitModifiers": [
@@ -59148,11 +59148,11 @@
           "flavourText": "The soul cannot flourish in a doubting mind.",
           "levelRequired": 5,
           "category": "Body Armour",
-          "primaryValue": 0.00067,
-          "listingCount": 5990,
+          "primaryValue": 0.00075,
+          "listingCount": 6371,
           "corrupted": false,
           "sparkLine": {
-            "totalChange": -14.1,
+            "totalChange": -3.85,
             "data": [
               0,
               -11.54,
@@ -59160,7 +59160,7 @@
               null,
               -14.1,
               null,
-              null
+              -3.85
             ]
           },
           "explicitModifiers": [
